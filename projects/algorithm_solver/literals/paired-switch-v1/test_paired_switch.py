@@ -1127,5 +1127,289 @@ class Section4To6DevSuiteAndContractTests(unittest.TestCase):
         self.assertTrue(contract["separate_from_existing_papers"])
 
 
+class ContextScarceRung2Tests(unittest.TestCase):
+    """Offline verification of context-scarce Rung 2 distillation, forced-call, and interaction evaluator."""
+
+    def test_all_24_forced_call_specs_pass_ordinary_and_alias_verifiers(self):
+        from context_scarce import verify_forced_call_specs
+
+        receipt = verify_forced_call_specs(helper_token_id=259)
+        self.assertTrue(receipt["all_passed"])
+        self.assertEqual(receipt["total_verified"], 24)
+
+        # Verify all three exposure tiers render cleanly and compact < cheap_summary < full_manual.
+        for name, spec in HELPER_SPECS.items():
+            compact = spec.render_exposure("[OP]", "compact_signature")
+            cheap = spec.render_exposure("[OP]", "cheap_summary")
+            full = spec.render_exposure("[OP]", "full_manual")
+            self.assertLess(len(compact), len(cheap), f"compact should be shorter than cheap_summary for {name}")
+            self.assertLess(len(cheap), len(full), f"cheap_summary should be shorter than full_manual for {name}")
+            self.assertNotIn("->", compact, f"compact_signature must not leak return type annotation for {name}")
+            self.assertNotIn(HELPER_TOKEN_SYMBOL, compact)
+            self.assertNotIn(HELPER_TOKEN_SYMBOL, cheap)
+            self.assertNotIn(HELPER_TOKEN_SYMBOL, full)
+
+    def test_context_distillation_equal_spend_invariance_and_kl_reduction_tied_and_untied(self):
+        from switch_engine import adapt_arm_context_distill, build_context_distillation_corpus
+
+        tok = ByteLevelTestTokenizer(helper_symbol=HELPER_TOKEN_SYMBOL, helper_token_id=259)
+        for tied in (True, False):
+            with self.subTest(tie_word_embeddings=tied):
+                model = build_synthetic_transformer(
+                    vocab_size=tok.vocab_size,
+                    hidden_size=32,
+                    num_hidden_layers=2,
+                    num_attention_heads=4,
+                    tie_word_embeddings=tied,
+                    seed=42,
+                    device="cpu",
+                )
+                adapter = PairedSwitchAdapter(model, helper_token_id=259)
+                try:
+                    corpus = build_context_distillation_corpus(
+                        adapter,
+                        tok.encode,
+                        tok.decode,
+                        "advance_rle_block",
+                        generate_teacher_demos=False,
+                    )
+                    self.assertGreaterEqual(len(corpus), 6)
+                    so = adapt_arm_context_distill(
+                        adapter,
+                        arm_name="score_only_alias",
+                        distillation_corpus=corpus,
+                        setup_budget_steps=8,
+                        lr_out=0.05,
+                        lr_in=0.05,
+                        ce_weight=0.0,
+                    )
+                    si = adapt_arm_context_distill(
+                        adapter,
+                        arm_name="score_and_input_alias",
+                        distillation_corpus=corpus,
+                        setup_budget_steps=8,
+                        lr_out=0.05,
+                        lr_in=0.05,
+                        ce_weight=0.0,
+                    )
+                    self.assertEqual(so["actual_steps"], si["actual_steps"])
+                    self.assertEqual(so["forward_passes"], si["forward_passes"])
+                    self.assertEqual(so["backward_passes"], si["backward_passes"])
+                    self.assertEqual(so["tokens_processed"], si["tokens_processed"])
+                    self.assertEqual(so["loss_position_counts"], si["loss_position_counts"])
+                    self.assertTrue(so["invariance"]["backbone_and_other_rows_exact"])
+                    self.assertTrue(so["invariance"]["arm_row_contract_ok"])
+                    self.assertTrue(si["invariance"]["backbone_and_other_rows_exact"])
+                    self.assertTrue(si["invariance"]["arm_row_contract_ok"])
+                    self.assertEqual(so["delta_in_l2"], 0.0)
+                    self.assertGreater(si["delta_in_l2"], 0.0)
+                    # Gradients into delta_in must strictly improve post-call KL & total loss over frozen delta_in.
+                    self.assertLess(si["final_loss"], si["initial_loss"])
+                    self.assertLess(si["final_loss"], so["final_loss"])
+                    self.assertLess(si["final_post_kl"], so["final_post_kl"])
+
+                    # With output row frozen (sel_weight=0, lr_out=0), delta_in alone strictly lowers post-call KL.
+                    si_in_only = adapt_arm_context_distill(
+                        adapter,
+                        arm_name="score_and_input_alias",
+                        distillation_corpus=corpus,
+                        setup_budget_steps=8,
+                        lr_out=0.0,
+                        lr_in=0.05,
+                        sel_weight=0.0,
+                        ce_weight=0.0,
+                    )
+                    self.assertLess(si_in_only["final_post_kl"], si_in_only["initial_post_kl"])
+                finally:
+                    adapter.close()
+
+    def test_forced_first_call_cell_enforces_zero_pre_call_diff_and_scores_decisions(self):
+        from context_scarce import evaluate_forced_first_call_cell
+        from switch_engine import adapt_arm_context_distill, build_context_distillation_corpus
+
+        tok = ByteLevelTestTokenizer(helper_symbol=HELPER_TOKEN_SYMBOL, helper_token_id=259)
+        model = build_synthetic_transformer(
+            vocab_size=tok.vocab_size,
+            hidden_size=32,
+            num_hidden_layers=1,
+            num_attention_heads=2,
+            tie_word_embeddings=True,
+            seed=99,
+            device="cpu",
+        )
+        adapter = PairedSwitchAdapter(model, helper_token_id=259)
+        try:
+            prob = get_problem("rle_01_decode_sum_and_len")
+            snap = build_switch_point(
+                problem=prob,
+                tokenizer_encode=tok.encode,
+                helper_token_id=259,
+                remaining_attempt_cap=2,
+                remaining_token_budget=64,
+                setup_budget_steps=4,
+            )
+            corpus = build_context_distillation_corpus(
+                adapter, tok.encode, tok.decode, prob["helper_name"], generate_teacher_demos=False
+            )
+            si = adapt_arm_context_distill(
+                adapter,
+                arm_name="score_and_input_alias",
+                distillation_corpus=corpus,
+                setup_budget_steps=4,
+                lr_out=0.05,
+                lr_in=0.05,
+            )
+            adapter.set_deltas(None, None)
+            prefill = adapter.prefill_prefix(snap["prefix_token_ids"])
+            cell = evaluate_forced_first_call_cell(
+                adapter,
+                problem=prob,
+                snapshot=snap,
+                prefill=prefill,
+                tokenizer_encode=tok.encode,
+                tokenizer_decode=tok.decode,
+                exposure_mode="compact_signature",
+                shared_delta_out=si["delta_out"],
+                adapted_delta_in=si["delta_in"],
+                eos_ids={tok.eos_token_id},
+                max_new_tokens=8,
+                include_ordinary_control=True,
+            )
+            self.assertEqual(cell["pre_call_max_abs_diff"], 0.0)
+            self.assertTrue(cell["pre_call_isolation_exact"])
+            self.assertGreater(cell["post_h0_max_abs_diff"], 0.0)
+            self.assertIn("ordinary_named_fn", cell)
+            self.assertIn("decision_choice_correct", cell["score_only"])
+            self.assertIn("continuation_passed", cell["score_and_input"])
+        finally:
+            adapter.close()
+
+    def test_rung2_interaction_evaluator_distinguishes_solid_win_from_cheap_summary_starvation(self):
+        from context_scarce import evaluate_rung2_context_scarce, predict_context_scarce_input_benefit
+
+        tok = ByteLevelTestTokenizer(helper_symbol=HELPER_TOKEN_SYMBOL, helper_token_id=259)
+
+        def _make_cell(prob, exp, so_p, si_p, ord_p, so_d, si_d, ord_d):
+            return {
+                "problem_id": prob["problem_id"],
+                "family": prob["family"],
+                "helper_name": prob["helper_name"],
+                "utility_regime": prob["utility_regime"],
+                "exposure_mode": exp,
+                "exposure_tokens_alias": {"compact_signature": 16, "cheap_summary": 48, "full_manual": 240}[exp],
+                "exposure_tokens_ordinary": {"compact_signature": 16, "cheap_summary": 48, "full_manual": 240}[exp],
+                "pre_call_max_abs_diff": 0.0,
+                "pre_call_isolation_exact": True,
+                "post_call_kl_div": 0.5,
+                "score_only": {
+                    "continuation_passed": so_p,
+                    "decision_choice_correct": so_d,
+                    "decision_logprob_margin": 0.1 if so_d else -0.5,
+                },
+                "score_and_input": {
+                    "continuation_passed": si_p,
+                    "decision_choice_correct": si_d,
+                    "decision_logprob_margin": 0.8 if si_d else -0.4,
+                },
+                "ordinary_named_fn": {
+                    "continuation_passed": ord_p,
+                    "decision_choice_correct": ord_d,
+                    "decision_logprob_margin": 0.8 if ord_d else -0.4,
+                },
+                "delta_continuation_passed": int(si_p) - int(so_p),
+                "delta_decision_choice_correct": int(si_d) - int(so_d),
+                "delta_decision_margin": 0.7 if si_d and not so_d else 0.0,
+            }
+
+        preds = {}
+        cells_solid = []
+        cells_starved = []
+        for prob in DEV_VAL_PROBLEMS:
+            snap = build_switch_point(
+                problem=prob,
+                tokenizer_encode=tok.encode,
+                helper_token_id=259,
+                remaining_attempt_cap=2,
+                remaining_token_budget=64,
+                setup_budget_steps=4,
+            )
+            is_decoy = prob["utility_regime"] == "irrelevant_decoy"
+            for exp in ("full_manual", "compact_signature", "cheap_summary"):
+                preds[(prob["problem_id"], exp)] = predict_context_scarce_input_benefit(
+                    snap, exposure_mode=exp
+                )
+                if exp == "full_manual":
+                    cells_solid.append(_make_cell(prob, exp, True, True, True, True, True, True))
+                    cells_starved.append(_make_cell(prob, exp, True, True, True, True, True, True))
+                elif exp == "compact_signature":
+                    if is_decoy:
+                        cells_solid.append(_make_cell(prob, exp, True, True, True, True, True, True))
+                        cells_starved.append(_make_cell(prob, exp, True, True, True, True, True, True))
+                    else:
+                        cells_solid.append(_make_cell(prob, exp, False, True, False, False, True, False))
+                        cells_starved.append(_make_cell(prob, exp, False, True, False, False, True, False))
+                else:  # cheap_summary
+                    if is_decoy:
+                        cells_solid.append(_make_cell(prob, exp, True, True, True, True, True, True))
+                        cells_starved.append(_make_cell(prob, exp, True, True, True, True, True, True))
+                    else:
+                        cells_solid.append(_make_cell(prob, exp, True, True, True, True, True, True))
+                        cells_starved.append(_make_cell(prob, exp, True, True, True, True, True, True))
+
+        # Make cells_starved have lower si(compact) than ord(cheap_summary).
+        for c in cells_starved:
+            if c["exposure_mode"] == "compact_signature" and c["problem_id"] == "vm_03_prefix_then_branch_eval":
+                c["score_and_input"]["continuation_passed"] = False
+                c["delta_continuation_passed"] = 0
+
+        res_solid = evaluate_rung2_context_scarce(cells_solid, predictions_by_key=preds)
+        self.assertEqual(res_solid["verdict"], "RUNG2_EARNED_WITH_CHEAP_SUMMARY_PARITY_OR_WIN")
+        self.assertTrue(res_solid["eligible_for_rung3"])
+        self.assertTrue(res_solid["frozen_predictor_evaluation"]["predictor_beats_all_baselines"])
+        self.assertFalse(res_solid["cheap_summary_sanity_audit"]["only_works_by_starving_cheap_summary"])
+
+        res_starved = evaluate_rung2_context_scarce(cells_starved, predictions_by_key=preds)
+        self.assertEqual(
+            res_starved["verdict"],
+            "RUNG2_STRUCTURAL_INTERACTION_ONLY_ORDINARY_CHEAP_SUMMARY_HIGHER",
+        )
+        self.assertFalse(res_starved["eligible_for_rung3"])
+        self.assertTrue(res_starved["cheap_summary_sanity_audit"]["only_works_by_starving_cheap_summary"])
+        self.assertTrue(res_solid["first_gate_verified_solves"]["first_gate_part1a_passed"])
+        self.assertEqual(res_solid["first_gate_verified_solves"]["compact_helper_dependent_joint_only_solves"], 9)
+        self.assertEqual(res_solid["first_gate_verified_solves"]["compact_helper_dependent_score_only_solves"], 0)
+
+    def test_failed_attempt_speedup_never_counts_as_stage2_win_and_4th_baseline_scored(self):
+        contract = json.loads(CONTRACT_PATH.read_text(encoding="utf-8"))
+        # Construct synthetic Stage 2 outcomes where both arms FAIL on sem_01..vm_04,
+        # with score_and_input finishing faster than score_only -> realized_net MUST be <= 0.
+        records = []
+        for prob in DEV_VAL_PROBLEMS:
+            for cap in (2, 32):
+                for arm, elapsed in (("score_only_alias", 20.0), ("score_and_input_alias", 12.0)):
+                    records.append(
+                        {
+                            "problem_id": prob["problem_id"],
+                            "family": prob["family"],
+                            "helper_name": prob["helper_name"],
+                            "attempt_cap": cap,
+                            "arm": arm,
+                            "solved": False,
+                            "elapsed_seconds": elapsed,
+                            "budget_limit_ns": 30_000_000_000,
+                            "setup_tokens": 500,
+                            "setup_loss_position_counts": {"selection": 4, "post_call": 40},
+                        }
+                    )
+        items, details = build_stage2_paired_installation_items({"records": records}, contract=contract)
+        self.assertEqual(len(items), 24)
+        self.assertTrue(all(it["realized_net_benefit"] <= 0.0 for it in items))
+        self.assertTrue(all(d["realized_net_benefit"] <= 0.0 for d in details))
+        res = evaluate_rung2_predictor(items)
+        self.assertEqual(res["realized_wins"], 0)
+        self.assertIn("setup_cost_vs_remaining_budget", res["policies"])
+        self.assertFalse(res["rung2_earned"])
+
+
 if __name__ == "__main__":
     unittest.main()

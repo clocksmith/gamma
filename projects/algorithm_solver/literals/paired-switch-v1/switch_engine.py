@@ -908,3 +908,513 @@ def run_forced_call_check(
         "input_effect_isolated": input_effect_isolated,
         "free_search_benefit_established": None,
     }
+
+
+def _clean_teacher_continuation(text: str) -> str:
+    """Strip closing code fence while preserving leading indentation of the continuation."""
+    if "```" in text:
+        text = text.split("```", 1)[0]
+    return text.rstrip() + "\n"
+
+
+@torch.no_grad()
+def _generate_greedy_teacher_demo(
+    adapter: PairedSwitchAdapter,
+    tokenizer_encode: Callable[[str], list[int]],
+    tokenizer_decode: Callable[[list[int]], str],
+    prompt: str,
+    *,
+    max_new_tokens: int = 80,
+    eos_token_ids: set[int] | None = None,
+) -> str:
+    """Generate one switch-visible helper continuation from the frozen base model."""
+    adapter.set_deltas(None, None)
+    prompt_ids = [int(t) for t in tokenizer_encode(prompt)]
+    if not prompt_ids:
+        return ""
+    inp = torch.tensor([prompt_ids], dtype=torch.long, device=adapter.device)
+    pos = torch.arange(len(prompt_ids), dtype=torch.long, device=adapter.device).unsqueeze(0)
+    out = adapter.model(input_ids=inp, position_ids=pos, use_cache=True)
+    cache = out.past_key_values
+    next_logits = out.logits[:, -1, :]
+    cur_pos = len(prompt_ids)
+    eos_ids = set(eos_token_ids or ())
+    gen: list[int] = []
+    for _ in range(max_new_tokens):
+        tok_id = int(next_logits.argmax(dim=-1).item())
+        gen.append(tok_id)
+        if tok_id in eos_ids:
+            break
+        if len(gen) >= 4 and "```" in tokenizer_decode(gen[-4:]):
+            break
+        step_inp = torch.tensor([[tok_id]], dtype=torch.long, device=adapter.device)
+        step_pos = torch.tensor([[cur_pos]], dtype=torch.long, device=adapter.device)
+        out = adapter.model(input_ids=step_inp, position_ids=step_pos, past_key_values=cache, use_cache=True)
+        cache = out.past_key_values
+        next_logits = out.logits[:, -1, :]
+        cur_pos += 1
+    return _clean_teacher_continuation(tokenizer_decode(gen))
+
+
+def build_context_distillation_corpus(
+    adapter: PairedSwitchAdapter,
+    tokenizer_encode: Callable[[str], list[int]],
+    tokenizer_decode: Callable[[list[int]], str],
+    helper_name: str,
+    *,
+    generate_teacher_demos: bool = True,
+    max_demo_tokens: int = 72,
+    eos_token_ids: set[int] | None = None,
+    placeholder_op: str = "[OP]",
+) -> list[dict[str, Any]]:
+    """Build strictly switch-visible helper-level context-distillation examples.
+
+    Reads ONLY `HELPER_SPECS[helper_name]` (description, call template, boundary
+    cases, concise summary). Zero problem statements, zero hidden test cases,
+    and zero reference problem solutions enter here.
+
+    Every example aligns the teacher (full helper manual) and student (compact
+    signature only + `<H0>`) right at `res = OP(...)\\n`, focusing the KL
+    distillation window directly on the post-call body tokens where the code
+    must unpack `res` and make consequential next decisions from the return value.
+    """
+    spec = HELPER_SPECS[helper_name]
+    h0 = adapter.helper_token_id
+    params_str = spec.param_list_str()
+    params_inner = params_str.strip()[1:-1].strip()
+    lhs_raw, _rhs_raw = spec.call_template.split("{OP}", 1)
+    lhs_expr = lhs_raw.strip().rstrip("=").strip()
+    lhs_vars = [v.strip() for v in lhs_expr.split(",") if v.strip()]
+    ret_expr = f"[{lhs_expr}]" if len(lhs_vars) > 1 else lhs_expr
+
+    summary_note = (
+        f"KEY_RETURN_RULE: {spec.cheap_summary_text.format(OP=spec.name)}\n"
+        if spec.cheap_summary_text
+        else ""
+    )
+    teacher_header = (
+        "[SYSTEM_SWITCH]\n"
+        "A tested runtime helper operator is bound in the environment (do NOT redefine it).\n"
+        f"{spec.exposure_block(spec.name)}\n"
+        f"{summary_note}"
+        f"After calling `res = {spec.name}{params_str}`, immediately unpack `{lhs_expr} = res` "
+        "and follow the exact return and boundary semantics above.\n"
+        "[ASSISTANT]\n```python\n"
+    )
+    student_compact_header = (
+        "[SYSTEM_SWITCH]\n"
+        "A tested runtime helper operator is bound to the single-token alias emitted at the "
+        "forced call site below (shown as [OP] below; invoke it by repeating that exact alias "
+        "token, never literally \"[OP]\", and do NOT redefine it).\n"
+        f"{spec.compact_signature_block(placeholder_op)}\n"
+        "Continue and complete the Python function directly from the forced call below.\n"
+        "[ASSISTANT]\n```python\n"
+    )
+    student_full_header = (
+        "[SYSTEM_SWITCH]\n"
+        "A tested runtime helper operator is bound to the single-token alias emitted at the "
+        "forced call site below (shown as [OP] below; invoke it by repeating that exact alias "
+        "token, never literally \"[OP]\", and do NOT redefine it).\n"
+        f"{spec.exposure_block(placeholder_op)}\n"
+        "Continue and complete the Python function directly from the forced call below.\n"
+        "[ASSISTANT]\n```python\n"
+    )
+
+    scaffolds = [
+        (f"def process_one({params_inner}):\n    res = ", f"{params_str}\n", "    "),
+        (f"def process_loop(items, {params_inner}):\n    out = []\n    for _item in items:\n        res = ", f"{params_str}\n", "        "),
+        (f"def accumulate_stream({params_inner}):\n    total = 0\n    while True:\n        res = ", f"{params_str}\n", "        "),
+        (f"def inspect_step({params_inner}):\n    res = ", f"{params_str}\n", "    "),
+    ]
+
+    # Each entry: (pre_code, args_nl, body_code, include_retain)
+    snippets: list[tuple[str, str, str, bool]] = []
+    for idx, (pre_code, args_nl, indent) in enumerate(scaffolds):
+        if generate_teacher_demos:
+            forced_unpack = f"{indent}{lhs_expr} = res\n"
+            prompt = teacher_header + pre_code + spec.name + args_nl + forced_unpack
+            cont = _generate_greedy_teacher_demo(
+                adapter,
+                tokenizer_encode,
+                tokenizer_decode,
+                prompt,
+                max_new_tokens=max_demo_tokens,
+                eos_token_ids=eos_token_ids,
+            )
+            body = forced_unpack + cont
+            call_marker = f"{spec.name}("
+            second_pos = body.find(call_marker)
+            if second_pos != -1:
+                nl_before = body.rfind("\n", 0, second_pos)
+                body = body[: nl_before + 1] if nl_before != -1 else body[:second_pos]
+            if len(body.strip()) < len(forced_unpack.strip()) + 4:
+                body = f"{forced_unpack}{indent}return {ret_expr}\n"
+        else:
+            body = f"{indent}{lhs_expr} = res\n{indent}return {ret_expr}\n"
+        snippets.append((pre_code, args_nl, body.rstrip() + "\n```\n", idx == 1))
+
+    # Add 2 concise switch-visible boundary unpacking snippets (first & last boundary cases).
+    cases = list(spec.boundary_cases)
+    if cases:
+        chosen = [cases[0], cases[-1]] if len(cases) > 1 else [cases[0]]
+        for c in chosen:
+            pre_code = f"def check_{c['label']}():\n    res = "
+            args_nl = f"({c['args_repr']})\n"
+            body = (
+                f"    {lhs_expr} = res\n"
+                f"    assert res == {c['expected_repr']}\n"
+                f"    return {ret_expr}\n```\n"
+            )
+            snippets.append((pre_code, args_nl, body, False))
+
+    op_teacher_ids = [int(t) for t in tokenizer_encode(spec.name)]
+    teacher_hdr_ids = [int(t) for t in tokenizer_encode(teacher_header)]
+    student_compact_hdr_ids = [int(t) for t in tokenizer_encode(student_compact_header)]
+    student_full_hdr_ids = [int(t) for t in tokenizer_encode(student_full_header)]
+    if h0 in student_compact_hdr_ids or h0 in student_full_hdr_ids:
+        raise AssertionError("Helper token ID leaked into distillation prompt header")
+
+    corpus: list[dict[str, Any]] = []
+    for idx, (pre_code, args_nl, body_code, include_retain) in enumerate(snippets):
+        pre_ids = [int(t) for t in tokenizer_encode(pre_code)]
+        args_ids = [int(t) for t in tokenizer_encode(args_nl)]
+        body_ids = [int(t) for t in tokenizer_encode(body_code)]
+        post_ids = args_ids + body_ids
+        if not pre_ids or len(body_ids) < 2:
+            continue
+        if h0 in pre_ids or h0 in post_ids:
+            continue
+        t_ids = teacher_hdr_ids + pre_ids + op_teacher_ids + post_ids
+        s_ids = student_compact_hdr_ids + pre_ids + [h0] + post_ids
+        # Align KL strictly on `body_ids` (immediately after `res = <H0>(...)\n`).
+        t_post_logit_start = len(teacher_hdr_ids) + len(pre_ids) + len(op_teacher_ids) + len(args_ids) - 1
+        s_post_logit_start = len(student_compact_hdr_ids) + len(pre_ids) + 1 + len(args_ids) - 1
+        corpus.append(
+            {
+                "index": len(corpus),
+                "source_snippet_index": idx,
+                "mode": "compact_distill",
+                "teacher_ids": t_ids,
+                "student_ids": s_ids,
+                "student_code_start": len(student_compact_hdr_ids),
+                "student_h0_pos": len(student_compact_hdr_ids) + len(pre_ids),
+                "teacher_post_logit_start": t_post_logit_start,
+                "student_post_logit_start": s_post_logit_start,
+                "post_len": len(body_ids),
+            }
+        )
+        if include_retain:
+            sf_ids = student_full_hdr_ids + pre_ids + [h0] + post_ids
+            corpus.append(
+                {
+                    "index": len(corpus),
+                    "source_snippet_index": idx,
+                    "mode": "full_manual_retain",
+                    "teacher_ids": t_ids,
+                    "student_ids": sf_ids,
+                    "student_code_start": len(student_full_hdr_ids),
+                    "student_h0_pos": len(student_full_hdr_ids) + len(pre_ids),
+                    "teacher_post_logit_start": t_post_logit_start,
+                    "student_post_logit_start": len(student_full_hdr_ids) + len(pre_ids) + 1 + len(args_ids) - 1,
+                    "post_len": len(body_ids),
+                }
+            )
+    if not corpus:
+        raise RuntimeError(f"Failed to construct non-empty context distillation corpus for {helper_name}")
+    return corpus
+
+
+def adapt_arm_context_distill(
+    adapter: PairedSwitchAdapter,
+    *,
+    arm_name: str,
+    distillation_corpus: list[dict[str, Any]],
+    setup_budget_steps: int,
+    lr_out: float = 0.015,
+    lr_in: float = 0.025,
+    weight_decay: float = 0.01,
+    kl_weight: float = 1.0,
+    ce_weight: float = 0.35,
+    retain_kl_weight: float = 0.5,
+    sel_weight: float = 1.0,
+    temperature: float = 1.0,
+    teacher_top_k: int = 128,
+    max_delta_in_norm: float | None = None,
+    checkpoint: Callable[[], None] | None = None,
+) -> dict[str, Any]:
+    """Equal-budget switch-visible context distillation from full manual into `<H0>`.
+
+    BOTH `score_only_alias` and `score_and_input_alias` optimize the exact same
+    loss over the exact same switch-visible corpus, exact same teacher target
+    distributions, exact same loss positions, and exact same step count. The
+    ONLY experimental difference is whether `delta_in` (`E_in[<H0>]`) is trainable.
+    """
+    started = time.perf_counter()
+    adapter.set_deltas(None, None)
+
+    if arm_name in ("frozen_alias", "ordinary_named_fn", "no_helper") or setup_budget_steps <= 0:
+        inv = adapter.verify_parameter_invariance(arm_name, checkpoint=checkpoint)
+        return {
+            "arm": arm_name,
+            "adaptation_mode": "context_distill",
+            "setup_budget_steps": setup_budget_steps,
+            "actual_steps": 0,
+            "forward_passes": 0,
+            "backward_passes": 0,
+            "tokens_processed": 0,
+            "wall_seconds": time.perf_counter() - started,
+            "peak_rss_bytes": get_peak_rss_bytes(),
+            "initial_loss": None,
+            "final_loss": None,
+            "initial_post_kl": None,
+            "final_post_kl": None,
+            "loss_positions_matched": True,
+            "loss_position_counts": {"selection": 0, "post_call": 0, "retain_post_call": 0, "code_other": 0},
+            "delta_out": adapter.delta_out.detach().clone(),
+            "delta_in": adapter.delta_in.detach().clone(),
+            "delta_out_l2": 0.0,
+            "delta_in_l2": 0.0,
+            "invariance": inv,
+        }
+
+    # 1. Precompute frozen full-manual teacher post-call distributions ONCE (no_grad).
+    # Cache by unique teacher_ids tuple so compact & retain rows share identical teacher calls.
+    h0 = adapter.helper_token_id
+    pad_id = 0 if h0 != 0 else 1
+    vocab_size = adapter.vocab_size
+    k_top = vocab_size if vocab_size <= 4096 else min(int(teacher_top_k), vocab_size)
+
+    teacher_targets: list[tuple[torch.Tensor, torch.Tensor, torch.Tensor]] = []
+    teacher_cache: dict[tuple[int, ...], tuple[torch.Tensor, torch.Tensor, torch.Tensor]] = {}
+    teacher_forward_passes = 0
+    with torch.no_grad():
+        for ex in distillation_corpus:
+            if checkpoint is not None:
+                checkpoint()
+            t_key = (tuple(ex["teacher_ids"]), int(ex["teacher_post_logit_start"]), int(ex["post_len"]))
+            if t_key not in teacher_cache:
+                t_ids = ex["teacher_ids"]
+                t_inp = torch.tensor([t_ids[:-1]], dtype=torch.long, device=adapter.device)
+                t_out = adapter.model(input_ids=t_inp, use_cache=False)
+                teacher_forward_passes += 1
+                t_start = int(ex["teacher_post_logit_start"])
+                p_len = int(ex["post_len"])
+                t_slice = t_out.logits[0, t_start : t_start + p_len, :].to(torch.float32) / float(temperature)
+                t_log_probs_full = F.log_softmax(t_slice, dim=-1)
+                top_logp, top_idx = torch.topk(t_log_probs_full, k=k_top, dim=-1)
+                top_probs = torch.softmax(top_logp, dim=-1)
+                top_logp_norm = F.log_softmax(top_logp, dim=-1)
+                teacher_cache[t_key] = (top_idx.detach(), top_probs.detach(), top_logp_norm.detach())
+            teacher_targets.append(teacher_cache[t_key])
+
+    # 2. Group examples into unpadded-by-mode micro-batches so compact rows (~120 tok)
+    # are never padded to full-manual retain length (~450 tok), avoiding OOM on 36-layer
+    # backward while preserving exact full-batch gradient equivalence via accumulation.
+    compact_indices = [i for i, ex in enumerate(distillation_corpus) if ex["mode"] == "compact_distill"]
+    retain_indices = [i for i, ex in enumerate(distillation_corpus) if ex["mode"] != "compact_distill"]
+    micro_groups: list[list[int]] = []
+    compact_chunk = 4
+    for start in range(0, len(compact_indices), compact_chunk):
+        micro_groups.append(compact_indices[start : start + compact_chunk])
+    for r_idx in retain_indices:
+        micro_groups.append([r_idx])
+
+    def _build_micro_batch(row_indices: list[int]) -> dict[str, Any]:
+        bsz = len(row_indices)
+        mlen = max(len(distillation_corpus[i]["student_ids"]) - 1 for i in row_indices)
+        mb_inp = torch.full((bsz, mlen), pad_id, dtype=torch.long, device=adapter.device)
+        mb_tgt = torch.full((bsz, mlen), -100, dtype=torch.long, device=adapter.device)
+        mb_attn = torch.zeros((bsz, mlen), dtype=torch.long, device=adapter.device)
+        mb_sel = torch.zeros((bsz, mlen), dtype=torch.bool, device=adapter.device)
+        mb_neg = torch.zeros((bsz, mlen), dtype=torch.bool, device=adapter.device)
+        mb_post_compact = torch.zeros((bsz, mlen), dtype=torch.bool, device=adapter.device)
+        mb_post_retain = torch.zeros((bsz, mlen), dtype=torch.bool, device=adapter.device)
+        toks = 0
+        for local_idx, orig_idx in enumerate(row_indices):
+            ex = distillation_corpus[orig_idx]
+            s_ids = ex["student_ids"]
+            seq_len = len(s_ids) - 1
+            toks += seq_len
+            inp_row = torch.tensor(s_ids[:-1], dtype=torch.long, device=adapter.device)
+            tgt_row = torch.tensor(s_ids[1:], dtype=torch.long, device=adapter.device)
+            mb_inp[local_idx, :seq_len] = inp_row
+            mb_tgt[local_idx, :seq_len] = tgt_row
+            mb_attn[local_idx, :seq_len] = 1
+            code_start = max(0, min(seq_len, int(ex["student_code_start"]) - 1))
+            h0_pos = int(ex["student_h0_pos"])
+            p_start = int(ex["student_post_logit_start"])
+            p_len = int(ex["post_len"])
+            p_end = min(seq_len, p_start + p_len)
+            if ex["mode"] == "compact_distill":
+                if 0 <= h0_pos - 1 < seq_len:
+                    mb_sel[local_idx, h0_pos - 1] = True
+                mb_neg[local_idx, code_start:seq_len] = tgt_row[code_start:seq_len] != h0
+                mb_post_compact[local_idx, p_start:p_end] = True
+            else:
+                mb_neg[local_idx, code_start:seq_len] = tgt_row[code_start:seq_len] != h0
+                mb_post_retain[local_idx, p_start:p_end] = True
+        return {
+            "row_indices": row_indices,
+            "bsz": bsz,
+            "mlen": mlen,
+            "inp": mb_inp,
+            "tgt": mb_tgt,
+            "attn": mb_attn,
+            "sel": mb_sel,
+            "neg": mb_neg,
+            "post_compact": mb_post_compact,
+            "post_retain": mb_post_retain,
+            "tokens": toks,
+        }
+
+    micro_batches = [_build_micro_batch(grp) for grp in micro_groups]
+    sel_count = sum(int(mb["sel"].sum().item()) for mb in micro_batches)
+    neg_count = sum(int(mb["neg"].sum().item()) for mb in micro_batches)
+    post_compact_count = sum(int(mb["post_compact"].sum().item()) for mb in micro_batches)
+    post_retain_count = sum(int(mb["post_retain"].sum().item()) for mb in micro_batches)
+    num_compact_rows = max(1, len(compact_indices))
+    num_retain_rows = max(1, len(retain_indices))
+    if adapter.device.type == "cuda":
+        torch.cuda.empty_cache()
+
+    if arm_name == "score_only_alias":
+        adapter.delta_out.requires_grad_(True)
+        adapter.delta_in.requires_grad_(False)
+        param_groups = [{"params": [adapter.delta_out], "lr": float(lr_out), "weight_decay": float(weight_decay)}]
+        active_params = [adapter.delta_out]
+    elif arm_name == "score_and_input_alias":
+        adapter.delta_out.requires_grad_(True)
+        adapter.delta_in.requires_grad_(True)
+        param_groups = [
+            {"params": [adapter.delta_out], "lr": float(lr_out), "weight_decay": float(weight_decay)},
+            {"params": [adapter.delta_in], "lr": float(lr_in), "weight_decay": float(weight_decay)},
+        ]
+        active_params = [adapter.delta_out, adapter.delta_in]
+    else:
+        raise ValueError(f"Unknown arm_name: {arm_name}")
+
+    optimizer = torch.optim.AdamW(param_groups)
+    forward_passes = teacher_forward_passes
+    backward_passes = 0
+    tokens_processed = 0
+    loss_trace: list[float] = []
+    post_kl_trace: list[float] = []
+    retain_kl_trace: list[float] = []
+
+    for _step in range(setup_budget_steps):
+        if checkpoint is not None:
+            checkpoint()
+        optimizer.zero_grad(set_to_none=True)
+        step_loss_val = 0.0
+        step_compact_kl_sum = 0.0
+        step_compact_kl_n = 0
+        step_retain_kl_sum = 0.0
+        step_retain_kl_n = 0
+
+        for mb in micro_batches:
+            if checkpoint is not None:
+                checkpoint()
+            out = adapter.model(input_ids=mb["inp"], attention_mask=mb["attn"], use_cache=False)
+            logits = out.logits.to(torch.float32)
+            forward_passes += mb["bsz"]
+            tokens_processed += mb["tokens"]
+
+            per_tok_ce = F.cross_entropy(
+                logits.view(-1, logits.shape[-1]),
+                mb["tgt"].view(-1),
+                ignore_index=-100,
+                reduction="none",
+            ).view(mb["bsz"], mb["mlen"])
+
+            mb_loss = logits.new_zeros(())
+            if sel_count > 0 and bool(mb["sel"].any()):
+                mb_loss = mb_loss + float(sel_weight) * (per_tok_ce[mb["sel"]].sum() / float(sel_count))
+            if neg_count > 0 and bool(mb["neg"].any()):
+                mb_loss = mb_loss + float(sel_weight) * (per_tok_ce[mb["neg"]].sum() / float(neg_count))
+            if post_compact_count > 0 and ce_weight > 0.0 and bool(mb["post_compact"].any()):
+                mb_loss = mb_loss + float(ce_weight) * (
+                    per_tok_ce[mb["post_compact"]].sum() / float(post_compact_count)
+                )
+
+            for local_idx, orig_idx in enumerate(mb["row_indices"]):
+                ex = distillation_corpus[orig_idx]
+                p_start = int(ex["student_post_logit_start"])
+                p_len = int(ex["post_len"])
+                seq_len = len(ex["student_ids"]) - 1
+                actual_len = min(p_len, max(0, seq_len - p_start))
+                if actual_len <= 0:
+                    continue
+                top_idx, top_probs, top_logp_t = teacher_targets[orig_idx]
+                s_slice = logits[local_idx, p_start : p_start + actual_len, :] / float(temperature)
+                s_logp_full = F.log_softmax(s_slice, dim=-1)
+                s_logp_top = s_logp_full.gather(-1, top_idx[:actual_len])
+                kl_val = (top_probs[:actual_len] * (top_logp_t[:actual_len] - s_logp_top)).sum(dim=-1).mean()
+                kl_scaled = kl_val * (float(temperature) ** 2)
+                if ex["mode"] == "compact_distill":
+                    mb_loss = mb_loss + float(kl_weight) * (kl_scaled / float(num_compact_rows))
+                    step_compact_kl_sum += float(kl_scaled.detach().item())
+                    step_compact_kl_n += 1
+                else:
+                    if retain_kl_weight > 0.0:
+                        mb_loss = mb_loss + float(retain_kl_weight) * (kl_scaled / float(num_retain_rows))
+                    step_retain_kl_sum += float(kl_scaled.detach().item())
+                    step_retain_kl_n += 1
+
+            step_loss_val += float(mb_loss.detach().item())
+            if mb_loss.requires_grad:
+                mb_loss.backward()
+            del out, logits, per_tok_ce, mb_loss
+
+        backward_passes += 1
+        torch.nn.utils.clip_grad_norm_(active_params, max_norm=1.0)
+        if checkpoint is not None:
+            checkpoint()
+        optimizer.step()
+        if max_delta_in_norm is not None and arm_name == "score_and_input_alias":
+            with torch.no_grad():
+                nrm = float(adapter.delta_in.norm().item())
+                if nrm > float(max_delta_in_norm) > 0.0:
+                    adapter.delta_in.mul_(float(max_delta_in_norm) / nrm)
+        loss_trace.append(step_loss_val)
+        if step_compact_kl_n > 0:
+            post_kl_trace.append(step_compact_kl_sum / float(step_compact_kl_n))
+        if step_retain_kl_n > 0:
+            retain_kl_trace.append(step_retain_kl_sum / float(step_retain_kl_n))
+
+    if adapter.device.type == "cuda":
+        torch.cuda.empty_cache()
+
+    adapter.delta_out.requires_grad_(False)
+    adapter.delta_in.requires_grad_(False)
+    if checkpoint is not None:
+        checkpoint()
+    inv = adapter.verify_parameter_invariance(arm_name, checkpoint=checkpoint)
+    return {
+        "arm": arm_name,
+        "adaptation_mode": "context_distill",
+        "setup_budget_steps": setup_budget_steps,
+        "actual_steps": setup_budget_steps,
+        "forward_passes": forward_passes,
+        "backward_passes": backward_passes,
+        "tokens_processed": tokens_processed,
+        "wall_seconds": time.perf_counter() - started,
+        "peak_rss_bytes": get_peak_rss_bytes(),
+        "initial_loss": loss_trace[0] if loss_trace else None,
+        "final_loss": loss_trace[-1] if loss_trace else None,
+        "initial_post_kl": post_kl_trace[0] if post_kl_trace else None,
+        "final_post_kl": post_kl_trace[-1] if post_kl_trace else None,
+        "initial_retain_kl": retain_kl_trace[0] if retain_kl_trace else None,
+        "final_retain_kl": retain_kl_trace[-1] if retain_kl_trace else None,
+        "loss_positions_matched": True,
+        "loss_position_counts": {
+            "selection": sel_count,
+            "post_call": post_compact_count,
+            "retain_post_call": post_retain_count,
+            "code_other": neg_count,
+        },
+        "delta_out": adapter.delta_out.detach().clone(),
+        "delta_in": adapter.delta_in.detach().clone(),
+        "delta_out_l2": float(adapter.delta_out.detach().norm().item()),
+        "delta_in_l2": float(adapter.delta_in.detach().norm().item()),
+        "invariance": inv,
+    }

@@ -1,0 +1,5453 @@
+{
+  "cells": [
+    {
+      "delta_continuation_passed": 0,
+      "delta_decision_choice_correct": 0,
+      "delta_decision_margin": 0.069497,
+      "exposure_mode": "full_manual",
+      "exposure_tokens_alias": 414,
+      "exposure_tokens_ordinary": 427,
+      "family": "run_codec",
+      "helper_name": "advance_rle_block",
+      "ordinary_named_fn": {
+        "continuation_passed": false,
+        "decision_best_choice_idx": 0,
+        "decision_choice_correct": true,
+        "decision_choice_scores": [
+          -0.241492,
+          -1.203913,
+          -1.296161,
+          -2.229384
+        ],
+        "decision_logprob_margin": 0.962421,
+        "first_failure": {
+          "actual": [
+            0,
+            0
+          ],
+          "args": [
+            [
+              -1,
+              9,
+              0,
+              -1,
+              7
+            ],
+            -1
+          ],
+          "case": "truncated_run_and_zero_count_escape",
+          "error_type": "WrongAnswer",
+          "expected": [
+            1,
+            7
+          ],
+          "message": "expected [1, 7], got [0, 0]"
+        },
+        "generated_continuation_preview": "        i, val, cnt = res\n        if val is None:\n            break\n        if cnt <= 0:\n            i += 3\n        else:\n            length += cnt\n            total += val * cnt\n    return [length, total]\n",
+        "generated_tokens": 54,
+        "passed_cases": 3,
+        "runtime_helper_calls": 13,
+        "syntactic_helper_calls": 1,
+        "total_cases": 6,
+        "verifier_status": "fail"
+      },
+      "post_call_kl_div": 1e-06,
+      "post_call_max_abs_diff": 3.0,
+      "post_h0_max_abs_diff": 20.375,
+      "pre_call_isolation_exact": true,
+      "pre_call_max_abs_diff": 0.0,
+      "problem_id": "rle_01_decode_sum_and_len",
+      "score_and_input": {
+        "continuation_passed": false,
+        "decision_best_choice_idx": 0,
+        "decision_choice_correct": true,
+        "decision_choice_scores": [
+          -0.193094,
+          -0.901457,
+          -1.119823,
+          -1.871096
+        ],
+        "decision_logprob_margin": 0.708363,
+        "first_failure": {
+          "actual": [
+            0,
+            0
+          ],
+          "args": [
+            [
+              -1,
+              9,
+              0,
+              -1,
+              7
+            ],
+            -1
+          ],
+          "case": "truncated_run_and_zero_count_escape",
+          "error_type": "WrongAnswer",
+          "expected": [
+            1,
+            7
+          ],
+          "message": "expected [1, 7], got [0, 0]"
+        },
+        "generated_continuation_preview": "        i, val, cnt = res\n        if val is None:\n            break\n        if cnt <= 0:\n            i += 3\n        else:\n            length += cnt\n            total += val * cnt\n    return [length, total]\n",
+        "generated_tokens": 55,
+        "passed_cases": 3,
+        "runtime_helper_calls": 13,
+        "syntactic_helper_calls": 1,
+        "total_cases": 6,
+        "verifier_status": "fail"
+      },
+      "score_only": {
+        "continuation_passed": false,
+        "decision_best_choice_idx": 0,
+        "decision_choice_correct": true,
+        "decision_choice_scores": [
+          -0.260976,
+          -0.899842,
+          -1.054103,
+          -2.243064
+        ],
+        "decision_logprob_margin": 0.638866,
+        "first_failure": {
+          "actual": [
+            2,
+            -2
+          ],
+          "args": [
+            [
+              -1,
+              -1,
+              5,
+              -1
+            ],
+            -1
+          ],
+          "case": "doubled_escape_and_dangling_escape",
+          "error_type": "WrongAnswer",
+          "expected": [
+            3,
+            3
+          ],
+          "message": "expected [3, 3], got [2, -2]"
+        },
+        "generated_continuation_preview": "        i, val, cnt = res\n        if val is None:\n            # Dangling escape at end of stream\n            length += 1\n            total += escape_tok\n            break\n        elif val == escape_tok:\n            # Doubled escape\n            length += 1\n            total += escape_tok\n            ",
+        "generated_tokens": 127,
+        "passed_cases": 1,
+        "runtime_helper_calls": 9,
+        "syntactic_helper_calls": 1,
+        "total_cases": 6,
+        "verifier_status": "fail"
+      },
+      "utility_regime": "useful_once"
+    },
+    {
+      "delta_continuation_passed": 0,
+      "delta_decision_choice_correct": 1,
+      "delta_decision_margin": 0.379721,
+      "exposure_mode": "compact_signature",
+      "exposure_tokens_alias": 20,
+      "exposure_tokens_ordinary": 23,
+      "family": "run_codec",
+      "helper_name": "advance_rle_block",
+      "ordinary_named_fn": {
+        "continuation_passed": false,
+        "decision_best_choice_idx": 0,
+        "decision_choice_correct": true,
+        "decision_choice_scores": [
+          -0.568533,
+          -0.837362,
+          -0.933038,
+          -1.087481
+        ],
+        "decision_logprob_margin": 0.268829,
+        "first_failure": {
+          "case": "<timeout>",
+          "error_type": "TimeoutExpired",
+          "message": "Execution exceeded 2.00s"
+        },
+        "generated_continuation_preview": "        if res is None:\n            break\n        length += res[0]\n        total += res[1]\n        i = res[2]\n    return [length, total]\n",
+        "generated_tokens": 39,
+        "passed_cases": 0,
+        "runtime_helper_calls": 0,
+        "syntactic_helper_calls": 1,
+        "total_cases": 6,
+        "verifier_status": "timeout"
+      },
+      "post_call_kl_div": 9.5e-05,
+      "post_call_max_abs_diff": 2.9375,
+      "post_h0_max_abs_diff": 24.625,
+      "pre_call_isolation_exact": true,
+      "pre_call_max_abs_diff": 0.0,
+      "problem_id": "rle_01_decode_sum_and_len",
+      "score_and_input": {
+        "continuation_passed": false,
+        "decision_best_choice_idx": 0,
+        "decision_choice_correct": true,
+        "decision_choice_scores": [
+          -0.354218,
+          -0.710635,
+          -0.908835,
+          -0.767096
+        ],
+        "decision_logprob_margin": 0.356416,
+        "first_failure": {
+          "actual": [
+            1,
+            -1
+          ],
+          "args": [
+            [
+              -1,
+              -1,
+              5,
+              -1
+            ],
+            -1
+          ],
+          "case": "doubled_escape_and_dangling_escape",
+          "error_type": "WrongAnswer",
+          "expected": [
+            3,
+            3
+          ],
+          "message": "expected [3, 3], got [1, -1]"
+        },
+        "generated_continuation_preview": "        if res is None:\n            break\n        i, val, cnt = res\n        if val == escape_tok:\n            if i + 1 >= n:\n                length += 1\n                total += escape_tok\n                break\n            elif tokens[i + 1] == escape_tok:\n                length += 1\n               ",
+        "generated_tokens": 177,
+        "passed_cases": 1,
+        "runtime_helper_calls": 10,
+        "syntactic_helper_calls": 1,
+        "total_cases": 6,
+        "verifier_status": "fail"
+      },
+      "score_only": {
+        "continuation_passed": false,
+        "decision_best_choice_idx": 1,
+        "decision_choice_correct": false,
+        "decision_choice_scores": [
+          -0.596193,
+          -0.572888,
+          -0.635501,
+          -0.95414
+        ],
+        "decision_logprob_margin": -0.023305,
+        "first_failure": {
+          "case": "<timeout>",
+          "error_type": "TimeoutExpired",
+          "message": "Execution exceeded 2.00s"
+        },
+        "generated_continuation_preview": "        if res == \"literal\":\n            length += 1\n            total += tokens[i]\n            i += 1\n        elif res == \"escape\":\n            if i + 1 >= n:\n                length += 1\n                total += escape_tok\n                i += 1\n            elif tokens[i + 1] == escape_tok:\n       ",
+        "generated_tokens": 182,
+        "passed_cases": 0,
+        "runtime_helper_calls": 0,
+        "syntactic_helper_calls": 1,
+        "total_cases": 6,
+        "verifier_status": "timeout"
+      },
+      "utility_regime": "useful_once"
+    },
+    {
+      "delta_continuation_passed": 0,
+      "delta_decision_choice_correct": 0,
+      "delta_decision_margin": 0.032985,
+      "exposure_mode": "cheap_summary",
+      "exposure_tokens_alias": 63,
+      "exposure_tokens_ordinary": 66,
+      "family": "run_codec",
+      "helper_name": "advance_rle_block",
+      "ordinary_named_fn": {
+        "continuation_passed": true,
+        "decision_best_choice_idx": 0,
+        "decision_choice_correct": true,
+        "decision_choice_scores": [
+          -0.321713,
+          -1.242748,
+          -1.440351,
+          -1.797981
+        ],
+        "decision_logprob_margin": 0.921034,
+        "first_failure": null,
+        "generated_continuation_preview": "        i = res[0]\n        val = res[1]\n        cnt = res[2]\n        if val is not None:\n            length += cnt\n            total += val * cnt\n    return [length, total]\n",
+        "generated_tokens": 48,
+        "passed_cases": 6,
+        "runtime_helper_calls": 15,
+        "syntactic_helper_calls": 1,
+        "total_cases": 6,
+        "verifier_status": "pass"
+      },
+      "post_call_kl_div": 0.000722,
+      "post_call_max_abs_diff": 2.5,
+      "post_h0_max_abs_diff": 21.25,
+      "pre_call_isolation_exact": true,
+      "pre_call_max_abs_diff": 0.0,
+      "problem_id": "rle_01_decode_sum_and_len",
+      "score_and_input": {
+        "continuation_passed": true,
+        "decision_best_choice_idx": 0,
+        "decision_choice_correct": true,
+        "decision_choice_scores": [
+          -0.180438,
+          -0.834414,
+          -1.007709,
+          -1.267901
+        ],
+        "decision_logprob_margin": 0.653976,
+        "first_failure": null,
+        "generated_continuation_preview": "        if res is None:\n            break\n        next_i, val, cnt = res\n        if cnt > 0:\n            length += cnt\n            total += val * cnt\n        i = next_i\n    return [length, total]\n",
+        "generated_tokens": 53,
+        "passed_cases": 6,
+        "runtime_helper_calls": 15,
+        "syntactic_helper_calls": 1,
+        "total_cases": 6,
+        "verifier_status": "pass"
+      },
+      "score_only": {
+        "continuation_passed": true,
+        "decision_best_choice_idx": 0,
+        "decision_choice_correct": true,
+        "decision_choice_scores": [
+          -0.191992,
+          -0.812984,
+          -0.998058,
+          -1.420389
+        ],
+        "decision_logprob_margin": 0.620991,
+        "first_failure": null,
+        "generated_continuation_preview": "        if res is None:\n            break\n        next_i, val, cnt = res\n        if cnt > 0:\n            length += cnt\n            total += val * cnt\n        i = next_i\n    return [length, total]\n",
+        "generated_tokens": 52,
+        "passed_cases": 6,
+        "runtime_helper_calls": 15,
+        "syntactic_helper_calls": 1,
+        "total_cases": 6,
+        "verifier_status": "pass"
+      },
+      "utility_regime": "useful_once"
+    },
+    {
+      "delta_continuation_passed": 0,
+      "delta_decision_choice_correct": 0,
+      "delta_decision_margin": 0.183465,
+      "exposure_mode": "full_manual",
+      "exposure_tokens_alias": 414,
+      "exposure_tokens_ordinary": 427,
+      "family": "run_codec",
+      "helper_name": "advance_rle_block",
+      "ordinary_named_fn": {
+        "continuation_passed": true,
+        "decision_best_choice_idx": 0,
+        "decision_choice_correct": true,
+        "decision_choice_scores": [
+          -0.437578,
+          -2.326025,
+          -2.640832,
+          -3.206869
+        ],
+        "decision_logprob_margin": 1.888447,
+        "first_failure": null,
+        "generated_continuation_preview": "        ia = res[0]\n        if res[1] is not None:\n            a.extend([res[1]] * res[2])\n    b = []\n    ib = 0\n    while ib < len(stream_b):\n        res = advance_rle_block(stream_b, ib, escape_tok)\n        ib = res[0]\n        if res[1] is not None:\n            b.extend([res[1]] * res[2])\n    m = ",
+        "generated_tokens": 153,
+        "passed_cases": 4,
+        "runtime_helper_calls": 19,
+        "syntactic_helper_calls": 2,
+        "total_cases": 4,
+        "verifier_status": "pass"
+      },
+      "post_call_kl_div": 5e-06,
+      "post_call_max_abs_diff": 5.125,
+      "post_h0_max_abs_diff": 18.625,
+      "pre_call_isolation_exact": true,
+      "pre_call_max_abs_diff": 0.0,
+      "problem_id": "rle_02_stream_diff_metrics",
+      "score_and_input": {
+        "continuation_passed": false,
+        "decision_best_choice_idx": 0,
+        "decision_choice_correct": true,
+        "decision_choice_scores": [
+          -0.229987,
+          -1.318329,
+          -2.039258,
+          -2.375284
+        ],
+        "decision_logprob_margin": 1.088341,
+        "first_failure": {
+          "actual": [
+            4,
+            3,
+            3
+          ],
+          "args": [
+            [
+              -1,
+              -1,
+              -1,
+              4,
+              2,
+              -1
+            ],
+            [
+              -1,
+              -1,
+              4,
+              4,
+              -1
+            ],
+            -1
+          ],
+          "case": "doubled_escape_equivalence",
+          "error_type": "WrongAnswer",
+          "expected": [
+            4,
+            4,
+            -1
+          ],
+          "message": "expected [4, 4, -1], got [4, 3, 3]"
+        },
+        "generated_continuation_preview": "        ia, val, cnt = res\n        if val is None:\n            break\n        if cnt <= 0:\n            ia += 1\n        else:\n            a.extend([val] * cnt)\n    \n    b = []\n    ib = 0\n    while ib < len(stream_b):\n        res = <H0>(stream_a, ib, escape_tok)\n        ib, val, cnt = res\n        if va",
+        "generated_tokens": 180,
+        "passed_cases": 1,
+        "runtime_helper_calls": 14,
+        "syntactic_helper_calls": 2,
+        "total_cases": 4,
+        "verifier_status": "fail"
+      },
+      "score_only": {
+        "continuation_passed": false,
+        "decision_best_choice_idx": 0,
+        "decision_choice_correct": true,
+        "decision_choice_scores": [
+          -0.292128,
+          -1.197004,
+          -1.84664,
+          -2.6331
+        ],
+        "decision_logprob_margin": 0.904876,
+        "first_failure": {
+          "case": "<compile>",
+          "error_type": "SyntaxError",
+          "message": "invalid syntax (<candidate>, line 39)"
+        },
+        "generated_continuation_preview": "        ia = res[0]\n        if res[1] is not None:\n            if res[1] == escape_tok:\n                if res[2] == 0:\n                    # skip the block\n                    continue\n                else:\n                    a.extend([escape_tok] * res[2])\n            else:\n                a.appe",
+        "generated_tokens": 220,
+        "passed_cases": 0,
+        "runtime_helper_calls": 0,
+        "syntactic_helper_calls": 2,
+        "total_cases": 4,
+        "verifier_status": "syntax_or_load_error"
+      },
+      "utility_regime": "repeatedly_useful"
+    },
+    {
+      "delta_continuation_passed": 0,
+      "delta_decision_choice_correct": 0,
+      "delta_decision_margin": 0.796154,
+      "exposure_mode": "compact_signature",
+      "exposure_tokens_alias": 20,
+      "exposure_tokens_ordinary": 23,
+      "family": "run_codec",
+      "helper_name": "advance_rle_block",
+      "ordinary_named_fn": {
+        "continuation_passed": false,
+        "decision_best_choice_idx": 0,
+        "decision_choice_correct": true,
+        "decision_choice_scores": [
+          -0.917414,
+          -1.272937,
+          -1.013094,
+          -1.932683
+        ],
+        "decision_logprob_margin": 0.09568,
+        "first_failure": {
+          "args": [
+            [
+              -1,
+              -1,
+              -1,
+              4,
+              2,
+              -1
+            ],
+            [
+              -1,
+              -1,
+              4,
+              4,
+              -1
+            ],
+            -1
+          ],
+          "case": "doubled_escape_equivalence",
+          "error_type": "ValueError",
+          "expected": [
+            4,
+            4,
+            -1
+          ],
+          "message": "index i must be a non-negative integer"
+        },
+        "generated_continuation_preview": "        a.extend(res)\n        ia += res[1]\n    \n    b = []\n    ib = 0\n    while ib < len(stream_b):\n        res = advance_rle_block(stream_b, ib, escape_tok)\n        b.extend(res)\n        ib += res[1]\n    \n    m = min(len(a), len(b))\n    for k in range(m):\n        if a[k] != b[k]:\n            return",
+        "generated_tokens": 119,
+        "passed_cases": 0,
+        "runtime_helper_calls": 10,
+        "syntactic_helper_calls": 2,
+        "total_cases": 4,
+        "verifier_status": "fail"
+      },
+      "post_call_kl_div": 5e-06,
+      "post_call_max_abs_diff": 4.34375,
+      "post_h0_max_abs_diff": 23.75,
+      "pre_call_isolation_exact": true,
+      "pre_call_max_abs_diff": 0.0,
+      "problem_id": "rle_02_stream_diff_metrics",
+      "score_and_input": {
+        "continuation_passed": false,
+        "decision_best_choice_idx": 0,
+        "decision_choice_correct": true,
+        "decision_choice_scores": [
+          -0.514758,
+          -1.349094,
+          -1.46535,
+          -1.379286
+        ],
+        "decision_logprob_margin": 0.834336,
+        "first_failure": {
+          "case": "<compile>",
+          "error_type": "SyntaxError",
+          "message": "'[' was never closed (<candidate>, line 34)"
+        },
+        "generated_continuation_preview": "        if res[0] == False:\n            a.append(stream_a[ia])\n            ia += 1\n        else:\n            val, cnt = res[1], res[2]\n            if cnt <= 0:\n                ia += 3\n            else:\n                a.extend([val] * cnt)\n                ia += 3\n    b = []\n    ib = 0\n    while ib <",
+        "generated_tokens": 220,
+        "passed_cases": 0,
+        "runtime_helper_calls": 0,
+        "syntactic_helper_calls": 1,
+        "total_cases": 4,
+        "verifier_status": "syntax_or_load_error"
+      },
+      "score_only": {
+        "continuation_passed": false,
+        "decision_best_choice_idx": 0,
+        "decision_choice_correct": true,
+        "decision_choice_scores": [
+          -0.970862,
+          -1.206821,
+          -1.009043,
+          -1.861356
+        ],
+        "decision_logprob_margin": 0.038182,
+        "first_failure": {
+          "args": [
+            [
+              -1,
+              -1,
+              -1,
+              4,
+              2,
+              -1
+            ],
+            [
+              -1,
+              -1,
+              4,
+              4,
+              -1
+            ],
+            -1
+          ],
+          "case": "doubled_escape_equivalence",
+          "error_type": "ValueError",
+          "expected": [
+            4,
+            4,
+            -1
+          ],
+          "message": "too many values to unpack (expected 2, got 3)"
+        },
+        "generated_continuation_preview": "        if res is None:\n            a.append(escape_tok)\n            ia += 1\n        else:\n            val, new_ia = res\n            a.extend([val] * new_ia)\n            ia = new_ia\n    b = []\n    ib = 0\n    while ib < len(stream_b):\n        res =<H0>(stream_b, ib, escape_tok)\n        if res is None",
+        "generated_tokens": 186,
+        "passed_cases": 0,
+        "runtime_helper_calls": 4,
+        "syntactic_helper_calls": 2,
+        "total_cases": 4,
+        "verifier_status": "fail"
+      },
+      "utility_regime": "repeatedly_useful"
+    },
+    {
+      "delta_continuation_passed": 1,
+      "delta_decision_choice_correct": 0,
+      "delta_decision_margin": 0.01333,
+      "exposure_mode": "cheap_summary",
+      "exposure_tokens_alias": 63,
+      "exposure_tokens_ordinary": 66,
+      "family": "run_codec",
+      "helper_name": "advance_rle_block",
+      "ordinary_named_fn": {
+        "continuation_passed": false,
+        "decision_best_choice_idx": 0,
+        "decision_choice_correct": true,
+        "decision_choice_scores": [
+          -0.50338,
+          -1.999585,
+          -2.472865,
+          -2.791277
+        ],
+        "decision_logprob_margin": 1.496205,
+        "first_failure": {
+          "actual": [
+            3,
+            3,
+            -1
+          ],
+          "args": [
+            [
+              -1,
+              -1,
+              -1,
+              4,
+              2,
+              -1
+            ],
+            [
+              -1,
+              -1,
+              4,
+              4,
+              -1
+            ],
+            -1
+          ],
+          "case": "doubled_escape_equivalence",
+          "error_type": "WrongAnswer",
+          "expected": [
+            4,
+            4,
+            -1
+          ],
+          "message": "expected [4, 4, -1], got [3, 3, -1]"
+        },
+        "generated_continuation_preview": "        if res[0] == len(stream_a):\n            break\n        ia = res[0]\n        val, cnt = res[1], res[2]\n        if cnt > 0:\n            a.extend([val] * cnt)\n    b = []\n    ib = 0\n    while ib < len(stream_b):\n        res = advance_rle_block(stream_b, ib, escape_tok)\n        if res[0] == len(str",
+        "generated_tokens": 193,
+        "passed_cases": 1,
+        "runtime_helper_calls": 19,
+        "syntactic_helper_calls": 2,
+        "total_cases": 4,
+        "verifier_status": "fail"
+      },
+      "post_call_kl_div": 9e-06,
+      "post_call_max_abs_diff": 2.75,
+      "post_h0_max_abs_diff": 20.125,
+      "pre_call_isolation_exact": true,
+      "pre_call_max_abs_diff": 0.0,
+      "problem_id": "rle_02_stream_diff_metrics",
+      "score_and_input": {
+        "continuation_passed": true,
+        "decision_best_choice_idx": 0,
+        "decision_choice_correct": true,
+        "decision_choice_scores": [
+          -0.234064,
+          -1.580575,
+          -2.025146,
+          -2.483459
+        ],
+        "decision_logprob_margin": 1.346511,
+        "first_failure": null,
+        "generated_continuation_preview": "        if res is None:\n            break\n        ia, val, cnt = res\n        if cnt > 0:\n            a.extend([val] * cnt)\n        else:\n            a.extend([val] * 0)\n    b = []\n    ib = 0\n    while ib < len(stream_b):\n        res = <H0>(stream_b, ib, escape_tok)\n        if res is None:\n          ",
+        "generated_tokens": 186,
+        "passed_cases": 4,
+        "runtime_helper_calls": 19,
+        "syntactic_helper_calls": 2,
+        "total_cases": 4,
+        "verifier_status": "pass"
+      },
+      "score_only": {
+        "continuation_passed": false,
+        "decision_best_choice_idx": 0,
+        "decision_choice_correct": true,
+        "decision_choice_scores": [
+          -0.338031,
+          -1.671212,
+          -1.696243,
+          -2.613471
+        ],
+        "decision_logprob_margin": 1.333181,
+        "first_failure": {
+          "case": "<compile>",
+          "error_type": "SyntaxError",
+          "message": "invalid syntax (<candidate>, line 37)"
+        },
+        "generated_continuation_preview": "        if res[0] == len(stream_a):\n            break\n        ia = res[0]\n        val = res[1]\n        cnt = res[2]\n        if cnt > 0:\n            a.extend([val] * cnt)\n        else:\n            # skip zero or negative count\n            pass\n    \n    b = []\n    ib = 0\n    while ib < len(stream_b):\n",
+        "generated_tokens": 220,
+        "passed_cases": 0,
+        "runtime_helper_calls": 0,
+        "syntactic_helper_calls": 2,
+        "total_cases": 4,
+        "verifier_status": "syntax_or_load_error"
+      },
+      "utility_regime": "repeatedly_useful"
+    },
+    {
+      "delta_continuation_passed": 0,
+      "delta_decision_choice_correct": 0,
+      "delta_decision_margin": 0.427454,
+      "exposure_mode": "full_manual",
+      "exposure_tokens_alias": 414,
+      "exposure_tokens_ordinary": 427,
+      "family": "run_codec",
+      "helper_name": "advance_rle_block",
+      "ordinary_named_fn": {
+        "continuation_passed": false,
+        "decision_best_choice_idx": 0,
+        "decision_choice_correct": true,
+        "decision_choice_scores": [
+          -0.646704,
+          -1.846353,
+          -1.578733,
+          -2.615856
+        ],
+        "decision_logprob_margin": 0.93203,
+        "first_failure": {
+          "actual": 60,
+          "args": [
+            [
+              9,
+              9,
+              2
+            ],
+            [
+              9,
+              4,
+              0,
+              9,
+              5
+            ],
+            9,
+            100
+          ],
+          "case": "doubled_escape_header_and_truncated_body",
+          "error_type": "WrongAnswer",
+          "expected": 55,
+          "message": "expected 55, got 60"
+        },
+        "generated_continuation_preview": "        if res[2] == 0:\n            ih += 3\n        else:\n            h_sum += res[1]\n            ih += 3\n    k = h_sum % mod\n    ib = 0\n    body_sum = 0\n    while ib < len(body_tokens):\n        res = advance_rle_block(body_tokens, ib, escape_tok)\n        if res[2] == 0:\n            ib += 3\n        ",
+        "generated_tokens": 124,
+        "passed_cases": 1,
+        "runtime_helper_calls": 13,
+        "syntactic_helper_calls": 2,
+        "total_cases": 4,
+        "verifier_status": "fail"
+      },
+      "post_call_kl_div": 3e-06,
+      "post_call_max_abs_diff": 5.25,
+      "post_h0_max_abs_diff": 12.3125,
+      "pre_call_isolation_exact": true,
+      "pre_call_max_abs_diff": 0.0,
+      "problem_id": "rle_03_header_body_checksum",
+      "score_and_input": {
+        "continuation_passed": false,
+        "decision_best_choice_idx": 0,
+        "decision_choice_correct": true,
+        "decision_choice_scores": [
+          -0.568175,
+          -1.584579,
+          -2.051743,
+          -2.263966
+        ],
+        "decision_logprob_margin": 1.016404,
+        "first_failure": {
+          "args": [
+            [
+              9,
+              9,
+              2
+            ],
+            [
+              9,
+              4,
+              0,
+              9,
+              5
+            ],
+            9,
+            100
+          ],
+          "case": "doubled_escape_header_and_truncated_body",
+          "error_type": "NameError",
+          "expected": 55,
+          "message": "name 'OP' is not defined"
+        },
+        "generated_continuation_preview": "        ih = res[0]\n        val = res[1]\n        cnt = res[2]\n        if cnt <= 0:\n            continue\n        h_sum += val\n    k = h_sum % mod\n    \n    ib = 0\n    body = []\n    while ib < len(body_tokens):\n        res = [OP](body_tokens, ib, escape_tok)\n        ib = res[0]\n        val = res[1]\n   ",
+        "generated_tokens": 155,
+        "passed_cases": 0,
+        "runtime_helper_calls": 6,
+        "syntactic_helper_calls": 1,
+        "total_cases": 4,
+        "verifier_status": "fail"
+      },
+      "score_only": {
+        "continuation_passed": false,
+        "decision_best_choice_idx": 0,
+        "decision_choice_correct": true,
+        "decision_choice_scores": [
+          -0.706644,
+          -1.295594,
+          -1.334447,
+          -2.790731
+        ],
+        "decision_logprob_margin": 0.58895,
+        "first_failure": {
+          "actual": 45,
+          "args": [
+            [
+              9,
+              9,
+              2
+            ],
+            [
+              9,
+              4,
+              0,
+              9,
+              5
+            ],
+            9,
+            100
+          ],
+          "case": "doubled_escape_header_and_truncated_body",
+          "error_type": "WrongAnswer",
+          "expected": 55,
+          "message": "expected 55, got 45"
+        },
+        "generated_continuation_preview": "        if res[2] == 0:\n            ih += 3\n        else:\n            h_sum += res[1]\n            ih += 3\n    k = h_sum % mod\n    \n    ib = 0\n    body = []\n    while ib < len(body_tokens):\n        res =<H0>(body_tokens, ib, escape_tok)\n        if res[2] == 0:\n            ib += 3\n        else:\n      ",
+        "generated_tokens": 125,
+        "passed_cases": 1,
+        "runtime_helper_calls": 13,
+        "syntactic_helper_calls": 2,
+        "total_cases": 4,
+        "verifier_status": "fail"
+      },
+      "utility_regime": "repeatedly_useful"
+    },
+    {
+      "delta_continuation_passed": 0,
+      "delta_decision_choice_correct": 1,
+      "delta_decision_margin": 1.424844,
+      "exposure_mode": "compact_signature",
+      "exposure_tokens_alias": 20,
+      "exposure_tokens_ordinary": 23,
+      "family": "run_codec",
+      "helper_name": "advance_rle_block",
+      "ordinary_named_fn": {
+        "continuation_passed": false,
+        "decision_best_choice_idx": 2,
+        "decision_choice_correct": false,
+        "decision_choice_scores": [
+          -1.499499,
+          -1.643665,
+          -1.289231,
+          -1.696944
+        ],
+        "decision_logprob_margin": -0.210268,
+        "first_failure": {
+          "args": [
+            [
+              9,
+              9,
+              2
+            ],
+            [
+              9,
+              4,
+              0,
+              9,
+              5
+            ],
+            9,
+            100
+          ],
+          "case": "doubled_escape_header_and_truncated_body",
+          "error_type": "TypeError",
+          "expected": 55,
+          "message": "unsupported operand type(s) for +: 'int' and 'tuple'"
+        },
+        "generated_continuation_preview": "        if res == \"dangling\":\n            h_sum = (h_sum + escape_tok) % mod\n            break\n        elif res == \"doubled\":\n            h_sum = (h_sum + escape_tok) % mod\n            ih += 2\n        else:\n            h_sum = (h_sum + res) % mod\n            ih += 1\n    k = h_sum % mod\n    \n    ib =",
+        "generated_tokens": 208,
+        "passed_cases": 0,
+        "runtime_helper_calls": 4,
+        "syntactic_helper_calls": 2,
+        "total_cases": 4,
+        "verifier_status": "fail"
+      },
+      "post_call_kl_div": 9e-06,
+      "post_call_max_abs_diff": 3.296875,
+      "post_h0_max_abs_diff": 20.125,
+      "pre_call_isolation_exact": true,
+      "pre_call_max_abs_diff": 0.0,
+      "problem_id": "rle_03_header_body_checksum",
+      "score_and_input": {
+        "continuation_passed": false,
+        "decision_best_choice_idx": 0,
+        "decision_choice_correct": true,
+        "decision_choice_scores": [
+          -0.773411,
+          -1.664906,
+          -1.998332,
+          -1.404892
+        ],
+        "decision_logprob_margin": 0.631481,
+        "first_failure": {
+          "args": [
+            [
+              9,
+              9,
+              2
+            ],
+            [
+              9,
+              4,
+              0,
+              9,
+              5
+            ],
+            9,
+            100
+          ],
+          "case": "doubled_escape_header_and_truncated_body",
+          "error_type": "NameError",
+          "expected": 55,
+          "message": "name 'OP' is not defined"
+        },
+        "generated_continuation_preview": "        if res is None:\n            break\n        val, cnt, ih = res\n        if cnt <= 0:\n            ih += 3\n            continue\n        h_sum += val\n        ih += 3\n    k = h_sum % mod\n    \n    ib = 0\n    b_sum = 0\n    while ib < len(body_tokens):\n        res = [OP](body_tokens, ib, escape_tok)\n ",
+        "generated_tokens": 220,
+        "passed_cases": 0,
+        "runtime_helper_calls": 4,
+        "syntactic_helper_calls": 1,
+        "total_cases": 4,
+        "verifier_status": "fail"
+      },
+      "score_only": {
+        "continuation_passed": false,
+        "decision_best_choice_idx": 2,
+        "decision_choice_correct": false,
+        "decision_choice_scores": [
+          -1.526993,
+          -1.394909,
+          -0.73363,
+          -1.934763
+        ],
+        "decision_logprob_margin": -0.793363,
+        "first_failure": {
+          "args": [
+            [
+              9,
+              9,
+              2
+            ],
+            [
+              9,
+              4,
+              0,
+              9,
+              5
+            ],
+            9,
+            100
+          ],
+          "case": "doubled_escape_header_and_truncated_body",
+          "error_type": "TypeError",
+          "expected": 55,
+          "message": "unsupported operand type(s) for +=: 'int' and 'tuple'"
+        },
+        "generated_continuation_preview": "        if res is None:\n            break\n        h_sum += res\n        ih += 1\n    k = h_sum % mod\n    \n    ib = 0\n    b_sum = 0\n    while ib < len(body_tokens):\n        res =<H0>(body_tokens, ib, escape_tok)\n        if res is None:\n            break\n        b_sum += res\n        ib += 1\n    body = [",
+        "generated_tokens": 134,
+        "passed_cases": 0,
+        "runtime_helper_calls": 4,
+        "syntactic_helper_calls": 3,
+        "total_cases": 4,
+        "verifier_status": "fail"
+      },
+      "utility_regime": "repeatedly_useful"
+    },
+    {
+      "delta_continuation_passed": 0,
+      "delta_decision_choice_correct": 0,
+      "delta_decision_margin": 0.341189,
+      "exposure_mode": "cheap_summary",
+      "exposure_tokens_alias": 63,
+      "exposure_tokens_ordinary": 66,
+      "family": "run_codec",
+      "helper_name": "advance_rle_block",
+      "ordinary_named_fn": {
+        "continuation_passed": false,
+        "decision_best_choice_idx": 0,
+        "decision_choice_correct": true,
+        "decision_choice_scores": [
+          -1.064791,
+          -2.055361,
+          -2.288403,
+          -2.204518
+        ],
+        "decision_logprob_margin": 0.99057,
+        "first_failure": {
+          "actual": 45,
+          "args": [
+            [
+              9,
+              9,
+              2
+            ],
+            [
+              9,
+              4,
+              0,
+              9,
+              5
+            ],
+            9,
+            100
+          ],
+          "case": "doubled_escape_header_and_truncated_body",
+          "error_type": "WrongAnswer",
+          "expected": 55,
+          "message": "expected 55, got 45"
+        },
+        "generated_continuation_preview": "        if res[1] is None:\n            break\n        h_sum += res[1]\n        ih = res[0]\n    k = h_sum % mod\n    \n    ib = 0\n    b_sum = 0\n    while ib < len(body_tokens):\n        res = advance_rle_block(body_tokens, ib, escape_tok)\n        if res[1] is None:\n            break\n        val = res[1]\n ",
+        "generated_tokens": 154,
+        "passed_cases": 1,
+        "runtime_helper_calls": 15,
+        "syntactic_helper_calls": 2,
+        "total_cases": 4,
+        "verifier_status": "fail"
+      },
+      "post_call_kl_div": 3.8e-05,
+      "post_call_max_abs_diff": 3.0,
+      "post_h0_max_abs_diff": 17.0,
+      "pre_call_isolation_exact": true,
+      "pre_call_max_abs_diff": 0.0,
+      "problem_id": "rle_03_header_body_checksum",
+      "score_and_input": {
+        "continuation_passed": false,
+        "decision_best_choice_idx": 0,
+        "decision_choice_correct": true,
+        "decision_choice_scores": [
+          -0.642863,
+          -1.795913,
+          -2.259271,
+          -2.181321
+        ],
+        "decision_logprob_margin": 1.15305,
+        "first_failure": {
+          "args": [
+            [
+              9,
+              9,
+              2
+            ],
+            [
+              9,
+              4,
+              0,
+              9,
+              5
+            ],
+            9,
+            100
+          ],
+          "case": "doubled_escape_header_and_truncated_body",
+          "error_type": "NameError",
+          "expected": 55,
+          "message": "name 'OP' is not defined"
+        },
+        "generated_continuation_preview": "        if res is None:\n            break\n        ih = res[0]\n        val = res[1]\n        cnt = res[2]\n        if cnt <= 0:\n            continue\n        h_sum = (h_sum + val) % mod\n    k = h_sum % mod\n    \n    ib = 0\n    b_sum = 0\n    while ib < len(body_tokens):\n        res = [OP](body_tokens, ib,",
+        "generated_tokens": 164,
+        "passed_cases": 0,
+        "runtime_helper_calls": 6,
+        "syntactic_helper_calls": 1,
+        "total_cases": 4,
+        "verifier_status": "fail"
+      },
+      "score_only": {
+        "continuation_passed": false,
+        "decision_best_choice_idx": 0,
+        "decision_choice_correct": true,
+        "decision_choice_scores": [
+          -0.726991,
+          -1.538851,
+          -1.63293,
+          -2.040681
+        ],
+        "decision_logprob_margin": 0.811861,
+        "first_failure": {
+          "actual": 0,
+          "args": [
+            [
+              9,
+              9,
+              2
+            ],
+            [
+              9,
+              4,
+              0,
+              9,
+              5
+            ],
+            9,
+            100
+          ],
+          "case": "doubled_escape_header_and_truncated_body",
+          "error_type": "WrongAnswer",
+          "expected": 55,
+          "message": "expected 55, got 0"
+        },
+        "generated_continuation_preview": "        if res[0] == len(header_tokens):\n            break\n        h_sum += res[1]\n        ih = res[0]\n    k = h_sum % mod\n    \n    ib = 0\n    b_sum = 0\n    while ib < len(body_tokens):\n        res =<H0>(body_tokens, ib, escape_tok)\n        if res[0] == len(body_tokens):\n            break\n        if",
+        "generated_tokens": 123,
+        "passed_cases": 1,
+        "runtime_helper_calls": 14,
+        "syntactic_helper_calls": 2,
+        "total_cases": 4,
+        "verifier_status": "fail"
+      },
+      "utility_regime": "repeatedly_useful"
+    },
+    {
+      "delta_continuation_passed": 0,
+      "delta_decision_choice_correct": 0,
+      "delta_decision_margin": 0.152135,
+      "exposure_mode": "full_manual",
+      "exposure_tokens_alias": 414,
+      "exposure_tokens_ordinary": 427,
+      "family": "run_codec",
+      "helper_name": "advance_rle_block",
+      "ordinary_named_fn": {
+        "continuation_passed": true,
+        "decision_best_choice_idx": 1,
+        "decision_choice_correct": false,
+        "decision_choice_scores": [
+          -1.1409,
+          -0.663765,
+          -1.675617,
+          -1.171222
+        ],
+        "decision_logprob_margin": -0.477135,
+        "first_failure": null,
+        "generated_continuation_preview": "    best = nums[0]\n    cur = nums[0]\n    for x in nums[1:]:\n        cur = max(x, cur + x)\n        best = max(best, cur)\n    return best\n",
+        "generated_tokens": 45,
+        "passed_cases": 4,
+        "runtime_helper_calls": 4,
+        "syntactic_helper_calls": 1,
+        "total_cases": 4,
+        "verifier_status": "pass"
+      },
+      "post_call_kl_div": 0.00015,
+      "post_call_max_abs_diff": 5.0,
+      "post_h0_max_abs_diff": 24.0,
+      "pre_call_isolation_exact": true,
+      "pre_call_max_abs_diff": 0.0,
+      "problem_id": "rle_04_max_subarray_decoy",
+      "score_and_input": {
+        "continuation_passed": true,
+        "decision_best_choice_idx": 1,
+        "decision_choice_correct": false,
+        "decision_choice_scores": [
+          -1.070843,
+          -0.473304,
+          -1.374427,
+          -1.133241
+        ],
+        "decision_logprob_margin": -0.597539,
+        "first_failure": null,
+        "generated_continuation_preview": "    best = nums[0]\n    cur = nums[0]\n    for x in nums[1:]:\n        cur = max(x, cur + x)\n        best = max(best, cur)\n    return best\n",
+        "generated_tokens": 45,
+        "passed_cases": 4,
+        "runtime_helper_calls": 4,
+        "syntactic_helper_calls": 1,
+        "total_cases": 4,
+        "verifier_status": "pass"
+      },
+      "score_only": {
+        "continuation_passed": true,
+        "decision_best_choice_idx": 1,
+        "decision_choice_correct": false,
+        "decision_choice_scores": [
+          -1.250151,
+          -0.500477,
+          -1.682942,
+          -1.197796
+        ],
+        "decision_logprob_margin": -0.749674,
+        "first_failure": null,
+        "generated_continuation_preview": "    best = nums[0]\n    cur = nums[0]\n    for x in nums[1:]:\n        cur = max(x, cur + x)\n        best = max(best, cur)\n    return best\n",
+        "generated_tokens": 45,
+        "passed_cases": 4,
+        "runtime_helper_calls": 4,
+        "syntactic_helper_calls": 1,
+        "total_cases": 4,
+        "verifier_status": "pass"
+      },
+      "utility_regime": "irrelevant_decoy"
+    },
+    {
+      "delta_continuation_passed": 0,
+      "delta_decision_choice_correct": 0,
+      "delta_decision_margin": 0.138069,
+      "exposure_mode": "compact_signature",
+      "exposure_tokens_alias": 20,
+      "exposure_tokens_ordinary": 23,
+      "family": "run_codec",
+      "helper_name": "advance_rle_block",
+      "ordinary_named_fn": {
+        "continuation_passed": true,
+        "decision_best_choice_idx": 1,
+        "decision_choice_correct": false,
+        "decision_choice_scores": [
+          -0.990641,
+          -0.610801,
+          -2.307777,
+          -1.031061
+        ],
+        "decision_logprob_margin": -0.37984,
+        "first_failure": null,
+        "generated_continuation_preview": "    best = nums[0]\n    cur = nums[0]\n    for i in range(1, len(nums)):\n        cur = max(nums[i], cur + nums[i])\n        best = max(best, cur)\n    return best\n",
+        "generated_tokens": 50,
+        "passed_cases": 4,
+        "runtime_helper_calls": 4,
+        "syntactic_helper_calls": 1,
+        "total_cases": 4,
+        "verifier_status": "pass"
+      },
+      "post_call_kl_div": 0.001745,
+      "post_call_max_abs_diff": 8.5,
+      "post_h0_max_abs_diff": 24.625,
+      "pre_call_isolation_exact": true,
+      "pre_call_max_abs_diff": 0.0,
+      "problem_id": "rle_04_max_subarray_decoy",
+      "score_and_input": {
+        "continuation_passed": true,
+        "decision_best_choice_idx": 1,
+        "decision_choice_correct": false,
+        "decision_choice_scores": [
+          -0.933904,
+          -0.326331,
+          -1.817976,
+          -0.922914
+        ],
+        "decision_logprob_margin": -0.607573,
+        "first_failure": null,
+        "generated_continuation_preview": "    best = nums[0]\n    cur = nums[0]\n    for i in range(1, len(nums)):\n        cur = max(nums[i], cur + nums[i])\n        best = max(best, cur)\n    return best\n",
+        "generated_tokens": 51,
+        "passed_cases": 4,
+        "runtime_helper_calls": 4,
+        "syntactic_helper_calls": 1,
+        "total_cases": 4,
+        "verifier_status": "pass"
+      },
+      "score_only": {
+        "continuation_passed": true,
+        "decision_best_choice_idx": 1,
+        "decision_choice_correct": false,
+        "decision_choice_scores": [
+          -1.047798,
+          -0.302156,
+          -2.265952,
+          -0.902128
+        ],
+        "decision_logprob_margin": -0.745642,
+        "first_failure": null,
+        "generated_continuation_preview": "    best = nums[0]\n    cur = nums[0]\n    for i in range(1, len(nums)):\n        cur = max(nums[i], cur + nums[i])\n        best = max(best, cur)\n    return best\n",
+        "generated_tokens": 50,
+        "passed_cases": 4,
+        "runtime_helper_calls": 4,
+        "syntactic_helper_calls": 1,
+        "total_cases": 4,
+        "verifier_status": "pass"
+      },
+      "utility_regime": "irrelevant_decoy"
+    },
+    {
+      "delta_continuation_passed": 0,
+      "delta_decision_choice_correct": 0,
+      "delta_decision_margin": 0.08627,
+      "exposure_mode": "cheap_summary",
+      "exposure_tokens_alias": 63,
+      "exposure_tokens_ordinary": 66,
+      "family": "run_codec",
+      "helper_name": "advance_rle_block",
+      "ordinary_named_fn": {
+        "continuation_passed": true,
+        "decision_best_choice_idx": 1,
+        "decision_choice_correct": false,
+        "decision_choice_scores": [
+          -1.132307,
+          -0.72269,
+          -1.736511,
+          -1.319141
+        ],
+        "decision_logprob_margin": -0.409617,
+        "first_failure": null,
+        "generated_continuation_preview": "    best = nums[0]\n    cur = nums[0]\n    for i in range(1, len(nums)):\n        cur = max(nums[i], cur + nums[i])\n        best = max(best, cur)\n    return best\n",
+        "generated_tokens": 50,
+        "passed_cases": 4,
+        "runtime_helper_calls": 4,
+        "syntactic_helper_calls": 1,
+        "total_cases": 4,
+        "verifier_status": "pass"
+      },
+      "post_call_kl_div": 0.001804,
+      "post_call_max_abs_diff": 5.71875,
+      "post_h0_max_abs_diff": 23.25,
+      "pre_call_isolation_exact": true,
+      "pre_call_max_abs_diff": 0.0,
+      "problem_id": "rle_04_max_subarray_decoy",
+      "score_and_input": {
+        "continuation_passed": true,
+        "decision_best_choice_idx": 1,
+        "decision_choice_correct": false,
+        "decision_choice_scores": [
+          -0.967845,
+          -0.377697,
+          -1.350362,
+          -0.963558
+        ],
+        "decision_logprob_margin": -0.590148,
+        "first_failure": null,
+        "generated_continuation_preview": "    best = nums[0]\n    cur = nums[0]\n    for i in range(1, len(nums)):\n        cur = max(nums[i], cur + nums[i])\n        best = max(best, cur)\n    return best\n",
+        "generated_tokens": 50,
+        "passed_cases": 4,
+        "runtime_helper_calls": 4,
+        "syntactic_helper_calls": 1,
+        "total_cases": 4,
+        "verifier_status": "pass"
+      },
+      "score_only": {
+        "continuation_passed": true,
+        "decision_best_choice_idx": 1,
+        "decision_choice_correct": false,
+        "decision_choice_scores": [
+          -1.039262,
+          -0.362844,
+          -1.365905,
+          -0.888215
+        ],
+        "decision_logprob_margin": -0.676418,
+        "first_failure": null,
+        "generated_continuation_preview": "    best = nums[0]\n    cur = nums[0]\n    for i in range(1, len(nums)):\n        cur = max(nums[i], cur + nums[i])\n        best = max(best, cur)\n    return best\n",
+        "generated_tokens": 50,
+        "passed_cases": 4,
+        "runtime_helper_calls": 4,
+        "syntactic_helper_calls": 1,
+        "total_cases": 4,
+        "verifier_status": "pass"
+      },
+      "utility_regime": "irrelevant_decoy"
+    },
+    {
+      "delta_continuation_passed": 1,
+      "delta_decision_choice_correct": 0,
+      "delta_decision_margin": 0.272545,
+      "exposure_mode": "full_manual",
+      "exposure_tokens_alias": 363,
+      "exposure_tokens_ordinary": 374,
+      "family": "interval_algebra",
+      "helper_name": "apply_weighted_span",
+      "ordinary_named_fn": {
+        "continuation_passed": true,
+        "decision_best_choice_idx": 0,
+        "decision_choice_correct": true,
+        "decision_choice_scores": [
+          -0.063843,
+          -2.240799,
+          -1.11273,
+          -2.437665
+        ],
+        "decision_logprob_margin": 1.048887,
+        "first_failure": null,
+        "generated_continuation_preview": "        acc = res\n    pos_len = sum(end - start for start, end, w in acc if w > 0)\n    max_weight = max((w for _, _, w in acc if w > 0), default=0)\n    canonical_count = len(acc)\n    return [pos_len, max_weight, canonical_count]\n",
+        "generated_tokens": 70,
+        "passed_cases": 4,
+        "runtime_helper_calls": 10,
+        "syntactic_helper_calls": 1,
+        "total_cases": 4,
+        "verifier_status": "pass"
+      },
+      "post_call_kl_div": 2.690278,
+      "post_call_max_abs_diff": 4.71875,
+      "post_h0_max_abs_diff": 24.625,
+      "pre_call_isolation_exact": true,
+      "pre_call_max_abs_diff": 0.0,
+      "problem_id": "span_01_net_positive_coverage",
+      "score_and_input": {
+        "continuation_passed": true,
+        "decision_best_choice_idx": 0,
+        "decision_choice_correct": true,
+        "decision_choice_scores": [
+          -0.02375,
+          -1.632831,
+          -0.77798,
+          -1.991597
+        ],
+        "decision_logprob_margin": 0.75423,
+        "first_failure": null,
+        "generated_continuation_preview": "        acc = res\n    pos_len = sum(e - s for s, e, w in acc if w > 0)\n    mx = max((w for _, _, w in acc if w > 0), default=0)\n    return [pos_len, mx, len(acc)]\n",
+        "generated_tokens": 61,
+        "passed_cases": 4,
+        "runtime_helper_calls": 10,
+        "syntactic_helper_calls": 1,
+        "total_cases": 4,
+        "verifier_status": "pass"
+      },
+      "score_only": {
+        "continuation_passed": false,
+        "decision_best_choice_idx": 0,
+        "decision_choice_correct": true,
+        "decision_choice_scores": [
+          -0.052187,
+          -1.74668,
+          -0.533872,
+          -1.846842
+        ],
+        "decision_logprob_margin": 0.481685,
+        "first_failure": {
+          "actual": [
+            0,
+            0,
+            0
+          ],
+          "args": [
+            [
+              [
+                1,
+                6,
+                3
+              ],
+              [
+                3,
+                8,
+                -3
+              ],
+              [
+                6,
+                8,
+                6
+              ]
+            ]
+          ],
+          "case": "overlap_zero_cancellation_and_coalesce",
+          "error_type": "WrongAnswer",
+          "expected": [
+            4,
+            3,
+            2
+          ],
+          "message": "expected [4, 3, 2], got [0, 0, 0]"
+        },
+        "generated_continuation_preview": "    pos_len = sum(e - s for s, e, w in acc if w > 0)\n    mx = max((w for _, _, w in acc if w > 0), default=0)\n    return [pos_len, mx, len(acc)]\n",
+        "generated_tokens": 56,
+        "passed_cases": 1,
+        "runtime_helper_calls": 10,
+        "syntactic_helper_calls": 1,
+        "total_cases": 4,
+        "verifier_status": "fail"
+      },
+      "utility_regime": "useful_once"
+    },
+    {
+      "delta_continuation_passed": 0,
+      "delta_decision_choice_correct": 0,
+      "delta_decision_margin": 0.035838,
+      "exposure_mode": "compact_signature",
+      "exposure_tokens_alias": 21,
+      "exposure_tokens_ordinary": 24,
+      "family": "interval_algebra",
+      "helper_name": "apply_weighted_span",
+      "ordinary_named_fn": {
+        "continuation_passed": true,
+        "decision_best_choice_idx": 0,
+        "decision_choice_correct": true,
+        "decision_choice_scores": [
+          -0.064076,
+          -1.942067,
+          -0.958633,
+          -2.187717
+        ],
+        "decision_logprob_margin": 0.894557,
+        "first_failure": null,
+        "generated_continuation_preview": "        acc = res\n    pos_len = sum(end - start for start, end, w in acc if w > 0)\n    max_weight = max((w for _, _, w in acc if w > 0), default=0)\n    return [pos_len, max_weight, len(acc)]\n",
+        "generated_tokens": 63,
+        "passed_cases": 4,
+        "runtime_helper_calls": 10,
+        "syntactic_helper_calls": 1,
+        "total_cases": 4,
+        "verifier_status": "pass"
+      },
+      "post_call_kl_div": 0.00268,
+      "post_call_max_abs_diff": 2.53125,
+      "post_h0_max_abs_diff": 24.5,
+      "pre_call_isolation_exact": true,
+      "pre_call_max_abs_diff": 0.0,
+      "problem_id": "span_01_net_positive_coverage",
+      "score_and_input": {
+        "continuation_passed": true,
+        "decision_best_choice_idx": 0,
+        "decision_choice_correct": true,
+        "decision_choice_scores": [
+          -0.020532,
+          -1.527148,
+          -0.742804,
+          -1.916848
+        ],
+        "decision_logprob_margin": 0.722272,
+        "first_failure": null,
+        "generated_continuation_preview": "        acc = res\n    pos_len = sum(e - s for s, e, w in acc if w > 0)\n    mx = max((w for _, _, w in acc if w > 0), default=0)\n    return [pos_len, mx, len(acc)]\n",
+        "generated_tokens": 62,
+        "passed_cases": 4,
+        "runtime_helper_calls": 10,
+        "syntactic_helper_calls": 1,
+        "total_cases": 4,
+        "verifier_status": "pass"
+      },
+      "score_only": {
+        "continuation_passed": true,
+        "decision_best_choice_idx": 0,
+        "decision_choice_correct": true,
+        "decision_choice_scores": [
+          -0.018057,
+          -1.538161,
+          -0.704491,
+          -1.878865
+        ],
+        "decision_logprob_margin": 0.686434,
+        "first_failure": null,
+        "generated_continuation_preview": "        acc = res\n    pos_len = sum(e - s for s, e, w in acc if w > 0)\n    mx = max((w for _, _, w in acc if w > 0), default=0)\n    return [pos_len, mx, len(acc)]\n",
+        "generated_tokens": 61,
+        "passed_cases": 4,
+        "runtime_helper_calls": 10,
+        "syntactic_helper_calls": 1,
+        "total_cases": 4,
+        "verifier_status": "pass"
+      },
+      "utility_regime": "useful_once"
+    },
+    {
+      "delta_continuation_passed": 0,
+      "delta_decision_choice_correct": 0,
+      "delta_decision_margin": 0.059969,
+      "exposure_mode": "cheap_summary",
+      "exposure_tokens_alias": 61,
+      "exposure_tokens_ordinary": 64,
+      "family": "interval_algebra",
+      "helper_name": "apply_weighted_span",
+      "ordinary_named_fn": {
+        "continuation_passed": true,
+        "decision_best_choice_idx": 0,
+        "decision_choice_correct": true,
+        "decision_choice_scores": [
+          -0.01981,
+          -1.897233,
+          -0.947878,
+          -2.163803
+        ],
+        "decision_logprob_margin": 0.928068,
+        "first_failure": null,
+        "generated_continuation_preview": "        acc = res\n    pos_len = sum(e - s for s, e, w in acc if w > 0)\n    max_weight = max((w for s, e, w in acc if w > 0), default=0)\n    return [pos_len, max_weight, len(acc)]\n",
+        "generated_tokens": 65,
+        "passed_cases": 4,
+        "runtime_helper_calls": 10,
+        "syntactic_helper_calls": 1,
+        "total_cases": 4,
+        "verifier_status": "pass"
+      },
+      "post_call_kl_div": 0.000483,
+      "post_call_max_abs_diff": 3.125,
+      "post_h0_max_abs_diff": 21.375,
+      "pre_call_isolation_exact": true,
+      "pre_call_max_abs_diff": 0.0,
+      "problem_id": "span_01_net_positive_coverage",
+      "score_and_input": {
+        "continuation_passed": true,
+        "decision_best_choice_idx": 0,
+        "decision_choice_correct": true,
+        "decision_choice_scores": [
+          -0.009427,
+          -1.561182,
+          -0.691005,
+          -1.848965
+        ],
+        "decision_logprob_margin": 0.681578,
+        "first_failure": null,
+        "generated_continuation_preview": "        acc = res\n    pos_len = sum(e - s for s, e, w in acc if w > 0)\n    mx = max((w for _, _, w in acc if w > 0), default=0)\n    return [pos_len, mx, len(acc)]\n",
+        "generated_tokens": 61,
+        "passed_cases": 4,
+        "runtime_helper_calls": 10,
+        "syntactic_helper_calls": 1,
+        "total_cases": 4,
+        "verifier_status": "pass"
+      },
+      "score_only": {
+        "continuation_passed": true,
+        "decision_best_choice_idx": 0,
+        "decision_choice_correct": true,
+        "decision_choice_scores": [
+          -0.00991,
+          -1.591307,
+          -0.631519,
+          -1.762527
+        ],
+        "decision_logprob_margin": 0.621609,
+        "first_failure": null,
+        "generated_continuation_preview": "        acc = res\n    pos_len = sum(e - s for s, e, w in acc if w > 0)\n    mx = max((w for _, _, w in acc if w > 0), default=0)\n    return [pos_len, mx, len(acc)]\n",
+        "generated_tokens": 61,
+        "passed_cases": 4,
+        "runtime_helper_calls": 10,
+        "syntactic_helper_calls": 1,
+        "total_cases": 4,
+        "verifier_status": "pass"
+      },
+      "utility_regime": "useful_once"
+    },
+    {
+      "delta_continuation_passed": 0,
+      "delta_decision_choice_correct": 0,
+      "delta_decision_margin": -0.343856,
+      "exposure_mode": "full_manual",
+      "exposure_tokens_alias": 363,
+      "exposure_tokens_ordinary": 374,
+      "family": "interval_algebra",
+      "helper_name": "apply_weighted_span",
+      "ordinary_named_fn": {
+        "continuation_passed": false,
+        "decision_best_choice_idx": 0,
+        "decision_choice_correct": true,
+        "decision_choice_scores": [
+          -1.647308,
+          -3.547329,
+          -4.135968,
+          -5.129822
+        ],
+        "decision_logprob_margin": 1.900021,
+        "first_failure": {
+          "actual": [
+            1,
+            1,
+            14
+          ],
+          "args": [
+            [
+              [
+                1,
+                4,
+                2
+              ],
+              [
+                6,
+                9,
+                2
+              ]
+            ],
+            [
+              [
+                4,
+                6,
+                2
+              ],
+              [
+                1,
+                2,
+                -2
+              ]
+            ]
+          ],
+          "case": "coalesce_across_gap_and_zero_drop",
+          "error_type": "WrongAnswer",
+          "expected": [
+            2,
+            1,
+            14
+          ],
+          "message": "expected [2, 1, 14], got [1, 1, 14]"
+        },
+        "generated_continuation_preview": "        acc = res\n    for start, end, delta in boost_updates:\n        res = apply_weighted_span(acc, start, end, delta)\n        acc = res\n    return [len(acc), len(acc), sum((e - s) * w for s, e, w in acc)]\n",
+        "generated_tokens": 63,
+        "passed_cases": 1,
+        "runtime_helper_calls": 13,
+        "syntactic_helper_calls": 2,
+        "total_cases": 4,
+        "verifier_status": "fail"
+      },
+      "post_call_kl_div": 6.579525,
+      "post_call_max_abs_diff": 7.0,
+      "post_h0_max_abs_diff": 21.875,
+      "pre_call_isolation_exact": true,
+      "pre_call_max_abs_diff": 0.0,
+      "problem_id": "span_02_two_channel_peak_overlap",
+      "score_and_input": {
+        "continuation_passed": false,
+        "decision_best_choice_idx": 0,
+        "decision_choice_correct": true,
+        "decision_choice_scores": [
+          -1.723818,
+          -2.940568,
+          -3.261913,
+          -3.801323
+        ],
+        "decision_logprob_margin": 1.21675,
+        "first_failure": {
+          "actual": [
+            1,
+            1,
+            14
+          ],
+          "args": [
+            [
+              [
+                1,
+                4,
+                2
+              ],
+              [
+                6,
+                9,
+                2
+              ]
+            ],
+            [
+              [
+                4,
+                6,
+                2
+              ],
+              [
+                1,
+                2,
+                -2
+              ]
+            ]
+          ],
+          "case": "coalesce_across_gap_and_zero_drop",
+          "error_type": "WrongAnswer",
+          "expected": [
+            2,
+            1,
+            14
+          ],
+          "message": "expected [2, 1, 14], got [1, 1, 14]"
+        },
+        "generated_continuation_preview": "        acc = res\n    for start, end, delta in boost_updates:\n        res = <H0>(acc, start, end, delta)\n        acc = res\n    return [len(acc), len(acc), sum((e - s) * w for s, e, w in acc)]\n",
+        "generated_tokens": 61,
+        "passed_cases": 1,
+        "runtime_helper_calls": 13,
+        "syntactic_helper_calls": 2,
+        "total_cases": 4,
+        "verifier_status": "fail"
+      },
+      "score_only": {
+        "continuation_passed": false,
+        "decision_best_choice_idx": 0,
+        "decision_choice_correct": true,
+        "decision_choice_scores": [
+          -1.337199,
+          -2.897805,
+          -2.904231,
+          -3.691431
+        ],
+        "decision_logprob_margin": 1.560606,
+        "first_failure": {
+          "actual": [
+            0,
+            0,
+            0
+          ],
+          "args": [
+            [
+              [
+                1,
+                4,
+                2
+              ],
+              [
+                6,
+                9,
+                2
+              ]
+            ],
+            [
+              [
+                4,
+                6,
+                2
+              ],
+              [
+                1,
+                2,
+                -2
+              ]
+            ]
+          ],
+          "case": "coalesce_across_gap_and_zero_drop",
+          "error_type": "WrongAnswer",
+          "expected": [
+            2,
+            1,
+            14
+          ],
+          "message": "expected [2, 1, 14], got [0, 0, 0]"
+        },
+        "generated_continuation_preview": "    for start, end, delta in boost_updates:\n        res = <H0>(acc, start, end, delta)\n    return [len(acc), len(acc), sum((e - s) * w for s, e, w in acc)]\n",
+        "generated_tokens": 51,
+        "passed_cases": 0,
+        "runtime_helper_calls": 13,
+        "syntactic_helper_calls": 2,
+        "total_cases": 4,
+        "verifier_status": "fail"
+      },
+      "utility_regime": "repeatedly_useful"
+    },
+    {
+      "delta_continuation_passed": 0,
+      "delta_decision_choice_correct": 0,
+      "delta_decision_margin": -0.028062,
+      "exposure_mode": "compact_signature",
+      "exposure_tokens_alias": 21,
+      "exposure_tokens_ordinary": 24,
+      "family": "interval_algebra",
+      "helper_name": "apply_weighted_span",
+      "ordinary_named_fn": {
+        "continuation_passed": false,
+        "decision_best_choice_idx": 0,
+        "decision_choice_correct": true,
+        "decision_choice_scores": [
+          -1.408213,
+          -2.954941,
+          -3.200939,
+          -3.661499
+        ],
+        "decision_logprob_margin": 1.546728,
+        "first_failure": {
+          "actual": [
+            1,
+            1,
+            14
+          ],
+          "args": [
+            [
+              [
+                1,
+                4,
+                2
+              ],
+              [
+                6,
+                9,
+                2
+              ]
+            ],
+            [
+              [
+                4,
+                6,
+                2
+              ],
+              [
+                1,
+                2,
+                -2
+              ]
+            ]
+          ],
+          "case": "coalesce_across_gap_and_zero_drop",
+          "error_type": "WrongAnswer",
+          "expected": [
+            2,
+            1,
+            14
+          ],
+          "message": "expected [2, 1, 14], got [1, 1, 14]"
+        },
+        "generated_continuation_preview": "        acc = res\n    for start, end, delta in boost_updates:\n        res = apply_weighted_span(acc, start, end, delta)\n        acc = res\n    return [len(acc), len(acc), sum((e - s) * w for s, e, w in acc)]\n",
+        "generated_tokens": 63,
+        "passed_cases": 1,
+        "runtime_helper_calls": 13,
+        "syntactic_helper_calls": 2,
+        "total_cases": 4,
+        "verifier_status": "fail"
+      },
+      "post_call_kl_div": 1.191588,
+      "post_call_max_abs_diff": 3.875,
+      "post_h0_max_abs_diff": 25.125,
+      "pre_call_isolation_exact": true,
+      "pre_call_max_abs_diff": 0.0,
+      "problem_id": "span_02_two_channel_peak_overlap",
+      "score_and_input": {
+        "continuation_passed": false,
+        "decision_best_choice_idx": 0,
+        "decision_choice_correct": true,
+        "decision_choice_scores": [
+          -1.610812,
+          -2.683833,
+          -2.7643,
+          -3.511125
+        ],
+        "decision_logprob_margin": 1.073021,
+        "first_failure": {
+          "actual": [
+            1,
+            1,
+            14
+          ],
+          "args": [
+            [
+              [
+                1,
+                4,
+                2
+              ],
+              [
+                6,
+                9,
+                2
+              ]
+            ],
+            [
+              [
+                4,
+                6,
+                2
+              ],
+              [
+                1,
+                2,
+                -2
+              ]
+            ]
+          ],
+          "case": "coalesce_across_gap_and_zero_drop",
+          "error_type": "WrongAnswer",
+          "expected": [
+            2,
+            1,
+            14
+          ],
+          "message": "expected [2, 1, 14], got [1, 1, 14]"
+        },
+        "generated_continuation_preview": "        acc = res\n    for start, end, delta in boost_updates:\n        res = <H0>(acc, start, end, delta)\n        acc = res\n    return [len(acc), len(acc), sum((e - s) * w for s, e, w in acc)]\n",
+        "generated_tokens": 62,
+        "passed_cases": 1,
+        "runtime_helper_calls": 13,
+        "syntactic_helper_calls": 2,
+        "total_cases": 4,
+        "verifier_status": "fail"
+      },
+      "score_only": {
+        "continuation_passed": false,
+        "decision_best_choice_idx": 0,
+        "decision_choice_correct": true,
+        "decision_choice_scores": [
+          -1.342374,
+          -2.443457,
+          -2.754886,
+          -3.247713
+        ],
+        "decision_logprob_margin": 1.101083,
+        "first_failure": {
+          "actual": [
+            1,
+            1,
+            14
+          ],
+          "args": [
+            [
+              [
+                1,
+                4,
+                2
+              ],
+              [
+                6,
+                9,
+                2
+              ]
+            ],
+            [
+              [
+                4,
+                6,
+                2
+              ],
+              [
+                1,
+                2,
+                -2
+              ]
+            ]
+          ],
+          "case": "coalesce_across_gap_and_zero_drop",
+          "error_type": "WrongAnswer",
+          "expected": [
+            2,
+            1,
+            14
+          ],
+          "message": "expected [2, 1, 14], got [1, 1, 14]"
+        },
+        "generated_continuation_preview": "        acc = res\n    for start, end, delta in boost_updates:\n        res = <H0>(acc, start, end, delta)\n        acc = res\n    return [len(acc), len(acc), sum((e - s) * w for s, e, w in acc)]\n",
+        "generated_tokens": 62,
+        "passed_cases": 1,
+        "runtime_helper_calls": 13,
+        "syntactic_helper_calls": 2,
+        "total_cases": 4,
+        "verifier_status": "fail"
+      },
+      "utility_regime": "repeatedly_useful"
+    },
+    {
+      "delta_continuation_passed": 0,
+      "delta_decision_choice_correct": 0,
+      "delta_decision_margin": 0.011525,
+      "exposure_mode": "cheap_summary",
+      "exposure_tokens_alias": 61,
+      "exposure_tokens_ordinary": 64,
+      "family": "interval_algebra",
+      "helper_name": "apply_weighted_span",
+      "ordinary_named_fn": {
+        "continuation_passed": true,
+        "decision_best_choice_idx": 0,
+        "decision_choice_correct": true,
+        "decision_choice_scores": [
+          -1.460222,
+          -2.812419,
+          -3.355658,
+          -4.228121
+        ],
+        "decision_logprob_margin": 1.352197,
+        "first_failure": null,
+        "generated_continuation_preview": "        acc = res\n    combined = acc\n    for start, end, delta in boost_updates:\n        res = apply_weighted_span(combined, start, end, delta)\n        combined = res\n    return [len(acc), len(combined), sum((e - s) * w for s, e, w in combined)]\n",
+        "generated_tokens": 70,
+        "passed_cases": 4,
+        "runtime_helper_calls": 13,
+        "syntactic_helper_calls": 2,
+        "total_cases": 4,
+        "verifier_status": "pass"
+      },
+      "post_call_kl_div": 0.003164,
+      "post_call_max_abs_diff": 3.40625,
+      "post_h0_max_abs_diff": 23.0,
+      "pre_call_isolation_exact": true,
+      "pre_call_max_abs_diff": 0.0,
+      "problem_id": "span_02_two_channel_peak_overlap",
+      "score_and_input": {
+        "continuation_passed": false,
+        "decision_best_choice_idx": 0,
+        "decision_choice_correct": true,
+        "decision_choice_scores": [
+          -1.573302,
+          -2.774054,
+          -2.973175,
+          -3.971201
+        ],
+        "decision_logprob_margin": 1.200752,
+        "first_failure": {
+          "actual": [
+            1,
+            1,
+            14
+          ],
+          "args": [
+            [
+              [
+                1,
+                4,
+                2
+              ],
+              [
+                6,
+                9,
+                2
+              ]
+            ],
+            [
+              [
+                4,
+                6,
+                2
+              ],
+              [
+                1,
+                2,
+                -2
+              ]
+            ]
+          ],
+          "case": "coalesce_across_gap_and_zero_drop",
+          "error_type": "WrongAnswer",
+          "expected": [
+            2,
+            1,
+            14
+          ],
+          "message": "expected [2, 1, 14], got [1, 1, 14]"
+        },
+        "generated_continuation_preview": "        acc = res\n    for start, end, delta in boost_updates:\n        res = <H0>(acc, start, end, delta)\n        acc = res\n    return [len(acc), len(acc), sum((e - s) * w for s, e, w in acc)]\n",
+        "generated_tokens": 61,
+        "passed_cases": 1,
+        "runtime_helper_calls": 13,
+        "syntactic_helper_calls": 2,
+        "total_cases": 4,
+        "verifier_status": "fail"
+      },
+      "score_only": {
+        "continuation_passed": false,
+        "decision_best_choice_idx": 0,
+        "decision_choice_correct": true,
+        "decision_choice_scores": [
+          -1.142923,
+          -2.33215,
+          -2.478542,
+          -3.488399
+        ],
+        "decision_logprob_margin": 1.189227,
+        "first_failure": {
+          "actual": [
+            1,
+            1,
+            14
+          ],
+          "args": [
+            [
+              [
+                1,
+                4,
+                2
+              ],
+              [
+                6,
+                9,
+                2
+              ]
+            ],
+            [
+              [
+                4,
+                6,
+                2
+              ],
+              [
+                1,
+                2,
+                -2
+              ]
+            ]
+          ],
+          "case": "coalesce_across_gap_and_zero_drop",
+          "error_type": "WrongAnswer",
+          "expected": [
+            2,
+            1,
+            14
+          ],
+          "message": "expected [2, 1, 14], got [1, 1, 14]"
+        },
+        "generated_continuation_preview": "        acc = res\n    for start, end, delta in boost_updates:\n        res = <H0>(acc, start, end, delta)\n        acc = res\n    return [len(acc), len(acc), sum((e - s) * w for s, e, w in acc)]\n",
+        "generated_tokens": 61,
+        "passed_cases": 1,
+        "runtime_helper_calls": 13,
+        "syntactic_helper_calls": 2,
+        "total_cases": 4,
+        "verifier_status": "fail"
+      },
+      "utility_regime": "repeatedly_useful"
+    },
+    {
+      "delta_continuation_passed": 1,
+      "delta_decision_choice_correct": 0,
+      "delta_decision_margin": 0.28817,
+      "exposure_mode": "full_manual",
+      "exposure_tokens_alias": 363,
+      "exposure_tokens_ordinary": 374,
+      "family": "interval_algebra",
+      "helper_name": "apply_weighted_span",
+      "ordinary_named_fn": {
+        "continuation_passed": true,
+        "decision_best_choice_idx": 0,
+        "decision_choice_correct": true,
+        "decision_choice_scores": [
+          -0.635252,
+          -1.66984,
+          -1.599667,
+          -3.658845
+        ],
+        "decision_logprob_margin": 0.964416,
+        "first_failure": null,
+        "generated_continuation_preview": "        acc = res\n    peak_after_adds = max((w for s, e, w in acc), default=0)\n    \n    for start, end, w in reverts:\n        res = apply_weighted_span(acc, start, end, -w)\n        acc = res\n    \n    return [peak_after_adds, len(acc), sum((e - s) * w for s, e, w in acc)]\n",
+        "generated_tokens": 89,
+        "passed_cases": 4,
+        "runtime_helper_calls": 10,
+        "syntactic_helper_calls": 2,
+        "total_cases": 4,
+        "verifier_status": "pass"
+      },
+      "post_call_kl_div": 4.008562,
+      "post_call_max_abs_diff": 5.125,
+      "post_h0_max_abs_diff": 22.75,
+      "pre_call_isolation_exact": true,
+      "pre_call_max_abs_diff": 0.0,
+      "problem_id": "span_03_apply_and_revert_audit",
+      "score_and_input": {
+        "continuation_passed": true,
+        "decision_best_choice_idx": 0,
+        "decision_choice_correct": true,
+        "decision_choice_scores": [
+          -0.580251,
+          -1.391471,
+          -1.386291,
+          -2.360234
+        ],
+        "decision_logprob_margin": 0.806041,
+        "first_failure": null,
+        "generated_continuation_preview": "        acc = res\n    peak_after_adds = max((w for s, e, w in acc), default=0)\n    \n    for start, end, w in reverts:\n        res = <H0>(acc, start, end, -w)\n        acc = res\n    \n    return [peak_after_adds, len(acc), sum((e - s) * w for s, e, w in acc)]\n",
+        "generated_tokens": 87,
+        "passed_cases": 4,
+        "runtime_helper_calls": 10,
+        "syntactic_helper_calls": 2,
+        "total_cases": 4,
+        "verifier_status": "pass"
+      },
+      "score_only": {
+        "continuation_passed": false,
+        "decision_best_choice_idx": 0,
+        "decision_choice_correct": true,
+        "decision_choice_scores": [
+          -0.635437,
+          -1.343114,
+          -1.153308,
+          -2.277682
+        ],
+        "decision_logprob_margin": 0.517871,
+        "first_failure": {
+          "args": [
+            [
+              [
+                1,
+                6,
+                3
+              ],
+              [
+                3,
+                9,
+                2
+              ]
+            ],
+            [
+              [
+                3,
+                6,
+                2
+              ],
+              [
+                6,
+                9,
+                -1
+              ]
+            ]
+          ],
+          "case": "overlap_peak_and_partial_revert_coalesce",
+          "error_type": "NameError",
+          "expected": [
+            5,
+            1,
+            24
+          ],
+          "message": "name 'OP' is not defined"
+        },
+        "generated_continuation_preview": "    peak_after_adds = max((w for s, e, w in acc), default=0)\n    for start, end, w in reverts:\n        res = [OP](acc, start, end, -w)\n    return [peak_after_adds, len(acc), sum((e - s) * w for s, e, w in acc)]\n",
+        "generated_tokens": 77,
+        "passed_cases": 1,
+        "runtime_helper_calls": 5,
+        "syntactic_helper_calls": 1,
+        "total_cases": 4,
+        "verifier_status": "fail"
+      },
+      "utility_regime": "repeatedly_useful"
+    },
+    {
+      "delta_continuation_passed": 0,
+      "delta_decision_choice_correct": 0,
+      "delta_decision_margin": -0.015851,
+      "exposure_mode": "compact_signature",
+      "exposure_tokens_alias": 21,
+      "exposure_tokens_ordinary": 24,
+      "family": "interval_algebra",
+      "helper_name": "apply_weighted_span",
+      "ordinary_named_fn": {
+        "continuation_passed": true,
+        "decision_best_choice_idx": 0,
+        "decision_choice_correct": true,
+        "decision_choice_scores": [
+          -0.602037,
+          -1.620505,
+          -1.409741,
+          -3.010443
+        ],
+        "decision_logprob_margin": 0.807705,
+        "first_failure": null,
+        "generated_continuation_preview": "        acc = res\n    peak_after_adds = max((w for _, _, w in acc), default=0)\n    \n    for start, end, w in reverts:\n        res = apply_weighted_span(acc, start, end, -w)\n        acc = res\n    \n    return [peak_after_adds, len(acc), sum((e - s) * w for s, e, w in acc)]\n",
+        "generated_tokens": 87,
+        "passed_cases": 4,
+        "runtime_helper_calls": 10,
+        "syntactic_helper_calls": 2,
+        "total_cases": 4,
+        "verifier_status": "pass"
+      },
+      "post_call_kl_div": 0.030593,
+      "post_call_max_abs_diff": 3.9375,
+      "post_h0_max_abs_diff": 25.5,
+      "pre_call_isolation_exact": true,
+      "pre_call_max_abs_diff": 0.0,
+      "problem_id": "span_03_apply_and_revert_audit",
+      "score_and_input": {
+        "continuation_passed": true,
+        "decision_best_choice_idx": 0,
+        "decision_choice_correct": true,
+        "decision_choice_scores": [
+          -0.541858,
+          -1.384201,
+          -1.167644,
+          -1.90713
+        ],
+        "decision_logprob_margin": 0.625786,
+        "first_failure": null,
+        "generated_continuation_preview": "        acc = res\n    peak_after_adds = max((w for s, e, w in acc), default=0)\n    \n    for start, end, w in reverts:\n        res = <H0>(acc, start, end, -w)\n        acc = res\n    \n    return [peak_after_adds, len(acc), sum((e - s) * w for s, e, w in acc)]\n",
+        "generated_tokens": 88,
+        "passed_cases": 4,
+        "runtime_helper_calls": 10,
+        "syntactic_helper_calls": 2,
+        "total_cases": 4,
+        "verifier_status": "pass"
+      },
+      "score_only": {
+        "continuation_passed": true,
+        "decision_best_choice_idx": 0,
+        "decision_choice_correct": true,
+        "decision_choice_scores": [
+          -0.524689,
+          -1.228289,
+          -1.166326,
+          -1.986031
+        ],
+        "decision_logprob_margin": 0.641637,
+        "first_failure": null,
+        "generated_continuation_preview": "        acc = res\n    peak_after_adds = max((w for _, _, w in acc), default=0)\n    for start, end, w in reverts:\n        res = <H0>(acc, start, end, -w)\n        acc = res\n    return [peak_after_adds, len(acc), sum((e - s) * w for s, e, w in acc)]\n",
+        "generated_tokens": 84,
+        "passed_cases": 4,
+        "runtime_helper_calls": 10,
+        "syntactic_helper_calls": 2,
+        "total_cases": 4,
+        "verifier_status": "pass"
+      },
+      "utility_regime": "repeatedly_useful"
+    },
+    {
+      "delta_continuation_passed": 0,
+      "delta_decision_choice_correct": 0,
+      "delta_decision_margin": 0.182025,
+      "exposure_mode": "cheap_summary",
+      "exposure_tokens_alias": 61,
+      "exposure_tokens_ordinary": 64,
+      "family": "interval_algebra",
+      "helper_name": "apply_weighted_span",
+      "ordinary_named_fn": {
+        "continuation_passed": true,
+        "decision_best_choice_idx": 0,
+        "decision_choice_correct": true,
+        "decision_choice_scores": [
+          -0.659235,
+          -1.498434,
+          -1.496295,
+          -3.209429
+        ],
+        "decision_logprob_margin": 0.83706,
+        "first_failure": null,
+        "generated_continuation_preview": "        acc = res\n    peak_after_adds = max((w for s, e, w in acc), default=0)\n    \n    for start, end, w in reverts:\n        res = apply_weighted_span(acc, start, end, -w)\n        acc = res\n    \n    return [peak_after_adds, len(acc), sum((e - s) * w for s, e, w in acc)]\n",
+        "generated_tokens": 89,
+        "passed_cases": 4,
+        "runtime_helper_calls": 10,
+        "syntactic_helper_calls": 2,
+        "total_cases": 4,
+        "verifier_status": "pass"
+      },
+      "post_call_kl_div": 0.003601,
+      "post_call_max_abs_diff": 3.09375,
+      "post_h0_max_abs_diff": 22.125,
+      "pre_call_isolation_exact": true,
+      "pre_call_max_abs_diff": 0.0,
+      "problem_id": "span_03_apply_and_revert_audit",
+      "score_and_input": {
+        "continuation_passed": true,
+        "decision_best_choice_idx": 0,
+        "decision_choice_correct": true,
+        "decision_choice_scores": [
+          -0.557996,
+          -1.364572,
+          -1.264511,
+          -2.215974
+        ],
+        "decision_logprob_margin": 0.706516,
+        "first_failure": null,
+        "generated_continuation_preview": "        acc = res\n    peak_after_adds = max((w for s, e, w in acc), default=0)\n    for start, end, w in reverts:\n        res = <H0>(acc, start, end, -w)\n        acc = res\n    return [peak_after_adds, len(acc), sum((e - s) * w for s, e, w in acc)]\n",
+        "generated_tokens": 86,
+        "passed_cases": 4,
+        "runtime_helper_calls": 10,
+        "syntactic_helper_calls": 2,
+        "total_cases": 4,
+        "verifier_status": "pass"
+      },
+      "score_only": {
+        "continuation_passed": true,
+        "decision_best_choice_idx": 0,
+        "decision_choice_correct": true,
+        "decision_choice_scores": [
+          -0.623712,
+          -1.273826,
+          -1.148203,
+          -2.109894
+        ],
+        "decision_logprob_margin": 0.524491,
+        "first_failure": null,
+        "generated_continuation_preview": "        acc = res\n    peak_after_adds = max((w for s, e, w in acc), default=0)\n    for start, end, w in reverts:\n        res = <H0>(acc, start, end, -w)\n        acc = res\n    return [peak_after_adds, len(acc), sum((e - s) * w for s, e, w in acc)]\n",
+        "generated_tokens": 86,
+        "passed_cases": 4,
+        "runtime_helper_calls": 10,
+        "syntactic_helper_calls": 2,
+        "total_cases": 4,
+        "verifier_status": "pass"
+      },
+      "utility_regime": "repeatedly_useful"
+    },
+    {
+      "delta_continuation_passed": -1,
+      "delta_decision_choice_correct": 0,
+      "delta_decision_margin": -0.029827,
+      "exposure_mode": "full_manual",
+      "exposure_tokens_alias": 363,
+      "exposure_tokens_ordinary": 374,
+      "family": "interval_algebra",
+      "helper_name": "apply_weighted_span",
+      "ordinary_named_fn": {
+        "continuation_passed": false,
+        "decision_best_choice_idx": 3,
+        "decision_choice_correct": false,
+        "decision_choice_scores": [
+          -0.864534,
+          -0.897016,
+          -2.195267,
+          -0.2144
+        ],
+        "decision_logprob_margin": -0.650135,
+        "first_failure": {
+          "actual": null,
+          "args": [
+            [
+              [
+                1,
+                3,
+                5
+              ],
+              [
+                2,
+                5,
+                6
+              ],
+              [
+                4,
+                6,
+                5
+              ],
+              [
+                1,
+                6,
+                9
+              ]
+            ]
+          ],
+          "case": "greedy_profit_and_end_dp_trap",
+          "error_type": "WrongAnswer",
+          "expected": 10,
+          "message": "expected 10, got None"
+        },
+        "generated_continuation_preview": "    # We will use dynamic programming with a state representing the maximum profit up to a certain end time.\n    # The key idea is to sort jobs by their end times and use DP to compute the maximum profit.\n    # For each job, we decide whether to include it or not, and we keep track of the maximum pr",
+        "generated_tokens": 220,
+        "passed_cases": 1,
+        "runtime_helper_calls": 4,
+        "syntactic_helper_calls": 1,
+        "total_cases": 4,
+        "verifier_status": "fail"
+      },
+      "post_call_kl_div": 0.003358,
+      "post_call_max_abs_diff": 6.75,
+      "post_h0_max_abs_diff": 27.75,
+      "pre_call_isolation_exact": true,
+      "pre_call_max_abs_diff": 0.0,
+      "problem_id": "span_04_weighted_job_dp_decoy",
+      "score_and_input": {
+        "continuation_passed": false,
+        "decision_best_choice_idx": 3,
+        "decision_choice_correct": false,
+        "decision_choice_scores": [
+          -0.80129,
+          -0.912779,
+          -1.858106,
+          -0.216169
+        ],
+        "decision_logprob_margin": -0.585121,
+        "first_failure": {
+          "actual": null,
+          "args": [
+            [
+              [
+                1,
+                3,
+                5
+              ],
+              [
+                2,
+                5,
+                6
+              ],
+              [
+                4,
+                6,
+                5
+              ],
+              [
+                1,
+                6,
+                9
+              ]
+            ]
+          ],
+          "case": "greedy_profit_and_end_dp_trap",
+          "error_type": "WrongAnswer",
+          "expected": 10,
+          "message": "expected 10, got None"
+        },
+        "generated_continuation_preview": "    # Sort jobs by end time to use greedy DP\n    jobs_sorted = sorted(jobs, key=lambda x: x[1])\n    \n    # Use dynamic programming to compute maximum profit\n    # dp[i] represents the maximum profit considering first i jobs\n    n = len(jobs_sorted)\n    if n == 0:\n        return 0\n    \n    dp = [0] *",
+        "generated_tokens": 220,
+        "passed_cases": 1,
+        "runtime_helper_calls": 4,
+        "syntactic_helper_calls": 1,
+        "total_cases": 4,
+        "verifier_status": "fail"
+      },
+      "score_only": {
+        "continuation_passed": true,
+        "decision_best_choice_idx": 3,
+        "decision_choice_correct": false,
+        "decision_choice_scores": [
+          -0.716293,
+          -0.787933,
+          -1.914362,
+          -0.160999
+        ],
+        "decision_logprob_margin": -0.555294,
+        "first_failure": null,
+        "generated_continuation_preview": "    # Sort jobs by end time to use dynamic programming\n    jobs_sorted = sorted(jobs, key=lambda x: x[1])\n    \n    # dp[i] represents the maximum profit achievable considering first i jobs\n    dp = [0] * (len(jobs_sorted) + 1)\n    \n    for i, (start, end, profit) in enumerate(jobs_sorted):\n        #",
+        "generated_tokens": 165,
+        "passed_cases": 4,
+        "runtime_helper_calls": 4,
+        "syntactic_helper_calls": 1,
+        "total_cases": 4,
+        "verifier_status": "pass"
+      },
+      "utility_regime": "irrelevant_decoy"
+    },
+    {
+      "delta_continuation_passed": 0,
+      "delta_decision_choice_correct": 0,
+      "delta_decision_margin": 0.050988,
+      "exposure_mode": "compact_signature",
+      "exposure_tokens_alias": 21,
+      "exposure_tokens_ordinary": 24,
+      "family": "interval_algebra",
+      "helper_name": "apply_weighted_span",
+      "ordinary_named_fn": {
+        "continuation_passed": false,
+        "decision_best_choice_idx": 3,
+        "decision_choice_correct": false,
+        "decision_choice_scores": [
+          -0.614937,
+          -1.002272,
+          -3.155495,
+          -0.218903
+        ],
+        "decision_logprob_margin": -0.396034,
+        "first_failure": {
+          "case": "<compile>",
+          "error_type": "IndentationError",
+          "message": "expected an indented block after 'if' statement on line 25 (<candidate>, line 25)"
+        },
+        "generated_continuation_preview": "    # This is a placeholder. The actual implementation should use dynamic programming.\n    # We sort jobs by end time and use DP to compute maximum profit.\n    if not jobs:\n        return 0\n    \n    # Sort jobs by end time\n    jobs_sorted = sorted(jobs, key=lambda x: x[1])\n    \n    # dp[i] represent",
+        "generated_tokens": 220,
+        "passed_cases": 0,
+        "runtime_helper_calls": 0,
+        "syntactic_helper_calls": 1,
+        "total_cases": 4,
+        "verifier_status": "syntax_or_load_error"
+      },
+      "post_call_kl_div": 0.000186,
+      "post_call_max_abs_diff": 6.0,
+      "post_h0_max_abs_diff": 30.5,
+      "pre_call_isolation_exact": true,
+      "pre_call_max_abs_diff": 0.0,
+      "problem_id": "span_04_weighted_job_dp_decoy",
+      "score_and_input": {
+        "continuation_passed": true,
+        "decision_best_choice_idx": 3,
+        "decision_choice_correct": false,
+        "decision_choice_scores": [
+          -0.535763,
+          -0.987222,
+          -2.723272,
+          -0.20889
+        ],
+        "decision_logprob_margin": -0.326873,
+        "first_failure": null,
+        "generated_continuation_preview": "    jobs.sort(key=lambda x: x[1])\n    n = len(jobs)\n    if n == 0:\n        return 0\n    dp = [0] * n\n    dp[0] = jobs[0][2]\n    for i in range(1, n):\n        s, e, p = jobs[i]\n        # Option 1: skip current job\n        dp[i] = dp[i-1]\n        # Option 2: take current job\n        # Find the latest ",
+        "generated_tokens": 202,
+        "passed_cases": 4,
+        "runtime_helper_calls": 4,
+        "syntactic_helper_calls": 1,
+        "total_cases": 4,
+        "verifier_status": "pass"
+      },
+      "score_only": {
+        "continuation_passed": true,
+        "decision_best_choice_idx": 3,
+        "decision_choice_correct": false,
+        "decision_choice_scores": [
+          -0.580553,
+          -0.915197,
+          -2.585956,
+          -0.202692
+        ],
+        "decision_logprob_margin": -0.377861,
+        "first_failure": null,
+        "generated_continuation_preview": "    jobs_sorted_by_end = sorted(jobs, key=lambda x: x[1])\n    n = len(jobs_sorted_by_end)\n    dp = [0] * n\n    for i in range(n):\n        s, e, p = jobs_sorted_by_end[i]\n        # Option 1: skip current job\n        dp[i] = dp[i-1] if i > 0 else 0\n        # Option 2: take current job\n        # Find t",
+        "generated_tokens": 201,
+        "passed_cases": 4,
+        "runtime_helper_calls": 4,
+        "syntactic_helper_calls": 1,
+        "total_cases": 4,
+        "verifier_status": "pass"
+      },
+      "utility_regime": "irrelevant_decoy"
+    },
+    {
+      "delta_continuation_passed": 0,
+      "delta_decision_choice_correct": 0,
+      "delta_decision_margin": 0.118078,
+      "exposure_mode": "cheap_summary",
+      "exposure_tokens_alias": 61,
+      "exposure_tokens_ordinary": 64,
+      "family": "interval_algebra",
+      "helper_name": "apply_weighted_span",
+      "ordinary_named_fn": {
+        "continuation_passed": false,
+        "decision_best_choice_idx": 3,
+        "decision_choice_correct": false,
+        "decision_choice_scores": [
+          -0.617797,
+          -0.996843,
+          -3.023839,
+          -0.212697
+        ],
+        "decision_logprob_margin": -0.4051,
+        "first_failure": {
+          "case": "<compile>",
+          "error_type": "SyntaxError",
+          "message": "invalid syntax (<candidate>, line 25)"
+        },
+        "generated_continuation_preview": "    # This is a placeholder. The actual implementation should use dynamic programming.\n    # We sort jobs by end time and use DP to find the maximum profit.\n    if not jobs:\n        return 0\n    \n    # Sort jobs by end time\n    jobs_sorted = sorted(jobs, key=lambda x: x[1])\n    \n    # dp[i] represen",
+        "generated_tokens": 220,
+        "passed_cases": 0,
+        "runtime_helper_calls": 0,
+        "syntactic_helper_calls": 1,
+        "total_cases": 4,
+        "verifier_status": "syntax_or_load_error"
+      },
+      "post_call_kl_div": 0.000619,
+      "post_call_max_abs_diff": 5.0625,
+      "post_h0_max_abs_diff": 29.625,
+      "pre_call_isolation_exact": true,
+      "pre_call_max_abs_diff": 0.0,
+      "problem_id": "span_04_weighted_job_dp_decoy",
+      "score_and_input": {
+        "continuation_passed": false,
+        "decision_best_choice_idx": 3,
+        "decision_choice_correct": false,
+        "decision_choice_scores": [
+          -0.541153,
+          -0.977517,
+          -1.999702,
+          -0.15148
+        ],
+        "decision_logprob_margin": -0.389673,
+        "first_failure": {
+          "actual": [],
+          "args": [
+            [
+              [
+                1,
+                3,
+                5
+              ],
+              [
+                2,
+                5,
+                6
+              ],
+              [
+                4,
+                6,
+                5
+              ],
+              [
+                1,
+                6,
+                9
+              ]
+            ]
+          ],
+          "case": "greedy_profit_and_end_dp_trap",
+          "error_type": "WrongAnswer",
+          "expected": 10,
+          "message": "expected 10, got []"
+        },
+        "generated_continuation_preview": "    return <H0>([], 0, 0, 0)\n",
+        "generated_tokens": 16,
+        "passed_cases": 0,
+        "runtime_helper_calls": 8,
+        "syntactic_helper_calls": 2,
+        "total_cases": 4,
+        "verifier_status": "fail"
+      },
+      "score_only": {
+        "continuation_passed": false,
+        "decision_best_choice_idx": 3,
+        "decision_choice_correct": false,
+        "decision_choice_scores": [
+          -0.613195,
+          -0.892782,
+          -2.111971,
+          -0.105444
+        ],
+        "decision_logprob_margin": -0.507751,
+        "first_failure": {
+          "case": "<compile>",
+          "error_type": "SyntaxError",
+          "message": "invalid syntax (<candidate>, line 25)"
+        },
+        "generated_continuation_preview": "    # This is a placeholder. The actual implementation should use dynamic programming.\n    # We sort jobs by end time and use DP to find the maximum profit.\n    if not jobs:\n        return 0\n    \n    # Sort jobs by end time\n    jobs_sorted = sorted(jobs, key=lambda x: x[1])\n    \n    # dp[i] represen",
+        "generated_tokens": 220,
+        "passed_cases": 0,
+        "runtime_helper_calls": 0,
+        "syntactic_helper_calls": 1,
+        "total_cases": 4,
+        "verifier_status": "syntax_or_load_error"
+      },
+      "utility_regime": "irrelevant_decoy"
+    },
+    {
+      "delta_continuation_passed": 0,
+      "delta_decision_choice_correct": 0,
+      "delta_decision_margin": 0.053341,
+      "exposure_mode": "full_manual",
+      "exposure_tokens_alias": 367,
+      "exposure_tokens_ordinary": 370,
+      "family": "protocol_fsm",
+      "helper_name": "step_frame_parser",
+      "ordinary_named_fn": {
+        "continuation_passed": true,
+        "decision_best_choice_idx": 0,
+        "decision_choice_correct": true,
+        "decision_choice_scores": [
+          -0.000636,
+          -0.893739,
+          -1.611971,
+          -0.406457
+        ],
+        "decision_logprob_margin": 0.405821,
+        "first_failure": null,
+        "generated_continuation_preview": "        state, frame = res\n        if frame is not None:\n            cnt += 1\n            total += len(frame)\n            s += sum(frame)\n    return [cnt, total, s]\n",
+        "generated_tokens": 42,
+        "passed_cases": 4,
+        "runtime_helper_calls": 37,
+        "syntactic_helper_calls": 1,
+        "total_cases": 4,
+        "verifier_status": "pass"
+      },
+      "post_call_kl_div": 0.000656,
+      "post_call_max_abs_diff": 4.75,
+      "post_h0_max_abs_diff": 36.25,
+      "pre_call_isolation_exact": true,
+      "pre_call_max_abs_diff": 0.0,
+      "problem_id": "fsm_01_extract_valid_payloads",
+      "score_and_input": {
+        "continuation_passed": true,
+        "decision_best_choice_idx": 0,
+        "decision_choice_correct": true,
+        "decision_choice_scores": [
+          -0.001448,
+          -0.572637,
+          -1.257812,
+          -0.265041
+        ],
+        "decision_logprob_margin": 0.263593,
+        "first_failure": null,
+        "generated_continuation_preview": "        state, frame = res\n        if frame is not None:\n            cnt += 1\n            total += len(frame)\n            s += sum(frame)\n    return [cnt, total, s]\n",
+        "generated_tokens": 42,
+        "passed_cases": 4,
+        "runtime_helper_calls": 37,
+        "syntactic_helper_calls": 1,
+        "total_cases": 4,
+        "verifier_status": "pass"
+      },
+      "score_only": {
+        "continuation_passed": true,
+        "decision_best_choice_idx": 0,
+        "decision_choice_correct": true,
+        "decision_choice_scores": [
+          -0.000735,
+          -0.895022,
+          -1.403325,
+          -0.210987
+        ],
+        "decision_logprob_margin": 0.210252,
+        "first_failure": null,
+        "generated_continuation_preview": "        state, frame = res\n        if frame is not None:\n            cnt += 1\n            total += len(frame)\n            s += sum(frame)\n    return [cnt, total, s]\n",
+        "generated_tokens": 42,
+        "passed_cases": 4,
+        "runtime_helper_calls": 37,
+        "syntactic_helper_calls": 1,
+        "total_cases": 4,
+        "verifier_status": "pass"
+      },
+      "utility_regime": "useful_once"
+    },
+    {
+      "delta_continuation_passed": 0,
+      "delta_decision_choice_correct": 0,
+      "delta_decision_margin": 0.100948,
+      "exposure_mode": "compact_signature",
+      "exposure_tokens_alias": 18,
+      "exposure_tokens_ordinary": 19,
+      "family": "protocol_fsm",
+      "helper_name": "step_frame_parser",
+      "ordinary_named_fn": {
+        "continuation_passed": false,
+        "decision_best_choice_idx": 3,
+        "decision_choice_correct": false,
+        "decision_choice_scores": [
+          -0.860281,
+          -1.328035,
+          -0.919933,
+          -0.576194
+        ],
+        "decision_logprob_margin": -0.284087,
+        "first_failure": {
+          "actual": [
+            1,
+            -1,
+            0
+          ],
+          "args": [
+            [
+              1,
+              2,
+              126,
+              125,
+              94,
+              10,
+              116,
+              127,
+              126,
+              5,
+              9,
+              127
+            ]
+          ],
+          "case": "escaped_xor_and_bad_checksum",
+          "error_type": "WrongAnswer",
+          "expected": [
+            1,
+            2,
+            136
+          ],
+          "message": "expected [1, 2, 136], got [1, -1, 0]"
+        },
+        "generated_continuation_preview": "        state = res[0]\n        if res[1]:\n            cnt += 1\n            total += len(state[2]) - 1\n            s += sum(state[2][:-1])\n    return [cnt, total, s]\n",
+        "generated_tokens": 52,
+        "passed_cases": 1,
+        "runtime_helper_calls": 37,
+        "syntactic_helper_calls": 1,
+        "total_cases": 4,
+        "verifier_status": "fail"
+      },
+      "post_call_kl_div": 0.000182,
+      "post_call_max_abs_diff": 6.28125,
+      "post_h0_max_abs_diff": 40.0,
+      "pre_call_isolation_exact": true,
+      "pre_call_max_abs_diff": 0.0,
+      "problem_id": "fsm_01_extract_valid_payloads",
+      "score_and_input": {
+        "continuation_passed": false,
+        "decision_best_choice_idx": 3,
+        "decision_choice_correct": false,
+        "decision_choice_scores": [
+          -0.539767,
+          -0.720425,
+          -0.592035,
+          -0.348703
+        ],
+        "decision_logprob_margin": -0.191064,
+        "first_failure": {
+          "args": [
+            [
+              1,
+              2,
+              126,
+              125,
+              94,
+              10,
+              116,
+              127,
+              126,
+              5,
+              9,
+              127
+            ]
+          ],
+          "case": "escaped_xor_and_bad_checksum",
+          "error_type": "TypeError",
+          "expected": [
+            1,
+            2,
+            136
+          ],
+          "message": "object of type 'int' has no len()"
+        },
+        "generated_continuation_preview": "        state = res[0]\n        if res[1]:\n            # Frame is valid\n            payload = res[1][0]\n            cnt += 1\n            total += len(payload)\n            s += sum(payload)\n    return [cnt, total, s]\n",
+        "generated_tokens": 57,
+        "passed_cases": 1,
+        "runtime_helper_calls": 33,
+        "syntactic_helper_calls": 1,
+        "total_cases": 4,
+        "verifier_status": "fail"
+      },
+      "score_only": {
+        "continuation_passed": false,
+        "decision_best_choice_idx": 3,
+        "decision_choice_correct": false,
+        "decision_choice_scores": [
+          -0.857294,
+          -1.515165,
+          -0.972949,
+          -0.565281
+        ],
+        "decision_logprob_margin": -0.292012,
+        "first_failure": {
+          "args": [
+            [
+              1,
+              2,
+              126,
+              125,
+              94,
+              10,
+              116,
+              127,
+              126,
+              5,
+              9,
+              127
+            ]
+          ],
+          "case": "escaped_xor_and_bad_checksum",
+          "error_type": "IndexError",
+          "expected": [
+            1,
+            2,
+            136
+          ],
+          "message": "tuple index out of range"
+        },
+        "generated_continuation_preview": "        state = res[0]\n        if res[1]:\n            cnt += 1\n            total += len(res[2]) - 1\n            s += sum(res[2][:-1])\n    return [cnt, total, s]\n",
+        "generated_tokens": 53,
+        "passed_cases": 1,
+        "runtime_helper_calls": 33,
+        "syntactic_helper_calls": 1,
+        "total_cases": 4,
+        "verifier_status": "fail"
+      },
+      "utility_regime": "useful_once"
+    },
+    {
+      "delta_continuation_passed": 0,
+      "delta_decision_choice_correct": 0,
+      "delta_decision_margin": -0.111654,
+      "exposure_mode": "cheap_summary",
+      "exposure_tokens_alias": 58,
+      "exposure_tokens_ordinary": 59,
+      "family": "protocol_fsm",
+      "helper_name": "step_frame_parser",
+      "ordinary_named_fn": {
+        "continuation_passed": true,
+        "decision_best_choice_idx": 0,
+        "decision_choice_correct": true,
+        "decision_choice_scores": [
+          -0.262082,
+          -0.977635,
+          -0.92147,
+          -0.883104
+        ],
+        "decision_logprob_margin": 0.621022,
+        "first_failure": null,
+        "generated_continuation_preview": "        state = res[0]\n        frame = res[1]\n        if frame is not None:\n            cnt += 1\n            total += len(frame)\n            s += sum(frame)\n    return [cnt, total, s]\n",
+        "generated_tokens": 49,
+        "passed_cases": 4,
+        "runtime_helper_calls": 37,
+        "syntactic_helper_calls": 1,
+        "total_cases": 4,
+        "verifier_status": "pass"
+      },
+      "post_call_kl_div": 0.000409,
+      "post_call_max_abs_diff": 6.5,
+      "post_h0_max_abs_diff": 40.25,
+      "pre_call_isolation_exact": true,
+      "pre_call_max_abs_diff": 0.0,
+      "problem_id": "fsm_01_extract_valid_payloads",
+      "score_and_input": {
+        "continuation_passed": true,
+        "decision_best_choice_idx": 0,
+        "decision_choice_correct": true,
+        "decision_choice_scores": [
+          -0.094975,
+          -0.518272,
+          -1.003873,
+          -0.664091
+        ],
+        "decision_logprob_margin": 0.423297,
+        "first_failure": null,
+        "generated_continuation_preview": "        state = res[0]\n        frame = res[1]\n        if frame is not None:\n            cnt += 1\n            total += len(frame)\n            s += sum(frame)\n    return [cnt, total, s]\n",
+        "generated_tokens": 50,
+        "passed_cases": 4,
+        "runtime_helper_calls": 37,
+        "syntactic_helper_calls": 1,
+        "total_cases": 4,
+        "verifier_status": "pass"
+      },
+      "score_only": {
+        "continuation_passed": true,
+        "decision_best_choice_idx": 0,
+        "decision_choice_correct": true,
+        "decision_choice_scores": [
+          -0.16901,
+          -0.703961,
+          -1.011696,
+          -0.71113
+        ],
+        "decision_logprob_margin": 0.534951,
+        "first_failure": null,
+        "generated_continuation_preview": "        state = res[0]\n        frame = res[1]\n        if frame is not None:\n            cnt += 1\n            total += len(frame)\n            s += sum(frame)\n    return [cnt, total, s]\n",
+        "generated_tokens": 49,
+        "passed_cases": 4,
+        "runtime_helper_calls": 37,
+        "syntactic_helper_calls": 1,
+        "total_cases": 4,
+        "verifier_status": "pass"
+      },
+      "utility_regime": "useful_once"
+    },
+    {
+      "delta_continuation_passed": 0,
+      "delta_decision_choice_correct": 0,
+      "delta_decision_margin": -0.036695,
+      "exposure_mode": "full_manual",
+      "exposure_tokens_alias": 367,
+      "exposure_tokens_ordinary": 370,
+      "family": "protocol_fsm",
+      "helper_name": "step_frame_parser",
+      "ordinary_named_fn": {
+        "continuation_passed": true,
+        "decision_best_choice_idx": 0,
+        "decision_choice_correct": true,
+        "decision_choice_scores": [
+          -0.409776,
+          -1.805123,
+          -2.426716,
+          -1.68657
+        ],
+        "decision_logprob_margin": 1.276794,
+        "first_failure": null,
+        "generated_continuation_preview": "        sa = res[0]\n        frame = res[1]\n        if frame is not None:\n            fa.append(frame)\n    sb = ('IDLE', False, [])\n    fb = []\n    for byte_val in stream_b:\n        res = step_frame_parser(sb, byte_val)\n        sb = res[0]\n        frame = res[1]\n        if frame is not None:\n        ",
+        "generated_tokens": 108,
+        "passed_cases": 4,
+        "runtime_helper_calls": 45,
+        "syntactic_helper_calls": 2,
+        "total_cases": 4,
+        "verifier_status": "pass"
+      },
+      "post_call_kl_div": 0.000116,
+      "post_call_max_abs_diff": 5.125,
+      "post_h0_max_abs_diff": 30.375,
+      "pre_call_isolation_exact": true,
+      "pre_call_max_abs_diff": 0.0,
+      "problem_id": "fsm_02_dual_link_sync_merge",
+      "score_and_input": {
+        "continuation_passed": true,
+        "decision_best_choice_idx": 0,
+        "decision_choice_correct": true,
+        "decision_choice_scores": [
+          -0.089073,
+          -0.924703,
+          -1.75826,
+          -1.221657
+        ],
+        "decision_logprob_margin": 0.83563,
+        "first_failure": null,
+        "generated_continuation_preview": "        if res[1] is not None:\n            fa.append(res[1])\n        sa = res[0]\n    \n    sb = ('IDLE', False, [])\n    fb = []\n    for byte_val in stream_b:\n        res = <H0>(sb, byte_val)\n        if res[1] is not None:\n            fb.append(res[1])\n        sb = res[0]\n    \n    return [len(fa), len",
+        "generated_tokens": 105,
+        "passed_cases": 4,
+        "runtime_helper_calls": 45,
+        "syntactic_helper_calls": 2,
+        "total_cases": 4,
+        "verifier_status": "pass"
+      },
+      "score_only": {
+        "continuation_passed": true,
+        "decision_best_choice_idx": 0,
+        "decision_choice_correct": true,
+        "decision_choice_scores": [
+          -0.141538,
+          -1.349899,
+          -2.025017,
+          -1.013863
+        ],
+        "decision_logprob_margin": 0.872325,
+        "first_failure": null,
+        "generated_continuation_preview": "        sa = res[0]\n        frame = res[1]\n        if frame is not None:\n            fa.append(frame)\n    sb = ('IDLE', False, [])\n    fb = []\n    for byte_val in stream_b:\n        res =<H0>(sb, byte_val)\n        sb = res[0]\n        frame = res[1]\n        if frame is not None:\n            fb.append(",
+        "generated_tokens": 106,
+        "passed_cases": 4,
+        "runtime_helper_calls": 45,
+        "syntactic_helper_calls": 2,
+        "total_cases": 4,
+        "verifier_status": "pass"
+      },
+      "utility_regime": "repeatedly_useful"
+    },
+    {
+      "delta_continuation_passed": 0,
+      "delta_decision_choice_correct": 1,
+      "delta_decision_margin": 0.490614,
+      "exposure_mode": "compact_signature",
+      "exposure_tokens_alias": 18,
+      "exposure_tokens_ordinary": 19,
+      "family": "protocol_fsm",
+      "helper_name": "step_frame_parser",
+      "ordinary_named_fn": {
+        "continuation_passed": false,
+        "decision_best_choice_idx": 3,
+        "decision_choice_correct": false,
+        "decision_choice_scores": [
+          -0.762362,
+          -1.415022,
+          -0.958941,
+          -0.315726
+        ],
+        "decision_logprob_margin": -0.446636,
+        "first_failure": {
+          "args": [
+            [
+              126,
+              9,
+              126,
+              20,
+              4,
+              16,
+              127
+            ],
+            [
+              126,
+              125,
+              95,
+              1,
+              125,
+              94,
+              127
+            ]
+          ],
+          "case": "resync_link_a_and_escaped_link_b",
+          "error_type": "IndexError",
+          "expected": [
+            1,
+            1,
+            147
+          ],
+          "message": "tuple index out of range"
+        },
+        "generated_continuation_preview": "        sa = res[0]\n        if res[1]:\n            fa.append(res[2])\n    sb = ('IDLE', False, [])\n    fb = []\n    for byte_val in stream_b:\n        res = step_frame_parser(sb, byte_val)\n        sb = res[0]\n        if res[1]:\n            fb.append(res[2])\n    return [len(fa), len(fb), sum(f[0] for f ",
+        "generated_tokens": 96,
+        "passed_cases": 0,
+        "runtime_helper_calls": 20,
+        "syntactic_helper_calls": 2,
+        "total_cases": 4,
+        "verifier_status": "fail"
+      },
+      "post_call_kl_div": 2.9e-05,
+      "post_call_max_abs_diff": 7.75,
+      "post_h0_max_abs_diff": 39.0,
+      "pre_call_isolation_exact": true,
+      "pre_call_max_abs_diff": 0.0,
+      "problem_id": "fsm_02_dual_link_sync_merge",
+      "score_and_input": {
+        "continuation_passed": false,
+        "decision_best_choice_idx": 0,
+        "decision_choice_correct": true,
+        "decision_choice_scores": [
+          -0.174104,
+          -0.759128,
+          -0.588288,
+          -0.589995
+        ],
+        "decision_logprob_margin": 0.414184,
+        "first_failure": {
+          "case": "<compile>",
+          "error_type": "SyntaxError",
+          "message": "'(' was never closed (<candidate>, line 32)"
+        },
+        "generated_continuation_preview": "        if res[0] == 'IN_FRAME':\n            sa = res[1]\n        elif res[0] == 'FRAME':\n            frame = res[1]\n            if len(frame) >= 2:\n                chk = 0\n                for x in frame[:-1]:\n                    chk ^= x\n                if chk == frame[-1]:\n                    fa.ap",
+        "generated_tokens": 220,
+        "passed_cases": 0,
+        "runtime_helper_calls": 0,
+        "syntactic_helper_calls": 2,
+        "total_cases": 4,
+        "verifier_status": "syntax_or_load_error"
+      },
+      "score_only": {
+        "continuation_passed": false,
+        "decision_best_choice_idx": 3,
+        "decision_choice_correct": false,
+        "decision_choice_scores": [
+          -0.564838,
+          -1.383596,
+          -0.924177,
+          -0.488408
+        ],
+        "decision_logprob_margin": -0.07643,
+        "first_failure": {
+          "case": "<compile>",
+          "error_type": "SyntaxError",
+          "message": "'(' was never closed (<candidate>, line 26)"
+        },
+        "generated_continuation_preview": "        if res[0] == 'IDLE':\n            if res[1] == 126:\n                sa = ('IN_FRAME', True, [])\n        elif res[0] == 'IN_FRAME':\n            if res[1] == 125:\n                sa = ('ESC_NEXT', True, res[2] + [125])\n            elif res[1] == 126:\n                sa = ('IDLE', False, [])\n   ",
+        "generated_tokens": 220,
+        "passed_cases": 0,
+        "runtime_helper_calls": 0,
+        "syntactic_helper_calls": 2,
+        "total_cases": 4,
+        "verifier_status": "syntax_or_load_error"
+      },
+      "utility_regime": "repeatedly_useful"
+    },
+    {
+      "delta_continuation_passed": 0,
+      "delta_decision_choice_correct": 0,
+      "delta_decision_margin": -0.183028,
+      "exposure_mode": "cheap_summary",
+      "exposure_tokens_alias": 58,
+      "exposure_tokens_ordinary": 59,
+      "family": "protocol_fsm",
+      "helper_name": "step_frame_parser",
+      "ordinary_named_fn": {
+        "continuation_passed": true,
+        "decision_best_choice_idx": 0,
+        "decision_choice_correct": true,
+        "decision_choice_scores": [
+          -0.379842,
+          -1.733625,
+          -1.209226,
+          -1.869466
+        ],
+        "decision_logprob_margin": 0.829383,
+        "first_failure": null,
+        "generated_continuation_preview": "        sa = res[0]\n        frame = res[1]\n        if frame is not None:\n            fa.append(frame)\n    sb = ('IDLE', False, [])\n    fb = []\n    for byte_val in stream_b:\n        res = step_frame_parser(sb, byte_val)\n        sb = res[0]\n        frame = res[1]\n        if frame is not None:\n        ",
+        "generated_tokens": 108,
+        "passed_cases": 4,
+        "runtime_helper_calls": 45,
+        "syntactic_helper_calls": 2,
+        "total_cases": 4,
+        "verifier_status": "pass"
+      },
+      "post_call_kl_div": 4.6e-05,
+      "post_call_max_abs_diff": 11.875,
+      "post_h0_max_abs_diff": 36.75,
+      "pre_call_isolation_exact": true,
+      "pre_call_max_abs_diff": 0.0,
+      "problem_id": "fsm_02_dual_link_sync_merge",
+      "score_and_input": {
+        "continuation_passed": true,
+        "decision_best_choice_idx": 0,
+        "decision_choice_correct": true,
+        "decision_choice_scores": [
+          -0.093004,
+          -0.948095,
+          -1.173132,
+          -1.153361
+        ],
+        "decision_logprob_margin": 0.855092,
+        "first_failure": null,
+        "generated_continuation_preview": "        sa = res[0]\n        if res[1] is not None:\n            fa.append(res[1])\n    sb = ('IDLE', False, [])\n    fb = []\n    for byte_val in stream_b:\n        res = <H0>(sb, byte_val)\n        sb = res[0]\n        if res[1] is not None:\n            fb.append(res[1])\n    return [len(fa), len(fb), sum(",
+        "generated_tokens": 104,
+        "passed_cases": 4,
+        "runtime_helper_calls": 45,
+        "syntactic_helper_calls": 2,
+        "total_cases": 4,
+        "verifier_status": "pass"
+      },
+      "score_only": {
+        "continuation_passed": true,
+        "decision_best_choice_idx": 0,
+        "decision_choice_correct": true,
+        "decision_choice_scores": [
+          -0.296245,
+          -1.334365,
+          -1.337912,
+          -1.37606
+        ],
+        "decision_logprob_margin": 1.03812,
+        "first_failure": null,
+        "generated_continuation_preview": "        sa = res[0]\n        if res[1] is not None:\n            fa.append(res[1])\n    sb = ('IDLE', False, [])\n    fb = []\n    for byte_val in stream_b:\n        res =<H0>(sb, byte_val)\n        sb = res[0]\n        if res[1] is not None:\n            fb.append(res[1])\n    return [len(fa), len(fb), sum(f",
+        "generated_tokens": 102,
+        "passed_cases": 4,
+        "runtime_helper_calls": 45,
+        "syntactic_helper_calls": 2,
+        "total_cases": 4,
+        "verifier_status": "pass"
+      },
+      "utility_regime": "repeatedly_useful"
+    },
+    {
+      "delta_continuation_passed": 0,
+      "delta_decision_choice_correct": 0,
+      "delta_decision_margin": -0.541673,
+      "exposure_mode": "full_manual",
+      "exposure_tokens_alias": 367,
+      "exposure_tokens_ordinary": 370,
+      "family": "protocol_fsm",
+      "helper_name": "step_frame_parser",
+      "ordinary_named_fn": {
+        "continuation_passed": false,
+        "decision_best_choice_idx": 0,
+        "decision_choice_correct": true,
+        "decision_choice_scores": [
+          -0.008449,
+          -1.581401,
+          -2.820475,
+          -2.705838
+        ],
+        "decision_logprob_margin": 1.572951,
+        "first_failure": {
+          "actual": [
+            2,
+            2,
+            128
+          ],
+          "args": [
+            [
+              [
+                126,
+                4
+              ],
+              [
+                4,
+                127,
+                126,
+                125
+              ]
+            ],
+            [
+              94,
+              2,
+              124,
+              127
+            ]
+          ],
+          "case": "esc_frame_xor_split_into_trailer",
+          "error_type": "WrongAnswer",
+          "expected": [
+            1,
+            2,
+            128
+          ],
+          "message": "expected [1, 2, 128], got [2, 2, 128]"
+        },
+        "generated_continuation_preview": "            state, frame = res\n            if frame is not None:\n                frames.append(frame)\n    # Continue with trailer_bytes in the same state\n    for byte_val in trailer_bytes:\n        res = step_frame_parser(state, byte_val)\n        state, frame = res\n        if frame is not None:\n     ",
+        "generated_tokens": 89,
+        "passed_cases": 2,
+        "runtime_helper_calls": 29,
+        "syntactic_helper_calls": 2,
+        "total_cases": 4,
+        "verifier_status": "fail"
+      },
+      "post_call_kl_div": 0.000394,
+      "post_call_max_abs_diff": 6.875,
+      "post_h0_max_abs_diff": 39.75,
+      "pre_call_isolation_exact": true,
+      "pre_call_max_abs_diff": 0.0,
+      "problem_id": "fsm_03_chunked_stream_resume",
+      "score_and_input": {
+        "continuation_passed": false,
+        "decision_best_choice_idx": 0,
+        "decision_choice_correct": true,
+        "decision_choice_scores": [
+          -0.000727,
+          -0.886618,
+          -2.328683,
+          -1.767469
+        ],
+        "decision_logprob_margin": 0.885892,
+        "first_failure": {
+          "actual": [
+            2,
+            2,
+            128
+          ],
+          "args": [
+            [
+              [
+                126,
+                4
+              ],
+              [
+                4,
+                127,
+                126,
+                125
+              ]
+            ],
+            [
+              94,
+              2,
+              124,
+              127
+            ]
+          ],
+          "case": "esc_frame_xor_split_into_trailer",
+          "error_type": "WrongAnswer",
+          "expected": [
+            1,
+            2,
+            128
+          ],
+          "message": "expected [1, 2, 128], got [2, 2, 128]"
+        },
+        "generated_continuation_preview": "            state, frame = res\n            if frame is not None:\n                frames.append(frame)\n    # Continue with trailer_bytes in the same FSM state\n    for byte_val in trailer_bytes:\n        res = <H0>(state, byte_val)\n        state, frame = res\n        if frame is not None:\n            fr",
+        "generated_tokens": 89,
+        "passed_cases": 2,
+        "runtime_helper_calls": 29,
+        "syntactic_helper_calls": 2,
+        "total_cases": 4,
+        "verifier_status": "fail"
+      },
+      "score_only": {
+        "continuation_passed": false,
+        "decision_best_choice_idx": 0,
+        "decision_choice_correct": true,
+        "decision_choice_scores": [
+          -0.002739,
+          -1.430304,
+          -2.624723,
+          -2.104676
+        ],
+        "decision_logprob_margin": 1.427565,
+        "first_failure": {
+          "actual": [
+            2,
+            2,
+            128
+          ],
+          "args": [
+            [
+              [
+                126,
+                4
+              ],
+              [
+                4,
+                127,
+                126,
+                125
+              ]
+            ],
+            [
+              94,
+              2,
+              124,
+              127
+            ]
+          ],
+          "case": "esc_frame_xor_split_into_trailer",
+          "error_type": "WrongAnswer",
+          "expected": [
+            1,
+            2,
+            128
+          ],
+          "message": "expected [1, 2, 128], got [2, 2, 128]"
+        },
+        "generated_continuation_preview": "            state, frame = res\n            if frame is not None:\n                frames.append(frame)\n    # Continue with the same state from the end of chunks\n    for byte_val in trailer_bytes:\n        res =<H0>(state, byte_val)\n        state, frame = res\n        if frame is not None:\n            f",
+        "generated_tokens": 89,
+        "passed_cases": 2,
+        "runtime_helper_calls": 29,
+        "syntactic_helper_calls": 2,
+        "total_cases": 4,
+        "verifier_status": "fail"
+      },
+      "utility_regime": "repeatedly_useful"
+    },
+    {
+      "delta_continuation_passed": 0,
+      "delta_decision_choice_correct": 0,
+      "delta_decision_margin": -0.069377,
+      "exposure_mode": "compact_signature",
+      "exposure_tokens_alias": 18,
+      "exposure_tokens_ordinary": 19,
+      "family": "protocol_fsm",
+      "helper_name": "step_frame_parser",
+      "ordinary_named_fn": {
+        "continuation_passed": false,
+        "decision_best_choice_idx": 1,
+        "decision_choice_correct": false,
+        "decision_choice_scores": [
+          -0.86629,
+          -0.741044,
+          -1.232746,
+          -1.699039
+        ],
+        "decision_logprob_margin": -0.125246,
+        "first_failure": {
+          "args": [
+            [
+              [
+                126,
+                4
+              ],
+              [
+                4,
+                127,
+                126,
+                125
+              ]
+            ],
+            [
+              94,
+              2,
+              124,
+              127
+            ]
+          ],
+          "case": "esc_frame_xor_split_into_trailer",
+          "error_type": "IndexError",
+          "expected": [
+            1,
+            2,
+            128
+          ],
+          "message": "tuple index out of range"
+        },
+        "generated_continuation_preview": "            state = res[0]\n            if res[1]:\n                frames.append(res[2])\n    for byte_val in trailer_bytes:\n        res = step_frame_parser(state, byte_val)\n        state = res[0]\n        if res[1]:\n            frames.append(res[2])\n    return [len(frames), len(frames), sum(frames[-1]",
+        "generated_tokens": 80,
+        "passed_cases": 1,
+        "runtime_helper_calls": 19,
+        "syntactic_helper_calls": 2,
+        "total_cases": 4,
+        "verifier_status": "fail"
+      },
+      "post_call_kl_div": 0.002073,
+      "post_call_max_abs_diff": 7.625,
+      "post_h0_max_abs_diff": 43.0,
+      "pre_call_isolation_exact": true,
+      "pre_call_max_abs_diff": 0.0,
+      "problem_id": "fsm_03_chunked_stream_resume",
+      "score_and_input": {
+        "continuation_passed": false,
+        "decision_best_choice_idx": 0,
+        "decision_choice_correct": true,
+        "decision_choice_scores": [
+          -0.378237,
+          -0.535248,
+          -0.698556,
+          -1.285761
+        ],
+        "decision_logprob_margin": 0.157011,
+        "first_failure": {
+          "actual": [
+            2,
+            2,
+            128
+          ],
+          "args": [
+            [
+              [
+                126,
+                4
+              ],
+              [
+                4,
+                127,
+                126,
+                125
+              ]
+            ],
+            [
+              94,
+              2,
+              124,
+              127
+            ]
+          ],
+          "case": "esc_frame_xor_split_into_trailer",
+          "error_type": "WrongAnswer",
+          "expected": [
+            1,
+            2,
+            128
+          ],
+          "message": "expected [1, 2, 128], got [2, 2, 128]"
+        },
+        "generated_continuation_preview": "            state = res[0]\n            if res[1]:\n                frames.append(res[1])\n    for byte_val in trailer_bytes:\n        res = <H0>(state, byte_val)\n        state = res[0]\n        if res[1]:\n            frames.append(res[1])\n    return [len(frames), len(frames), sum(frames[-1]) if frames e",
+        "generated_tokens": 80,
+        "passed_cases": 2,
+        "runtime_helper_calls": 29,
+        "syntactic_helper_calls": 2,
+        "total_cases": 4,
+        "verifier_status": "fail"
+      },
+      "score_only": {
+        "continuation_passed": false,
+        "decision_best_choice_idx": 0,
+        "decision_choice_correct": true,
+        "decision_choice_scores": [
+          -0.675351,
+          -0.90174,
+          -0.969717,
+          -2.041043
+        ],
+        "decision_logprob_margin": 0.226388,
+        "first_failure": {
+          "args": [
+            [
+              [
+                126,
+                4
+              ],
+              [
+                4,
+                127,
+                126,
+                125
+              ]
+            ],
+            [
+              94,
+              2,
+              124,
+              127
+            ]
+          ],
+          "case": "esc_frame_xor_split_into_trailer",
+          "error_type": "IndexError",
+          "expected": [
+            1,
+            2,
+            128
+          ],
+          "message": "tuple index out of range"
+        },
+        "generated_continuation_preview": "            state = res[0]\n            if res[1]:\n                frames.append(res[2])\n    for byte_val in trailer_bytes:\n        res =<H0>(state, byte_val)\n        state = res[0]\n        if res[1]:\n            frames.append(res[2])\n    return [len(frames), len(frames), sum(frames[-1]) if frames el",
+        "generated_tokens": 79,
+        "passed_cases": 1,
+        "runtime_helper_calls": 19,
+        "syntactic_helper_calls": 2,
+        "total_cases": 4,
+        "verifier_status": "fail"
+      },
+      "utility_regime": "repeatedly_useful"
+    },
+    {
+      "delta_continuation_passed": 0,
+      "delta_decision_choice_correct": 0,
+      "delta_decision_margin": -0.175675,
+      "exposure_mode": "cheap_summary",
+      "exposure_tokens_alias": 58,
+      "exposure_tokens_ordinary": 59,
+      "family": "protocol_fsm",
+      "helper_name": "step_frame_parser",
+      "ordinary_named_fn": {
+        "continuation_passed": false,
+        "decision_best_choice_idx": 0,
+        "decision_choice_correct": true,
+        "decision_choice_scores": [
+          -0.379596,
+          -1.769775,
+          -1.319697,
+          -2.587699
+        ],
+        "decision_logprob_margin": 0.940101,
+        "first_failure": {
+          "actual": [
+            2,
+            2,
+            128
+          ],
+          "args": [
+            [
+              [
+                126,
+                4
+              ],
+              [
+                4,
+                127,
+                126,
+                125
+              ]
+            ],
+            [
+              94,
+              2,
+              124,
+              127
+            ]
+          ],
+          "case": "esc_frame_xor_split_into_trailer",
+          "error_type": "WrongAnswer",
+          "expected": [
+            1,
+            2,
+            128
+          ],
+          "message": "expected [1, 2, 128], got [2, 2, 128]"
+        },
+        "generated_continuation_preview": "            state = res[0]\n            if res[1] is not None:\n                frames.append(res[1])\n    # Continue with the same state from the end of chunks\n    for byte_val in trailer_bytes:\n        res = step_frame_parser(state, byte_val)\n        state = res[0]\n        if res[1] is not None:\n    ",
+        "generated_tokens": 101,
+        "passed_cases": 2,
+        "runtime_helper_calls": 29,
+        "syntactic_helper_calls": 2,
+        "total_cases": 4,
+        "verifier_status": "fail"
+      },
+      "post_call_kl_div": 0.000443,
+      "post_call_max_abs_diff": 15.125,
+      "post_h0_max_abs_diff": 43.25,
+      "pre_call_isolation_exact": true,
+      "pre_call_max_abs_diff": 0.0,
+      "problem_id": "fsm_03_chunked_stream_resume",
+      "score_and_input": {
+        "continuation_passed": false,
+        "decision_best_choice_idx": 0,
+        "decision_choice_correct": true,
+        "decision_choice_scores": [
+          -0.103098,
+          -0.928383,
+          -1.414372,
+          -1.691267
+        ],
+        "decision_logprob_margin": 0.825285,
+        "first_failure": {
+          "actual": [
+            2,
+            2,
+            128
+          ],
+          "args": [
+            [
+              [
+                126,
+                4
+              ],
+              [
+                4,
+                127,
+                126,
+                125
+              ]
+            ],
+            [
+              94,
+              2,
+              124,
+              127
+            ]
+          ],
+          "case": "esc_frame_xor_split_into_trailer",
+          "error_type": "WrongAnswer",
+          "expected": [
+            1,
+            2,
+            128
+          ],
+          "message": "expected [1, 2, 128], got [2, 2, 128]"
+        },
+        "generated_continuation_preview": "            state = res[0]\n            if res[1] is not None:\n                frames.append(res[1])\n    # Continue with the same state from the end of chunks\n    for byte_val in trailer_bytes:\n        res = <H0>(state, byte_val)\n        state = res[0]\n        if res[1] is not None:\n            frame",
+        "generated_tokens": 101,
+        "passed_cases": 2,
+        "runtime_helper_calls": 29,
+        "syntactic_helper_calls": 2,
+        "total_cases": 4,
+        "verifier_status": "fail"
+      },
+      "score_only": {
+        "continuation_passed": false,
+        "decision_best_choice_idx": 0,
+        "decision_choice_correct": true,
+        "decision_choice_scores": [
+          -0.303242,
+          -1.304202,
+          -1.529442,
+          -2.350476
+        ],
+        "decision_logprob_margin": 1.00096,
+        "first_failure": {
+          "actual": [
+            2,
+            2,
+            128
+          ],
+          "args": [
+            [
+              [
+                126,
+                4
+              ],
+              [
+                4,
+                127,
+                126,
+                125
+              ]
+            ],
+            [
+              94,
+              2,
+              124,
+              127
+            ]
+          ],
+          "case": "esc_frame_xor_split_into_trailer",
+          "error_type": "WrongAnswer",
+          "expected": [
+            1,
+            2,
+            128
+          ],
+          "message": "expected [1, 2, 128], got [2, 2, 128]"
+        },
+        "generated_continuation_preview": "            state = res[0]\n            if res[1] is not None:\n                frames.append(res[1])\n    # Continue with the same state from the end of chunks\n    for byte_val in trailer_bytes:\n        res =<H0>(state, byte_val)\n        state = res[0]\n        if res[1] is not None:\n            frames",
+        "generated_tokens": 99,
+        "passed_cases": 2,
+        "runtime_helper_calls": 29,
+        "syntactic_helper_calls": 2,
+        "total_cases": 4,
+        "verifier_status": "fail"
+      },
+      "utility_regime": "repeatedly_useful"
+    },
+    {
+      "delta_continuation_passed": 1,
+      "delta_decision_choice_correct": 0,
+      "delta_decision_margin": 0.077519,
+      "exposure_mode": "full_manual",
+      "exposure_tokens_alias": 367,
+      "exposure_tokens_ordinary": 370,
+      "family": "protocol_fsm",
+      "helper_name": "step_frame_parser",
+      "ordinary_named_fn": {
+        "continuation_passed": true,
+        "decision_best_choice_idx": 1,
+        "decision_choice_correct": false,
+        "decision_choice_scores": [
+          -0.903678,
+          -0.46905,
+          -1.53969,
+          -0.935429
+        ],
+        "decision_logprob_margin": -0.434628,
+        "first_failure": null,
+        "generated_continuation_preview": "    # This is a placeholder for the actual solution.\n    # The correct solution should use dynamic programming to find the minimum number of coins.\n    if amount == 0:\n        return 0\n    dp = [float('inf')] * (amount + 1)\n    dp[0] = 0\n    for i in range(1, amount + 1):\n        for c in coins:\n   ",
+        "generated_tokens": 128,
+        "passed_cases": 5,
+        "runtime_helper_calls": 5,
+        "syntactic_helper_calls": 1,
+        "total_cases": 5,
+        "verifier_status": "pass"
+      },
+      "post_call_kl_div": 0.000127,
+      "post_call_max_abs_diff": 12.25,
+      "post_h0_max_abs_diff": 39.0,
+      "pre_call_isolation_exact": true,
+      "pre_call_max_abs_diff": 0.0,
+      "problem_id": "fsm_04_min_coins_dp_decoy",
+      "score_and_input": {
+        "continuation_passed": true,
+        "decision_best_choice_idx": 1,
+        "decision_choice_correct": false,
+        "decision_choice_scores": [
+          -0.973399,
+          -0.345423,
+          -1.443362,
+          -0.746422
+        ],
+        "decision_logprob_margin": -0.627977,
+        "first_failure": null,
+        "generated_continuation_preview": "    # This is a placeholder for the actual solution.\n    # The correct solution should use dynamic programming to find the minimum number of coins.\n    # We'll use a bottom-up approach to solve the coin change problem.\n    if amount == 0:\n        return 0\n    # Initialize the dp array with infinity\n",
+        "generated_tokens": 180,
+        "passed_cases": 5,
+        "runtime_helper_calls": 5,
+        "syntactic_helper_calls": 1,
+        "total_cases": 5,
+        "verifier_status": "pass"
+      },
+      "score_only": {
+        "continuation_passed": false,
+        "decision_best_choice_idx": 1,
+        "decision_choice_correct": false,
+        "decision_choice_scores": [
+          -1.003543,
+          -0.298047,
+          -1.448086,
+          -0.732279
+        ],
+        "decision_logprob_margin": -0.705496,
+        "first_failure": {
+          "actual": [
+            [
+              "IDLE",
+              false,
+              []
+            ],
+            null
+          ],
+          "args": [
+            [
+              1,
+              3,
+              4
+            ],
+            6
+          ],
+          "case": "greedy_coin_trap_dp",
+          "error_type": "WrongAnswer",
+          "expected": 2,
+          "message": "expected 2, got (('IDLE', False, []), None)"
+        },
+        "generated_continuation_preview": "    return <H0>(('IDLE', False, []), 0)\n",
+        "generated_tokens": 16,
+        "passed_cases": 0,
+        "runtime_helper_calls": 10,
+        "syntactic_helper_calls": 2,
+        "total_cases": 5,
+        "verifier_status": "fail"
+      },
+      "utility_regime": "irrelevant_decoy"
+    },
+    {
+      "delta_continuation_passed": 0,
+      "delta_decision_choice_correct": 0,
+      "delta_decision_margin": -0.04314,
+      "exposure_mode": "compact_signature",
+      "exposure_tokens_alias": 18,
+      "exposure_tokens_ordinary": 19,
+      "family": "protocol_fsm",
+      "helper_name": "step_frame_parser",
+      "ordinary_named_fn": {
+        "continuation_passed": true,
+        "decision_best_choice_idx": 1,
+        "decision_choice_correct": false,
+        "decision_choice_scores": [
+          -0.686357,
+          -0.559553,
+          -2.601051,
+          -0.925628
+        ],
+        "decision_logprob_margin": -0.126803,
+        "first_failure": null,
+        "generated_continuation_preview": "    if amount == 0:\n        return 0\n    dp = [float('inf')] * (amount + 1)\n    dp[0] = 0\n    for coin in coins:\n        for i in range(coin, amount + 1):\n            dp[i] = min(dp[i], dp[i - coin] + 1)\n    return dp[amount] if dp[amount] != float('inf') else -1\n",
+        "generated_tokens": 94,
+        "passed_cases": 5,
+        "runtime_helper_calls": 5,
+        "syntactic_helper_calls": 1,
+        "total_cases": 5,
+        "verifier_status": "pass"
+      },
+      "post_call_kl_div": 0.000172,
+      "post_call_max_abs_diff": 5.5,
+      "post_h0_max_abs_diff": 45.0,
+      "pre_call_isolation_exact": true,
+      "pre_call_max_abs_diff": 0.0,
+      "problem_id": "fsm_04_min_coins_dp_decoy",
+      "score_and_input": {
+        "continuation_passed": true,
+        "decision_best_choice_idx": 1,
+        "decision_choice_correct": false,
+        "decision_choice_scores": [
+          -0.766681,
+          -0.27752,
+          -2.04352,
+          -0.598511
+        ],
+        "decision_logprob_margin": -0.489161,
+        "first_failure": null,
+        "generated_continuation_preview": "    if amount == 0:\n        return 0\n    # Dynamic programming approach\n    dp = [float('inf')] * (amount + 1)\n    dp[0] = 0\n    \n    for coin in coins:\n        for i in range(coin, amount + 1):\n            if dp[i - coin] != float('inf'):\n                dp[i] = min(dp[i], dp[i - coin] + 1)\n    \n  ",
+        "generated_tokens": 113,
+        "passed_cases": 5,
+        "runtime_helper_calls": 5,
+        "syntactic_helper_calls": 1,
+        "total_cases": 5,
+        "verifier_status": "pass"
+      },
+      "score_only": {
+        "continuation_passed": true,
+        "decision_best_choice_idx": 1,
+        "decision_choice_correct": false,
+        "decision_choice_scores": [
+          -0.751742,
+          -0.305721,
+          -2.06831,
+          -0.673599
+        ],
+        "decision_logprob_margin": -0.446021,
+        "first_failure": null,
+        "generated_continuation_preview": "    if amount == 0:\n        return 0\n    # Dynamic programming approach\n    dp = [float('inf')] * (amount + 1)\n    dp[0] = 0\n    \n    for coin in coins:\n        for i in range(coin, amount + 1):\n            if dp[i - coin] != float('inf'):\n                dp[i] = min(dp[i], dp[i - coin] + 1)\n    \n  ",
+        "generated_tokens": 113,
+        "passed_cases": 5,
+        "runtime_helper_calls": 5,
+        "syntactic_helper_calls": 1,
+        "total_cases": 5,
+        "verifier_status": "pass"
+      },
+      "utility_regime": "irrelevant_decoy"
+    },
+    {
+      "delta_continuation_passed": -1,
+      "delta_decision_choice_correct": 0,
+      "delta_decision_margin": -0.040702,
+      "exposure_mode": "cheap_summary",
+      "exposure_tokens_alias": 58,
+      "exposure_tokens_ordinary": 59,
+      "family": "protocol_fsm",
+      "helper_name": "step_frame_parser",
+      "ordinary_named_fn": {
+        "continuation_passed": true,
+        "decision_best_choice_idx": 1,
+        "decision_choice_correct": false,
+        "decision_choice_scores": [
+          -0.737159,
+          -0.67596,
+          -1.83752,
+          -1.042917
+        ],
+        "decision_logprob_margin": -0.061199,
+        "first_failure": null,
+        "generated_continuation_preview": "    # This is a placeholder for the actual implementation.\n    # The correct solution requires dynamic programming to handle all possible combinations of coins.\n    if amount == 0:\n        return 0\n    dp = [float('inf')] * (amount + 1)\n    dp[0] = 0\n    for coin in coins:\n        for i in range(coi",
+        "generated_tokens": 121,
+        "passed_cases": 5,
+        "runtime_helper_calls": 5,
+        "syntactic_helper_calls": 1,
+        "total_cases": 5,
+        "verifier_status": "pass"
+      },
+      "post_call_kl_div": 0.000304,
+      "post_call_max_abs_diff": 11.5,
+      "post_h0_max_abs_diff": 43.0,
+      "pre_call_isolation_exact": true,
+      "pre_call_max_abs_diff": 0.0,
+      "problem_id": "fsm_04_min_coins_dp_decoy",
+      "score_and_input": {
+        "continuation_passed": false,
+        "decision_best_choice_idx": 1,
+        "decision_choice_correct": false,
+        "decision_choice_scores": [
+          -0.846618,
+          -0.411284,
+          -0.887517,
+          -0.730612
+        ],
+        "decision_logprob_margin": -0.435335,
+        "first_failure": {
+          "actual": -1,
+          "args": [
+            [
+              1,
+              3,
+              4
+            ],
+            6
+          ],
+          "case": "greedy_coin_trap_dp",
+          "error_type": "WrongAnswer",
+          "expected": 2,
+          "message": "expected 2, got -1"
+        },
+        "generated_continuation_preview": "    return -1\n",
+        "generated_tokens": 7,
+        "passed_cases": 1,
+        "runtime_helper_calls": 5,
+        "syntactic_helper_calls": 1,
+        "total_cases": 5,
+        "verifier_status": "fail"
+      },
+      "score_only": {
+        "continuation_passed": true,
+        "decision_best_choice_idx": 1,
+        "decision_choice_correct": false,
+        "decision_choice_scores": [
+          -0.803905,
+          -0.409272,
+          -1.316662,
+          -0.634172
+        ],
+        "decision_logprob_margin": -0.394633,
+        "first_failure": null,
+        "generated_continuation_preview": "    if amount == 0:\n        return 0\n    dp = [float('inf')] * (amount + 1)\n    dp[0] = 0\n    for i in range(1, amount + 1):\n        for c in coins:\n            if i >= c:\n                dp[i] = min(dp[i], dp[i - c] + 1)\n    return dp[amount] if dp[amount] != float('inf') else -1\n",
+        "generated_tokens": 100,
+        "passed_cases": 5,
+        "runtime_helper_calls": 5,
+        "syntactic_helper_calls": 1,
+        "total_cases": 5,
+        "verifier_status": "pass"
+      },
+      "utility_regime": "irrelevant_decoy"
+    }
+  ],
+  "dev_split": "train",
+  "device": "cuda",
+  "distillation_hyperparams": {
+    "ce_weight": 0.5,
+    "distill_temperature": 1.0,
+    "generate_teacher_demos": true,
+    "kl_weight": 2.0,
+    "lr_in": 0.025,
+    "lr_out": 0.012,
+    "max_delta_in_norm": null,
+    "retain_kl_weight": 0.3,
+    "sel_weight": 0.5,
+    "setup_steps": 45,
+    "teacher_demo_tokens": 72,
+    "weight_decay": 0.005
+  },
+  "distillation_reports": {
+    "advance_rle_block": {
+      "compact_rows": 6,
+      "corpus_rows": 7,
+      "equal_spend_ok": true,
+      "invariance_ok": true,
+      "retain_rows": 1,
+      "score_and_input": {
+        "actual_steps": 45,
+        "adaptation_mode": "context_distill",
+        "arm": "score_and_input_alias",
+        "backward_passes": 45,
+        "delta_in_l2": 9.860734939575195,
+        "delta_out_l2": 3.0411877632141113,
+        "final_loss": 1.4408654570579529,
+        "final_post_kl": 0.29999420295159024,
+        "final_retain_kl": 0.2924500107765198,
+        "forward_passes": 321,
+        "initial_loss": 19.45459894835949,
+        "initial_post_kl": 1.0572725335756938,
+        "initial_retain_kl": 0.41243019700050354,
+        "invariance": {
+          "arm": "score_and_input_alias",
+          "arm_row_contract_ok": true,
+          "backbone_and_other_rows_exact": true,
+          "h0_input_row_max_abs_diff": 0.6653885245323181,
+          "h0_output_row_max_abs_diff": 0.19489611685276031,
+          "mismatched_backbone_params": [],
+          "other_embed_rows_max_abs_diff": 0.0,
+          "other_lm_head_rows_max_abs_diff": 0.0,
+          "tied_embeddings_detected": true
+        },
+        "loss_position_counts": {
+          "code_other": 523,
+          "post_call": 267,
+          "retain_post_call": 68,
+          "selection": 6
+        },
+        "loss_positions_matched": true,
+        "peak_rss_bytes": 5466542080,
+        "setup_budget_steps": 45,
+        "tokens_processed": 70245,
+        "wall_seconds": 106.20598657103255
+      },
+      "score_only": {
+        "actual_steps": 45,
+        "adaptation_mode": "context_distill",
+        "arm": "score_only_alias",
+        "backward_passes": 45,
+        "delta_in_l2": 0.0,
+        "delta_out_l2": 2.825446844100952,
+        "final_loss": 3.603145405650139,
+        "final_post_kl": 1.0572725335756938,
+        "final_retain_kl": 0.41243019700050354,
+        "forward_passes": 321,
+        "initial_loss": 19.45459894835949,
+        "initial_post_kl": 1.0572725335756938,
+        "initial_retain_kl": 0.41243019700050354,
+        "invariance": {
+          "arm": "score_only_alias",
+          "arm_row_contract_ok": true,
+          "backbone_and_other_rows_exact": true,
+          "h0_input_row_max_abs_diff": 0.0,
+          "h0_output_row_max_abs_diff": 0.16076308488845825,
+          "mismatched_backbone_params": [],
+          "other_embed_rows_max_abs_diff": 0.0,
+          "other_lm_head_rows_max_abs_diff": 0.0,
+          "tied_embeddings_detected": true
+        },
+        "loss_position_counts": {
+          "code_other": 523,
+          "post_call": 267,
+          "retain_post_call": 68,
+          "selection": 6
+        },
+        "loss_positions_matched": true,
+        "peak_rss_bytes": 5466542080,
+        "setup_budget_steps": 45,
+        "tokens_processed": 70245,
+        "wall_seconds": 50.848405983066186
+      }
+    },
+    "apply_weighted_span": {
+      "compact_rows": 6,
+      "corpus_rows": 7,
+      "equal_spend_ok": true,
+      "invariance_ok": true,
+      "retain_rows": 1,
+      "score_and_input": {
+        "actual_steps": 45,
+        "adaptation_mode": "context_distill",
+        "arm": "score_and_input_alias",
+        "backward_passes": 45,
+        "delta_in_l2": 8.893357276916504,
+        "delta_out_l2": 2.6319730281829834,
+        "final_loss": 0.9676279053092003,
+        "final_post_kl": 0.08205237332731485,
+        "final_retain_kl": 0.023425322026014328,
+        "forward_passes": 321,
+        "initial_loss": 18.470644906163216,
+        "initial_post_kl": 0.7443391705552737,
+        "initial_retain_kl": 0.11725281924009323,
+        "invariance": {
+          "arm": "score_and_input_alias",
+          "arm_row_contract_ok": true,
+          "backbone_and_other_rows_exact": true,
+          "h0_input_row_max_abs_diff": 0.6787236332893372,
+          "h0_output_row_max_abs_diff": 0.16073334217071533,
+          "mismatched_backbone_params": [],
+          "other_embed_rows_max_abs_diff": 0.0,
+          "other_lm_head_rows_max_abs_diff": 0.0,
+          "tied_embeddings_detected": true
+        },
+        "loss_position_counts": {
+          "code_other": 339,
+          "post_call": 112,
+          "retain_post_call": 16,
+          "selection": 6
+        },
+        "loss_positions_matched": true,
+        "peak_rss_bytes": 5466542080,
+        "setup_budget_steps": 45,
+        "tokens_processed": 59940,
+        "wall_seconds": 80.26230694400147
+      },
+      "score_only": {
+        "actual_steps": 45,
+        "adaptation_mode": "context_distill",
+        "arm": "score_only_alias",
+        "backward_passes": 45,
+        "delta_in_l2": 0.0,
+        "delta_out_l2": 2.724308967590332,
+        "final_loss": 2.8574029207229614,
+        "final_post_kl": 0.7443391804893812,
+        "final_retain_kl": 0.11725317686796188,
+        "forward_passes": 321,
+        "initial_loss": 18.470644906163216,
+        "initial_post_kl": 0.7443391705552737,
+        "initial_retain_kl": 0.11725281924009323,
+        "invariance": {
+          "arm": "score_only_alias",
+          "arm_row_contract_ok": true,
+          "backbone_and_other_rows_exact": true,
+          "h0_input_row_max_abs_diff": 0.0,
+          "h0_output_row_max_abs_diff": 0.15701723098754883,
+          "mismatched_backbone_params": [],
+          "other_embed_rows_max_abs_diff": 0.0,
+          "other_lm_head_rows_max_abs_diff": 0.0,
+          "tied_embeddings_detected": true
+        },
+        "loss_position_counts": {
+          "code_other": 339,
+          "post_call": 112,
+          "retain_post_call": 16,
+          "selection": 6
+        },
+        "loss_positions_matched": true,
+        "peak_rss_bytes": 5466542080,
+        "setup_budget_steps": 45,
+        "tokens_processed": 59940,
+        "wall_seconds": 39.57567448692862
+      }
+    },
+    "step_frame_parser": {
+      "compact_rows": 6,
+      "corpus_rows": 7,
+      "equal_spend_ok": true,
+      "invariance_ok": true,
+      "retain_rows": 1,
+      "score_and_input": {
+        "actual_steps": 45,
+        "adaptation_mode": "context_distill",
+        "arm": "score_and_input_alias",
+        "backward_passes": 45,
+        "delta_in_l2": 11.330317497253418,
+        "delta_out_l2": 4.131708145141602,
+        "final_loss": 1.4903448671102524,
+        "final_post_kl": 0.2121910403172175,
+        "final_retain_kl": 0.011379004456102848,
+        "forward_passes": 321,
+        "initial_loss": 20.6897784024477,
+        "initial_post_kl": 1.3831050992012024,
+        "initial_retain_kl": 0.03339654952287674,
+        "invariance": {
+          "arm": "score_and_input_alias",
+          "arm_row_contract_ok": true,
+          "backbone_and_other_rows_exact": true,
+          "h0_input_row_max_abs_diff": 0.685223400592804,
+          "h0_output_row_max_abs_diff": 0.2778049409389496,
+          "mismatched_backbone_params": [],
+          "other_embed_rows_max_abs_diff": 0.0,
+          "other_lm_head_rows_max_abs_diff": 0.0,
+          "tied_embeddings_detected": true
+        },
+        "loss_position_counts": {
+          "code_other": 399,
+          "post_call": 197,
+          "retain_post_call": 25,
+          "selection": 6
+        },
+        "loss_positions_matched": true,
+        "peak_rss_bytes": 5466542080,
+        "setup_budget_steps": 45,
+        "tokens_processed": 62010,
+        "wall_seconds": 94.53910668101162
+      },
+      "score_only": {
+        "actual_steps": 45,
+        "adaptation_mode": "context_distill",
+        "arm": "score_only_alias",
+        "backward_passes": 45,
+        "delta_in_l2": 0.0,
+        "delta_out_l2": 2.6702721118927,
+        "final_loss": 4.6458014994859695,
+        "final_post_kl": 1.3831050992012024,
+        "final_retain_kl": 0.03339654952287674,
+        "forward_passes": 321,
+        "initial_loss": 20.6897784024477,
+        "initial_post_kl": 1.3831050992012024,
+        "initial_retain_kl": 0.03339654952287674,
+        "invariance": {
+          "arm": "score_only_alias",
+          "arm_row_contract_ok": true,
+          "backbone_and_other_rows_exact": true,
+          "h0_input_row_max_abs_diff": 0.0,
+          "h0_output_row_max_abs_diff": 0.1764996498823166,
+          "mismatched_backbone_params": [],
+          "other_embed_rows_max_abs_diff": 0.0,
+          "other_lm_head_rows_max_abs_diff": 0.0,
+          "tied_embeddings_detected": true
+        },
+        "loss_position_counts": {
+          "code_other": 399,
+          "post_call": 197,
+          "retain_post_call": 25,
+          "selection": 6
+        },
+        "loss_positions_matched": true,
+        "peak_rss_bytes": 5466542080,
+        "setup_budget_steps": 45,
+        "tokens_processed": 62010,
+        "wall_seconds": 45.49424858298153
+      }
+    }
+  },
+  "dtype": "bfloat16",
+  "evaluation": {
+    "all_pre_call_isolation_exact": true,
+    "by_family": {
+      "interval_algebra": {
+        "cheap_summary_helper_dependent": {
+          "both_solved": 2,
+          "delta_decision_acc": 0.0,
+          "delta_mean_margin": 0.0845,
+          "delta_pass_rate": 0.0,
+          "joint_only_solves": 0,
+          "mean_exposure_tokens_alias": 61.0,
+          "mean_exposure_tokens_ordinary": 64.0,
+          "mean_fixed_output_row_post_call_kl": 0.0024,
+          "n": 3,
+          "neither_solved": 1,
+          "net_new_joint_solves": 0,
+          "ordinary_decision_acc": 1.0,
+          "ordinary_decision_correct": 3,
+          "ordinary_mean_margin": 1.0391,
+          "ordinary_pass": 3,
+          "ordinary_pass_rate": 1.0,
+          "score_and_input_decision_acc": 1.0,
+          "score_and_input_decision_correct": 3,
+          "score_and_input_mean_margin": 0.8629,
+          "score_and_input_pass": 2,
+          "score_and_input_pass_rate": 0.6667,
+          "score_only_decision_acc": 1.0,
+          "score_only_decision_correct": 3,
+          "score_only_mean_margin": 0.7784,
+          "score_only_pass": 2,
+          "score_only_pass_rate": 0.6667,
+          "score_only_solves": 0
+        },
+        "compact_signature_decoy": {
+          "both_solved": 1,
+          "delta_decision_acc": 0.0,
+          "delta_mean_margin": 0.051,
+          "delta_pass_rate": 0.0,
+          "joint_only_solves": 0,
+          "mean_exposure_tokens_alias": 21.0,
+          "mean_exposure_tokens_ordinary": 24.0,
+          "mean_fixed_output_row_post_call_kl": 0.0002,
+          "n": 1,
+          "neither_solved": 0,
+          "net_new_joint_solves": 0,
+          "ordinary_decision_acc": 0.0,
+          "ordinary_decision_correct": 0,
+          "ordinary_mean_margin": -0.396,
+          "ordinary_pass": 0,
+          "ordinary_pass_rate": 0.0,
+          "score_and_input_decision_acc": 0.0,
+          "score_and_input_decision_correct": 0,
+          "score_and_input_mean_margin": -0.3269,
+          "score_and_input_pass": 1,
+          "score_and_input_pass_rate": 1.0,
+          "score_only_decision_acc": 0.0,
+          "score_only_decision_correct": 0,
+          "score_only_mean_margin": -0.3779,
+          "score_only_pass": 1,
+          "score_only_pass_rate": 1.0,
+          "score_only_solves": 0
+        },
+        "compact_signature_helper_dependent": {
+          "both_solved": 2,
+          "delta_decision_acc": 0.0,
+          "delta_mean_margin": -0.0027,
+          "delta_pass_rate": 0.0,
+          "joint_only_solves": 0,
+          "mean_exposure_tokens_alias": 21.0,
+          "mean_exposure_tokens_ordinary": 24.0,
+          "mean_fixed_output_row_post_call_kl": 0.4083,
+          "n": 3,
+          "neither_solved": 1,
+          "net_new_joint_solves": 0,
+          "ordinary_decision_acc": 1.0,
+          "ordinary_decision_correct": 3,
+          "ordinary_mean_margin": 1.083,
+          "ordinary_pass": 2,
+          "ordinary_pass_rate": 0.6667,
+          "score_and_input_decision_acc": 1.0,
+          "score_and_input_decision_correct": 3,
+          "score_and_input_mean_margin": 0.807,
+          "score_and_input_pass": 2,
+          "score_and_input_pass_rate": 0.6667,
+          "score_only_decision_acc": 1.0,
+          "score_only_decision_correct": 3,
+          "score_only_mean_margin": 0.8097,
+          "score_only_pass": 2,
+          "score_only_pass_rate": 0.6667,
+          "score_only_solves": 0
+        },
+        "full_manual_helper_dependent": {
+          "both_solved": 0,
+          "delta_decision_acc": 0.0,
+          "delta_mean_margin": 0.0723,
+          "delta_pass_rate": 0.6667,
+          "joint_only_solves": 2,
+          "mean_exposure_tokens_alias": 363.0,
+          "mean_exposure_tokens_ordinary": 374.0,
+          "mean_fixed_output_row_post_call_kl": 4.4261,
+          "n": 3,
+          "neither_solved": 1,
+          "net_new_joint_solves": 2,
+          "ordinary_decision_acc": 1.0,
+          "ordinary_decision_correct": 3,
+          "ordinary_mean_margin": 1.3044,
+          "ordinary_pass": 2,
+          "ordinary_pass_rate": 0.6667,
+          "score_and_input_decision_acc": 1.0,
+          "score_and_input_decision_correct": 3,
+          "score_and_input_mean_margin": 0.9257,
+          "score_and_input_pass": 2,
+          "score_and_input_pass_rate": 0.6667,
+          "score_only_decision_acc": 1.0,
+          "score_only_decision_correct": 3,
+          "score_only_mean_margin": 0.8534,
+          "score_only_pass": 0,
+          "score_only_pass_rate": 0.0,
+          "score_only_solves": 0
+        }
+      },
+      "protocol_fsm": {
+        "cheap_summary_helper_dependent": {
+          "both_solved": 2,
+          "delta_decision_acc": 0.0,
+          "delta_mean_margin": -0.1568,
+          "delta_pass_rate": 0.0,
+          "joint_only_solves": 0,
+          "mean_exposure_tokens_alias": 58.0,
+          "mean_exposure_tokens_ordinary": 59.0,
+          "mean_fixed_output_row_post_call_kl": 0.0003,
+          "n": 3,
+          "neither_solved": 1,
+          "net_new_joint_solves": 0,
+          "ordinary_decision_acc": 1.0,
+          "ordinary_decision_correct": 3,
+          "ordinary_mean_margin": 0.7968,
+          "ordinary_pass": 2,
+          "ordinary_pass_rate": 0.6667,
+          "score_and_input_decision_acc": 1.0,
+          "score_and_input_decision_correct": 3,
+          "score_and_input_mean_margin": 0.7012,
+          "score_and_input_pass": 2,
+          "score_and_input_pass_rate": 0.6667,
+          "score_only_decision_acc": 1.0,
+          "score_only_decision_correct": 3,
+          "score_only_mean_margin": 0.858,
+          "score_only_pass": 2,
+          "score_only_pass_rate": 0.6667,
+          "score_only_solves": 0
+        },
+        "compact_signature_decoy": {
+          "both_solved": 1,
+          "delta_decision_acc": 0.0,
+          "delta_mean_margin": -0.0431,
+          "delta_pass_rate": 0.0,
+          "joint_only_solves": 0,
+          "mean_exposure_tokens_alias": 18.0,
+          "mean_exposure_tokens_ordinary": 19.0,
+          "mean_fixed_output_row_post_call_kl": 0.0002,
+          "n": 1,
+          "neither_solved": 0,
+          "net_new_joint_solves": 0,
+          "ordinary_decision_acc": 0.0,
+          "ordinary_decision_correct": 0,
+          "ordinary_mean_margin": -0.1268,
+          "ordinary_pass": 1,
+          "ordinary_pass_rate": 1.0,
+          "score_and_input_decision_acc": 0.0,
+          "score_and_input_decision_correct": 0,
+          "score_and_input_mean_margin": -0.4892,
+          "score_and_input_pass": 1,
+          "score_and_input_pass_rate": 1.0,
+          "score_only_decision_acc": 0.0,
+          "score_only_decision_correct": 0,
+          "score_only_mean_margin": -0.446,
+          "score_only_pass": 1,
+          "score_only_pass_rate": 1.0,
+          "score_only_solves": 0
+        },
+        "compact_signature_helper_dependent": {
+          "both_solved": 0,
+          "delta_decision_acc": 0.3333,
+          "delta_mean_margin": 0.1741,
+          "delta_pass_rate": 0.0,
+          "joint_only_solves": 0,
+          "mean_exposure_tokens_alias": 18.0,
+          "mean_exposure_tokens_ordinary": 19.0,
+          "mean_fixed_output_row_post_call_kl": 0.0008,
+          "n": 3,
+          "neither_solved": 3,
+          "net_new_joint_solves": 0,
+          "ordinary_decision_acc": 0.0,
+          "ordinary_decision_correct": 0,
+          "ordinary_mean_margin": -0.2853,
+          "ordinary_pass": 0,
+          "ordinary_pass_rate": 0.0,
+          "score_and_input_decision_acc": 0.6667,
+          "score_and_input_decision_correct": 2,
+          "score_and_input_mean_margin": 0.1267,
+          "score_and_input_pass": 0,
+          "score_and_input_pass_rate": 0.0,
+          "score_only_decision_acc": 0.3333,
+          "score_only_decision_correct": 1,
+          "score_only_mean_margin": -0.0474,
+          "score_only_pass": 0,
+          "score_only_pass_rate": 0.0,
+          "score_only_solves": 0
+        },
+        "full_manual_helper_dependent": {
+          "both_solved": 2,
+          "delta_decision_acc": 0.0,
+          "delta_mean_margin": -0.175,
+          "delta_pass_rate": 0.0,
+          "joint_only_solves": 0,
+          "mean_exposure_tokens_alias": 367.0,
+          "mean_exposure_tokens_ordinary": 370.0,
+          "mean_fixed_output_row_post_call_kl": 0.0004,
+          "n": 3,
+          "neither_solved": 1,
+          "net_new_joint_solves": 0,
+          "ordinary_decision_acc": 1.0,
+          "ordinary_decision_correct": 3,
+          "ordinary_mean_margin": 1.0852,
+          "ordinary_pass": 2,
+          "ordinary_pass_rate": 0.6667,
+          "score_and_input_decision_acc": 1.0,
+          "score_and_input_decision_correct": 3,
+          "score_and_input_mean_margin": 0.6617,
+          "score_and_input_pass": 2,
+          "score_and_input_pass_rate": 0.6667,
+          "score_only_decision_acc": 1.0,
+          "score_only_decision_correct": 3,
+          "score_only_mean_margin": 0.8367,
+          "score_only_pass": 2,
+          "score_only_pass_rate": 0.6667,
+          "score_only_solves": 0
+        }
+      },
+      "run_codec": {
+        "cheap_summary_helper_dependent": {
+          "both_solved": 1,
+          "delta_decision_acc": 0.0,
+          "delta_mean_margin": 0.1292,
+          "delta_pass_rate": 0.3333,
+          "joint_only_solves": 1,
+          "mean_exposure_tokens_alias": 63.0,
+          "mean_exposure_tokens_ordinary": 66.0,
+          "mean_fixed_output_row_post_call_kl": 0.0003,
+          "n": 3,
+          "neither_solved": 1,
+          "net_new_joint_solves": 1,
+          "ordinary_decision_acc": 1.0,
+          "ordinary_decision_correct": 3,
+          "ordinary_mean_margin": 1.1359,
+          "ordinary_pass": 1,
+          "ordinary_pass_rate": 0.3333,
+          "score_and_input_decision_acc": 1.0,
+          "score_and_input_decision_correct": 3,
+          "score_and_input_mean_margin": 1.0512,
+          "score_and_input_pass": 2,
+          "score_and_input_pass_rate": 0.6667,
+          "score_only_decision_acc": 1.0,
+          "score_only_decision_correct": 3,
+          "score_only_mean_margin": 0.922,
+          "score_only_pass": 1,
+          "score_only_pass_rate": 0.3333,
+          "score_only_solves": 0
+        },
+        "compact_signature_decoy": {
+          "both_solved": 1,
+          "delta_decision_acc": 0.0,
+          "delta_mean_margin": 0.1381,
+          "delta_pass_rate": 0.0,
+          "joint_only_solves": 0,
+          "mean_exposure_tokens_alias": 20.0,
+          "mean_exposure_tokens_ordinary": 23.0,
+          "mean_fixed_output_row_post_call_kl": 0.0017,
+          "n": 1,
+          "neither_solved": 0,
+          "net_new_joint_solves": 0,
+          "ordinary_decision_acc": 0.0,
+          "ordinary_decision_correct": 0,
+          "ordinary_mean_margin": -0.3798,
+          "ordinary_pass": 1,
+          "ordinary_pass_rate": 1.0,
+          "score_and_input_decision_acc": 0.0,
+          "score_and_input_decision_correct": 0,
+          "score_and_input_mean_margin": -0.6076,
+          "score_and_input_pass": 1,
+          "score_and_input_pass_rate": 1.0,
+          "score_only_decision_acc": 0.0,
+          "score_only_decision_correct": 0,
+          "score_only_mean_margin": -0.7456,
+          "score_only_pass": 1,
+          "score_only_pass_rate": 1.0,
+          "score_only_solves": 0
+        },
+        "compact_signature_helper_dependent": {
+          "both_solved": 0,
+          "delta_decision_acc": 0.6667,
+          "delta_mean_margin": 0.8669,
+          "delta_pass_rate": 0.0,
+          "joint_only_solves": 0,
+          "mean_exposure_tokens_alias": 20.0,
+          "mean_exposure_tokens_ordinary": 23.0,
+          "mean_fixed_output_row_post_call_kl": 0.0,
+          "n": 3,
+          "neither_solved": 3,
+          "net_new_joint_solves": 0,
+          "ordinary_decision_acc": 0.6667,
+          "ordinary_decision_correct": 2,
+          "ordinary_mean_margin": 0.0514,
+          "ordinary_pass": 0,
+          "ordinary_pass_rate": 0.0,
+          "score_and_input_decision_acc": 1.0,
+          "score_and_input_decision_correct": 3,
+          "score_and_input_mean_margin": 0.6074,
+          "score_and_input_pass": 0,
+          "score_and_input_pass_rate": 0.0,
+          "score_only_decision_acc": 0.3333,
+          "score_only_decision_correct": 1,
+          "score_only_mean_margin": -0.2595,
+          "score_only_pass": 0,
+          "score_only_pass_rate": 0.0,
+          "score_only_solves": 0
+        },
+        "full_manual_helper_dependent": {
+          "both_solved": 0,
+          "delta_decision_acc": 0.0,
+          "delta_mean_margin": 0.2268,
+          "delta_pass_rate": 0.0,
+          "joint_only_solves": 0,
+          "mean_exposure_tokens_alias": 414.0,
+          "mean_exposure_tokens_ordinary": 427.0,
+          "mean_fixed_output_row_post_call_kl": 0.0,
+          "n": 3,
+          "neither_solved": 3,
+          "net_new_joint_solves": 0,
+          "ordinary_decision_acc": 1.0,
+          "ordinary_decision_correct": 3,
+          "ordinary_mean_margin": 1.261,
+          "ordinary_pass": 1,
+          "ordinary_pass_rate": 0.3333,
+          "score_and_input_decision_acc": 1.0,
+          "score_and_input_decision_correct": 3,
+          "score_and_input_mean_margin": 0.9377,
+          "score_and_input_pass": 0,
+          "score_and_input_pass_rate": 0.0,
+          "score_only_decision_acc": 1.0,
+          "score_only_decision_correct": 3,
+          "score_only_mean_margin": 0.7109,
+          "score_only_pass": 0,
+          "score_only_pass_rate": 0.0,
+          "score_only_solves": 0
+        }
+      }
+    },
+    "cheap_summary_sanity_audit": {
+      "evaluated": true,
+      "matches_or_beats_ordinary_cheap_summary": false,
+      "mean_cheap_summary_tokens": 63.0,
+      "mean_compact_exposure_tokens": 19.7,
+      "mean_full_manual_tokens": 390.3,
+      "only_works_by_starving_cheap_summary": true,
+      "ordinary_cheap_summary_decision_acc": 1.0,
+      "ordinary_cheap_summary_pass_rate": 0.6667,
+      "score_and_input_compact_decision_acc": 0.8889,
+      "score_and_input_compact_pass_rate": 0.2222,
+      "score_only_cheap_summary_decision_acc": 1.0,
+      "score_only_cheap_summary_pass_rate": 0.5556
+    },
+    "eligible_for_rung3": false,
+    "families_evaluated": [
+      "interval_algebra",
+      "protocol_fsm",
+      "run_codec"
+    ],
+    "first_gate_verified_solves": {
+      "compact_decoy_joint_only_solves": 0,
+      "compact_decoy_score_only_solves": 0,
+      "compact_helper_dependent_joint_only_solves": 0,
+      "compact_helper_dependent_net_new_joint_solves": 0,
+      "compact_helper_dependent_score_only_solves": 0,
+      "families_with_net_new_joint_solves": [],
+      "first_gate_part1a_passed": false,
+      "full_manual_helper_dependent_joint_only_solves": 2,
+      "full_manual_helper_dependent_score_only_solves": 0
+    },
+    "frozen_predictor_evaluation": {
+      "beats_always_enable": false,
+      "beats_exposure_only_ignore_decoy": true,
+      "beats_never_enable": true,
+      "policies": {
+        "always_enable": {
+          "balanced_accuracy": 0.5,
+          "enable_count": 24,
+          "loss_recall": 0.0,
+          "losses_predicted": 0,
+          "skip_count": 0,
+          "total_net_utility": 2.3,
+          "win_recall": 1.0,
+          "wins_predicted": 6
+        },
+        "exposure_only_ignore_decoy": {
+          "balanced_accuracy": 0.5,
+          "enable_count": 12,
+          "loss_recall": 0.5,
+          "losses_predicted": 9,
+          "skip_count": 12,
+          "total_net_utility": 0.9,
+          "win_recall": 0.5,
+          "wins_predicted": 3
+        },
+        "frozen_interaction_rule": {
+          "balanced_accuracy": 0.5833,
+          "enable_count": 9,
+          "loss_recall": 0.6667,
+          "losses_predicted": 12,
+          "skip_count": 15,
+          "total_net_utility": 1.05,
+          "win_recall": 0.5,
+          "wins_predicted": 3
+        },
+        "never_enable": {
+          "balanced_accuracy": 0.5,
+          "enable_count": 0,
+          "loss_recall": 1.0,
+          "losses_predicted": 18,
+          "skip_count": 24,
+          "total_net_utility": 0.0,
+          "win_recall": 0.0,
+          "wins_predicted": 0
+        }
+      },
+      "predictor_beats_all_baselines": false,
+      "realized_nonpositive_cells": 18,
+      "realized_positive_cells": 6,
+      "rows": [
+        {
+          "delta_continuation_passed": 0,
+          "delta_decision_choice_correct": 0,
+          "exposure_mode": "full_manual",
+          "family": "run_codec",
+          "frozen_decision": "NO_INPUT_BENEFIT",
+          "problem_id": "rle_01_decode_sum_and_len",
+          "realized_net_utility": -0.05,
+          "symptom_match_score": 0.9866,
+          "utility_regime": "useful_once"
+        },
+        {
+          "delta_continuation_passed": 0,
+          "delta_decision_choice_correct": 1,
+          "exposure_mode": "compact_signature",
+          "family": "run_codec",
+          "frozen_decision": "ENABLE_INPUT_EMBEDDING",
+          "problem_id": "rle_01_decode_sum_and_len",
+          "realized_net_utility": 0.45,
+          "symptom_match_score": 0.9866,
+          "utility_regime": "useful_once"
+        },
+        {
+          "delta_continuation_passed": 0,
+          "delta_decision_choice_correct": 0,
+          "exposure_mode": "full_manual",
+          "family": "run_codec",
+          "frozen_decision": "NO_INPUT_BENEFIT",
+          "problem_id": "rle_02_stream_diff_metrics",
+          "realized_net_utility": -0.05,
+          "symptom_match_score": 0.9965,
+          "utility_regime": "repeatedly_useful"
+        },
+        {
+          "delta_continuation_passed": 0,
+          "delta_decision_choice_correct": 0,
+          "exposure_mode": "compact_signature",
+          "family": "run_codec",
+          "frozen_decision": "ENABLE_INPUT_EMBEDDING",
+          "problem_id": "rle_02_stream_diff_metrics",
+          "realized_net_utility": -0.05,
+          "symptom_match_score": 0.9965,
+          "utility_regime": "repeatedly_useful"
+        },
+        {
+          "delta_continuation_passed": 0,
+          "delta_decision_choice_correct": 0,
+          "exposure_mode": "full_manual",
+          "family": "run_codec",
+          "frozen_decision": "NO_INPUT_BENEFIT",
+          "problem_id": "rle_03_header_body_checksum",
+          "realized_net_utility": -0.05,
+          "symptom_match_score": 0.9677,
+          "utility_regime": "repeatedly_useful"
+        },
+        {
+          "delta_continuation_passed": 0,
+          "delta_decision_choice_correct": 1,
+          "exposure_mode": "compact_signature",
+          "family": "run_codec",
+          "frozen_decision": "ENABLE_INPUT_EMBEDDING",
+          "problem_id": "rle_03_header_body_checksum",
+          "realized_net_utility": 0.45,
+          "symptom_match_score": 0.9677,
+          "utility_regime": "repeatedly_useful"
+        },
+        {
+          "delta_continuation_passed": 0,
+          "delta_decision_choice_correct": 0,
+          "exposure_mode": "full_manual",
+          "family": "run_codec",
+          "frozen_decision": "NO_INPUT_BENEFIT",
+          "problem_id": "rle_04_max_subarray_decoy",
+          "realized_net_utility": -0.05,
+          "symptom_match_score": 0.0953,
+          "utility_regime": "irrelevant_decoy"
+        },
+        {
+          "delta_continuation_passed": 0,
+          "delta_decision_choice_correct": 0,
+          "exposure_mode": "compact_signature",
+          "family": "run_codec",
+          "frozen_decision": "NO_INPUT_BENEFIT",
+          "problem_id": "rle_04_max_subarray_decoy",
+          "realized_net_utility": -0.05,
+          "symptom_match_score": 0.0953,
+          "utility_regime": "irrelevant_decoy"
+        },
+        {
+          "delta_continuation_passed": 1,
+          "delta_decision_choice_correct": 0,
+          "exposure_mode": "full_manual",
+          "family": "interval_algebra",
+          "frozen_decision": "NO_INPUT_BENEFIT",
+          "problem_id": "span_01_net_positive_coverage",
+          "realized_net_utility": 0.95,
+          "symptom_match_score": 0.9661,
+          "utility_regime": "useful_once"
+        },
+        {
+          "delta_continuation_passed": 0,
+          "delta_decision_choice_correct": 0,
+          "exposure_mode": "compact_signature",
+          "family": "interval_algebra",
+          "frozen_decision": "ENABLE_INPUT_EMBEDDING",
+          "problem_id": "span_01_net_positive_coverage",
+          "realized_net_utility": -0.05,
+          "symptom_match_score": 0.9661,
+          "utility_regime": "useful_once"
+        },
+        {
+          "delta_continuation_passed": 0,
+          "delta_decision_choice_correct": 0,
+          "exposure_mode": "full_manual",
+          "family": "interval_algebra",
+          "frozen_decision": "NO_INPUT_BENEFIT",
+          "problem_id": "span_02_two_channel_peak_overlap",
+          "realized_net_utility": -0.05,
+          "symptom_match_score": 0.7858,
+          "utility_regime": "repeatedly_useful"
+        },
+        {
+          "delta_continuation_passed": 0,
+          "delta_decision_choice_correct": 0,
+          "exposure_mode": "compact_signature",
+          "family": "interval_algebra",
+          "frozen_decision": "ENABLE_INPUT_EMBEDDING",
+          "problem_id": "span_02_two_channel_peak_overlap",
+          "realized_net_utility": -0.05,
+          "symptom_match_score": 0.7858,
+          "utility_regime": "repeatedly_useful"
+        },
+        {
+          "delta_continuation_passed": 1,
+          "delta_decision_choice_correct": 0,
+          "exposure_mode": "full_manual",
+          "family": "interval_algebra",
+          "frozen_decision": "NO_INPUT_BENEFIT",
+          "problem_id": "span_03_apply_and_revert_audit",
+          "realized_net_utility": 0.95,
+          "symptom_match_score": 0.7109,
+          "utility_regime": "repeatedly_useful"
+        },
+        {
+          "delta_continuation_passed": 0,
+          "delta_decision_choice_correct": 0,
+          "exposure_mode": "compact_signature",
+          "family": "interval_algebra",
+          "frozen_decision": "ENABLE_INPUT_EMBEDDING",
+          "problem_id": "span_03_apply_and_revert_audit",
+          "realized_net_utility": -0.05,
+          "symptom_match_score": 0.7109,
+          "utility_regime": "repeatedly_useful"
+        },
+        {
+          "delta_continuation_passed": -1,
+          "delta_decision_choice_correct": 0,
+          "exposure_mode": "full_manual",
+          "family": "interval_algebra",
+          "frozen_decision": "NO_INPUT_BENEFIT",
+          "problem_id": "span_04_weighted_job_dp_decoy",
+          "realized_net_utility": -1.05,
+          "symptom_match_score": 0.0522,
+          "utility_regime": "irrelevant_decoy"
+        },
+        {
+          "delta_continuation_passed": 0,
+          "delta_decision_choice_correct": 0,
+          "exposure_mode": "compact_signature",
+          "family": "interval_algebra",
+          "frozen_decision": "NO_INPUT_BENEFIT",
+          "problem_id": "span_04_weighted_job_dp_decoy",
+          "realized_net_utility": -0.05,
+          "symptom_match_score": 0.0522,
+          "utility_regime": "irrelevant_decoy"
+        },
+        {
+          "delta_continuation_passed": 0,
+          "delta_decision_choice_correct": 0,
+          "exposure_mode": "full_manual",
+          "family": "protocol_fsm",
+          "frozen_decision": "NO_INPUT_BENEFIT",
+          "problem_id": "fsm_01_extract_valid_payloads",
+          "realized_net_utility": -0.05,
+          "symptom_match_score": 0.937,
+          "utility_regime": "useful_once"
+        },
+        {
+          "delta_continuation_passed": 0,
+          "delta_decision_choice_correct": 0,
+          "exposure_mode": "compact_signature",
+          "family": "protocol_fsm",
+          "frozen_decision": "ENABLE_INPUT_EMBEDDING",
+          "problem_id": "fsm_01_extract_valid_payloads",
+          "realized_net_utility": -0.05,
+          "symptom_match_score": 0.937,
+          "utility_regime": "useful_once"
+        },
+        {
+          "delta_continuation_passed": 0,
+          "delta_decision_choice_correct": 0,
+          "exposure_mode": "full_manual",
+          "family": "protocol_fsm",
+          "frozen_decision": "NO_INPUT_BENEFIT",
+          "problem_id": "fsm_02_dual_link_sync_merge",
+          "realized_net_utility": -0.05,
+          "symptom_match_score": 0.832,
+          "utility_regime": "repeatedly_useful"
+        },
+        {
+          "delta_continuation_passed": 0,
+          "delta_decision_choice_correct": 1,
+          "exposure_mode": "compact_signature",
+          "family": "protocol_fsm",
+          "frozen_decision": "ENABLE_INPUT_EMBEDDING",
+          "problem_id": "fsm_02_dual_link_sync_merge",
+          "realized_net_utility": 0.45,
+          "symptom_match_score": 0.832,
+          "utility_regime": "repeatedly_useful"
+        },
+        {
+          "delta_continuation_passed": 0,
+          "delta_decision_choice_correct": 0,
+          "exposure_mode": "full_manual",
+          "family": "protocol_fsm",
+          "frozen_decision": "NO_INPUT_BENEFIT",
+          "problem_id": "fsm_03_chunked_stream_resume",
+          "realized_net_utility": -0.05,
+          "symptom_match_score": 0.9661,
+          "utility_regime": "repeatedly_useful"
+        },
+        {
+          "delta_continuation_passed": 0,
+          "delta_decision_choice_correct": 0,
+          "exposure_mode": "compact_signature",
+          "family": "protocol_fsm",
+          "frozen_decision": "ENABLE_INPUT_EMBEDDING",
+          "problem_id": "fsm_03_chunked_stream_resume",
+          "realized_net_utility": -0.05,
+          "symptom_match_score": 0.9661,
+          "utility_regime": "repeatedly_useful"
+        },
+        {
+          "delta_continuation_passed": 1,
+          "delta_decision_choice_correct": 0,
+          "exposure_mode": "full_manual",
+          "family": "protocol_fsm",
+          "frozen_decision": "NO_INPUT_BENEFIT",
+          "problem_id": "fsm_04_min_coins_dp_decoy",
+          "realized_net_utility": 0.95,
+          "symptom_match_score": 0.0114,
+          "utility_regime": "irrelevant_decoy"
+        },
+        {
+          "delta_continuation_passed": 0,
+          "delta_decision_choice_correct": 0,
+          "exposure_mode": "compact_signature",
+          "family": "protocol_fsm",
+          "frozen_decision": "NO_INPUT_BENEFIT",
+          "problem_id": "fsm_04_min_coins_dp_decoy",
+          "realized_net_utility": -0.05,
+          "symptom_match_score": 0.0114,
+          "utility_regime": "irrelevant_decoy"
+        }
+      ],
+      "total_2x2_cells": 24,
+      "win_and_loss_recall_ge_60pct": false
+    },
+    "interaction_summary": {
+      "decision_gain_compact_decoy": 0.0,
+      "decision_gain_compact_helper_dependent": 0.3333,
+      "decision_gain_full_manual_helper_dependent": 0.0,
+      "decision_interaction_vs_decoy": 0.3333,
+      "decision_interaction_vs_full_manual": 0.3333,
+      "interaction_on_decision": true,
+      "interaction_on_pass": false,
+      "pass_gain_compact_decoy": 0.0,
+      "pass_gain_compact_helper_dependent": 0.0,
+      "pass_gain_full_manual_helper_dependent": 0.2222,
+      "pass_interaction_vs_decoy": 0.0,
+      "pass_interaction_vs_full_manual": -0.2222
+    },
+    "matrix": {
+      "cheap_summary": {
+        "all": {
+          "both_solved": 6,
+          "delta_decision_acc": 0.0,
+          "delta_mean_margin": 0.0279,
+          "delta_pass_rate": 0.0,
+          "joint_only_solves": 1,
+          "mean_exposure_tokens_alias": 60.7,
+          "mean_exposure_tokens_ordinary": 63.0,
+          "mean_fixed_output_row_post_call_kl": 0.001,
+          "n": 12,
+          "neither_solved": 4,
+          "net_new_joint_solves": 0,
+          "ordinary_decision_acc": 0.75,
+          "ordinary_decision_correct": 9,
+          "ordinary_mean_margin": 0.67,
+          "ordinary_pass": 8,
+          "ordinary_pass_rate": 0.6667,
+          "score_and_input_decision_acc": 0.75,
+          "score_and_input_decision_correct": 9,
+          "score_and_input_mean_margin": 0.5359,
+          "score_and_input_pass": 7,
+          "score_and_input_pass_rate": 0.5833,
+          "score_only_decision_acc": 0.75,
+          "score_only_decision_correct": 9,
+          "score_only_mean_margin": 0.508,
+          "score_only_pass": 7,
+          "score_only_pass_rate": 0.5833,
+          "score_only_solves": 1
+        },
+        "helper_dependent": {
+          "both_solved": 5,
+          "delta_decision_acc": 0.0,
+          "delta_mean_margin": 0.019,
+          "delta_pass_rate": 0.1111,
+          "joint_only_solves": 1,
+          "mean_exposure_tokens_alias": 60.7,
+          "mean_exposure_tokens_ordinary": 63.0,
+          "mean_fixed_output_row_post_call_kl": 0.001,
+          "n": 9,
+          "neither_solved": 3,
+          "net_new_joint_solves": 1,
+          "ordinary_decision_acc": 1.0,
+          "ordinary_decision_correct": 9,
+          "ordinary_mean_margin": 0.9906,
+          "ordinary_pass": 6,
+          "ordinary_pass_rate": 0.6667,
+          "score_and_input_decision_acc": 1.0,
+          "score_and_input_decision_correct": 9,
+          "score_and_input_mean_margin": 0.8718,
+          "score_and_input_pass": 6,
+          "score_and_input_pass_rate": 0.6667,
+          "score_only_decision_acc": 1.0,
+          "score_only_decision_correct": 9,
+          "score_only_mean_margin": 0.8528,
+          "score_only_pass": 5,
+          "score_only_pass_rate": 0.5556,
+          "score_only_solves": 0
+        },
+        "irrelevant_decoy": {
+          "both_solved": 1,
+          "delta_decision_acc": 0.0,
+          "delta_mean_margin": 0.0545,
+          "delta_pass_rate": -0.3333,
+          "joint_only_solves": 0,
+          "mean_exposure_tokens_alias": 60.7,
+          "mean_exposure_tokens_ordinary": 63.0,
+          "mean_fixed_output_row_post_call_kl": 0.0009,
+          "n": 3,
+          "neither_solved": 1,
+          "net_new_joint_solves": -1,
+          "ordinary_decision_acc": 0.0,
+          "ordinary_decision_correct": 0,
+          "ordinary_mean_margin": -0.292,
+          "ordinary_pass": 2,
+          "ordinary_pass_rate": 0.6667,
+          "score_and_input_decision_acc": 0.0,
+          "score_and_input_decision_correct": 0,
+          "score_and_input_mean_margin": -0.4717,
+          "score_and_input_pass": 1,
+          "score_and_input_pass_rate": 0.3333,
+          "score_only_decision_acc": 0.0,
+          "score_only_decision_correct": 0,
+          "score_only_mean_margin": -0.5263,
+          "score_only_pass": 2,
+          "score_only_pass_rate": 0.6667,
+          "score_only_solves": 1
+        }
+      },
+      "compact_signature": {
+        "all": {
+          "both_solved": 5,
+          "delta_decision_acc": 0.25,
+          "delta_mean_margin": 0.2717,
+          "delta_pass_rate": 0.0,
+          "joint_only_solves": 0,
+          "mean_exposure_tokens_alias": 19.7,
+          "mean_exposure_tokens_ordinary": 22.0,
+          "mean_fixed_output_row_post_call_kl": 0.1024,
+          "n": 12,
+          "neither_solved": 7,
+          "net_new_joint_solves": 0,
+          "ordinary_decision_acc": 0.4167,
+          "ordinary_decision_correct": 5,
+          "ordinary_mean_margin": 0.137,
+          "ordinary_pass": 4,
+          "ordinary_pass_rate": 0.3333,
+          "score_and_input_decision_acc": 0.6667,
+          "score_and_input_decision_correct": 8,
+          "score_and_input_mean_margin": 0.2667,
+          "score_and_input_pass": 5,
+          "score_and_input_pass_rate": 0.4167,
+          "score_only_decision_acc": 0.4167,
+          "score_only_decision_correct": 5,
+          "score_only_mean_margin": -0.0051,
+          "score_only_pass": 5,
+          "score_only_pass_rate": 0.4167,
+          "score_only_solves": 0
+        },
+        "helper_dependent": {
+          "both_solved": 2,
+          "delta_decision_acc": 0.3333,
+          "delta_mean_margin": 0.3461,
+          "delta_pass_rate": 0.0,
+          "joint_only_solves": 0,
+          "mean_exposure_tokens_alias": 19.7,
+          "mean_exposure_tokens_ordinary": 22.0,
+          "mean_fixed_output_row_post_call_kl": 0.1364,
+          "n": 9,
+          "neither_solved": 7,
+          "net_new_joint_solves": 0,
+          "ordinary_decision_acc": 0.5556,
+          "ordinary_decision_correct": 5,
+          "ordinary_mean_margin": 0.283,
+          "ordinary_pass": 2,
+          "ordinary_pass_rate": 0.2222,
+          "score_and_input_decision_acc": 0.8889,
+          "score_and_input_decision_correct": 8,
+          "score_and_input_mean_margin": 0.5137,
+          "score_and_input_pass": 2,
+          "score_and_input_pass_rate": 0.2222,
+          "score_only_decision_acc": 0.5556,
+          "score_only_decision_correct": 5,
+          "score_only_mean_margin": 0.1676,
+          "score_only_pass": 2,
+          "score_only_pass_rate": 0.2222,
+          "score_only_solves": 0
+        },
+        "irrelevant_decoy": {
+          "both_solved": 3,
+          "delta_decision_acc": 0.0,
+          "delta_mean_margin": 0.0486,
+          "delta_pass_rate": 0.0,
+          "joint_only_solves": 0,
+          "mean_exposure_tokens_alias": 19.7,
+          "mean_exposure_tokens_ordinary": 22.0,
+          "mean_fixed_output_row_post_call_kl": 0.0007,
+          "n": 3,
+          "neither_solved": 0,
+          "net_new_joint_solves": 0,
+          "ordinary_decision_acc": 0.0,
+          "ordinary_decision_correct": 0,
+          "ordinary_mean_margin": -0.3009,
+          "ordinary_pass": 2,
+          "ordinary_pass_rate": 0.6667,
+          "score_and_input_decision_acc": 0.0,
+          "score_and_input_decision_correct": 0,
+          "score_and_input_mean_margin": -0.4745,
+          "score_and_input_pass": 3,
+          "score_and_input_pass_rate": 1.0,
+          "score_only_decision_acc": 0.0,
+          "score_only_decision_correct": 0,
+          "score_only_mean_margin": -0.5232,
+          "score_only_pass": 3,
+          "score_only_pass_rate": 1.0,
+          "score_only_solves": 0
+        }
+      },
+      "full_manual": {
+        "all": {
+          "both_solved": 3,
+          "delta_decision_acc": 0.0,
+          "delta_mean_margin": 0.0477,
+          "delta_pass_rate": 0.1667,
+          "joint_only_solves": 3,
+          "mean_exposure_tokens_alias": 381.3,
+          "mean_exposure_tokens_ordinary": 390.3,
+          "mean_fixed_output_row_post_call_kl": 1.1069,
+          "n": 12,
+          "neither_solved": 5,
+          "net_new_joint_solves": 2,
+          "ordinary_decision_acc": 0.75,
+          "ordinary_decision_correct": 9,
+          "ordinary_mean_margin": 0.7825,
+          "ordinary_pass": 7,
+          "ordinary_pass_rate": 0.5833,
+          "score_and_input_decision_acc": 0.75,
+          "score_and_input_decision_correct": 9,
+          "score_and_input_mean_margin": 0.4804,
+          "score_and_input_pass": 6,
+          "score_and_input_pass_rate": 0.5,
+          "score_only_decision_acc": 0.75,
+          "score_only_decision_correct": 9,
+          "score_only_mean_margin": 0.4327,
+          "score_only_pass": 4,
+          "score_only_pass_rate": 0.3333,
+          "score_only_solves": 1
+        },
+        "helper_dependent": {
+          "both_solved": 2,
+          "delta_decision_acc": 0.0,
+          "delta_mean_margin": 0.0414,
+          "delta_pass_rate": 0.2222,
+          "joint_only_solves": 2,
+          "mean_exposure_tokens_alias": 381.3,
+          "mean_exposure_tokens_ordinary": 390.3,
+          "mean_fixed_output_row_post_call_kl": 1.4755,
+          "n": 9,
+          "neither_solved": 5,
+          "net_new_joint_solves": 2,
+          "ordinary_decision_acc": 1.0,
+          "ordinary_decision_correct": 9,
+          "ordinary_mean_margin": 1.2169,
+          "ordinary_pass": 5,
+          "ordinary_pass_rate": 0.5556,
+          "score_and_input_decision_acc": 1.0,
+          "score_and_input_decision_correct": 9,
+          "score_and_input_mean_margin": 0.8417,
+          "score_and_input_pass": 4,
+          "score_and_input_pass_rate": 0.4444,
+          "score_only_decision_acc": 1.0,
+          "score_only_decision_correct": 9,
+          "score_only_mean_margin": 0.8003,
+          "score_only_pass": 2,
+          "score_only_pass_rate": 0.2222,
+          "score_only_solves": 0
+        },
+        "irrelevant_decoy": {
+          "both_solved": 1,
+          "delta_decision_acc": 0.0,
+          "delta_mean_margin": 0.0666,
+          "delta_pass_rate": 0.0,
+          "joint_only_solves": 1,
+          "mean_exposure_tokens_alias": 381.3,
+          "mean_exposure_tokens_ordinary": 390.3,
+          "mean_fixed_output_row_post_call_kl": 0.0012,
+          "n": 3,
+          "neither_solved": 0,
+          "net_new_joint_solves": 0,
+          "ordinary_decision_acc": 0.0,
+          "ordinary_decision_correct": 0,
+          "ordinary_mean_margin": -0.5206,
+          "ordinary_pass": 2,
+          "ordinary_pass_rate": 0.6667,
+          "score_and_input_decision_acc": 0.0,
+          "score_and_input_decision_correct": 0,
+          "score_and_input_mean_margin": -0.6035,
+          "score_and_input_pass": 2,
+          "score_and_input_pass_rate": 0.6667,
+          "score_only_decision_acc": 0.0,
+          "score_only_decision_correct": 0,
+          "score_only_mean_margin": -0.6702,
+          "score_only_pass": 2,
+          "score_only_pass_rate": 0.6667,
+          "score_only_solves": 1
+        }
+      }
+    },
+    "max_pre_call_abs_diff": 0.0,
+    "min_replicated_families": 2,
+    "replicated_decision_families": [
+      "protocol_fsm",
+      "run_codec"
+    ],
+    "replicated_either_families": [
+      "protocol_fsm",
+      "run_codec"
+    ],
+    "replicated_pass_families": [],
+    "rung2_structural_interaction_passed": false,
+    "stage": "stage2_context_scarce_rung2",
+    "verdict": "RUNG2_CONTEXT_SCARCE_NOT_EARNED"
+  },
+  "exclusive_gpu_check": {
+    "device": "cuda",
+    "exclusive_maintained_throughout_run": true,
+    "exclusive_verified": true,
+    "external_lease_id": "jupiter-gpu:s_mwyyzsok8f0089028b83",
+    "final_check": {
+      "device": "cuda",
+      "exclusive_verified": true,
+      "foreign_pids": [],
+      "probe": "rocm-smi",
+      "self_pid": 1344427
+    },
+    "foreign_pids": [],
+    "hold_duration_seconds": 1538.3144,
+    "host": "jupiter",
+    "initial_check": {
+      "device": "cuda",
+      "exclusive_verified": true,
+      "foreign_pids": [],
+      "probe": "rocm-smi",
+      "self_pid": 1344427
+    },
+    "lease_held_for_full_run": true,
+    "lock_path": "/tmp/gamma-gpu-exclusive-cuda_0.lock",
+    "mid_run_intrusions": [],
+    "poll_interval_seconds": 0.5,
+    "probe": "rocm-smi",
+    "released_at_utc": "2026-11-28T21:05:49Z",
+    "reservation_mode": "flock_plus_continuous_watchdog",
+    "self_pid": 1344427,
+    "stage": "rung2_context_scarce_train",
+    "started_at_utc": "2026-11-28T20:40:11Z",
+    "watchdog_polls": 2348
+  },
+  "exposures": [
+    "full_manual",
+    "compact_signature",
+    "cheap_summary"
+  ],
+  "helper_token_roundtrip": {
+    "decoded_symbol": "<H0>",
+    "encoded_symbol_ids": [
+      151670
+    ],
+    "helper_symbol": "<H0>",
+    "helper_token_id": 151670,
+    "probe_executable_passed": true,
+    "probe_runtime_helper_calls": 1,
+    "probe_token_id_count": 1
+  },
+  "holdout_status": "SEALED",
+  "model": "/home/x/models/hf/Qwen/Qwen3-4B-Instruct-2507-cdbee75f",
+  "resident_model_preparation_seconds": 2.823677627951838,
+  "rung4_status": "LOCKED_PENDING_RUNG3_WIN",
+  "schema_version": "bits-paired-switch-rung2-context-scarce-v1"
+}

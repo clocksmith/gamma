@@ -326,6 +326,19 @@ def predict_simple_helper_length_baseline(
     return "ADAPT" if feats["helper_line_count"] >= min_helper_lines else "SKIP"
 
 
+def predict_setup_cost_vs_budget_baseline(
+    snapshot: dict[str, Any],
+    *,
+    setup_cost_per_step_attempt_equiv: float = 0.05,
+    max_setup_fraction_of_budget: float = 0.25,
+) -> str:
+    """Simple setup-cost-vs-remaining-budget Stage 2 comparator (ignores transcript semantics)."""
+    feats = extract_switch_visible_features(snapshot)
+    setup_equiv = float(feats["setup_budget_steps"]) * float(setup_cost_per_step_attempt_equiv)
+    rem = max(0, int(feats["remaining_attempts"]))
+    return "ADAPT" if setup_equiv <= float(max_setup_fraction_of_budget) * float(rem) else "SKIP"
+
+
 def evaluate_stage1_helper_qualification(
     records: list[dict[str, Any]],
     *,
@@ -431,7 +444,13 @@ def evaluate_rung2_predictor(
     if not items:
         raise ValueError("evaluate_rung2_predictor requires at least one evaluation item")
 
-    policies = ("frozen_transcript_predictor", "always_install", "never_install", "simple_helper_length")
+    policies = (
+        "frozen_transcript_predictor",
+        "always_install",
+        "never_install",
+        "simple_helper_length",
+        "setup_cost_vs_remaining_budget",
+    )
     policy_stats: dict[str, dict[str, Any]] = {}
     per_item_rows: list[dict[str, Any]] = []
 
@@ -446,12 +465,14 @@ def evaluate_rung2_predictor(
         len_dec = predict_simple_helper_length_baseline(
             sanitized, min_helper_lines=helper_length_threshold_lines
         )
+        budget_dec = predict_setup_cost_vs_budget_baseline(sanitized)
         net = float(item["realized_net_benefit"])
         realized.append(net)
         decisions_by_policy["frozen_transcript_predictor"].append(pred.decision)
         decisions_by_policy["always_install"].append("ADAPT")
         decisions_by_policy["never_install"].append("SKIP")
         decisions_by_policy["simple_helper_length"].append(len_dec)
+        decisions_by_policy["setup_cost_vs_remaining_budget"].append(budget_dec)
         per_item_rows.append(
             {
                 "problem_id": snap["problem_id"],
@@ -460,6 +481,7 @@ def evaluate_rung2_predictor(
                 "predicted_net_benefit": pred.predicted_net_benefit,
                 "frozen_decision": pred.decision,
                 "helper_length_decision": len_dec,
+                "setup_vs_budget_decision": budget_dec,
                 "realized_net_benefit": round(net, 4),
                 "realized_outcome": "win" if net > 0.0 else "loss_or_tie",
             }
@@ -497,13 +519,18 @@ def evaluate_rung2_predictor(
     beats_always = frozen["total_net_utility"] > policy_stats["always_install"]["total_net_utility"]
     beats_never = frozen["total_net_utility"] > policy_stats["never_install"]["total_net_utility"]
     beats_length = frozen["total_net_utility"] > policy_stats["simple_helper_length"]["total_net_utility"]
+    beats_setup_vs_budget = (
+        frozen["total_net_utility"] > policy_stats["setup_cost_vs_remaining_budget"]["total_net_utility"]
+    )
     predicts_wins_and_losses = (
         wins_total > 0
         and losses_total > 0
         and frozen["win_recall"] >= min_win_recall
         and frozen["loss_recall"] >= min_loss_recall
     )
-    rung2_earned = bool(beats_always and beats_never and beats_length and predicts_wins_and_losses)
+    rung2_earned = bool(
+        beats_always and beats_never and beats_length and beats_setup_vs_budget and predicts_wins_and_losses
+    )
     return {
         "stage": "stage2_rung2_prediction",
         "rung2_earned": rung2_earned,
@@ -515,6 +542,7 @@ def evaluate_rung2_predictor(
         "beats_always_install": beats_always,
         "beats_never_install": beats_never,
         "beats_simple_helper_length": beats_length,
+        "beats_setup_cost_vs_remaining_budget": beats_setup_vs_budget,
         "predicts_both_wins_and_losses": predicts_wins_and_losses,
         "helper_length_threshold_lines": helper_length_threshold_lines,
         "policies": policy_stats,

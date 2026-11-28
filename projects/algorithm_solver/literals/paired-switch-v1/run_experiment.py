@@ -52,6 +52,12 @@ from dev_families import (
     verify_dev_family_suite,
 )
 from helpers import HELPER_SPECS, verify_all_helpers
+from context_scarce import (
+    evaluate_forced_first_call_cell,
+    evaluate_rung2_context_scarce,
+    predict_context_scarce_input_benefit,
+    verify_forced_call_specs,
+)
 from predictor import (
     evaluate_rung2_predictor,
     evaluate_rung3_dev_gate,
@@ -65,7 +71,9 @@ from switch_engine import (
     HelperAliasTokenizer,
     PairedSwitchAdapter,
     PrefillState,
+    adapt_arm_context_distill,
     adapt_arm_equal_budget,
+    build_context_distillation_corpus,
     build_switch_adaptation_sequences,
     build_synthetic_transformer,
     get_peak_rss_bytes,
@@ -1512,10 +1520,16 @@ def build_stage2_paired_installation_items(
 
         inst_elapsed = float(inst.get("elapsed_seconds", inst.get("total_work_units", 0.0)))
         base_elapsed = float(base.get("elapsed_seconds", base.get("total_work_units", 0.0)))
-        solve_delta = float(int(bool(inst["solved"])) - int(bool(base["solved"])))
+        inst_solved = bool(inst["solved"])
+        base_solved = bool(base["solved"])
+        solve_delta = float(int(inst_solved) - int(base_solved))
         limit_s = float(int(inst_budget)) / 1e9
         time_penalty = (inst_elapsed - base_elapsed) / max(1.0, limit_s)
-        realized_net = solve_delta - 0.1 * time_penalty
+        # Finishing an unsuccessful attempt sooner must NEVER count as a realized win.
+        if not inst_solved and not base_solved:
+            realized_net = min(0.0, -0.1 * max(0.0, time_penalty))
+        else:
+            realized_net = solve_delta - 0.1 * time_penalty
 
         snap = build_switch_point(
             problem=prob,
@@ -1619,6 +1633,258 @@ def cmd_gate_rung3_dev(args: argparse.Namespace) -> int:
     return 0 if verdict["dev_gate_passed"] else 2
 
 
+def cmd_run_rung2_context_scarce(args: argparse.Namespace) -> int:
+    """Context-scarce Rung 2: 2x2 forced-first-call decision & continuation test + cheap-summary audit.
+
+    1. For each unique helper in `--dev-split`, builds strictly switch-visible
+       helper-level context-distillation examples (zero test-problem leakage)
+       and adapts BOTH `score_only_alias` and `score_and_input_alias` with
+       identical loss, examples, teacher targets, and step budget.
+    2. For each `(problem, exposure_mode)` across `{full_manual, compact_signature, cheap_summary}`,
+       forces the exact same first helper call, holds `shared_delta_out` fixed,
+       toggles ONLY `delta_in`, verifies `pre_call_max_abs_diff == 0.0`, and
+       scores BOTH next-decision choice accuracy AND greedy verified continuation
+       pass rate (plus the `ordinary_named_fn` control).
+    3. Scores the frozen helper-agnostic interaction prediction rule and the
+       cheap-summary sanity audit under a whole-run `ExclusiveGpuLease`.
+    """
+    from transformers import AutoModelForCausalLM, AutoTokenizer
+
+    contract = json.loads(CONTRACT_PATH.read_text(encoding="utf-8"))
+    local_only = not args.allow_download
+    dtype = torch.bfloat16 if args.dtype == "bfloat16" else torch.float32
+    problems = get_dev_split(args.dev_split)
+    exposures = [e.strip() for e in args.exposures.split(",") if e.strip()]
+    timeout_s = float(contract["search_budgets"]["verifier_timeout_seconds"])
+
+    cells: list[dict[str, Any]] = []
+    predictions_by_key: dict[tuple[str, str], Any] = {}
+    distillation_reports: dict[str, Any] = {}
+    roundtrip_receipt: dict[str, Any] = {}
+    preparation_seconds = 0.0
+
+    gpu_lease = _make_gpu_lease(args, stage=f"rung2_context_scarce_{args.dev_split}")
+    with gpu_lease:
+        prep_start = time.perf_counter()
+        tokenizer = AutoTokenizer.from_pretrained(args.model, local_files_only=local_only)
+        if HELPER_TOKEN_SYMBOL not in tokenizer.get_vocab() and args.reserved_token_id is None:
+            raise SystemExit(
+                f"Model tokenizer does not reserve {HELPER_TOKEN_SYMBOL}; pass --reserved-token-id."
+            )
+        helper_token_id = (
+            int(args.reserved_token_id)
+            if args.reserved_token_id is not None
+            else int(tokenizer.convert_tokens_to_ids(HELPER_TOKEN_SYMBOL))
+        )
+        model = AutoModelForCausalLM.from_pretrained(
+            args.model,
+            torch_dtype=dtype,
+            local_files_only=local_only,
+        ).to(args.device).eval()
+
+        adapter = PairedSwitchAdapter(model, helper_token_id=helper_token_id)
+        alias_tokenizer = HelperAliasTokenizer(
+            tokenizer,
+            helper_token_id=helper_token_id,
+            helper_symbol=HELPER_TOKEN_SYMBOL,
+            vocab_size=min(adapter.vocab_size, int(adapter.lm_head.weight.shape[0])),
+        )
+        roundtrip_receipt = verify_helper_token_roundtrip(alias_tokenizer)
+        eos_ids = _collect_eos_token_ids(
+            alias_tokenizer,
+            getattr(adapter, "model", None),
+            exclude_id=adapter.helper_token_id,
+        )
+        sync = _device_synchronizer(adapter.device)
+        sync()
+        preparation_seconds = time.perf_counter() - prep_start
+
+        def encode(text: str) -> list[int]:
+            return alias_tokenizer.encode(text, add_special_tokens=False)
+
+        def decode(ids: list[int]) -> str:
+            return alias_tokenizer.decode(ids, skip_special_tokens=True)
+
+        try:
+            # 1. Helper-level switch-visible context distillation (once per helper, zero problem leakage).
+            helper_states: dict[str, dict[str, Any]] = {}
+            unique_helpers = list(dict.fromkeys(p["helper_name"] for p in problems))
+            for h_name in unique_helpers:
+                corpus = build_context_distillation_corpus(
+                    adapter,
+                    encode,
+                    decode,
+                    h_name,
+                    generate_teacher_demos=not args.no_teacher_demos,
+                    max_demo_tokens=int(args.teacher_demo_tokens),
+                    eos_token_ids=eos_ids,
+                )
+                so_state = adapt_arm_context_distill(
+                    adapter,
+                    arm_name="score_only_alias",
+                    distillation_corpus=corpus,
+                    setup_budget_steps=int(args.setup_steps),
+                    lr_out=float(args.lr_out),
+                    lr_in=float(args.lr_in),
+                    weight_decay=float(args.weight_decay),
+                    kl_weight=float(args.kl_weight),
+                    ce_weight=float(args.ce_weight),
+                    retain_kl_weight=float(args.retain_kl_weight),
+                    sel_weight=float(args.sel_weight),
+                    temperature=float(args.distill_temperature),
+                    max_delta_in_norm=args.max_delta_in_norm,
+                )
+                si_state = adapt_arm_context_distill(
+                    adapter,
+                    arm_name="score_and_input_alias",
+                    distillation_corpus=corpus,
+                    setup_budget_steps=int(args.setup_steps),
+                    lr_out=float(args.lr_out),
+                    lr_in=float(args.lr_in),
+                    weight_decay=float(args.weight_decay),
+                    kl_weight=float(args.kl_weight),
+                    ce_weight=float(args.ce_weight),
+                    retain_kl_weight=float(args.retain_kl_weight),
+                    sel_weight=float(args.sel_weight),
+                    temperature=float(args.distill_temperature),
+                    max_delta_in_norm=args.max_delta_in_norm,
+                )
+                sync()
+                equal_spend_ok = (
+                    so_state["actual_steps"] == si_state["actual_steps"] == int(args.setup_steps)
+                    and so_state["forward_passes"] == si_state["forward_passes"]
+                    and so_state["backward_passes"] == si_state["backward_passes"]
+                    and so_state["tokens_processed"] == si_state["tokens_processed"]
+                    and so_state["loss_position_counts"] == si_state["loss_position_counts"]
+                )
+                inv_ok = (
+                    so_state["invariance"]["backbone_and_other_rows_exact"]
+                    and so_state["invariance"]["arm_row_contract_ok"]
+                    and si_state["invariance"]["backbone_and_other_rows_exact"]
+                    and si_state["invariance"]["arm_row_contract_ok"]
+                )
+                if not equal_spend_ok or not inv_ok:
+                    raise RuntimeError(
+                        f"Distillation parity/invariance check FAILED on helper={h_name}: "
+                        f"equal_spend_ok={equal_spend_ok}, inv_ok={inv_ok}"
+                    )
+                helper_states[h_name] = si_state
+                distillation_reports[h_name] = {
+                    "corpus_rows": len(corpus),
+                    "compact_rows": sum(1 for r in corpus if r["mode"] == "compact_distill"),
+                    "retain_rows": sum(1 for r in corpus if r["mode"] == "full_manual_retain"),
+                    "equal_spend_ok": equal_spend_ok,
+                    "invariance_ok": inv_ok,
+                    "score_only": {k: v for k, v in so_state.items() if k not in ("delta_out", "delta_in")},
+                    "score_and_input": {k: v for k, v in si_state.items() if k not in ("delta_out", "delta_in")},
+                }
+                print(
+                    f"[rung2-distill] helper={h_name} rows={len(corpus)} "
+                    f"so_kl={so_state['initial_post_kl']:.3f}->{so_state['final_post_kl']:.3f} "
+                    f"si_kl={si_state['initial_post_kl']:.3f}->{si_state['final_post_kl']:.3f} "
+                    f"dout={si_state['delta_out_l2']:.3f} din={si_state['delta_in_l2']:.3f} "
+                    f"t={si_state['wall_seconds']:.1f}s",
+                    file=sys.stderr,
+                    flush=True,
+                )
+
+            # 2. Controlled forced-first-call evaluation across exposure tiers.
+            for prob in problems:
+                snap = build_switch_point(
+                    problem=prob,
+                    tokenizer_encode=encode,
+                    helper_token_id=helper_token_id,
+                    remaining_attempt_cap=2,
+                    remaining_token_budget=2 * int(args.max_new_tokens),
+                    setup_budget_steps=int(args.setup_steps),
+                    seed=20261127,
+                )
+                adapter.set_deltas(None, None)
+                prefill = adapter.prefill_prefix(snap["prefix_token_ids"])
+                h_state = helper_states[prob["helper_name"]]
+
+                for exp in exposures:
+                    pred = predict_context_scarce_input_benefit(snap, exposure_mode=exp)
+                    predictions_by_key[(prob["problem_id"], exp)] = pred
+                    cell = evaluate_forced_first_call_cell(
+                        adapter,
+                        problem=prob,
+                        snapshot=snap,
+                        prefill=prefill,
+                        tokenizer_encode=encode,
+                        tokenizer_decode=decode,
+                        exposure_mode=exp,
+                        shared_delta_out=h_state["delta_out"],
+                        adapted_delta_in=h_state["delta_in"],
+                        eos_ids=eos_ids,
+                        max_new_tokens=int(args.max_new_tokens),
+                        verifier_timeout=timeout_s,
+                        include_ordinary_control=not args.no_ordinary_control,
+                    )
+                    sync()
+                    cells.append(cell)
+                    ord_str = ""
+                    if "ordinary_named_fn" in cell:
+                        o = cell["ordinary_named_fn"]
+                        ord_str = f" ord=({'P' if o['continuation_passed'] else 'F'}/{'D' if o['decision_choice_correct'] else 'X'})"
+                    so = cell["score_only"]
+                    si = cell["score_and_input"]
+                    print(
+                        f"[rung2-scarce] {prob['problem_id']} [{exp}] ({prob['utility_regime']}): "
+                        f"so=({'P' if so['continuation_passed'] else 'F'}/{'D' if so['decision_choice_correct'] else 'X'}) "
+                        f"si=({'P' if si['continuation_passed'] else 'F'}/{'D' if si['decision_choice_correct'] else 'X'})"
+                        f"{ord_str} d_margin={cell['delta_decision_margin']:+.3f} "
+                        f"kl={cell['post_call_kl_div']:.3f} pre_diff={cell['pre_call_max_abs_diff']:.1e}",
+                        file=sys.stderr,
+                        flush=True,
+                    )
+        finally:
+            adapter.close()
+            sync()
+
+    evaluation = evaluate_rung2_context_scarce(
+        cells,
+        predictions_by_key=predictions_by_key,
+        min_replicated_families=2,
+    )
+    payload = {
+        "schema_version": "bits-paired-switch-rung2-context-scarce-v1",
+        "model": args.model,
+        "device": args.device,
+        "dtype": args.dtype,
+        "dev_split": args.dev_split,
+        "exposures": exposures,
+        "resident_model_preparation_seconds": preparation_seconds,
+        "exclusive_gpu_check": gpu_lease.report,
+        "helper_token_roundtrip": roundtrip_receipt,
+        "distillation_hyperparams": {
+            "setup_steps": int(args.setup_steps),
+            "lr_out": float(args.lr_out),
+            "lr_in": float(args.lr_in),
+            "weight_decay": float(args.weight_decay),
+            "kl_weight": float(args.kl_weight),
+            "ce_weight": float(args.ce_weight),
+            "retain_kl_weight": float(args.retain_kl_weight),
+            "sel_weight": float(args.sel_weight),
+            "distill_temperature": float(args.distill_temperature),
+            "max_delta_in_norm": args.max_delta_in_norm,
+            "generate_teacher_demos": not args.no_teacher_demos,
+            "teacher_demo_tokens": int(args.teacher_demo_tokens),
+        },
+        "distillation_reports": distillation_reports,
+        "evaluation": evaluation,
+        "cells": cells,
+        "holdout_status": "SEALED",
+        "rung4_status": contract["rung4_gate"]["status"],
+    }
+    out_path = Path(args.output)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    gpu_lease.raise_if_intruded()
+    print(json.dumps(evaluation, indent=2))
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="BITS paired-switch experiment runner")
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -1705,6 +1971,35 @@ def main() -> int:
     p_s3.add_argument("--stage3-receipt", required=True)
     p_s3.add_argument("--output", default=None)
     p_s3.set_defaults(func=cmd_gate_rung3_dev)
+
+    p_r2cs = sub.add_parser(
+        "run-rung2-context-scarce",
+        help="Context-scarce Rung 2: 2x2 forced-first-call decision/continuation test + cheap-summary audit",
+    )
+    p_r2cs.add_argument("--model", required=True, help="Local HF model directory or authorized repo id")
+    p_r2cs.add_argument("--device", default="cpu", choices=["cpu", "mps", "cuda"])
+    p_r2cs.add_argument("--dtype", default="float32", choices=["float32", "bfloat16"])
+    p_r2cs.add_argument("--dev-split", default="train", choices=["train", "val", "all"])
+    p_r2cs.add_argument("--reserved-token-id", type=int, default=None)
+    p_r2cs.add_argument("--exposures", default="full_manual,compact_signature,cheap_summary")
+    p_r2cs.add_argument("--setup-steps", type=int, default=40)
+    p_r2cs.add_argument("--lr-out", type=float, default=0.015)
+    p_r2cs.add_argument("--lr-in", type=float, default=0.03)
+    p_r2cs.add_argument("--weight-decay", type=float, default=0.01)
+    p_r2cs.add_argument("--kl-weight", type=float, default=1.0)
+    p_r2cs.add_argument("--ce-weight", type=float, default=0.35)
+    p_r2cs.add_argument("--retain-kl-weight", type=float, default=0.5)
+    p_r2cs.add_argument("--sel-weight", type=float, default=1.0)
+    p_r2cs.add_argument("--distill-temperature", type=float, default=1.0)
+    p_r2cs.add_argument("--max-delta-in-norm", type=float, default=None)
+    p_r2cs.add_argument("--max-new-tokens", type=int, default=320)
+    p_r2cs.add_argument("--teacher-demo-tokens", type=int, default=96)
+    p_r2cs.add_argument("--no-teacher-demos", action="store_true")
+    p_r2cs.add_argument("--no-ordinary-control", action="store_true")
+    _add_gpu_lease_args(p_r2cs)
+    p_r2cs.add_argument("--allow-download", action="store_true")
+    p_r2cs.add_argument("--output", required=True)
+    p_r2cs.set_defaults(func=cmd_run_rung2_context_scarce)
 
     args = parser.parse_args()
     return int(args.func(args))

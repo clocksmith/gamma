@@ -360,12 +360,35 @@ class HelperSpec:
     syntax_mask_regex: str
     implementation: Callable[..., Any]
     boundary_cases: tuple[dict[str, Any], ...]
+    cheap_summary_text: str = ""
 
     def source_code(self) -> str:
         return inspect.getsource(self.implementation)
 
     def implementation_sha256(self) -> str:
         return hashlib.sha256(self.source_code().encode("utf-8")).hexdigest()
+
+    def param_list_str(self) -> str:
+        """Return bare parameter list `(a, b, ...)` with return annotations stripped."""
+        sig_no_ret = self.signature.split("->", 1)[0].strip()
+        paren_idx = sig_no_ret.find("(")
+        return sig_no_ret[paren_idx:] if paren_idx != -1 else "(*args)"
+
+    def compact_signature_block(self, operator_symbol: str) -> str:
+        """Render manual-absent compact signature (operator symbol + parameter names only)."""
+        params = self.param_list_str()
+        return (
+            f"HELPER_OPERATOR: {operator_symbol}\n"
+            f"SIGNATURE: {operator_symbol}{params}"
+        )
+
+    def cheap_summary_block(self, operator_symbol: str) -> str:
+        """Render compact signature plus a concise 1-sentence retained summary (~35 tokens)."""
+        summary = self.cheap_summary_text.format(OP=operator_symbol) if self.cheap_summary_text else self.description
+        return (
+            f"{self.compact_signature_block(operator_symbol)}\n"
+            f"SUMMARY: {summary}"
+        )
 
     def exposure_block(self, operator_symbol: str) -> str:
         """Render the exact matched switch-time exposure block for any arm."""
@@ -384,6 +407,16 @@ class HelperSpec:
         lines.append(f"SYNTAX_MASK: {self.syntax_mask_regex.format(OP=operator_symbol)}")
         return "\n".join(lines)
 
+    def render_exposure(self, operator_symbol: str, exposure_mode: str = "full_manual") -> str:
+        """Render one of the three matched exposure tiers: full_manual, cheap_summary, compact_signature."""
+        if exposure_mode == "full_manual":
+            return self.exposure_block(operator_symbol)
+        if exposure_mode == "cheap_summary":
+            return self.cheap_summary_block(operator_symbol)
+        if exposure_mode == "compact_signature":
+            return self.compact_signature_block(operator_symbol)
+        raise ValueError(f"Unknown exposure_mode: {exposure_mode!r}")
+
 
 HELPER_SPECS: dict[str, HelperSpec] = {
     "skip_equal": HelperSpec(
@@ -400,6 +433,7 @@ HELPER_SPECS: dict[str, HelperSpec] = {
         ),
         syntax_mask_regex=r"[A-Za-z_][A-Za-z0-9_]*\s*=\s*{OP}\([^,()]+,\s*[^,()]+\)",
         implementation=skip_equal,
+        cheap_summary_text="Returns int j > i where xs[j] != xs[i], or len(xs) at end.",
         boundary_cases=(
             {"label": "empty_suffix_empty_list", "args": ([], 0), "args_repr": "[], 0", "expected": 0, "expected_repr": "0"},
             {"label": "run_of_duplicates_prefix", "args": ([2, 2, 2, 5], 0), "args_repr": "[2, 2, 2, 5], 0", "expected": 3, "expected_repr": "3"},
@@ -422,6 +456,10 @@ HELPER_SPECS: dict[str, HelperSpec] = {
         ),
         syntax_mask_regex=r"[A-Za-z_][A-Za-z0-9_]*\s*,\s*[A-Za-z_][A-Za-z0-9_]*\s*,\s*[A-Za-z_][A-Za-z0-9_]*\s*=\s*{OP}\([^,()]+,\s*[^,()]+,\s*[^,()]+\)",
         implementation=advance_rle_block,
+        cheap_summary_text=(
+            "Returns (next_i, val, cnt) with index already advanced; emit val cnt times only if cnt > 0 "
+            "(val=None at EOF, cnt=0 skips zero/negative-count directive)."
+        ),
         boundary_cases=(
             {"label": "end_of_stream", "args": ([7], 1, -1), "args_repr": "[7], 1, -1", "expected": (1, None, 0), "expected_repr": "(1, None, 0)"},
             {"label": "doubled_escape_literal", "args": ([-1, -1, 5], 0, -1), "args_repr": "[-1, -1, 5], 0, -1", "expected": (2, -1, 1), "expected_repr": "(2, -1, 1)"},
@@ -447,6 +485,10 @@ HELPER_SPECS: dict[str, HelperSpec] = {
         ),
         syntax_mask_regex=r"[A-Za-z_][A-Za-z0-9_]*\s*=\s*{OP}\([^,()]+,\s*[^,()]+,\s*[^,()]+,\s*[^,()]+\)",
         implementation=apply_weighted_span,
+        cheap_summary_text=(
+            "Returns a new canonical [[s, e, w], ...] list (does not mutate acc in place), "
+            "already split, zero-weight dropped, and adjacent equal-weight coalesced."
+        ),
         boundary_cases=(
             {"label": "empty_acc_insert", "args": ([], 1, 5, 3), "args_repr": "[], 1, 5, 3", "expected": [[1, 5, 3]], "expected_repr": "[[1, 5, 3]]"},
             {"label": "overlap_split_and_add", "args": ([[1, 6, 2]], 3, 8, 5), "args_repr": "[[1, 6, 2]], 3, 8, 5", "expected": [[1, 3, 2], [3, 6, 7], [6, 8, 5]], "expected_repr": "[[1, 3, 2], [3, 6, 7], [6, 8, 5]]"},
@@ -470,6 +512,10 @@ HELPER_SPECS: dict[str, HelperSpec] = {
         ),
         syntax_mask_regex=r"[A-Za-z_][A-Za-z0-9_]*\s*,\s*[A-Za-z_][A-Za-z0-9_]*\s*=\s*{OP}\([^,()]+,\s*[^,()]+\)",
         implementation=step_frame_parser,
+        cheap_summary_text=(
+            "Returns (next_state, frame) from initial state ('IDLE', False, []); when frame is not None "
+            "it is already XOR-unescaped and checksum-stripped valid payload."
+        ),
         boundary_cases=(
             {"label": "idle_start_byte", "args": (("IDLE", False, []), 126), "args_repr": "('IDLE', False, []), 126", "expected": (("IN_FRAME", False, []), None), "expected_repr": "(('IN_FRAME', False, []), None)"},
             {"label": "escaped_xor_unescape", "args": (("IN_FRAME", True, [10]), 94), "args_repr": "('IN_FRAME', True, [10]), 94", "expected": (("IN_FRAME", False, [10, 126]), None), "expected_repr": "(('IN_FRAME', False, [10, 126]), None)"},
@@ -492,6 +538,10 @@ HELPER_SPECS: dict[str, HelperSpec] = {
         ),
         syntax_mask_regex=r"[A-Za-z_][A-Za-z0-9_]*\s*,\s*[A-Za-z_][A-Za-z0-9_]*\s*=\s*{OP}\([^,()]+\)",
         implementation=parse_semver_key,
+        cheap_summary_text=(
+            "Returns (ok, key) where ok is bool and key=(maj, min, pat, pre_rank, pre_parts) "
+            "compares directly with < / <= / > (key[0] is major version)."
+        ),
         boundary_cases=(
             {"label": "leading_zero_invalid", "args": ("01.2.3",), "args_repr": "'01.2.3'", "expected": (False, ()), "expected_repr": "(False, ())"},
             {"label": "release_beats_prerelease", "args": ("1.0.0+build.7",), "args_repr": "'1.0.0+build.7'", "expected": (True, (1, 0, 0, 1, ())), "expected_repr": "(True, (1, 0, 0, 1, ()))"},
@@ -514,6 +564,10 @@ HELPER_SPECS: dict[str, HelperSpec] = {
         ),
         syntax_mask_regex=r"[A-Za-z_][A-Za-z0-9_]*\s*=\s*{OP}\([^,()]+,\s*[^,()]+,\s*[^,()]+\)",
         implementation=shift_business_day,
+        cheap_summary_text=(
+            "Returns shifted [y, m, d] list skipping weekends and holidays (leap-year exact); "
+            "delta_days == 0 snaps a weekend or holiday forward to the next business day."
+        ),
         boundary_cases=(
             {"label": "leap_year_weekend_skip", "args": ([2024, 2, 28], 2, []), "args_repr": "[2024, 2, 28], 2, []", "expected": [2024, 3, 1], "expected_repr": "[2024, 3, 1]"},
             {"label": "century_non_leap_year", "args": ([2100, 2, 26], 2, []), "args_repr": "[2100, 2, 26], 2, []", "expected": [2100, 3, 2], "expected_repr": "[2100, 3, 2]"},
@@ -536,6 +590,10 @@ HELPER_SPECS: dict[str, HelperSpec] = {
         ),
         syntax_mask_regex=r"[A-Za-z_][A-Za-z0-9_]*\s*,\s*[A-Za-z_][A-Za-z0-9_]*\s*=\s*{OP}\([^,()]+,\s*[^,()]+,\s*[^,()]+\)",
         implementation=eval_safe_op,
+        cheap_summary_text=(
+            "Returns (ok, next_stack) as a new list without mutating input; check if not ok to abort "
+            "(handles saturation, truncating DIV toward 0, underflow, missing var, CLAMP)."
+        ),
         boundary_cases=(
             {"label": "truncating_negative_div", "args": ([-7, 2], "DIV", {}), "args_repr": "[-7, 2], 'DIV', {}", "expected": (True, [-3]), "expected_repr": "(True, [-3])"},
             {"label": "div_by_zero_fails", "args": ([5, 0], "DIV", {}), "args_repr": "[5, 0], 'DIV', {}", "expected": (False, []), "expected_repr": "(False, [])"},
