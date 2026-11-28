@@ -18,6 +18,7 @@ import base64
 import hashlib
 import json
 import random
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
@@ -145,6 +146,8 @@ def build_switch_point(
     setup_budget_steps: int,
     seed: int = 20261127,
     helper_token_symbol: str = HELPER_TOKEN_SYMBOL,
+    before_verifier: Callable[[], None] | None = None,
+    verifier_deadline_ns: int | None = None,
 ) -> dict[str, Any]:
     """Build and verify a complete reproducible switch point after two failed attempts."""
     helper_name = problem["helper_name"]
@@ -154,6 +157,8 @@ def build_switch_point(
     # Run deterministic verifier on the two saved mishandling attempts (with no helper installed).
     verified_attempts = []
     for idx, src in enumerate(problem["failed_attempts"], start=1):
+        if before_verifier is not None:
+            before_verifier()
         verdict = verify_candidate(
             src,
             entry_point=problem["entry_point"],
@@ -161,6 +166,7 @@ def build_switch_point(
             helper_name=None,
             binding=None,
             arm_uses_alias=False,
+            deadline_ns=verifier_deadline_ns,
         )
         if verdict["passed"]:
             raise AssertionError(

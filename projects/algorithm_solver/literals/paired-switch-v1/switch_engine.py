@@ -926,8 +926,11 @@ def _generate_greedy_teacher_demo(
     *,
     max_new_tokens: int = 80,
     eos_token_ids: set[int] | None = None,
+    checkpoint: Callable[[], None] | None = None,
 ) -> str:
     """Generate one switch-visible helper continuation from the frozen base model."""
+    if checkpoint is not None:
+        checkpoint()
     adapter.set_deltas(None, None)
     prompt_ids = [int(t) for t in tokenizer_encode(prompt)]
     if not prompt_ids:
@@ -941,6 +944,8 @@ def _generate_greedy_teacher_demo(
     eos_ids = set(eos_token_ids or ())
     gen: list[int] = []
     for _ in range(max_new_tokens):
+        if checkpoint is not None:
+            checkpoint()
         tok_id = int(next_logits.argmax(dim=-1).item())
         gen.append(tok_id)
         if tok_id in eos_ids:
@@ -966,6 +971,7 @@ def build_context_distillation_corpus(
     max_demo_tokens: int = 72,
     eos_token_ids: set[int] | None = None,
     placeholder_op: str = "[OP]",
+    checkpoint: Callable[[], None] | None = None,
 ) -> list[dict[str, Any]]:
     """Build strictly switch-visible helper-level context-distillation examples.
 
@@ -1040,6 +1046,7 @@ def build_context_distillation_corpus(
                 prompt,
                 max_new_tokens=max_demo_tokens,
                 eos_token_ids=eos_token_ids,
+                checkpoint=checkpoint,
             )
             body = forced_unpack + cont
             call_marker = f"{spec.name}("
@@ -1141,6 +1148,7 @@ def adapt_arm_context_distill(
     teacher_top_k: int = 128,
     max_delta_in_norm: float | None = None,
     checkpoint: Callable[[], None] | None = None,
+    report_step: Callable[[int], None] | None = None,
 ) -> dict[str, Any]:
     """Equal-budget switch-visible context distillation from full manual into `<H0>`.
 
@@ -1301,6 +1309,9 @@ def adapt_arm_context_distill(
     post_kl_trace: list[float] = []
     retain_kl_trace: list[float] = []
 
+    projected_norms = []
+    if max_delta_in_norm is not None and not (math.isfinite(max_delta_in_norm) and max_delta_in_norm > 0):
+        raise ValueError("The input delta norm cap must be positive and finite")
     for _step in range(setup_budget_steps):
         if checkpoint is not None:
             checkpoint()
@@ -1372,9 +1383,18 @@ def adapt_arm_context_distill(
         optimizer.step()
         if max_delta_in_norm is not None and arm_name == "score_and_input_alias":
             with torch.no_grad():
-                nrm = float(adapter.delta_in.norm().item())
-                if nrm > float(max_delta_in_norm) > 0.0:
-                    adapter.delta_in.mul_(float(max_delta_in_norm) / nrm)
+                # MPS does not support float64; measure its small row on CPU.
+                norm_device = "cpu" if adapter.device.type == "mps" else adapter.device
+                nrm = float(adapter.delta_in.to(norm_device, torch.float64).norm().item())
+                if nrm > max_delta_in_norm:
+                    # Leave one float32 epsilon for the stored row's rounding.
+                    adapter.delta_in.mul_((1 - torch.finfo(adapter.delta_in.dtype).eps) * max_delta_in_norm / nrm)
+                post = float(adapter.delta_in.to(norm_device, torch.float64).norm().item())
+                if not math.isfinite(post) or post > max_delta_in_norm:
+                    raise ArithmeticError("Input-row projection failed")
+                projected_norms.append(post)
+        if report_step is not None and (_step + 1) % 15 == 0:
+            report_step(_step + 1)
         loss_trace.append(step_loss_val)
         if step_compact_kl_n > 0:
             post_kl_trace.append(step_compact_kl_sum / float(step_compact_kl_n))
@@ -1394,6 +1414,8 @@ def adapt_arm_context_distill(
         "adaptation_mode": "context_distill",
         "setup_budget_steps": setup_budget_steps,
         "actual_steps": setup_budget_steps,
+        "projection_steps": len(projected_norms),
+        "projection_max_post_l2": max(projected_norms, default=0.0),
         "forward_passes": forward_passes,
         "backward_passes": backward_passes,
         "tokens_processed": tokens_processed,

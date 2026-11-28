@@ -25,6 +25,7 @@ Experimental design (Rung 2):
 from __future__ import annotations
 
 import re
+from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Any
 
@@ -1125,6 +1126,7 @@ def render_forced_call_switch_prompt(
     exposure_mode: str,
     arm_uses_alias: bool,
     placeholder_op: str = "[OP]",
+    exposure_text: str | None = None,
 ) -> str:
     """Render switch exposure block immediately preceding the forced first call.
 
@@ -1133,7 +1135,8 @@ def render_forced_call_switch_prompt(
     """
     spec = HELPER_SPECS[helper_name]
     if arm_uses_alias:
-        exposure_text = spec.render_exposure(placeholder_op, exposure_mode)
+        if exposure_text is None:
+            exposure_text = spec.render_exposure(placeholder_op, exposure_mode)
         return (
             "[SYSTEM_SWITCH]\n"
             "A tested runtime helper operator is bound to the single-token alias emitted at the "
@@ -1143,7 +1146,8 @@ def render_forced_call_switch_prompt(
             "Continue and complete the Python function directly from the forced call below.\n"
             "[ASSISTANT]\n```python\n"
         )
-    exposure_text = spec.render_exposure(helper_name, exposure_mode)
+    if exposure_text is None:
+        exposure_text = spec.render_exposure(helper_name, exposure_mode)
     return (
         "[SYSTEM_SWITCH]\n"
         "The following tested runtime helper operator is already bound in the environment "
@@ -1191,13 +1195,18 @@ def _greedy_complete_from_post_call(
     max_new_tokens: int,
     eos_ids: set[int],
     decode_fn: Any,
+    checkpoint: Callable[[], None] | None = None,
+    generated: list[int] | None = None,
 ) -> list[int]:
     """Deterministically generate greedy continuation from right after the forced first call."""
     cache = clone_kv_cache(post_call_cache)
     next_logits = first_next_logits
     pos = post_call_pos
-    generated: list[int] = []
+    if generated is None:
+        generated = []
     for _ in range(max_new_tokens):
+        if checkpoint is not None:
+            checkpoint()
         tok_id = int(next_logits.argmax(dim=-1).item())
         generated.append(tok_id)
         if tok_id in eos_ids:
