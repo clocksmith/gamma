@@ -45,12 +45,26 @@ Three evidence classes are strictly separated in every arm, receipt, and summary
 
 ### Consequence for Comparison Design
 
+- **Keep O5 separate from the Rung 2 predictor.** O5 settles only whether the pinned MILP stack
+  exports an independently checkable infeasibility proof. The two-ply defect-subspace probe is
+  a separate Rung 2 decision rule predicting whether spending time on defect/hybrid trees is
+  worth its cost.
 - **HiGHS MIP is kept as a strong performance baseline**, never removed or handicapped.
-- Every scoreboard reports **independently certified verdicts** and **solver-claimed verdicts**
-  in **separate columns**.
-- No method may be claimed to beat HiGHS at solving merely because it exported a checkable
-  certificate where HiGHS returned an uncertified `INFEASIBLE` or optimal MIP status.
-- In the primary Rung 3 certified-verdict comparison, HiGHS contributes its replayed feasible
-  dictionaries (certified upper bounds) and its Lemma-2-verified root-LP integer potentials
-  (certified relaxation bounds), while its MIP dual bound and MIP infeasibility decisions are
-  reported explicitly alongside as solver-claimed performance baselines.
+- **Two intervals per arm on every corpus:**
+  1. **Certified interval `[certified_lb, certified_ub]`**: `certified_lb` advances **only**
+     from independently checkable evidence (block rank `r`, explicit disjoint-position packing
+     witness, Lemma-2-verified integer potentials from root LP or Lagrangian dual, or
+     independently verified `bits-defect-tree/v1` / `bits-hybrid-certificate/v1` certificates).
+     `certified_ub` advances **only** from independently replayed dictionaries.
+  2. **Solver-reported interval `[solver_lb, certified_ub]`**: may include HiGHS scalar
+     `mip_dual_bound` or uncertified `INFEASIBLE` (`NO`) status. A solver-reported `NO` may
+     guide that arm's internal search, **but must never advance `certified_lb` or turn
+     neighboring budgets into certified wins**.
+- **Separate clocks and certificate metrics:** proof generation and serialization are billed
+  under the corpus wall-clock budget; independent verification wall time, certificate byte size,
+  and node count are reported separately so a cheap-to-find proof that is expensive to verify
+  is never conflated with a cheap-to-verify certificate.
+- Every scoreboard reports **independently certified verdicts** and **solver-reported verdicts**
+  in **separate columns**. No method may be claimed to beat HiGHS at solving merely because it
+  exported a checkable certificate where HiGHS returned an uncertified `INFEASIBLE` or optimal
+  MIP status.

@@ -126,6 +126,23 @@ OUROBOROS_UNFROZEN_DRIVERS = (
     "docs/private/gamma/papers/bits-three-objectives/make_data.py",
 )
 
+# Exact 11 derived .gitignore'd chain files read by Paper 1's make_data.py:268-279,326
+# (generated under codenet-replication-v1/FREEZE.md; exported explicitly under
+# `untracked_derived_inputs` in BUNDLE-MANIFEST.json with SHA-256 provenance).
+GAMMA_DERIVED_CODENET_CHAINS = (
+    "projects/algorithm_solver/literals/codenet-replication-v1/chains/primary/s1-whole/both-L16-bpe.txt",
+    "projects/algorithm_solver/literals/codenet-replication-v1/chains/primary/s1-whole/both-L16-greedy-byte.txt",
+    "projects/algorithm_solver/literals/codenet-replication-v1/chains/primary/p2-nowhole/both-L16-greedy-byte.txt",
+    "projects/algorithm_solver/literals/codenet-replication-v1/chains/primary/s1-whole/both-L16-greedtok.txt",
+    "projects/algorithm_solver/literals/codenet-replication-v1/chains/primary/s1-whole/both-L16-pathpiece.txt",
+    "projects/algorithm_solver/literals/codenet-replication-v1/chains/primary/s1-whole/both-L8-bpe.txt",
+    "projects/algorithm_solver/literals/codenet-replication-v1/chains/primary/s1-whole/both-L8-greedy-entry.txt",
+    "projects/algorithm_solver/literals/codenet-replication-v1/chains/primary/s1-whole/both-L8-greedy-byte.txt",
+    "projects/algorithm_solver/literals/codenet-replication-v1/chains/primary/s1-whole/both-L32-bpe.txt",
+    "projects/algorithm_solver/literals/codenet-replication-v1/chains/primary/s1-whole/both-L32-greedy-entry.txt",
+    "projects/algorithm_solver/literals/codenet-replication-v1/chains/primary/s1-whole/both-L32-greedy-byte.txt",
+)
+
 
 def sha256_bytes(raw: bytes) -> str:
     return hashlib.sha256(raw).hexdigest()
@@ -343,6 +360,23 @@ def build_bundle(
                 "reason": "zero-Git-compatible unfrozen manuscript generator",
             }
 
+        # Export the 10 exact .gitignore'd CodeNet replication chain files required by make_data.py
+        untracked_derived_inputs: dict[str, dict[str, Any]] = {}
+        for rel in GAMMA_DERIVED_CODENET_CHAINS:
+            src = gamma_repo / rel
+            if not src.is_file():
+                raise FileNotFoundError(f"Required derived chain artifact missing: {src}")
+            dst = gamma_dest / rel
+            raw = src.read_bytes()
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            dst.write_bytes(raw)
+            untracked_derived_inputs[f"gamma/{rel}"] = {
+                "sha256": sha256_bytes(raw),
+                "bytes": len(raw),
+                "tracked_in_git": False,
+                "provenance": "derived under codenet-replication-v1/FREEZE.md (.gitignore'd chains/ directory); required by Paper 1 make_data.py posthoc_rivals()",
+            }
+
         # Copy top-level zero-Git verifier scripts into bundle root
         for helper_name in ("verify_bundle.py", "verify_matched80_bundle.py", "README.md"):
             src = HERE / helper_name
@@ -393,6 +427,7 @@ def build_bundle(
                 },
             },
             "unfrozen_drivers_overlaid": overlaid_drivers,
+            "untracked_derived_inputs": untracked_derived_inputs,
         }
         (root / "BUNDLE-MANIFEST.json").write_text(
             json.dumps(bundle_manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8"

@@ -255,16 +255,42 @@ def main() -> int:
         work_cert_lit = Path(td) / "work_b1b6c5f16_lit"
         shutil.copytree(PIN_CERT_LIT, work_cert_lit)
 
-        def check_ladder(base_lit: Path, label: str) -> str:
-            cmd = [py, "-B", "verify_stored.py"] + (["--deep"] if args.deep else [])
+        def check_ladder(base_lit: Path, label: str, run_deep: bool, verify_py3_identical_to: Path | None = None) -> str:
+            cmd = [py, "-B", "verify_stored.py"] + (["--deep"] if run_deep else [])
             out = run_cmd(cmd, base_lit / "capacity-ladder-v1", env)
-            last = [ln for ln in out.splitlines() if ln.strip()][-1]
-            if "59 corpora" not in last or "4 damaged certificates rejected" not in last:
-                raise RuntimeError(f"Unexpected ladder output ({label}): {last}")
-            return f"{label}: {last}"
+            summary_lines = [
+                ln.strip()
+                for ln in out.splitlines()
+                if "59 corpora" in ln and "4 damaged certificates rejected" in ln
+            ]
+            if not summary_lines:
+                tail = " | ".join(ln.strip() for ln in out.splitlines()[-4:] if ln.strip())
+                raise RuntimeError(f"Unexpected ladder output ({label}): {tail}")
+            if run_deep:
+                if "not re-verified here" in out:
+                    raise RuntimeError(f"Deep mode still left unverified entries ({label})")
+                return f"{label}: {summary_lines[-1]} (PY-3 full 4,141-node proof tree verified in full)"
+            if verify_py3_identical_to is not None:
+                for rel in (
+                    "capacity-ladder-v1/certificates/boundary-PY-3.json.gz",
+                    "capacity-boundary-v1/instances.json",
+                ):
+                    if sha256_file(base_lit / rel) != sha256_file(verify_py3_identical_to / rel):
+                        raise RuntimeError(f"Deep-verified PY-3 parity mismatch on {rel}")
+                return f"{label}: {summary_lines[-1]} (PY-3 compressed cert & corpus SHA-256 identical to deep-verified hardened cdeeabb9f)"
+            return f"{label}: {summary_lines[-1]} (PY-3 compressed SHA-256 verified; pass --deep for full 4,141-node check)"
 
-        step("C01_sixbit_ladder_b1b6c5f16", "Paper2", lambda: check_ladder(work_cert_lit, "b1b6c5f16"))
-        step("C02_sixbit_ladder_cdeeabb9f", "Paper2", lambda: check_ladder(LIT, "cdeeabb9f"))
+        step(
+            "C01_sixbit_ladder_b1b6c5f16",
+            "Paper2",
+            lambda: check_ladder(
+                work_cert_lit,
+                "b1b6c5f16",
+                run_deep=False,
+                verify_py3_identical_to=(LIT if args.deep else None),
+            ),
+        )
+        step("C02_sixbit_ladder_cdeeabb9f", "Paper2", lambda: check_ladder(LIT, "cdeeabb9f", run_deep=bool(args.deep)))
         step(
             "C03_sixbit_capacity_theorems",
             "Paper2",

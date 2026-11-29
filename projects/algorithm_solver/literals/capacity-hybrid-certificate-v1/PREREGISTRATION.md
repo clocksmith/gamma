@@ -439,3 +439,49 @@ copies of `../capacity-ladder-v1/verify_stored.py:74-99`; P10's audit passes.
 5. Run every arm on the 40 families, then the audit, then score. Write `RESULTS.md` with every deviation listed.
 
 Any change to arms, limits, caps, thresholds or predictions after step 3 is a deviation and is reported as one.
+
+---
+
+## Dated Amendment (2026-11-28 UTC — Pre-Selection, Before Any Fresh Package Is Opened)
+
+This amendment is recorded **before** step 3 (zero fresh packages downloaded, zero fresh corpora selected or scored):
+
+### 1. Obligation O5 Settled ([`O5_RESOLUTION.md`](O5_RESOLUTION.md), [`probe_o5_highs.py`](probe_o5_highs.py))
+
+- Probed directly on SciPy `1.18.0` (HiGHS `1.12.0`, `4f96ee8`) and SciPy `1.17.0` (HiGHS `1.8.0`, `222cce7`): `scipy.optimize.milp` exposes only `{'disp', 'mip_rel_gap', 'node_limit', 'presolve', 'time_limit'}` and `_highs_options.cpython-314-darwin.so` contains zero VIPR/VeriPB/certificate export options. HiGHS exports **no** independently checkable MIP infeasibility or dual-bound proof.
+- `scipy.optimize.linprog(..., method="highs")` **does** export root LP dual marginals (`eqlin.marginals`, `ineqlin.marginals`), which convert to exact integer potentials verified independently by Lemma 2 (`bits-potential-certificate/v1`).
+- **Keep O5 separate from the Rung 2 predictor.** O5 settles solver proof capability; the two-ply subspace probe predicts tree search worthiness.
+- **Keep two intervals per arm on every corpus:**
+  1. **Certified interval `[certified_lb, certified_ub]`**: `certified_lb` advances **only** from independently verified evidence (block rank `r`, disjoint-position packing `bits-potential-certificate/v1`, Lemma-2 integer potentials from root LP or Lagrangian dual, or cap-compliant `bits-defect-tree/v1` / `bits-hybrid-certificate/v1` accepted by `verify_independent.py`). `certified_ub` advances **only** from dictionaries replayed by `verify_independent.py`.
+  2. **Solver-reported interval `[solver_lb, certified_ub]`**: may include HiGHS scalar `mip_dual_bound` or solver `INFEASIBLE` (`NO`) status. A solver-reported `NO` may guide internal search, **but must never advance `certified_lb` or turn neighboring budgets into certified wins**.
+- **Separate clocks and certificate metrics:** proof generation and JSON serialization are billed under the corpus wall-clock limit; independent verification time (`verify_seconds`), canonical JSON byte size, and node count are measured and reported separately.
+- HiGHS MIP stays in the shared baseline as a strong performance baseline; solver-reported verdicts are reported in a separate column from certified verdicts, and no method is claimed to beat HiGHS at solving merely for exporting a certificate.
+
+### 2. Separately Frozen Ordinary-Directory Stratum (`select_instances.py`)
+
+In addition to the 40 unseen non-saturated families (`r < |Sigma|`, Stratum 1: `instances-hard.json`) from the 15 pinned external packages, `select_instances.py` freezes a disjoint **Ordinary-Directory Stratum** (`instances-ordinary.json`, seed `capacity-hybrid-certificate-v1/ordinary-stratum/2026-11-28`, zero filter on `r < |Sigma|`):
+
+- **30 ordinary sibling-file families** (2 per source across the 15 pinned packages, sizes in `{3, 4, 6}`, 300–4,000 B UTF-8 files, strictly file-disjoint from Stratum 1); plus
+- **15 full ordinary directories** (1 per source, 200–60,000 B UTF-8 files, deterministically capped at 40 files if larger, strictly file-disjoint from Stratum 1 and the 30 ordinary families).
+
+### 3. Rung 2 Standalone & Rung 3 Shared-Baseline CPU Comparison (`run.py`, `score.py`, `gating_rule.py`)
+
+- **Rung 2 (standalone tree gating, trained ONLY on the 59 seen corpora of `capacity-ladder-v1` in [`DEV_GATING_FIT.md`](DEV_GATING_FIT.md), frozen in [`frozen_gating_rule.json`](frozen_gating_rule.json)):**
+  - Signal: at the hardest uncovered free occurrences, count **distinct next defect subspaces** in `F_p^d / Phi` across 1-ply (`q1`) and 2-ply (`ply2_sum_q2`, `ply2_max_q2`), **not** raw fragment matches, plus `needed_levels = baseline_certified_lb - r`.
+  - Policies compared on both fresh strata (identical `60 s` wall limit, `4096 MiB` memory limit, 1 CPU core, diagnostic wall time charged to `r2_gated_tree`): `r2_never_tree`, `r2_always_tree`, `r2_gated_tree`.
+  - Predeclared Rung 2 win criterion: on the combined fresh panel, `r2_gated_tree` retains `>= 90%` of `r2_always_tree`'s certified settled-question gain while using `<= 50%` of `r2_always_tree`'s total wall time, and beats `r2_never_tree` by `>= max(3, ceil(0.10 * N_open_q))` certified settled questions (reported `INSUFFICIENT_HEADROOM` if `N_open_q < 5`).
+- **Rung 3 (inside a shared-baseline solver — IDENTICAL baseline code [`baseline_common.py`](baseline_common.py) + [`highs_arm.py`](highs_arm.py), identical `60 s` wall limit, 1 CPU core, and `4096 MiB` memory limit across all three arms):**
+  - `r3_baseline_only`: shared preprocessing + packing + fast Lagrangian + HiGHS root LP -> remaining time to refined Lagrangian + HiGHS Flow MILP.
+  - `r3_baseline_plus_always_tree`: identical fast baseline -> on open corpora, always allocates up to `min(0.5 * rem, 0.42 * wall_limit)` to `hybrid.py` (proof generation inside corpus clock) -> leftover time to identical refined Lagrangian + HiGHS Flow MILP.
+  - `r3_baseline_plus_gated_tree`: identical fast baseline -> on open corpora, charges two-ply subspace diagnostic (`subspace_diagnostic.py`) -> runs `hybrid.py` only when `frozen_gating_rule.json` returns `TRY_DEEP_TREE` or `TRY_LEVEL0_ONLY` -> leftover time to identical refined Lagrangian + HiGHS Flow MILP.
+- **Canonical budget probes & primary/secondary scoring (`score.py`):**
+  - Per-corpus canonical budget probe set: `Q(i) = sorted({r, r + 1, r + 2, r + 3, 64} cap [1, |Sigma|])`.
+  - **Primary score (certified):** total `(corpus, K)` questions in `Q(i)` conclusively settled (`certified_lb > K` or `certified_ub <= K`) with independently verified evidence, plus count of exact certified minima (`certified_lb == certified_ub`; intervals such as `71..72` are NEVER counted as exact).
+  - **Separate O5 column:** identical counts using `[solver_lb, certified_ub]`.
+  - **Secondary score:** count of baseline-open corpora where the arm strictly raises `certified_lb` with a cap-compliant independently verified certificate, plus total open-interval shrinkage.
+  - **Predeclared Rung 3 meaningful win margin:** `r3_baseline_plus_gated_tree` settles at least `max(3, ceil(0.20 * N_open_q))` MORE certified budget questions than `r3_baseline_only`, settles at least as many certified questions as `r3_baseline_plus_always_tree`, has `0` contradictions, and achieves median certificate verification time `<= 2.0 s` (reported `INSUFFICIENT_HEADROOM` if `N_open_q < 5`).
+
+### 4. Freeze Boundary
+
+All implementation files, `O5_RESOLUTION.md`, `frozen_gating_rule.json`, `DEV_GATING_FIT.md`, and `audit-hybrid-receipt.json` are verified on seen data / synthetic audit corpora only and pinned in `SHA256SUMS-CODE`. **The fresh panel has NOT been downloaded, selected, or scored.**
+
