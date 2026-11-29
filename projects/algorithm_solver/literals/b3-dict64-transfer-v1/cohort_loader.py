@@ -18,6 +18,7 @@ import hashlib
 import importlib.util
 import json
 import math
+import os
 import re
 import subprocess
 import sys
@@ -64,11 +65,56 @@ def _load_py_module(name: str, path: Path, extra_sys_path: Path | None = None):
         sys.path[:] = old_path
 
 
+_PIN_MANIFEST_CACHE: dict[str, tuple[Path, dict[str, Any]]] = {}
+
+
+def _git_blob_sha1(raw: bytes) -> str:
+    return hashlib.sha1(f"blob {len(raw)}\0".encode("ascii") + raw).hexdigest()
+
+
+def _resolve_exported_pin(pin: str) -> tuple[Path, dict[str, Any]] | None:
+    if pin in _PIN_MANIFEST_CACHE:
+        return _PIN_MANIFEST_CACHE[pin]
+    candidates: list[Path] = []
+    env_dir = os.environ.get(f"BITS_PIN_{pin[:8].upper()}_ROOT")
+    if env_dir:
+        candidates.append(Path(env_dir))
+    candidates.append(REPO_ROOT.parent / "pins" / f"gamma_{pin[:8]}")
+    for cand in candidates:
+        mp = cand / "PIN-MANIFEST.json"
+        if mp.is_file():
+            manifest = json.loads(mp.read_text(encoding="utf-8"))
+            if manifest.get("commit", "").startswith(pin[:8]):
+                _PIN_MANIFEST_CACHE[pin] = (cand, manifest)
+                return cand, manifest
+    return None
+
+
 def _git_blob(rel_path: str, pin: str = MATCHED80_PIN) -> bytes:
-    return subprocess.check_output(
-        ["git", "-C", str(REPO_ROOT), "show", f"{pin}:{rel_path}"],
-        stderr=subprocess.PIPE,
+    probe = subprocess.run(
+        ["git", "-C", str(REPO_ROOT), "rev-parse", "--git-dir"],
+        capture_output=True,
+        text=True,
     )
+    if probe.returncode == 0:
+        return subprocess.check_output(
+            ["git", "-C", str(REPO_ROOT), "show", f"{pin}:{rel_path}"],
+            stderr=subprocess.PIPE,
+        )
+    exported = _resolve_exported_pin(pin)
+    if exported is None:
+        raise RuntimeError(
+            f"Not a Git checkout at {REPO_ROOT} and no exported PIN-MANIFEST.json found for pin {pin[:8]}"
+        )
+    pin_root, manifest = exported
+    files_map = manifest.get("files", {})
+    if rel_path not in files_map:
+        raise KeyError(f"{rel_path} not present in exported PIN-MANIFEST.json for {pin[:8]}")
+    meta = files_map[rel_path]
+    raw = (pin_root / rel_path).read_bytes()
+    if sha256_bytes(raw) != meta["sha256"] or _git_blob_sha1(raw) != meta["git_blob_sha1"]:
+        raise ValueError(f"Exported pin digest mismatch for {rel_path} at {pin[:8]}")
+    return raw
 
 
 def _field_rank(words: list[bytes], chars: dict[int, int], prime: int = 1_000_000_007, base: int = 2) -> int:

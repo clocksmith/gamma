@@ -134,12 +134,33 @@ def frozen_checksums():
     return f'{len(lines)} frozen files match'
 
 
+def _git_blob_sha1(raw: bytes) -> str:
+    return hashlib.sha1(f'blob {len(raw)}\0'.encode() + raw).hexdigest()
+
+
 def frozen_tracked():
     """A freeze that lists a file Git ignores cannot be reproduced from a clone."""
-    listed = [l.split(None, 1)[1].strip() for l in (HERE / 'SHA256SUMS-FROZEN').read_text().splitlines()]
+    frozen_entries = [l.split(None, 1) for l in (HERE / 'SHA256SUMS-FROZEN').read_text().splitlines() if l.strip()]
+    listed = [rel.strip() for _, rel in frozen_entries]
     probe = subprocess.run(['git', '-C', str(HERE), 'rev-parse', '--is-inside-work-tree'], capture_output=True, text=True)
     if probe.returncode != 0:
-        return Part('NOT CHECKED: this is not a Git checkout, so whether Git tracks the frozen files is unknown')
+        receipt_path = HERE / 'COMMIT-TREE-SHA256.json'
+        if not receipt_path.exists():
+            return Part('NOT CHECKED: this is not a Git checkout, so whether Git tracks the frozen files is unknown')
+        receipt = json.loads(receipt_path.read_text(encoding='utf-8'))
+        need(receipt.get('tracked_by_git_ls_tree') is True, 'COMMIT-TREE-SHA256.json does not attest git ls-tree tracking')
+        commit = str(receipt.get('commit', ''))
+        need(len(commit) == 40 and all(c in '0123456789abcdef' for c in commit), 'invalid commit SHA in COMMIT-TREE-SHA256.json')
+        files_map = receipt.get('files', {})
+        for expected_sha256, rel in frozen_entries:
+            rel = rel.strip()
+            need(rel in files_map, f'{rel} missing from COMMIT-TREE-SHA256.json')
+            meta = files_map[rel]
+            raw = (HERE / rel).read_bytes()
+            need(sha256(raw) == expected_sha256 == meta.get('sha256'), f'{rel} sha256 mismatch vs COMMIT-TREE-SHA256.json')
+            need(_git_blob_sha1(raw) == meta.get('git_blob_sha1'), f'{rel} git blob OID mismatch vs COMMIT-TREE-SHA256.json')
+            need(len(raw) == meta.get('bytes'), f'{rel} byte size mismatch vs COMMIT-TREE-SHA256.json')
+        return f'{len(listed)} frozen files verified against exported Git tree receipt ({commit[:9]})'
     tracked = set(subprocess.run(['git', '-C', str(HERE), 'ls-files'], capture_output=True, text=True, check=True).stdout.split('\n'))
     missing = [rel for rel in listed if rel not in tracked]
     need(not missing, f'listed in the freeze but not tracked by Git: {missing}')

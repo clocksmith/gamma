@@ -12,16 +12,19 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 import tempfile
 from pathlib import Path
 from typing import Any
 
+HERE = Path(__file__).resolve().parent
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+ARTIFACTS = HERE / "artifacts"
+
 import eval_dev
 import transfer_eval
 import verify_dev_gate
-
-HERE = Path(__file__).resolve().parent
-ARTIFACTS = HERE / "artifacts"
 
 
 def build_summary_and_report() -> tuple[dict[str, Any], str]:

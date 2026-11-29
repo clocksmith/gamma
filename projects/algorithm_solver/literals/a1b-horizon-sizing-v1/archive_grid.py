@@ -778,33 +778,65 @@ def load_spent_lineages() -> list[dict[str, Any]]:
     # 7. Gamma core Python package (capacity-boundary-v1 spent repo; org=clocksmith)
     # Pinned to baseline commit 7e9d8abff so later gamma/ edits never drift Stage-1 locked_predictor.json.
     GAMMA_CORE_PIN_COMMIT = "7e9d8abff"
-    ls_proc = subprocess.run(
-        ["git", "-C", str(WORKTREE), "ls-tree", "-r", "--name-only", GAMMA_CORE_PIN_COMMIT, "--", "gamma/"],
+    git_probe = subprocess.run(
+        ["git", "-C", str(WORKTREE), "rev-parse", "--git-dir"],
         capture_output=True,
         text=True,
-        check=True,
     )
-    gamma_rels = sorted(
-        (rel for rel in ls_proc.stdout.splitlines() if rel.endswith(".py")),
-        key=lambda rel: WORKTREE / rel,
-    )
-    cat_input = "".join(f"{GAMMA_CORE_PIN_COMMIT}:{rel}\n" for rel in gamma_rels).encode("utf-8")
-    cat_proc = subprocess.run(
-        ["git", "-C", str(WORKTREE), "cat-file", "--batch"],
-        input=cat_input,
-        capture_output=True,
-        check=True,
-    )
-    buf = cat_proc.stdout
-    pos = 0
     gamma_docs: list[bytes] = []
-    for _ in gamma_rels:
-        nl = buf.index(b"\n", pos)
-        header_parts = buf[pos:nl].decode("utf-8").split()
-        size = int(header_parts[2])
-        pos = nl + 1
-        gamma_docs.append(buf[pos : pos + size])
-        pos += size + 1  # trailing newline after blob
+    if git_probe.returncode == 0:
+        ls_proc = subprocess.run(
+            ["git", "-C", str(WORKTREE), "ls-tree", "-r", "--name-only", GAMMA_CORE_PIN_COMMIT, "--", "gamma/"],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        gamma_rels = sorted(
+            (rel for rel in ls_proc.stdout.splitlines() if rel.endswith(".py")),
+            key=lambda rel: WORKTREE / rel,
+        )
+        cat_input = "".join(f"{GAMMA_CORE_PIN_COMMIT}:{rel}\n" for rel in gamma_rels).encode("utf-8")
+        cat_proc = subprocess.run(
+            ["git", "-C", str(WORKTREE), "cat-file", "--batch"],
+            input=cat_input,
+            capture_output=True,
+            check=True,
+        )
+        buf = cat_proc.stdout
+        pos = 0
+        for _ in gamma_rels:
+            nl = buf.index(b"\n", pos)
+            header_parts = buf[pos:nl].decode("utf-8").split()
+            size = int(header_parts[2])
+            pos = nl + 1
+            gamma_docs.append(buf[pos : pos + size])
+            pos += size + 1  # trailing newline after blob
+    else:
+        pin_candidates = []
+        env_pin = os.environ.get("BITS_PIN_7E9D8ABFF_ROOT")
+        if env_pin:
+            pin_candidates.append(Path(env_pin))
+        pin_candidates.append(WORKTREE.parent / "pins" / "gamma_core_7e9d8abff")
+        pin_root = next((c for c in pin_candidates if (c / "PIN-MANIFEST.json").is_file()), None)
+        if pin_root is None:
+            raise RuntimeError(
+                f"Not a Git checkout at {WORKTREE} and no exported PIN-MANIFEST.json found for {GAMMA_CORE_PIN_COMMIT}"
+            )
+        manifest = json.loads((pin_root / "PIN-MANIFEST.json").read_text(encoding="utf-8"))
+        if not str(manifest.get("commit", "")).startswith(GAMMA_CORE_PIN_COMMIT):
+            raise ValueError(f"Exported pin commit mismatch: {manifest.get('commit')!r} != {GAMMA_CORE_PIN_COMMIT}")
+        files_map = manifest["files"]
+        gamma_rels = sorted(
+            (rel for rel in files_map if rel.startswith("gamma/") and rel.endswith(".py")),
+            key=lambda rel: WORKTREE / rel,
+        )
+        for rel in gamma_rels:
+            raw = (pin_root / rel).read_bytes()
+            meta = files_map[rel]
+            blob_oid = hashlib.sha1(f"blob {len(raw)}\0".encode("ascii") + raw).hexdigest()
+            if hashlib.sha256(raw).hexdigest() != meta["sha256"] or blob_oid != meta["git_blob_sha1"]:
+                raise ValueError(f"Exported pin digest mismatch for {rel} at {GAMMA_CORE_PIN_COMMIT}")
+            gamma_docs.append(raw)
     _add(
         "clocksmith_gamma_core",
         "clocksmith",

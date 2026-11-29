@@ -3,6 +3,7 @@ import argparse
 from collections import defaultdict
 import hashlib
 import json
+from pathlib import Path
 import subprocess
 import sys
 
@@ -40,21 +41,66 @@ def json_read(data):
 class Frozen:
     def __init__(self, checkout):
         self.checkout = checkout
+        probe = subprocess.run(
+            ["git", "--no-replace-objects", "-C", str(checkout), "rev-parse", "--git-dir"],
+            capture_output=True,
+            text=True,
+        )
+        self._is_git = probe.returncode == 0
+        self._pin_root = None
+        self._manifest = None
+        if not self._is_git:
+            base = Path(checkout)
+            for cand in (base, base / "pins" / "gamma_59ff0441", base.parent / "pins" / "gamma_59ff0441"):
+                mp = cand / "PIN-MANIFEST.json"
+                if mp.is_file():
+                    m = json_read(mp.read_bytes())
+                    if m.get("commit") == PIN:
+                        self._pin_root = cand
+                        self._manifest = m
+                        break
 
     def git(self, *args):
         return subprocess.check_output(["git", "--no-replace-objects", "-C", self.checkout, *args])
 
+    def _bundle_read(self, path):
+        require(self._pin_root is not None and self._manifest is not None,
+                "not a Git repository and no exported PIN-MANIFEST.json for pin")
+        rel = f"{ROOT}/{path}"
+        files_map = self._manifest["files"]
+        require(rel in files_map, f"missing pinned path in exported manifest: {rel}")
+        meta = files_map[rel]
+        raw = (self._pin_root / rel).read_bytes()
+        blob_oid = hashlib.sha1(f"blob {len(raw)}\0".encode("ascii") + raw).hexdigest()
+        require(digest(raw) == meta["sha256"] and blob_oid == meta["git_blob_sha1"],
+                f"exported pin digest mismatch: {rel}")
+        return raw
+
     def __call__(self, path):
-        return self.git("cat-file", "blob", f"{PIN}:{ROOT}/{path}")
+        if self._is_git:
+            return self.git("cat-file", "blob", f"{PIN}:{ROOT}/{path}")
+        return self._bundle_read(path)
 
     def size(self, path):
-        return int(self.git("cat-file", "-s", f"{PIN}:{ROOT}/{path}"))
+        if self._is_git:
+            return int(self.git("cat-file", "-s", f"{PIN}:{ROOT}/{path}"))
+        return len(self._bundle_read(path))
 
     def packet_ids(self, job_path, extension):
         base = f"{ROOT}/{job_path}/packets/"
-        paths = self.git("ls-tree", "-r", "--name-only", "-z", PIN, "--", base)
+        if self._is_git:
+            paths = self.git("ls-tree", "-r", "--name-only", "-z", PIN, "--", base)
+            raw_paths = paths.decode().split("\0")[:-1]
+        else:
+            require(self._pin_root is not None and self._manifest is not None,
+                    "not a Git repository and no exported PIN-MANIFEST.json for pin")
+            pdir = self._pin_root / base
+            require(pdir.is_dir(), f"missing packet directory: {base}")
+            raw_paths = [f"{base}{p.name}" for p in sorted(pdir.iterdir()) if p.is_file()]
+            manifest_paths = sorted(k for k in self._manifest["files"] if k.startswith(base))
+            require(sorted(raw_paths) == manifest_paths, f"packet inventory mismatch vs manifest: {base}")
         result = set()
-        for path in paths.decode().split("\0")[:-1]:
+        for path in raw_paths:
             name = path.removeprefix(base)
             require(name.endswith(extension) and name.removesuffix(extension).isdecimal(),
                     "unexpected packet file")
