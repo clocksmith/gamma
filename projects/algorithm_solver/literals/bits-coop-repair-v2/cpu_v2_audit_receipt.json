@@ -1,0 +1,701 @@
+{
+  "schema": "bits-coop-repair-v2-cpu-audit/v1",
+  "claim": "Claim A: More verified repairs at equal transmitted wire bits (<= 24 wire bits) and matched compute on untouched families",
+  "paired_receiver_identity_audit": {
+    "paired_groups_checked": 48,
+    "trace_disambiguated_tasks": 192,
+    "all_byte_identical_and_balanced": true,
+    "failures": []
+  },
+  "unique_canonical_audit": {
+    "checked": 204,
+    "all_unique_and_valid": true,
+    "failures": []
+  },
+  "chromatic_number": {
+    "num_states": 197,
+    "num_conflict_edges": 1152,
+    "chromatic_number": 4,
+    "min_fixed_bits_ceil_log2_chi": 2
+  },
+  "exact_bayes_ceilings_all": {
+    "split": "all",
+    "trace_disambiguated_total": 192,
+    "silence_0b": {
+      "max_correct": 48,
+      "total": 192,
+      "bayes_ceiling": 0.25,
+      "headroom_to_100pct": 0.75
+    },
+    "typed_record_10b_or_fact_set": {
+      "max_correct": 96,
+      "total": 192,
+      "bayes_ceiling": 0.5,
+      "headroom_to_100pct": 0.5
+    },
+    "typed_extended_16b": {
+      "max_correct": 120,
+      "total": 192,
+      "bayes_ceiling": 0.625,
+      "headroom_to_100pct": 0.375
+    },
+    "full_trace_20b_oracle": {
+      "max_correct": 192,
+      "total": 192,
+      "bayes_ceiling": 1.0,
+      "headroom_to_100pct": 0.0
+    }
+  },
+  "exact_bayes_ceilings_family_holdout": {
+    "split": "family_holdout",
+    "trace_disambiguated_total": 96,
+    "silence_0b": {
+      "max_correct": 24,
+      "total": 96,
+      "bayes_ceiling": 0.25,
+      "headroom_to_100pct": 0.75
+    },
+    "typed_record_10b_or_fact_set": {
+      "max_correct": 48,
+      "total": 96,
+      "bayes_ceiling": 0.5,
+      "headroom_to_100pct": 0.5
+    },
+    "typed_extended_16b": {
+      "max_correct": 60,
+      "total": 96,
+      "bayes_ceiling": 0.625,
+      "headroom_to_100pct": 0.375
+    },
+    "full_trace_20b_oracle": {
+      "max_correct": 96,
+      "total": 96,
+      "bayes_ceiling": 1.0,
+      "headroom_to_100pct": 0.0
+    }
+  },
+  "summary_table": [
+    {
+      "arm": "silence_0b_refuse",
+      "primary_all": "0/192 (0.000)",
+      "primary_dev": 0.0,
+      "primary_holdout": 0.0,
+      "singleton_sanity": "0/12",
+      "payload_bits": 0.0,
+      "wire_bits": 0.0
+    },
+    {
+      "arm": "silence_0b_always_P0",
+      "primary_all": "48/192 (0.250)",
+      "primary_dev": 0.25,
+      "primary_holdout": 0.25,
+      "singleton_sanity": "0/12",
+      "payload_bits": 0.0,
+      "wire_bits": 0.0
+    },
+    {
+      "arm": "silence_0b_token_overlap_adv",
+      "primary_all": "48/192 (0.250)",
+      "primary_dev": 0.25,
+      "primary_holdout": 0.25,
+      "singleton_sanity": "0/12",
+      "payload_bits": 0.0,
+      "wire_bits": 0.0
+    },
+    {
+      "arm": "silence_0b_bayes_optimal_adv",
+      "primary_all": "48/192 (0.250)",
+      "primary_dev": 0.25,
+      "primary_holdout": 0.25,
+      "singleton_sanity": "12/12",
+      "payload_bits": 0.0,
+      "wire_bits": 0.0
+    },
+    {
+      "arm": "typed_record_10b_ceiling",
+      "primary_all": "96/192 (0.500)",
+      "primary_dev": 0.5,
+      "primary_holdout": 0.5,
+      "singleton_sanity": "12/12",
+      "payload_bits": 10.0,
+      "wire_bits": 16.0
+    },
+    {
+      "arm": "typed_fact_set_20b_ceiling",
+      "primary_all": "96/192 (0.500)",
+      "primary_dev": 0.5,
+      "primary_holdout": 0.5,
+      "singleton_sanity": "12/12",
+      "payload_bits": 15.0,
+      "wire_bits": 24.0
+    },
+    {
+      "arm": "typed_extended_16b_ceiling",
+      "primary_all": "120/192 (0.625)",
+      "primary_dev": 0.625,
+      "primary_holdout": 0.625,
+      "singleton_sanity": "12/12",
+      "payload_bits": 16.0,
+      "wire_bits": 16.0
+    },
+    {
+      "arm": "fixed_5x16_20b_oracle_ref",
+      "primary_all": "192/192 (1.000)",
+      "primary_dev": 1.0,
+      "primary_holdout": 1.0,
+      "singleton_sanity": "12/12",
+      "payload_bits": 20.0,
+      "wire_bits": 24.0
+    },
+    {
+      "arm": "fixed_4x32_20b_oracle_ref",
+      "primary_all": "192/192 (1.000)",
+      "primary_dev": 1.0,
+      "primary_holdout": 1.0,
+      "singleton_sanity": "12/12",
+      "payload_bits": 20.0,
+      "wire_bits": 24.0
+    },
+    {
+      "arm": "fixed_5x16_20b_shuffled_payload",
+      "primary_all": "0/192 (0.000)",
+      "primary_dev": 0.0,
+      "primary_holdout": 0.0,
+      "singleton_sanity": "12/12",
+      "payload_bits": 20.0,
+      "wire_bits": 24.0
+    }
+  ],
+  "arms": {
+    "silence_0b_refuse": {
+      "arm": "silence_0b_refuse",
+      "notes": "0-bit silence (refuse when ambiguous)",
+      "shuffle_audit": null,
+      "primary_trace_disambiguated": {
+        "all": {
+          "passed": 0,
+          "total": 192,
+          "pass_rate": 0.0
+        },
+        "dev": {
+          "passed": 0,
+          "total": 96,
+          "pass_rate": 0.0
+        },
+        "family_holdout": {
+          "passed": 0,
+          "total": 96,
+          "pass_rate": 0.0
+        }
+      },
+      "singleton_b_unaided_sanity": {
+        "all": {
+          "passed": 0,
+          "total": 12,
+          "pass_rate": 0.0
+        },
+        "dev": {
+          "passed": 0,
+          "total": 6,
+          "pass_rate": 0.0
+        },
+        "family_holdout": {
+          "passed": 0,
+          "total": 6,
+          "pass_rate": 0.0
+        }
+      },
+      "wire_bits_on_primary": {
+        "mean_payload_bits": 0.0,
+        "mean_framing_bits": 0.0,
+        "mean_padding_bits": 0.0,
+        "mean_total_wire_bits": 0.0,
+        "max_total_wire_bits": 0
+      },
+      "compute": {
+        "train_seconds": 0.0,
+        "total_sender_ms": 0.207,
+        "total_receiver_ms": 0.002,
+        "total_verify_ms": 0.001
+      }
+    },
+    "silence_0b_always_P0": {
+      "arm": "silence_0b_always_P0",
+      "notes": "0-bit silence (always P0 -> exact 25.0% ceiling)",
+      "shuffle_audit": null,
+      "primary_trace_disambiguated": {
+        "all": {
+          "passed": 48,
+          "total": 192,
+          "pass_rate": 0.25
+        },
+        "dev": {
+          "passed": 24,
+          "total": 96,
+          "pass_rate": 0.25
+        },
+        "family_holdout": {
+          "passed": 24,
+          "total": 96,
+          "pass_rate": 0.25
+        }
+      },
+      "singleton_b_unaided_sanity": {
+        "all": {
+          "passed": 0,
+          "total": 12,
+          "pass_rate": 0.0
+        },
+        "dev": {
+          "passed": 0,
+          "total": 6,
+          "pass_rate": 0.0
+        },
+        "family_holdout": {
+          "passed": 0,
+          "total": 6,
+          "pass_rate": 0.0
+        }
+      },
+      "wire_bits_on_primary": {
+        "mean_payload_bits": 0.0,
+        "mean_framing_bits": 0.0,
+        "mean_padding_bits": 0.0,
+        "mean_total_wire_bits": 0.0,
+        "max_total_wire_bits": 0
+      },
+      "compute": {
+        "train_seconds": 0.0,
+        "total_sender_ms": 0.205,
+        "total_receiver_ms": 0.774,
+        "total_verify_ms": 5766.146
+      }
+    },
+    "silence_0b_token_overlap_adv": {
+      "arm": "silence_0b_token_overlap_adv",
+      "notes": "0-bit silence v1-leak adversary (token overlap)",
+      "shuffle_audit": null,
+      "primary_trace_disambiguated": {
+        "all": {
+          "passed": 48,
+          "total": 192,
+          "pass_rate": 0.25
+        },
+        "dev": {
+          "passed": 24,
+          "total": 96,
+          "pass_rate": 0.25
+        },
+        "family_holdout": {
+          "passed": 24,
+          "total": 96,
+          "pass_rate": 0.25
+        }
+      },
+      "singleton_b_unaided_sanity": {
+        "all": {
+          "passed": 0,
+          "total": 12,
+          "pass_rate": 0.0
+        },
+        "dev": {
+          "passed": 0,
+          "total": 6,
+          "pass_rate": 0.0
+        },
+        "family_holdout": {
+          "passed": 0,
+          "total": 6,
+          "pass_rate": 0.0
+        }
+      },
+      "wire_bits_on_primary": {
+        "mean_payload_bits": 0.0,
+        "mean_framing_bits": 0.0,
+        "mean_padding_bits": 0.0,
+        "mean_total_wire_bits": 0.0,
+        "max_total_wire_bits": 0
+      },
+      "compute": {
+        "train_seconds": 0.0,
+        "total_sender_ms": 0.228,
+        "total_receiver_ms": 9.314,
+        "total_verify_ms": 4663.011
+      }
+    },
+    "silence_0b_bayes_optimal_adv": {
+      "arm": "silence_0b_bayes_optimal_adv",
+      "notes": "0-bit silence Bayes-optimal adversary (mathematically <= 25.0%)",
+      "shuffle_audit": null,
+      "primary_trace_disambiguated": {
+        "all": {
+          "passed": 48,
+          "total": 192,
+          "pass_rate": 0.25
+        },
+        "dev": {
+          "passed": 24,
+          "total": 96,
+          "pass_rate": 0.25
+        },
+        "family_holdout": {
+          "passed": 24,
+          "total": 96,
+          "pass_rate": 0.25
+        }
+      },
+      "singleton_b_unaided_sanity": {
+        "all": {
+          "passed": 12,
+          "total": 12,
+          "pass_rate": 1.0
+        },
+        "dev": {
+          "passed": 6,
+          "total": 6,
+          "pass_rate": 1.0
+        },
+        "family_holdout": {
+          "passed": 6,
+          "total": 6,
+          "pass_rate": 1.0
+        }
+      },
+      "wire_bits_on_primary": {
+        "mean_payload_bits": 0.0,
+        "mean_framing_bits": 0.0,
+        "mean_padding_bits": 0.0,
+        "mean_total_wire_bits": 0.0,
+        "max_total_wire_bits": 0
+      },
+      "compute": {
+        "train_seconds": 0.0,
+        "total_sender_ms": 0.212,
+        "total_receiver_ms": 11.304,
+        "total_verify_ms": 4451.449
+      }
+    },
+    "typed_record_10b_ceiling": {
+      "arm": "typed_record_10b_ceiling",
+      "notes": "Bayes ceiling for 10b fixed record (16 wire bits)",
+      "shuffle_audit": null,
+      "primary_trace_disambiguated": {
+        "all": {
+          "passed": 96,
+          "total": 192,
+          "pass_rate": 0.5
+        },
+        "dev": {
+          "passed": 48,
+          "total": 96,
+          "pass_rate": 0.5
+        },
+        "family_holdout": {
+          "passed": 48,
+          "total": 96,
+          "pass_rate": 0.5
+        }
+      },
+      "singleton_b_unaided_sanity": {
+        "all": {
+          "passed": 12,
+          "total": 12,
+          "pass_rate": 1.0
+        },
+        "dev": {
+          "passed": 6,
+          "total": 6,
+          "pass_rate": 1.0
+        },
+        "family_holdout": {
+          "passed": 6,
+          "total": 6,
+          "pass_rate": 1.0
+        }
+      },
+      "wire_bits_on_primary": {
+        "mean_payload_bits": 10.0,
+        "mean_framing_bits": 0.0,
+        "mean_padding_bits": 6.0,
+        "mean_total_wire_bits": 16.0,
+        "max_total_wire_bits": 16
+      },
+      "compute": {
+        "train_seconds": 0.0,
+        "total_sender_ms": 0.248,
+        "total_receiver_ms": 12.942,
+        "total_verify_ms": 4739.768
+      }
+    },
+    "typed_fact_set_20b_ceiling": {
+      "arm": "typed_fact_set_20b_ceiling",
+      "notes": "Bayes ceiling for canonical 4-field typed-fact set (24 wire bits)",
+      "shuffle_audit": null,
+      "primary_trace_disambiguated": {
+        "all": {
+          "passed": 96,
+          "total": 192,
+          "pass_rate": 0.5
+        },
+        "dev": {
+          "passed": 48,
+          "total": 96,
+          "pass_rate": 0.5
+        },
+        "family_holdout": {
+          "passed": 48,
+          "total": 96,
+          "pass_rate": 0.5
+        }
+      },
+      "singleton_b_unaided_sanity": {
+        "all": {
+          "passed": 12,
+          "total": 12,
+          "pass_rate": 1.0
+        },
+        "dev": {
+          "passed": 6,
+          "total": 6,
+          "pass_rate": 1.0
+        },
+        "family_holdout": {
+          "passed": 6,
+          "total": 6,
+          "pass_rate": 1.0
+        }
+      },
+      "wire_bits_on_primary": {
+        "mean_payload_bits": 15.0,
+        "mean_framing_bits": 3.0,
+        "mean_padding_bits": 6.0,
+        "mean_total_wire_bits": 24.0,
+        "max_total_wire_bits": 24
+      },
+      "compute": {
+        "train_seconds": 0.0,
+        "total_sender_ms": 1.976,
+        "total_receiver_ms": 16.068,
+        "total_verify_ms": 5328.516
+      }
+    },
+    "typed_extended_16b_ceiling": {
+      "arm": "typed_extended_16b_ceiling",
+      "notes": "Bayes ceiling for strongest 6-field domain-general typed record (16 wire bits)",
+      "shuffle_audit": null,
+      "primary_trace_disambiguated": {
+        "all": {
+          "passed": 120,
+          "total": 192,
+          "pass_rate": 0.625
+        },
+        "dev": {
+          "passed": 60,
+          "total": 96,
+          "pass_rate": 0.625
+        },
+        "family_holdout": {
+          "passed": 60,
+          "total": 96,
+          "pass_rate": 0.625
+        }
+      },
+      "singleton_b_unaided_sanity": {
+        "all": {
+          "passed": 12,
+          "total": 12,
+          "pass_rate": 1.0
+        },
+        "dev": {
+          "passed": 6,
+          "total": 6,
+          "pass_rate": 1.0
+        },
+        "family_holdout": {
+          "passed": 6,
+          "total": 6,
+          "pass_rate": 1.0
+        }
+      },
+      "wire_bits_on_primary": {
+        "mean_payload_bits": 16.0,
+        "mean_framing_bits": 0.0,
+        "mean_padding_bits": 0.0,
+        "mean_total_wire_bits": 16.0,
+        "max_total_wire_bits": 16
+      },
+      "compute": {
+        "train_seconds": 0.0,
+        "total_sender_ms": 0.411,
+        "total_receiver_ms": 13.768,
+        "total_verify_ms": 5165.205
+      }
+    },
+    "fixed_5x16_20b_oracle_ref": {
+      "arm": "fixed_5x16_20b_oracle_ref",
+      "notes": "20-payload-bit 5x16 feasibility upper bound (24 wire bits)",
+      "shuffle_audit": null,
+      "primary_trace_disambiguated": {
+        "all": {
+          "passed": 192,
+          "total": 192,
+          "pass_rate": 1.0
+        },
+        "dev": {
+          "passed": 96,
+          "total": 96,
+          "pass_rate": 1.0
+        },
+        "family_holdout": {
+          "passed": 96,
+          "total": 96,
+          "pass_rate": 1.0
+        }
+      },
+      "singleton_b_unaided_sanity": {
+        "all": {
+          "passed": 12,
+          "total": 12,
+          "pass_rate": 1.0
+        },
+        "dev": {
+          "passed": 6,
+          "total": 6,
+          "pass_rate": 1.0
+        },
+        "family_holdout": {
+          "passed": 6,
+          "total": 6,
+          "pass_rate": 1.0
+        }
+      },
+      "wire_bits_on_primary": {
+        "mean_payload_bits": 20.0,
+        "mean_framing_bits": 0.0,
+        "mean_padding_bits": 4.0,
+        "mean_total_wire_bits": 24.0,
+        "max_total_wire_bits": 24
+      },
+      "compute": {
+        "train_seconds": 0.0,
+        "total_sender_ms": 0.434,
+        "total_receiver_ms": 2.53,
+        "total_verify_ms": 4629.092
+      }
+    },
+    "fixed_4x32_20b_oracle_ref": {
+      "arm": "fixed_4x32_20b_oracle_ref",
+      "notes": "20-payload-bit 4x32 feasibility upper bound (24 wire bits)",
+      "shuffle_audit": null,
+      "primary_trace_disambiguated": {
+        "all": {
+          "passed": 192,
+          "total": 192,
+          "pass_rate": 1.0
+        },
+        "dev": {
+          "passed": 96,
+          "total": 96,
+          "pass_rate": 1.0
+        },
+        "family_holdout": {
+          "passed": 96,
+          "total": 96,
+          "pass_rate": 1.0
+        }
+      },
+      "singleton_b_unaided_sanity": {
+        "all": {
+          "passed": 12,
+          "total": 12,
+          "pass_rate": 1.0
+        },
+        "dev": {
+          "passed": 6,
+          "total": 6,
+          "pass_rate": 1.0
+        },
+        "family_holdout": {
+          "passed": 6,
+          "total": 6,
+          "pass_rate": 1.0
+        }
+      },
+      "wire_bits_on_primary": {
+        "mean_payload_bits": 20.0,
+        "mean_framing_bits": 0.0,
+        "mean_padding_bits": 4.0,
+        "mean_total_wire_bits": 24.0,
+        "max_total_wire_bits": 24
+      },
+      "compute": {
+        "train_seconds": 0.0,
+        "total_sender_ms": 0.431,
+        "total_receiver_ms": 2.122,
+        "total_verify_ms": 4285.295
+      }
+    },
+    "fixed_5x16_20b_shuffled_payload": {
+      "arm": "fixed_5x16_20b_shuffled_payload",
+      "notes": "Payload-changed matched pre-message shuffle (proves 0.0% non-singleton pass!)",
+      "shuffle_audit": {
+        "require_payload_change": 1,
+        "strata_total": 59,
+        "strata_shuffled_ge2": 47,
+        "items_shuffled": 192,
+        "items_singleton_unshuffled": 12,
+        "items_payload_changed": 192,
+        "items_payload_unchanged_in_shuffled": 0,
+        "pre_message_mismatches": 0,
+        "shape_mismatches": 0
+      },
+      "primary_trace_disambiguated": {
+        "all": {
+          "passed": 0,
+          "total": 192,
+          "pass_rate": 0.0
+        },
+        "dev": {
+          "passed": 0,
+          "total": 96,
+          "pass_rate": 0.0
+        },
+        "family_holdout": {
+          "passed": 0,
+          "total": 96,
+          "pass_rate": 0.0
+        }
+      },
+      "singleton_b_unaided_sanity": {
+        "all": {
+          "passed": 12,
+          "total": 12,
+          "pass_rate": 1.0
+        },
+        "dev": {
+          "passed": 6,
+          "total": 6,
+          "pass_rate": 1.0
+        },
+        "family_holdout": {
+          "passed": 6,
+          "total": 6,
+          "pass_rate": 1.0
+        }
+      },
+      "wire_bits_on_primary": {
+        "mean_payload_bits": 20.0,
+        "mean_framing_bits": 0.0,
+        "mean_padding_bits": 4.0,
+        "mean_total_wire_bits": 24.0,
+        "max_total_wire_bits": 24
+      },
+      "compute": {
+        "train_seconds": 0.0,
+        "total_sender_ms": 0.431,
+        "total_receiver_ms": 3.136,
+        "total_verify_ms": 6087.489
+      }
+    }
+  }
+}

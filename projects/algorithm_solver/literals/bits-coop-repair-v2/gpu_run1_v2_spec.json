@@ -1,0 +1,65 @@
+{
+  "schema": "bits-coop-repair-v2-gpu-spec/v1",
+  "status": "CPU_VERIFIED_AWAITING_FUTURE_APPROVAL",
+  "v1_disposition": "PRESERVED_UNTOUCHED_GPU_CAP_ZERO",
+  "gpu_reserved": false,
+  "dynamic_reassignment_enabled": false,
+  "predeclared_single_claim": "CLAIM_A_MORE_VERIFIED_REPAIRS_AT_EQUAL_WIRE_AND_COMPUTE",
+  "wire_ceiling_bits": 24,
+  "benchmark": {
+    "manifest_file": "benchmark_manifest_v2.json",
+    "tasks_sha256": "2f8d4e21928335630104a32bbab55e61643ee531de9fda064f9a73866e2b9c30",
+    "total_tasks": 204,
+    "paired_trace_disambiguated_tasks": 192,
+    "paired_4way_groups": 48,
+    "singleton_sanity_tasks": 12,
+    "families_dev": [
+      "range_clamp",
+      "parser_delim",
+      "rate_bucket",
+      "interval_merge",
+      "ring_window",
+      "version_cmp"
+    ],
+    "families_holdout": [
+      "retry_backoff",
+      "cache_evict",
+      "url_query",
+      "ledger_batch",
+      "text_wrap",
+      "cron_step"
+    ],
+    "chromatic_number_chi_gf": 4
+  },
+  "verified_cpu_bayes_ceilings_holdout_96": {
+    "silence_0b": 0.25,
+    "typed_record_10b": 0.5,
+    "typed_fact_set_20b": 0.5,
+    "typed_extended_16b": 0.625,
+    "fixed_5x16_20b_oracle": 1.0,
+    "fixed_4x32_20b_oracle": 1.0,
+    "headroom_above_strongest_typed_pp": 0.375
+  },
+  "isolation_invariants": {
+    "task_id_scorer_only": true,
+    "group_id_scorer_only": true,
+    "candidate_prereq_tags_removed": true,
+    "byte_identical_pre_message_receiver_within_4way_group": true,
+    "candidate_order_permuted_across_groups": true,
+    "matched_pre_message_payload_changed_shuffle_mandatory": true,
+    "singleton_sanity_reported_separately": true
+  },
+  "decision_gate": {
+    "primary_split": "family_holdout",
+    "primary_mode": "trace_disambiguated",
+    "equivalence_margin_pp": 0.03,
+    "must_beat_all_typed_baselines_ci95_low_gt": 0.03,
+    "payload_changed_shuffle_drop_min_pp": 0.25,
+    "exp3_reassignment_unlock": "LOCKED_OFF_UNTIL_CLAIM_A_VERIFIED"
+  },
+  "pending_approvals": {
+    "model_pair": null,
+    "seeds": null,
+    "hard_gpu_time_cap_minutes": null
+  }
+}
