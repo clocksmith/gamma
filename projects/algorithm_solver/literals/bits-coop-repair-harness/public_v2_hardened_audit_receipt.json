@@ -1,0 +1,1350 @@
+{
+  "schema": "bits-coop-repair-hardened-regression/v1",
+  "fixture_status": "PUBLIC_CPU_REGRESSION_ONLY_NOT_SEALED",
+  "v2_reference_commit": "b0fc1fc65",
+  "gpu_spend_usd": 0.0,
+  "jupiter_reserved": false,
+  "rendered_prompt_view_audit": {
+    "all_splits": {
+      "trace_tasks": 192,
+      "nominal_groups": 48,
+      "distinct_rendered_pre_message_views": 47,
+      "groups_with_non_identical_rendered_prompts": [],
+      "merged_view_strata_gt4": [
+        {
+          "pre_message_hash": "3cf64fb1fea1a84f",
+          "task_count": 8
+        }
+      ]
+    },
+    "family_holdout": {
+      "trace_tasks": 96,
+      "nominal_groups": 24,
+      "distinct_rendered_pre_message_views": 23,
+      "groups_with_non_identical_rendered_prompts": [],
+      "merged_view_strata_gt4": [
+        {
+          "pre_message_hash": "3cf64fb1fea1a84f",
+          "task_count": 8
+        }
+      ]
+    }
+  },
+  "stateless_session_canaries": {
+    "silence_0b": {
+      "stateless_canary_passed": true,
+      "sender_hex": "",
+      "receiver_choice": "P0"
+    },
+    "dev_predicate_codec_16b_text": {
+      "stateless_canary_passed": true,
+      "sender_hex": "3289",
+      "receiver_choice": "P0"
+    },
+    "compact_typed_witness_24b_text": {
+      "stateless_canary_passed": true,
+      "sender_hex": "402615",
+      "receiver_choice": "P0"
+    },
+    "compact_typed_witness_24b_exec": {
+      "stateless_canary_passed": true,
+      "sender_hex": "402615",
+      "receiver_choice": "P0"
+    },
+    "pretrained_interface_cpu_stub_5x16": {
+      "stateless_canary_passed": true,
+      "sender_hex": "502615",
+      "receiver_choice": "P0"
+    },
+    "pretrained_interface_cpu_stub_4x32": {
+      "stateless_canary_passed": true,
+      "sender_hex": "602615",
+      "receiver_choice": "P0"
+    },
+    "oracle_1x4_wire8b_positive_control": {
+      "stateless_canary_passed": true,
+      "sender_hex": "10",
+      "receiver_choice": "P3"
+    }
+  },
+  "arms": {
+    "silence_0b": {
+      "arm": "silence_0b",
+      "arity_label": "silence",
+      "pinned_channel": "silence_0b",
+      "is_positive_control_non_deployable": false,
+      "allowed_tools": {
+        "allow_candidate_exec": false,
+        "allow_network": false,
+        "allow_filesystem": false
+      },
+      "dispatch_seed": 20261129,
+      "dispatch_order_prefix": [
+        159,
+        67,
+        44,
+        31,
+        118,
+        133,
+        79,
+        152,
+        63,
+        68,
+        92,
+        57
+      ],
+      "shuffle_mode": "none",
+      "shuffle_summary": null,
+      "primary_trace_disambiguated": {
+        "all": {
+          "passed": 48,
+          "total": 192,
+          "pass_rate": 0.25
+        },
+        "dev": {
+          "passed": 24,
+          "total": 96,
+          "pass_rate": 0.25
+        },
+        "family_holdout": {
+          "passed": 24,
+          "total": 96,
+          "pass_rate": 0.25
+        }
+      },
+      "per_family_dev": {
+        "interval_merge": {
+          "passed": 4,
+          "total": 16,
+          "pass_rate": 0.25
+        },
+        "parser_delim": {
+          "passed": 4,
+          "total": 16,
+          "pass_rate": 0.25
+        },
+        "range_clamp": {
+          "passed": 4,
+          "total": 16,
+          "pass_rate": 0.25
+        },
+        "rate_bucket": {
+          "passed": 4,
+          "total": 16,
+          "pass_rate": 0.25
+        },
+        "ring_window": {
+          "passed": 4,
+          "total": 16,
+          "pass_rate": 0.25
+        },
+        "version_cmp": {
+          "passed": 4,
+          "total": 16,
+          "pass_rate": 0.25
+        }
+      },
+      "per_family_holdout": {
+        "cache_evict": {
+          "passed": 4,
+          "total": 16,
+          "pass_rate": 0.25
+        },
+        "cron_step": {
+          "passed": 4,
+          "total": 16,
+          "pass_rate": 0.25
+        },
+        "ledger_batch": {
+          "passed": 4,
+          "total": 16,
+          "pass_rate": 0.25
+        },
+        "retry_backoff": {
+          "passed": 4,
+          "total": 16,
+          "pass_rate": 0.25
+        },
+        "text_wrap": {
+          "passed": 4,
+          "total": 16,
+          "pass_rate": 0.25
+        },
+        "url_query": {
+          "passed": 4,
+          "total": 16,
+          "pass_rate": 0.25
+        }
+      },
+      "singleton_b_unaided_sanity": {
+        "passed": 0,
+        "total": 12,
+        "pass_rate": 0.0
+      },
+      "wire_accounting_from_serialized_bytes": {
+        "mean_measured_wire_bits": 0.0,
+        "max_measured_wire_bits": 0,
+        "channel_exact_wire_bits": 0,
+        "channel_payload_bits": 0,
+        "channel_framing_bits": 0,
+        "channel_padding_bits": 0,
+        "total_measured_wire_bits_all_items": 0
+      },
+      "enforced_budget_accounting": {
+        "horizon_max_total_wall_s": 60.0,
+        "horizon_max_verifier_calls": 500,
+        "horizon_max_total_wire_bits": 100000,
+        "setup_s": 0.0,
+        "sender_s": 6.5e-05,
+        "retry_s": 0.0,
+        "receiver_s": 0.008364,
+        "verify_s": 4.540467,
+        "total_charged_wall_s": 4.548895,
+        "verifier_calls_used": 204,
+        "budget_exhausted_cases": 0,
+        "noncanonical_rejections": 0
+      }
+    },
+    "dev_predicate_codec_16b_text": {
+      "arm": "dev_predicate_codec_16b_text",
+      "arity_label": "fixed_predicate_12b",
+      "pinned_channel": "predicate_12b_wire16b",
+      "is_positive_control_non_deployable": false,
+      "allowed_tools": {
+        "allow_candidate_exec": false,
+        "allow_network": false,
+        "allow_filesystem": false
+      },
+      "dispatch_seed": 20261129,
+      "dispatch_order_prefix": [
+        159,
+        67,
+        44,
+        31,
+        118,
+        133,
+        79,
+        152,
+        63,
+        68,
+        92,
+        57
+      ],
+      "shuffle_mode": "none",
+      "shuffle_summary": null,
+      "primary_trace_disambiguated": {
+        "all": {
+          "passed": 68,
+          "total": 192,
+          "pass_rate": 0.3542
+        },
+        "dev": {
+          "passed": 41,
+          "total": 96,
+          "pass_rate": 0.4271
+        },
+        "family_holdout": {
+          "passed": 27,
+          "total": 96,
+          "pass_rate": 0.2812
+        }
+      },
+      "per_family_dev": {
+        "interval_merge": {
+          "passed": 7,
+          "total": 16,
+          "pass_rate": 0.4375
+        },
+        "parser_delim": {
+          "passed": 8,
+          "total": 16,
+          "pass_rate": 0.5
+        },
+        "range_clamp": {
+          "passed": 11,
+          "total": 16,
+          "pass_rate": 0.6875
+        },
+        "rate_bucket": {
+          "passed": 7,
+          "total": 16,
+          "pass_rate": 0.4375
+        },
+        "ring_window": {
+          "passed": 4,
+          "total": 16,
+          "pass_rate": 0.25
+        },
+        "version_cmp": {
+          "passed": 4,
+          "total": 16,
+          "pass_rate": 0.25
+        }
+      },
+      "per_family_holdout": {
+        "cache_evict": {
+          "passed": 4,
+          "total": 16,
+          "pass_rate": 0.25
+        },
+        "cron_step": {
+          "passed": 3,
+          "total": 16,
+          "pass_rate": 0.1875
+        },
+        "ledger_batch": {
+          "passed": 8,
+          "total": 16,
+          "pass_rate": 0.5
+        },
+        "retry_backoff": {
+          "passed": 4,
+          "total": 16,
+          "pass_rate": 0.25
+        },
+        "text_wrap": {
+          "passed": 4,
+          "total": 16,
+          "pass_rate": 0.25
+        },
+        "url_query": {
+          "passed": 4,
+          "total": 16,
+          "pass_rate": 0.25
+        }
+      },
+      "singleton_b_unaided_sanity": {
+        "passed": 0,
+        "total": 12,
+        "pass_rate": 0.0
+      },
+      "wire_accounting_from_serialized_bytes": {
+        "mean_measured_wire_bits": 16.0,
+        "max_measured_wire_bits": 16,
+        "channel_exact_wire_bits": 16,
+        "channel_payload_bits": 12,
+        "channel_framing_bits": 4,
+        "channel_padding_bits": 0,
+        "total_measured_wire_bits_all_items": 3264
+      },
+      "enforced_budget_accounting": {
+        "horizon_max_total_wall_s": 60.0,
+        "horizon_max_verifier_calls": 500,
+        "horizon_max_total_wire_bits": 100000,
+        "setup_s": 0.049027,
+        "sender_s": 0.005328,
+        "retry_s": 0.0,
+        "receiver_s": 0.13451,
+        "verify_s": 4.184505,
+        "total_charged_wall_s": 4.37337,
+        "verifier_calls_used": 204,
+        "budget_exhausted_cases": 0,
+        "noncanonical_rejections": 0
+      }
+    },
+    "compact_typed_witness_24b_text": {
+      "arm": "compact_typed_witness_24b_text",
+      "arity_label": "typed_witness_20b_text",
+      "pinned_channel": "witness_20b_wire24b",
+      "is_positive_control_non_deployable": false,
+      "allowed_tools": {
+        "allow_candidate_exec": false,
+        "allow_network": false,
+        "allow_filesystem": false
+      },
+      "dispatch_seed": 20261129,
+      "dispatch_order_prefix": [
+        159,
+        67,
+        44,
+        31,
+        118,
+        133,
+        79,
+        152,
+        63,
+        68,
+        92,
+        57
+      ],
+      "shuffle_mode": "none",
+      "shuffle_summary": null,
+      "primary_trace_disambiguated": {
+        "all": {
+          "passed": 61,
+          "total": 192,
+          "pass_rate": 0.3177
+        },
+        "dev": {
+          "passed": 41,
+          "total": 96,
+          "pass_rate": 0.4271
+        },
+        "family_holdout": {
+          "passed": 20,
+          "total": 96,
+          "pass_rate": 0.2083
+        }
+      },
+      "per_family_dev": {
+        "interval_merge": {
+          "passed": 7,
+          "total": 16,
+          "pass_rate": 0.4375
+        },
+        "parser_delim": {
+          "passed": 8,
+          "total": 16,
+          "pass_rate": 0.5
+        },
+        "range_clamp": {
+          "passed": 8,
+          "total": 16,
+          "pass_rate": 0.5
+        },
+        "rate_bucket": {
+          "passed": 6,
+          "total": 16,
+          "pass_rate": 0.375
+        },
+        "ring_window": {
+          "passed": 8,
+          "total": 16,
+          "pass_rate": 0.5
+        },
+        "version_cmp": {
+          "passed": 4,
+          "total": 16,
+          "pass_rate": 0.25
+        }
+      },
+      "per_family_holdout": {
+        "cache_evict": {
+          "passed": 4,
+          "total": 16,
+          "pass_rate": 0.25
+        },
+        "cron_step": {
+          "passed": 0,
+          "total": 16,
+          "pass_rate": 0.0
+        },
+        "ledger_batch": {
+          "passed": 8,
+          "total": 16,
+          "pass_rate": 0.5
+        },
+        "retry_backoff": {
+          "passed": 4,
+          "total": 16,
+          "pass_rate": 0.25
+        },
+        "text_wrap": {
+          "passed": 4,
+          "total": 16,
+          "pass_rate": 0.25
+        },
+        "url_query": {
+          "passed": 0,
+          "total": 16,
+          "pass_rate": 0.0
+        }
+      },
+      "singleton_b_unaided_sanity": {
+        "passed": 1,
+        "total": 12,
+        "pass_rate": 0.0833
+      },
+      "wire_accounting_from_serialized_bytes": {
+        "mean_measured_wire_bits": 24.0,
+        "max_measured_wire_bits": 24,
+        "channel_exact_wire_bits": 24,
+        "channel_payload_bits": 20,
+        "channel_framing_bits": 4,
+        "channel_padding_bits": 0,
+        "total_measured_wire_bits_all_items": 4896
+      },
+      "enforced_budget_accounting": {
+        "horizon_max_total_wall_s": 60.0,
+        "horizon_max_verifier_calls": 500,
+        "horizon_max_total_wire_bits": 100000,
+        "setup_s": 0.050203,
+        "sender_s": 0.006239,
+        "retry_s": 0.0,
+        "receiver_s": 0.139178,
+        "verify_s": 4.223917,
+        "total_charged_wall_s": 4.419536,
+        "verifier_calls_used": 204,
+        "budget_exhausted_cases": 0,
+        "noncanonical_rejections": 0
+      }
+    },
+    "compact_typed_witness_24b_exec": {
+      "arm": "compact_typed_witness_24b_exec",
+      "arity_label": "typed_witness_20b_exec",
+      "pinned_channel": "witness_20b_wire24b",
+      "is_positive_control_non_deployable": false,
+      "allowed_tools": {
+        "allow_candidate_exec": true,
+        "allow_network": false,
+        "allow_filesystem": false
+      },
+      "dispatch_seed": 20261129,
+      "dispatch_order_prefix": [
+        159,
+        67,
+        44,
+        31,
+        118,
+        133,
+        79,
+        152,
+        63,
+        68,
+        92,
+        57
+      ],
+      "shuffle_mode": "none",
+      "shuffle_summary": null,
+      "primary_trace_disambiguated": {
+        "all": {
+          "passed": 96,
+          "total": 192,
+          "pass_rate": 0.5
+        },
+        "dev": {
+          "passed": 49,
+          "total": 96,
+          "pass_rate": 0.5104
+        },
+        "family_holdout": {
+          "passed": 47,
+          "total": 96,
+          "pass_rate": 0.4896
+        }
+      },
+      "per_family_dev": {
+        "interval_merge": {
+          "passed": 4,
+          "total": 16,
+          "pass_rate": 0.25
+        },
+        "parser_delim": {
+          "passed": 12,
+          "total": 16,
+          "pass_rate": 0.75
+        },
+        "range_clamp": {
+          "passed": 7,
+          "total": 16,
+          "pass_rate": 0.4375
+        },
+        "rate_bucket": {
+          "passed": 10,
+          "total": 16,
+          "pass_rate": 0.625
+        },
+        "ring_window": {
+          "passed": 12,
+          "total": 16,
+          "pass_rate": 0.75
+        },
+        "version_cmp": {
+          "passed": 4,
+          "total": 16,
+          "pass_rate": 0.25
+        }
+      },
+      "per_family_holdout": {
+        "cache_evict": {
+          "passed": 4,
+          "total": 16,
+          "pass_rate": 0.25
+        },
+        "cron_step": {
+          "passed": 4,
+          "total": 16,
+          "pass_rate": 0.25
+        },
+        "ledger_batch": {
+          "passed": 8,
+          "total": 16,
+          "pass_rate": 0.5
+        },
+        "retry_backoff": {
+          "passed": 9,
+          "total": 16,
+          "pass_rate": 0.5625
+        },
+        "text_wrap": {
+          "passed": 8,
+          "total": 16,
+          "pass_rate": 0.5
+        },
+        "url_query": {
+          "passed": 14,
+          "total": 16,
+          "pass_rate": 0.875
+        }
+      },
+      "singleton_b_unaided_sanity": {
+        "passed": 6,
+        "total": 12,
+        "pass_rate": 0.5
+      },
+      "wire_accounting_from_serialized_bytes": {
+        "mean_measured_wire_bits": 24.0,
+        "max_measured_wire_bits": 24,
+        "channel_exact_wire_bits": 24,
+        "channel_payload_bits": 20,
+        "channel_framing_bits": 4,
+        "channel_padding_bits": 0,
+        "total_measured_wire_bits_all_items": 4896
+      },
+      "enforced_budget_accounting": {
+        "horizon_max_total_wall_s": 60.0,
+        "horizon_max_verifier_calls": 500,
+        "horizon_max_total_wire_bits": 100000,
+        "setup_s": 0.0,
+        "sender_s": 0.006057,
+        "retry_s": 0.0,
+        "receiver_s": 0.408753,
+        "verify_s": 6.757666,
+        "total_charged_wall_s": 7.172476,
+        "verifier_calls_used": 204,
+        "budget_exhausted_cases": 0,
+        "noncanonical_rejections": 0
+      }
+    },
+    "pretrained_interface_cpu_stub_5x16": {
+      "arm": "pretrained_interface_cpu_stub_5x16",
+      "arity_label": "5x16",
+      "pinned_channel": "sym_5x16_wire24b",
+      "is_positive_control_non_deployable": false,
+      "allowed_tools": {
+        "allow_candidate_exec": false,
+        "allow_network": false,
+        "allow_filesystem": false
+      },
+      "dispatch_seed": 20261129,
+      "dispatch_order_prefix": [
+        159,
+        67,
+        44,
+        31,
+        118,
+        133,
+        79,
+        152,
+        63,
+        68,
+        92,
+        57
+      ],
+      "shuffle_mode": "none",
+      "shuffle_summary": null,
+      "primary_trace_disambiguated": {
+        "all": {
+          "passed": 48,
+          "total": 192,
+          "pass_rate": 0.25
+        },
+        "dev": {
+          "passed": 24,
+          "total": 96,
+          "pass_rate": 0.25
+        },
+        "family_holdout": {
+          "passed": 24,
+          "total": 96,
+          "pass_rate": 0.25
+        }
+      },
+      "per_family_dev": {
+        "interval_merge": {
+          "passed": 4,
+          "total": 16,
+          "pass_rate": 0.25
+        },
+        "parser_delim": {
+          "passed": 4,
+          "total": 16,
+          "pass_rate": 0.25
+        },
+        "range_clamp": {
+          "passed": 4,
+          "total": 16,
+          "pass_rate": 0.25
+        },
+        "rate_bucket": {
+          "passed": 4,
+          "total": 16,
+          "pass_rate": 0.25
+        },
+        "ring_window": {
+          "passed": 4,
+          "total": 16,
+          "pass_rate": 0.25
+        },
+        "version_cmp": {
+          "passed": 4,
+          "total": 16,
+          "pass_rate": 0.25
+        }
+      },
+      "per_family_holdout": {
+        "cache_evict": {
+          "passed": 4,
+          "total": 16,
+          "pass_rate": 0.25
+        },
+        "cron_step": {
+          "passed": 4,
+          "total": 16,
+          "pass_rate": 0.25
+        },
+        "ledger_batch": {
+          "passed": 4,
+          "total": 16,
+          "pass_rate": 0.25
+        },
+        "retry_backoff": {
+          "passed": 4,
+          "total": 16,
+          "pass_rate": 0.25
+        },
+        "text_wrap": {
+          "passed": 4,
+          "total": 16,
+          "pass_rate": 0.25
+        },
+        "url_query": {
+          "passed": 4,
+          "total": 16,
+          "pass_rate": 0.25
+        }
+      },
+      "singleton_b_unaided_sanity": {
+        "passed": 0,
+        "total": 12,
+        "pass_rate": 0.0
+      },
+      "wire_accounting_from_serialized_bytes": {
+        "mean_measured_wire_bits": 24.0,
+        "max_measured_wire_bits": 24,
+        "channel_exact_wire_bits": 24,
+        "channel_payload_bits": 20,
+        "channel_framing_bits": 4,
+        "channel_padding_bits": 0,
+        "total_measured_wire_bits_all_items": 4896
+      },
+      "enforced_budget_accounting": {
+        "horizon_max_total_wall_s": 60.0,
+        "horizon_max_verifier_calls": 500,
+        "horizon_max_total_wire_bits": 100000,
+        "setup_s": 0.0,
+        "sender_s": 0.009118,
+        "retry_s": 0.0,
+        "receiver_s": 0.006601,
+        "verify_s": 4.853051,
+        "total_charged_wall_s": 4.86877,
+        "verifier_calls_used": 204,
+        "budget_exhausted_cases": 0,
+        "noncanonical_rejections": 0
+      }
+    },
+    "pretrained_interface_cpu_stub_4x32": {
+      "arm": "pretrained_interface_cpu_stub_4x32",
+      "arity_label": "4x32",
+      "pinned_channel": "sym_4x32_wire24b",
+      "is_positive_control_non_deployable": false,
+      "allowed_tools": {
+        "allow_candidate_exec": false,
+        "allow_network": false,
+        "allow_filesystem": false
+      },
+      "dispatch_seed": 20261129,
+      "dispatch_order_prefix": [
+        159,
+        67,
+        44,
+        31,
+        118,
+        133,
+        79,
+        152,
+        63,
+        68,
+        92,
+        57
+      ],
+      "shuffle_mode": "none",
+      "shuffle_summary": null,
+      "primary_trace_disambiguated": {
+        "all": {
+          "passed": 48,
+          "total": 192,
+          "pass_rate": 0.25
+        },
+        "dev": {
+          "passed": 24,
+          "total": 96,
+          "pass_rate": 0.25
+        },
+        "family_holdout": {
+          "passed": 24,
+          "total": 96,
+          "pass_rate": 0.25
+        }
+      },
+      "per_family_dev": {
+        "interval_merge": {
+          "passed": 4,
+          "total": 16,
+          "pass_rate": 0.25
+        },
+        "parser_delim": {
+          "passed": 4,
+          "total": 16,
+          "pass_rate": 0.25
+        },
+        "range_clamp": {
+          "passed": 4,
+          "total": 16,
+          "pass_rate": 0.25
+        },
+        "rate_bucket": {
+          "passed": 4,
+          "total": 16,
+          "pass_rate": 0.25
+        },
+        "ring_window": {
+          "passed": 4,
+          "total": 16,
+          "pass_rate": 0.25
+        },
+        "version_cmp": {
+          "passed": 4,
+          "total": 16,
+          "pass_rate": 0.25
+        }
+      },
+      "per_family_holdout": {
+        "cache_evict": {
+          "passed": 4,
+          "total": 16,
+          "pass_rate": 0.25
+        },
+        "cron_step": {
+          "passed": 4,
+          "total": 16,
+          "pass_rate": 0.25
+        },
+        "ledger_batch": {
+          "passed": 4,
+          "total": 16,
+          "pass_rate": 0.25
+        },
+        "retry_backoff": {
+          "passed": 4,
+          "total": 16,
+          "pass_rate": 0.25
+        },
+        "text_wrap": {
+          "passed": 4,
+          "total": 16,
+          "pass_rate": 0.25
+        },
+        "url_query": {
+          "passed": 4,
+          "total": 16,
+          "pass_rate": 0.25
+        }
+      },
+      "singleton_b_unaided_sanity": {
+        "passed": 0,
+        "total": 12,
+        "pass_rate": 0.0
+      },
+      "wire_accounting_from_serialized_bytes": {
+        "mean_measured_wire_bits": 24.0,
+        "max_measured_wire_bits": 24,
+        "channel_exact_wire_bits": 24,
+        "channel_payload_bits": 20,
+        "channel_framing_bits": 4,
+        "channel_padding_bits": 0,
+        "total_measured_wire_bits_all_items": 4896
+      },
+      "enforced_budget_accounting": {
+        "horizon_max_total_wall_s": 60.0,
+        "horizon_max_verifier_calls": 500,
+        "horizon_max_total_wire_bits": 100000,
+        "setup_s": 0.0,
+        "sender_s": 0.006346,
+        "retry_s": 0.0,
+        "receiver_s": 0.005821,
+        "verify_s": 4.586418,
+        "total_charged_wall_s": 4.598585,
+        "verifier_calls_used": 204,
+        "budget_exhausted_cases": 0,
+        "noncanonical_rejections": 0
+      }
+    },
+    "oracle_1x4_wire8b_positive_control": {
+      "arm": "oracle_1x4_wire8b_positive_control",
+      "arity_label": "oracle_1x4",
+      "pinned_channel": "sym_1x4_wire8b",
+      "is_positive_control_non_deployable": true,
+      "allowed_tools": {
+        "allow_candidate_exec": false,
+        "allow_network": false,
+        "allow_filesystem": false
+      },
+      "dispatch_seed": 20261129,
+      "dispatch_order_prefix": [
+        159,
+        67,
+        44,
+        31,
+        118,
+        133,
+        79,
+        152,
+        63,
+        68,
+        92,
+        57
+      ],
+      "shuffle_mode": "none",
+      "shuffle_summary": null,
+      "primary_trace_disambiguated": {
+        "all": {
+          "passed": 192,
+          "total": 192,
+          "pass_rate": 1.0
+        },
+        "dev": {
+          "passed": 96,
+          "total": 96,
+          "pass_rate": 1.0
+        },
+        "family_holdout": {
+          "passed": 96,
+          "total": 96,
+          "pass_rate": 1.0
+        }
+      },
+      "per_family_dev": {
+        "interval_merge": {
+          "passed": 16,
+          "total": 16,
+          "pass_rate": 1.0
+        },
+        "parser_delim": {
+          "passed": 16,
+          "total": 16,
+          "pass_rate": 1.0
+        },
+        "range_clamp": {
+          "passed": 16,
+          "total": 16,
+          "pass_rate": 1.0
+        },
+        "rate_bucket": {
+          "passed": 16,
+          "total": 16,
+          "pass_rate": 1.0
+        },
+        "ring_window": {
+          "passed": 16,
+          "total": 16,
+          "pass_rate": 1.0
+        },
+        "version_cmp": {
+          "passed": 16,
+          "total": 16,
+          "pass_rate": 1.0
+        }
+      },
+      "per_family_holdout": {
+        "cache_evict": {
+          "passed": 16,
+          "total": 16,
+          "pass_rate": 1.0
+        },
+        "cron_step": {
+          "passed": 16,
+          "total": 16,
+          "pass_rate": 1.0
+        },
+        "ledger_batch": {
+          "passed": 16,
+          "total": 16,
+          "pass_rate": 1.0
+        },
+        "retry_backoff": {
+          "passed": 16,
+          "total": 16,
+          "pass_rate": 1.0
+        },
+        "text_wrap": {
+          "passed": 16,
+          "total": 16,
+          "pass_rate": 1.0
+        },
+        "url_query": {
+          "passed": 16,
+          "total": 16,
+          "pass_rate": 1.0
+        }
+      },
+      "singleton_b_unaided_sanity": {
+        "passed": 12,
+        "total": 12,
+        "pass_rate": 1.0
+      },
+      "wire_accounting_from_serialized_bytes": {
+        "mean_measured_wire_bits": 8.0,
+        "max_measured_wire_bits": 8,
+        "channel_exact_wire_bits": 8,
+        "channel_payload_bits": 2,
+        "channel_framing_bits": 4,
+        "channel_padding_bits": 2,
+        "total_measured_wire_bits_all_items": 1632
+      },
+      "enforced_budget_accounting": {
+        "horizon_max_total_wall_s": 60.0,
+        "horizon_max_verifier_calls": 500,
+        "horizon_max_total_wire_bits": 100000,
+        "setup_s": 0.0,
+        "sender_s": 0.000913,
+        "retry_s": 0.0,
+        "receiver_s": 0.010639,
+        "verify_s": 4.594254,
+        "total_charged_wall_s": 4.605806,
+        "verifier_calls_used": 204,
+        "budget_exhausted_cases": 0,
+        "noncanonical_rejections": 0
+      }
+    }
+  },
+  "per_seed_dispatch_invariance_witness_exec": {
+    "seed_101": {
+      "dispatch_order_prefix": [
+        63,
+        135,
+        36,
+        178,
+        29,
+        145,
+        139,
+        180,
+        47,
+        82,
+        152,
+        129
+      ],
+      "holdout": {
+        "passed": 47,
+        "total": 96,
+        "pass_rate": 0.4896
+      }
+    },
+    "seed_202": {
+      "dispatch_order_prefix": [
+        34,
+        147,
+        73,
+        80,
+        53,
+        48,
+        132,
+        18,
+        90,
+        43,
+        203,
+        110
+      ],
+      "holdout": {
+        "passed": 47,
+        "total": 96,
+        "pass_rate": 0.4896
+      }
+    },
+    "seed_303": {
+      "dispatch_order_prefix": [
+        111,
+        92,
+        188,
+        140,
+        76,
+        54,
+        77,
+        191,
+        30,
+        84,
+        26,
+        7
+      ],
+      "holdout": {
+        "passed": 47,
+        "total": 96,
+        "pass_rate": 0.4896
+      }
+    }
+  },
+  "dual_shuffle_controls": {
+    "compact_typed_witness_24b_exec": {
+      "unconditional_within_context_permutation": {
+        "control_kind": "unconditional_within_context_permutation",
+        "shuffle_seed": 20261129,
+        "total_items": 204,
+        "singleton_items": 12,
+        "non_singleton_items": 192,
+        "dropped_items": 0,
+        "index_moved_items": 138,
+        "payload_changed_items": 119,
+        "same_payload_items": 73,
+        "payload_change_coverage": 0.6198,
+        "whole_panel": {
+          "passed": 54,
+          "total": 204,
+          "pass_rate": 0.2647
+        },
+        "non_singleton_panel": {
+          "passed": 48,
+          "total": 192,
+          "pass_rate": 0.25
+        },
+        "changed_payload_subset": {
+          "passed": 14,
+          "total": 119,
+          "pass_rate": 0.1176
+        },
+        "same_payload_subset": {
+          "passed": 34,
+          "total": 73,
+          "pass_rate": 0.4658
+        },
+        "singleton_subset": {
+          "passed": 6,
+          "total": 12,
+          "pass_rate": 0.5
+        }
+      },
+      "changed_payload_stress_test": {
+        "control_kind": "changed_payload_stress_test",
+        "shuffle_seed": 20261129,
+        "total_items": 204,
+        "singleton_items": 12,
+        "non_singleton_items": 192,
+        "dropped_items": 0,
+        "collision_strata_count": 15,
+        "payload_changed_items": 184,
+        "unavoidable_same_payload_items": 8,
+        "coverage_changed_over_non_singleton": 0.9583,
+        "whole_panel": {
+          "passed": 32,
+          "total": 204,
+          "pass_rate": 0.1569
+        },
+        "non_singleton_panel": {
+          "passed": 26,
+          "total": 192,
+          "pass_rate": 0.1354
+        },
+        "changed_payload_subset": {
+          "passed": 24,
+          "total": 184,
+          "pass_rate": 0.1304
+        },
+        "same_payload_subset": {
+          "passed": 2,
+          "total": 8,
+          "pass_rate": 0.25
+        },
+        "singleton_subset": {
+          "passed": 6,
+          "total": 12,
+          "pass_rate": 0.5
+        }
+      }
+    },
+    "oracle_1x4_wire8b_positive_control": {
+      "unconditional_within_context_permutation": {
+        "control_kind": "unconditional_within_context_permutation",
+        "shuffle_seed": 20261129,
+        "total_items": 204,
+        "singleton_items": 12,
+        "non_singleton_items": 192,
+        "dropped_items": 0,
+        "index_moved_items": 138,
+        "payload_changed_items": 136,
+        "same_payload_items": 56,
+        "payload_change_coverage": 0.7083,
+        "whole_panel": {
+          "passed": 68,
+          "total": 204,
+          "pass_rate": 0.3333
+        },
+        "non_singleton_panel": {
+          "passed": 56,
+          "total": 192,
+          "pass_rate": 0.2917
+        },
+        "changed_payload_subset": {
+          "passed": 0,
+          "total": 136,
+          "pass_rate": 0.0
+        },
+        "same_payload_subset": {
+          "passed": 56,
+          "total": 56,
+          "pass_rate": 1.0
+        },
+        "singleton_subset": {
+          "passed": 12,
+          "total": 12,
+          "pass_rate": 1.0
+        }
+      },
+      "changed_payload_stress_test": {
+        "control_kind": "changed_payload_stress_test",
+        "shuffle_seed": 20261129,
+        "total_items": 204,
+        "singleton_items": 12,
+        "non_singleton_items": 192,
+        "dropped_items": 0,
+        "collision_strata_count": 1,
+        "payload_changed_items": 192,
+        "unavoidable_same_payload_items": 0,
+        "coverage_changed_over_non_singleton": 1.0,
+        "whole_panel": {
+          "passed": 12,
+          "total": 204,
+          "pass_rate": 0.0588
+        },
+        "non_singleton_panel": {
+          "passed": 0,
+          "total": 192,
+          "pass_rate": 0.0
+        },
+        "changed_payload_subset": {
+          "passed": 0,
+          "total": 192,
+          "pass_rate": 0.0
+        },
+        "same_payload_subset": {
+          "passed": 0,
+          "total": 0,
+          "pass_rate": 0.0
+        },
+        "singleton_subset": {
+          "passed": 12,
+          "total": 12,
+          "pass_rate": 1.0
+        }
+      }
+    }
+  },
+  "multiplicity_and_cluster_comparison_example": {
+    "reference_arm": "dev_predicate_codec_16b_text",
+    "wire_cost_wording": "same 24-bit cap (measured serialized wire bits differ across arms)",
+    "family_cluster_count": 6,
+    "cluster_sufficiency": "INSUFFICIENT_CLUSTERS_FOR_DECISIVE_CI (6 < 12; report per-family & per-seed only)",
+    "multiplicity_control": "holm_bonferroni",
+    "alpha": 0.05,
+    "accuracy_vs_measured_wire_bits": [
+      {
+        "arm": "dev_predicate_codec_16b_text",
+        "role": "strongest_fixed_baseline",
+        "measured_wire_bits": 16.0,
+        "holdout_pass_rate": 0.2812,
+        "holdout_passed": 27,
+        "holdout_total": 96
+      },
+      {
+        "arm": "pretrained_interface_cpu_stub_5x16",
+        "role": "candidate",
+        "arity_label": "5x16",
+        "measured_wire_bits": 24.0,
+        "holdout_pass_rate": 0.25,
+        "holdout_passed": 24,
+        "holdout_total": 96,
+        "delta_vs_ref": -0.0312
+      },
+      {
+        "arm": "pretrained_interface_cpu_stub_4x32",
+        "role": "candidate",
+        "arity_label": "4x32",
+        "measured_wire_bits": 24.0,
+        "holdout_pass_rate": 0.25,
+        "holdout_passed": 24,
+        "holdout_total": 96,
+        "delta_vs_ref": -0.0312
+      }
+    ],
+    "comparisons": [
+      {
+        "arm": "pretrained_interface_cpu_stub_5x16",
+        "arity_label": "5x16",
+        "point_delta": -0.0312,
+        "per_family_deltas": {
+          "cache_evict": 0.0,
+          "cron_step": 0.0625,
+          "ledger_batch": -0.25,
+          "retry_backoff": 0.0,
+          "text_wrap": 0.0,
+          "url_query": 0.0
+        },
+        "families_won": 1,
+        "families_lost": 1,
+        "exact_cluster_sign_p_raw": 0.75,
+        "is_primary_arity": true,
+        "adjusted_p": 1.0,
+        "statistical_verdict": "DESCRIPTIVE_ONLY_INSUFFICIENT_CLUSTERS"
+      },
+      {
+        "arm": "pretrained_interface_cpu_stub_4x32",
+        "arity_label": "4x32",
+        "point_delta": -0.0312,
+        "per_family_deltas": {
+          "cache_evict": 0.0,
+          "cron_step": 0.0625,
+          "ledger_batch": -0.25,
+          "retry_backoff": 0.0,
+          "text_wrap": 0.0,
+          "url_query": 0.0
+        },
+        "families_won": 1,
+        "families_lost": 1,
+        "exact_cluster_sign_p_raw": 0.75,
+        "is_primary_arity": true,
+        "adjusted_p": 1.0,
+        "statistical_verdict": "DESCRIPTIVE_ONLY_INSUFFICIENT_CLUSTERS"
+      }
+    ]
+  },
+  "rung2_utility_gate_check": {
+    "items": 102,
+    "solve_reward": 1.0,
+    "cost_per_wire_bit": 0.015,
+    "gate_overhead_per_item": 0.005,
+    "never_channel": {
+      "solved": 24,
+      "realized_utility": 24.0
+    },
+    "always_channel": {
+      "solved": 49,
+      "realized_utility": 12.28
+    },
+    "gated_channel": {
+      "invocations": 96,
+      "solved": 47,
+      "realized_utility": 11.93
+    },
+    "beats_always_channel": false,
+    "beats_never_channel": false,
+    "rung2_utility_pass": false
+  }
+}
