@@ -307,16 +307,20 @@ def verify_unique_canonical_targets(tasks: list[RepairTask]) -> dict[str, Any]:
 def compute_chromatic_number(tasks: list[RepairTask]) -> dict[str, Any]:
     """Compute exact confusability graph G_f and chromatic number chi(G_f) on single-valued tasks.
 
-    Sender state x = (family, failing_trace); receiver context y = (family, prerequisites, candidate_ids);
-    target action f(x, y) = canonical_patch_id. Two sender states x, x' conflict iff they appear
-    under the same receiver context y with f(x, y) != f(x', y).
+    Sender state x = (family, failing_trace); receiver context y = (family, prerequisites,
+    canonical sorted candidate code pool); target action f(x, y) = canonical patch code
+    (invariant to per-instance P0..P3 slot permutations, which B resolves locally).
+    Two sender states x, x' conflict iff they appear under the same receiver context y
+    with f(x, y) != f(x', y). Solved exactly per connected component.
     """
     states: list[tuple[str, str]] = sorted({(t.family, t.failing_trace) for t in tasks})
     state_idx = {s: i for i, s in enumerate(states)}
     by_context: dict[tuple[Any, ...], list[tuple[int, str]]] = {}
     for t in tasks:
-        ctx = (t.family, t.prerequisites, tuple(c.patch_id for c in t.candidates))
-        by_context.setdefault(ctx, []).append((state_idx[(t.family, t.failing_trace)], t.canonical_patch_id))
+        cand_map = {c.patch_id: c.code for c in t.candidates}
+        canonical_code = cand_map[t.canonical_patch_id]
+        ctx = (t.family, t.prerequisites, tuple(sorted(cand_map.values())))
+        by_context.setdefault(ctx, []).append((state_idx[(t.family, t.failing_trace)], canonical_code))
 
     adj: list[set[int]] = [set() for _ in range(len(states))]
     for entries in by_context.values():
@@ -328,43 +332,69 @@ def compute_chromatic_number(tasks: list[RepairTask]) -> dict[str, Any]:
                     adj[u].add(v)
                     adj[v].add(u)
 
-    # Exact backtracking chromatic number (small graph on benchmark states)
+    # Exact backtracking chromatic number decomposed per connected component
     n = len(states)
-    order = sorted(range(n), key=lambda u: -len(adj[u]))
-
-    def can_color(k: int) -> list[int] | None:
-        colors = [-1] * n
-
-        def bt(pos: int) -> bool:
-            if pos == n:
-                return True
-            u = order[pos]
-            used = {colors[nb] for nb in adj[u] if colors[nb] != -1}
-            for c in range(k):
-                if c not in used:
-                    colors[u] = c
-                    if bt(pos + 1):
-                        return True
-                    colors[u] = -1
-            return False
-
-        return colors if bt(0) else None
-
-    chi = 1
+    visited = [False] * n
     coloring: list[int] = [0] * n
-    for k in range(1, n + 1):
-        res = can_color(k)
-        if res is not None:
-            chi = k
-            coloring = res
-            break
+    global_chi = 1
+
+    for start in range(n):
+        if visited[start]:
+            continue
+        comp: list[int] = []
+        stack = [start]
+        visited[start] = True
+        while stack:
+            u = stack.pop()
+            comp.append(u)
+            for nb in adj[u]:
+                if not visited[nb]:
+                    visited[nb] = True
+                    stack.append(nb)
+        if len(comp) == 1:
+            coloring[comp[0]] = 0
+            continue
+        order = sorted(comp, key=lambda u: -len(adj[u]))
+        local_idx = {u: idx for idx, u in enumerate(order)}
+        m = len(order)
+        local_adj = [[local_idx[nb] for nb in adj[u] if nb in local_idx] for u in order]
+
+        def can_color_comp(k: int) -> list[int] | None:
+            cols = [-1] * m
+
+            def bt(pos: int) -> bool:
+                if pos == m:
+                    return True
+                used = {cols[nb] for nb in local_adj[pos] if cols[nb] != -1}
+                for c in range(k):
+                    if c not in used:
+                        cols[pos] = c
+                        if bt(pos + 1):
+                            return True
+                        cols[pos] = -1
+                return False
+
+            return cols if bt(0) else None
+
+        comp_chi = 1
+        comp_cols = [0] * m
+        for k in range(1, m + 1):
+            res = can_color_comp(k)
+            if res is not None:
+                comp_chi = k
+                comp_cols = res
+                break
+        if comp_chi > global_chi:
+            global_chi = comp_chi
+        for pos, u in enumerate(order):
+            coloring[u] = comp_cols[pos]
 
     edges = sum(len(s) for s in adj) // 2
     return {
         "num_states": n,
         "num_conflict_edges": edges,
-        "chromatic_number": chi,
-        "min_fixed_bits_ceil_log2_chi": (chi - 1).bit_length() if chi > 1 else 0,
+        "chromatic_number": global_chi,
+        "min_fixed_bits_ceil_log2_chi": (global_chi - 1).bit_length() if global_chi > 1 else 0,
         "coloring": {states[i][1][:48]: coloring[i] for i in range(n)},
     }
 

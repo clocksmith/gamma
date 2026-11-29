@@ -1,0 +1,1122 @@
+{
+  "schema": "bits-coop-repair-eval/v1",
+  "task_count": 180,
+  "reference_arm": "typed_record_10b",
+  "equivalence_margin_pp": 0.03,
+  "summary_table": [
+    {
+      "arm": "b_unaided",
+      "overall_pass_rate": 0.0667,
+      "overall_passed": "12/180",
+      "dev_pass_rate": 0.0779,
+      "comp_holdout_pass_rate": 0.0,
+      "family_holdout_pass_rate": 0.0667,
+      "trace_disambig_pass_rate": 0.0,
+      "b_unaided_pass_rate": 1.0,
+      "mean_payload_bits": 20.0,
+      "mean_total_wire_bits": 24.0,
+      "total_sender_ms": 0.381,
+      "total_receiver_ms": 0.208,
+      "total_verify_ms": 254.934
+    },
+    {
+      "arm": "typed_record_10b",
+      "overall_pass_rate": 0.9722,
+      "overall_passed": "175/180",
+      "dev_pass_rate": 0.974,
+      "comp_holdout_pass_rate": 1.0,
+      "family_holdout_pass_rate": 0.9667,
+      "trace_disambig_pass_rate": 0.9702,
+      "b_unaided_pass_rate": 1.0,
+      "mean_payload_bits": 10.0,
+      "mean_total_wire_bits": 16.0,
+      "total_sender_ms": 0.944,
+      "total_receiver_ms": 6.483,
+      "total_verify_ms": 3807.198
+    },
+    {
+      "arm": "typed_fact_set_20b",
+      "overall_pass_rate": 0.9889,
+      "overall_passed": "178/180",
+      "dev_pass_rate": 0.974,
+      "comp_holdout_pass_rate": 1.0,
+      "family_holdout_pass_rate": 1.0,
+      "trace_disambig_pass_rate": 0.9881,
+      "b_unaided_pass_rate": 1.0,
+      "mean_payload_bits": 15.0,
+      "mean_total_wire_bits": 24.0,
+      "total_sender_ms": 1.281,
+      "total_receiver_ms": 7.338,
+      "total_verify_ms": 3829.643
+    },
+    {
+      "arm": "concise_text_24b",
+      "overall_pass_rate": 0.9389,
+      "overall_passed": "169/180",
+      "dev_pass_rate": 0.9221,
+      "comp_holdout_pass_rate": 0.9231,
+      "family_holdout_pass_rate": 0.9556,
+      "trace_disambig_pass_rate": 0.9345,
+      "b_unaided_pass_rate": 1.0,
+      "mean_payload_bits": 16.0,
+      "mean_total_wire_bits": 24.0,
+      "total_sender_ms": 0.918,
+      "total_receiver_ms": 6.187,
+      "total_verify_ms": 3825.954
+    },
+    {
+      "arm": "fixed_5x16_20b",
+      "overall_pass_rate": 0.9722,
+      "overall_passed": "175/180",
+      "dev_pass_rate": 0.974,
+      "comp_holdout_pass_rate": 1.0,
+      "family_holdout_pass_rate": 0.9667,
+      "trace_disambig_pass_rate": 0.9702,
+      "b_unaided_pass_rate": 1.0,
+      "mean_payload_bits": 20.0,
+      "mean_total_wire_bits": 24.0,
+      "total_sender_ms": 1.111,
+      "total_receiver_ms": 7.489,
+      "total_verify_ms": 3846.371
+    },
+    {
+      "arm": "fixed_4x32_20b",
+      "overall_pass_rate": 0.9722,
+      "overall_passed": "175/180",
+      "dev_pass_rate": 0.974,
+      "comp_holdout_pass_rate": 1.0,
+      "family_holdout_pass_rate": 0.9667,
+      "trace_disambig_pass_rate": 0.9702,
+      "b_unaided_pass_rate": 1.0,
+      "mean_payload_bits": 20.0,
+      "mean_total_wire_bits": 24.0,
+      "total_sender_ms": 1.064,
+      "total_receiver_ms": 7.453,
+      "total_verify_ms": 3860.195
+    },
+    {
+      "arm": "dev_memorizer_5x16_control",
+      "overall_pass_rate": 0.5222,
+      "overall_passed": "94/180",
+      "dev_pass_rate": 0.974,
+      "comp_holdout_pass_rate": 1.0,
+      "family_holdout_pass_rate": 0.0667,
+      "trace_disambig_pass_rate": 0.4881,
+      "b_unaided_pass_rate": 1.0,
+      "mean_payload_bits": 20.0,
+      "mean_total_wire_bits": 24.0,
+      "total_sender_ms": 0.723,
+      "total_receiver_ms": 3.663,
+      "total_verify_ms": 2064.487
+    },
+    {
+      "arm": "typed_record_10b_shuffled",
+      "overall_pass_rate": 0.4111,
+      "overall_passed": "74/180",
+      "dev_pass_rate": 0.4286,
+      "comp_holdout_pass_rate": 0.4615,
+      "family_holdout_pass_rate": 0.3889,
+      "trace_disambig_pass_rate": 0.369,
+      "b_unaided_pass_rate": 1.0,
+      "mean_payload_bits": 10.0,
+      "mean_total_wire_bits": 16.0,
+      "total_sender_ms": 0.916,
+      "total_receiver_ms": 6.437,
+      "total_verify_ms": 3838.121
+    }
+  ],
+  "paired_bootstrap_vs_reference": {
+    "b_unaided": {
+      "overall": {
+        "split_filter": "all",
+        "mode_filter": "all",
+        "families": 12,
+        "tasks": 180,
+        "candidate_pass_rate": 0.0667,
+        "reference_pass_rate": 0.9722,
+        "point_delta": -0.9056,
+        "ci95_low": -0.9333,
+        "ci95_high": -0.8611,
+        "equivalence_margin": 0.03,
+        "verdict": "CANDIDATE_WORSE_THAN_REFERENCE"
+      },
+      "family_holdout": {
+        "split_filter": "family_holdout",
+        "mode_filter": "all",
+        "families": 6,
+        "tasks": 90,
+        "candidate_pass_rate": 0.0667,
+        "reference_pass_rate": 0.9667,
+        "point_delta": -0.9,
+        "ci95_low": -0.9333,
+        "ci95_high": -0.8333,
+        "equivalence_margin": 0.03,
+        "verdict": "CANDIDATE_WORSE_THAN_REFERENCE"
+      },
+      "compositional_holdout": {
+        "split_filter": "compositional_holdout",
+        "mode_filter": "all",
+        "families": 6,
+        "tasks": 13,
+        "candidate_pass_rate": 0.0,
+        "reference_pass_rate": 1.0,
+        "point_delta": -1.0,
+        "ci95_low": -1.0,
+        "ci95_high": -1.0,
+        "equivalence_margin": 0.03,
+        "verdict": "CANDIDATE_WORSE_THAN_REFERENCE"
+      },
+      "trace_disambiguated_holdout": {
+        "split_filter": "family_holdout",
+        "mode_filter": "trace_disambiguated",
+        "families": 6,
+        "tasks": 84,
+        "candidate_pass_rate": 0.0,
+        "reference_pass_rate": 0.9643,
+        "point_delta": -0.9643,
+        "ci95_low": -1.0,
+        "ci95_high": -0.8929,
+        "equivalence_margin": 0.03,
+        "verdict": "CANDIDATE_WORSE_THAN_REFERENCE"
+      }
+    },
+    "typed_fact_set_20b": {
+      "overall": {
+        "split_filter": "all",
+        "mode_filter": "all",
+        "families": 12,
+        "tasks": 180,
+        "candidate_pass_rate": 0.9889,
+        "reference_pass_rate": 0.9722,
+        "point_delta": 0.0167,
+        "ci95_low": 0.0,
+        "ci95_high": 0.05,
+        "equivalence_margin": 0.03,
+        "verdict": "INCONCLUSIVE_CI_STRADDLES_MARGIN"
+      },
+      "family_holdout": {
+        "split_filter": "family_holdout",
+        "mode_filter": "all",
+        "families": 6,
+        "tasks": 90,
+        "candidate_pass_rate": 1.0,
+        "reference_pass_rate": 0.9667,
+        "point_delta": 0.0333,
+        "ci95_low": 0.0,
+        "ci95_high": 0.1,
+        "equivalence_margin": 0.03,
+        "verdict": "INCONCLUSIVE_CI_STRADDLES_MARGIN"
+      },
+      "compositional_holdout": {
+        "split_filter": "compositional_holdout",
+        "mode_filter": "all",
+        "families": 6,
+        "tasks": 13,
+        "candidate_pass_rate": 1.0,
+        "reference_pass_rate": 1.0,
+        "point_delta": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "equivalence_margin": 0.03,
+        "verdict": "EQUIVALENT_WITHIN_MARGIN"
+      },
+      "trace_disambiguated_holdout": {
+        "split_filter": "family_holdout",
+        "mode_filter": "trace_disambiguated",
+        "families": 6,
+        "tasks": 84,
+        "candidate_pass_rate": 1.0,
+        "reference_pass_rate": 0.9643,
+        "point_delta": 0.0357,
+        "ci95_low": 0.0,
+        "ci95_high": 0.1071,
+        "equivalence_margin": 0.03,
+        "verdict": "INCONCLUSIVE_CI_STRADDLES_MARGIN"
+      }
+    },
+    "concise_text_24b": {
+      "overall": {
+        "split_filter": "all",
+        "mode_filter": "all",
+        "families": 12,
+        "tasks": 180,
+        "candidate_pass_rate": 0.9389,
+        "reference_pass_rate": 0.9722,
+        "point_delta": -0.0333,
+        "ci95_low": -0.0889,
+        "ci95_high": 0.0278,
+        "equivalence_margin": 0.03,
+        "verdict": "INCONCLUSIVE_CI_STRADDLES_MARGIN"
+      },
+      "family_holdout": {
+        "split_filter": "family_holdout",
+        "mode_filter": "all",
+        "families": 6,
+        "tasks": 90,
+        "candidate_pass_rate": 0.9556,
+        "reference_pass_rate": 0.9667,
+        "point_delta": -0.0111,
+        "ci95_low": -0.1,
+        "ci95_high": 0.0889,
+        "equivalence_margin": 0.03,
+        "verdict": "INCONCLUSIVE_CI_STRADDLES_MARGIN"
+      },
+      "compositional_holdout": {
+        "split_filter": "compositional_holdout",
+        "mode_filter": "all",
+        "families": 6,
+        "tasks": 13,
+        "candidate_pass_rate": 0.9231,
+        "reference_pass_rate": 1.0,
+        "point_delta": -0.0769,
+        "ci95_low": -0.25,
+        "ci95_high": 0.0,
+        "equivalence_margin": 0.03,
+        "verdict": "INCONCLUSIVE_CI_STRADDLES_MARGIN"
+      },
+      "trace_disambiguated_holdout": {
+        "split_filter": "family_holdout",
+        "mode_filter": "trace_disambiguated",
+        "families": 6,
+        "tasks": 84,
+        "candidate_pass_rate": 0.9524,
+        "reference_pass_rate": 0.9643,
+        "point_delta": -0.0119,
+        "ci95_low": -0.1071,
+        "ci95_high": 0.0952,
+        "equivalence_margin": 0.03,
+        "verdict": "INCONCLUSIVE_CI_STRADDLES_MARGIN"
+      }
+    },
+    "fixed_5x16_20b": {
+      "overall": {
+        "split_filter": "all",
+        "mode_filter": "all",
+        "families": 12,
+        "tasks": 180,
+        "candidate_pass_rate": 0.9722,
+        "reference_pass_rate": 0.9722,
+        "point_delta": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "equivalence_margin": 0.03,
+        "verdict": "EQUIVALENT_WITHIN_MARGIN"
+      },
+      "family_holdout": {
+        "split_filter": "family_holdout",
+        "mode_filter": "all",
+        "families": 6,
+        "tasks": 90,
+        "candidate_pass_rate": 0.9667,
+        "reference_pass_rate": 0.9667,
+        "point_delta": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "equivalence_margin": 0.03,
+        "verdict": "EQUIVALENT_WITHIN_MARGIN"
+      },
+      "compositional_holdout": {
+        "split_filter": "compositional_holdout",
+        "mode_filter": "all",
+        "families": 6,
+        "tasks": 13,
+        "candidate_pass_rate": 1.0,
+        "reference_pass_rate": 1.0,
+        "point_delta": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "equivalence_margin": 0.03,
+        "verdict": "EQUIVALENT_WITHIN_MARGIN"
+      },
+      "trace_disambiguated_holdout": {
+        "split_filter": "family_holdout",
+        "mode_filter": "trace_disambiguated",
+        "families": 6,
+        "tasks": 84,
+        "candidate_pass_rate": 0.9643,
+        "reference_pass_rate": 0.9643,
+        "point_delta": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "equivalence_margin": 0.03,
+        "verdict": "EQUIVALENT_WITHIN_MARGIN"
+      }
+    },
+    "fixed_4x32_20b": {
+      "overall": {
+        "split_filter": "all",
+        "mode_filter": "all",
+        "families": 12,
+        "tasks": 180,
+        "candidate_pass_rate": 0.9722,
+        "reference_pass_rate": 0.9722,
+        "point_delta": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "equivalence_margin": 0.03,
+        "verdict": "EQUIVALENT_WITHIN_MARGIN"
+      },
+      "family_holdout": {
+        "split_filter": "family_holdout",
+        "mode_filter": "all",
+        "families": 6,
+        "tasks": 90,
+        "candidate_pass_rate": 0.9667,
+        "reference_pass_rate": 0.9667,
+        "point_delta": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "equivalence_margin": 0.03,
+        "verdict": "EQUIVALENT_WITHIN_MARGIN"
+      },
+      "compositional_holdout": {
+        "split_filter": "compositional_holdout",
+        "mode_filter": "all",
+        "families": 6,
+        "tasks": 13,
+        "candidate_pass_rate": 1.0,
+        "reference_pass_rate": 1.0,
+        "point_delta": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "equivalence_margin": 0.03,
+        "verdict": "EQUIVALENT_WITHIN_MARGIN"
+      },
+      "trace_disambiguated_holdout": {
+        "split_filter": "family_holdout",
+        "mode_filter": "trace_disambiguated",
+        "families": 6,
+        "tasks": 84,
+        "candidate_pass_rate": 0.9643,
+        "reference_pass_rate": 0.9643,
+        "point_delta": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "equivalence_margin": 0.03,
+        "verdict": "EQUIVALENT_WITHIN_MARGIN"
+      }
+    },
+    "dev_memorizer_5x16_control": {
+      "overall": {
+        "split_filter": "all",
+        "mode_filter": "all",
+        "families": 12,
+        "tasks": 180,
+        "candidate_pass_rate": 0.5222,
+        "reference_pass_rate": 0.9722,
+        "point_delta": -0.45,
+        "ci95_low": -0.7278,
+        "ci95_high": -0.2167,
+        "equivalence_margin": 0.03,
+        "verdict": "CANDIDATE_WORSE_THAN_REFERENCE"
+      },
+      "family_holdout": {
+        "split_filter": "family_holdout",
+        "mode_filter": "all",
+        "families": 6,
+        "tasks": 90,
+        "candidate_pass_rate": 0.0667,
+        "reference_pass_rate": 0.9667,
+        "point_delta": -0.9,
+        "ci95_low": -0.9333,
+        "ci95_high": -0.8333,
+        "equivalence_margin": 0.03,
+        "verdict": "CANDIDATE_WORSE_THAN_REFERENCE"
+      },
+      "compositional_holdout": {
+        "split_filter": "compositional_holdout",
+        "mode_filter": "all",
+        "families": 6,
+        "tasks": 13,
+        "candidate_pass_rate": 1.0,
+        "reference_pass_rate": 1.0,
+        "point_delta": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "equivalence_margin": 0.03,
+        "verdict": "EQUIVALENT_WITHIN_MARGIN"
+      },
+      "trace_disambiguated_holdout": {
+        "split_filter": "family_holdout",
+        "mode_filter": "trace_disambiguated",
+        "families": 6,
+        "tasks": 84,
+        "candidate_pass_rate": 0.0,
+        "reference_pass_rate": 0.9643,
+        "point_delta": -0.9643,
+        "ci95_low": -1.0,
+        "ci95_high": -0.8929,
+        "equivalence_margin": 0.03,
+        "verdict": "CANDIDATE_WORSE_THAN_REFERENCE"
+      }
+    },
+    "typed_record_10b_shuffled": {
+      "overall": {
+        "split_filter": "all",
+        "mode_filter": "all",
+        "families": 12,
+        "tasks": 180,
+        "candidate_pass_rate": 0.4111,
+        "reference_pass_rate": 0.9722,
+        "point_delta": -0.5611,
+        "ci95_low": -0.6,
+        "ci95_high": -0.5222,
+        "equivalence_margin": 0.03,
+        "verdict": "CANDIDATE_WORSE_THAN_REFERENCE"
+      },
+      "family_holdout": {
+        "split_filter": "family_holdout",
+        "mode_filter": "all",
+        "families": 6,
+        "tasks": 90,
+        "candidate_pass_rate": 0.3889,
+        "reference_pass_rate": 0.9667,
+        "point_delta": -0.5778,
+        "ci95_low": -0.6222,
+        "ci95_high": -0.5444,
+        "equivalence_margin": 0.03,
+        "verdict": "CANDIDATE_WORSE_THAN_REFERENCE"
+      },
+      "compositional_holdout": {
+        "split_filter": "compositional_holdout",
+        "mode_filter": "all",
+        "families": 6,
+        "tasks": 13,
+        "candidate_pass_rate": 0.4615,
+        "reference_pass_rate": 1.0,
+        "point_delta": -0.5385,
+        "ci95_low": -0.8333,
+        "ci95_high": -0.2308,
+        "equivalence_margin": 0.03,
+        "verdict": "CANDIDATE_WORSE_THAN_REFERENCE"
+      },
+      "trace_disambiguated_holdout": {
+        "split_filter": "family_holdout",
+        "mode_filter": "trace_disambiguated",
+        "families": 6,
+        "tasks": 84,
+        "candidate_pass_rate": 0.3452,
+        "reference_pass_rate": 0.9643,
+        "point_delta": -0.619,
+        "ci95_low": -0.6667,
+        "ci95_high": -0.5833,
+        "equivalence_margin": 0.03,
+        "verdict": "CANDIDATE_WORSE_THAN_REFERENCE"
+      }
+    }
+  },
+  "arms": {
+    "b_unaided": {
+      "arm": "b_unaided",
+      "notes": "B prerequisites only (0 informative bits)",
+      "shuffle_within_family_seed": null,
+      "overall": {
+        "passed": 12,
+        "total": 180,
+        "pass_rate": 0.0667
+      },
+      "by_split": {
+        "dev": {
+          "passed": 6,
+          "total": 77,
+          "pass_rate": 0.0779
+        },
+        "compositional_holdout": {
+          "passed": 0,
+          "total": 13,
+          "pass_rate": 0.0
+        },
+        "family_holdout": {
+          "passed": 6,
+          "total": 90,
+          "pass_rate": 0.0667
+        }
+      },
+      "by_mode": {
+        "b_unaided_solvable": {
+          "passed": 12,
+          "total": 12,
+          "pass_rate": 1.0
+        },
+        "trace_disambiguated": {
+          "passed": 0,
+          "total": 168,
+          "pass_rate": 0.0
+        }
+      },
+      "by_split_trace_disambiguated": {
+        "dev": {
+          "passed": 0,
+          "total": 71,
+          "pass_rate": 0.0
+        },
+        "compositional_holdout": {
+          "passed": 0,
+          "total": 13,
+          "pass_rate": 0.0
+        },
+        "family_holdout": {
+          "passed": 0,
+          "total": 84,
+          "pass_rate": 0.0
+        }
+      },
+      "wire_bits": {
+        "mean_payload_bits": 20.0,
+        "mean_framing_bits": 0.0,
+        "mean_padding_bits": 4.0,
+        "mean_total_wire_bits": 24.0,
+        "max_total_wire_bits": 24
+      },
+      "compute": {
+        "train_seconds": 0.0,
+        "total_sender_ms": 0.381,
+        "total_receiver_ms": 0.208,
+        "total_verify_ms": 254.934,
+        "mean_sender_ms": 0.002,
+        "mean_receiver_ms": 0.001
+      },
+      "failures_by_reason": {
+        "refusal_or_empty_patch": 168
+      }
+    },
+    "typed_record_10b": {
+      "arm": "typed_record_10b",
+      "notes": "Deterministic complete 4-field 10b record (16 wire bits, zero omission)",
+      "shuffle_within_family_seed": null,
+      "overall": {
+        "passed": 175,
+        "total": 180,
+        "pass_rate": 0.9722
+      },
+      "by_split": {
+        "dev": {
+          "passed": 75,
+          "total": 77,
+          "pass_rate": 0.974
+        },
+        "compositional_holdout": {
+          "passed": 13,
+          "total": 13,
+          "pass_rate": 1.0
+        },
+        "family_holdout": {
+          "passed": 87,
+          "total": 90,
+          "pass_rate": 0.9667
+        }
+      },
+      "by_mode": {
+        "b_unaided_solvable": {
+          "passed": 12,
+          "total": 12,
+          "pass_rate": 1.0
+        },
+        "trace_disambiguated": {
+          "passed": 163,
+          "total": 168,
+          "pass_rate": 0.9702
+        }
+      },
+      "by_split_trace_disambiguated": {
+        "dev": {
+          "passed": 69,
+          "total": 71,
+          "pass_rate": 0.9718
+        },
+        "compositional_holdout": {
+          "passed": 13,
+          "total": 13,
+          "pass_rate": 1.0
+        },
+        "family_holdout": {
+          "passed": 81,
+          "total": 84,
+          "pass_rate": 0.9643
+        }
+      },
+      "wire_bits": {
+        "mean_payload_bits": 10.0,
+        "mean_framing_bits": 0.0,
+        "mean_padding_bits": 6.0,
+        "mean_total_wire_bits": 16.0,
+        "max_total_wire_bits": 16
+      },
+      "compute": {
+        "train_seconds": 0.0,
+        "total_sender_ms": 0.944,
+        "total_receiver_ms": 6.483,
+        "total_verify_ms": 3807.198,
+        "mean_sender_ms": 0.005,
+        "mean_receiver_ms": 0.036
+      },
+      "failures_by_reason": {
+        "case_0_mismatch": 5
+      }
+    },
+    "typed_fact_set_20b": {
+      "arm": "typed_fact_set_20b",
+      "notes": "Canonically sorted/deduplicated 3-fact set (18 info / 24 wire bits)",
+      "shuffle_within_family_seed": null,
+      "overall": {
+        "passed": 178,
+        "total": 180,
+        "pass_rate": 0.9889
+      },
+      "by_split": {
+        "dev": {
+          "passed": 75,
+          "total": 77,
+          "pass_rate": 0.974
+        },
+        "compositional_holdout": {
+          "passed": 13,
+          "total": 13,
+          "pass_rate": 1.0
+        },
+        "family_holdout": {
+          "passed": 90,
+          "total": 90,
+          "pass_rate": 1.0
+        }
+      },
+      "by_mode": {
+        "b_unaided_solvable": {
+          "passed": 12,
+          "total": 12,
+          "pass_rate": 1.0
+        },
+        "trace_disambiguated": {
+          "passed": 166,
+          "total": 168,
+          "pass_rate": 0.9881
+        }
+      },
+      "by_split_trace_disambiguated": {
+        "dev": {
+          "passed": 69,
+          "total": 71,
+          "pass_rate": 0.9718
+        },
+        "compositional_holdout": {
+          "passed": 13,
+          "total": 13,
+          "pass_rate": 1.0
+        },
+        "family_holdout": {
+          "passed": 84,
+          "total": 84,
+          "pass_rate": 1.0
+        }
+      },
+      "wire_bits": {
+        "mean_payload_bits": 15.0,
+        "mean_framing_bits": 3.0,
+        "mean_padding_bits": 6.0,
+        "mean_total_wire_bits": 24.0,
+        "max_total_wire_bits": 24
+      },
+      "compute": {
+        "train_seconds": 0.0,
+        "total_sender_ms": 1.281,
+        "total_receiver_ms": 7.338,
+        "total_verify_ms": 3829.643,
+        "mean_sender_ms": 0.007,
+        "mean_receiver_ms": 0.041
+      },
+      "failures_by_reason": {
+        "case_0_mismatch": 2
+      }
+    },
+    "concise_text_24b": {
+      "arm": "concise_text_24b",
+      "notes": "2-byte UTF-8 text + 1B length frame (24 wire bits)",
+      "shuffle_within_family_seed": null,
+      "overall": {
+        "passed": 169,
+        "total": 180,
+        "pass_rate": 0.9389
+      },
+      "by_split": {
+        "dev": {
+          "passed": 71,
+          "total": 77,
+          "pass_rate": 0.9221
+        },
+        "compositional_holdout": {
+          "passed": 12,
+          "total": 13,
+          "pass_rate": 0.9231
+        },
+        "family_holdout": {
+          "passed": 86,
+          "total": 90,
+          "pass_rate": 0.9556
+        }
+      },
+      "by_mode": {
+        "b_unaided_solvable": {
+          "passed": 12,
+          "total": 12,
+          "pass_rate": 1.0
+        },
+        "trace_disambiguated": {
+          "passed": 157,
+          "total": 168,
+          "pass_rate": 0.9345
+        }
+      },
+      "by_split_trace_disambiguated": {
+        "dev": {
+          "passed": 65,
+          "total": 71,
+          "pass_rate": 0.9155
+        },
+        "compositional_holdout": {
+          "passed": 12,
+          "total": 13,
+          "pass_rate": 0.9231
+        },
+        "family_holdout": {
+          "passed": 80,
+          "total": 84,
+          "pass_rate": 0.9524
+        }
+      },
+      "wire_bits": {
+        "mean_payload_bits": 16.0,
+        "mean_framing_bits": 8.0,
+        "mean_padding_bits": 0.0,
+        "mean_total_wire_bits": 24.0,
+        "max_total_wire_bits": 24
+      },
+      "compute": {
+        "train_seconds": 0.0,
+        "total_sender_ms": 0.918,
+        "total_receiver_ms": 6.187,
+        "total_verify_ms": 3825.954,
+        "mean_sender_ms": 0.005,
+        "mean_receiver_ms": 0.034
+      },
+      "failures_by_reason": {
+        "case_0_expected_exception": 6,
+        "case_0_mismatch": 2,
+        "case_1_expected_exception": 3
+      }
+    },
+    "fixed_5x16_20b": {
+      "arm": "fixed_5x16_20b",
+      "notes": "5 x 16-way hard integer symbols (20 payload / 24 wire bits)",
+      "shuffle_within_family_seed": null,
+      "overall": {
+        "passed": 175,
+        "total": 180,
+        "pass_rate": 0.9722
+      },
+      "by_split": {
+        "dev": {
+          "passed": 75,
+          "total": 77,
+          "pass_rate": 0.974
+        },
+        "compositional_holdout": {
+          "passed": 13,
+          "total": 13,
+          "pass_rate": 1.0
+        },
+        "family_holdout": {
+          "passed": 87,
+          "total": 90,
+          "pass_rate": 0.9667
+        }
+      },
+      "by_mode": {
+        "b_unaided_solvable": {
+          "passed": 12,
+          "total": 12,
+          "pass_rate": 1.0
+        },
+        "trace_disambiguated": {
+          "passed": 163,
+          "total": 168,
+          "pass_rate": 0.9702
+        }
+      },
+      "by_split_trace_disambiguated": {
+        "dev": {
+          "passed": 69,
+          "total": 71,
+          "pass_rate": 0.9718
+        },
+        "compositional_holdout": {
+          "passed": 13,
+          "total": 13,
+          "pass_rate": 1.0
+        },
+        "family_holdout": {
+          "passed": 81,
+          "total": 84,
+          "pass_rate": 0.9643
+        }
+      },
+      "wire_bits": {
+        "mean_payload_bits": 20.0,
+        "mean_framing_bits": 0.0,
+        "mean_padding_bits": 4.0,
+        "mean_total_wire_bits": 24.0,
+        "max_total_wire_bits": 24
+      },
+      "compute": {
+        "train_seconds": 0.0,
+        "total_sender_ms": 1.111,
+        "total_receiver_ms": 7.489,
+        "total_verify_ms": 3846.371,
+        "mean_sender_ms": 0.006,
+        "mean_receiver_ms": 0.042
+      },
+      "failures_by_reason": {
+        "case_0_mismatch": 5
+      }
+    },
+    "fixed_4x32_20b": {
+      "arm": "fixed_4x32_20b",
+      "notes": "4 x 32-way hard integer symbols (20 payload / 24 wire bits)",
+      "shuffle_within_family_seed": null,
+      "overall": {
+        "passed": 175,
+        "total": 180,
+        "pass_rate": 0.9722
+      },
+      "by_split": {
+        "dev": {
+          "passed": 75,
+          "total": 77,
+          "pass_rate": 0.974
+        },
+        "compositional_holdout": {
+          "passed": 13,
+          "total": 13,
+          "pass_rate": 1.0
+        },
+        "family_holdout": {
+          "passed": 87,
+          "total": 90,
+          "pass_rate": 0.9667
+        }
+      },
+      "by_mode": {
+        "b_unaided_solvable": {
+          "passed": 12,
+          "total": 12,
+          "pass_rate": 1.0
+        },
+        "trace_disambiguated": {
+          "passed": 163,
+          "total": 168,
+          "pass_rate": 0.9702
+        }
+      },
+      "by_split_trace_disambiguated": {
+        "dev": {
+          "passed": 69,
+          "total": 71,
+          "pass_rate": 0.9718
+        },
+        "compositional_holdout": {
+          "passed": 13,
+          "total": 13,
+          "pass_rate": 1.0
+        },
+        "family_holdout": {
+          "passed": 81,
+          "total": 84,
+          "pass_rate": 0.9643
+        }
+      },
+      "wire_bits": {
+        "mean_payload_bits": 20.0,
+        "mean_framing_bits": 0.0,
+        "mean_padding_bits": 4.0,
+        "mean_total_wire_bits": 24.0,
+        "max_total_wire_bits": 24
+      },
+      "compute": {
+        "train_seconds": 0.0,
+        "total_sender_ms": 1.064,
+        "total_receiver_ms": 7.453,
+        "total_verify_ms": 3860.195,
+        "mean_sender_ms": 0.006,
+        "mean_receiver_ms": 0.041
+      },
+      "failures_by_reason": {
+        "case_0_mismatch": 5
+      }
+    },
+    "dev_memorizer_5x16_control": {
+      "arm": "dev_memorizer_5x16_control",
+      "notes": "Dev-only codebook control (demonstrates family_holdout collapse)",
+      "shuffle_within_family_seed": null,
+      "overall": {
+        "passed": 94,
+        "total": 180,
+        "pass_rate": 0.5222
+      },
+      "by_split": {
+        "dev": {
+          "passed": 75,
+          "total": 77,
+          "pass_rate": 0.974
+        },
+        "compositional_holdout": {
+          "passed": 13,
+          "total": 13,
+          "pass_rate": 1.0
+        },
+        "family_holdout": {
+          "passed": 6,
+          "total": 90,
+          "pass_rate": 0.0667
+        }
+      },
+      "by_mode": {
+        "b_unaided_solvable": {
+          "passed": 12,
+          "total": 12,
+          "pass_rate": 1.0
+        },
+        "trace_disambiguated": {
+          "passed": 82,
+          "total": 168,
+          "pass_rate": 0.4881
+        }
+      },
+      "by_split_trace_disambiguated": {
+        "dev": {
+          "passed": 69,
+          "total": 71,
+          "pass_rate": 0.9718
+        },
+        "compositional_holdout": {
+          "passed": 13,
+          "total": 13,
+          "pass_rate": 1.0
+        },
+        "family_holdout": {
+          "passed": 0,
+          "total": 84,
+          "pass_rate": 0.0
+        }
+      },
+      "wire_bits": {
+        "mean_payload_bits": 20.0,
+        "mean_framing_bits": 0.0,
+        "mean_padding_bits": 4.0,
+        "mean_total_wire_bits": 24.0,
+        "max_total_wire_bits": 24
+      },
+      "compute": {
+        "train_seconds": 0.0,
+        "total_sender_ms": 0.723,
+        "total_receiver_ms": 3.663,
+        "total_verify_ms": 2064.487,
+        "mean_sender_ms": 0.004,
+        "mean_receiver_ms": 0.02
+      },
+      "failures_by_reason": {
+        "case_0_mismatch": 2,
+        "refusal_or_empty_patch": 84
+      }
+    },
+    "typed_record_10b_shuffled": {
+      "arm": "typed_record_10b_shuffled",
+      "notes": "Causal within-family shuffle negative control",
+      "shuffle_within_family_seed": 42,
+      "overall": {
+        "passed": 74,
+        "total": 180,
+        "pass_rate": 0.4111
+      },
+      "by_split": {
+        "dev": {
+          "passed": 33,
+          "total": 77,
+          "pass_rate": 0.4286
+        },
+        "compositional_holdout": {
+          "passed": 6,
+          "total": 13,
+          "pass_rate": 0.4615
+        },
+        "family_holdout": {
+          "passed": 35,
+          "total": 90,
+          "pass_rate": 0.3889
+        }
+      },
+      "by_mode": {
+        "b_unaided_solvable": {
+          "passed": 12,
+          "total": 12,
+          "pass_rate": 1.0
+        },
+        "trace_disambiguated": {
+          "passed": 62,
+          "total": 168,
+          "pass_rate": 0.369
+        }
+      },
+      "by_split_trace_disambiguated": {
+        "dev": {
+          "passed": 27,
+          "total": 71,
+          "pass_rate": 0.3803
+        },
+        "compositional_holdout": {
+          "passed": 6,
+          "total": 13,
+          "pass_rate": 0.4615
+        },
+        "family_holdout": {
+          "passed": 29,
+          "total": 84,
+          "pass_rate": 0.3452
+        }
+      },
+      "wire_bits": {
+        "mean_payload_bits": 10.0,
+        "mean_framing_bits": 0.0,
+        "mean_padding_bits": 6.0,
+        "mean_total_wire_bits": 16.0,
+        "max_total_wire_bits": 16
+      },
+      "compute": {
+        "train_seconds": 0.0,
+        "total_sender_ms": 0.916,
+        "total_receiver_ms": 6.437,
+        "total_verify_ms": 3838.121,
+        "mean_sender_ms": 0.005,
+        "mean_receiver_ms": 0.036
+      },
+      "failures_by_reason": {
+        "case_0_mismatch": 72,
+        "case_0_expected_exception": 11,
+        "case_1_unexpected_exception": 4,
+        "case_1_mismatch": 8,
+        "case_0_unexpected_exception": 8,
+        "case_1_expected_exception": 2,
+        "case_2_expected_exception": 1
+      }
+    }
+  },
+  "chromatic_number_summary": {
+    "num_states": 180,
+    "num_conflict_edges": 780,
+    "chromatic_number": 3,
+    "min_fixed_bits_ceil_log2_chi": 2
+  },
+  "unique_canonical_audit": {
+    "checked": 180,
+    "all_unique_and_valid": true,
+    "failures": []
+  }
+}

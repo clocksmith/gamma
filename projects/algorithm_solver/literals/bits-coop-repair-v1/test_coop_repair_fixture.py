@@ -29,6 +29,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
+import eval_harness as H  # noqa: E402
+import generate_benchmark as GB  # noqa: E402
 import tasks as T  # noqa: E402
 import verifier as V  # noqa: E402
 import wire_codec as W  # noqa: E402
@@ -265,6 +267,74 @@ class TestIsolationExecutableVerifierAndChromaticBounds(unittest.TestCase):
         # 4. Within-family message-shuffle negative control MUST collapse on trace-disambiguated items!
         res_shuf = V.evaluate_protocol(self.tasks, sender_5x16, receiver_5x16, shuffle_within_family_seed=42)
         self.assertLess(res_shuf["by_mode"]["trace_disambiguated"]["passed"], 16)
+
+
+class TestScaledBenchmarkAndEvalHarness(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.scaled_tasks = GB.build_scaled_benchmark()
+
+    def test_scaled_benchmark_180_tasks_12_families_permuted_and_unique(self) -> None:
+        self.assertEqual(len(self.scaled_tasks), 180)
+        fams = {t.family for t in self.scaled_tasks}
+        self.assertEqual(len(fams), 12)
+        dev_fams = {t.family for t in self.scaled_tasks if t.split == "dev"}
+        ho_fams = {t.family for t in self.scaled_tasks if t.split == "family_holdout"}
+        self.assertEqual(len(dev_fams), 6)
+        self.assertEqual(len(ho_fams), 6)
+        self.assertEqual(dev_fams & ho_fams, set())
+        # Verify per-instance candidate permutation actually varies canonical_patch_id across P0..P3
+        canon_ids = {t.canonical_patch_id for t in self.scaled_tasks}
+        self.assertEqual(canon_ids, {"P0", "P1", "P2", "P3"})
+        # Verify distinct failing traces per instance
+        self.assertEqual(len({t.failing_trace for t in self.scaled_tasks}), 180)
+        # Verify every single task has a failing buggy_source and UNIQUE canonical passing patch
+        audit = V.verify_unique_canonical_targets(self.scaled_tasks)
+        self.assertTrue(audit["all_unique_and_valid"], audit["failures"])
+        # Verify exact chromatic number chi(G_f) == 3 across all 12 families
+        chi = V.compute_chromatic_number(self.scaled_tasks)
+        self.assertEqual(chi["chromatic_number"], 3)
+        self.assertEqual(chi["min_fixed_bits_ceil_log2_chi"], 2)
+
+    def test_full_harness_blind_cpu_reference_and_paired_bootstrap(self) -> None:
+        arms = H.build_cpu_reference_arms(self.scaled_tasks)
+        report = H.run_benchmark_evaluation(self.scaled_tasks, arms, n_boot=400)
+        by_name = {row["arm"]: row for row in report["summary_table"]}
+
+        # 1. B-unaided solves b_unaided_solvable ONLY (12/12) and fails 100% of trace_disambiguated (0/168)
+        self.assertEqual(report["arms"]["b_unaided"]["by_mode"]["b_unaided_solvable"], {"passed": 12, "total": 12, "pass_rate": 1.0})
+        self.assertEqual(report["arms"]["b_unaided"]["by_mode"]["trace_disambiguated"], {"passed": 0, "total": 168, "pass_rate": 0.0})
+
+        # 2. Blind deterministic 10-bit typed record (16 wire bits) generalizes across ALL 12 families!
+        self.assertGreaterEqual(by_name["typed_record_10b"]["overall_pass_rate"], 0.95)
+        self.assertGreaterEqual(by_name["typed_record_10b"]["family_holdout_pass_rate"], 0.95)
+        self.assertEqual(by_name["typed_record_10b"]["mean_payload_bits"], 10.0)
+        self.assertEqual(by_name["typed_record_10b"]["mean_total_wire_bits"], 16.0)
+
+        # 3. Matched 20-payload / 24-wire-bit channels: 5x16 and 4x32 match identically!
+        self.assertEqual(by_name["fixed_5x16_20b"]["mean_payload_bits"], 20.0)
+        self.assertEqual(by_name["fixed_4x32_20b"]["mean_payload_bits"], 20.0)
+        self.assertEqual(by_name["fixed_5x16_20b"]["mean_total_wire_bits"], 24.0)
+        self.assertEqual(by_name["fixed_4x32_20b"]["mean_total_wire_bits"], 24.0)
+        self.assertEqual(by_name["fixed_5x16_20b"]["overall_pass_rate"], by_name["fixed_4x32_20b"]["overall_pass_rate"])
+
+        # 4. Dev-only memorizer collapses on unseen family_holdout while succeeding on dev!
+        self.assertGreaterEqual(by_name["dev_memorizer_5x16_control"]["dev_pass_rate"], 0.95)
+        self.assertLess(by_name["dev_memorizer_5x16_control"]["family_holdout_pass_rate"], 0.15)
+        mem_ho = report["paired_bootstrap_vs_reference"]["dev_memorizer_5x16_control"]["family_holdout"]
+        self.assertEqual(mem_ho["verdict"], "CANDIDATE_WORSE_THAN_REFERENCE")
+
+        # 5. Within-family shuffle control collapses causally on trace_disambiguated items!
+        self.assertLess(by_name["typed_record_10b_shuffled"]["trace_disambig_pass_rate"], 0.50)
+
+        # 6. Error / refusal handling stays inside the denominator
+        def broken_sender(_sv: dict) -> W.WirePacket:
+            raise RuntimeError("simulated model timeout")
+
+        bad_arm = H.ProtocolArm("broken_sender_arm", broken_sender, lambda _rv: "P0")
+        bad_rep = H.run_benchmark_evaluation(self.scaled_tasks[:10], [bad_arm])
+        self.assertEqual(bad_rep["arms"]["broken_sender_arm"]["overall"], {"passed": 0, "total": 10, "pass_rate": 0.0})
+        self.assertEqual(bad_rep["arms"]["broken_sender_arm"]["failures_by_reason"]["sender_error"], 10)
 
 
 if __name__ == "__main__":
