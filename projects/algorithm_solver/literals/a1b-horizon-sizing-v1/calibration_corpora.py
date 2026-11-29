@@ -37,7 +37,12 @@ if str(HERE) not in sys.path:
 import archive_grid as AG  # noqa: E402
 import sizing_policy as SP  # noqa: E402
 
-VENV_SITE_PACKAGES = Path("/Users/xyz/deco/gamma/.venv/lib/python3.14/site-packages")
+VENV_SITE_PACKAGES = Path(
+    os.environ.get(
+        "BITS_VENV_SITE_PACKAGES",
+        str(WORKTREE / ".venv" / "lib" / f"python{sys.version_info.major}.{sys.version_info.minor}" / "site-packages"),
+    )
+)
 
 # Deterministic file-selection rules (frozen before scoring).
 SELECTION_SEED = "a1b-cal-v1:"
