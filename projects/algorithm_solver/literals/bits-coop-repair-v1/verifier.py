@@ -415,12 +415,16 @@ def shuffle_packets_matched_context_shape(
     tasks: list[RepairTask],
     packets: list[WirePacket | None],
     seed: int,
+    *,
+    require_payload_change: bool = False,
 ) -> tuple[list[WirePacket | None], list[int], dict[str, int]]:
     """Shuffle messages strictly among cases with IDENTICAL receiver context AND IDENTICAL message shape.
 
     Returns `(shuffled_packets, source_indices, audit_stats)`. Enforces a derangement inside every
-    stratum with >= 2 items so content dependence is tested cleanly without confounding prerequisites,
-    candidate pools, or variable wire packet lengths.
+    stratum with >= 2 items; when `require_payload_change=True`, also enforces
+    `packets[src].wire_bytes != packets[dst].wire_bytes` whenever feasible (classic cyclic shift
+    over payload-grouped order, guaranteed for every element whenever max_group <= len // 2).
+    Singleton strata (`size == 1`) are counted and reported strictly separately.
     """
     rng = random.Random(seed)
     strata: dict[tuple[Any, ...], list[int]] = {}
@@ -438,6 +442,23 @@ def shuffle_packets_matched_context_shape(
             continue
         strata_ge2 += 1
         items_shuffled += len(idxs)
+        if require_payload_change:
+            by_bytes: dict[bytes | None, list[int]] = {}
+            for i in idxs:
+                p = packets[i]
+                by_bytes.setdefault(None if p is None else p.wire_bytes, []).append(i)
+            if len(by_bytes) >= 2:
+                groups = list(by_bytes.values())
+                rng.shuffle(groups)
+                for g in groups:
+                    rng.shuffle(g)
+                groups.sort(key=len, reverse=True)
+                flat = [i for g in groups for i in g]
+                shift = len(groups[0])
+                shifted = flat[shift:] + flat[:shift]
+                for dst, src in zip(flat, shifted):
+                    src_indices[dst] = src
+                continue
         perm = list(idxs)
         # Guaranteed derangement (rotation fallback if random shuffle leaves fixed point)
         deranged = False
@@ -456,19 +477,30 @@ def shuffle_packets_matched_context_shape(
     # Fail-closed verification that every swap preserved exact receiver context & message shape
     ctx_mismatch = 0
     shape_mismatch = 0
+    payload_changed_in_ge2 = 0
+    payload_unchanged_in_ge2 = 0
     for dst, src in enumerate(src_indices):
         if receiver_context_key(tasks[dst]) != receiver_context_key(tasks[src]):
             ctx_mismatch += 1
         if message_shape_key(packets[dst]) != message_shape_key(packets[src]):
             shape_mismatch += 1
+        if dst != src:
+            pd, ps = packets[dst], packets[src]
+            if (None if pd is None else pd.wire_bytes) != (None if ps is None else ps.wire_bytes):
+                payload_changed_in_ge2 += 1
+            else:
+                payload_unchanged_in_ge2 += 1
     if ctx_mismatch or shape_mismatch:
         raise AssertionError(f"Matched shuffle invariant violated: ctx={ctx_mismatch}, shape={shape_mismatch}")
 
     stats = {
+        "require_payload_change": int(require_payload_change),
         "strata_total": len(strata),
         "strata_shuffled_ge2": strata_ge2,
         "items_shuffled": items_shuffled,
         "items_singleton_unshuffled": items_singleton,
+        "items_payload_changed": payload_changed_in_ge2,
+        "items_payload_unchanged_in_shuffled": payload_unchanged_in_ge2,
         "context_mismatches": ctx_mismatch,
         "shape_mismatches": shape_mismatch,
     }

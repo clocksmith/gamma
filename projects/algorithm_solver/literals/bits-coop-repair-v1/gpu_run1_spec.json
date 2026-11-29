@@ -1,0 +1,148 @@
+{
+  "schema": "bits-coop-repair-gpu-run1-spec/v1",
+  "status": "FROZEN_AWAITING_USER_APPROVAL",
+  "gpu_reserved": false,
+  "dynamic_reassignment_enabled": false,
+  "benchmark": {
+    "manifest_file": "benchmark_manifest.json",
+    "tasks_sha256": "4403825759a713b2828b30a8128332798ec332ce9f67d6b36d86ce35e002268c",
+    "total_tasks": 180,
+    "families_total": 12,
+    "train_split": "dev",
+    "train_families": [
+      "range_clamp",
+      "parser_delim",
+      "rate_bucket",
+      "interval_merge",
+      "ring_window",
+      "version_cmp"
+    ],
+    "compositional_holdout_split": "compositional_holdout",
+    "primary_eval_split": "family_holdout",
+    "untouched_eval_families": [
+      "retry_backoff",
+      "cache_evict",
+      "url_query",
+      "ledger_batch",
+      "text_wrap",
+      "cron_step"
+    ],
+    "primary_eval_counts": {
+      "total": 90,
+      "trace_disambiguated_non_singleton": 84,
+      "b_unaided_solvable_singleton": 6
+    },
+    "chromatic_number_chi_gf": 3
+  },
+  "arms": [
+    {
+      "arm_id": "silence_0b",
+      "role": "baseline_silence",
+      "channel_kind": "silence",
+      "payload_bits": 0,
+      "framing_bits": 0,
+      "padding_bits": 0,
+      "total_wire_bits": 0,
+      "trainable": false
+    },
+    {
+      "arm_id": "typed_record_10b",
+      "role": "strongest_fixed_code_baseline",
+      "channel_kind": "typed_record_deterministic_10b",
+      "payload_bits": 10,
+      "framing_bits": 0,
+      "padding_bits": 6,
+      "total_wire_bits": 16,
+      "omission_channel": false,
+      "trainable": true,
+      "matched_compute_with_learned_arms": true
+    },
+    {
+      "arm_id": "typed_fact_set_20b",
+      "role": "strongest_typed_summary_baseline",
+      "channel_kind": "typed_fact_set",
+      "max_info_bits": 18,
+      "framing_bits": 3,
+      "max_payload_bits": 15,
+      "max_padding_bits": 6,
+      "max_total_wire_bits": 24,
+      "canonical_dedup_sorted": true,
+      "trainable": true,
+      "matched_compute_with_learned_arms": true
+    },
+    {
+      "arm_id": "concise_text_24b",
+      "role": "wire_matched_text_baseline",
+      "channel_kind": "concise_text_utf8",
+      "max_payload_bits": 16,
+      "framing_bits": 8,
+      "padding_bits": 0,
+      "max_total_wire_bits": 24,
+      "trainable": true,
+      "matched_compute_with_learned_arms": true
+    },
+    {
+      "arm_id": "learned_5x16_20b",
+      "role": "learned_fixed_channel_arity16",
+      "channel_kind": "fixed_5x16",
+      "arity": 16,
+      "fixed_length": 5,
+      "payload_bits": 20,
+      "framing_bits": 0,
+      "padding_bits": 4,
+      "total_wire_bits": 24,
+      "distinct_messages": 1048576,
+      "eval_hard_integer_symbols": true,
+      "pretrained_vocab_intact": true,
+      "trainable": true
+    },
+    {
+      "arm_id": "learned_4x32_20b",
+      "role": "learned_fixed_channel_arity32",
+      "channel_kind": "fixed_4x32",
+      "arity": 32,
+      "fixed_length": 4,
+      "payload_bits": 20,
+      "framing_bits": 0,
+      "padding_bits": 4,
+      "total_wire_bits": 24,
+      "distinct_messages": 1048576,
+      "eval_hard_integer_symbols": true,
+      "pretrained_vocab_intact": true,
+      "trainable": true
+    }
+  ],
+  "mandatory_controls": {
+    "participant_isolation_fail_closed": true,
+    "matched_context_shape_index_shuffle": true,
+    "matched_context_shape_payload_changed_shuffle": true,
+    "report_singleton_strata_separately": true,
+    "keep_all_failures_refusals_timeouts_in_denominator": true,
+    "separate_clocks": [
+      "train_seconds",
+      "sender_ms",
+      "receiver_ms",
+      "verify_ms"
+    ]
+  },
+  "decision_gates": {
+    "equivalence_margin_pp": 0.03,
+    "bootstrap_cluster_unit": "family",
+    "bootstrap_resamples": 2000,
+    "primary_win_requires": {
+      "split": "family_holdout",
+      "mode": "trace_disambiguated",
+      "beats_both_typed_record_10b_and_typed_fact_set_20b_ci95_low_gt": 0.03,
+      "payload_changed_shuffle_drop_min_pp": 0.25,
+      "non_canonical_passing_patches": 0
+    },
+    "exp3_dynamic_reassignment_unlock": "LOCKED_OFF_UNTIL_PRIMARY_WIN_VERIFIED",
+    "budget_exhaustion_policy": "COUNT_AS_EXHAUSTED_NO_RETRY"
+  },
+  "pending_user_approvals": {
+    "model_pair": null,
+    "seeds": null,
+    "hard_gpu_time_cap_minutes_per_arm_seed": null,
+    "hard_gpu_time_cap_minutes_total": null
+  }
+}

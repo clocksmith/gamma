@@ -50,6 +50,7 @@ class ProtocolArm:
     train_seconds: float = 0.0
     shuffle_within_family_seed: int | None = None
     shuffle_matched_context_shape_seed: int | None = None
+    shuffle_require_payload_change: bool = False
     notes: str = ""
 
 
@@ -81,7 +82,10 @@ def _safe_eval_arm(tasks: list[RepairTask], arm: ProtocolArm) -> dict[str, Any]:
     shuffle_audit: dict[str, int] | None = None
     if eff_shuffle_seed is not None:
         shuf_pkts, src_idxs, shuffle_audit = V.shuffle_packets_matched_context_shape(
-            tasks, packets, eff_shuffle_seed
+            tasks,
+            packets,
+            eff_shuffle_seed,
+            require_payload_change=arm.shuffle_require_payload_change,
         )
         packets = shuf_pkts
         packet_errors = [packet_errors[src] for src in src_idxs]
@@ -633,11 +637,20 @@ def build_cpu_reference_arms(dev_tasks: list[RepairTask]) -> list[ProtocolArm]:
         ProtocolArm("fixed_4x32_20b", send_4x32, recv_4x32, notes="4 x 32-way hard integer symbols (20 payload / 24 wire bits)"),
         ProtocolArm("dev_memorizer_5x16_control", send_dev_memorizer_5x16, recv_dev_memorizer_5x16, notes="Dev-only codebook control (demonstrates family_holdout collapse)"),
         ProtocolArm(
-            "typed_record_10b_shuffled",
+            "typed_record_10b_shuffled_index",
             send_typed_10b,
             recv_typed_10b,
             shuffle_matched_context_shape_seed=42,
-            notes="Causal shuffle matched on identical receiver context AND message shape",
+            shuffle_require_payload_change=False,
+            notes="Matched context+shape index derangement (includes same-payload collisions across parameterized instances)",
+        ),
+        ProtocolArm(
+            "typed_record_10b_shuffled_payload",
+            send_typed_10b,
+            recv_typed_10b,
+            shuffle_matched_context_shape_seed=42,
+            shuffle_require_payload_change=True,
+            notes="Matched context+shape PAYLOAD-CHANGED shuffle (src_wire_bytes != dst_wire_bytes on all 168 non-singletons)",
         ),
     ]
 

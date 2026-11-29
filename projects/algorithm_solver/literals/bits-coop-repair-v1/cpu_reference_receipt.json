@@ -15,9 +15,9 @@
       "b_unaided_pass_rate": 1.0,
       "mean_payload_bits": 0.0,
       "mean_total_wire_bits": 0.0,
-      "total_sender_ms": 0.187,
-      "total_receiver_ms": 0.242,
-      "total_verify_ms": 298.159
+      "total_sender_ms": 0.184,
+      "total_receiver_ms": 0.23,
+      "total_verify_ms": 266.543
     },
     {
       "arm": "typed_record_10b",
@@ -30,9 +30,9 @@
       "b_unaided_pass_rate": 1.0,
       "mean_payload_bits": 10.0,
       "mean_total_wire_bits": 16.0,
-      "total_sender_ms": 1.041,
-      "total_receiver_ms": 7.858,
-      "total_verify_ms": 4734.186
+      "total_sender_ms": 0.966,
+      "total_receiver_ms": 6.659,
+      "total_verify_ms": 3993.973
     },
     {
       "arm": "typed_fact_set_20b",
@@ -45,9 +45,9 @@
       "b_unaided_pass_rate": 1.0,
       "mean_payload_bits": 15.0,
       "mean_total_wire_bits": 24.0,
-      "total_sender_ms": 1.579,
-      "total_receiver_ms": 11.121,
-      "total_verify_ms": 5614.879
+      "total_sender_ms": 1.275,
+      "total_receiver_ms": 7.353,
+      "total_verify_ms": 3893.171
     },
     {
       "arm": "concise_text_24b",
@@ -60,9 +60,9 @@
       "b_unaided_pass_rate": 1.0,
       "mean_payload_bits": 16.0,
       "mean_total_wire_bits": 24.0,
-      "total_sender_ms": 1.082,
-      "total_receiver_ms": 7.77,
-      "total_verify_ms": 5085.954
+      "total_sender_ms": 0.93,
+      "total_receiver_ms": 6.112,
+      "total_verify_ms": 3900.094
     },
     {
       "arm": "fixed_5x16_20b",
@@ -75,9 +75,9 @@
       "b_unaided_pass_rate": 1.0,
       "mean_payload_bits": 20.0,
       "mean_total_wire_bits": 24.0,
-      "total_sender_ms": 1.479,
-      "total_receiver_ms": 9.347,
-      "total_verify_ms": 4592.921
+      "total_sender_ms": 1.079,
+      "total_receiver_ms": 7.239,
+      "total_verify_ms": 3769.099
     },
     {
       "arm": "fixed_4x32_20b",
@@ -90,9 +90,9 @@
       "b_unaided_pass_rate": 1.0,
       "mean_payload_bits": 20.0,
       "mean_total_wire_bits": 24.0,
-      "total_sender_ms": 1.153,
-      "total_receiver_ms": 8.46,
-      "total_verify_ms": 4309.449
+      "total_sender_ms": 1.043,
+      "total_receiver_ms": 7.162,
+      "total_verify_ms": 3775.069
     },
     {
       "arm": "dev_memorizer_5x16_control",
@@ -105,12 +105,12 @@
       "b_unaided_pass_rate": 1.0,
       "mean_payload_bits": 20.0,
       "mean_total_wire_bits": 24.0,
-      "total_sender_ms": 0.788,
-      "total_receiver_ms": 4.244,
-      "total_verify_ms": 2303.821
+      "total_sender_ms": 0.708,
+      "total_receiver_ms": 3.452,
+      "total_verify_ms": 1982.831
     },
     {
-      "arm": "typed_record_10b_shuffled",
+      "arm": "typed_record_10b_shuffled_index",
       "overall_pass_rate": 0.3722,
       "overall_passed": "67/180",
       "dev_pass_rate": 0.4545,
@@ -120,9 +120,24 @@
       "b_unaided_pass_rate": 1.0,
       "mean_payload_bits": 10.0,
       "mean_total_wire_bits": 16.0,
-      "total_sender_ms": 1.026,
-      "total_receiver_ms": 7.358,
-      "total_verify_ms": 4374.325
+      "total_sender_ms": 0.929,
+      "total_receiver_ms": 6.059,
+      "total_verify_ms": 3725.795
+    },
+    {
+      "arm": "typed_record_10b_shuffled_payload",
+      "overall_pass_rate": 0.0778,
+      "overall_passed": "14/180",
+      "dev_pass_rate": 0.0779,
+      "comp_holdout_pass_rate": 0.0,
+      "family_holdout_pass_rate": 0.0889,
+      "trace_disambig_pass_rate": 0.0119,
+      "b_unaided_pass_rate": 1.0,
+      "mean_payload_bits": 10.0,
+      "mean_total_wire_bits": 16.0,
+      "total_sender_ms": 0.914,
+      "total_receiver_ms": 6.223,
+      "total_verify_ms": 3811.145
     }
   ],
   "paired_bootstrap_vs_reference": {
@@ -450,7 +465,7 @@
         "verdict": "CANDIDATE_WORSE_THAN_REFERENCE"
       }
     },
-    "typed_record_10b_shuffled": {
+    "typed_record_10b_shuffled_index": {
       "overall": {
         "split_filter": "all",
         "mode_filter": "all",
@@ -500,6 +515,60 @@
         "point_delta": -0.6905,
         "ci95_low": -0.7976,
         "ci95_high": -0.5952,
+        "equivalence_margin": 0.03,
+        "verdict": "CANDIDATE_WORSE_THAN_REFERENCE"
+      }
+    },
+    "typed_record_10b_shuffled_payload": {
+      "overall": {
+        "split_filter": "all",
+        "mode_filter": "all",
+        "families": 12,
+        "tasks": 180,
+        "candidate_pass_rate": 0.0778,
+        "reference_pass_rate": 0.9722,
+        "point_delta": -0.8944,
+        "ci95_low": -0.9333,
+        "ci95_high": -0.8278,
+        "equivalence_margin": 0.03,
+        "verdict": "CANDIDATE_WORSE_THAN_REFERENCE"
+      },
+      "family_holdout": {
+        "split_filter": "family_holdout",
+        "mode_filter": "all",
+        "families": 6,
+        "tasks": 90,
+        "candidate_pass_rate": 0.0889,
+        "reference_pass_rate": 0.9667,
+        "point_delta": -0.8778,
+        "ci95_low": -0.9333,
+        "ci95_high": -0.7667,
+        "equivalence_margin": 0.03,
+        "verdict": "CANDIDATE_WORSE_THAN_REFERENCE"
+      },
+      "compositional_holdout": {
+        "split_filter": "compositional_holdout",
+        "mode_filter": "all",
+        "families": 6,
+        "tasks": 13,
+        "candidate_pass_rate": 0.0,
+        "reference_pass_rate": 1.0,
+        "point_delta": -1.0,
+        "ci95_low": -1.0,
+        "ci95_high": -1.0,
+        "equivalence_margin": 0.03,
+        "verdict": "CANDIDATE_WORSE_THAN_REFERENCE"
+      },
+      "trace_disambiguated_holdout": {
+        "split_filter": "family_holdout",
+        "mode_filter": "trace_disambiguated",
+        "families": 6,
+        "tasks": 84,
+        "candidate_pass_rate": 0.0238,
+        "reference_pass_rate": 0.9643,
+        "point_delta": -0.9405,
+        "ci95_low": -1.0,
+        "ci95_high": -0.8214,
         "equivalence_margin": 0.03,
         "verdict": "CANDIDATE_WORSE_THAN_REFERENCE"
       }
@@ -571,9 +640,9 @@
       },
       "compute": {
         "train_seconds": 0.0,
-        "total_sender_ms": 0.187,
-        "total_receiver_ms": 0.242,
-        "total_verify_ms": 298.159,
+        "total_sender_ms": 0.184,
+        "total_receiver_ms": 0.23,
+        "total_verify_ms": 266.543,
         "mean_sender_ms": 0.001,
         "mean_receiver_ms": 0.001
       },
@@ -646,11 +715,11 @@
       },
       "compute": {
         "train_seconds": 0.0,
-        "total_sender_ms": 1.041,
-        "total_receiver_ms": 7.858,
-        "total_verify_ms": 4734.186,
-        "mean_sender_ms": 0.006,
-        "mean_receiver_ms": 0.044
+        "total_sender_ms": 0.966,
+        "total_receiver_ms": 6.659,
+        "total_verify_ms": 3993.973,
+        "mean_sender_ms": 0.005,
+        "mean_receiver_ms": 0.037
       },
       "failures_by_reason": {
         "case_0_mismatch": 5
@@ -721,11 +790,11 @@
       },
       "compute": {
         "train_seconds": 0.0,
-        "total_sender_ms": 1.579,
-        "total_receiver_ms": 11.121,
-        "total_verify_ms": 5614.879,
-        "mean_sender_ms": 0.009,
-        "mean_receiver_ms": 0.062
+        "total_sender_ms": 1.275,
+        "total_receiver_ms": 7.353,
+        "total_verify_ms": 3893.171,
+        "mean_sender_ms": 0.007,
+        "mean_receiver_ms": 0.041
       },
       "failures_by_reason": {
         "case_0_mismatch": 2
@@ -796,11 +865,11 @@
       },
       "compute": {
         "train_seconds": 0.0,
-        "total_sender_ms": 1.082,
-        "total_receiver_ms": 7.77,
-        "total_verify_ms": 5085.954,
-        "mean_sender_ms": 0.006,
-        "mean_receiver_ms": 0.043
+        "total_sender_ms": 0.93,
+        "total_receiver_ms": 6.112,
+        "total_verify_ms": 3900.094,
+        "mean_sender_ms": 0.005,
+        "mean_receiver_ms": 0.034
       },
       "failures_by_reason": {
         "case_0_expected_exception": 6,
@@ -873,11 +942,11 @@
       },
       "compute": {
         "train_seconds": 0.0,
-        "total_sender_ms": 1.479,
-        "total_receiver_ms": 9.347,
-        "total_verify_ms": 4592.921,
-        "mean_sender_ms": 0.008,
-        "mean_receiver_ms": 0.052
+        "total_sender_ms": 1.079,
+        "total_receiver_ms": 7.239,
+        "total_verify_ms": 3769.099,
+        "mean_sender_ms": 0.006,
+        "mean_receiver_ms": 0.04
       },
       "failures_by_reason": {
         "case_0_mismatch": 5
@@ -948,11 +1017,11 @@
       },
       "compute": {
         "train_seconds": 0.0,
-        "total_sender_ms": 1.153,
-        "total_receiver_ms": 8.46,
-        "total_verify_ms": 4309.449,
+        "total_sender_ms": 1.043,
+        "total_receiver_ms": 7.162,
+        "total_verify_ms": 3775.069,
         "mean_sender_ms": 0.006,
-        "mean_receiver_ms": 0.047
+        "mean_receiver_ms": 0.04
       },
       "failures_by_reason": {
         "case_0_mismatch": 5
@@ -1023,26 +1092,29 @@
       },
       "compute": {
         "train_seconds": 0.0,
-        "total_sender_ms": 0.788,
-        "total_receiver_ms": 4.244,
-        "total_verify_ms": 2303.821,
+        "total_sender_ms": 0.708,
+        "total_receiver_ms": 3.452,
+        "total_verify_ms": 1982.831,
         "mean_sender_ms": 0.004,
-        "mean_receiver_ms": 0.024
+        "mean_receiver_ms": 0.019
       },
       "failures_by_reason": {
         "case_0_mismatch": 2,
         "refusal_or_empty_patch": 84
       }
     },
-    "typed_record_10b_shuffled": {
-      "arm": "typed_record_10b_shuffled",
-      "notes": "Causal shuffle matched on identical receiver context AND message shape",
+    "typed_record_10b_shuffled_index": {
+      "arm": "typed_record_10b_shuffled_index",
+      "notes": "Matched context+shape index derangement (includes same-payload collisions across parameterized instances)",
       "shuffle_matched_context_shape_seed": 42,
       "shuffle_audit": {
+        "require_payload_change": 0,
         "strata_total": 24,
         "strata_shuffled_ge2": 12,
         "items_shuffled": 168,
         "items_singleton_unshuffled": 12,
+        "items_payload_changed": 111,
+        "items_payload_unchanged_in_shuffled": 57,
         "context_mismatches": 0,
         "shape_mismatches": 0
       },
@@ -1106,11 +1178,11 @@
       },
       "compute": {
         "train_seconds": 0.0,
-        "total_sender_ms": 1.026,
-        "total_receiver_ms": 7.358,
-        "total_verify_ms": 4374.325,
-        "mean_sender_ms": 0.006,
-        "mean_receiver_ms": 0.041
+        "total_sender_ms": 0.929,
+        "total_receiver_ms": 6.059,
+        "total_verify_ms": 3725.795,
+        "mean_sender_ms": 0.005,
+        "mean_receiver_ms": 0.034
       },
       "failures_by_reason": {
         "case_0_expected_exception": 12,
@@ -1120,6 +1192,96 @@
         "case_0_unexpected_exception": 6,
         "case_1_expected_exception": 4,
         "case_2_expected_exception": 1
+      }
+    },
+    "typed_record_10b_shuffled_payload": {
+      "arm": "typed_record_10b_shuffled_payload",
+      "notes": "Matched context+shape PAYLOAD-CHANGED shuffle (src_wire_bytes != dst_wire_bytes on all 168 non-singletons)",
+      "shuffle_matched_context_shape_seed": 42,
+      "shuffle_audit": {
+        "require_payload_change": 1,
+        "strata_total": 24,
+        "strata_shuffled_ge2": 12,
+        "items_shuffled": 168,
+        "items_singleton_unshuffled": 12,
+        "items_payload_changed": 168,
+        "items_payload_unchanged_in_shuffled": 0,
+        "context_mismatches": 0,
+        "shape_mismatches": 0
+      },
+      "overall": {
+        "passed": 14,
+        "total": 180,
+        "pass_rate": 0.0778
+      },
+      "by_split": {
+        "dev": {
+          "passed": 6,
+          "total": 77,
+          "pass_rate": 0.0779
+        },
+        "compositional_holdout": {
+          "passed": 0,
+          "total": 13,
+          "pass_rate": 0.0
+        },
+        "family_holdout": {
+          "passed": 8,
+          "total": 90,
+          "pass_rate": 0.0889
+        }
+      },
+      "by_mode": {
+        "b_unaided_solvable": {
+          "passed": 12,
+          "total": 12,
+          "pass_rate": 1.0
+        },
+        "trace_disambiguated": {
+          "passed": 2,
+          "total": 168,
+          "pass_rate": 0.0119
+        }
+      },
+      "by_split_trace_disambiguated": {
+        "dev": {
+          "passed": 0,
+          "total": 71,
+          "pass_rate": 0.0
+        },
+        "compositional_holdout": {
+          "passed": 0,
+          "total": 13,
+          "pass_rate": 0.0
+        },
+        "family_holdout": {
+          "passed": 2,
+          "total": 84,
+          "pass_rate": 0.0238
+        }
+      },
+      "wire_bits": {
+        "mean_payload_bits": 10.0,
+        "mean_framing_bits": 0.0,
+        "mean_padding_bits": 6.0,
+        "mean_total_wire_bits": 16.0,
+        "max_total_wire_bits": 16
+      },
+      "compute": {
+        "train_seconds": 0.0,
+        "total_sender_ms": 0.914,
+        "total_receiver_ms": 6.223,
+        "total_verify_ms": 3811.145,
+        "mean_sender_ms": 0.005,
+        "mean_receiver_ms": 0.035
+      },
+      "failures_by_reason": {
+        "case_0_expected_exception": 19,
+        "case_0_mismatch": 114,
+        "case_1_unexpected_exception": 6,
+        "case_1_mismatch": 15,
+        "case_0_unexpected_exception": 8,
+        "case_1_expected_exception": 4
       }
     }
   },

@@ -22,6 +22,7 @@ Validates every pre-training requirement:
 """
 from __future__ import annotations
 
+import json
 import sys
 import unittest
 from pathlib import Path
@@ -29,6 +30,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
+import audit_shuffle as AS  # noqa: E402
 import dynamic_episode as DE  # noqa: E402
 import eval_harness as H  # noqa: E402
 import generate_benchmark as GB  # noqa: E402
@@ -352,14 +354,23 @@ class TestScaledBenchmarkAndEvalHarness(unittest.TestCase):
         mem_ho = report["paired_bootstrap_vs_reference"]["dev_memorizer_5x16_control"]["family_holdout"]
         self.assertEqual(mem_ho["verdict"], "CANDIDATE_WORSE_THAN_REFERENCE")
 
-        # 5. Matched context-and-shape shuffle control collapses causally on trace_disambiguated items
-        #    while preserving 0 context mismatches and 0 shape mismatches!
-        self.assertLess(by_name["typed_record_10b_shuffled"]["trace_disambig_pass_rate"], 0.50)
-        shuf_audit = report["arms"]["typed_record_10b_shuffled"]["shuffle_audit"]
-        self.assertEqual(shuf_audit["context_mismatches"], 0)
-        self.assertEqual(shuf_audit["shape_mismatches"], 0)
-        self.assertEqual(shuf_audit["items_shuffled"], 168)
-        self.assertEqual(shuf_audit["items_singleton_unshuffled"], 12)
+        # 5. Matched context-and-shape shuffle controls:
+        #    (a) index derangement collapses causally while reporting same-payload collisions;
+        #    (b) payload-changed shuffle enforces src_wire_bytes != dst_wire_bytes on all 168 non-singletons!
+        self.assertLess(by_name["typed_record_10b_shuffled_index"]["trace_disambig_pass_rate"], 0.50)
+        shuf_idx_audit = report["arms"]["typed_record_10b_shuffled_index"]["shuffle_audit"]
+        self.assertEqual(shuf_idx_audit["context_mismatches"], 0)
+        self.assertEqual(shuf_idx_audit["shape_mismatches"], 0)
+        self.assertEqual(shuf_idx_audit["items_shuffled"], 168)
+        self.assertEqual(shuf_idx_audit["items_singleton_unshuffled"], 12)
+
+        self.assertLess(by_name["typed_record_10b_shuffled_payload"]["trace_disambig_pass_rate"], 0.05)
+        shuf_pay_audit = report["arms"]["typed_record_10b_shuffled_payload"]["shuffle_audit"]
+        self.assertEqual(shuf_pay_audit["context_mismatches"], 0)
+        self.assertEqual(shuf_pay_audit["shape_mismatches"], 0)
+        self.assertEqual(shuf_pay_audit["items_payload_changed"], 168)
+        self.assertEqual(shuf_pay_audit["items_payload_unchanged_in_shuffled"], 0)
+        self.assertEqual(shuf_pay_audit["items_singleton_unshuffled"], 12)
 
         # 6. Error / refusal handling stays inside the denominator
         def broken_sender(_sv: dict) -> W.WirePacket:
@@ -418,6 +429,35 @@ class TestScaledBenchmarkAndEvalHarness(unittest.TestCase):
         self.assertEqual(dud_res["dynamic_reassignment"]["dud_fraction"], 0.5)
         self.assertLess(dud_res["comparison"]["net_wire_bits_saved_by_dynamic"], 0)
         self.assertFalse(dud_res["comparison"]["evolving_language_paid_off_wire"])
+
+    def test_shuffle_forensic_audit_and_frozen_gpu_run1_spec(self) -> None:
+        arms_by_name = {a.name: a for a in H.build_cpu_reference_arms(self.scaled_tasks)}
+        raw_audit = AS.audit_arm_shuffle(self.scaled_tasks, arms_by_name["typed_record_10b"], seed=42, require_payload_change=False)
+        self.assertEqual(raw_audit["total_passed"], 67)
+        self.assertEqual(raw_audit["singleton_strata_summary"], {"total": 12, "passed": 12, "failed": 0})
+        ns = raw_audit["non_singleton_shuffled_summary"]
+        self.assertEqual(ns["total"], 168)
+        self.assertEqual(ns["decoded_facts_unchanged"], 57)
+        self.assertEqual(ns["unchanged_facts_passed"], 54)
+        self.assertEqual(ns["decoded_facts_changed"], 111)
+        self.assertEqual(ns["changed_facts_still_fit_receiving_true_facts"], 0)
+        self.assertEqual(ns["changed_facts_receiver_picked_different_patch_passed"], 0)
+        self.assertEqual(ns["changed_facts_receiver_picked_canonical_passed"], 1)
+
+        # Verify frozen GPU Run 1 spec locks exact wire budgets, untouched holdout, and Exp 3 OFF
+        spec = json.loads((HERE / "gpu_run1_spec.json").read_text(encoding="utf-8"))
+        manifest = json.loads((HERE / "benchmark_manifest.json").read_text(encoding="utf-8"))
+        self.assertFalse(spec["gpu_reserved"])
+        self.assertFalse(spec["dynamic_reassignment_enabled"])
+        self.assertEqual(spec["benchmark"]["tasks_sha256"], manifest["tasks_sha256"])
+        spec_arms = {a["arm_id"]: a for a in spec["arms"]}
+        self.assertEqual(spec_arms["silence_0b"]["total_wire_bits"], 0)
+        self.assertEqual((spec_arms["learned_5x16_20b"]["payload_bits"], spec_arms["learned_5x16_20b"]["total_wire_bits"]), (20, 24))
+        self.assertEqual((spec_arms["learned_4x32_20b"]["payload_bits"], spec_arms["learned_4x32_20b"]["total_wire_bits"]), (20, 24))
+        self.assertEqual(spec_arms["typed_record_10b"]["total_wire_bits"], 16)
+        self.assertEqual(spec_arms["typed_fact_set_20b"]["max_total_wire_bits"], 24)
+        self.assertTrue(spec["mandatory_controls"]["matched_context_shape_payload_changed_shuffle"])
+        self.assertTrue(spec["mandatory_controls"]["report_singleton_strata_separately"])
 
 
 if __name__ == "__main__":
