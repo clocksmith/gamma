@@ -13,14 +13,19 @@ Exports and verifies a self-contained, Zero-Git, offline tarball for:
 
 ## Usage
 
-Build the tarball from local `gamma` and `ouroboros` checkouts:
+Build the **standalone Six-Bit release tarball** (released first; requires only Python + `numpy`/`scipy`, zero Three Objectives dependencies — see [`SIXBIT_OUTSIDE_READER.md`](SIXBIT_OUTSIDE_READER.md)):
 ```bash
-python3 export_bundle.py --gamma /path/to/gamma --ouroboros /path/to/ouroboros --output /tmp/bits-outside-bundle-v1.tar.gz
+python3 export_bundle.py --scope sixbit --gamma /path/to/gamma --ouroboros /path/to/ouroboros --output /tmp/sixbit-outside-bundle-v1.tar.gz
 ```
 
-Extract in any clean directory with no `.git` and run the verifier:
+Build the **full combined tarball** (Paper 1 *Three Objectives* + Paper 2 *Six-Bit*):
 ```bash
-tar -xzf /tmp/bits-outside-bundle-v1.tar.gz -C /tmp/clean-dir
-cd /tmp/clean-dir/bits-outside-bundle-v1
+python3 export_bundle.py --scope all --gamma /path/to/gamma --ouroboros /path/to/ouroboros --output /tmp/bits-outside-bundle-v1.tar.gz
+```
+
+Extract in any clean directory with no `.git` and run the verifier (auto-detects scope from `BUNDLE-MANIFEST.json`):
+```bash
+tar -xzf /tmp/sixbit-outside-bundle-v1.tar.gz -C /tmp/clean-dir
+cd /tmp/clean-dir/sixbit-outside-bundle-v1
 python3 -I verify_bundle.py [--tiktoken-python /path/to/python-with-tiktoken] [--deep]
 ```

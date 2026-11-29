@@ -55,3 +55,15 @@ Verdict: **22/22 PASS (`--deep`), 0 FAIL, 0 PART, 0 SKIP** (including the full 4
 ## Fail-Closed Negative Control
 
 - **Tamper test:** Corrupting one `git_blob_sha1` entry in `objective-holdout-v1/COMMIT-TREE-SHA256.json` in a throwaway copy caused `replay.py check --strict` to exit non-zero (`FAIL`).
+
+---
+
+## Standalone Six-Bit Release Audit (`--scope sixbit`, 2026-11-29 UTC)
+
+To release **Six-Bit** first while keeping **Three Objectives** on its own timeline (preserving its clearest finding: pair-only greedy beat unrestricted greedy on fresh repositories, while BPE still made smaller archives), `export_bundle.py --scope sixbit` produces a dedicated Six-Bit-only outside-reader tarball with zero Paper 1 files and zero `tiktoken`/`tokenizers`/`zstd`/`Node.js` dependencies (see [`SIXBIT_OUTSIDE_READER.md`](SIXBIT_OUTSIDE_READER.md)):
+
+- **Tarball:** `sixbit-outside-bundle-v1.tar.gz`
+- **Compressed size:** `8,789,962` bytes (`8.38 MiB`) — `5,972` files (`40,981,479` bytes raw), all hashed in `SHA256SUMS-BUNDLE`
+- **Tarball SHA-256:** `f0be9c0df3c68c41dfcfc698d3d911188a8c3a9144b2c88743f4ae223f6ac87a`
+- **Sandboxed cold replay (`sandbox-exec`, network denied, host repo paths denied, Python `-I`):** **`12/12 PASS, 0 FAIL`** (`475.5 s`: `A01`, `A02`, `A04`, `C01..C08`, `D01`; identical pinned `boundary-PY-3.json.gz` and hardened `check_certificate.py` already deep-verified over all `4,141` nodes in `C02` above).
+

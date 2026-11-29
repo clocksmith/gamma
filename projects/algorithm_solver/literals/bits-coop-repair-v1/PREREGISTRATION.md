@@ -41,15 +41,19 @@ the convention.
      - Matched-payload-bit arity test (`20` payload bits, `1,048,576` messages, `24` padded wire
        bits): **exact fixed length** `5 x 16-way` vs `4 x 32-way`.
 4. **Controls & Baselines at Matched Wire and Compute Budgets:**
-   - **B-unaided baseline:** B chooses from prerequisites alone (verifies the split mixes
-     `b_unaided_solvable` and `trace_disambiguated` items).
+   - **Silence / B-unaided baseline (`wire_codec.encode_silence`):** true `0`-bit empty wire packet;
+     B chooses from prerequisites alone (verifies the split mixes `b_unaided_solvable` and
+     `trace_disambiguated` items).
    - **Typed fact summary (`wire_codec.encode_typed_facts`):** canonical deduplication +
      deterministic sorting prevents ordering side-channels; paired with a **deterministic complete
      10-bit typed record** (`encode_fixed_typed_record`, zero omission channel) to isolate pure
      schema meaning from omission signaling.
    - **Ordinary concise UTF-8 text (`encode_concise_text`):** 1-byte length header + UTF-8 bytes.
-   - **Within-family message shuffle (`shuffle_within_family_seed`):** causal control proving B
-     actually uses A's message on `trace_disambiguated` items.
+   - **Context-and-shape-matched message shuffle (`verifier.shuffle_packets_matched_context_shape`):**
+     shuffles messages strictly among cases sharing **identical receiver context** (`family`,
+     `prerequisites`, canonical candidate code pool) **and identical message shape** (`channel_kind`,
+     byte length, total wire bits) with guaranteed derangement on strata `>= 2` and `0` mismatches,
+     proving message content causally drives B's repair choice.
 5. **Evaluation Hygiene:**
    - Separate timings recorded for sender decode, receiver processing, training, and executable
      verification.
@@ -58,10 +62,12 @@ the convention.
      verification kept in the denominator**.
    - Predeclared equivalence margin before interpreting any tie: `|delta_pass_rate| <= 0.03` (3 pp)
      at matched wire bits and matched total compute.
-6. **Gated Follow-On Stages (Not Started):**
-   - **Dynamic slot reassignment (Exp 3, gated behind a useful fixed learned channel):** fork one
-     trained pair from the same checkpoint, require explicit `<DEF>` (`6` bits) + `ACK(epoch_mod_16)`
-     (`6` bits) + activation boundary, deduct all definition, ACK, dud-definition, and compute
+6. **Gated Follow-On Stages (CPU Harness Ready; Training Not Started):**
+   - **Dynamic slot reassignment (Exp 3, [`dynamic_episode.py`](dynamic_episode.py), gated behind a
+     fixed learned channel beating the typed summary on unfamiliar families):** fork one trained pair
+     from the same checkpoint into a fixed-meaning branch and a dynamic-reassignment branch, require
+     explicit `<DEF>` (`42` info / `48` wire bits) + `ACK(epoch_mod_16)` (`6` info / `8` wire bits) +
+     fail-closed activation boundary, and deduct all definition, ACK, dud-definition, and compute
      costs (`dynamic_reassignment_breakeven` verifies break-even shifts from `3` active reuses at
      `0%` duds to `4` at `25%` duds and `6` at `50%` duds).
    - **Shared 6-bit wire 75/25 (`64/0`, `48/16`, `32/32`, gated):** tie public wire IDs to frozen

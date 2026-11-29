@@ -399,12 +399,89 @@ def compute_chromatic_number(tasks: list[RepairTask]) -> dict[str, Any]:
     }
 
 
+def receiver_context_key(task: RepairTask) -> tuple[Any, ...]:
+    """Canonical receiver context y invariant to per-instance P0..P3 label permutation."""
+    return (task.family, task.prerequisites, tuple(sorted(c.code for c in task.candidates)))
+
+
+def message_shape_key(pkt: WirePacket | None) -> tuple[Any, ...]:
+    """Exact wire message shape (channel kind, byte length, total wire bits, payload/framing bits)."""
+    if pkt is None:
+        return ("NONE", 0, 0, 0, 0)
+    return (pkt.channel_kind, len(pkt.wire_bytes), pkt.total_wire_bits, pkt.payload_bits, pkt.framing_bits)
+
+
+def shuffle_packets_matched_context_shape(
+    tasks: list[RepairTask],
+    packets: list[WirePacket | None],
+    seed: int,
+) -> tuple[list[WirePacket | None], list[int], dict[str, int]]:
+    """Shuffle messages strictly among cases with IDENTICAL receiver context AND IDENTICAL message shape.
+
+    Returns `(shuffled_packets, source_indices, audit_stats)`. Enforces a derangement inside every
+    stratum with >= 2 items so content dependence is tested cleanly without confounding prerequisites,
+    candidate pools, or variable wire packet lengths.
+    """
+    rng = random.Random(seed)
+    strata: dict[tuple[Any, ...], list[int]] = {}
+    for idx, (t, pkt) in enumerate(zip(tasks, packets)):
+        key = (receiver_context_key(t), message_shape_key(pkt))
+        strata.setdefault(key, []).append(idx)
+
+    src_indices = list(range(len(tasks)))
+    strata_ge2 = 0
+    items_shuffled = 0
+    items_singleton = 0
+    for idxs in strata.values():
+        if len(idxs) < 2:
+            items_singleton += len(idxs)
+            continue
+        strata_ge2 += 1
+        items_shuffled += len(idxs)
+        perm = list(idxs)
+        # Guaranteed derangement (rotation fallback if random shuffle leaves fixed point)
+        deranged = False
+        for _ in range(16):
+            rng.shuffle(perm)
+            if all(a != b for a, b in zip(idxs, perm)):
+                deranged = True
+                break
+        if not deranged:
+            shift = rng.randrange(1, len(idxs))
+            perm = idxs[shift:] + idxs[:shift]
+        for dst, src in zip(idxs, perm):
+            src_indices[dst] = src
+
+    shuffled = [packets[src] for src in src_indices]
+    # Fail-closed verification that every swap preserved exact receiver context & message shape
+    ctx_mismatch = 0
+    shape_mismatch = 0
+    for dst, src in enumerate(src_indices):
+        if receiver_context_key(tasks[dst]) != receiver_context_key(tasks[src]):
+            ctx_mismatch += 1
+        if message_shape_key(packets[dst]) != message_shape_key(packets[src]):
+            shape_mismatch += 1
+    if ctx_mismatch or shape_mismatch:
+        raise AssertionError(f"Matched shuffle invariant violated: ctx={ctx_mismatch}, shape={shape_mismatch}")
+
+    stats = {
+        "strata_total": len(strata),
+        "strata_shuffled_ge2": strata_ge2,
+        "items_shuffled": items_shuffled,
+        "items_singleton_unshuffled": items_singleton,
+        "context_mismatches": ctx_mismatch,
+        "shape_mismatches": shape_mismatch,
+    }
+    return shuffled, src_indices, stats
+
+
 def evaluate_protocol(
     tasks: list[RepairTask],
     sender_fn: Callable[[dict[str, Any]], WirePacket],
     receiver_fn: Callable[[dict[str, Any]], str | None],
     *,
     shuffle_within_family_seed: int | None = None,
+    shuffle_matched_context_shape_seed: int | None = None,
 ) -> dict[str, Any]:
     """Run isolated A -> wire -> B -> executable verifier across `tasks`, measuring sender,
     receiver, and verification times separately and keeping every failure/refusal in denominator."""
@@ -417,23 +494,15 @@ def evaluate_protocol(
         sender_ms_list.append((time.perf_counter() - t0) * 1000.0)
         packets.append(pkt)
 
-    if shuffle_within_family_seed is not None:
-        rng = random.Random(shuffle_within_family_seed)
-        by_fam: dict[str, list[int]] = {}
-        for idx, t in enumerate(tasks):
-            by_fam.setdefault(t.family, []).append(idx)
-        shuffled = list(packets)
-        for idxs in by_fam.values():
-            if len(idxs) > 1:
-                perm = list(idxs)
-                # Ensure derangement when possible so shuffle actually permutes messages
-                for _ in range(10):
-                    rng.shuffle(perm)
-                    if any(a != b for a, b in zip(idxs, perm)):
-                        break
-                for dst, src in zip(idxs, perm):
-                    shuffled[dst] = packets[src]
-        packets = shuffled
+    eff_shuffle_seed = (
+        shuffle_matched_context_shape_seed
+        if shuffle_matched_context_shape_seed is not None
+        else shuffle_within_family_seed
+    )
+    shuffle_stats: dict[str, int] | None = None
+    if eff_shuffle_seed is not None:
+        shuf_pkts, _, shuffle_stats = shuffle_packets_matched_context_shape(tasks, packets, eff_shuffle_seed)
+        packets = [p for p in shuf_pkts if p is not None]
 
     rows: list[dict[str, Any]] = []
     for t, pkt, s_ms in zip(tasks, packets, sender_ms_list):
@@ -484,5 +553,6 @@ def evaluate_protocol(
         "total_sender_ms": round(sum(r["sender_ms"] for r in rows), 3),
         "total_receiver_ms": round(sum(r["receiver_ms"] for r in rows), 3),
         "total_verify_ms": round(sum(r["verify_ms"] for r in rows), 3),
+        "shuffle_audit": shuffle_stats,
         "rows": rows,
     }

@@ -304,6 +304,124 @@ def decode_fixed_typed_record(wire_bytes: bytes) -> dict[str, str]:
     }
 
 
+def encode_silence() -> WirePacket:
+    """True 0-bit silence baseline (zero payload, zero framing, zero padding, zero wire bytes)."""
+    return WirePacket(
+        channel_kind="silence",
+        wire_bytes=b"",
+        payload_bits=0,
+        framing_bits=0,
+        padding_bits=0,
+        total_wire_bits=0,
+        meta={},
+    )
+
+
+def decode_silence(wire_bytes: bytes) -> None:
+    if wire_bytes:
+        raise ValueError(f"silence packet must be 0 bytes, got {len(wire_bytes)}")
+    return None
+
+
+def encode_slot_def(
+    *,
+    epoch: int,
+    slot_id: int,
+    target_code_10b: int,
+    def_payload_bits: int = 42,
+) -> WirePacket:
+    """Explicit Exp 3 `<DEF>` control message teaching receiver B a new slot meaning.
+
+    Bit layout (default 42 bits = 6-bit `<DEF>` tag + 4-bit epoch_mod_16 + 4-bit slot_id +
+    10-bit canonical meaning code + 18-bit descriptor/CRC extension):
+      - `def_payload_bits` exact control bits (6 framing/tag + (def_payload_bits - 6) body)
+      - Padded cleanly to whole bytes (42 bits -> 6 bytes = 48 wire bits, 6 padding bits).
+    """
+    if def_payload_bits < 24:
+        raise ValueError(f"def_payload_bits must be >= 24, got {def_payload_bits}")
+    if not (0 <= slot_id < 16):
+        raise ValueError(f"slot_id must be in [0, 15], got {slot_id}")
+    if not (0 <= target_code_10b < 1024):
+        raise ValueError(f"target_code_10b must be in [0, 1023], got {target_code_10b}")
+    ep4 = int(epoch) & 0xF
+    tag6 = 0b111110  # Reserved 6-bit <DEF> escape tag
+    ext_bits = def_payload_bits - 24
+    # Simple deterministic 18-bit integrity tag over (ep4, slot_id, target_code_10b)
+    ext_val = ((ep4 * 131 + slot_id * 17 + target_code_10b * 37 + 5) & ((1 << ext_bits) - 1)) if ext_bits else 0
+    acc = (tag6 << 18) | (ep4 << 14) | (slot_id << 10) | target_code_10b
+    acc = (acc << ext_bits) | ext_val
+    nbytes = (def_payload_bits + 7) // 8
+    total_wire_bits = nbytes * 8
+    padding_bits = total_wire_bits - def_payload_bits
+    wire_bytes = (acc << padding_bits).to_bytes(nbytes, byteorder="big")
+    return WirePacket(
+        channel_kind="dynamic_def",
+        wire_bytes=wire_bytes,
+        payload_bits=def_payload_bits - 6,
+        framing_bits=6,
+        padding_bits=padding_bits,
+        total_wire_bits=total_wire_bits,
+        meta={
+            "epoch_mod_16": ep4,
+            "slot_id": slot_id,
+            "target_code_10b": target_code_10b,
+            "def_info_bits": def_payload_bits,
+        },
+    )
+
+
+def decode_slot_def(wire_bytes: bytes, *, def_payload_bits: int = 42) -> dict[str, int]:
+    nbytes = (def_payload_bits + 7) // 8
+    if len(wire_bytes) != nbytes:
+        raise ValueError(f"expected {nbytes} bytes for <DEF>, got {len(wire_bytes)}")
+    padding_bits = nbytes * 8 - def_payload_bits
+    raw = int.from_bytes(wire_bytes, byteorder="big")
+    if padding_bits > 0 and (raw & ((1 << padding_bits) - 1)) != 0:
+        raise ValueError("non-zero padding bits in <DEF> packet")
+    acc = raw >> padding_bits
+    ext_bits = def_payload_bits - 24
+    ext_val = acc & ((1 << ext_bits) - 1) if ext_bits else 0
+    head = acc >> ext_bits
+    target_code_10b = head & 0x3FF
+    slot_id = (head >> 10) & 0xF
+    ep4 = (head >> 14) & 0xF
+    tag6 = (head >> 18) & 0x3F
+    if tag6 != 0b111110:
+        raise ValueError(f"invalid <DEF> tag: {bin(tag6)}")
+    want_ext = ((ep4 * 131 + slot_id * 17 + target_code_10b * 37 + 5) & ((1 << ext_bits) - 1)) if ext_bits else 0
+    if ext_val != want_ext:
+        raise ValueError("corrupted <DEF> extension checksum")
+    return {"epoch_mod_16": ep4, "slot_id": slot_id, "target_code_10b": target_code_10b}
+
+
+def encode_slot_ack(epoch: int) -> WirePacket:
+    """Explicit 6-bit Exp 3 `ACK(epoch_mod_16)` packet (2-bit ACK tag + 4-bit epoch_mod_16)."""
+    ep4 = int(epoch) & 0xF
+    acc = (0b10 << 4) | ep4
+    wire_bytes = (acc << 2).to_bytes(1, byteorder="big")
+    return WirePacket(
+        channel_kind="dynamic_ack",
+        wire_bytes=wire_bytes,
+        payload_bits=4,
+        framing_bits=2,
+        padding_bits=2,
+        total_wire_bits=8,
+        meta={"epoch_mod_16": ep4, "ack_info_bits": 6},
+    )
+
+
+def decode_slot_ack(wire_bytes: bytes) -> dict[str, int]:
+    if len(wire_bytes) != 1:
+        raise ValueError(f"expected 1 byte for ACK, got {len(wire_bytes)}")
+    raw = wire_bytes[0]
+    if (raw & 0x3) != 0:
+        raise ValueError("non-zero padding bits in ACK packet")
+    acc = raw >> 2
+    if (acc >> 4) != 0b10:
+        raise ValueError(f"invalid ACK tag: {bin(acc >> 4)}")
+    return {"epoch_mod_16": acc & 0xF}
+
+
 def encode_concise_text(text: str, *, max_bytes: int | None = None) -> WirePacket:
     """UTF-8 concise text baseline with explicit 1-byte length framing."""
     raw = text.encode("utf-8")

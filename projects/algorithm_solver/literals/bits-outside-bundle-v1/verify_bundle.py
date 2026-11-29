@@ -86,9 +86,17 @@ def run_cmd(cmd: list[str], cwd: Path, env: dict[str, str], allow_rc: tuple[int,
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--tiktoken-python", default=os.environ.get("TIKTOKEN_PYTHON"), help="Optional Python executable with tiktoken==0.14.0")
+    parser.add_argument("--scope", choices=("auto", "all", "sixbit"), default="auto", help="Verification scope (default: auto-detect from BUNDLE-MANIFEST.json)")
     parser.add_argument("--deep", action="store_true", help="Also run deep 4,141-node PY-3 verification (~18 min)")
     parser.add_argument("--report", type=Path, default=None, help="Optional JSON receipt output path")
     args = parser.parse_args()
+
+    manifest_path = ROOT / "BUNDLE-MANIFEST.json"
+    detected_scope = "all"
+    if manifest_path.is_file():
+        detected_scope = str(json.loads(manifest_path.read_text(encoding="utf-8")).get("scope", "all"))
+    active_scope = detected_scope if args.scope == "auto" else args.scope
+    include_paper1 = active_scope == "all"
 
     py = sys.executable
     steps: list[dict[str, Any]] = []
@@ -122,7 +130,8 @@ def main() -> int:
 
         step("A01_zero_git_metadata", "Isolation", check_zero_git)
         step("A02_bundle_sha256_pre", "Isolation", lambda: f"{verify_sha256_file(ROOT / 'SHA256SUMS-BUNDLE')} bundle files match SHA256SUMS-BUNDLE")
-        step("A03_frozen_oh_sha256_pre", "Paper1", lambda: f"{verify_sha256_file(LIT / 'objective-holdout-v1' / 'SHA256SUMS-FROZEN')}/34 frozen files match")
+        if include_paper1:
+            step("A03_frozen_oh_sha256_pre", "Paper1", lambda: f"{verify_sha256_file(LIT / 'objective-holdout-v1' / 'SHA256SUMS-FROZEN')}/34 frozen files match")
 
         def check_all_paper2_checksums() -> str:
             folders = (
@@ -159,95 +168,96 @@ def main() -> int:
                 raise RuntimeError(f"Expected ALL PASSED with 0 PART/FAIL (bad={bad_lines}):\n{out[-600:]}")
             return "11/11 ALL PASSED (--strict, 0 PART, T=fails B=holds C=holds R=holds X=holds Z=fails)"
 
-        step("B01_objective_holdout_strict", "Paper1", check_oh_strict)
+        if include_paper1:
+            step("B01_objective_holdout_strict", "Paper1", check_oh_strict)
 
-        def check_a1a_strict() -> str:
-            cmd = [py, "-I", "replay.py", "check", "--strict"]
-            if args.tiktoken_python:
-                cmd.extend(["--tiktoken-python", args.tiktoken_python])
-            out = run_cmd(cmd, LIT / "a1a-fixed-budget-v1", env)
-            if "statuses=['PASS']" not in out:
-                raise RuntimeError(f"a1a did not pass all 9/9 checks:\n{out[-600:]}")
-            return "9/9 PASS (--strict, HF tokenizers + live tiktoken==0.14.0 + zstd 1.5.7)"
+            def check_a1a_strict() -> str:
+                cmd = [py, "-I", "replay.py", "check", "--strict"]
+                if args.tiktoken_python:
+                    cmd.extend(["--tiktoken-python", args.tiktoken_python])
+                out = run_cmd(cmd, LIT / "a1a-fixed-budget-v1", env)
+                if "statuses=['PASS']" not in out:
+                    raise RuntimeError(f"a1a did not pass all 9/9 checks:\n{out[-600:]}")
+                return "9/9 PASS (--strict, HF tokenizers + live tiktoken==0.14.0 + zstd 1.5.7)"
 
-        step("B02_a1a_fixed_budget_strict", "Paper1", check_a1a_strict)
+            step("B02_a1a_fixed_budget_strict", "Paper1", check_a1a_strict)
 
-        def check_a2() -> str:
-            out = run_cmd([py, "-I", "replay.py", "check"], LIT / "a2-recursive-frames-v1", env)
-            if "ALL PASSED" not in out:
-                raise RuntimeError(out[-600:])
-            return "4/4 ALL PASSED (python3 -I)"
+            def check_a2() -> str:
+                out = run_cmd([py, "-I", "replay.py", "check"], LIT / "a2-recursive-frames-v1", env)
+                if "ALL PASSED" not in out:
+                    raise RuntimeError(out[-600:])
+                return "4/4 ALL PASSED (python3 -I)"
 
-        step("B03_a2_recursive_frames", "Paper1", check_a2)
+            step("B03_a2_recursive_frames", "Paper1", check_a2)
 
-        def check_b3_transfer() -> str:
-            out = run_cmd([py, "-I", "replay.py", "check"], LIT / "b3-dict64-transfer-v1", env)
-            return "PASS (python3 -I, matched80 pin verified from exported 59ff0441 manifest)"
+            def check_b3_transfer() -> str:
+                out = run_cmd([py, "-I", "replay.py", "check"], LIT / "b3-dict64-transfer-v1", env)
+                return "PASS (python3 -I, matched80 pin verified from exported 59ff0441 manifest)"
 
-        step("B04_b3_dict64_transfer", "Paper1", check_b3_transfer)
+            step("B04_b3_dict64_transfer", "Paper1", check_b3_transfer)
 
-        def check_b3_copysort() -> str:
-            out = run_cmd(["node", "check.mjs"], LIT / "b3-copy-sort-audit-v1", env, allow_rc=(1,))
-            data = json.loads(out)
-            if data["cases"] != 16 or len(data["failures"]) != 3:
-                raise RuntimeError(f"Unexpected copy-sort counts: {data['cases']} / {len(data['failures'])}")
-            forms = sorted((f["form"], f["input"]) for f in data["failures"])
-            if forms != [("slice", "getter"), ("slice", "species"), ("spread", "getter")]:
-                raise RuntimeError(f"Unexpected copy-sort failures: {forms}")
-            return "16 cases: 13 pass, exact 3 documented same-realm failures on 6bd15a99a6f8"
+            def check_b3_copysort() -> str:
+                out = run_cmd(["node", "check.mjs"], LIT / "b3-copy-sort-audit-v1", env, allow_rc=(1,))
+                data = json.loads(out)
+                if data["cases"] != 16 or len(data["failures"]) != 3:
+                    raise RuntimeError(f"Unexpected copy-sort counts: {data['cases']} / {len(data['failures'])}")
+                forms = sorted((f["form"], f["input"]) for f in data["failures"])
+                if forms != [("slice", "getter"), ("slice", "species"), ("spread", "getter")]:
+                    raise RuntimeError(f"Unexpected copy-sort failures: {forms}")
+                return "16 cases: 13 pass, exact 3 documented same-realm failures on 6bd15a99a6f8"
 
-        step("B05_b3_copysort_audit", "Paper1", check_b3_copysort)
+            step("B05_b3_copysort_audit", "Paper1", check_b3_copysort)
 
-        def check_a1b() -> str:
-            out = run_cmd([py, "-I", "replay.py", "check"], LIT / "a1b-horizon-sizing-v1", env)
-            if "ALL PASSED" not in out and "PASS" not in out:
-                raise RuntimeError(out[-600:])
-            return "5/5 ALL PASSED (python3 -I, gamma_core 7e9d8abff verified from exported manifest)"
+            def check_a1b() -> str:
+                out = run_cmd([py, "-I", "replay.py", "check"], LIT / "a1b-horizon-sizing-v1", env)
+                if "ALL PASSED" not in out and "PASS" not in out:
+                    raise RuntimeError(out[-600:])
+                return "5/5 ALL PASSED (python3 -I, gamma_core 7e9d8abff verified from exported manifest)"
 
-        step("B06_a1b_horizon_sizing", "Paper1", check_a1b)
+            step("B06_a1b_horizon_sizing", "Paper1", check_a1b)
 
-        def check_prop1() -> str:
-            V = {"a", "b", "c", "d", "x1", "x2", "y1", "y2", "u1", "u2", "x1ab", "x2ab", "cdy1", "cdy2", "u1a", "u2a", "bc"}
-            docs = ["x1abcd", "x2abcd", "abcdy1", "abcdy2", "u1abcd", "u2abcd"]
-            def min_tok(text: str, vocab: set[str]) -> int:
-                dp = [10**9] * (len(text) + 1)
-                dp[0] = 0
-                for i in range(1, len(text) + 1):
-                    for tok in vocab:
-                        L = len(tok)
-                        if L <= i and text[i - L : i] == tok and dp[i - L] + 1 < dp[i]:
-                            dp[i] = dp[i - L] + 1
-                return dp[-1]
-            tot = lambda v: sum(min_tok(d, v) for d in docs)
-            base = tot(V)
-            sw = min_tok("abcd", V)
-            norm_w = (base - tot(V | {"abcd"})) / (sw - 1)
-            cands = {d[i:j] for d in docs for i in range(len(d)) for j in range(i + 2, len(d) + 1) if d[i:j] not in V}
-            best_pair = max(base - tot(V | {c}) for c in cands if min_tok(c, V) == 2)
-            assert base == 18 and sw == 3 and norm_w == 3.0 and best_pair == 2
-            return f"T(D|V)={base}, s_V(abcd)={sw}, norm(abcd)={norm_w} > max_pair={best_pair}"
+            def check_prop1() -> str:
+                V = {"a", "b", "c", "d", "x1", "x2", "y1", "y2", "u1", "u2", "x1ab", "x2ab", "cdy1", "cdy2", "u1a", "u2a", "bc"}
+                docs = ["x1abcd", "x2abcd", "abcdy1", "abcdy2", "u1abcd", "u2abcd"]
+                def min_tok(text: str, vocab: set[str]) -> int:
+                    dp = [10**9] * (len(text) + 1)
+                    dp[0] = 0
+                    for i in range(1, len(text) + 1):
+                        for tok in vocab:
+                            L = len(tok)
+                            if L <= i and text[i - L : i] == tok and dp[i - L] + 1 < dp[i]:
+                                dp[i] = dp[i - L] + 1
+                    return dp[-1]
+                tot = lambda v: sum(min_tok(d, v) for d in docs)
+                base = tot(V)
+                sw = min_tok("abcd", V)
+                norm_w = (base - tot(V | {"abcd"})) / (sw - 1)
+                cands = {d[i:j] for d in docs for i in range(len(d)) for j in range(i + 2, len(d) + 1) if d[i:j] not in V}
+                best_pair = max(base - tot(V | {c}) for c in cands if min_tok(c, V) == 2)
+                assert base == 18 and sw == 3 and norm_w == 3.0 and best_pair == 2
+                return f"T(D|V)={base}, s_V(abcd)={sw}, norm(abcd)={norm_w} > max_pair={best_pair}"
 
-        step("B07_prop1_straddle_witness", "Paper1", check_prop1)
+            step("B07_prop1_straddle_witness", "Paper1", check_prop1)
 
-        def check_paper1_generators_and_trace() -> str:
-            # Copy papers dir into tmp work dir so bundle stays 100% immutable!
-            work_papers = Path(td) / "papers"
-            shutil.copytree(ROOT / "ouroboros" / "docs" / "private" / "gamma" / "papers", work_papers)
-            p1 = work_papers / "bits-three-objectives"
-            orig_closeout = (p1 / "closeout.tex").read_text(encoding="utf-8")
-            orig_data = (p1 / "data.tex").read_text(encoding="utf-8")
-            run_cmd([py, "-I", "make_closeout.py", str(GAMMA)], p1, env)
-            run_cmd([py, "-I", "make_data.py", str(GAMMA)], p1, env)
-            if (p1 / "closeout.tex").read_text(encoding="utf-8") != orig_closeout:
-                raise RuntimeError("Regenerated closeout.tex differs from committed closeout.tex")
-            if (p1 / "data.tex").read_text(encoding="utf-8") != orig_data:
-                raise RuntimeError("Regenerated data.tex differs from committed data.tex")
-            tr_out = run_cmd([py, "-I", "trace_numbers.py", str(GAMMA)], p1, env).strip()
-            if "0 not found" not in tr_out:
-                raise RuntimeError(f"trace_numbers.py did not report 0 not found: {tr_out}")
-            return f"closeout.tex & data.tex byte-identical + {tr_out}"
+            def check_paper1_generators_and_trace() -> str:
+                # Copy papers dir into tmp work dir so bundle stays 100% immutable!
+                work_papers = Path(td) / "papers"
+                shutil.copytree(ROOT / "ouroboros" / "docs" / "private" / "gamma" / "papers", work_papers)
+                p1 = work_papers / "bits-three-objectives"
+                orig_closeout = (p1 / "closeout.tex").read_text(encoding="utf-8")
+                orig_data = (p1 / "data.tex").read_text(encoding="utf-8")
+                run_cmd([py, "-I", "make_closeout.py", str(GAMMA)], p1, env)
+                run_cmd([py, "-I", "make_data.py", str(GAMMA)], p1, env)
+                if (p1 / "closeout.tex").read_text(encoding="utf-8") != orig_closeout:
+                    raise RuntimeError("Regenerated closeout.tex differs from committed closeout.tex")
+                if (p1 / "data.tex").read_text(encoding="utf-8") != orig_data:
+                    raise RuntimeError("Regenerated data.tex differs from committed data.tex")
+                tr_out = run_cmd([py, "-I", "trace_numbers.py", str(GAMMA)], p1, env).strip()
+                if "0 not found" not in tr_out:
+                    raise RuntimeError(f"trace_numbers.py did not report 0 not found: {tr_out}")
+                return f"closeout.tex & data.tex byte-identical + {tr_out}"
 
-        step("B08_paper1_closeout_data_trace", "Paper1", check_paper1_generators_and_trace)
+            step("B08_paper1_closeout_data_trace", "Paper1", check_paper1_generators_and_trace)
 
         # Phase C: Paper 2 (Six-Bit)
         # Copy the small b1b6c5f16 cert tree (~3 MiB) to tmp scratch so frozen scripts that
@@ -350,10 +360,12 @@ def main() -> int:
 
         # Phase D: Post-Replay Immutability
         step("D01_bundle_sha256_post", "Immutability", lambda: f"{verify_sha256_file(ROOT / 'SHA256SUMS-BUNDLE')} bundle files unchanged post-replay")
-        step("D02_frozen_oh_sha256_post", "Immutability", lambda: f"{verify_sha256_file(LIT / 'objective-holdout-v1' / 'SHA256SUMS-FROZEN')}/34 frozen files unchanged post-replay")
+        if include_paper1:
+            step("D02_frozen_oh_sha256_post", "Immutability", lambda: f"{verify_sha256_file(LIT / 'objective-holdout-v1' / 'SHA256SUMS-FROZEN')}/34 frozen files unchanged post-replay")
 
     summary = {
         "schema": "bits-outside-bundle-verify-receipt-v1",
+        "scope": active_scope,
         "bundle_root": str(ROOT),
         "deep_mode": bool(args.deep),
         "total_steps": len(steps),

@@ -23,9 +23,13 @@ dynamic-reassignment break-even arithmetic before any model training begins.
   executable verifier, exact connected-component chromatic-number solver, and within-family
   shuffle control.
 - [`eval_harness.py`](eval_harness.py) — model-agnostic two-agent evaluation harness supporting
-  pluggable Model A / Model B adapters, exact wire-bit & compute accounting, blind CPU reference
-  arms (plus dev-only memorizer and shuffle negative controls), and family-level paired bootstrap
-  confidence intervals against the predeclared `3 pp` equivalence margin.
+  pluggable Model A / Model B adapters, exact wire-bit & compute accounting (including true `0`-bit
+  silence, `5x16` vs `4x32`, typed facts, fixed 10b record, concise text, dev-memorizer control,
+  and exact context+shape-matched shuffle), and family-level paired bootstrap confidence intervals
+  against the predeclared `3 pp` equivalence margin.
+- [`dynamic_episode.py`](dynamic_episode.py) — gated Exp 3 forked-pair dynamic-slot-reassignment
+  episode harness comparing fixed-meaning vs `<DEF>`/`ACK(epoch_mod_16)` dynamic reassignment from
+  the same starting checkpoint with fail-closed activation boundaries and full teaching/dud billing.
 - [`test_coop_repair_fixture.py`](test_coop_repair_fixture.py) — full CPU unit and end-to-end
   verification suite.
 

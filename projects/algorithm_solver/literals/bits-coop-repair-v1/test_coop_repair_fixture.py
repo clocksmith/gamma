@@ -29,6 +29,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
+import dynamic_episode as DE  # noqa: E402
 import eval_harness as H  # noqa: E402
 import generate_benchmark as GB  # noqa: E402
 import tasks as T  # noqa: E402
@@ -130,6 +131,30 @@ class TestWireSerializationAndArithmetic(unittest.TestCase):
         self.assertEqual(b0["min_integer_active_uses_for_net_win"], 3)
         self.assertEqual(b25["min_integer_active_uses_for_net_win"], 4)
         self.assertEqual(b50["min_integer_active_uses_for_net_win"], 6)
+
+    def test_silence_and_dynamic_def_ack_codecs(self) -> None:
+        sil = W.encode_silence()
+        self.assertEqual((sil.payload_bits, sil.framing_bits, sil.padding_bits, sil.total_wire_bits), (0, 0, 0, 0))
+        self.assertEqual(sil.wire_bytes, b"")
+        self.assertIsNone(W.decode_silence(sil.wire_bytes))
+        with self.assertRaises(ValueError):
+            W.decode_silence(b"\x00")
+
+        dp = W.encode_slot_def(epoch=19, slot_id=7, target_code_10b=613, def_payload_bits=42)
+        self.assertEqual(dp.payload_bits + dp.framing_bits, 42)
+        self.assertEqual(dp.total_wire_bits, 48)
+        self.assertEqual(W.decode_slot_def(dp.wire_bytes), {"epoch_mod_16": 3, "slot_id": 7, "target_code_10b": 613})
+        bad_dp = bytearray(dp.wire_bytes)
+        bad_dp[-1] ^= 0x01
+        with self.assertRaises(ValueError):
+            W.decode_slot_def(bytes(bad_dp))
+
+        ap = W.encode_slot_ack(19)
+        self.assertEqual(ap.payload_bits + ap.framing_bits, 6)
+        self.assertEqual(ap.total_wire_bits, 8)
+        self.assertEqual(W.decode_slot_ack(ap.wire_bytes), {"epoch_mod_16": 3})
+        with self.assertRaises(ValueError):
+            W.decode_slot_ack(bytes([ap.wire_bytes[0] | 0x01]))
 
 
 class TestIsolationExecutableVerifierAndChromaticBounds(unittest.TestCase):
@@ -301,9 +326,12 @@ class TestScaledBenchmarkAndEvalHarness(unittest.TestCase):
         report = H.run_benchmark_evaluation(self.scaled_tasks, arms, n_boot=400)
         by_name = {row["arm"]: row for row in report["summary_table"]}
 
-        # 1. B-unaided solves b_unaided_solvable ONLY (12/12) and fails 100% of trace_disambiguated (0/168)
-        self.assertEqual(report["arms"]["b_unaided"]["by_mode"]["b_unaided_solvable"], {"passed": 12, "total": 12, "pass_rate": 1.0})
-        self.assertEqual(report["arms"]["b_unaided"]["by_mode"]["trace_disambiguated"], {"passed": 0, "total": 168, "pass_rate": 0.0})
+        # 1. Silence / B-unaided solves b_unaided_solvable ONLY (12/12), fails 100% of trace_disambiguated (0/168),
+        #    and transmits TRUE 0.0 payload / 0.0 wire bits!
+        self.assertEqual(report["arms"]["b_unaided_silence"]["by_mode"]["b_unaided_solvable"], {"passed": 12, "total": 12, "pass_rate": 1.0})
+        self.assertEqual(report["arms"]["b_unaided_silence"]["by_mode"]["trace_disambiguated"], {"passed": 0, "total": 168, "pass_rate": 0.0})
+        self.assertEqual(by_name["b_unaided_silence"]["mean_payload_bits"], 0.0)
+        self.assertEqual(by_name["b_unaided_silence"]["mean_total_wire_bits"], 0.0)
 
         # 2. Blind deterministic 10-bit typed record (16 wire bits) generalizes across ALL 12 families!
         self.assertGreaterEqual(by_name["typed_record_10b"]["overall_pass_rate"], 0.95)
@@ -324,8 +352,14 @@ class TestScaledBenchmarkAndEvalHarness(unittest.TestCase):
         mem_ho = report["paired_bootstrap_vs_reference"]["dev_memorizer_5x16_control"]["family_holdout"]
         self.assertEqual(mem_ho["verdict"], "CANDIDATE_WORSE_THAN_REFERENCE")
 
-        # 5. Within-family shuffle control collapses causally on trace_disambiguated items!
+        # 5. Matched context-and-shape shuffle control collapses causally on trace_disambiguated items
+        #    while preserving 0 context mismatches and 0 shape mismatches!
         self.assertLess(by_name["typed_record_10b_shuffled"]["trace_disambig_pass_rate"], 0.50)
+        shuf_audit = report["arms"]["typed_record_10b_shuffled"]["shuffle_audit"]
+        self.assertEqual(shuf_audit["context_mismatches"], 0)
+        self.assertEqual(shuf_audit["shape_mismatches"], 0)
+        self.assertEqual(shuf_audit["items_shuffled"], 168)
+        self.assertEqual(shuf_audit["items_singleton_unshuffled"], 12)
 
         # 6. Error / refusal handling stays inside the denominator
         def broken_sender(_sv: dict) -> W.WirePacket:
@@ -335,6 +369,55 @@ class TestScaledBenchmarkAndEvalHarness(unittest.TestCase):
         bad_rep = H.run_benchmark_evaluation(self.scaled_tasks[:10], [bad_arm])
         self.assertEqual(bad_rep["arms"]["broken_sender_arm"]["overall"], {"passed": 0, "total": 10, "pass_rate": 0.0})
         self.assertEqual(bad_rep["arms"]["broken_sender_arm"]["failures_by_reason"]["sender_error"], 10)
+
+    def test_matched_shuffle_preserves_variable_message_shapes_and_contexts(self) -> None:
+        # Mix variable-length concise text packets across the same family to prove shuffle never mixes lengths!
+        fam_tasks = [t for t in self.scaled_tasks if t.family == "retry_backoff"]
+        pkts = [
+            W.encode_concise_text("ab" if i % 2 == 0 else "abcde")
+            for i in range(len(fam_tasks))
+        ]
+        shuf, src_idxs, stats = V.shuffle_packets_matched_context_shape(fam_tasks, pkts, seed=123)
+        self.assertEqual(stats["context_mismatches"], 0)
+        self.assertEqual(stats["shape_mismatches"], 0)
+        for dst, src in enumerate(src_idxs):
+            self.assertEqual(len(shuf[dst].wire_bytes), len(pkts[dst].wire_bytes))
+            self.assertEqual(V.receiver_context_key(fam_tasks[dst]), V.receiver_context_key(fam_tasks[src]))
+        # Every non-singleton stratum MUST be strictly deranged
+        self.assertGreaterEqual(stats["items_shuffled"], 12)
+
+    def test_exp3_forked_dynamic_reassignment_breakeven_and_activation_boundary(self) -> None:
+        # Use strictly held-out family tasks (`retry_backoff` bug 0 has 5 unseen tasks sharing one fault code)
+        holdout_stream = [t for t in self.scaled_tasks if t.task_id.startswith("holdout_retry_cap_")]
+        self.assertEqual(len(holdout_stream), 5)
+        ckpt = DE.make_blind_cpu_base_checkpoint(initial_slot_table={})
+
+        # 1. Activation boundary violation MUST fail closed
+        viol = DE.run_forked_dynamic_experiment(holdout_stream[:2], ckpt, simulate_unacked_violation_at=1)
+        self.assertEqual(viol["dynamic_reassignment"]["activation_violations"], 1)
+        self.assertLess(viol["dynamic_reassignment"]["pass_rate"], viol["fixed_meanings"]["pass_rate"])
+
+        # 2. Below break-even (3 tasks -> 1 full + 1 DEF/ACK (56 wire bits) + 2 slot refs saving 32 wire bits -> net -24!)
+        short_res = DE.run_forked_dynamic_experiment(holdout_stream[:3], ckpt, reassign_after_seen_count=1)
+        self.assertEqual(short_res["fixed_meanings"]["pass_rate"], 1.0)
+        self.assertEqual(short_res["dynamic_reassignment"]["pass_rate"], 1.0)
+        self.assertEqual(short_res["dynamic_reassignment"]["bits"]["total_teaching_wire_bits"], 56)
+        self.assertLess(short_res["comparison"]["net_wire_bits_saved_by_dynamic"], 0)
+        self.assertFalse(short_res["comparison"]["evolving_language_paid_off_wire"])
+
+        # 3. Above break-even (5 tasks -> 4 active reuses saving 4*16=64 wire bits > 56 teaching wire bits -> net +8!)
+        win_res = DE.run_forked_dynamic_experiment(holdout_stream, ckpt, reassign_after_seen_count=1)
+        self.assertEqual(win_res["dynamic_reassignment"]["pass_rate"], 1.0)
+        self.assertEqual(win_res["dynamic_reassignment"]["dud_definitions"], 0)
+        self.assertEqual(win_res["comparison"]["net_wire_bits_saved_by_dynamic"], 8)
+        self.assertTrue(win_res["comparison"]["evolving_language_paid_off_wire"])
+
+        # 4. Same 5-task stream with 1 injected dud definition (50% duds) turns the win into a net loss!
+        dud_res = DE.run_forked_dynamic_experiment(holdout_stream, ckpt, reassign_after_seen_count=1, dud_schedule_indices={0})
+        self.assertEqual(dud_res["dynamic_reassignment"]["dud_definitions"], 1)
+        self.assertEqual(dud_res["dynamic_reassignment"]["dud_fraction"], 0.5)
+        self.assertLess(dud_res["comparison"]["net_wire_bits_saved_by_dynamic"], 0)
+        self.assertFalse(dud_res["comparison"]["evolving_language_paid_off_wire"])
 
 
 if __name__ == "__main__":

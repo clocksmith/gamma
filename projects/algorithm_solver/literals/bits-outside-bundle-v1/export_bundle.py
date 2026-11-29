@@ -80,6 +80,35 @@ GAMMA_MAIN_SUBTREES = (
     "projects/algorithm_solver/contracts",
 )
 
+# Exact scoped subtrees exported verbatim from gamma@cdeeabb9f for Six-Bit-only release (`--scope sixbit`).
+GAMMA_SIXBIT_MAIN_SUBTREES = (
+    "projects/algorithm_solver/literals/matched80-v1",
+    "projects/algorithm_solver/literals/scale-v2/generated",
+    "projects/algorithm_solver/literals/scale-v2/qualification",
+    "projects/algorithm_solver/literals/scale-v2/qualification-rerun-v1",
+    "projects/algorithm_solver/literals/sixbit-v1",
+    "projects/algorithm_solver/literals/bits-reproduce-v1",
+    "projects/algorithm_solver/literals/bits-reproduce-v2",
+    "projects/algorithm_solver/literals/bits-envelope-v1",
+    "projects/algorithm_solver/literals/witness-coverage-v1",
+    "projects/algorithm_solver/literals/witness-coverage-addendum-v1",
+    "projects/algorithm_solver/literals/witness-newline-sensitivity-v1",
+    "projects/algorithm_solver/literals/capacity-diagnostic-v1",
+    "projects/algorithm_solver/literals/capacity-race-v1",
+    "projects/algorithm_solver/literals/capacity-theorems-v1",
+    "projects/algorithm_solver/literals/capacity-complexity-v1",
+    "projects/algorithm_solver/literals/capacity-boundary-v1",
+    "projects/algorithm_solver/literals/capacity-kernel-audit-v1",
+    "projects/algorithm_solver/literals/capacity-lagrangian-race-v1",
+    "projects/algorithm_solver/literals/capacity-deficit-v1",
+    "projects/algorithm_solver/literals/capacity-deficit-race-v1",
+    "projects/algorithm_solver/literals/capacity-ladder-v1",
+)
+
+GAMMA_SIXBIT_UNFROZEN_DRIVERS = (
+    "projects/algorithm_solver/literals/sixbit-v1/independent-verifier/check.py",
+)
+
 # Exact unfrozen replay drivers overlaid from current gamma checkout so zero-Git verification
 # works without touching any frozen file or SHA256SUMS manifest.
 GAMMA_UNFROZEN_DRIVERS = (
@@ -258,12 +287,18 @@ def build_bundle(
     ouroboros_repo: Path,
     output_tarball: Path,
     *,
+    scope: str = "all",
     stage_dir: Path | None = None,
 ) -> dict[str, Any]:
+    if scope not in ("all", "sixbit"):
+        raise ValueError(f"Unsupported scope: {scope!r} (expected 'all' or 'sixbit')")
+    sixbit_only = scope == "sixbit"
+    arc_top = "sixbit-outside-bundle-v1" if sixbit_only else "bits-outside-bundle-v1"
+
     gamma_main_sha = git_resolve_commit(gamma_repo, GAMMA_PIN_MAIN)
     gamma_cert_sha = git_resolve_commit(gamma_repo, GAMMA_PIN_SIXBIT_CERT)
     gamma_m80_sha = git_resolve_commit(gamma_repo, GAMMA_PIN_MATCHED80)
-    gamma_core_sha = git_resolve_commit(gamma_repo, GAMMA_PIN_CORE)
+    gamma_core_sha = None if sixbit_only else git_resolve_commit(gamma_repo, GAMMA_PIN_CORE)
     ouro_sha = git_resolve_commit(ouroboros_repo, OUROBOROS_PIN)
 
     commit_timestamps = {
@@ -273,7 +308,7 @@ def build_bundle(
 
     tmp_ctx = tempfile.TemporaryDirectory(prefix="bits-outside-bundle-stage-") if stage_dir is None else None
     try:
-        root = Path(tmp_ctx.name) / "bits-outside-bundle-v1" if tmp_ctx is not None else stage_dir / "bits-outside-bundle-v1"
+        root = Path(tmp_ctx.name) / arc_top if tmp_ctx is not None else stage_dir / arc_top
         if root.exists():
             shutil.rmtree(root)
         root.mkdir(parents=True)
@@ -284,8 +319,9 @@ def build_bundle(
         pin_core_dest = root / "pins" / "gamma_core_7e9d8abff"
         ouro_dest = root / "ouroboros"
 
-        print("Exporting gamma@cdeeabb9f scoped subtrees...", file=sys.stderr, flush=True)
-        main_meta = export_git_subtrees(gamma_repo, gamma_main_sha, GAMMA_MAIN_SUBTREES, gamma_dest)
+        main_subtrees = GAMMA_SIXBIT_MAIN_SUBTREES if sixbit_only else GAMMA_MAIN_SUBTREES
+        print(f"Exporting gamma@cdeeabb9f scoped subtrees (scope={scope})...", file=sys.stderr, flush=True)
+        main_meta = export_git_subtrees(gamma_repo, gamma_main_sha, main_subtrees, gamma_dest)
         print(f"  {len(main_meta)} files exported", file=sys.stderr, flush=True)
 
         print("Exporting gamma@b1b6c5f16 Six-Bit certificate subtrees...", file=sys.stderr, flush=True)
@@ -312,30 +348,40 @@ def build_bundle(
         )
         print(f"  {len(m80_meta)} files exported", file=sys.stderr, flush=True)
 
-        print("Exporting gamma@7e9d8abff gamma/**/*.py...", file=sys.stderr, flush=True)
-        core_meta = export_git_subtrees(
-            gamma_repo, gamma_core_sha, ("gamma",), pin_core_dest, only_suffix=".py"
-        )
-        (pin_core_dest / "PIN-MANIFEST.json").write_text(
-            json.dumps(
-                {"schema": "bits-pin-manifest-v1", "repo": "clocksmith/gamma", "commit": gamma_core_sha, "files": core_meta},
-                indent=2,
-                sort_keys=True,
-            ) + "\n",
-            encoding="utf-8",
-        )
-        print(f"  {len(core_meta)} files exported", file=sys.stderr, flush=True)
+        core_meta: dict[str, dict[str, Any]] = {}
+        if not sixbit_only and gamma_core_sha is not None:
+            print("Exporting gamma@7e9d8abff gamma/**/*.py...", file=sys.stderr, flush=True)
+            core_meta = export_git_subtrees(
+                gamma_repo, gamma_core_sha, ("gamma",), pin_core_dest, only_suffix=".py"
+            )
+            (pin_core_dest / "PIN-MANIFEST.json").write_text(
+                json.dumps(
+                    {"schema": "bits-pin-manifest-v1", "repo": "clocksmith/gamma", "commit": gamma_core_sha, "files": core_meta},
+                    indent=2,
+                    sort_keys=True,
+                ) + "\n",
+                encoding="utf-8",
+            )
+            print(f"  {len(core_meta)} files exported", file=sys.stderr, flush=True)
 
-        print("Exporting ouroboros@6755e91b paper subtrees...", file=sys.stderr, flush=True)
-        ouro_meta = export_git_subtrees(ouroboros_repo, ouro_sha, OUROBOROS_PAPER_SUBTREES, ouro_dest)
+        paper_subtrees = (
+            ("docs/private/gamma/papers/bits-sixbit-capacity-and-certificates",)
+            if sixbit_only
+            else OUROBOROS_PAPER_SUBTREES
+        )
+        print(f"Exporting ouroboros@6755e91b paper subtrees (scope={scope})...", file=sys.stderr, flush=True)
+        ouro_meta = export_git_subtrees(ouroboros_repo, ouro_sha, paper_subtrees, ouro_dest)
         print(f"  {len(ouro_meta)} files exported", file=sys.stderr, flush=True)
 
-        # Write objective-holdout-v1 Git tree provenance receipt BEFORE overlaying unfrozen replay.py
-        oh_receipt = write_objective_holdout_tree_receipt(gamma_repo, gamma_main_sha, gamma_dest, main_meta)
+        # Write objective-holdout-v1 Git tree provenance receipt ONLY when Paper 1 is in scope
+        oh_receipt = None
+        if not sixbit_only:
+            oh_receipt = write_objective_holdout_tree_receipt(gamma_repo, gamma_main_sha, gamma_dest, main_meta)
 
         # Overlay ONLY unfrozen zero-Git-compatible drivers (never touches any frozen file or SHA256SUMS*)
         overlaid_drivers: dict[str, dict[str, Any]] = {}
-        for rel in GAMMA_UNFROZEN_DRIVERS:
+        gamma_drivers = GAMMA_SIXBIT_UNFROZEN_DRIVERS if sixbit_only else GAMMA_UNFROZEN_DRIVERS
+        for rel in gamma_drivers:
             src = gamma_repo / rel
             dst = gamma_dest / rel
             raw = src.read_bytes()
@@ -347,38 +393,45 @@ def build_bundle(
                 "frozen": False,
                 "reason": "zero-Git-compatible unfrozen replay driver",
             }
-        for rel in OUROBOROS_UNFROZEN_DRIVERS:
-            src = ouroboros_repo / rel
-            dst = ouro_dest / rel
-            raw = src.read_bytes()
-            dst.parent.mkdir(parents=True, exist_ok=True)
-            dst.write_bytes(raw)
-            overlaid_drivers[f"ouroboros/{rel}"] = {
-                "sha256": sha256_bytes(raw),
-                "bytes": len(raw),
-                "frozen": False,
-                "reason": "zero-Git-compatible unfrozen manuscript generator",
-            }
+        if not sixbit_only:
+            for rel in OUROBOROS_UNFROZEN_DRIVERS:
+                src = ouroboros_repo / rel
+                dst = ouro_dest / rel
+                raw = src.read_bytes()
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                dst.write_bytes(raw)
+                overlaid_drivers[f"ouroboros/{rel}"] = {
+                    "sha256": sha256_bytes(raw),
+                    "bytes": len(raw),
+                    "frozen": False,
+                    "reason": "zero-Git-compatible unfrozen manuscript generator",
+                }
 
-        # Export the 10 exact .gitignore'd CodeNet replication chain files required by make_data.py
+        # Export the 11 .gitignore'd CodeNet chain files ONLY when Paper 1 is in scope
         untracked_derived_inputs: dict[str, dict[str, Any]] = {}
-        for rel in GAMMA_DERIVED_CODENET_CHAINS:
-            src = gamma_repo / rel
-            if not src.is_file():
-                raise FileNotFoundError(f"Required derived chain artifact missing: {src}")
-            dst = gamma_dest / rel
-            raw = src.read_bytes()
-            dst.parent.mkdir(parents=True, exist_ok=True)
-            dst.write_bytes(raw)
-            untracked_derived_inputs[f"gamma/{rel}"] = {
-                "sha256": sha256_bytes(raw),
-                "bytes": len(raw),
-                "tracked_in_git": False,
-                "provenance": "derived under codenet-replication-v1/FREEZE.md (.gitignore'd chains/ directory); required by Paper 1 make_data.py posthoc_rivals()",
-            }
+        if not sixbit_only:
+            for rel in GAMMA_DERIVED_CODENET_CHAINS:
+                src = gamma_repo / rel
+                if not src.is_file():
+                    raise FileNotFoundError(f"Required derived chain artifact missing: {src}")
+                dst = gamma_dest / rel
+                raw = src.read_bytes()
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                dst.write_bytes(raw)
+                untracked_derived_inputs[f"gamma/{rel}"] = {
+                    "sha256": sha256_bytes(raw),
+                    "bytes": len(raw),
+                    "tracked_in_git": False,
+                    "provenance": "derived under codenet-replication-v1/FREEZE.md (.gitignore'd chains/ directory); required by Paper 1 make_data.py posthoc_rivals()",
+                }
 
-        # Copy top-level zero-Git verifier scripts into bundle root
-        for helper_name in ("verify_bundle.py", "verify_matched80_bundle.py", "README.md"):
+        # Copy top-level zero-Git verifier scripts and reader guides into bundle root
+        helpers = (
+            ("verify_bundle.py", "verify_matched80_bundle.py", "SIXBIT_OUTSIDE_READER.md", "README.md")
+            if sixbit_only
+            else ("verify_bundle.py", "verify_matched80_bundle.py", "README.md", "SIXBIT_OUTSIDE_READER.md")
+        )
+        for helper_name in helpers:
             src = HERE / helper_name
             if src.exists():
                 shutil.copy2(src, root / helper_name)
@@ -388,44 +441,48 @@ def build_bundle(
         if leaked_git:
             raise RuntimeError(f"Git metadata leaked into bundle: {leaked_git[:10]}")
 
+        pins_block: dict[str, Any] = {
+            "gamma_main": {
+                "repo": "clocksmith/gamma",
+                "commit": gamma_main_sha,
+                "export_prefix": "gamma",
+                "file_count": len(main_meta),
+                "files": main_meta,
+            },
+            "gamma_b1b6c5f16": {
+                "repo": "clocksmith/gamma",
+                "commit": gamma_cert_sha,
+                "export_prefix": "pins/gamma_b1b6c5f16",
+                "file_count": len(cert_meta),
+            },
+            "gamma_59ff0441": {
+                "repo": "clocksmith/gamma",
+                "commit": gamma_m80_sha,
+                "export_prefix": "pins/gamma_59ff0441",
+                "file_count": len(m80_meta),
+            },
+            "ouroboros_papers": {
+                "repo": "clocksmith/ouroboros",
+                "commit": ouro_sha,
+                "export_prefix": "ouroboros",
+                "file_count": len(ouro_meta),
+            },
+        }
+        if not sixbit_only and gamma_core_sha is not None:
+            pins_block["gamma_core_7e9d8abff"] = {
+                "repo": "clocksmith/gamma",
+                "commit": gamma_core_sha,
+                "export_prefix": "pins/gamma_core_7e9d8abff",
+                "file_count": len(core_meta),
+            }
+
         bundle_manifest = {
             "schema": "bits-outside-reader-bundle-manifest-v1",
+            "scope": scope,
             "zero_git_verified": True,
             "commit_timestamps": commit_timestamps,
-            "objective_holdout_tree_receipt_files": oh_receipt["frozen_file_count"],
-            "pins": {
-                "gamma_main": {
-                    "repo": "clocksmith/gamma",
-                    "commit": gamma_main_sha,
-                    "export_prefix": "gamma",
-                    "file_count": len(main_meta),
-                    "files": main_meta,
-                },
-                "gamma_b1b6c5f16": {
-                    "repo": "clocksmith/gamma",
-                    "commit": gamma_cert_sha,
-                    "export_prefix": "pins/gamma_b1b6c5f16",
-                    "file_count": len(cert_meta),
-                },
-                "gamma_59ff0441": {
-                    "repo": "clocksmith/gamma",
-                    "commit": gamma_m80_sha,
-                    "export_prefix": "pins/gamma_59ff0441",
-                    "file_count": len(m80_meta),
-                },
-                "gamma_core_7e9d8abff": {
-                    "repo": "clocksmith/gamma",
-                    "commit": gamma_core_sha,
-                    "export_prefix": "pins/gamma_core_7e9d8abff",
-                    "file_count": len(core_meta),
-                },
-                "ouroboros_papers": {
-                    "repo": "clocksmith/ouroboros",
-                    "commit": ouro_sha,
-                    "export_prefix": "ouroboros",
-                    "file_count": len(ouro_meta),
-                },
-            },
+            "objective_holdout_tree_receipt_files": 0 if oh_receipt is None else oh_receipt["frozen_file_count"],
+            "pins": pins_block,
             "unfrozen_drivers_overlaid": overlaid_drivers,
             "untracked_derived_inputs": untracked_derived_inputs,
         }
@@ -450,11 +507,12 @@ def build_bundle(
         output_tarball.parent.mkdir(parents=True, exist_ok=True)
         print(f"Packing tarball {output_tarball} ({len(sum_lines)} files, {total_bytes/1024/1024:.1f} MiB raw)...", file=sys.stderr, flush=True)
         with tarfile.open(output_tarball, "w:gz") as tf:
-            tf.add(root, arcname="bits-outside-bundle-v1")
+            tf.add(root, arcname=arc_top)
 
         tar_sha = sha256_bytes(output_tarball.read_bytes())
         tar_size = output_tarball.stat().st_size
         return {
+            "scope": scope,
             "tarball": str(output_tarball),
             "tarball_sha256": tar_sha,
             "tarball_bytes": tar_size,
@@ -472,8 +530,9 @@ def main() -> int:
     parser.add_argument("--gamma", required=True, type=Path, help="Path to local gamma Git repository")
     parser.add_argument("--ouroboros", required=True, type=Path, help="Path to local ouroboros Git repository")
     parser.add_argument("--output", required=True, type=Path, help="Destination .tar.gz path")
+    parser.add_argument("--scope", choices=("all", "sixbit"), default="all", help="Export full bundle ('all') or standalone Six-Bit release ('sixbit')")
     args = parser.parse_args()
-    receipt = build_bundle(args.gamma.resolve(), args.ouroboros.resolve(), args.output.resolve())
+    receipt = build_bundle(args.gamma.resolve(), args.ouroboros.resolve(), args.output.resolve(), scope=args.scope)
     print(json.dumps(receipt, indent=2, sort_keys=True))
     return 0
 

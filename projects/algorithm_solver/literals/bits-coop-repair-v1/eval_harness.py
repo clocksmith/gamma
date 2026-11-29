@@ -49,6 +49,7 @@ class ProtocolArm:
     receiver_fn: Callable[[dict[str, Any]], str | None]
     train_seconds: float = 0.0
     shuffle_within_family_seed: int | None = None
+    shuffle_matched_context_shape_seed: int | None = None
     notes: str = ""
 
 
@@ -72,25 +73,18 @@ def _safe_eval_arm(tasks: list[RepairTask], arm: ProtocolArm) -> dict[str, Any]:
             packet_errors.append(f"sender_error:{type(exc).__name__}:{exc}")
         sender_ms_list.append((time.perf_counter() - t0) * 1000.0)
 
-    if arm.shuffle_within_family_seed is not None:
-        rng = random.Random(arm.shuffle_within_family_seed)
-        by_fam: dict[str, list[int]] = {}
-        for idx, t in enumerate(tasks):
-            by_fam.setdefault(t.family, []).append(idx)
-        shuf_pkts = list(packets)
-        shuf_errs = list(packet_errors)
-        for idxs in by_fam.values():
-            if len(idxs) > 1:
-                perm = list(idxs)
-                for _ in range(12):
-                    rng.shuffle(perm)
-                    if all(a != b for a, b in zip(idxs, perm)):
-                        break
-                for dst, src in zip(idxs, perm):
-                    shuf_pkts[dst] = packets[src]
-                    shuf_errs[dst] = packet_errors[src]
+    eff_shuffle_seed = (
+        arm.shuffle_matched_context_shape_seed
+        if arm.shuffle_matched_context_shape_seed is not None
+        else arm.shuffle_within_family_seed
+    )
+    shuffle_audit: dict[str, int] | None = None
+    if eff_shuffle_seed is not None:
+        shuf_pkts, src_idxs, shuffle_audit = V.shuffle_packets_matched_context_shape(
+            tasks, packets, eff_shuffle_seed
+        )
         packets = shuf_pkts
-        packet_errors = shuf_errs
+        packet_errors = [packet_errors[src] for src in src_idxs]
 
     rows: list[dict[str, Any]] = []
     for t, pkt, perr, s_ms in zip(tasks, packets, packet_errors, sender_ms_list):
@@ -175,7 +169,8 @@ def _safe_eval_arm(tasks: list[RepairTask], arm: ProtocolArm) -> dict[str, Any]:
     return {
         "arm": arm.name,
         "notes": arm.notes,
-        "shuffle_within_family_seed": arm.shuffle_within_family_seed,
+        "shuffle_matched_context_shape_seed": eff_shuffle_seed,
+        "shuffle_audit": shuffle_audit,
         "overall": _agg(rows),
         "by_split": by_split,
         "by_mode": by_mode,
@@ -508,11 +503,12 @@ def _int10_to_facts(acc: int) -> dict[str, str]:
 def build_cpu_reference_arms(dev_tasks: list[RepairTask]) -> list[ProtocolArm]:
     """Construct the full preregistered comparison matrix using blind zero-GPU CPU reference agents."""
 
-    # 1. B-unaided baseline (0 informative bits; refuses when >1 candidate passes static prerequisites)
-    def send_zero(_sv: dict[str, Any]) -> W.WirePacket:
-        return W.encode_fixed_symbols([0, 0, 0, 0, 0], arity=16, fixed_length=5)
+    # 1. Silence / B-unaided baseline (TRUE 0 wire bits; refuses when >1 candidate passes static prerequisites)
+    def send_silence(_sv: dict[str, Any]) -> W.WirePacket:
+        return W.encode_silence()
 
     def recv_unaided(rv: dict[str, Any]) -> str | None:
+        W.decode_silence(rv["wire_bytes"])
         reqs = set(rv["prerequisites"])
         legal = [c["patch_id"] for c in rv["candidates"] if reqs.issubset(set(c["prereq_tags"]))]
         return str(legal[0]) if len(legal) == 1 else None
@@ -629,7 +625,7 @@ def build_cpu_reference_arms(dev_tasks: list[RepairTask]) -> list[ProtocolArm]:
         )
 
     return [
-        ProtocolArm("b_unaided", send_zero, recv_unaided, notes="B prerequisites only (0 informative bits)"),
+        ProtocolArm("b_unaided_silence", send_silence, recv_unaided, notes="True 0-bit silence baseline (B prerequisites only)"),
         ProtocolArm("typed_record_10b", send_typed_10b, recv_typed_10b, notes="Deterministic complete 4-field 10b record (16 wire bits, zero omission)"),
         ProtocolArm("typed_fact_set_20b", send_typed_set_20b, recv_typed_set_20b, notes="Canonically sorted/deduplicated 3-fact set (18 info / 24 wire bits)"),
         ProtocolArm("concise_text_24b", send_concise_text_24b, recv_concise_text_24b, notes="2-byte UTF-8 text + 1B length frame (24 wire bits)"),
@@ -640,8 +636,8 @@ def build_cpu_reference_arms(dev_tasks: list[RepairTask]) -> list[ProtocolArm]:
             "typed_record_10b_shuffled",
             send_typed_10b,
             recv_typed_10b,
-            shuffle_within_family_seed=42,
-            notes="Causal within-family shuffle negative control",
+            shuffle_matched_context_shape_seed=42,
+            notes="Causal shuffle matched on identical receiver context AND message shape",
         ),
     ]
 
