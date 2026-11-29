@@ -1700,11 +1700,25 @@ def get_dev_split(split_name: str = "train") -> list[dict[str, Any]]:
         return list(DEV_VAL_PROBLEMS)
     if split_name == "all":
         return list(ALL_DEV_PROBLEMS)
-    raise ValueError(f"Unknown dev split: {split_name!r} (expected 'train', 'val', or 'all')")
+    if split_name in ("summary_hostile_dev", "summary_hostile_dev_useful"):
+        from summary_hostile_families import SUMMARY_HOSTILE_DEV_PROBLEMS
+
+        if split_name == "summary_hostile_dev_useful":
+            return [p for p in SUMMARY_HOSTILE_DEV_PROBLEMS if p["utility_regime"] != "irrelevant_decoy"]
+        return list(SUMMARY_HOSTILE_DEV_PROBLEMS)
+    raise ValueError(
+        f"Unknown dev split: {split_name!r} "
+        "(expected 'train', 'val', 'all', 'summary_hostile_dev', or 'summary_hostile_dev_useful')"
+    )
 
 
 def get_problem(problem_id: str) -> dict[str, Any]:
     for prob in ALL_DEV_PROBLEMS:
+        if prob["problem_id"] == problem_id:
+            return prob
+    from summary_hostile_families import SUMMARY_HOSTILE_DEV_PROBLEMS
+
+    for prob in SUMMARY_HOSTILE_DEV_PROBLEMS:
         if prob["problem_id"] == problem_id:
             return prob
     raise KeyError(f"Unknown problem_id: {problem_id}")

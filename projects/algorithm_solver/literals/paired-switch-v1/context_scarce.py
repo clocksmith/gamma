@@ -24,7 +24,9 @@ Experimental design (Rung 2):
 
 from __future__ import annotations
 
+import hashlib
 import re
+import time
 from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Any
@@ -35,8 +37,35 @@ import torch.nn.functional as F
 from dev_families import ALL_DEV_PROBLEMS
 from helpers import HELPER_SPECS
 from predictor import predict_switch_benefit
-from switch_engine import PairedSwitchAdapter, _kl_div_from_logits, clone_kv_cache
+from switch_engine import (
+    PairedSwitchAdapter,
+    _kl_div_from_logits,
+    adapt_arm_context_distill,
+    clone_kv_cache,
+    generate_live_helper_summary,
+)
 from verifier import HELPER_TOKEN_SYMBOL, SingleBindRegistry, verify_candidate
+from work_budget import ArmBudget, OutOfBudget, positive_nanoseconds
+
+
+def _tensor_sha256(tensor: torch.Tensor | None) -> str | None:
+    if tensor is None:
+        return None
+    raw = bytes(
+        tensor.detach().to(device="cpu", dtype=torch.float32).contiguous().view(torch.uint8).tolist()
+    )
+    return hashlib.sha256(raw).hexdigest()
+
+
+def get_forced_call_spec(problem_id: str) -> dict[str, Any]:
+    """Return forced-first-call spec from either base dev families or summary-hostile fresh families."""
+    if problem_id in FORCED_CALL_SPECS:
+        return FORCED_CALL_SPECS[problem_id]
+    from summary_hostile_families import SUMMARY_HOSTILE_FORCED_CALL_SPECS
+
+    if problem_id in SUMMARY_HOSTILE_FORCED_CALL_SPECS:
+        return SUMMARY_HOSTILE_FORCED_CALL_SPECS[problem_id]
+    raise KeyError(f"Unknown forced-call spec for problem_id={problem_id!r}")
 
 
 # Deterministic forced-first-call fixtures for all 24 development problems
@@ -1120,6 +1149,24 @@ def verify_forced_call_specs(helper_token_id: int = 259) -> dict[str, Any]:
     return {"total_verified": len(rows), "all_passed": True, "problems": rows}
 
 
+def render_helper_exposure(
+    spec: Any,
+    operator_symbol: str,
+    exposure_mode: str = "full_manual",
+    *,
+    generated_summary_text: str | None = None,
+) -> str:
+    """Render helper exposure block, supporting live `generated_summary` without mutating `helpers.py`."""
+    if exposure_mode == "generated_summary":
+        cleaned = (generated_summary_text or "").strip()
+        if not cleaned:
+            raise ValueError(
+                "exposure_mode='generated_summary' requires non-empty generated_summary_text"
+            )
+        return f"{spec.compact_signature_block(operator_symbol)}\nSUMMARY: {cleaned}"
+    return spec.render_exposure(operator_symbol, exposure_mode)
+
+
 def render_forced_call_switch_prompt(
     helper_name: str,
     *,
@@ -1127,6 +1174,7 @@ def render_forced_call_switch_prompt(
     arm_uses_alias: bool,
     placeholder_op: str = "[OP]",
     exposure_text: str | None = None,
+    generated_summary_text: str | None = None,
 ) -> str:
     """Render switch exposure block immediately preceding the forced first call.
 
@@ -1136,7 +1184,9 @@ def render_forced_call_switch_prompt(
     spec = HELPER_SPECS[helper_name]
     if arm_uses_alias:
         if exposure_text is None:
-            exposure_text = spec.render_exposure(placeholder_op, exposure_mode)
+            exposure_text = render_helper_exposure(
+                spec, placeholder_op, exposure_mode, generated_summary_text=generated_summary_text
+            )
         return (
             "[SYSTEM_SWITCH]\n"
             "A tested runtime helper operator is bound to the single-token alias emitted at the "
@@ -1147,7 +1197,9 @@ def render_forced_call_switch_prompt(
             "[ASSISTANT]\n```python\n"
         )
     if exposure_text is None:
-        exposure_text = spec.render_exposure(helper_name, exposure_mode)
+        exposure_text = render_helper_exposure(
+            spec, helper_name, exposure_mode, generated_summary_text=generated_summary_text
+        )
     return (
         "[SYSTEM_SWITCH]\n"
         "The following tested runtime helper operator is already bound in the environment "
@@ -1197,8 +1249,10 @@ def _greedy_complete_from_post_call(
     decode_fn: Any,
     checkpoint: Callable[[], None] | None = None,
     generated: list[int] | None = None,
+    temperature: float = 0.0,
+    generator: torch.Generator | None = None,
 ) -> list[int]:
-    """Deterministically generate greedy continuation from right after the forced first call."""
+    """Generate continuation from right after the forced first call (greedy when temperature<=0)."""
     cache = clone_kv_cache(post_call_cache)
     next_logits = first_next_logits
     pos = post_call_pos
@@ -1207,7 +1261,11 @@ def _greedy_complete_from_post_call(
     for _ in range(max_new_tokens):
         if checkpoint is not None:
             checkpoint()
-        tok_id = int(next_logits.argmax(dim=-1).item())
+        if temperature > 0.0:
+            probs = torch.softmax(next_logits.to(torch.float32) / float(temperature), dim=-1)
+            tok_id = int(torch.multinomial(probs, num_samples=1, generator=generator).item())
+        else:
+            tok_id = int(next_logits.argmax(dim=-1).item())
         generated.append(tok_id)
         if tok_id in eos_ids:
             break
@@ -1252,29 +1310,46 @@ def evaluate_forced_first_call_cell(
     max_new_tokens: int = 320,
     verifier_timeout: float = 2.0,
     include_ordinary_control: bool = True,
+    generated_summary_text: str | None = None,
+    ordinary_exposure_mode: str | None = None,
+    independent_score_only_delta_out: torch.Tensor | None = None,
 ) -> dict[str, Any]:
     """Run one controlled forced-first-call cell on `(problem, exposure_mode)`.
 
     Compares:
-      - `score_only` (`shared_delta_out`, `delta_in = None`)
+      - `score_only` / `copied_out_input_disabled` (`shared_delta_out`, `delta_in = None`)
       - `score_and_input` (`shared_delta_out`, `delta_in = adapted_delta_in`)
+      - optionally `score_only_independent` (`independent_score_only_delta_out`, `delta_in = None`)
       - optionally `ordinary_named_fn` (`delta_out = None`, `delta_in = None`,
-        forcing the exact same call `helper_name(...)`)
+        forcing the exact same call `helper_name(...)`, using `ordinary_exposure_mode`
+        if supplied else `exposure_mode`)
 
-    Enforces `pre_call_max_abs_diff == 0.0` bit-exact between `score_only` and
-    `score_and_input` before `<H0>` enters the context.
+    Enforces `pre_call_max_abs_diff == 0.0` bit-exact between `copied_out_input_disabled`
+    (`score_only`) and `score_and_input` before `<H0>` enters the context.
     """
     pid = problem["problem_id"]
     helper_name = problem["helper_name"]
-    fc = FORCED_CALL_SPECS[pid]
+    fc = get_forced_call_spec(pid)
     h0 = adapter.helper_token_id
     prefix_len = len(snapshot["prefix_token_ids"])
     all_cases = problem["public_cases"] + problem["hidden_cases"]
 
     alias_prompt_text = render_forced_call_switch_prompt(
-        helper_name, exposure_mode=exposure_mode, arm_uses_alias=True
+        helper_name,
+        exposure_mode=exposure_mode,
+        arm_uses_alias=True,
+        generated_summary_text=generated_summary_text,
     )
-    exposure_token_count_alias = len(tokenizer_encode(HELPER_SPECS[helper_name].render_exposure("[OP]", exposure_mode)))
+    exposure_token_count_alias = len(
+        tokenizer_encode(
+            render_helper_exposure(
+                HELPER_SPECS[helper_name],
+                "[OP]",
+                exposure_mode,
+                generated_summary_text=generated_summary_text,
+            )
+        )
+    )
     pre_call_alias_ids = [int(t) for t in tokenizer_encode(alias_prompt_text + fc["pre_call_code"])]
     if h0 in snapshot["prefix_token_ids"] or h0 in pre_call_alias_ids:
         raise AssertionError(f"Helper token ID {h0} appeared before forced call boundary on {pid}")
@@ -1284,8 +1359,10 @@ def evaluate_forced_first_call_cell(
     choice_texts = [fc["correct_next_decision"]] + list(fc["wrong_next_decisions"])
     choice_token_lists = [[int(t) for t in tokenizer_encode(txt)] for txt in choice_texts]
 
-    def _eval_alias_branch(delta_in_vec: torch.Tensor | None) -> dict[str, Any]:
-        adapter.set_deltas(shared_delta_out, delta_in_vec)
+    def _eval_alias_branch(
+        delta_out_vec: torch.Tensor, delta_in_vec: torch.Tensor | None
+    ) -> dict[str, Any]:
+        adapter.set_deltas(delta_out_vec, delta_in_vec)
         pre_logits_seq, cache_pre = adapter.forward_from_cache(
             prefill.past_key_values,
             start_pos=prefix_len,
@@ -1359,8 +1436,8 @@ def evaluate_forced_first_call_cell(
             "generated_continuation_preview": gen_text[:300],
         }
 
-    br_so = _eval_alias_branch(None)
-    br_si = _eval_alias_branch(adapted_delta_in)
+    br_so = _eval_alias_branch(shared_delta_out, None)
+    br_si = _eval_alias_branch(shared_delta_out, adapted_delta_in)
 
     pre_diff = float((br_so["pre_call_logits"] - br_si["pre_call_logits"]).abs().max().item())
     if pre_diff != 0.0:
@@ -1374,6 +1451,10 @@ def evaluate_forced_first_call_cell(
     def _strip_tensors(d: dict[str, Any]) -> dict[str, Any]:
         return {k: v for k, v in d.items() if not isinstance(v, torch.Tensor)}
 
+    shared_out_sha = _tensor_sha256(shared_delta_out)
+    so_stripped = _strip_tensors(br_so)
+    si_stripped = _strip_tensors(br_si)
+
     out: dict[str, Any] = {
         "problem_id": pid,
         "family": problem["family"],
@@ -1381,13 +1462,22 @@ def evaluate_forced_first_call_cell(
         "utility_regime": problem["utility_regime"],
         "exposure_mode": exposure_mode,
         "exposure_tokens_alias": exposure_token_count_alias,
+        "shared_delta_out_sha256": shared_out_sha,
         "pre_call_max_abs_diff": pre_diff,
         "pre_call_isolation_exact": pre_diff == 0.0,
         "post_h0_max_abs_diff": round(post_h0_diff, 6),
         "post_call_max_abs_diff": round(post_call_diff, 6),
         "post_call_kl_div": round(post_call_kl, 6),
-        "score_only": _strip_tensors(br_so),
-        "score_and_input": _strip_tensors(br_si),
+        "score_only": so_stripped,
+        "copied_out_input_disabled": {
+            **so_stripped,
+            "role": "copied_output_input_disabled_from_joint",
+            "delta_out_sha256": shared_out_sha,
+        },
+        "score_and_input": {
+            **si_stripped,
+            "delta_out_sha256": shared_out_sha,
+        },
         "delta_continuation_passed": int(br_si["continuation_passed"]) - int(br_so["continuation_passed"]),
         "delta_decision_choice_correct": int(br_si["decision_choice_correct"]) - int(br_so["decision_choice_correct"]),
         "delta_decision_margin": round(
@@ -1395,13 +1485,32 @@ def evaluate_forced_first_call_cell(
         ),
     }
 
+    if independent_score_only_delta_out is not None:
+        br_so_ind = _eval_alias_branch(independent_score_only_delta_out, None)
+        out["score_only_independent"] = {
+            **_strip_tensors(br_so_ind),
+            "role": "independently_fitted_score_only",
+            "delta_out_sha256": _tensor_sha256(independent_score_only_delta_out),
+        }
+
     if include_ordinary_control:
         adapter.set_deltas(None, None)
+        ord_exp = ordinary_exposure_mode or exposure_mode
         ord_prompt_text = render_forced_call_switch_prompt(
-            helper_name, exposure_mode=exposure_mode, arm_uses_alias=False
+            helper_name,
+            exposure_mode=ord_exp,
+            arm_uses_alias=False,
+            generated_summary_text=generated_summary_text,
         )
         exposure_token_count_ord = len(
-            tokenizer_encode(HELPER_SPECS[helper_name].render_exposure(helper_name, exposure_mode))
+            tokenizer_encode(
+                render_helper_exposure(
+                    HELPER_SPECS[helper_name],
+                    helper_name,
+                    ord_exp,
+                    generated_summary_text=generated_summary_text,
+                )
+            )
         )
         ord_pre_and_call_ids = [
             int(t)
@@ -1894,4 +2003,604 @@ def evaluate_rung2_context_scarce(
         "by_family": by_family,
         "frozen_predictor_evaluation": policy_eval,
         "cheap_summary_sanity_audit": cheap_summary_audit,
+    }
+
+
+def run_budgeted_forced_call_arm_for_family(
+    adapter: PairedSwitchAdapter,
+    *,
+    arm_name: str,
+    family: str,
+    helper_name: str,
+    family_problems: list[dict[str, Any]],
+    snapshots_by_pid: dict[str, dict[str, Any]],
+    prefills_by_pid: dict[str, Any],
+    tokenizer_encode: Any,
+    tokenizer_decode: Any,
+    eos_ids: set[int],
+    family_budget_seconds: float,
+    shared_setup_ns: int,
+    synchronize: Any,
+    resident_model_setup_ns: int = 0,
+    distillation_corpus: list[dict[str, Any]] | None = None,
+    corpus_setup_ns: int = 0,
+    precomputed_delta_out: torch.Tensor | None = None,
+    copied_fit_setup_ns: int = 0,
+    reference_pre_call_logits: dict[str, torch.Tensor] | None = None,
+    return_internal_tensors: bool = False,
+    setup_steps: int = 24,
+    lr_out: float = 0.012,
+    lr_in: float = 0.0025,
+    weight_decay: float = 0.005,
+    kl_weight: float = 2.0,
+    ce_weight: float = 0.5,
+    retain_kl_weight: float = 0.3,
+    sel_weight: float = 0.5,
+    temperature: float = 1.0,
+    max_delta_in_norm: float | None = 0.50,
+    separate_grad_clip: bool = True,
+    use_cosine_lr: bool = True,
+    max_summary_tokens: int = 60,
+    max_new_tokens: int = 384,
+    max_attempts_per_problem: int = 3,
+    retry_temperature: float = 0.6,
+    verifier_timeout: float = 2.0,
+    seed: int = 20261128,
+) -> dict[str, Any]:
+    """Step 1b: Equal-total-wall-clock-budget forced-call evaluation for ONE arm across ONE family.
+
+    Charges:
+      - Cold resident model/adapter preparation (`resident_model_setup_ns`) + shared prefix
+        prefill (`shared_setup_ns`) equally to every arm.
+      - For `score_only_alias` and `score_and_input_alias`: teacher-corpus construction
+        (`corpus_setup_ns`) + live `adapt_arm_context_distill` wall time.
+      - For `copied_out_input_disabled`: exact copied `delta_out` from `score_and_input_alias`
+        with `delta_in = None`, charged the EXACT same `corpus_setup_ns + copied_fit_setup_ns`
+        independently, enforcing `pre_call_max_abs_diff == 0.0` against `score_and_input_alias`.
+      - For `ordinary_named_fn`: live switch-time `generate_live_helper_summary` wall time.
+      - Generation, retries (with verifier failure feedback), and isolated verification.
+
+    Every timeout or budget exhaustion stays in the denominator as `solved=False`.
+    """
+    limit_ns = positive_nanoseconds(family_budget_seconds)
+    ver_reserve_ns = positive_nanoseconds(verifier_timeout)
+    h0 = adapter.helper_token_id
+    arm_uses_alias = arm_name in (
+        "score_only_alias",
+        "score_and_input_alias",
+        "copied_out_input_disabled",
+    )
+    extra_setup_ns = int(corpus_setup_ns) if arm_uses_alias else 0
+    if arm_name == "copied_out_input_disabled":
+        extra_setup_ns += int(copied_fit_setup_ns)
+    budget = ArmBudget(
+        limit_ns,
+        shared_setup_ns=int(resident_model_setup_ns) + int(shared_setup_ns) + extra_setup_ns,
+        synchronize=synchronize,
+    )
+
+    setup_report: dict[str, Any] = {}
+    delta_out: torch.Tensor | None = None
+    delta_in: torch.Tensor | None = None
+    generated_summary_text: str | None = None
+    budget_exhausted_in_setup = False
+    fit_setup_ns = 0
+
+    try:
+        budget.checkpoint()
+        if arm_name in ("score_only_alias", "score_and_input_alias"):
+            if distillation_corpus is None:
+                raise ValueError(f"distillation_corpus required for alias arm {arm_name}")
+            synchronize()
+            fit_t0 = time.perf_counter_ns()
+            st = adapt_arm_context_distill(
+                adapter,
+                arm_name=arm_name,
+                distillation_corpus=distillation_corpus,
+                setup_budget_steps=int(setup_steps),
+                lr_out=float(lr_out),
+                lr_in=float(lr_in),
+                weight_decay=float(weight_decay),
+                kl_weight=float(kl_weight),
+                ce_weight=float(ce_weight),
+                retain_kl_weight=float(retain_kl_weight),
+                sel_weight=float(sel_weight),
+                temperature=float(temperature),
+                max_delta_in_norm=max_delta_in_norm,
+                separate_grad_clip=separate_grad_clip,
+                use_cosine_lr=use_cosine_lr,
+                checkpoint=budget.checkpoint,
+            )
+            synchronize()
+            fit_setup_ns = time.perf_counter_ns() - fit_t0
+            delta_out = st["delta_out"]
+            delta_in = st["delta_in"] if arm_name == "score_and_input_alias" else None
+            setup_report = {k: v for k, v in st.items() if k not in ("delta_out", "delta_in")}
+        elif arm_name == "copied_out_input_disabled":
+            if precomputed_delta_out is None:
+                raise ValueError("precomputed_delta_out required for copied_out_input_disabled")
+            delta_out = precomputed_delta_out.detach().clone()
+            delta_in = None
+            fit_setup_ns = int(copied_fit_setup_ns)
+            setup_report = {
+                "role": "copied_output_input_disabled_from_joint",
+                "delta_out_sha256": _tensor_sha256(delta_out),
+                "delta_in_l2": 0.0,
+                "copied_fit_setup_seconds_billed": round(int(copied_fit_setup_ns) / 1_000_000_000.0, 4),
+            }
+        elif arm_name == "ordinary_named_fn":
+            s_rep = generate_live_helper_summary(
+                adapter,
+                tokenizer_encode,
+                tokenizer_decode,
+                helper_name,
+                max_summary_tokens=int(max_summary_tokens),
+                eos_token_ids=eos_ids,
+                checkpoint=budget.checkpoint,
+            )
+            generated_summary_text = s_rep["summary_text"]
+            setup_report = s_rep
+        else:
+            raise ValueError(f"Unsupported Step 1b arm_name: {arm_name!r}")
+    except OutOfBudget:
+        budget_exhausted_in_setup = True
+        if arm_name in ("score_only_alias", "score_and_input_alias") and fit_setup_ns == 0:
+            fit_setup_ns = int(budget.phase_ns.get("setup", 0))
+
+    problem_records: list[dict[str, Any]] = []
+    pre_call_logits_attempt0: dict[str, torch.Tensor] = {}
+    pre_call_max_abs_diffs: dict[str, float] = {}
+    exposure_mode = "compact_signature" if arm_uses_alias else "generated_summary"
+
+    for p_idx, prob in enumerate(family_problems):
+        pid = prob["problem_id"]
+        if budget_exhausted_in_setup:
+            problem_records.append(
+                {
+                    "problem_id": pid,
+                    "family": family,
+                    "helper_name": helper_name,
+                    "utility_regime": prob["utility_regime"],
+                    "arm": arm_name,
+                    "exposure_mode": exposure_mode,
+                    "solved": False,
+                    "status": "budget_timeout",
+                    "attempts_started": 0,
+                    "runtime_helper_calls": 0,
+                    "syntactic_helper_calls": 0,
+                }
+            )
+            continue
+
+        snap = snapshots_by_pid[pid]
+        prefill = prefills_by_pid[pid]
+        fc = get_forced_call_spec(pid)
+        prefix_len = len(snap["prefix_token_ids"])
+        all_cases = prob["public_cases"] + prob["hidden_cases"]
+
+        solved = False
+        last_status = "budget_timeout"
+        attempts_started = 0
+        last_runtime_calls = 0
+        last_syntactic_calls = 0
+        feedback_lines: list[str] = []
+
+        for att_idx in range(int(max_attempts_per_problem)):
+            try:
+                budget.enter("generation", reserve_ns=1)
+                adapter.set_deltas(delta_out, delta_in)
+                retry_note = ""
+                if feedback_lines:
+                    retry_note = (
+                        "\n# Previous forced-call attempt failed verifier feedback:\n"
+                        + "\n".join(f"# - {ln}" for ln in feedback_lines[-2:])
+                        + "\n"
+                    )
+                prompt_text = render_forced_call_switch_prompt(
+                    helper_name,
+                    exposure_mode=exposure_mode,
+                    arm_uses_alias=arm_uses_alias,
+                    generated_summary_text=generated_summary_text,
+                )
+                pre_text = prompt_text + retry_note + fc["pre_call_code"]
+                if arm_uses_alias:
+                    pre_ids = [int(t) for t in tokenizer_encode(pre_text)]
+                    if h0 in snap["prefix_token_ids"] or h0 in pre_ids:
+                        raise AssertionError(f"Helper token ID {h0} appeared before forced call on {pid}")
+                    forced_args_ids = [int(t) for t in tokenizer_encode(fc["forced_call_args"])]
+                    pre_logits_seq, cache_pre = adapter.forward_from_cache(
+                        prefill.past_key_values, start_pos=prefix_len, new_token_ids=pre_ids
+                    )
+                    if att_idx == 0:
+                        pre_last = pre_logits_seq[:, -1, :].detach().to(device="cpu")
+                        if return_internal_tensors:
+                            pre_call_logits_attempt0[pid] = pre_last
+                        if reference_pre_call_logits is not None and pid in reference_pre_call_logits:
+                            diff = float((pre_last - reference_pre_call_logits[pid]).abs().max().item())
+                            pre_call_max_abs_diffs[pid] = diff
+                            if diff != 0.0:
+                                raise RuntimeError(
+                                    f"Step 1b pre-call isolation VIOLATED on {pid} ({arm_name}): "
+                                    f"pre_call_max_abs_diff={diff}"
+                                )
+                    del pre_logits_seq
+                    post_logits_seq, cache_post = adapter.forward_from_cache(
+                        cache_pre, start_pos=prefix_len + len(pre_ids), new_token_ids=[h0] + forced_args_ids
+                    )
+                    post_pos = prefix_len + len(pre_ids) + 1 + len(forced_args_ids)
+                else:
+                    all_pre_ids = [
+                        int(t) for t in tokenizer_encode(pre_text + helper_name + fc["forced_call_args"])
+                    ]
+                    post_logits_seq, cache_post = adapter.forward_from_cache(
+                        prefill.past_key_values, start_pos=prefix_len, new_token_ids=all_pre_ids
+                    )
+                    post_pos = prefix_len + len(all_pre_ids)
+
+                attempts_started += 1
+                temp = 0.0 if att_idx == 0 else float(retry_temperature)
+                gen_rng = None
+                if temp > 0.0:
+                    gen_rng = torch.Generator(device=adapter.device)
+                    gen_rng.manual_seed(int(seed) + 1009 * p_idx + 37 * att_idx)
+                gen_ids = _greedy_complete_from_post_call(
+                    adapter,
+                    post_call_cache=cache_post,
+                    post_call_pos=post_pos,
+                    first_next_logits=post_logits_seq[:, -1, :],
+                    max_new_tokens=int(max_new_tokens),
+                    eos_ids=eos_ids,
+                    decode_fn=tokenizer_decode,
+                    temperature=temp,
+                    generator=gen_rng,
+                    checkpoint=budget.checkpoint,
+                )
+                gen_text = _clean_generated_continuation(tokenizer_decode(gen_ids))
+                op_sym = HELPER_TOKEN_SYMBOL if arm_uses_alias else helper_name
+                full_src = fc["pre_call_code"] + op_sym + fc["forced_call_args"] + gen_text
+
+                budget.enter("verification", reserve_ns=ver_reserve_ns)
+                binding = (
+                    SingleBindRegistry().bind_once(helper_name, h0, HELPER_TOKEN_SYMBOL)
+                    if arm_uses_alias
+                    else None
+                )
+                verdict = verify_candidate(
+                    full_src,
+                    entry_point=prob["entry_point"],
+                    cases=all_cases,
+                    helper_name=helper_name,
+                    binding=binding,
+                    arm_uses_alias=arm_uses_alias,
+                    timeout_seconds=verifier_timeout,
+                )
+                budget.checkpoint()
+                last_status = str(verdict["status"])
+                last_runtime_calls = int(verdict.get("runtime_helper_calls", 0))
+                last_syntactic_calls = int(verdict.get("syntactic_helper_calls", 0))
+                if verdict["passed"]:
+                    solved = True
+                    break
+                ff = verdict.get("first_failure") or {}
+                feedback_lines.append(
+                    f"{verdict['status']}: {ff.get('error_type', '')} {ff.get('message', '')}".strip()
+                )
+            except OutOfBudget:
+                last_status = "budget_timeout"
+                break
+
+        problem_records.append(
+            {
+                "problem_id": pid,
+                "family": family,
+                "helper_name": helper_name,
+                "utility_regime": prob["utility_regime"],
+                "arm": arm_name,
+                "exposure_mode": exposure_mode,
+                "solved": solved,
+                "status": last_status,
+                "attempts_started": attempts_started,
+                "runtime_helper_calls": last_runtime_calls,
+                "syntactic_helper_calls": last_syntactic_calls,
+            }
+        )
+
+    total_ns = budget.finish()
+    result: dict[str, Any] = {
+        "arm": arm_name,
+        "family": family,
+        "helper_name": helper_name,
+        "exposure_mode": exposure_mode,
+        "budget_limit_seconds": float(family_budget_seconds),
+        "elapsed_seconds": round(total_ns / 1_000_000_000.0, 4),
+        "phase_seconds": {k: round(v / 1_000_000_000.0, 4) for k, v in budget.phase_ns.items()},
+        "resident_model_setup_seconds_billed": round(int(resident_model_setup_ns) / 1_000_000_000.0, 4),
+        "corpus_setup_seconds_billed": round(
+            (int(corpus_setup_ns) if arm_uses_alias else 0) / 1_000_000_000.0, 4
+        ),
+        "copied_fit_setup_seconds_billed": round(
+            (int(copied_fit_setup_ns) if arm_name == "copied_out_input_disabled" else 0)
+            / 1_000_000_000.0,
+            4,
+        ),
+        "fit_setup_ns": int(fit_setup_ns),
+        "delta_out_sha256": _tensor_sha256(delta_out),
+        "pre_call_isolation_max_abs_diff": (
+            max(pre_call_max_abs_diffs.values()) if pre_call_max_abs_diffs else None
+        ),
+        "pre_call_isolation_exact": (
+            all(d == 0.0 for d in pre_call_max_abs_diffs.values())
+            if pre_call_max_abs_diffs
+            else None
+        ),
+        "budget_exhausted_in_setup": budget_exhausted_in_setup,
+        "setup_report": setup_report,
+        "generated_summary_text": generated_summary_text,
+        "solved_count": sum(1 for r in problem_records if r["solved"]),
+        "total_problems": len(problem_records),
+        "records": problem_records,
+    }
+    if return_internal_tensors:
+        result["_delta_out"] = delta_out
+        result["_pre_call_logits_attempt0"] = pre_call_logits_attempt0
+    return result
+
+
+def evaluate_step1_summary_hostile(
+    *,
+    step1a_cells: list[dict[str, Any]],
+    step1b_family_runs: list[dict[str, Any]],
+    distillation_reports: dict[str, Any],
+    summary_reports: dict[str, Any],
+    min_replicated_families: int = 2,
+    min_kl_relative_drop: float = 0.20,
+) -> dict[str, Any]:
+    """Fail-closed Step 1a + Step 1b gate for summary-hostile fresh families.
+
+    Step 1a (uncapped forced-call single completion, fixed `shared_delta_out`):
+      - Verifies `pre_call_max_abs_diff == 0.0` on 100% of cells.
+      - Verifies every helper respected `max_delta_in_norm` and checks KL drop telemetry.
+      - Compares `score_and_input(compact)` vs `score_only(compact)` and
+        `ordinary_named_fn(generated_summary)` (plus `full_manual` ceiling).
+      - Requires strictly positive net verified solves over `score_only` replicated
+        across `>= min_replicated_families` families AND `>=` solves vs `ordinary(generated_summary)`.
+
+    Step 1b (equal total wall-clock budget charging adaptation vs live summary creation):
+      - Compares whole-family equal-budget solves across `score_and_input_alias`,
+        `score_only_alias`, and `ordinary_named_fn` (live generated summary).
+      - Requires `score_and_input_alias` to beat `score_only_alias` and match/beat
+        `ordinary_named_fn` across `>= min_replicated_families` families.
+
+    If either gate fails, parks single-row installation cleanly on dev; holdout stays SEALED.
+    """
+    if not step1a_cells:
+        raise ValueError("evaluate_step1_summary_hostile requires non-empty step1a_cells")
+
+    all_pre_exact = all(bool(c.get("pre_call_isolation_exact", False)) for c in step1a_cells)
+    max_pre_diff = max(float(c.get("pre_call_max_abs_diff", 0.0)) for c in step1a_cells)
+
+    all_caps_ok = all(
+        bool(rep.get("score_and_input", {}).get("delta_in_cap_respected", False))
+        for rep in distillation_reports.values()
+    )
+    kl_drops = {
+        h: rep.get("score_and_input", {}).get("post_kl_relative_drop")
+        for h, rep in distillation_reports.items()
+    }
+    all_kl_dropped = bool(kl_drops) and all(
+        (d is not None and float(d) >= float(min_kl_relative_drop)) for d in kl_drops.values()
+    )
+
+    useful_1a = [
+        c for c in step1a_cells
+        if c.get("exposure_mode") == "compact_signature" and c.get("utility_regime") != "irrelevant_decoy"
+    ]
+    decoy_1a = [
+        c for c in step1a_cells
+        if c.get("exposure_mode") == "compact_signature" and c.get("utility_regime") == "irrelevant_decoy"
+    ]
+    full_manual_1a = [
+        c for c in step1a_cells
+        if c.get("exposure_mode") == "full_manual" and c.get("utility_regime") != "irrelevant_decoy"
+    ]
+
+    families = sorted({c["family"] for c in useful_1a})
+    step1a_by_family: dict[str, Any] = {}
+    replicated_1a_vs_so: list[str] = []
+    replicated_1a_vs_both: list[str] = []
+
+    for fam in families:
+        fc = [c for c in useful_1a if c["family"] == fam]
+        so_p = sum(1 for c in fc if c["score_only"]["continuation_passed"])
+        si_p = sum(1 for c in fc if c["score_and_input"]["continuation_passed"])
+        so_ind_present = any("score_only_independent" in c for c in fc)
+        so_ind_p = sum(
+            1 for c in fc if c.get("score_only_independent", {}).get("continuation_passed", False)
+        )
+        ord_p = sum(1 for c in fc if c.get("ordinary_named_fn", {}).get("continuation_passed", False))
+        jo = sum(
+            1 for c in fc
+            if c["score_and_input"]["continuation_passed"] and not c["score_only"]["continuation_passed"]
+        )
+        so_only = sum(
+            1 for c in fc
+            if c["score_only"]["continuation_passed"] and not c["score_and_input"]["continuation_passed"]
+        )
+        so_dec = sum(1 for c in fc if c["score_only"]["decision_choice_correct"])
+        si_dec = sum(1 for c in fc if c["score_and_input"]["decision_choice_correct"])
+        ord_dec = sum(1 for c in fc if c.get("ordinary_named_fn", {}).get("decision_choice_correct", False))
+        net_so = jo - so_only
+        if net_so > 0:
+            replicated_1a_vs_so.append(fam)
+        if net_so > 0 and si_p >= ord_p and (not so_ind_present or si_p > so_ind_p):
+            replicated_1a_vs_both.append(fam)
+        step1a_by_family[fam] = {
+            "n": len(fc),
+            "copied_out_input_disabled_pass": so_p,
+            "score_only_pass": so_p,
+            "score_only_independent_pass": so_ind_p if so_ind_present else None,
+            "score_and_input_pass": si_p,
+            "ordinary_generated_summary_pass": ord_p,
+            "joint_only_vs_copied_out": jo,
+            "joint_only_vs_score_only": jo,
+            "copied_out_only_vs_joint": so_only,
+            "score_only_vs_joint": so_only,
+            "net_new_joint_solves": net_so,
+            "score_only_decision_correct": so_dec,
+            "score_and_input_decision_correct": si_dec,
+            "ordinary_generated_summary_decision_correct": ord_dec,
+        }
+
+    tot_1a_n = len(useful_1a)
+    tot_so_1a = sum(v["score_only_pass"] for v in step1a_by_family.values())
+    has_so_ind_1a = any(v["score_only_independent_pass"] is not None for v in step1a_by_family.values())
+    tot_so_ind_1a = (
+        sum(int(v["score_only_independent_pass"] or 0) for v in step1a_by_family.values())
+        if has_so_ind_1a
+        else None
+    )
+    tot_si_1a = sum(v["score_and_input_pass"] for v in step1a_by_family.values())
+    tot_ord_sum_1a = sum(v["ordinary_generated_summary_pass"] for v in step1a_by_family.values())
+    tot_jo_1a = sum(v["joint_only_vs_score_only"] for v in step1a_by_family.values())
+    tot_so_only_1a = sum(v["score_only_vs_joint"] for v in step1a_by_family.values())
+    tot_full_ord_1a = sum(
+        1 for c in full_manual_1a if c.get("ordinary_named_fn", {}).get("continuation_passed", False)
+    )
+
+    step1a_causal_win = (
+        all_pre_exact
+        and all_caps_ok
+        and tot_jo_1a > tot_so_only_1a
+        and (tot_so_ind_1a is None or tot_si_1a > tot_so_ind_1a)
+        and len(replicated_1a_vs_so) >= int(min_replicated_families)
+    )
+    step1a_beats_or_matches_summary = tot_si_1a >= tot_ord_sum_1a
+    step1a_passed = bool(step1a_causal_win and step1a_beats_or_matches_summary)
+
+    # Step 1b: Equal-total-wall-clock-budget tally by family and overall.
+    step1b_by_family: dict[str, Any] = {}
+    replicated_1b_families: list[str] = []
+    tot_1b = {
+        "score_only_alias": 0,
+        "score_and_input_alias": 0,
+        "copied_out_input_disabled": 0,
+        "ordinary_named_fn": 0,
+    }
+    has_copied_1b = any(r.get("arm") == "copied_out_input_disabled" for r in step1b_family_runs)
+    step1b_copied_isolation_ok = True
+    tot_1b_n = 0
+    for fam in families:
+        fruns = {r["arm"]: r for r in step1b_family_runs if r["family"] == fam}
+        if not fruns:
+            continue
+        fam_n = max(int(r["total_problems"]) for r in fruns.values())
+        tot_1b_n += fam_n
+        so_b = int(fruns.get("score_only_alias", {}).get("solved_count", 0))
+        si_b = int(fruns.get("score_and_input_alias", {}).get("solved_count", 0))
+        cp_b = int(fruns.get("copied_out_input_disabled", {}).get("solved_count", 0))
+        ord_b = int(fruns.get("ordinary_named_fn", {}).get("solved_count", 0))
+        tot_1b["score_only_alias"] += so_b
+        tot_1b["score_and_input_alias"] += si_b
+        tot_1b["copied_out_input_disabled"] += cp_b
+        tot_1b["ordinary_named_fn"] += ord_b
+        if has_copied_1b:
+            si_run = fruns.get("score_and_input_alias", {})
+            cp_run = fruns.get("copied_out_input_disabled", {})
+            if not cp_run:
+                step1b_copied_isolation_ok = False
+            else:
+                if (
+                    si_run.get("delta_out_sha256") is not None
+                    and cp_run.get("delta_out_sha256") != si_run.get("delta_out_sha256")
+                ):
+                    step1b_copied_isolation_ok = False
+                if cp_run.get("pre_call_isolation_exact") is False:
+                    step1b_copied_isolation_ok = False
+        beats_copied_fam = (not has_copied_1b) or (si_b > cp_b)
+        if si_b > so_b and beats_copied_fam and si_b >= ord_b:
+            replicated_1b_families.append(fam)
+        step1b_by_family[fam] = {
+            "n": fam_n,
+            "score_only_pass": so_b,
+            "score_and_input_pass": si_b,
+            "copied_out_input_disabled_pass": cp_b if has_copied_1b else None,
+            "ordinary_generated_summary_pass": ord_b,
+            "elapsed_seconds": {a: fruns[a]["elapsed_seconds"] for a in fruns},
+            "setup_seconds": {a: fruns[a]["phase_seconds"].get("setup", 0.0) for a in fruns},
+        }
+
+    step1b_evaluated = bool(step1b_family_runs)
+    step1b_passed = bool(
+        step1b_evaluated
+        and step1b_copied_isolation_ok
+        and tot_1b["score_and_input_alias"] > tot_1b["score_only_alias"]
+        and ((not has_copied_1b) or tot_1b["score_and_input_alias"] > tot_1b["copied_out_input_disabled"])
+        and tot_1b["score_and_input_alias"] >= tot_1b["ordinary_named_fn"]
+        and len(replicated_1b_families) >= int(min_replicated_families)
+    )
+
+    if not step1a_causal_win:
+        verdict = "PARK_ON_DEV_STEP1A_NO_CAUSAL_WIN"
+    elif not step1a_beats_or_matches_summary:
+        verdict = "PARK_ON_DEV_STEP1A_SUMMARY_BEATS_JOINT"
+    elif step1b_evaluated and not step1b_passed:
+        verdict = "PARK_ON_DEV_STEP1B_BUDGET_LOSS"
+    else:
+        verdict = "PROCEED_TO_RUNG2_PREDICTOR_ONLY"
+
+    return {
+        "stage": "step1_summary_hostile_dev",
+        "verdict": verdict,
+        "proceed_to_rung2": verdict == "PROCEED_TO_RUNG2_PREDICTOR_ONLY",
+        "eligible_for_rung3": False,
+        "holdout_status": "SEALED",
+        "rung4_status": "LOCKED_PENDING_RUNG3_WIN",
+        "invariants": {
+            "all_pre_call_isolation_exact": all_pre_exact,
+            "max_pre_call_abs_diff": max_pre_diff,
+            "step1b_copied_output_isolation_ok": step1b_copied_isolation_ok,
+            "all_delta_in_caps_respected": all_caps_ok,
+            "all_helpers_kl_dropped": all_kl_dropped,
+            "min_kl_relative_drop": min_kl_relative_drop,
+            "per_helper_kl_relative_drop": kl_drops,
+        },
+        "summary_compression_audit": {
+            h: {
+                "summary_tokens": rep.get("summary_tokens"),
+                "full_manual_tokens": rep.get("full_manual_tokens"),
+                "compression_ratio": rep.get("compression_ratio"),
+                "wall_seconds": round(float(rep.get("wall_seconds", 0.0)), 3),
+            }
+            for h, rep in summary_reports.items()
+        },
+        "step1a_causal_forced_call": {
+            "n_helper_dependent": tot_1a_n,
+            "n_decoys": len(decoy_1a),
+            "copied_out_input_disabled_pass": tot_so_1a,
+            "score_only_pass": tot_so_1a,
+            "score_only_independent_pass": tot_so_ind_1a,
+            "score_and_input_pass": tot_si_1a,
+            "ordinary_generated_summary_pass": tot_ord_sum_1a,
+            "ordinary_full_manual_ceiling_pass": tot_full_ord_1a,
+            "joint_only_vs_copied_out": tot_jo_1a,
+            "joint_only_vs_score_only": tot_jo_1a,
+            "copied_out_only_vs_joint": tot_so_only_1a,
+            "score_only_vs_joint": tot_so_only_1a,
+            "net_new_joint_solves": tot_jo_1a - tot_so_only_1a,
+            "replicated_families_vs_score_only": replicated_1a_vs_so,
+            "replicated_families_vs_both": replicated_1a_vs_both,
+            "step1a_causal_win": step1a_causal_win,
+            "step1a_beats_or_matches_summary": step1a_beats_or_matches_summary,
+            "step1a_passed": step1a_passed,
+            "by_family": step1a_by_family,
+        },
+        "step1b_equal_wall_clock_budget": {
+            "evaluated": step1b_evaluated,
+            "has_copied_out_input_disabled": has_copied_1b,
+            "n_helper_dependent": tot_1b_n,
+            "solves_by_arm": tot_1b,
+            "replicated_families": replicated_1b_families,
+            "step1b_passed": step1b_passed,
+            "by_family": step1b_by_family,
+        },
     }

@@ -542,7 +542,10 @@ def adapt_arm_equal_budget(
     adaptation_examples: list[dict[str, Any]],
     setup_budget_steps: int,
     lr: float = 5e-2,
+    lr_in: float | None = None,
     weight_decay: float = 0.0,
+    max_delta_in_norm: float | None = None,
+    separate_grad_clip: bool = False,
     checkpoint: Callable[[], None] | None = None,
 ) -> dict[str, Any]:
     """Run equal-budget adaptation for one arm and log exact actual spend."""
@@ -568,6 +571,9 @@ def adapt_arm_equal_budget(
             "delta_in": adapter.delta_in.detach().clone(),
             "delta_out_l2": 0.0,
             "delta_in_l2": 0.0,
+            "max_delta_in_norm": max_delta_in_norm,
+            "delta_in_norm_capped_steps": 0,
+            "delta_in_cap_respected": True,
             "invariance": inv,
         }
 
@@ -575,19 +581,26 @@ def adapt_arm_equal_budget(
         adapter.delta_out.requires_grad_(True)
         adapter.delta_in.requires_grad_(False)
         params = [adapter.delta_out]
+        param_groups = [{"params": [adapter.delta_out], "lr": lr, "weight_decay": weight_decay}]
     elif arm_name == "score_and_input_alias":
         adapter.delta_out.requires_grad_(True)
         adapter.delta_in.requires_grad_(True)
         params = [adapter.delta_out, adapter.delta_in]
+        eff_lr_in = float(lr if lr_in is None else lr_in)
+        param_groups = [
+            {"params": [adapter.delta_out], "lr": lr, "weight_decay": weight_decay},
+            {"params": [adapter.delta_in], "lr": eff_lr_in, "weight_decay": weight_decay},
+        ]
     else:
         raise ValueError(f"Unknown arm_name: {arm_name}")
 
-    optimizer = torch.optim.AdamW(params, lr=lr, weight_decay=weight_decay)
+    optimizer = torch.optim.AdamW(param_groups)
     h0 = adapter.helper_token_id
     forward_passes = 0
     backward_passes = 0
     tokens_processed = 0
     loss_trace: list[float] = []
+    capped_steps = 0
 
     if adaptation_examples and not any(h0 in ex["token_ids"] for ex in adaptation_examples):
         raise ValueError(
@@ -665,10 +678,20 @@ def adapt_arm_equal_budget(
             checkpoint()
         step_loss.backward()
         backward_passes += 1
-        torch.nn.utils.clip_grad_norm_(params, max_norm=1.0)
+        if separate_grad_clip:
+            for p in params:
+                torch.nn.utils.clip_grad_norm_([p], max_norm=1.0)
+        else:
+            torch.nn.utils.clip_grad_norm_(params, max_norm=1.0)
         if checkpoint is not None:
             checkpoint()
         optimizer.step()
+        if max_delta_in_norm is not None and arm_name == "score_and_input_alias":
+            with torch.no_grad():
+                nrm = float(adapter.delta_in.norm().item())
+                if nrm > float(max_delta_in_norm) > 0.0:
+                    adapter.delta_in.mul_(float(max_delta_in_norm) / nrm)
+                    capped_steps += 1
         loss_trace.append(float(step_loss.detach().item()))
 
     adapter.delta_out.requires_grad_(False)
@@ -677,6 +700,12 @@ def adapt_arm_equal_budget(
     if checkpoint is not None:
         checkpoint()
     inv = adapter.verify_parameter_invariance(arm_name, checkpoint=checkpoint)
+    final_din_l2 = float(adapter.delta_in.detach().norm().item())
+    cap_ok = (
+        True
+        if max_delta_in_norm is None
+        else final_din_l2 <= float(max_delta_in_norm) + 1e-4
+    )
     return {
         "arm": arm_name,
         "setup_budget_steps": setup_budget_steps,
@@ -697,7 +726,10 @@ def adapt_arm_equal_budget(
         "delta_out": adapter.delta_out.detach().clone(),
         "delta_in": adapter.delta_in.detach().clone(),
         "delta_out_l2": float(adapter.delta_out.detach().norm().item()),
-        "delta_in_l2": float(adapter.delta_in.detach().norm().item()),
+        "delta_in_l2": final_din_l2,
+        "max_delta_in_norm": max_delta_in_norm,
+        "delta_in_norm_capped_steps": capped_steps,
+        "delta_in_cap_respected": cap_ok,
         "invariance": inv,
     }
 
@@ -961,6 +993,96 @@ def _generate_greedy_teacher_demo(
     return _clean_teacher_continuation(tokenizer_decode(gen))
 
 
+@torch.no_grad()
+def generate_live_helper_summary(
+    adapter: PairedSwitchAdapter,
+    tokenizer_encode: Callable[[str], list[int]],
+    tokenizer_decode: Callable[[list[int]], str],
+    helper_name: str,
+    *,
+    max_summary_tokens: int = 60,
+    eos_token_ids: set[int] | None = None,
+    checkpoint: Callable[[], None] | None = None,
+) -> dict[str, Any]:
+    """Generate a switch-time compact summary from ONLY the full manual using the frozen base model.
+
+    Strictly switch-visible: reads ONLY `HELPER_SPECS[helper_name].exposure_block(spec.name)`.
+    Zero problem statements, zero test cases, and zero hand-authored `cheap_summary_text`.
+    Wall-clock time is measured end-to-end and billed directly to the summary control arm.
+    """
+    started = time.perf_counter()
+    adapter.set_deltas(None, None)
+    spec = HELPER_SPECS[helper_name]
+    full_manual = spec.exposure_block(spec.name)
+    full_manual_tokens = len(tokenizer_encode(full_manual))
+    h0 = adapter.helper_token_id
+
+    prompt = (
+        "[SYSTEM]\n"
+        "Compress the helper manual below into ONE concise operational summary (at most "
+        f"{int(max_summary_tokens)} tokens, plain text, no code fences) telling a Python caller "
+        "the return fields, status codes, flags, and post-call rules needed after calling it.\n"
+        f"{full_manual}\n"
+        "[SUMMARY]\n"
+    )
+    prompt_ids = [int(t) for t in tokenizer_encode(prompt)]
+    if h0 in prompt_ids:
+        raise AssertionError(f"Helper token ID {h0} leaked into live summary prompt for {helper_name}")
+    if checkpoint is not None:
+        checkpoint()
+
+    inp = torch.tensor([prompt_ids], dtype=torch.long, device=adapter.device)
+    pos = torch.arange(len(prompt_ids), dtype=torch.long, device=adapter.device).unsqueeze(0)
+    out = adapter.model(input_ids=inp, position_ids=pos, use_cache=True)
+    cache = out.past_key_values
+    next_logits = out.logits[:, -1, :]
+    cur_pos = len(prompt_ids)
+    eos_ids = set(eos_token_ids or ())
+    gen: list[int] = []
+    forward_passes = 1
+    for _ in range(int(max_summary_tokens)):
+        if checkpoint is not None:
+            checkpoint()
+        logits_step = next_logits.clone()
+        if 0 <= h0 < logits_step.shape[-1]:
+            logits_step[:, h0] = float("-inf")
+        tok_id = int(logits_step.argmax(dim=-1).item())
+        if tok_id in eos_ids:
+            break
+        gen.append(tok_id)
+        if len(gen) >= 4:
+            tail = tokenizer_decode(gen[-4:])
+            if "\n\n" in tail or "```" in tail:
+                break
+        step_inp = torch.tensor([[tok_id]], dtype=torch.long, device=adapter.device)
+        step_pos = torch.tensor([[cur_pos]], dtype=torch.long, device=adapter.device)
+        out = adapter.model(input_ids=step_inp, position_ids=step_pos, past_key_values=cache, use_cache=True)
+        cache = out.past_key_values
+        next_logits = out.logits[:, -1, :]
+        cur_pos += 1
+        forward_passes += 1
+
+    raw = tokenizer_decode(gen)
+    if "```" in raw:
+        raw = raw.split("```", 1)[0]
+    cleaned = " ".join(line.strip() for line in raw.splitlines() if line.strip()).strip()
+    if not cleaned:
+        cleaned = f"Calls {spec.name}{spec.param_list_str()} and returns {spec.signature.split('->', 1)[-1].strip()}."
+    summary_toks = len(tokenizer_encode(cleaned))
+    wall_s = time.perf_counter() - started
+    return {
+        "helper_name": helper_name,
+        "summary_text": cleaned,
+        "generated_tokens": len(gen),
+        "summary_tokens": summary_toks,
+        "max_summary_tokens": int(max_summary_tokens),
+        "full_manual_tokens": full_manual_tokens,
+        "compression_ratio": round(summary_toks / max(1, full_manual_tokens), 4),
+        "forward_passes": forward_passes,
+        "wall_seconds": wall_s,
+    }
+
+
 def build_context_distillation_corpus(
     adapter: PairedSwitchAdapter,
     tokenizer_encode: Callable[[str], list[int]],
@@ -972,12 +1094,15 @@ def build_context_distillation_corpus(
     eos_token_ids: set[int] | None = None,
     placeholder_op: str = "[OP]",
     checkpoint: Callable[[], None] | None = None,
+    use_hand_authored_summary_in_teacher: bool = True,
+    max_boundary_cases: int = 2,
 ) -> list[dict[str, Any]]:
     """Build strictly switch-visible helper-level context-distillation examples.
 
     Reads ONLY `HELPER_SPECS[helper_name]` (description, call template, boundary
-    cases, concise summary). Zero problem statements, zero hidden test cases,
-    and zero reference problem solutions enter here.
+    cases, and optionally concise summary when `use_hand_authored_summary_in_teacher=True`).
+    Zero problem statements, zero hidden test cases, and zero reference problem
+    solutions enter here.
 
     Every example aligns the teacher (full helper manual) and student (compact
     signature only + `<H0>`) right at `res = OP(...)\\n`, focusing the KL
@@ -995,7 +1120,7 @@ def build_context_distillation_corpus(
 
     summary_note = (
         f"KEY_RETURN_RULE: {spec.cheap_summary_text.format(OP=spec.name)}\n"
-        if spec.cheap_summary_text
+        if (use_hand_authored_summary_in_teacher and spec.cheap_summary_text)
         else ""
     )
     teacher_header = (
@@ -1060,10 +1185,16 @@ def build_context_distillation_corpus(
             body = f"{indent}{lhs_expr} = res\n{indent}return {ret_expr}\n"
         snippets.append((pre_code, args_nl, body.rstrip() + "\n```\n", idx == 1))
 
-    # Add 2 concise switch-visible boundary unpacking snippets (first & last boundary cases).
+    # Add switch-visible boundary unpacking snippets (up to `max_boundary_cases`).
     cases = list(spec.boundary_cases)
-    if cases:
-        chosen = [cases[0], cases[-1]] if len(cases) > 1 else [cases[0]]
+    if cases and int(max_boundary_cases) > 0:
+        limit = min(len(cases), int(max_boundary_cases))
+        if limit == 1:
+            chosen = [cases[0]]
+        elif limit == 2 and len(cases) > 1:
+            chosen = [cases[0], cases[-1]]
+        else:
+            chosen = cases[:limit]
         for c in chosen:
             pre_code = f"def check_{c['label']}():\n    res = "
             args_nl = f"({c['args_repr']})\n"
@@ -1147,6 +1278,8 @@ def adapt_arm_context_distill(
     temperature: float = 1.0,
     teacher_top_k: int = 128,
     max_delta_in_norm: float | None = None,
+    separate_grad_clip: bool = False,
+    use_cosine_lr: bool = False,
     checkpoint: Callable[[], None] | None = None,
     report_step: Callable[[int], None] | None = None,
 ) -> dict[str, Any]:
@@ -1302,12 +1435,23 @@ def adapt_arm_context_distill(
         raise ValueError(f"Unknown arm_name: {arm_name}")
 
     optimizer = torch.optim.AdamW(param_groups)
+    scheduler = (
+        torch.optim.lr_scheduler.CosineAnnealingLR(
+            optimizer,
+            T_max=max(1, int(setup_budget_steps)),
+            eta_min=0.1 * min(float(lr_out), float(lr_in)),
+        )
+        if use_cosine_lr
+        else None
+    )
     forward_passes = teacher_forward_passes
     backward_passes = 0
     tokens_processed = 0
     loss_trace: list[float] = []
     post_kl_trace: list[float] = []
     retain_kl_trace: list[float] = []
+    delta_in_norm_trace: list[float] = []
+    capped_steps = 0
 
     projected_norms = []
     if max_delta_in_norm is not None and not (math.isfinite(max_delta_in_norm) and max_delta_in_norm > 0):
@@ -1377,10 +1521,16 @@ def adapt_arm_context_distill(
             del out, logits, per_tok_ce, mb_loss
 
         backward_passes += 1
-        torch.nn.utils.clip_grad_norm_(active_params, max_norm=1.0)
+        if separate_grad_clip:
+            for p in active_params:
+                torch.nn.utils.clip_grad_norm_([p], max_norm=1.0)
+        else:
+            torch.nn.utils.clip_grad_norm_(active_params, max_norm=1.0)
         if checkpoint is not None:
             checkpoint()
         optimizer.step()
+        if scheduler is not None:
+            scheduler.step()
         if max_delta_in_norm is not None and arm_name == "score_and_input_alias":
             with torch.no_grad():
                 # MPS does not support float64; measure its small row on CPU.
@@ -1389,6 +1539,7 @@ def adapt_arm_context_distill(
                 if nrm > max_delta_in_norm:
                     # Leave one float32 epsilon for the stored row's rounding.
                     adapter.delta_in.mul_((1 - torch.finfo(adapter.delta_in.dtype).eps) * max_delta_in_norm / nrm)
+                    capped_steps += 1
                 post = float(adapter.delta_in.to(norm_device, torch.float64).norm().item())
                 if not math.isfinite(post) or post > max_delta_in_norm:
                     raise ArithmeticError("Input-row projection failed")
@@ -1396,6 +1547,7 @@ def adapt_arm_context_distill(
         if report_step is not None and (_step + 1) % 15 == 0:
             report_step(_step + 1)
         loss_trace.append(step_loss_val)
+        delta_in_norm_trace.append(round(float(adapter.delta_in.detach().norm().item()), 6))
         if step_compact_kl_n > 0:
             post_kl_trace.append(step_compact_kl_sum / float(step_compact_kl_n))
         if step_retain_kl_n > 0:
@@ -1409,6 +1561,19 @@ def adapt_arm_context_distill(
     if checkpoint is not None:
         checkpoint()
     inv = adapter.verify_parameter_invariance(arm_name, checkpoint=checkpoint)
+    init_kl = post_kl_trace[0] if post_kl_trace else None
+    fin_kl = post_kl_trace[-1] if post_kl_trace else None
+    rel_kl_drop = (
+        round((init_kl - fin_kl) / max(init_kl, 1e-8), 4)
+        if (init_kl is not None and fin_kl is not None)
+        else None
+    )
+    final_din_l2 = float(adapter.delta_in.detach().norm().item())
+    cap_ok = (
+        True
+        if max_delta_in_norm is None
+        else final_din_l2 <= float(max_delta_in_norm) + 1e-4
+    )
     return {
         "arm": arm_name,
         "adaptation_mode": "context_distill",
@@ -1423,8 +1588,10 @@ def adapt_arm_context_distill(
         "peak_rss_bytes": get_peak_rss_bytes(),
         "initial_loss": loss_trace[0] if loss_trace else None,
         "final_loss": loss_trace[-1] if loss_trace else None,
-        "initial_post_kl": post_kl_trace[0] if post_kl_trace else None,
-        "final_post_kl": post_kl_trace[-1] if post_kl_trace else None,
+        "initial_post_kl": init_kl,
+        "final_post_kl": fin_kl,
+        "post_kl_relative_drop": rel_kl_drop,
+        "post_kl_trace": [round(x, 5) for x in post_kl_trace],
         "initial_retain_kl": retain_kl_trace[0] if retain_kl_trace else None,
         "final_retain_kl": retain_kl_trace[-1] if retain_kl_trace else None,
         "loss_positions_matched": True,
@@ -1437,6 +1604,12 @@ def adapt_arm_context_distill(
         "delta_out": adapter.delta_out.detach().clone(),
         "delta_in": adapter.delta_in.detach().clone(),
         "delta_out_l2": float(adapter.delta_out.detach().norm().item()),
-        "delta_in_l2": float(adapter.delta_in.detach().norm().item()),
+        "delta_in_l2": final_din_l2,
+        "max_delta_in_norm": max_delta_in_norm,
+        "delta_in_norm_capped_steps": capped_steps,
+        "delta_in_cap_respected": cap_ok,
+        "delta_in_norm_trace": delta_in_norm_trace,
+        "separate_grad_clip": bool(separate_grad_clip),
+        "use_cosine_lr": bool(use_cosine_lr),
         "invariance": inv,
     }

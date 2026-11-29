@@ -778,3 +778,238 @@ def summarize_paired_search_outcomes(
             "score_only_vs_ordinary": _paired_diff("score_only_alias", "ordinary_named_fn"),
         },
     }
+
+
+def extract_summary_hostility_features(
+    snapshot: dict[str, Any],
+    *,
+    summary_token_budget: int = 60,
+) -> dict[str, Any]:
+    """Extract strictly switch-visible contract complexity features (zero oracle labels).
+
+    Estimates whether the helper's post-call return contract can fit losslessly inside
+    `summary_token_budget` tokens using ONLY the switch-visible helper manual.
+    """
+    helper_name = snapshot["helper_name"]
+    spec = HELPER_SPECS.get(helper_name)
+    if spec is not None:
+        desc = spec.description
+        sig = spec.signature
+        manual_words = len(spec.exposure_block(spec.name).split())
+    else:
+        desc = snapshot.get("switch_exposure", {}).get("ordinary_named_fn_arm", "")
+        sig = snapshot.get("helper_signature", "")
+        manual_words = len(desc.split())
+
+    # Approximate token count from word count (~1.35 tok/word for technical specs).
+    manual_tok_est = int(round(manual_words * 1.35))
+    desc_tok_est = int(round(len(desc.split()) * 1.35))
+
+    ret_part = sig.split("->", 1)[1].strip() if "->" in sig else ""
+    arity = 1
+    if "tuple[" in ret_part:
+        inner = ret_part[ret_part.find("[") + 1 : ret_part.rfind("]")]
+        depth = 0
+        commas = 0
+        for ch in inner:
+            if ch == "[":
+                depth += 1
+            elif ch == "]":
+                depth -= 1
+            elif ch == "," and depth == 0:
+                commas += 1
+        arity = commas + 1
+
+    # Count explicit numeric status codes (`0=`, `1=`, ...) and bitmask clauses (`&1`, `&2`, ...).
+    status_clauses = len(re.findall(r"\b\d+=[A-Z_]+", desc))
+    flag_bits = len(re.findall(r"&\s*\d+", desc))
+    overflow_ratio = round(desc_tok_est / max(1, int(summary_token_budget)), 4)
+
+    return {
+        "manual_token_estimate": manual_tok_est,
+        "description_token_estimate": desc_tok_est,
+        "summary_token_budget": int(summary_token_budget),
+        "summary_overflow_ratio": overflow_ratio,
+        "return_tuple_arity": arity,
+        "status_code_clauses": status_clauses,
+        "bitmask_flag_clauses": flag_bits,
+        "is_summary_hostile_estimate": bool(
+            overflow_ratio >= 1.8 and (arity >= 4 or status_clauses >= 4 or flag_bits >= 3)
+        ),
+    }
+
+
+@dataclass(frozen=True)
+class AlternativeAwarePrediction:
+    problem_id: str
+    family: str
+    helper_name: str
+    symptom_match_score: float
+    summary_overflow_ratio: float
+    is_summary_hostile_estimate: bool
+    setup_cost_attempt_equiv: float
+    predicted_net_benefit: float
+    decision: str  # "INSTALL" or "SKIP"
+    visible_features: dict[str, Any]
+
+
+def predict_installation_vs_alternatives(
+    snapshot: dict[str, Any],
+    *,
+    summary_token_budget: int = 60,
+    min_symptom_match_score: float = 0.45,
+    min_summary_overflow_ratio: float = 1.8,
+    min_remaining_attempt_cap: int = 2,
+    setup_cost_per_step_attempt_equiv: float = 0.05,
+    min_net_benefit_to_install: float = 0.25,
+) -> AlternativeAwarePrediction:
+    """Frozen helper-agnostic Rung 2 rule predicting when installation beats BOTH cheaper alternatives.
+
+    Predicts `INSTALL` only when pre-switch features indicate:
+      1. The failing transcript genuinely depends on the helper (`symptom_match_score >= threshold`),
+      2. The helper's return contract overflows the compact summary budget (summary-hostile), AND
+      3. Expected gain over remaining budget clears setup cost (`predicted_net_benefit >= threshold`).
+    Says `SKIP` on decoys, summary-friendly helpers, and budget-starved switches.
+    """
+    sanitized = dict(snapshot)
+    sanitized["utility_regime"] = "REDACTED"
+    base = predict_switch_benefit(
+        sanitized,
+        setup_cost_per_step_attempt_equiv=setup_cost_per_step_attempt_equiv,
+        min_net_benefit_to_adapt=min_net_benefit_to_install,
+    )
+    sh_feats = extract_summary_hostility_features(sanitized, summary_token_budget=summary_token_budget)
+    cap = int(
+        sanitized.get("remaining_budget", {}).get(
+            "remaining_attempts", sanitized.get("remaining_attempt_cap", 1)
+        )
+    )
+    hostile = bool(
+        sh_feats["summary_overflow_ratio"] >= float(min_summary_overflow_ratio)
+        and sh_feats["is_summary_hostile_estimate"]
+    )
+    useful = float(base.symptom_match_score) >= float(min_symptom_match_score)
+    budget_ok = cap >= int(min_remaining_attempt_cap) and float(base.predicted_net_benefit) >= float(
+        min_net_benefit_to_install
+    )
+    decision = "INSTALL" if (useful and hostile and budget_ok) else "SKIP"
+    return AlternativeAwarePrediction(
+        problem_id=str(sanitized["problem_id"]),
+        family=str(sanitized["family"]),
+        helper_name=str(sanitized["helper_name"]),
+        symptom_match_score=float(base.symptom_match_score),
+        summary_overflow_ratio=float(sh_feats["summary_overflow_ratio"]),
+        is_summary_hostile_estimate=hostile,
+        setup_cost_attempt_equiv=float(base.setup_cost_attempt_equiv),
+        predicted_net_benefit=float(base.predicted_net_benefit),
+        decision=decision,
+        visible_features={**base.visible_features, **sh_feats},
+    )
+
+
+def evaluate_rung2_vs_alternatives(
+    items: list[dict[str, Any]],
+    *,
+    train_families: set[str] | frozenset[str],
+    min_win_recall: float = 0.60,
+    min_loss_recall: float = 0.60,
+    helper_length_min_lines: int = 28,
+) -> dict[str, Any]:
+    """Score frozen pre-switch rule predicting when installation beats BOTH `score_only` and `ordinary+summary`.
+
+    Each item must contain:
+      - `snapshot` (pre-switch snapshot dict)
+      - `realized_net_utility` (float: realized gain of `score_and_input_alias` minus best of
+        `{score_only_alias, ordinary_named_fn_summary}` and setup overhead; >0 is a realized win, <=0 is a loss/no-win)
+    Enforces:
+      - Zero overlap with `train_families` (separate evaluation families required).
+      - Presence of both realized positive cases and negative cases (decoys / summary-friendly cases).
+      - Strictly higher realized net utility than ALL FOUR baselines:
+        `always_install`, `never_install`, `simple_helper_length`, `setup_cost_vs_remaining_budget`.
+      - `win_recall >= min_win_recall` AND `loss_recall >= min_loss_recall`.
+    """
+    if not items:
+        raise ValueError("evaluate_rung2_vs_alternatives requires non-empty items")
+
+    eval_fams = {str(it["snapshot"]["family"]) for it in items}
+    overlap = sorted(eval_fams & set(train_families))
+    if overlap:
+        raise ValueError(f"Rung 2 validation families overlap training families: {overlap}")
+
+    policies = (
+        "frozen_alternative_aware_rule",
+        "always_install",
+        "never_install",
+        "simple_helper_length",
+        "setup_cost_vs_remaining_budget",
+    )
+    decs: dict[str, list[str]] = {p: [] for p in policies}
+    utils: list[float] = []
+    rows: list[dict[str, Any]] = []
+
+    for it in items:
+        snap = it["snapshot"]
+        u = float(it["realized_net_utility"])
+        utils.append(u)
+        pred = predict_installation_vs_alternatives(snap)
+        spec = HELPER_SPECS.get(snap["helper_name"])
+        helper_lines = len(spec.source_code().splitlines()) if spec is not None else 0
+        rem_b = snap.get("remaining_budget", {})
+        cap = int(rem_b.get("remaining_attempts", snap.get("remaining_attempt_cap", 1)))
+        setup_steps = int(rem_b.get("setup_budget_steps", snap.get("setup_budget_steps", 0)))
+        setup_ratio_ok = (setup_steps * 0.05) < (0.35 * max(1, cap))
+
+        decs["frozen_alternative_aware_rule"].append(pred.decision)
+        decs["always_install"].append("INSTALL")
+        decs["never_install"].append("SKIP")
+        decs["simple_helper_length"].append("INSTALL" if helper_lines >= int(helper_length_min_lines) else "SKIP")
+        decs["setup_cost_vs_remaining_budget"].append("INSTALL" if setup_ratio_ok else "SKIP")
+        rows.append(
+            {
+                "problem_id": pred.problem_id,
+                "family": pred.family,
+                "decision": pred.decision,
+                "realized_net_utility": round(u, 4),
+                "symptom_match_score": round(pred.symptom_match_score, 4),
+                "summary_overflow_ratio": round(pred.summary_overflow_ratio, 4),
+            }
+        )
+
+    wins = sum(1 for u in utils if u > 0.0)
+    losses = sum(1 for u in utils if u <= 0.0)
+    pol_stats: dict[str, Any] = {}
+    for pol in policies:
+        ds = decs[pol]
+        tot_u = sum(u if d == "INSTALL" else 0.0 for d, u in zip(ds, utils))
+        tp = sum(1 for d, u in zip(ds, utils) if d == "INSTALL" and u > 0.0)
+        tn = sum(1 for d, u in zip(ds, utils) if d == "SKIP" and u <= 0.0)
+        wr = tp / wins if wins else 0.0
+        lr = tn / losses if losses else 0.0
+        pol_stats[pol] = {
+            "total_net_utility": round(tot_u, 4),
+            "install_count": sum(1 for d in ds if d == "INSTALL"),
+            "skip_count": sum(1 for d in ds if d == "SKIP"),
+            "win_recall": round(wr, 4),
+            "loss_recall": round(lr, 4),
+            "balanced_accuracy": round(0.5 * (wr + lr), 4),
+        }
+
+    frz = pol_stats["frozen_alternative_aware_rule"]
+    beats = {
+        b: frz["total_net_utility"] > pol_stats[b]["total_net_utility"]
+        for b in ("always_install", "never_install", "simple_helper_length", "setup_cost_vs_remaining_budget")
+    }
+    recalls_ok = frz["win_recall"] >= float(min_win_recall) and frz["loss_recall"] >= float(min_loss_recall)
+    earned = bool(wins > 0 and losses > 0 and all(beats.values()) and recalls_ok)
+    return {
+        "stage": "stage2_rung2_vs_alternatives",
+        "earned": earned,
+        "verdict": "RUNG2_EARNED_VS_ALTERNATIVES" if earned else "RUNG2_NOT_EARNED",
+        "evaluation_families": sorted(eval_fams),
+        "realized_wins": wins,
+        "realized_losses_or_ties": losses,
+        "beats_baselines": beats,
+        "win_and_loss_recall_ok": recalls_ok,
+        "policies": pol_stats,
+        "rows": rows,
+    }
