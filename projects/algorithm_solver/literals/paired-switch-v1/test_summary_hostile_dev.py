@@ -30,6 +30,10 @@ from summary_hostile_families import (
     SUMMARY_HOSTILE_HELPER_SPECS,
     verify_summary_hostile_suite,
 )
+# Restore global HELPER_SPECS after module import so co-discovered test suites
+# (e.g., test_paired_switch.py) observe the untouched 6-helper base registry.
+for _sh_name in SUMMARY_HOSTILE_HELPER_SPECS:
+    HELPER_SPECS.pop(_sh_name, None)
 from switch_engine import (
     ByteLevelTestTokenizer,
     PairedSwitchAdapter,
@@ -46,6 +50,15 @@ from work_budget import ArmBudget, OutOfBudget
 
 
 class SummaryHostileDevTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        HELPER_SPECS.update(SUMMARY_HOSTILE_HELPER_SPECS)
+
+    @classmethod
+    def tearDownClass(cls) -> None:
+        for name in SUMMARY_HOSTILE_HELPER_SPECS:
+            HELPER_SPECS.pop(name, None)
+
     def test_fresh_families_disjoint_and_verified_offline(self):
         spent_families = {p["family"] for p in ALL_DEV_PROBLEMS}
         spent_helpers = {p["helper_name"] for p in ALL_DEV_PROBLEMS}
