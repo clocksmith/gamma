@@ -24,6 +24,7 @@ import hashlib
 import json
 import os
 import random
+import re
 import sys
 from pathlib import Path
 from typing import Any
@@ -34,8 +35,8 @@ sys.path.insert(0, str(HERE))
 
 import baseline_common as bc  # noqa: E402
 
-SEED_HARD = "capacity-hybrid-certificate-v1/2026-11-26"
-SEED_ORDINARY = "capacity-hybrid-certificate-v1/ordinary-stratum/2026-11-28"
+SEED_HARD = "capacity-hybrid-certificate-v1/2026-11-29-v2"
+SEED_ORDINARY = "capacity-hybrid-certificate-v1/ordinary-stratum/2026-11-29-v2"
 SKIP_DIRS = {"node_modules", "__pycache__", "site-packages", "test", "tests"}
 FAMILY_SIZES = (3, 4, 6)
 HARD_BYTES = (300, 4_000)
@@ -43,6 +44,7 @@ ORD_DIR_BYTES = (200, 60_000)
 ORD_DIR_MAX_FILES = 40
 HARD_TARGET_FAMILIES = 40
 HARD_MAX_PER_SOURCE = 4
+HARD_OVERFLOW_MAX_PER_SOURCE = 5
 HARD_MAX_EXAMINED_PER_SOURCE = 200
 ORD_FAMILIES_PER_SOURCE = 2
 
@@ -132,6 +134,12 @@ def verify_package_version(source: str, root: Path, spec: dict[str, str]) -> tup
         lua_h = root / "src" / "lua.h"
         if lua_h.is_file():
             txt = lua_h.read_text(encoding="utf-8", errors="replace")
+            m_maj = re.search(r'#define\s+LUA_VERSION_MAJOR\s+"(\d+)"', txt)
+            m_min = re.search(r'#define\s+LUA_VERSION_MINOR\s+"(\d+)"', txt)
+            m_rel = re.search(r'#define\s+LUA_VERSION_RELEASE\s+"(\d+)"', txt)
+            if m_maj and m_min and m_rel:
+                got = f"{m_maj.group(1)}.{m_min.group(1)}.{m_rel.group(1)}"
+                return (got == want), f"src/lua.h version={got}"
             if f'"{want}"' in txt or want in txt:
                 return True, f"src/lua.h matches {want}"
         return False, f"lua.h does not confirm {want}"
@@ -264,72 +272,80 @@ def select_both_strata(
         }
 
     hard_corpora: dict[str, dict[str, Any]] = {}
-    while len(hard_corpora) < hard_target:
-        progressed = False
-        for src in rr_sources:
-            if len(hard_corpora) >= hard_target:
-                break
-            st = per_src_state[src]
-            if st["exhausted"] or st["accepted"] >= hard_max_per_source or st["examined"] >= HARD_MAX_EXAMINED_PER_SOURCE:
-                st["exhausted"] = True
-                continue
-            dirs_order = st["dirs_order"]
-            found_cand = None
-            attempts = 0
-            while attempts < 2 * len(dirs_order):
-                dname = dirs_order[st["turn"] % len(dirs_order)]
-                st["turn"] += 1
-                attempts += 1
-                size = st["rng"].choice(FAMILY_SIZES)
-                avail = [r for r in source_dirs_hard[src][dname] if (src, r[0]) not in used_files]
-                if len(avail) < size:
+    caps_to_try = [hard_max_per_source]
+    if HARD_OVERFLOW_MAX_PER_SOURCE > hard_max_per_source:
+        caps_to_try.append(HARD_OVERFLOW_MAX_PER_SOURCE)
+
+    for active_cap in caps_to_try:
+        while len(hard_corpora) < hard_target:
+            progressed = False
+            for src in rr_sources:
+                if len(hard_corpora) >= hard_target:
+                    break
+                st = per_src_state[src]
+                if st["exhausted"] or st["accepted"] >= active_cap or st["examined"] >= HARD_MAX_EXAMINED_PER_SOURCE:
                     continue
-                start = st["rng"].randrange(len(avail) - size + 1)
-                chosen = avail[start : start + size]
-                if len({r[1] for r in chosen}) < size:
+                dirs_order = st["dirs_order"]
+                found_cand = None
+                attempts = 0
+                max_attempts = 50 * len(dirs_order)
+                while attempts < max_attempts:
+                    dname = dirs_order[st["turn"] % len(dirs_order)]
+                    st["turn"] += 1
+                    attempts += 1
+                    size = st["rng"].choice(FAMILY_SIZES)
+                    avail = [r for r in source_dirs_hard[src][dname] if (src, r[0]) not in used_files]
+                    if len(avail) < size:
+                        continue
+                    start = st["rng"].randrange(len(avail) - size + 1)
+                    chosen = avail[start : start + size]
+                    if len({r[1] for r in chosen}) < size:
+                        continue
+                    found_cand = (dname, chosen)
+                    break
+                if found_cand is None:
+                    st["exhausted"] = True
                     continue
-                found_cand = (dname, chosen)
+                progressed = True
+                dname, chosen = found_cand
+                st["examined"] += 1
+                for rel_p, _, _ in chosen:
+                    used_files.add((src, rel_p))
+                progs = [raw.decode("utf-8") for _, raw, _ in chosen]
+                alpha, rank = block_rank_only(progs)
+                accepted = rank < alpha
+                cid = None
+                if accepted:
+                    st["accepted"] += 1
+                    cid = f"H{len(hard_corpora) + 1:02d}"
+                    hard_corpora[cid] = {
+                        "stratum": "hard_non_saturated",
+                        "source": src,
+                        "pin": sources_spec[src]["pin"],
+                        "licence": sources_spec[src]["licence"],
+                        "directory": dname,
+                        "alphabet": alpha,
+                        "rank": rank,
+                        "files": [{"path": p, "bytes": len(raw), "sha256": h} for p, raw, h in chosen],
+                        "programs": progs,
+                    }
+                selection_log.append(
+                    {
+                        "stratum": "hard_non_saturated",
+                        "pass_cap": active_cap,
+                        "source": src,
+                        "directory": dname,
+                        "files": [{"path": p, "bytes": len(raw), "sha256": h} for p, raw, h in chosen],
+                        "alphabet": alpha,
+                        "rank": rank,
+                        "accepted": accepted,
+                        "corpus_id": cid,
+                        "reason": "r_lt_alphabet" if accepted else "saturated",
+                    }
+                )
+            if not progressed:
                 break
-            if found_cand is None:
-                st["exhausted"] = True
-                continue
-            progressed = True
-            dname, chosen = found_cand
-            st["examined"] += 1
-            for rel_p, _, _ in chosen:
-                used_files.add((src, rel_p))
-            progs = [raw.decode("utf-8") for _, raw, _ in chosen]
-            alpha, rank = block_rank_only(progs)
-            accepted = rank < alpha
-            cid = None
-            if accepted:
-                st["accepted"] += 1
-                cid = f"H{len(hard_corpora) + 1:02d}"
-                hard_corpora[cid] = {
-                    "stratum": "hard_non_saturated",
-                    "source": src,
-                    "pin": sources_spec[src]["pin"],
-                    "licence": sources_spec[src]["licence"],
-                    "directory": dname,
-                    "alphabet": alpha,
-                    "rank": rank,
-                    "files": [{"path": p, "bytes": len(raw), "sha256": h} for p, raw, h in chosen],
-                    "programs": progs,
-                }
-            selection_log.append(
-                {
-                    "stratum": "hard_non_saturated",
-                    "source": src,
-                    "directory": dname,
-                    "files": [{"path": p, "bytes": len(raw), "sha256": h} for p, raw, h in chosen],
-                    "alphabet": alpha,
-                    "rank": rank,
-                    "accepted": accepted,
-                    "corpus_id": cid,
-                    "reason": "r_lt_alphabet" if accepted else "saturated",
-                }
-            )
-        if not progressed:
+        if len(hard_corpora) >= hard_target:
             break
 
     # --- Stratum 2: Separately Frozen Ordinary-Directory Stratum (NO rank filter, file-disjoint from Stratum 1!) ---
@@ -343,7 +359,7 @@ def select_both_strata(
         rng.shuffle(dirs_order)
         got = 0
         turn = 0
-        while got < ord_families_per_source and dirs_order and turn < 20 * len(dirs_order):
+        while got < ord_families_per_source and dirs_order and turn < 50 * len(dirs_order):
             dname = dirs_order[turn % len(dirs_order)]
             turn += 1
             size = rng.choice(FAMILY_SIZES)

@@ -485,3 +485,18 @@ In addition to the 40 unseen non-saturated families (`r < |Sigma|`, Stratum 1: `
 
 All implementation files, `O5_RESOLUTION.md`, `frozen_gating_rule.json`, `DEV_GATING_FIT.md`, and `audit-hybrid-receipt.json` are verified on seen data / synthetic audit corpora only and pinned in `SHA256SUMS-CODE`. **The fresh panel has NOT been downloaded, selected, or scored.**
 
+---
+
+## Dated Pre-Freeze Amendment 2 (2026-11-29 UTC — Pre-Freeze Selection Supersession After 39/40 Exhaustion; Zero Solver Runs)
+
+Before committing `SHA256SUMS-CORPUS` and with **zero** solver arms, bounds, trees, or dictionaries computed on any fresh corpus:
+
+1. **Draft selection outcome (voided per Selection rule item 4):** All 15 pinned packages downloaded and version-verified with `0` drops (fixing `select_instances.py`'s `lua.h` parser for `#define LUA_VERSION_MAJOR/MINOR/RELEASE`). Under the draft seed `capacity-hybrid-certificate-v1/2026-11-26` and `HARD_MAX_PER_SOURCE = 4`, 9 sources hit the cap of `4` (`core-js`, `d3-shape`, `dayjs`, `django`, `eslint-plugin-react`, `graphql`, `mathjs`, `pygments`, `ramda` -> `36`), 3 sources yielded `1` each before exhausting (`d3-array`, `d3-scale`, `fp-ts` -> `3`), and 3 sources yielded `0` before exhausting (`underscore`, `networkx`, and `lua`, whose final 3 unused headers also had `rank = 82 = |Sigma|`), stopping at **39/40** non-saturated families. Per Section "Selection rule" item 4, that draft draw was voided and discarded without adding anything by hand.
+2. **Superseding mechanical selection rule (same 15 pinned packages, zero hand-curation, fresh seeds):**
+   - Fresh seeds: `SEED_HARD = "capacity-hybrid-certificate-v1/2026-11-29-v2"` (Stratum 1) and `SEED_ORDINARY = "capacity-hybrid-certificate-v1/ordinary-stratum/2026-11-29-v2"` (Stratum 2).
+   - Per-turn directory retry bound: `50 * len(dirs_order)` (matching `../capacity-deficit-race-v1/select_instances.py:118`), replacing `2 * len(dirs_order)` so a directory with `>= 3` unused files is never prematurely marked exhausted.
+   - **Two-pass round-robin per-source cap** for Stratum 1: pass 1 uses `cap = 4` per source so every source gets full representation first; if pass 1 exhausts below `40` accepted families, pass 2 increments the cap to `5` per source across remaining non-exhausted sources in the same seeded round-robin order (and stops immediately at `40`).
+   - Stratum 2 (`instances-ordinary.json`, zero rank filter, strictly file-disjoint from Stratum 1) selects up to `2` ordinary sibling-file families (`300..4,000` B) and `1` full ordinary directory (`200..60,000` B, capped at `40` files) from each source's remaining unused files.
+3. **Binding commit:** `select_instances.py` is run once under this superseding rule and its outputs are committed together with `SHA256SUMS-CORPUS` before any arm executes on any fresh corpus.
+
+
