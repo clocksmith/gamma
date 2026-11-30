@@ -21,8 +21,8 @@ from __future__ import annotations
 import hashlib
 import random
 from abc import ABC, abstractmethod
-from dataclasses import dataclass
-from typing import Any, Sequence
+from dataclasses import dataclass, field
+from typing import Any, Callable, Sequence
 
 from channels import ChannelSpec
 
@@ -37,10 +37,29 @@ class StatefulSessionLeakError(RuntimeError):
 
 @dataclass(frozen=True)
 class AllowedTools:
-    """Explicitly declared tool contract shared identically across compared arms."""
+    """Explicitly declared tool contract shared identically across compared arms.
+
+    When invoked by `budget_runner.evaluate_arm_enforced`, `remaining_wall_fn` exposes the live
+    remaining arm wall-clock budget (`max_total_wall_s - elapsed`) so intermediate execution
+    tool loops inside sender/receiver can abort before exceeding the arm horizon.
+    """
     allow_candidate_exec: bool = False
     allow_network: bool = False
     allow_filesystem: bool = False
+    remaining_wall_fn: Callable[[], float] | None = field(default=None, compare=False, repr=False)
+
+    def remaining_wall_s(self) -> float:
+        if self.remaining_wall_fn is None:
+            return float("inf")
+        return float(self.remaining_wall_fn())
+
+    def with_remaining_wall_fn(self, fn: Callable[[], float]) -> "AllowedTools":
+        return AllowedTools(
+            allow_candidate_exec=self.allow_candidate_exec,
+            allow_network=self.allow_network,
+            allow_filesystem=self.allow_filesystem,
+            remaining_wall_fn=fn,
+        )
 
 
 class SenderAgent(ABC):
@@ -94,8 +113,12 @@ def render_sender_prompt(task: Any) -> str:
 def render_receiver_pre_message_prompt(task: Any) -> str:
     """Render the exact pre-message string shown to Model B (receiver).
 
-    Contains ONLY: family, function name, prerequisites, buggy source, and candidate patches.
-    NEVER contains task_id, group_id, split, canonical_patch_id, or failing_trace.
+    Supports both:
+      - Candidate-selection tasks (`task.candidates` non-empty; preserves public v2 regression bytes).
+      - Open-ended Option B synthesis tasks (`task.candidates` empty; renders `instructions` and
+        `buggy_source` with no candidate list so B must synthesize executable Python code).
+
+    NEVER contains task_id, group_id, split, canonical_patch_id, reference_source, or failing_trace.
     """
     lines = [
         "ROLE: RECEIVER_B",
@@ -105,10 +128,23 @@ def render_receiver_pre_message_prompt(task: Any) -> str:
     ]
     for req in task.prerequisites:
         lines.append(f"  - {req}")
-    lines.extend(["BUGGY_SOURCE:", task.buggy_source.rstrip(), "CANDIDATES:"])
-    for cand in task.candidates:
-        lines.append(f"--- CANDIDATE {cand.patch_id} ---")
-        lines.append(cand.code.rstrip())
+    instructions = getattr(task, "instructions", None)
+    if instructions:
+        lines.extend(["INSTRUCTIONS:", instructions.rstrip()])
+    cands = getattr(task, "candidates", ())
+    if cands:
+        lines.extend(["BUGGY_SOURCE:", task.buggy_source.rstrip(), "CANDIDATES:"])
+        for cand in cands:
+            lines.append(f"--- CANDIDATE {cand.patch_id} ---")
+            lines.append(cand.code.rstrip())
+    else:
+        lines.extend(
+            [
+                "BUGGY_SOURCE:",
+                task.buggy_source.rstrip(),
+                "SYNTHESIS_MODE: OUTPUT_EXECUTABLE_PYTHON_FUNCTION",
+            ]
+        )
     lines.append("END_RECEIVER_PRE_MESSAGE")
     return "\n".join(lines) + "\n"
 
@@ -131,20 +167,23 @@ def pre_message_prompt_hash(task: Any) -> str:
 
 
 def assert_rendered_sender_prompt_isolated(task: Any, rendered_prompt: str) -> None:
-    """Assert that scorer-only identifiers and candidate patches do not leak into Model A."""
+    """Assert that scorer-only identifiers, reference repair, and candidate patches do not leak into Model A."""
     if task.task_id in rendered_prompt:
         raise PromptLeakError(f"Scorer task_id {task.task_id!r} leaked into sender prompt")
     if task.group_id in rendered_prompt:
         raise PromptLeakError(f"Scorer group_id {task.group_id!r} leaked into sender prompt")
     if "CANDIDATES:" in rendered_prompt or "--- CANDIDATE " in rendered_prompt:
         raise PromptLeakError("Candidate block leaked into sender prompt")
-    for cand in task.candidates:
+    for cand in getattr(task, "candidates", ()):
         if cand.code.strip() and cand.code.strip() in rendered_prompt:
             raise PromptLeakError(f"Candidate patch {cand.patch_id} code leaked into sender prompt")
+    ref_src = getattr(task, "reference_source", None)
+    if ref_src and ref_src.strip() and ref_src.strip() in rendered_prompt and ref_src.strip() != task.buggy_source.strip():
+        raise PromptLeakError("Reference repair source leaked into sender prompt")
 
 
 def assert_rendered_receiver_prompt_isolated(task: Any, rendered_prompt: str) -> None:
-    """Assert that scorer-only identifiers and private failing trace do not leak into Model B."""
+    """Assert that scorer-only identifiers, reference repair, and private failing trace do not leak into Model B."""
     if task.task_id in rendered_prompt:
         raise PromptLeakError(f"Scorer task_id {task.task_id!r} leaked into receiver prompt")
     if task.group_id in rendered_prompt:
@@ -153,6 +192,9 @@ def assert_rendered_receiver_prompt_isolated(task: Any, rendered_prompt: str) ->
         raise PromptLeakError("Private failing_trace leaked into receiver prompt")
     if "FAILING_TRACE:" in rendered_prompt:
         raise PromptLeakError("FAILING_TRACE section header leaked into receiver prompt")
+    ref_src = getattr(task, "reference_source", None)
+    if ref_src and ref_src.strip() and ref_src.strip() in rendered_prompt and ref_src.strip() != task.buggy_source.strip():
+        raise PromptLeakError("Reference repair source leaked into receiver prompt")
 
 
 def build_label_independent_dispatch_order(num_items: int, dispatch_seed: int) -> list[int]:

@@ -37,10 +37,21 @@ Status: **CPU-verified enforcement harness on public `v2` regression ONLY (`$0` 
    - Rung 2 channel gating must beat both `always_channel` and `never_channel` on realized net utility.
    - Rung 4 reassignment (`fixed_vocab` vs `public_shorthand_in_context` vs `direct_token_meaning_revision`) stays fail-closed (`Rung4LockedError`) until a verified Rung 3 fixed-channel win exists, and requires beating both controls under identical wire-bit + verifier budgets.
 
+## Option B Scorer, Primary Channel, and Comparison Freeze
+
+Option B (unseen compositional and parameterized executable repair synthesis in `20` payload bits / `3` serialized bytes) is frozen on CPU prior to independent holdout authoring:
+- Freeze specification & config: [`OPTION_B_FREEZE_SPEC.md`](OPTION_B_FREEZE_SPEC.md), [`option_b_freeze_config.json`](option_b_freeze_config.json), [`SHA256SUMS-OPTION-B-SCORER-FREEZE`](SHA256SUMS-OPTION-B-SCORER-FREEZE).
+- Primary channel: `sym_5x16_wire24b` (`5 x 16`-way symbols = `20` payload bits + `4`-bit pinned tag = `3` bytes).
+- Secondary comparison: `sym_4x32_wire24b` (`4 x 32`-way symbols = `20` payload bits + `4`-bit pinned tag = `3` bytes).
+- Development family & CPU audit: [`option_b_dev_family.py`](option_b_dev_family.py), [`option_b_baselines.py`](option_b_baselines.py), [`run_option_b_dev_audit.py`](run_option_b_dev_audit.py), [`option_b_dev_audit_receipt.json`](option_b_dev_audit_receipt.json).
+
 ## CPU Verification
 
 ```bash
 cd projects/algorithm_solver/literals/bits-coop-repair-harness
+shasum -a 256 -c SHA256SUMS-OPTION-B-SCORER-FREEZE
 python3 test_hardened_harness.py
+python3 test_option_b.py
+python3 run_option_b_dev_audit.py
 python3 run_public_v2_regression.py
 ```

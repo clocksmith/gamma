@@ -17,6 +17,7 @@ Enforces every experimental requirement in code rather than prose:
 """
 from __future__ import annotations
 
+import inspect
 import math
 import time
 from dataclasses import dataclass
@@ -63,32 +64,67 @@ class ArmSpec:
     notes: str = ""
 
 
+def _verify_fn_accepts_deadline(verify_fn: Callable[..., dict[str, Any]]) -> bool:
+    try:
+        sig = inspect.signature(verify_fn)
+    except (TypeError, ValueError):
+        return False
+    for p in sig.parameters.values():
+        if p.name == "deadline_s" or p.kind == inspect.Parameter.VAR_KEYWORD:
+            return True
+    return False
+
+
 def _verify_choice(
     task: Any,
-    chosen_id: str | None,
-    verify_fn: Callable[[Any, str | None], dict[str, Any]],
+    chosen_output: str | None,
+    verify_fn: Callable[..., dict[str, Any]],
+    *,
+    deadline_s: float,
+    accepts_deadline: bool,
 ) -> dict[str, Any]:
-    cand_map = {c.patch_id: c.code for c in task.candidates}
-    if chosen_id is None:
+    if chosen_output is None:
         return {"passed": False, "reason": "receiver_none", "verify_ms": 0.0}
-    if chosen_id not in cand_map:
-        return {"passed": False, "reason": f"unknown_patch_id:{chosen_id}", "verify_ms": 0.0}
-    return verify_fn(task, cand_map[chosen_id])
+    cands = getattr(task, "candidates", ())
+    if cands:
+        cand_map = {c.patch_id: c.code for c in cands}
+        if chosen_output not in cand_map:
+            return {"passed": False, "reason": f"unknown_patch_id:{chosen_output}", "verify_ms": 0.0}
+        code_to_verify = cand_map[chosen_output]
+    else:
+        # Option B open-ended synthesis mode: receiver outputs executable Python code directly
+        code_to_verify = chosen_output
+    if accepts_deadline:
+        return verify_fn(task, code_to_verify, deadline_s=deadline_s)
+    return verify_fn(task, code_to_verify)
 
 
 def evaluate_arm_enforced(
     tasks: Sequence[Any],
     arm: ArmSpec,
     *,
-    verify_fn: Callable[[Any, str | None], dict[str, Any]],
+    verify_fn: Callable[..., dict[str, Any]],
     dispatch_seed: int = 20261129,
     shuffle_mode: str = "none",  # "none" | "unconditional" | "changed_payload_stress"
     shuffle_seed: int = 20261129,
+    clock_fn: Callable[[], float] | None = None,
 ) -> dict[str, Any]:
-    """Run one arm under strict prompt isolation, session reset, byte-cost, and budget enforcement."""
+    """Run one arm under strict prompt isolation, session reset, byte-cost, and deadline enforcement.
+
+    Deadline invariant:
+      - Passes remaining wall budget (`deadline_s = max_total_wall_s - charged_wall_s`) to `verify_fn`
+        whenever `verify_fn` accepts `deadline_s` or `**kwargs`.
+      - Re-checks `charged_wall_s > max_total_wall_s` AFTER sender, AFTER receiver, and AFTER
+        verification. Any completion finishing past the arm's wall horizon is REJECTED as
+        `passed = False` (`BUDGET_EXHAUSTED_WALL_LATE_*`) in the full denominator.
+    """
     if shuffle_mode not in ("none", "unconditional", "changed_payload_stress"):
         raise ValueError(f"Unknown shuffle_mode: {shuffle_mode}")
 
+    def _now() -> float:
+        return clock_fn() if clock_fn is not None else time.perf_counter()
+
+    accepts_deadline = _verify_fn_accepts_deadline(verify_fn)
     n = len(tasks)
     dispatch_order = build_label_independent_dispatch_order(n, dispatch_seed)
 
@@ -97,6 +133,7 @@ def evaluate_arm_enforced(
     used_verifier_calls = 0
     used_wire_bits = 0
     budget_exhausted_cases = 0
+    late_completion_rejections = 0
     noncanonical_rejections = 0
     total_sender_s = 0.0
     total_receiver_s = 0.0
@@ -134,11 +171,15 @@ def evaluate_arm_enforced(
                 budget_exhausted_cases += 1
                 break
             arm.sender.reset_session()
-            t0 = time.perf_counter()
+            t0 = _now()
+            base_wall = charged_wall_s
+            tx_tools = arm.tools.with_remaining_wall_fn(
+                lambda _t0=t0, _base=base_wall: max(0.0, arm.budget.max_total_wall_s - (_base + max(0.0, _now() - _t0)))
+            )
             try:
-                raw_pkt = arm.sender.send(rendered_sp, arm.channel, arm.tools)
+                raw_pkt = arm.sender.send(rendered_sp, arm.channel, tx_tools)
                 acct = validate_wire_packet(arm.channel, raw_pkt)
-                dt = time.perf_counter() - t0
+                dt = max(0.0, _now() - t0)
                 charged_wall_s += dt
                 if attempt == 0:
                     sender_s_by_idx[idx] += dt
@@ -146,12 +187,20 @@ def evaluate_arm_enforced(
                 else:
                     retry_s_by_idx[idx] += dt
                     total_retry_s += dt
+                if charged_wall_s > arm.budget.max_total_wall_s:
+                    exhausted_by_idx[idx] = True
+                    last_err = "BUDGET_EXHAUSTED_WALL_LATE_SENDER"
+                    budget_exhausted_cases += 1
+                    late_completion_rejections += 1
+                    accepted_pkt = None
+                    last_acct = None
+                    break
                 accepted_pkt = bytes(raw_pkt)
                 last_acct = acct
                 last_err = None
                 break
             except NonCanonicalPacketError as exc:
-                dt = time.perf_counter() - t0
+                dt = max(0.0, _now() - t0)
                 charged_wall_s += dt
                 if attempt == 0:
                     sender_s_by_idx[idx] += dt
@@ -160,8 +209,14 @@ def evaluate_arm_enforced(
                     retry_s_by_idx[idx] += dt
                     total_retry_s += dt
                 last_err = f"NONCANONICAL_PACKET:{exc}"
+                if charged_wall_s > arm.budget.max_total_wall_s:
+                    exhausted_by_idx[idx] = True
+                    last_err = "BUDGET_EXHAUSTED_WALL_LATE_SENDER"
+                    budget_exhausted_cases += 1
+                    late_completion_rejections += 1
+                    break
             except Exception as exc:
-                dt = time.perf_counter() - t0
+                dt = max(0.0, _now() - t0)
                 charged_wall_s += dt
                 if attempt == 0:
                     sender_s_by_idx[idx] += dt
@@ -170,6 +225,12 @@ def evaluate_arm_enforced(
                     retry_s_by_idx[idx] += dt
                     total_retry_s += dt
                 last_err = f"SENDER_ERROR:{type(exc).__name__}:{exc}"
+                if charged_wall_s > arm.budget.max_total_wall_s:
+                    exhausted_by_idx[idx] = True
+                    last_err = "BUDGET_EXHAUSTED_WALL_LATE_SENDER"
+                    budget_exhausted_cases += 1
+                    late_completion_rejections += 1
+                    break
 
         if exhausted_by_idx[idx]:
             packet_err_by_idx[idx] = last_err
@@ -271,18 +332,27 @@ def evaluate_arm_enforced(
         assert_rendered_receiver_prompt_isolated(task, rendered_rp)
         arm.receiver.reset_session()
 
-        t1 = time.perf_counter()
+        t1 = _now()
+        base_wall_rx = charged_wall_s
+        rx_tools = arm.tools.with_remaining_wall_fn(
+            lambda _t1=t1, _base=base_wall_rx: max(0.0, arm.budget.max_total_wall_s - (_base + max(0.0, _now() - _t1)))
+        )
         rec_err: str | None = None
-        chosen_id: str | None = None
+        chosen_output: str | None = None
         try:
-            chosen_id = arm.receiver.receive(rendered_rp, pkt, arm.channel, arm.tools)
+            chosen_output = arm.receiver.receive(rendered_rp, pkt, arm.channel, rx_tools)
         except Exception as exc:
             rec_err = f"RECEIVER_ERROR:{type(exc).__name__}:{exc}"
-        r_s = time.perf_counter() - t1
+        r_s = max(0.0, _now() - t1)
         charged_wall_s += r_s
         total_receiver_s += r_s
 
-        if rec_err is not None:
+        if charged_wall_s > arm.budget.max_total_wall_s:
+            budget_exhausted_cases += 1
+            late_completion_rejections += 1
+            ver = {"passed": False, "reason": "BUDGET_EXHAUSTED_WALL_LATE_RECEIVER", "verify_ms": 0.0}
+            v_s = 0.0
+        elif rec_err is not None:
             ver = {"passed": False, "reason": rec_err, "verify_ms": 0.0}
             v_s = 0.0
         elif used_verifier_calls >= arm.budget.max_verifier_calls:
@@ -294,20 +364,37 @@ def evaluate_arm_enforced(
             ver = {"passed": False, "reason": "BUDGET_EXHAUSTED_WALL", "verify_ms": 0.0}
             v_s = 0.0
         else:
+            remaining_wall_s = max(0.0, arm.budget.max_total_wall_s - charged_wall_s)
             used_verifier_calls += 1
-            tv0 = time.perf_counter()
-            ver = _verify_choice(task, chosen_id, verify_fn)
-            v_s = time.perf_counter() - tv0
+            tv0 = _now()
+            ver = _verify_choice(
+                task,
+                chosen_output,
+                verify_fn,
+                deadline_s=remaining_wall_s,
+                accepts_deadline=accepts_deadline,
+            )
+            v_s = max(0.0, _now() - tv0)
             charged_wall_s += v_s
             total_verify_s += v_s
+            # CRITICAL DEADLINE ENFORCEMENT: reject any verification completing past wall horizon!
+            if charged_wall_s > arm.budget.max_total_wall_s:
+                budget_exhausted_cases += 1
+                late_completion_rejections += 1
+                ver = {
+                    "passed": False,
+                    "reason": "BUDGET_EXHAUSTED_WALL_LATE_VERIFIER",
+                    "verify_ms": round(v_s * 1000.0, 3),
+                }
 
+        cands = getattr(task, "candidates", ())
         rows_by_idx[idx] = {
             "task_id": task.task_id,
             "group_id": task.group_id,
             "family": task.family,
             "split": task.split,
             "mode": task.mode,
-            "chosen_patch_id": chosen_id,
+            "chosen_patch_id": chosen_output if cands else ("<synthesized_code>" if chosen_output else None),
             "passed": bool(ver["passed"]),
             "reason": ver["reason"],
             "measured_wire_bytes": acct["measured_wire_bytes"],
@@ -392,6 +479,7 @@ def evaluate_arm_enforced(
             "total_charged_wall_s": round(charged_wall_s, 6),
             "verifier_calls_used": used_verifier_calls,
             "budget_exhausted_cases": budget_exhausted_cases,
+            "late_completion_rejections": late_completion_rejections,
             "noncanonical_rejections": noncanonical_rejections,
         },
         "rows": rows,

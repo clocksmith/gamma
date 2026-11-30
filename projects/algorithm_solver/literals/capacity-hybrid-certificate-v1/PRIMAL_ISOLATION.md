@@ -38,6 +38,13 @@ To isolate **primal dictionary construction** from **defect-tree branching** bef
 
 *Note on wall-clock comparability:* `r3_baseline_plus_gated_tree` (`526.6 s` open-corpora wall time) was measured in the frozen batch with fewer concurrent background processes than this additive run (`710.6 s` open-corpora wall time for `r3_primal_beam1_dive_no_tree`, which ran concurrently with cooperative-repair CPU test execution). Wall-time comparison therefore remains anchored to the frozen isolated batch; mechanism attribution (`200` vs `209` vs `211` vs `212` out of `225`) is invariant.
 
+## Language Headroom vs. Transfer and Rung 2 Tradeoff
+
+- **Language split on the `25` baseline-open canonical budget questions:** `22` JavaScript (`12` closed -> `10` remaining open) and `3` Python (`Pygments`, `0` closed -> `3` remaining open), separating low non-JS opportunity (`3` queries) from observed non-transfer (`0/3` on `Pygments`).
+- **Rung 2 benefit and price (`40` hard groups in `fresh-measurements-hard.json`):**
+  - `4` `Day.js` hard groups: `16.97 s` gated (`7` questions settled) vs `133.35 s` always searching (`10` settled) — saves `116.38 s` on heavy-tail stalls at a cost of `3` missed settlements.
+  - Other `36` hard groups: `46.27 s` gated (`101` settled) vs `47.14 s` always searching (`100` settled).
+
 ## Scope Boundary
 
 - **Do not credit defect-tree branching for the Rung 3 gain (`200 -> 212`).** Credit belongs strictly to subspace-restricted primal dictionary construction (primarily zero-defect `E(0)` primal search, plus deterministic unit propagation / `beam=1` greedy subspace diving).

@@ -1,0 +1,68 @@
+{
+  "schema": "bits-option-b-scorer-freeze/v1",
+  "frozen_utc": "2026-11-29",
+  "claim": "Option B: unseen compositional and parameterized executable repair synthesis in 20 payload bits (3 serialized bytes)",
+  "primary_channel": {
+    "name": "sym_5x16_wire24b",
+    "symbol_count": 5,
+    "alphabet_size": 16,
+    "payload_bits": 20,
+    "framing_bits": 4,
+    "padding_bits": 0,
+    "exact_byte_len": 3,
+    "exact_wire_bits": 24,
+    "codeword_cardinality": 1048576
+  },
+  "secondary_channel": {
+    "name": "sym_4x32_wire24b",
+    "symbol_count": 4,
+    "alphabet_size": 32,
+    "payload_bits": 20,
+    "framing_bits": 4,
+    "padding_bits": 0,
+    "exact_byte_len": 3,
+    "exact_wire_bits": 24,
+    "codeword_cardinality": 1048576
+  },
+  "multiplicity_policy": {
+    "primary_only_arity": "5x16_primary",
+    "if_claiming_across_both_arities": "holm_bonferroni",
+    "min_unseen_family_clusters_for_decisive_ci": 12
+  },
+  "matched_arm_contract": {
+    "payload_bits_cap": 20,
+    "serialized_bytes_cap": 3,
+    "wire_bits_cap": 24,
+    "enforce_pinned_4bit_channel_tag": true,
+    "enforce_late_completion_rejection_after_sender_receiver_verifier": true,
+    "propagate_live_remaining_wall_s_into_intermediate_tools_and_verifier": true,
+    "reset_session_per_case": true,
+    "label_independent_dispatch_order": true,
+    "required_shuffle_controls": [
+      "unconditional_within_context_permutation",
+      "changed_payload_stress_test"
+    ],
+    "drop_shuffle_collisions": false
+  },
+  "required_baselines_same_tools_and_budget": [
+    "silence_0b",
+    "typed_direct_op_operands_20b",
+    "typed_witness_exec_20b",
+    "frozen_pretrained_pair_fixed_5x16_symbols"
+  ],
+  "rung2_gate": "realized_net_utility strictly beats BOTH always_channel and never_channel",
+  "rung3_gate": "verified executed repairs within budget strictly beats strongest non-oracle fixed baseline on fresh sealed holdout families",
+  "rung4_reassignment_locked": true,
+  "dev_verification": {
+    "family": "pipeline_synth_dev",
+    "constructive_min_bit_proof_cases": 4096,
+    "constructive_min_bits": 12,
+    "distinct_b_views_across_groups": 8,
+    "typed_direct_op_operands_20b_dev_rate": 0.5156,
+    "coupled_joint_5x16_upper_bound_dev_rate": 0.9844,
+    "verified_headroom_pp": 46.88
+  },
+  "holdout_authored": false,
+  "jupiter_reserved": false,
+  "gpu_spend_usd": 0.0
+}

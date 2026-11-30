@@ -220,6 +220,147 @@ class TestHardenedCoopRepairHarness(unittest.TestCase):
         self.assertGreater(res_t["enforced_budget_accounting"]["budget_exhausted_cases"], 0)
         self.assertLess(res_t["primary_trace_disambiguated"]["family_holdout"]["passed"], 8)
 
+    def test_late_completion_deadline_rejection_regression(self) -> None:
+        """Regression test for the 701aee223 late-pass bug:
+        1.0 s budget + verifier advancing a controlled clock by 1.25 s MUST score 0/1,
+        pass remaining deadline_s into the verifier, and reject late sender/receiver/verifier passes.
+        """
+        single = [self.v2_holdout[0]]
+        oracle_tx, oracle_rx = OraclePositiveControlPair().make_agents(single)
+        arm = ArmSpec(
+            name="late_verifier_arm",
+            channel=CHANNEL_SYM_1X4_8B,
+            sender=oracle_tx,
+            receiver=oracle_rx,
+            tools=AllowedTools(),
+            budget=ArmBudget(max_total_wall_s=1.0),
+        )
+
+        # Controlled monotonic clock: verifier advances clock by 1.25 s (> 1.0 s horizon)
+        clock = [0.0]
+        seen_deadlines: list[float] = []
+
+        def fake_clock() -> float:
+            return clock[0]
+
+        def late_passing_verifier(task: Any, code: str | None, *, deadline_s: float = 0.0) -> dict[str, Any]:
+            seen_deadlines.append(deadline_s)
+            clock[0] += 1.25
+            return {"passed": True, "reason": "ok", "verify_ms": 1250.0}
+
+        res = evaluate_arm_enforced(
+            single,
+            arm,
+            verify_fn=late_passing_verifier,
+            clock_fn=fake_clock,
+        )
+        self.assertEqual(len(seen_deadlines), 1)
+        self.assertAlmostEqual(seen_deadlines[0], 1.0, places=6)
+        self.assertEqual(res["primary_trace_disambiguated"]["family_holdout"]["passed"], 0)
+        self.assertEqual(res["primary_trace_disambiguated"]["family_holdout"]["total"], 1)
+        self.assertEqual(res["rows"][0]["reason"], "BUDGET_EXHAUSTED_WALL_LATE_VERIFIER")
+        self.assertEqual(res["enforced_budget_accounting"]["late_completion_rejections"], 1)
+        self.assertEqual(res["enforced_budget_accounting"]["budget_exhausted_cases"], 1)
+
+        # Also verify an on-time completion (0.75 s <= 1.0 s) still passes cleanly!
+        clock[0] = 0.0
+        seen_deadlines.clear()
+
+        def ontime_passing_verifier(task: Any, code: str | None, *, deadline_s: float = 0.0) -> dict[str, Any]:
+            seen_deadlines.append(deadline_s)
+            clock[0] += 0.75
+            return {"passed": True, "reason": "ok", "verify_ms": 750.0}
+
+        res_ok = evaluate_arm_enforced(single, arm, verify_fn=ontime_passing_verifier, clock_fn=fake_clock)
+        self.assertEqual(res_ok["primary_trace_disambiguated"]["family_holdout"]["passed"], 1)
+        self.assertEqual(res_ok["enforced_budget_accounting"]["late_completion_rejections"], 0)
+
+        # Also verify late receiver completion (> 1.0 s) is rejected BEFORE verifier even runs!
+        clock[0] = 0.0
+        ver_called = [0]
+
+        class _LateReceiver(ReceiverAgent):
+            def reset_session(self) -> None:
+                return None
+
+            def receive(self, rendered_prompt: str, wire_bytes: bytes, channel: ChannelSpec, tools: AllowedTools) -> str | None:
+                clock[0] += 1.10
+                return oracle_rx.receive(rendered_prompt, wire_bytes, channel, tools)
+
+        def should_not_run(task: Any, code: str | None, *, deadline_s: float = 0.0) -> dict[str, Any]:
+            ver_called[0] += 1
+            return {"passed": True, "reason": "ok", "verify_ms": 0.0}
+
+        arm_late_rx = ArmSpec(
+            name="late_rx_arm",
+            channel=CHANNEL_SYM_1X4_8B,
+            sender=oracle_tx,
+            receiver=_LateReceiver(),
+            tools=AllowedTools(),
+            budget=ArmBudget(max_total_wall_s=1.0),
+        )
+        res_rx = evaluate_arm_enforced(single, arm_late_rx, verify_fn=should_not_run, clock_fn=fake_clock)
+        self.assertEqual(ver_called[0], 0)
+        self.assertEqual(res_rx["primary_trace_disambiguated"]["family_holdout"]["passed"], 0)
+        self.assertEqual(res_rx["rows"][0]["reason"], "BUDGET_EXHAUSTED_WALL_LATE_RECEIVER")
+        self.assertEqual(res_rx["enforced_budget_accounting"]["late_completion_rejections"], 1)
+
+        # Also verify late sender completion (> 1.0 s) is rejected and never forwarded!
+        clock[0] = 0.0
+
+        class _LateSender(SenderAgent):
+            def reset_session(self) -> None:
+                return None
+
+            def send(self, rendered_prompt: str, channel: ChannelSpec, tools: AllowedTools) -> bytes:
+                clock[0] += 1.15
+                return oracle_tx.send(rendered_prompt, channel, tools)
+
+        arm_late_tx = ArmSpec(
+            name="late_tx_arm",
+            channel=CHANNEL_SYM_1X4_8B,
+            sender=_LateSender(),
+            receiver=oracle_rx,
+            tools=AllowedTools(),
+            budget=ArmBudget(max_total_wall_s=1.0),
+        )
+        res_tx = evaluate_arm_enforced(single, arm_late_tx, verify_fn=should_not_run, clock_fn=fake_clock)
+        self.assertEqual(ver_called[0], 0)
+        self.assertEqual(res_tx["primary_trace_disambiguated"]["family_holdout"]["passed"], 0)
+        self.assertEqual(res_tx["rows"][0]["reason"], "BUDGET_EXHAUSTED_WALL_LATE_SENDER")
+        self.assertEqual(res_tx["enforced_budget_accounting"]["late_completion_rejections"], 1)
+
+        # Also verify live `tools.remaining_wall_s()` propagates into intermediate Receiver B tool loops
+        # so an intermediate candidate-testing loop stops at remaining <= 0 and verifier is not spawned!
+        clock[0] = 0.0
+        probes_executed = [0]
+
+        class _BudgetAwareIntermediateExecReceiver(ReceiverAgent):
+            def reset_session(self) -> None:
+                return None
+
+            def receive(self, rendered_prompt: str, wire_bytes: bytes, channel: ChannelSpec, tools: AllowedTools) -> str | None:
+                for _ in range(10):
+                    if tools.remaining_wall_s() <= 0.0:
+                        break
+                    probes_executed[0] += 1
+                    clock[0] += 0.35  # 3 probes -> 1.05 s > 1.0 s -> 4th probe refused!
+                return oracle_rx.receive(rendered_prompt, wire_bytes, channel, tools)
+
+        arm_inter = ArmSpec(
+            name="intermediate_tool_budget_arm",
+            channel=CHANNEL_SYM_1X4_8B,
+            sender=oracle_tx,
+            receiver=_BudgetAwareIntermediateExecReceiver(),
+            tools=AllowedTools(allow_candidate_exec=True),
+            budget=ArmBudget(max_total_wall_s=1.0),
+        )
+        res_inter = evaluate_arm_enforced(single, arm_inter, verify_fn=should_not_run, clock_fn=fake_clock)
+        self.assertEqual(probes_executed[0], 3)
+        self.assertEqual(ver_called[0], 0)
+        self.assertEqual(res_inter["primary_trace_disambiguated"]["family_holdout"]["passed"], 0)
+        self.assertEqual(res_inter["rows"][0]["reason"], "BUDGET_EXHAUSTED_WALL_LATE_RECEIVER")
+
     def test_rendered_prompt_isolation_view_audit_and_leak_rejection(self) -> None:
         # All 204 v2 tasks render clean prompts
         for t in self.v2_tasks:

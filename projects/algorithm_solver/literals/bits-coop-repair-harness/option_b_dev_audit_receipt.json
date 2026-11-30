@@ -1,0 +1,1011 @@
+{
+  "schema": "bits-option-b-dev-audit/v1",
+  "claim_selected": "Option B: unseen compositional & parameterized repair synthesis",
+  "primary_channel": "sym_5x16_wire24b (5 x 16-way symbols = 20 payload bits in 3 serialized bytes)",
+  "secondary_channel": "sym_4x32_wire24b (4 x 32-way symbols = 20 payload bits in 3 serialized bytes)",
+  "holdout_authored": false,
+  "jupiter_reserved": false,
+  "gpu_spend_usd": 0.0,
+  "proof_12bit_minimum": {
+    "proof_kind": "constructive_executable_K4096_clique",
+    "group_id": "pipeline_synth_dev_g00",
+    "fn_name": "filter_signal",
+    "rendered_b_pre_message_sha256": "1550d7c2b9c5ad36964494408a530fbe1706903b41f77da1399f37477da64c6b",
+    "distinct_rendered_b_views": 1,
+    "exhibited_cases": 4096,
+    "pairwise_mutually_incompatible_cases": 4096,
+    "chromatic_number_lower_bound": 4096,
+    "minimum_payload_bits_required": 12,
+    "max_2bit_oracle_pass_rate": 0.000977,
+    "max_11bit_channel_pass_rate": 0.5,
+    "shared_probe_count": 16,
+    "marginal_cardinalities_in_4096_slice": {
+      "g_op": 4,
+      "g_k": 8,
+      "c_op": 8,
+      "c_a": 8,
+      "b_hi": 16,
+      "a_op": 4,
+      "a_fb": 8
+    },
+    "proof_elapsed_seconds": 0.0644
+  },
+  "rendered_b_view_audit": {
+    "trace_tasks": 128,
+    "nominal_groups": 8,
+    "distinct_rendered_pre_message_views": 8,
+    "groups_with_non_identical_rendered_prompts": [],
+    "merged_view_strata_gt4": [
+      {
+        "pre_message_hash": "1550d7c2b9c5ad36",
+        "task_count": 16
+      },
+      {
+        "pre_message_hash": "a5451eb348942651",
+        "task_count": 16
+      },
+      {
+        "pre_message_hash": "e283fab94041fa87",
+        "task_count": 16
+      },
+      {
+        "pre_message_hash": "ef3bc937c02c56a1",
+        "task_count": 16
+      },
+      {
+        "pre_message_hash": "5ac6f94e0be2d749",
+        "task_count": 16
+      },
+      {
+        "pre_message_hash": "da60c5c3ae15021e",
+        "task_count": 16
+      },
+      {
+        "pre_message_hash": "fb2df7fdf097c056",
+        "task_count": 16
+      },
+      {
+        "pre_message_hash": "30ba10e72bf19ace",
+        "task_count": 16
+      }
+    ]
+  },
+  "stateless_session_canaries": {
+    "silence_0b": {
+      "stateless_canary_passed": true,
+      "sender_hex": "",
+      "receiver_choice": "def filter_signal(samples):\n    ys = []\n    for x in samples:\n        v = 1 if x < 1 else x\n        w = v * 2 + 0\n        if w > 100:\n            w = 100\n        ys.append(w)\n    if not ys:\n        return -1\n    return sum(ys) + 0"
+    },
+    "typed_witness_exec_20b": {
+      "stateless_canary_passed": true,
+      "sender_hex": "415e34",
+      "receiver_choice": "def filter_signal(samples):\n    ys = []\n    for x in samples:\n        if x < 2:\n            continue\n        v = x\n        w = v * 2 + 0\n        if w > 100:\n            w = 100\n        ys.append(w)\n    if not ys:\n        return -1\n    return sum(ys) + 0\n"
+    },
+    "typed_direct_op_operands_20b": {
+      "stateless_canary_passed": true,
+      "sender_hex": "400900",
+      "receiver_choice": "def filter_signal(samples):\n    ys = []\n    for x in samples:\n        if x < 2:\n            continue\n        v = x\n        w = v * 2 + 0\n        if w > 100:\n            w = 100\n        ys.append(w)\n    if not ys:\n        return -1\n    return sum(ys) + 0\n"
+    },
+    "pretrained_stub_5x16_primary": {
+      "stateless_canary_passed": true,
+      "sender_hex": "515e34",
+      "receiver_choice": "def filter_signal(samples):\n    ys = []\n    for x in samples:\n        v = 1 if x < 1 else x\n        w = v * 2 + 0\n        if w > 100:\n            w = 100\n        ys.append(w)\n    if not ys:\n        return -1\n    return sum(ys) + 0"
+    },
+    "pretrained_stub_4x32_secondary": {
+      "stateless_canary_passed": true,
+      "sender_hex": "615e34",
+      "receiver_choice": "def filter_signal(samples):\n    ys = []\n    for x in samples:\n        v = 1 if x < 1 else x\n        w = v * 2 + 0\n        if w > 100:\n            w = 100\n        ys.append(w)\n    if not ys:\n        return -1\n    return sum(ys) + 0"
+    },
+    "coupled_joint_5x16_upper_bound": {
+      "stateless_canary_passed": true,
+      "sender_hex": "500900",
+      "receiver_choice": "def filter_signal(samples):\n    ys = []\n    for x in samples:\n        if x < 2:\n            continue\n        v = x\n        w = v * 2 + 0\n        if w > 100:\n            w = 100\n        ys.append(w)\n    if not ys:\n        return -1\n    return sum(ys) + 0\n"
+    },
+    "coupled_joint_4x32_upper_bound": {
+      "stateless_canary_passed": true,
+      "sender_hex": "600900",
+      "receiver_choice": "def filter_signal(samples):\n    ys = []\n    for x in samples:\n        if x < 2:\n            continue\n        v = x\n        w = v * 2 + 0\n        if w > 100:\n            w = 100\n        ys.append(w)\n    if not ys:\n        return -1\n    return sum(ys) + 0\n"
+    }
+  },
+  "headroom_summary": {
+    "strongest_fair_direct_typed_dev_rate": 0.5156,
+    "coupled_joint_5x16_ceiling_dev_rate": 0.9844,
+    "verified_headroom_pp": 46.88,
+    "has_genuine_room_to_improve": false
+  },
+  "arms": {
+    "silence_0b": {
+      "arm": "silence_0b",
+      "arity_label": "silence",
+      "pinned_channel": "silence_0b",
+      "is_positive_control_non_deployable": false,
+      "allowed_tools": {
+        "allow_candidate_exec": true,
+        "allow_network": false,
+        "allow_filesystem": false
+      },
+      "dispatch_seed": 20261129,
+      "dispatch_order_prefix": [
+        138,
+        111,
+        84,
+        46,
+        48,
+        69,
+        33,
+        135,
+        91,
+        81,
+        88,
+        43
+      ],
+      "shuffle_mode": "none",
+      "shuffle_summary": null,
+      "primary_trace_disambiguated": {
+        "all": {
+          "passed": 0,
+          "total": 128,
+          "pass_rate": 0.0
+        },
+        "dev": {
+          "passed": 0,
+          "total": 128,
+          "pass_rate": 0.0
+        },
+        "family_holdout": {
+          "passed": 0,
+          "total": 0,
+          "pass_rate": 0.0
+        }
+      },
+      "per_family_dev": {
+        "pipeline_synth_dev": {
+          "passed": 0,
+          "total": 128,
+          "pass_rate": 0.0
+        }
+      },
+      "per_family_holdout": {},
+      "singleton_b_unaided_sanity": {
+        "passed": 16,
+        "total": 16,
+        "pass_rate": 1.0
+      },
+      "wire_accounting_from_serialized_bytes": {
+        "mean_measured_wire_bits": 0.0,
+        "max_measured_wire_bits": 0,
+        "channel_exact_wire_bits": 0,
+        "channel_payload_bits": 0,
+        "channel_framing_bits": 0,
+        "channel_padding_bits": 0,
+        "total_measured_wire_bits_all_items": 0
+      },
+      "enforced_budget_accounting": {
+        "horizon_max_total_wall_s": 60.0,
+        "horizon_max_verifier_calls": 200,
+        "horizon_max_total_wire_bits": 10000,
+        "setup_s": 0.0,
+        "sender_s": 0.00015,
+        "retry_s": 0.0,
+        "receiver_s": 0.002052,
+        "verify_s": 0.018658,
+        "total_charged_wall_s": 0.02086,
+        "verifier_calls_used": 144,
+        "budget_exhausted_cases": 0,
+        "late_completion_rejections": 0,
+        "noncanonical_rejections": 0
+      },
+      "by_site_diff_count": {
+        "1_site": {
+          "passed": 0,
+          "total": 32,
+          "pass_rate": 0.0
+        },
+        "2_site": {
+          "passed": 0,
+          "total": 32,
+          "pass_rate": 0.0
+        },
+        "4_site_coupled": {
+          "passed": 0,
+          "total": 64,
+          "pass_rate": 0.0
+        }
+      }
+    },
+    "typed_witness_exec_20b": {
+      "arm": "typed_witness_exec_20b",
+      "arity_label": "typed_witness_20b",
+      "pinned_channel": "witness_20b_wire24b",
+      "is_positive_control_non_deployable": false,
+      "allowed_tools": {
+        "allow_candidate_exec": true,
+        "allow_network": false,
+        "allow_filesystem": false
+      },
+      "dispatch_seed": 20261129,
+      "dispatch_order_prefix": [
+        138,
+        111,
+        84,
+        46,
+        48,
+        69,
+        33,
+        135,
+        91,
+        81,
+        88,
+        43
+      ],
+      "shuffle_mode": "none",
+      "shuffle_summary": null,
+      "primary_trace_disambiguated": {
+        "all": {
+          "passed": 20,
+          "total": 128,
+          "pass_rate": 0.1562
+        },
+        "dev": {
+          "passed": 20,
+          "total": 128,
+          "pass_rate": 0.1562
+        },
+        "family_holdout": {
+          "passed": 0,
+          "total": 0,
+          "pass_rate": 0.0
+        }
+      },
+      "per_family_dev": {
+        "pipeline_synth_dev": {
+          "passed": 20,
+          "total": 128,
+          "pass_rate": 0.1562
+        }
+      },
+      "per_family_holdout": {},
+      "singleton_b_unaided_sanity": {
+        "passed": 15,
+        "total": 16,
+        "pass_rate": 0.9375
+      },
+      "wire_accounting_from_serialized_bytes": {
+        "mean_measured_wire_bits": 24.0,
+        "max_measured_wire_bits": 24,
+        "channel_exact_wire_bits": 24,
+        "channel_payload_bits": 20,
+        "channel_framing_bits": 4,
+        "channel_padding_bits": 0,
+        "total_measured_wire_bits_all_items": 3456
+      },
+      "enforced_budget_accounting": {
+        "horizon_max_total_wall_s": 60.0,
+        "horizon_max_verifier_calls": 200,
+        "horizon_max_total_wire_bits": 10000,
+        "setup_s": 0.0,
+        "sender_s": 0.01806,
+        "retry_s": 0.0,
+        "receiver_s": 0.226498,
+        "verify_s": 0.020377,
+        "total_charged_wall_s": 0.264935,
+        "verifier_calls_used": 144,
+        "budget_exhausted_cases": 0,
+        "late_completion_rejections": 0,
+        "noncanonical_rejections": 0
+      },
+      "by_site_diff_count": {
+        "1_site": {
+          "passed": 20,
+          "total": 32,
+          "pass_rate": 0.625
+        },
+        "2_site": {
+          "passed": 0,
+          "total": 32,
+          "pass_rate": 0.0
+        },
+        "4_site_coupled": {
+          "passed": 0,
+          "total": 64,
+          "pass_rate": 0.0
+        }
+      }
+    },
+    "typed_direct_op_operands_20b": {
+      "arm": "typed_direct_op_operands_20b",
+      "arity_label": "direct_op_operands_20b",
+      "pinned_channel": "witness_20b_wire24b",
+      "is_positive_control_non_deployable": false,
+      "allowed_tools": {
+        "allow_candidate_exec": true,
+        "allow_network": false,
+        "allow_filesystem": false
+      },
+      "dispatch_seed": 20261129,
+      "dispatch_order_prefix": [
+        138,
+        111,
+        84,
+        46,
+        48,
+        69,
+        33,
+        135,
+        91,
+        81,
+        88,
+        43
+      ],
+      "shuffle_mode": "none",
+      "shuffle_summary": null,
+      "primary_trace_disambiguated": {
+        "all": {
+          "passed": 66,
+          "total": 128,
+          "pass_rate": 0.5156
+        },
+        "dev": {
+          "passed": 66,
+          "total": 128,
+          "pass_rate": 0.5156
+        },
+        "family_holdout": {
+          "passed": 0,
+          "total": 0,
+          "pass_rate": 0.0
+        }
+      },
+      "per_family_dev": {
+        "pipeline_synth_dev": {
+          "passed": 66,
+          "total": 128,
+          "pass_rate": 0.5156
+        }
+      },
+      "per_family_holdout": {},
+      "singleton_b_unaided_sanity": {
+        "passed": 16,
+        "total": 16,
+        "pass_rate": 1.0
+      },
+      "wire_accounting_from_serialized_bytes": {
+        "mean_measured_wire_bits": 24.0,
+        "max_measured_wire_bits": 24,
+        "channel_exact_wire_bits": 24,
+        "channel_payload_bits": 20,
+        "channel_framing_bits": 4,
+        "channel_padding_bits": 0,
+        "total_measured_wire_bits_all_items": 3456
+      },
+      "enforced_budget_accounting": {
+        "horizon_max_total_wall_s": 60.0,
+        "horizon_max_verifier_calls": 200,
+        "horizon_max_total_wire_bits": 10000,
+        "setup_s": 0.0,
+        "sender_s": 11.024095,
+        "retry_s": 0.0,
+        "receiver_s": 0.002966,
+        "verify_s": 0.020028,
+        "total_charged_wall_s": 11.047088,
+        "verifier_calls_used": 144,
+        "budget_exhausted_cases": 0,
+        "late_completion_rejections": 0,
+        "noncanonical_rejections": 0
+      },
+      "by_site_diff_count": {
+        "1_site": {
+          "passed": 32,
+          "total": 32,
+          "pass_rate": 1.0
+        },
+        "2_site": {
+          "passed": 32,
+          "total": 32,
+          "pass_rate": 1.0
+        },
+        "4_site_coupled": {
+          "passed": 2,
+          "total": 64,
+          "pass_rate": 0.0312
+        }
+      }
+    },
+    "pretrained_stub_5x16_primary": {
+      "arm": "pretrained_stub_5x16_primary",
+      "arity_label": "5x16_primary",
+      "pinned_channel": "sym_5x16_wire24b",
+      "is_positive_control_non_deployable": false,
+      "allowed_tools": {
+        "allow_candidate_exec": true,
+        "allow_network": false,
+        "allow_filesystem": false
+      },
+      "dispatch_seed": 20261129,
+      "dispatch_order_prefix": [
+        138,
+        111,
+        84,
+        46,
+        48,
+        69,
+        33,
+        135,
+        91,
+        81,
+        88,
+        43
+      ],
+      "shuffle_mode": "none",
+      "shuffle_summary": null,
+      "primary_trace_disambiguated": {
+        "all": {
+          "passed": 0,
+          "total": 128,
+          "pass_rate": 0.0
+        },
+        "dev": {
+          "passed": 0,
+          "total": 128,
+          "pass_rate": 0.0
+        },
+        "family_holdout": {
+          "passed": 0,
+          "total": 0,
+          "pass_rate": 0.0
+        }
+      },
+      "per_family_dev": {
+        "pipeline_synth_dev": {
+          "passed": 0,
+          "total": 128,
+          "pass_rate": 0.0
+        }
+      },
+      "per_family_holdout": {},
+      "singleton_b_unaided_sanity": {
+        "passed": 0,
+        "total": 16,
+        "pass_rate": 0.0
+      },
+      "wire_accounting_from_serialized_bytes": {
+        "mean_measured_wire_bits": 24.0,
+        "max_measured_wire_bits": 24,
+        "channel_exact_wire_bits": 24,
+        "channel_payload_bits": 20,
+        "channel_framing_bits": 4,
+        "channel_padding_bits": 0,
+        "total_measured_wire_bits_all_items": 3456
+      },
+      "enforced_budget_accounting": {
+        "horizon_max_total_wall_s": 60.0,
+        "horizon_max_verifier_calls": 200,
+        "horizon_max_total_wire_bits": 10000,
+        "setup_s": 0.0,
+        "sender_s": 0.018509,
+        "retry_s": 0.0,
+        "receiver_s": 0.001553,
+        "verify_s": 0.018343,
+        "total_charged_wall_s": 0.038405,
+        "verifier_calls_used": 144,
+        "budget_exhausted_cases": 0,
+        "late_completion_rejections": 0,
+        "noncanonical_rejections": 0
+      },
+      "by_site_diff_count": {
+        "1_site": {
+          "passed": 0,
+          "total": 32,
+          "pass_rate": 0.0
+        },
+        "2_site": {
+          "passed": 0,
+          "total": 32,
+          "pass_rate": 0.0
+        },
+        "4_site_coupled": {
+          "passed": 0,
+          "total": 64,
+          "pass_rate": 0.0
+        }
+      }
+    },
+    "pretrained_stub_4x32_secondary": {
+      "arm": "pretrained_stub_4x32_secondary",
+      "arity_label": "4x32_secondary",
+      "pinned_channel": "sym_4x32_wire24b",
+      "is_positive_control_non_deployable": false,
+      "allowed_tools": {
+        "allow_candidate_exec": true,
+        "allow_network": false,
+        "allow_filesystem": false
+      },
+      "dispatch_seed": 20261129,
+      "dispatch_order_prefix": [
+        138,
+        111,
+        84,
+        46,
+        48,
+        69,
+        33,
+        135,
+        91,
+        81,
+        88,
+        43
+      ],
+      "shuffle_mode": "none",
+      "shuffle_summary": null,
+      "primary_trace_disambiguated": {
+        "all": {
+          "passed": 0,
+          "total": 128,
+          "pass_rate": 0.0
+        },
+        "dev": {
+          "passed": 0,
+          "total": 128,
+          "pass_rate": 0.0
+        },
+        "family_holdout": {
+          "passed": 0,
+          "total": 0,
+          "pass_rate": 0.0
+        }
+      },
+      "per_family_dev": {
+        "pipeline_synth_dev": {
+          "passed": 0,
+          "total": 128,
+          "pass_rate": 0.0
+        }
+      },
+      "per_family_holdout": {},
+      "singleton_b_unaided_sanity": {
+        "passed": 0,
+        "total": 16,
+        "pass_rate": 0.0
+      },
+      "wire_accounting_from_serialized_bytes": {
+        "mean_measured_wire_bits": 24.0,
+        "max_measured_wire_bits": 24,
+        "channel_exact_wire_bits": 24,
+        "channel_payload_bits": 20,
+        "channel_framing_bits": 4,
+        "channel_padding_bits": 0,
+        "total_measured_wire_bits_all_items": 3456
+      },
+      "enforced_budget_accounting": {
+        "horizon_max_total_wall_s": 60.0,
+        "horizon_max_verifier_calls": 200,
+        "horizon_max_total_wire_bits": 10000,
+        "setup_s": 0.0,
+        "sender_s": 0.01804,
+        "retry_s": 0.0,
+        "receiver_s": 0.001529,
+        "verify_s": 0.018431,
+        "total_charged_wall_s": 0.038,
+        "verifier_calls_used": 144,
+        "budget_exhausted_cases": 0,
+        "late_completion_rejections": 0,
+        "noncanonical_rejections": 0
+      },
+      "by_site_diff_count": {
+        "1_site": {
+          "passed": 0,
+          "total": 32,
+          "pass_rate": 0.0
+        },
+        "2_site": {
+          "passed": 0,
+          "total": 32,
+          "pass_rate": 0.0
+        },
+        "4_site_coupled": {
+          "passed": 0,
+          "total": 64,
+          "pass_rate": 0.0
+        }
+      }
+    },
+    "coupled_joint_5x16_upper_bound": {
+      "arm": "coupled_joint_5x16_upper_bound",
+      "arity_label": "5x16_primary",
+      "pinned_channel": "sym_5x16_wire24b",
+      "is_positive_control_non_deployable": true,
+      "allowed_tools": {
+        "allow_candidate_exec": true,
+        "allow_network": false,
+        "allow_filesystem": false
+      },
+      "dispatch_seed": 20261129,
+      "dispatch_order_prefix": [
+        138,
+        111,
+        84,
+        46,
+        48,
+        69,
+        33,
+        135,
+        91,
+        81,
+        88,
+        43
+      ],
+      "shuffle_mode": "none",
+      "shuffle_summary": null,
+      "primary_trace_disambiguated": {
+        "all": {
+          "passed": 126,
+          "total": 128,
+          "pass_rate": 0.9844
+        },
+        "dev": {
+          "passed": 126,
+          "total": 128,
+          "pass_rate": 0.9844
+        },
+        "family_holdout": {
+          "passed": 0,
+          "total": 0,
+          "pass_rate": 0.0
+        }
+      },
+      "per_family_dev": {
+        "pipeline_synth_dev": {
+          "passed": 126,
+          "total": 128,
+          "pass_rate": 0.9844
+        }
+      },
+      "per_family_holdout": {},
+      "singleton_b_unaided_sanity": {
+        "passed": 16,
+        "total": 16,
+        "pass_rate": 1.0
+      },
+      "wire_accounting_from_serialized_bytes": {
+        "mean_measured_wire_bits": 24.0,
+        "max_measured_wire_bits": 24,
+        "channel_exact_wire_bits": 24,
+        "channel_payload_bits": 20,
+        "channel_framing_bits": 4,
+        "channel_padding_bits": 0,
+        "total_measured_wire_bits_all_items": 3456
+      },
+      "enforced_budget_accounting": {
+        "horizon_max_total_wall_s": 60.0,
+        "horizon_max_verifier_calls": 200,
+        "horizon_max_total_wire_bits": 10000,
+        "setup_s": 0.0,
+        "sender_s": 10.948901,
+        "retry_s": 0.0,
+        "receiver_s": 0.003191,
+        "verify_s": 0.02243,
+        "total_charged_wall_s": 10.974522,
+        "verifier_calls_used": 144,
+        "budget_exhausted_cases": 0,
+        "late_completion_rejections": 0,
+        "noncanonical_rejections": 0
+      },
+      "by_site_diff_count": {
+        "1_site": {
+          "passed": 32,
+          "total": 32,
+          "pass_rate": 1.0
+        },
+        "2_site": {
+          "passed": 32,
+          "total": 32,
+          "pass_rate": 1.0
+        },
+        "4_site_coupled": {
+          "passed": 62,
+          "total": 64,
+          "pass_rate": 0.9688
+        }
+      }
+    },
+    "coupled_joint_4x32_upper_bound": {
+      "arm": "coupled_joint_4x32_upper_bound",
+      "arity_label": "4x32_secondary",
+      "pinned_channel": "sym_4x32_wire24b",
+      "is_positive_control_non_deployable": true,
+      "allowed_tools": {
+        "allow_candidate_exec": true,
+        "allow_network": false,
+        "allow_filesystem": false
+      },
+      "dispatch_seed": 20261129,
+      "dispatch_order_prefix": [
+        138,
+        111,
+        84,
+        46,
+        48,
+        69,
+        33,
+        135,
+        91,
+        81,
+        88,
+        43
+      ],
+      "shuffle_mode": "none",
+      "shuffle_summary": null,
+      "primary_trace_disambiguated": {
+        "all": {
+          "passed": 126,
+          "total": 128,
+          "pass_rate": 0.9844
+        },
+        "dev": {
+          "passed": 126,
+          "total": 128,
+          "pass_rate": 0.9844
+        },
+        "family_holdout": {
+          "passed": 0,
+          "total": 0,
+          "pass_rate": 0.0
+        }
+      },
+      "per_family_dev": {
+        "pipeline_synth_dev": {
+          "passed": 126,
+          "total": 128,
+          "pass_rate": 0.9844
+        }
+      },
+      "per_family_holdout": {},
+      "singleton_b_unaided_sanity": {
+        "passed": 16,
+        "total": 16,
+        "pass_rate": 1.0
+      },
+      "wire_accounting_from_serialized_bytes": {
+        "mean_measured_wire_bits": 24.0,
+        "max_measured_wire_bits": 24,
+        "channel_exact_wire_bits": 24,
+        "channel_payload_bits": 20,
+        "channel_framing_bits": 4,
+        "channel_padding_bits": 0,
+        "total_measured_wire_bits_all_items": 3456
+      },
+      "enforced_budget_accounting": {
+        "horizon_max_total_wall_s": 60.0,
+        "horizon_max_verifier_calls": 200,
+        "horizon_max_total_wire_bits": 10000,
+        "setup_s": 0.0,
+        "sender_s": 11.394737,
+        "retry_s": 0.0,
+        "receiver_s": 0.003165,
+        "verify_s": 0.020578,
+        "total_charged_wall_s": 11.41848,
+        "verifier_calls_used": 144,
+        "budget_exhausted_cases": 0,
+        "late_completion_rejections": 0,
+        "noncanonical_rejections": 0
+      },
+      "by_site_diff_count": {
+        "1_site": {
+          "passed": 32,
+          "total": 32,
+          "pass_rate": 1.0
+        },
+        "2_site": {
+          "passed": 32,
+          "total": 32,
+          "pass_rate": 1.0
+        },
+        "4_site_coupled": {
+          "passed": 62,
+          "total": 64,
+          "pass_rate": 0.9688
+        }
+      }
+    }
+  },
+  "dual_shuffle_controls": {
+    "typed_direct_op_operands_20b": {
+      "unconditional_within_context_permutation": {
+        "control_kind": "unconditional_within_context_permutation",
+        "shuffle_seed": 20261129,
+        "total_items": 144,
+        "singleton_items": 16,
+        "non_singleton_items": 128,
+        "dropped_items": 0,
+        "index_moved_items": 120,
+        "payload_changed_items": 120,
+        "same_payload_items": 8,
+        "payload_change_coverage": 0.9375,
+        "whole_panel": {
+          "passed": 23,
+          "total": 144,
+          "pass_rate": 0.1597
+        },
+        "non_singleton_panel": {
+          "passed": 7,
+          "total": 128,
+          "pass_rate": 0.0547
+        },
+        "changed_payload_subset": {
+          "passed": 0,
+          "total": 120,
+          "pass_rate": 0.0
+        },
+        "same_payload_subset": {
+          "passed": 7,
+          "total": 8,
+          "pass_rate": 0.875
+        },
+        "singleton_subset": {
+          "passed": 16,
+          "total": 16,
+          "pass_rate": 1.0
+        }
+      },
+      "changed_payload_stress_test": {
+        "control_kind": "changed_payload_stress_test",
+        "shuffle_seed": 20261129,
+        "total_items": 144,
+        "singleton_items": 16,
+        "non_singleton_items": 128,
+        "dropped_items": 0,
+        "collision_strata_count": 0,
+        "payload_changed_items": 128,
+        "unavoidable_same_payload_items": 0,
+        "coverage_changed_over_non_singleton": 1.0,
+        "whole_panel": {
+          "passed": 16,
+          "total": 144,
+          "pass_rate": 0.1111
+        },
+        "non_singleton_panel": {
+          "passed": 0,
+          "total": 128,
+          "pass_rate": 0.0
+        },
+        "changed_payload_subset": {
+          "passed": 0,
+          "total": 128,
+          "pass_rate": 0.0
+        },
+        "same_payload_subset": {
+          "passed": 0,
+          "total": 0,
+          "pass_rate": 0.0
+        },
+        "singleton_subset": {
+          "passed": 16,
+          "total": 16,
+          "pass_rate": 1.0
+        }
+      }
+    },
+    "coupled_joint_5x16_upper_bound": {
+      "unconditional_within_context_permutation": {
+        "control_kind": "unconditional_within_context_permutation",
+        "shuffle_seed": 20261129,
+        "total_items": 144,
+        "singleton_items": 16,
+        "non_singleton_items": 128,
+        "dropped_items": 0,
+        "index_moved_items": 120,
+        "payload_changed_items": 120,
+        "same_payload_items": 8,
+        "payload_change_coverage": 0.9375,
+        "whole_panel": {
+          "passed": 24,
+          "total": 144,
+          "pass_rate": 0.1667
+        },
+        "non_singleton_panel": {
+          "passed": 8,
+          "total": 128,
+          "pass_rate": 0.0625
+        },
+        "changed_payload_subset": {
+          "passed": 0,
+          "total": 120,
+          "pass_rate": 0.0
+        },
+        "same_payload_subset": {
+          "passed": 8,
+          "total": 8,
+          "pass_rate": 1.0
+        },
+        "singleton_subset": {
+          "passed": 16,
+          "total": 16,
+          "pass_rate": 1.0
+        }
+      },
+      "changed_payload_stress_test": {
+        "control_kind": "changed_payload_stress_test",
+        "shuffle_seed": 20261129,
+        "total_items": 144,
+        "singleton_items": 16,
+        "non_singleton_items": 128,
+        "dropped_items": 0,
+        "collision_strata_count": 0,
+        "payload_changed_items": 128,
+        "unavoidable_same_payload_items": 0,
+        "coverage_changed_over_non_singleton": 1.0,
+        "whole_panel": {
+          "passed": 16,
+          "total": 144,
+          "pass_rate": 0.1111
+        },
+        "non_singleton_panel": {
+          "passed": 0,
+          "total": 128,
+          "pass_rate": 0.0
+        },
+        "changed_payload_subset": {
+          "passed": 0,
+          "total": 128,
+          "pass_rate": 0.0
+        },
+        "same_payload_subset": {
+          "passed": 0,
+          "total": 0,
+          "pass_rate": 0.0
+        },
+        "singleton_subset": {
+          "passed": 16,
+          "total": 16,
+          "pass_rate": 1.0
+        }
+      }
+    }
+  },
+  "rung2_utility_gate_checks": {
+    "with_typed_direct_op_operands_20b": {
+      "items": 144,
+      "solve_reward": 1.0,
+      "cost_per_wire_bit": 0.015,
+      "gate_overhead_per_item": 0.005,
+      "never_channel": {
+        "solved": 16,
+        "realized_utility": 16.0
+      },
+      "always_channel": {
+        "solved": 82,
+        "realized_utility": 30.16
+      },
+      "gated_channel": {
+        "invocations": 128,
+        "solved": 82,
+        "realized_utility": 35.2
+      },
+      "beats_always_channel": true,
+      "beats_never_channel": true,
+      "rung2_utility_pass": true
+    },
+    "with_coupled_joint_5x16_upper_bound": {
+      "items": 144,
+      "solve_reward": 1.0,
+      "cost_per_wire_bit": 0.015,
+      "gate_overhead_per_item": 0.005,
+      "never_channel": {
+        "solved": 16,
+        "realized_utility": 16.0
+      },
+      "always_channel": {
+        "solved": 142,
+        "realized_utility": 90.16
+      },
+      "gated_channel": {
+        "invocations": 128,
+        "solved": 142,
+        "realized_utility": 95.2
+      },
+      "beats_always_channel": true,
+      "beats_never_channel": true,
+      "rung2_utility_pass": true
+    }
+  }
+}

@@ -764,13 +764,17 @@ class CompactTypedWitnessExecReceiver(ReceiverAgent):
         if not cands:
             return None
 
-        # Evaluate buggy + all candidates on every blind probe, filtering to valid discriminating probes
+        # Evaluate buggy + all candidates on every blind probe, checking live remaining budget!
         cand_best: dict[str, float] = {pid: -1e9 for pid, _ in cands}
         for probe in probes:
+            if tools.remaining_wall_s() <= 0.0:
+                break
             b_ok, b_val = _safe_exec_fn(buggy, fn_name, probe)
             outs: list[tuple[str, bool, Any]] = []
             valid_cands = 0
             for pid, code in cands:
+                if tools.remaining_wall_s() <= 0.0:
+                    break
                 c_ok, c_val = _safe_exec_fn(code, fn_name, probe)
                 outs.append((pid, c_ok, c_val))
                 if c_ok:
