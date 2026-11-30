@@ -45,7 +45,7 @@ Option B (unseen compositional and parameterized executable repair synthesis in 
 - Secondary comparison: `sym_4x32_wire24b` (`4 x 32`-way symbols = `20` payload bits + `4`-bit pinned tag = `3` bytes).
 - Development families & CPU audits:
   - `pipeline_synth_dev` (retained CPU regression + `128/128` fixed baseline showing `0.0 pp` remaining headroom): [`option_b_dev_family.py`](option_b_dev_family.py), [`option_b_baselines.py`](option_b_baselines.py), [`pipeline_synth_fixed_128_baseline.py`](pipeline_synth_fixed_128_baseline.py), [`CORRECTION_PIPELINE_SYNTH_DEV.md`](CORRECTION_PIPELINE_SYNTH_DEV.md).
-  - `asymmetric_context_dev` (ONLY B sees surrounding code, A sees 12 publicly agreed diagnostic inputs + 4 runtime calls, verifier tests 26 strictly fresh unseen inputs; strongest fixed 20-bit public-diagnostic fingerprint comparator frozen BEFORE holdout authoring): [`OPTION_B_ASYMMETRIC_COMPARATOR_FREEZE.md`](OPTION_B_ASYMMETRIC_COMPARATOR_FREEZE.md), [`SHA256SUMS-OPTION-B-ASYMMETRIC-COMPARATOR-FREEZE`](SHA256SUMS-OPTION-B-ASYMMETRIC-COMPARATOR-FREEZE), [`option_b_asymmetric_dev.py`](option_b_asymmetric_dev.py), [`option_b_asymmetric_baselines.py`](option_b_asymmetric_baselines.py), [`run_asymmetric_dev_audit.py`](run_asymmetric_dev_audit.py), [`ASYMMETRIC_DEV_REPORT.md`](ASYMMETRIC_DEV_REPORT.md), [`asymmetric_dev_audit_receipt.json`](asymmetric_dev_audit_receipt.json).
+  - `asymmetric_context_dev` (ONLY B sees surrounding code, A sees 12 publicly agreed diagnostic inputs + 4 runtime calls, verifier tests 26 strictly fresh unseen inputs; strongest fixed 20-bit public-diagnostic fingerprint comparator frozen BEFORE holdout authoring): [`OPTION_B_ASYMMETRIC_COMPARATOR_FREEZE.md`](OPTION_B_ASYMMETRIC_COMPARATOR_FREEZE.md), [`SHA256SUMS-OPTION-B-ASYMMETRIC-COMPARATOR-FREEZE`](SHA256SUMS-OPTION-B-ASYMMETRIC-COMPARATOR-FREEZE), [`option_b_asymmetric_dev.py`](option_b_asymmetric_dev.py), [`option_b_asymmetric_baselines.py`](option_b_asymmetric_baselines.py), [`run_asymmetric_dev_audit.py`](run_asymmetric_dev_audit.py), [`ASYMMETRIC_DEV_REPORT.md`](ASYMMETRIC_DEV_REPORT.md), [`asymmetric_dev_audit_receipt.json`](asymmetric_dev_audit_receipt.json), plus dev search-policy & offline failure-mode ablation [`ASYMMETRIC_SEARCH_POLICY_ABLATION.md`](ASYMMETRIC_SEARCH_POLICY_ABLATION.md) ([`SHA256SUMS-OPTION-B-ASYMMETRIC-ABLATION-AUDIT`](SHA256SUMS-OPTION-B-ASYMMETRIC-ABLATION-AUDIT)).
 
 ## CPU Verification
 
@@ -53,9 +53,11 @@ Option B (unseen compositional and parameterized executable repair synthesis in 
 cd projects/algorithm_solver/literals/bits-coop-repair-harness
 shasum -a 256 -c SHA256SUMS-OPTION-B-SCORER-FREEZE
 shasum -a 256 -c SHA256SUMS-OPTION-B-ASYMMETRIC-COMPARATOR-FREEZE
+shasum -a 256 -c SHA256SUMS-OPTION-B-ASYMMETRIC-ABLATION-AUDIT
 python3 test_hardened_harness.py
 python3 test_option_b.py
 python3 test_asymmetric_dev.py
+python3 test_asymmetric_search_policy_ablation.py
 python3 pipeline_synth_fixed_128_baseline.py
 python3 run_asymmetric_dev_audit.py
 ```
