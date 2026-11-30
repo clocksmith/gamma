@@ -224,6 +224,7 @@ def _run_cmd(cmd: list[str], cwd: Path) -> str:
 
 def main() -> int:
     full = "--full" in sys.argv
+    a1a_command = PY + ["replay.py", "check"] + (["--strict"] if full else [])
     steps: list[tuple[str, bool, Any]] = [
         ("checksums objective-holdout-v1/SHA256SUMS-FROZEN", False, lambda: _run_cmd(["shasum", "-a", "256", "-c", "SHA256SUMS-FROZEN"], OH)),
         ("checksums scaling-v1/SHA256SUMS-FROZEN", False, lambda: _run_cmd(["shasum", "-a", "256", "-c", "SHA256SUMS-FROZEN"], SC)),
@@ -233,7 +234,7 @@ def main() -> int:
         ("Proposition 1 expansion-defect check (3,000 corpora + counterexample)", False, lambda: _run_cmd(PY + ["check_normalized_pairs.py"], CL)),
         ("Study 1 unit tests (test_bits_oh.py)", False, lambda: _run_cmd(PY + ["test_bits_oh.py"], OH)),
         ("Study 1 replay negative controls (test_replay.py)", False, lambda: _run_cmd(PY + ["test_replay.py"], OH)),
-        ("A1a matched-header & native-encoder check (a1a-fixed-budget-v1/replay.py check)", False, lambda: _run_cmd(PY + ["replay.py", "check"], A1A)),
+        ("A1a matched-header & native-encoder check (a1a-fixed-budget-v1/replay.py check)", False, lambda: _run_cmd(a1a_command, A1A)),
         ("Study 1 strict full replay (objective-holdout-v1/replay.py all --strict)", True, lambda: _run_cmd(PY + ["replay.py", "all", "--strict"], OH)),
         ("Study 2 isolated C-engine retrain & byte-exact dictionary diff", True, verify_closure_retrain_isolated),
     ]

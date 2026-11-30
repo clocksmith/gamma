@@ -181,7 +181,12 @@ def _check_norm_pruning() -> str:
 
 
 def _check_hf_tokenizers() -> str:
-    res = VE.check_hf_tokenizers_runtime()
+    try:
+        res = VE.check_hf_tokenizers_runtime()
+    except ModuleNotFoundError as exc:
+        if exc.name == "tokenizers":
+            return Part("missing package `tokenizers` (live Hugging Face runtime unavailable)")
+        raise
     need(res["status"] == "PASS", "HF tokenizers runtime check failed")
     return (
         f"tokenizers {res['tokenizers_version']} live PASS: reachable/shadowed/missing-parent controls OK, "
@@ -190,6 +195,9 @@ def _check_hf_tokenizers() -> str:
 
 
 def _check_tiktoken_validator(tiktoken_python: Optional[str] = None) -> str:
+    # The preregistration pins the validator's bytes, including its original
+    # machine-specific fallback. Resolve that fallback within this checkout.
+    VE.DEFAULT_TIKTOKEN_VENV_PY = HERE.parents[3] / ".venv-tiktoken" / "bin" / "python"
     res = VE.check_tiktoken_runtime(tiktoken_python=tiktoken_python)
     need(
         res["positive_control_ok"]

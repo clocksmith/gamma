@@ -2,7 +2,7 @@
 
 **Publishable finding:** In fixed-vocabulary code selection under exact minimum-token parsing, the training-token winner can lose on unseen code as vocabulary size grows (budget-dependent reversal), and fewer tokens need not mean fewer complete archive bytes. **This is NOT a claim of a better general-purpose compressor**: trained `zstd` is smaller than every static dictionary here, and `BPE` produces smaller complete archives than `exact-closed` on all three fresh repository panels at the matched large DAG header budget.
 
-One standalone command verifies every study behind the *Three Objectives* manuscript from a clean clone of `clocksmith/gamma`, with zero network access and without modifying any frozen tracked file:
+Run from a clean clone of `clocksmith/gamma`, or export the entire `projects/algorithm_solver/literals` subtree at the replay revision and keep its layout. The driver reads its sibling studies, corpora and receipts. With dependencies installed, the commands below run offline and preserve frozen tracked files.
 
 ```sh
 cd projects/algorithm_solver/literals/three-objectives-reproduce-v1
@@ -10,7 +10,7 @@ python3 -B reproduce.py            # checksums, claim verification, Prop. 1 chec
 python3 -B reproduce.py --full     # adds Study 1 strict replay (109 s) + isolated Study 2 C retrain & byte-exact diff (~3 min)
 ```
 
-Needs Python 3.10+, a C compiler (`cc`/`clang`/`gcc`) for `--full` and A1a checks, and `zstd` 1.5.7 for Study 1 strict replay and A1a lean-frame decode checks.
+Both modes use Python 3.10+, `shasum`, a C compiler and the zstd library and headers. The full run also needs the `zstd` 1.5.7 CLI, Hugging Face `tokenizers` (tested with 0.22.2) and `tiktoken` (the sealed native-encoder version is 0.14.0). Install the wheels before disconnecting. To use a separate interpreter for `tiktoken`, set `TIKTOKEN_PYTHON` to its path.
 
 ## What Is Verified
 
@@ -31,7 +31,7 @@ Needs Python 3.10+, a C compiler (`cc`/`clang`/`gcc`) for `--full` and A1a check
 
 - **Not a better compressor:** Every static dictionary is larger than trained `zstd-19` on Study 1 (`90,271` B per-file / `60,841` B one-stream on unseen CodeNet; `60,631` B / `27,680` B on Express). On all three fresh repository panels at matched large DAG header budget (`33,241` B / `33,238` B), `BPE` produces fewer complete archive bits than both `open` and `exact-closed`.
 - **Wall-clock timings** vary by host CPU and are not asserted for equality.
-- **External Python wheels (`tiktoken`, `tokenizers`)** are checked live inside `a1a-fixed-budget-v1/replay.py check` when installed (graceful `PART` if absent unless `--strict` is passed to `a1a-fixed-budget-v1/replay.py`).
+- **Native runtimes:** Quick mode allows a missing native wheel and reports `PART` in the A1a status line. Full mode passes `--strict` to A1a and requires both live checks. The repository-panel comparisons use the frozen score files. Neither command downloads new repository samples or reruns those panels end to end.
 - **Separate tracks excluded:** Six-Bit capacity proofs (`bits-reproduce-v1/`, `capacity-hybrid-certificate-v1/`) and learned cooperative repair (`bits-coop-repair-harness/`) live in their own replay packages and are not bundled here.
 
 ## Frozen Artifact Pins
