@@ -8,12 +8,7 @@ verifier-call budget, plus:
     under ONE byte-identical rendered B view (`g00`).
   - Within-group rendered-prompt identity & across-group variation check (`8/8` distinct B views).
   - Stateless-session canary on every arm.
-  - Breakdown by repair complexity (`1-site`, `2-site`, `4-site coupled`) proving:
-      1. Strongest fair direct `(operation, operands)` typed baseline gets 100% on 1-site &
-         2-site repairs while hitting its real 20-bit information bottleneck on 4-site coupled
-         repairs (leaving clear, non-strawman headroom below 100%).
-      2. Primary `5x16` (`20` payload bits / `3` bytes) and secondary `4x32` (`20` payload bits /
-         `3` bytes) both achieve 100% under the family-coupled joint ceiling (zero panel lookup).
+  - Fixed sparse, coupled and indexed grammar codecs with the same public development access.
   - Dual shuffle controls (unconditional + separately labeled changed-payload stress test, 0 drops).
   - Rung 2 utility gating check (predicting from B's self-contained instructions whether to skip
     or invoke the channel, beating BOTH `always_channel` and `never_channel` on realized utility).
@@ -22,6 +17,8 @@ from __future__ import annotations
 
 import json
 import sys
+import time
+from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
@@ -42,6 +39,7 @@ from channels import (  # noqa: E402
     CHANNEL_WITNESS_20B_WIRE24B,
 )
 from option_b_baselines import (  # noqa: E402
+    IndexedCoupledCodecSender,
     OptionBCompactWitnessExecReceiver,
     OptionBCompactWitnessSender,
     OptionBCoupled16bJointCodecReceiver,
@@ -105,6 +103,10 @@ def run_option_b_dev_audit(output_path: Path | None = None) -> dict[str, Any]:
         max_retries_per_case=0,
     )
 
+    setup_start = time.perf_counter()
+    indexed_sender = IndexedCoupledCodecSender()
+    indexed_budget = replace(shared_budget, setup_seconds_charged=time.perf_counter() - setup_start)
+
     arms: list[ArmSpec] = [
         ArmSpec(
             name="silence_0b",
@@ -157,26 +159,33 @@ def run_option_b_dev_audit(output_path: Path | None = None) -> dict[str, Any]:
             notes="SECONDARY channel (4x32 = 20 payload bits, 3 bytes) zero-download CPU interface stub.",
         ),
         ArmSpec(
-            name="coupled_joint_5x16_upper_bound",
+            name="fixed_coupled_5x16",
             channel=CHANNEL_SYM_5X16_WIRE24B,
             sender=OptionBCoupled16bJointCodecSender(),
             receiver=OptionBCoupled16bJointCodecReceiver(),
             tools=shared_tools,
             budget=shared_budget,
-            is_positive_control_non_deployable=True,
             arity_label="5x16_primary",
-            notes="POSITIVE CONTROL (family-coupled joint coding upper bound in PRIMARY 5x16 = 20 payload / 24 wire bits; proves 100% achievable in 3 bytes).",
+            notes="Frozen hand-designed coupled codec.",
         ),
         ArmSpec(
-            name="coupled_joint_4x32_upper_bound",
+            name="fixed_indexed_coupled_5x16",
+            channel=CHANNEL_SYM_5X16_WIRE24B,
+            sender=indexed_sender,
+            receiver=OptionBCoupled16bJointCodecReceiver(),
+            tools=shared_tools,
+            budget=indexed_budget,
+            arity_label="5x16_primary",
+        ),
+        ArmSpec(
+            name="fixed_coupled_4x32",
             channel=CHANNEL_SYM_4X32_WIRE24B,
             sender=OptionBCoupled16bJointCodecSender(),
             receiver=OptionBCoupled16bJointCodecReceiver(),
             tools=shared_tools,
             budget=shared_budget,
-            is_positive_control_non_deployable=True,
             arity_label="4x32_secondary",
-            notes="POSITIVE CONTROL (family-coupled joint coding upper bound in SECONDARY 4x32 = 20 payload / 24 wire bits).",
+            notes="Frozen hand-designed coupled codec.",
         ),
     ]
 
@@ -207,9 +216,9 @@ def run_option_b_dev_audit(output_path: Path | None = None) -> dict[str, Any]:
         arm_runs[arm.name] = res
         arm_breakdowns[arm.name] = _breakdown_by_diff_count(tasks, res["rows"])
 
-    # 6. Dual shuffle controls on BOTH `typed_direct_op_operands_20b` AND `coupled_joint_5x16_upper_bound`
+    # 6. Dual shuffle controls on BOTH `typed_direct_op_operands_20b` AND `fixed_coupled_5x16`
     direct_arm = next(a for a in arms if a.name == "typed_direct_op_operands_20b")
-    joint_arm = next(a for a in arms if a.name == "coupled_joint_5x16_upper_bound")
+    joint_arm = next(a for a in arms if a.name == "fixed_coupled_5x16")
     dual_shuffles: dict[str, Any] = {}
     for target_arm in (direct_arm, joint_arm):
         uncond = evaluate_arm_enforced(
@@ -236,7 +245,7 @@ def run_option_b_dev_audit(output_path: Path | None = None) -> dict[str, Any]:
     # 7. Rung 2 utility gating rule on the 144-task mixed dev panel (128 trace + 16 sanity):
     #    Rule inspects ONLY rendered B pre-message prompt: skip channel when SELF_CONTAINED_SPEC
     #    is present in instructions; otherwise invoke the 24-bit channel!
-    #    Evaluate against BOTH `typed_direct_op_operands_20b` AND `coupled_joint_5x16_upper_bound`.
+    #    Evaluate against BOTH `typed_direct_op_operands_20b` AND `fixed_coupled_5x16`.
     tmap = {t.task_id: t for t in tasks}
     sil_rows = arm_runs["silence_0b"]["rows"]
     gate_decisions: list[bool] = []
@@ -256,7 +265,7 @@ def run_option_b_dev_audit(output_path: Path | None = None) -> dict[str, Any]:
     )
     rung2_on_joint = evaluate_rung2_channel_gate_utility(
         sil_rows,
-        arm_runs["coupled_joint_5x16_upper_bound"]["rows"],
+        arm_runs["fixed_coupled_5x16"]["rows"],
         gate_decisions,
         solve_reward=1.0,
         cost_per_wire_bit=0.015,
@@ -265,15 +274,16 @@ def run_option_b_dev_audit(output_path: Path | None = None) -> dict[str, Any]:
 
     # Headroom check (required before freezing scorer & moving to independent holdout authoring!)
     direct_rate = arm_runs["typed_direct_op_operands_20b"]["primary_trace_disambiguated"]["dev"]["pass_rate"]
-    joint_rate = arm_runs["coupled_joint_5x16_upper_bound"]["primary_trace_disambiguated"]["dev"]["pass_rate"]
-    headroom_pp = round((joint_rate - direct_rate) * 100.0, 2)
+    joint_rate = arm_runs["fixed_coupled_5x16"]["primary_trace_disambiguated"]["dev"]["pass_rate"]
+    indexed = arm_runs["fixed_indexed_coupled_5x16"]["primary_trace_disambiguated"]["dev"]
+    remaining_solves = indexed["total"] - indexed["passed"]
 
     compact_arms = {
         name: {**{k: v for k, v in rec.items() if k != "rows"}, "by_site_diff_count": arm_breakdowns[name]}
         for name, rec in arm_runs.items()
     }
     receipt = {
-        "schema": "bits-option-b-dev-audit/v1",
+        "schema": "bits-option-b-dev-audit/v2",
         "claim_selected": "Option B: unseen compositional & parameterized repair synthesis",
         "primary_channel": "sym_5x16_wire24b (5 x 16-way symbols = 20 payload bits in 3 serialized bytes)",
         "secondary_channel": "sym_4x32_wire24b (4 x 32-way symbols = 20 payload bits in 3 serialized bytes)",
@@ -284,16 +294,16 @@ def run_option_b_dev_audit(output_path: Path | None = None) -> dict[str, Any]:
         "rendered_b_view_audit": view_audit,
         "stateless_session_canaries": canary_results,
         "headroom_summary": {
-            "strongest_fair_direct_typed_dev_rate": direct_rate,
-            "coupled_joint_5x16_ceiling_dev_rate": joint_rate,
-            "verified_headroom_pp": headroom_pp,
-            "has_genuine_room_to_improve": bool(direct_rate < 0.90 and joint_rate >= 0.99 and headroom_pp >= 20.0),
+            "direct_typed_dev_rate": direct_rate,
+            "fixed_coupled_dev_rate": joint_rate,
+            "fixed_indexed_dev_rate": indexed["pass_rate"],
+            "additional_solves_possible_above_indexed": remaining_solves,
         },
         "arms": compact_arms,
         "dual_shuffle_controls": dual_shuffles,
         "rung2_utility_gate_checks": {
             "with_typed_direct_op_operands_20b": rung2_on_direct,
-            "with_coupled_joint_5x16_upper_bound": rung2_on_joint,
+            "with_fixed_coupled_5x16": rung2_on_joint,
         },
     }
     if output_path is not None:
@@ -343,7 +353,7 @@ def main() -> int:
             f"(pass={u['rung2_utility_pass']})"
         )
     hs = rec["headroom_summary"]
-    print(f"\nVerified headroom: {hs['strongest_fair_direct_typed_dev_rate']*100:.1f}% -> {hs['coupled_joint_5x16_ceiling_dev_rate']*100:.1f}% (+{hs['verified_headroom_pp']:.1f} pp)")
+    print(f"Additional possible development solves over the indexed fixed codec: {hs['additional_solves_possible_above_indexed']}")
     print(f"Wrote {out_path}")
     return 0
 

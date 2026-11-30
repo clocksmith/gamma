@@ -170,67 +170,43 @@ def evaluate_arm_enforced(
                 last_err = "BUDGET_EXHAUSTED_WALL"
                 budget_exhausted_cases += 1
                 break
-            arm.sender.reset_session()
             t0 = _now()
             base_wall = charged_wall_s
             tx_tools = arm.tools.with_remaining_wall_fn(
-                lambda _t0=t0, _base=base_wall: max(0.0, arm.budget.max_total_wall_s - (_base + max(0.0, _now() - _t0)))
+                lambda start=t0, base=base_wall: max(0.0, arm.budget.max_total_wall_s - base - (_now() - start))
             )
             try:
-                raw_pkt = arm.sender.send(rendered_sp, arm.channel, tx_tools)
-                acct = validate_wire_packet(arm.channel, raw_pkt)
-                dt = max(0.0, _now() - t0)
-                charged_wall_s += dt
-                if attempt == 0:
-                    sender_s_by_idx[idx] += dt
-                    total_sender_s += dt
-                else:
-                    retry_s_by_idx[idx] += dt
-                    total_retry_s += dt
-                if charged_wall_s > arm.budget.max_total_wall_s:
-                    exhausted_by_idx[idx] = True
-                    last_err = "BUDGET_EXHAUSTED_WALL_LATE_SENDER"
-                    budget_exhausted_cases += 1
-                    late_completion_rejections += 1
-                    accepted_pkt = None
-                    last_acct = None
-                    break
-                accepted_pkt = bytes(raw_pkt)
-                last_acct = acct
-                last_err = None
-                break
+                arm.sender.reset_session()
+                if tx_tools.remaining_wall_s() > 0:
+                    raw_pkt = arm.sender.send(rendered_sp, arm.channel, tx_tools)
+                    last_acct = validate_wire_packet(arm.channel, raw_pkt)
+                    accepted_pkt = bytes(raw_pkt)
+                    last_err = None
             except NonCanonicalPacketError as exc:
-                dt = max(0.0, _now() - t0)
-                charged_wall_s += dt
-                if attempt == 0:
-                    sender_s_by_idx[idx] += dt
-                    total_sender_s += dt
-                else:
-                    retry_s_by_idx[idx] += dt
-                    total_retry_s += dt
                 last_err = f"NONCANONICAL_PACKET:{exc}"
-                if charged_wall_s > arm.budget.max_total_wall_s:
-                    exhausted_by_idx[idx] = True
-                    last_err = "BUDGET_EXHAUSTED_WALL_LATE_SENDER"
-                    budget_exhausted_cases += 1
-                    late_completion_rejections += 1
-                    break
             except Exception as exc:
-                dt = max(0.0, _now() - t0)
-                charged_wall_s += dt
-                if attempt == 0:
-                    sender_s_by_idx[idx] += dt
-                    total_sender_s += dt
-                else:
-                    retry_s_by_idx[idx] += dt
-                    total_retry_s += dt
                 last_err = f"SENDER_ERROR:{type(exc).__name__}:{exc}"
+
+            dt = max(0.0, _now() - t0)
+            charged_wall_s += dt
+            if attempt == 0:
+                sender_s_by_idx[idx] += dt
+                total_sender_s += dt
+            else:
+                retry_s_by_idx[idx] += dt
+                total_retry_s += dt
+            if charged_wall_s > arm.budget.max_total_wall_s or (
+                charged_wall_s == arm.budget.max_total_wall_s and accepted_pkt is None
+            ):
+                exhausted_by_idx[idx] = True
+                budget_exhausted_cases += 1
+                last_err = "BUDGET_EXHAUSTED_WALL"
                 if charged_wall_s > arm.budget.max_total_wall_s:
-                    exhausted_by_idx[idx] = True
                     last_err = "BUDGET_EXHAUSTED_WALL_LATE_SENDER"
-                    budget_exhausted_cases += 1
                     late_completion_rejections += 1
-                    break
+                break
+            if accepted_pkt is not None:
+                break
 
         if exhausted_by_idx[idx]:
             packet_err_by_idx[idx] = last_err
@@ -330,8 +306,6 @@ def evaluate_arm_enforced(
 
         rendered_rp = render_receiver_prompt(task, pkt, arm.channel)
         assert_rendered_receiver_prompt_isolated(task, rendered_rp)
-        arm.receiver.reset_session()
-
         t1 = _now()
         base_wall_rx = charged_wall_s
         rx_tools = arm.tools.with_remaining_wall_fn(
@@ -340,7 +314,9 @@ def evaluate_arm_enforced(
         rec_err: str | None = None
         chosen_output: str | None = None
         try:
-            chosen_output = arm.receiver.receive(rendered_rp, pkt, arm.channel, rx_tools)
+            arm.receiver.reset_session()
+            if rx_tools.remaining_wall_s() > 0:
+                chosen_output = arm.receiver.receive(rendered_rp, pkt, arm.channel, rx_tools)
         except Exception as exc:
             rec_err = f"RECEIVER_ERROR:{type(exc).__name__}:{exc}"
         r_s = max(0.0, _now() - t1)

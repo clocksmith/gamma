@@ -5,6 +5,7 @@ from __future__ import annotations
 import sys
 import time
 import unittest
+from unittest.mock import patch
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -360,6 +361,53 @@ class TestHardenedCoopRepairHarness(unittest.TestCase):
         self.assertEqual(ver_called[0], 0)
         self.assertEqual(res_inter["primary_trace_disambiguated"]["family_holdout"]["passed"], 0)
         self.assertEqual(res_inter["rows"][0]["reason"], "BUDGET_EXHAUSTED_WALL_LATE_RECEIVER")
+
+    def test_session_resets_share_the_wall_deadline(self) -> None:
+        tasks = self.v2_holdout[:1]
+        for tx_cost, rx_cost in ((1.25, 0), (1, 0), (0, 1.25), (0, 1), (0.25, 0.5)):
+            with self.subTest(sender=tx_cost, receiver=rx_cost):
+                clock = [0.0]
+                def advance(seconds):
+                    clock[0] += seconds
+
+                sender, receiver = OraclePositiveControlPair().make_agents(tasks)
+                arm = ArmSpec("reset", CHANNEL_SYM_1X4_8B, sender, receiver, AllowedTools(), ArmBudget(max_total_wall_s=1.0))
+                remaining = []
+                def verify(task, code, *, deadline_s):
+                    remaining.append(deadline_s)
+                    return {"passed": True, "reason": "ok"}
+
+                with (
+                    patch.object(sender, "reset_session", side_effect=lambda: advance(tx_cost)),
+                    patch.object(receiver, "reset_session", side_effect=lambda: advance(rx_cost)),
+                    patch.object(sender, "send", wraps=sender.send) as send,
+                    patch.object(receiver, "receive", wraps=receiver.receive) as receive,
+                ):
+                    result = evaluate_arm_enforced(tasks, arm, verify_fn=verify, clock_fn=lambda: clock[0])
+
+                elapsed = tx_cost + rx_cost
+                self.assertEqual(send.call_count, int(tx_cost < 1))
+                self.assertEqual(receive.call_count, int(elapsed < 1))
+                self.assertEqual(remaining, [1 - elapsed] if elapsed < 1 else [])
+                self.assertEqual(result["rows"][0]["passed"], elapsed < 1)
+                self.assertEqual(result["rows"][0]["sender_s"], tx_cost)
+                self.assertEqual(result["rows"][0]["receiver_s"], rx_cost)
+                self.assertEqual(result["enforced_budget_accounting"]["total_charged_wall_s"], elapsed)
+
+    def test_retry_reset_is_charged_even_when_no_retry_can_start(self) -> None:
+        tasks = self.v2_holdout[:1]
+        clock = [0.0]
+        sender, receiver = OraclePositiveControlPair().make_agents(tasks)
+        def reset():
+            clock[0] += 0.5
+        arm = ArmSpec("retry", CHANNEL_SYM_1X4_8B, sender, receiver, AllowedTools(),
+                      ArmBudget(max_total_wall_s=1.0, max_retries_per_case=1))
+        with patch.object(sender, "reset_session", side_effect=reset), patch.object(sender, "send", return_value=b"") as send:
+            result = evaluate_arm_enforced(tasks, arm, verify_fn=self.fail, clock_fn=lambda: clock[0])
+        send.assert_called_once()
+        self.assertFalse(result["rows"][0]["passed"])
+        self.assertEqual(result["rows"][0]["retry_s"], 0.5)
+        self.assertEqual(result["enforced_budget_accounting"]["total_charged_wall_s"], 1.0)
 
     def test_rendered_prompt_isolation_view_audit_and_leak_rejection(self) -> None:
         # All 204 v2 tasks render clean prompts

@@ -2,6 +2,7 @@
 """CPU unit tests for the Option B compositional/parameterized repair synthesis dev family."""
 from __future__ import annotations
 
+import json
 import sys
 import unittest
 from pathlib import Path
@@ -59,6 +60,19 @@ class TestOptionBDevFamily(unittest.TestCase):
         cls.tasks = build_option_b_dev_panel()
         cls.trace_tasks = [t for t in cls.tasks if t.mode == "trace_disambiguated"]
         cls.sanity_tasks = [t for t in cls.tasks if t.mode == "b_unaided_sanity"]
+
+    def test_freeze_includes_both_deployable_fixed_codecs(self) -> None:
+        config = json.loads((HERE / "option_b_freeze_config.json").read_text())
+        receipt = json.loads((HERE / "option_b_dev_audit_receipt.json").read_text())
+        for name in ("fixed_coupled_5x16", "fixed_indexed_coupled_5x16"):
+            self.assertIn(name, config["required_baselines_same_tools_and_budget"])
+            arm = receipt["arms"][name]
+            self.assertFalse(arm["is_positive_control_non_deployable"])
+            self.assertEqual(arm["pinned_channel"], config["primary_channel"]["name"])
+            self.assertEqual(arm["primary_trace_disambiguated"]["dev"]["total"], 128)
+        indexed = receipt["arms"]["fixed_indexed_coupled_5x16"]
+        self.assertGreater(indexed["enforced_budget_accounting"]["setup_s"], 0)
+        self.assertEqual(indexed["primary_trace_disambiguated"]["dev"]["passed"], 128)
 
     def test_12bit_minimum_4096_mutually_incompatible_constructive_proof(self) -> None:
         proof = prove_12bit_minimum_4096_mutually_incompatible()
@@ -169,7 +183,7 @@ class TestOptionBDevFamily(unittest.TestCase):
         self.assertLess(sum(1 for row in four_site if row["passed"]), len(four_site))
         self.assertEqual(r_dir["wire_accounting_from_serialized_bytes"]["mean_measured_wire_bits"], 24.0)
 
-        # 3. Primary 5x16 AND Secondary 4x32 joint coding ceiling achieve 100% in exact 24 wire bits (3 bytes)!
+        # Check the fixed coupled codec on both symbol formats.
         for ch in (CHANNEL_SYM_5X16_WIRE24B, CHANNEL_SYM_4X32_WIRE24B):
             arm_j = ArmSpec(
                 f"joint_{ch.name}",
@@ -178,7 +192,6 @@ class TestOptionBDevFamily(unittest.TestCase):
                 OptionBCoupled16bJointCodecReceiver(),
                 tools,
                 budget,
-                is_positive_control_non_deployable=True,
             )
             run_stateless_session_canary(
                 arm_j.sender,

@@ -34,10 +34,9 @@ Arms implemented:
   4. `OptionBSymbolSynthesisSender` / `OptionBSymbolSynthesisReceiver`:
      Pluggable pretrained-model synthesis interface pinned to `sym_5x16_wire24b` (PRIMARY) or
      `sym_4x32_wire24b` (SECONDARY), exercised via a zero-download CPU reference stub.
-  5. `OptionBOracleCoupled5x16PositiveControl` (`sym_5x16_wire24b`, 20 payload / 24 wire bits):
-     Explicitly flagged `is_positive_control_non_deployable = True`. Uses joint coding of
-     1-/2-/3-site diffs AND the 16-bit coupled manifold inside `5x16` (20 payload bits, 3 bytes)
-     to prove 100.0% (128/128) is achievable within the primary 3-byte channel.
+  5. Fixed coupled codecs share public development rules with both endpoints.
+     The indexed variant measures the additional benefit of enumerating the public grammar.
+     Only the separate panel-answer lookup is an oracle.
 """
 from __future__ import annotations
 
@@ -785,6 +784,28 @@ class OptionBCoupled16bJointCodecSender(SenderAgent):
                 raw20 &= ~(1 << 16)
             mask20 = raw20
         return encode_symbols(channel, _bitmask20_to_symbols(mask20, channel))
+
+
+class IndexedCoupledCodecSender(OptionBCoupled16bJointCodecSender):
+    """Index the public development grammar by probe outputs. Construction is charged as setup."""
+
+    def __init__(self) -> None:
+        self._codes: dict[tuple[int, ...], int] = {}
+        for code in range(1 << 16):
+            spec = expand_coupled_16b(code)
+            outputs = tuple(eval_pipeline_spec(xs, spec) for xs in CANONICAL_TEST_INPUTS)
+            self._codes.setdefault(outputs, code)
+
+    def send(self, rendered_prompt: str, channel: ChannelSpec, tools: AllowedTools) -> bytes:
+        if not tools.allow_candidate_exec:
+            raise PermissionError("Indexed coupled codec requires candidate execution")
+        parsed = parse_rendered_sender_prompt(rendered_prompt)
+        observed = {xs: expected for xs, expected, _ in parse_option_b_trace_pairs(parsed["failing_trace"])}
+        if all(xs in observed for xs in CANONICAL_TEST_INPUTS):
+            code = self._codes.get(tuple(observed[xs] for xs in CANONICAL_TEST_INPUTS))
+            if code is not None:
+                return encode_symbols(channel, _bitmask20_to_symbols((0xF << 16) | code, channel))
+        return super().send(rendered_prompt, channel, tools)
 
 
 class OptionBCoupled16bJointCodecReceiver(ReceiverAgent):

@@ -1,6 +1,6 @@
 {
-  "schema": "bits-option-b-scorer-freeze/v1",
-  "frozen_utc": "2026-11-29",
+  "schema": "bits-option-b-scorer-freeze/v2",
+  "frozen_utc": "2026-11-30",
   "claim": "Option B: unseen compositional and parameterized executable repair synthesis in 20 payload bits (3 serialized bytes)",
   "primary_channel": {
     "name": "sym_5x16_wire24b",
@@ -42,13 +42,16 @@
       "unconditional_within_context_permutation",
       "changed_payload_stress_test"
     ],
-    "drop_shuffle_collisions": false
+    "drop_shuffle_collisions": false,
+    "charge_resets_including_retries": true
   },
   "required_baselines_same_tools_and_budget": [
     "silence_0b",
     "typed_direct_op_operands_20b",
     "typed_witness_exec_20b",
-    "frozen_pretrained_pair_fixed_5x16_symbols"
+    "frozen_pretrained_pair_fixed_5x16_symbols",
+    "fixed_coupled_5x16",
+    "fixed_indexed_coupled_5x16"
   ],
   "rung2_gate": "realized_net_utility strictly beats BOTH always_channel and never_channel",
   "rung3_gate": "verified executed repairs within budget strictly beats strongest non-oracle fixed baseline on fresh sealed holdout families",
@@ -59,10 +62,13 @@
     "constructive_min_bits": 12,
     "distinct_b_views_across_groups": 8,
     "typed_direct_op_operands_20b_dev_rate": 0.5156,
-    "coupled_joint_5x16_upper_bound_dev_rate": 0.9844,
-    "verified_headroom_pp": 46.88
+    "fixed_coupled_5x16_dev_rate": 0.9844,
+    "fixed_indexed_coupled_5x16_passed": 128,
+    "trace_cases": 128
   },
   "holdout_authored": false,
   "jupiter_reserved": false,
-  "gpu_spend_usd": 0.0
+  "gpu_spend_usd": 0.0,
+  "supersedes_revision": "786c09d1c1d33c9ada06572db27b3f8299cdfcc7",
+  "fixed_codec_transfer_contract": "Freeze code and any fitting after the same public development access as the learned pair. Evaluate unchanged on every unseen family, including unsupported inputs and failures in the denominator. Charge index construction to setup."
 }
