@@ -43,7 +43,9 @@ Option B (unseen compositional and parameterized executable repair synthesis in 
 - Freeze specification & config: [`OPTION_B_FREEZE_SPEC.md`](OPTION_B_FREEZE_SPEC.md), [`option_b_freeze_config.json`](option_b_freeze_config.json), [`SHA256SUMS-OPTION-B-SCORER-FREEZE`](SHA256SUMS-OPTION-B-SCORER-FREEZE).
 - Primary channel: `sym_5x16_wire24b` (`5 x 16`-way symbols = `20` payload bits + `4`-bit pinned tag = `3` bytes).
 - Secondary comparison: `sym_4x32_wire24b` (`4 x 32`-way symbols = `20` payload bits + `4`-bit pinned tag = `3` bytes).
-- Development family & CPU audit: [`option_b_dev_family.py`](option_b_dev_family.py), [`option_b_baselines.py`](option_b_baselines.py), [`run_option_b_dev_audit.py`](run_option_b_dev_audit.py), [`option_b_dev_audit_receipt.json`](option_b_dev_audit_receipt.json).
+- Development families & CPU audits:
+  - `pipeline_synth_dev` (retained CPU regression + `128/128` fixed baseline showing `0.0 pp` remaining headroom): [`option_b_dev_family.py`](option_b_dev_family.py), [`option_b_baselines.py`](option_b_baselines.py), [`pipeline_synth_fixed_128_baseline.py`](pipeline_synth_fixed_128_baseline.py), [`CORRECTION_PIPELINE_SYNTH_DEV.md`](CORRECTION_PIPELINE_SYNTH_DEV.md).
+  - `asymmetric_context_dev` (ONLY B sees surrounding code, A sees 16 case-specific runtime calls, verifier tests 26 strictly fresh unseen inputs): [`option_b_asymmetric_dev.py`](option_b_asymmetric_dev.py), [`option_b_asymmetric_baselines.py`](option_b_asymmetric_baselines.py), [`run_asymmetric_dev_audit.py`](run_asymmetric_dev_audit.py), [`ASYMMETRIC_DEV_REPORT.md`](ASYMMETRIC_DEV_REPORT.md), [`asymmetric_dev_audit_receipt.json`](asymmetric_dev_audit_receipt.json).
 
 ## CPU Verification
 
@@ -52,6 +54,7 @@ cd projects/algorithm_solver/literals/bits-coop-repair-harness
 shasum -a 256 -c SHA256SUMS-OPTION-B-SCORER-FREEZE
 python3 test_hardened_harness.py
 python3 test_option_b.py
-python3 run_option_b_dev_audit.py
-python3 run_public_v2_regression.py
+python3 test_asymmetric_dev.py
+python3 pipeline_synth_fixed_128_baseline.py
+python3 run_asymmetric_dev_audit.py
 ```
