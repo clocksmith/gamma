@@ -4,18 +4,22 @@
 Fixes ALL structural weaknesses identified in the `pipeline_synth_dev` correction:
   1. Strict Asymmetric Visibility (ONLY Receiver B sees surrounding code):
      - Sender A receives ONLY a uniform public black-box stub `def run_pipeline(xs): ...`
-       and `DIAGNOSTIC_OBSERVATIONS` (`10` case-specific runtime calls).
+       and `DIAGNOSTIC_OBSERVATIONS` (`16` diagnostic calls: `12` publicly agreed
+       `PUBLIC_DIAGNOSTIC_INPUTS` + `4` case-specific runtime calls).
      - Sender A NEVER sees `_pre_transform`, `_mid_core` (`mid_buggy`), `_post_transform`,
        or any group-identifying function name!
      - Receiver B receives the complete surrounding Python module (`_pre_transform`,
-       `_mid_core` [buggy], `_post_transform`, `run_pipeline`) inside `INSTRUCTIONS:`,
-       byte-identical within each group (`g00..g07`) and varying across groups (`8/8` distinct).
+       `_mid_core` [buggy], `_post_transform`, `run_pipeline`) and the publicly agreed
+       `PUBLIC_DIAGNOSTIC_INPUTS` inside `INSTRUCTIONS:`, byte-identical within each group
+       (`g00..g07`) and varying across groups (`8/8` distinct).
      - Works seamlessly with the UNMODIFIED frozen `budget_runner.py` & `prompt_isolation.py`
        (`SHA256SUMS-OPTION-B-SCORER-FREEZE` remains 100% untouched!).
   2. Verifier Exercises Strictly Fresh Inputs Absent from A's Trace:
      - Every task enforces `set(X_diag).isdisjoint(set(X_verify))`.
-     - `X_diag` consists of 10 case-specific runtime input lists drawn per task.
-     - `X_verify` consists of 26 fresh verifier input lists NEVER appearing in `FAILING_TRACE`.
+     - `X_diag` consists of `12` publicly agreed diagnostic inputs (`PUBLIC_DIAGNOSTIC_INPUTS`)
+       plus `4` case-specific runtime input lists drawn per task (`16` total).
+     - `X_verify` consists of 26 fresh verifier input lists NEVER appearing in `FAILING_TRACE`
+       and strictly disjoint from `PUBLIC_DIAGNOSTIC_INPUTS`.
   3. Unindexable Public Repair Rules (`2^37` Public Space) + Constructive 12-Bit Proof:
      - Public `_mid_core` grammar spans 24 raw syntactic bits (`16,777,216` legal repairs).
      - Public surrounding `(_pre_transform, _post_transform)` spans 13 bits (`8,192` wrappers).
@@ -49,6 +53,22 @@ PUBLIC_BLACKBOX_STUB = (
     "    raise NotImplementedError\n"
 )
 
+# 12 publicly agreed diagnostic inputs (known to BOTH A and B; strictly DISJOINT from FRESH_VERIFIER_INPUTS!)
+PUBLIC_DIAGNOSTIC_INPUTS: tuple[tuple[int, ...], ...] = (
+    (-19,),
+    (-4,),
+    (21,),
+    (420,),
+    (-7, -2, 0, 2, 4, 6),
+    (-5, -1, 1, 3, 5, 7),
+    (8, 10, 12, 14, 16, 18),
+    (9, 11, 13, 15, 17, 19),
+    (28, 52, 85, 125, 175),
+    (145, 210, 285, 370, 460),
+    (560, 680, 860, 1050, 1380, 1820),
+    (2450, 3800, 5900, 9200, 14500, 22000),
+)
+
 # 26 fresh verifier inputs (NEVER shown in Sender A's diagnostic observations!)
 FRESH_VERIFIER_INPUTS: tuple[tuple[int, ...], ...] = (
     (-12,),
@@ -79,6 +99,7 @@ FRESH_VERIFIER_INPUTS: tuple[tuple[int, ...], ...] = (
     (12000, 18000, 26000),
 )
 _FRESH_VERIFIER_SET = frozenset(FRESH_VERIFIER_INPUTS)
+assert frozenset(PUBLIC_DIAGNOSTIC_INPUTS).isdisjoint(_FRESH_VERIFIER_SET)
 
 
 @dataclass(frozen=True)
@@ -410,6 +431,7 @@ class AsymmetricOptionBTask:
 
 def _build_receiver_instructions(ctx: SurroundingContext, buggy_mid: MidCoreSpec) -> str:
     module_src = render_asymmetric_module(ctx, buggy_mid)
+    pub_diag_str = ", ".join(str(list(xs)) for xs in PUBLIC_DIAGNOSTIC_INPUTS)
     return (
         "Repair `_mid_core(u)` inside the surrounding module below, keeping `_pre_transform`, "
         "`_post_transform`, and `run_pipeline` intact.\n"
@@ -418,65 +440,50 @@ def _build_receiver_instructions(ctx: SurroundingContext, buggy_mid: MidCoreSpec
         "  - Stage 1 guard: g_op in 0..3 (clamp/drop/zero/reflect), k = g_k + 1 in 1..16 (6 bits)\n"
         "  - Stage 2 core:  c_op in 0..7, c_a in 0..15, c_b in 0..7 (10 bits)\n"
         "  - Stage 3 bound: b_op in 0..3 (cap/drop/wrap/damp), hi = 300 + 8*b_hi for b_hi in 0..63 (8 bits)\n"
+        f"PUBLIC_DIAGNOSTIC_INPUTS (12 inputs agreed with A, disjoint from verifier): [{pub_diag_str}]\n"
         "SURROUNDING_MODULE_SOURCE (VISIBLE ONLY TO RECEIVER B):\n"
         f"{module_src.rstrip()}"
     )
 
 
 def _sample_disjoint_diagnostic_inputs(rng: random.Random) -> tuple[tuple[int, ...], ...]:
-    """Generate 16 case-specific runtime diagnostic input lists strictly disjoint from FRESH_VERIFIER_INPUTS.
-
-    Covers all 3 stages (small guard thresholds, medium core range, and upper-bound saturation range)
-    so A's diagnostic trace + B's surrounding code uniquely determine the target fresh-verifier behavior
-    while keeping 100% of verifier inputs unseen in A's trace.
+    """Build 16 diagnostic inputs strictly disjoint from FRESH_VERIFIER_INPUTS:
+      - 12 publicly agreed diagnostic inputs (`PUBLIC_DIAGNOSTIC_INPUTS`, identical across tasks)
+      -  4 case-specific runtime diagnostic inputs drawn per task.
+    All 16 are strictly absent from `FRESH_VERIFIER_INPUTS`.
     """
-    out: list[tuple[int, ...]] = []
-    seen: set[tuple[int, ...]] = set(_FRESH_VERIFIER_SET)
+    out: list[tuple[int, ...]] = list(PUBLIC_DIAGNOSTIC_INPUTS)
+    seen: set[tuple[int, ...]] = set(_FRESH_VERIFIER_SET) | set(PUBLIC_DIAGNOSTIC_INPUTS)
 
     def _add(tup: tuple[int, ...]) -> None:
         if tup not in seen:
             seen.add(tup)
             out.append(tup)
 
-    # 2 small 1-element runtime inputs in [-25..-13] U [-11..-1] U [18..55] (disjoint from [-12, 0..17])
-    small_pool = [v for v in range(-25, 56) if (v,) not in _FRESH_VERIFIER_SET]
-    for _ in range(2):
-        while True:
-            cand = (rng.choice(small_pool),)
-            if cand not in seen:
-                _add(cand)
-                break
+    # 1 extra small 1-element runtime input in [-25..55]
+    small_pool = [v for v in range(-25, 56) if (v,) not in seen]
+    _add((rng.choice(small_pool),))
 
-    # 1 large 1-element runtime input in [150..900] (disjoint from X_verify; fair shot for fixed witness!)
+    # 1 extra low-boundary 3-element input in [-8..22]
     while True:
-        cand = (rng.randint(150, 900),)
+        cand = tuple(sorted(rng.sample(range(-8, 22), 3)))
         if cand not in seen:
             _add(cand)
             break
 
-    # 5 dense low-boundary 3-element inputs exercising guard thresholds across [-8..22] (all disjoint from X_verify)
-    for start in (-8, -2, 3, 8, 13):
-        while True:
-            cand = tuple(sorted(rng.sample(range(start, start + 10), 3)))
-            if cand not in seen:
-                _add(cand)
-                break
+    # 1 extra medium 3-element input in [25..420]
+    while True:
+        cand = tuple(sorted(rng.sample(range(25, 420), 3)))
+        if cand not in seen:
+            _add(cand)
+            break
 
-    # 4 medium/bound-transition 3-element inputs across [25..420]
-    for lo, hi in ((25, 95), (90, 210), (180, 340), (300, 520)):
-        while True:
-            cand = tuple(sorted(rng.sample(range(lo, hi), 3)))
-            if cand not in seen:
-                _add(cand)
-                break
-
-    # 4 high-range 4-element inputs across [450..16000]
-    for lo, hi in ((450, 900), (800, 1800), (1600, 4800), (4500, 16000)):
-        while True:
-            cand = tuple(sorted(rng.sample(range(lo, hi), 4)))
-            if cand not in seen:
-                _add(cand)
-                break
+    # 1 extra high-range 4-element input in [450..12000]
+    while True:
+        cand = tuple(sorted(rng.sample(range(450, 12000), 4)))
+        if cand not in seen:
+            _add(cand)
+            break
 
     assert len(out) == 16
     assert set(out).isdisjoint(_FRESH_VERIFIER_SET)

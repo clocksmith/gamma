@@ -1,14 +1,24 @@
 {
-  "schema": "bits-option-b-asymmetric-dev-audit/v1",
+  "schema": "bits-option-b-asymmetric-dev-audit/v2",
   "family": "asymmetric_context_dev",
   "scorer_freeze_intact": true,
   "holdout_authored": false,
   "jupiter_reserved": false,
   "gpu_spend_usd": 0.0,
+  "scientific_status": {
+    "positive_control_status": "lookup_table_harness_capacity_check_only_not_deployable",
+    "gap_is_room_to_improve_not_learned_result": true,
+    "learned_rung2_status": "open",
+    "learned_rung3_status": "open"
+  },
   "asymmetric_properties": {
     "only_b_sees_surrounding_code": true,
     "uniform_sender_fn_name": "run_pipeline",
+    "public_diagnostic_input_count": 12,
+    "fresh_verifier_input_count": 26,
+    "public_diagnostic_strictly_disjoint_from_verifier": true,
     "verifier_inputs_strictly_disjoint_from_sender_trace": true,
+    "decoder_receives_zero_evaluation_answers": true,
     "public_grammar_bits_mid": 24,
     "public_grammar_bits_surrounding": 13,
     "public_total_bits": 37
@@ -16,7 +26,7 @@
   "proof_12bit_minimum_on_fresh_inputs": {
     "proof_kind": "constructive_executable_K4096_clique_on_fresh_verifier_inputs",
     "group_id": "asym_dev_g00",
-    "rendered_b_pre_message_sha256": "9a315152e092b1c584ccf87e8e86dc953eecc01129b9ef133b93f178ca3ff0d9",
+    "rendered_b_pre_message_sha256": "4ae0977064f76bf97115709b2913a229c4a345d2f73c9ae115d5d871bc233052",
     "distinct_rendered_b_views": 1,
     "exhibited_cases": 4096,
     "pairwise_mutually_incompatible_cases": 4096,
@@ -26,7 +36,7 @@
     "public_grammar_bits_mid": 24,
     "public_grammar_bits_surrounding": 13,
     "public_total_bits": 37,
-    "proof_elapsed_seconds": 0.1156
+    "proof_elapsed_seconds": 0.0596
   },
   "rendered_b_view_audit": {
     "trace_tasks": 128,
@@ -35,35 +45,35 @@
     "groups_with_non_identical_rendered_prompts": [],
     "merged_view_strata_gt4": [
       {
-        "pre_message_hash": "9a315152e092b1c5",
+        "pre_message_hash": "4ae0977064f76bf9",
         "task_count": 16
       },
       {
-        "pre_message_hash": "ec7350256072aceb",
+        "pre_message_hash": "593b6086acc57e2c",
         "task_count": 16
       },
       {
-        "pre_message_hash": "0e80c684eee96e78",
+        "pre_message_hash": "a50f93c6a70f7e5a",
         "task_count": 16
       },
       {
-        "pre_message_hash": "7546b668b0930d59",
+        "pre_message_hash": "04de493dd77c2da9",
         "task_count": 16
       },
       {
-        "pre_message_hash": "348d4beaa8696aaf",
+        "pre_message_hash": "039f2ef738120335",
         "task_count": 16
       },
       {
-        "pre_message_hash": "7c60e50ec637ff2c",
+        "pre_message_hash": "8066a9970b29ff34",
         "task_count": 16
       },
       {
-        "pre_message_hash": "f0d2cc21e053a247",
+        "pre_message_hash": "7a954ff6a7a48f50",
         "task_count": 16
       },
       {
-        "pre_message_hash": "3b413cb8c530ca30",
+        "pre_message_hash": "5548f70ed6c456b7",
         "task_count": 16
       }
     ]
@@ -81,23 +91,38 @@
     },
     "fixed_two_witness_20b": {
       "stateless_canary_passed": true,
-      "sender_hex": "4fc5e2",
-      "receiver_choice": "# Surrounding module (telemetry pre-scaler)\ndef _pre_transform(x):\n    return x * 1 + (0)\n\ndef _mid_core(u):\n    v = 3 if u < 3 else u\n    w = v * 3 + 1\n    if w > 332:\n        w = 332\n    return w\n\ndef _post_transform(ws):\n    if not ws:\n        return 3 - 17\n    base = sum(ws)\n    return base * 2 + (3)\n\ndef run_pipeline(xs):\n    ws = []\n    for x in xs:\n        r = _mid_core(_pre_transform(x))\n        if r is not None:\n            ws.append(r)\n    return _post_transform(ws)\n"
+      "sender_hex": "4349c2",
+      "receiver_choice": "# Surrounding module (parsed)\ndef _pre_transform(x):\n    return x * 1 + (0)\n\ndef _mid_core(u):\n    if u < 1:\n        return None\n    v = u\n    w = v * 3 + 1\n    if w > 332:\n        w = 332\n    return w\n\ndef _post_transform(ws):\n    if not ws:\n        return 3 - 17\n    base = sum(ws)\n    return base * 2 + (3)\n\ndef run_pipeline(xs):\n    ws = []\n    for x in xs:\n        r = _mid_core(_pre_transform(x))\n        if r is not None:\n            ws.append(r)\n    return _post_transform(ws)\n"
     },
     "fixed_single_witness_20b": {
       "stateless_canary_passed": true,
-      "sender_hex": "417672",
+      "sender_hex": "406672",
       "receiver_choice": "# Surrounding module (parsed)\ndef _pre_transform(x):\n    return x * 1 + (0)\n\ndef _mid_core(u):\n    if u < 1:\n        return None\n    v = u\n    w = v * 3 + 1\n    if w > 332:\n        w = 332\n    return w\n\ndef _post_transform(ws):\n    if not ws:\n        return 3 - 17\n    base = sum(ws)\n    return base * 2 + (3)\n\ndef run_pipeline(xs):\n    ws = []\n    for x in xs:\n        r = _mid_core(_pre_transform(x))\n        if r is not None:\n            ws.append(r)\n    return _post_transform(ws)\n"
     },
     "fixed_witness_plus_delta_20b": {
       "stateless_canary_passed": true,
-      "sender_hex": "43de40",
+      "sender_hex": "41be42",
       "receiver_choice": "# Surrounding module (parsed)\ndef _pre_transform(x):\n    return x * 1 + (0)\n\ndef _mid_core(u):\n    if u < 1:\n        return None\n    v = u\n    w = v * 3 + 1\n    if w > 332:\n        w = 332\n    return w\n\ndef _post_transform(ws):\n    if not ws:\n        return 3 - 17\n    base = sum(ws)\n    return base * 2 + (3)\n\ndef run_pipeline(xs):\n    ws = []\n    for x in xs:\n        r = _mid_core(_pre_transform(x))\n        if r is not None:\n            ws.append(r)\n    return _post_transform(ws)\n"
     },
     "fixed_coordinate_free_summary_20b": {
       "stateless_canary_passed": true,
       "sender_hex": "494094",
       "receiver_choice": "# Surrounding module (parsed)\ndef _pre_transform(x):\n    return x * 1 + (0)\n\ndef _mid_core(u):\n    if u < 1:\n        return None\n    v = u\n    w = v * 3 + 1\n    if w > 332:\n        w = 332\n    return w\n\ndef _post_transform(ws):\n    if not ws:\n        return 3 - 17\n    base = sum(ws)\n    return base * 2 + (3)\n\ndef run_pipeline(xs):\n    ws = []\n    for x in xs:\n        r = _mid_core(_pre_transform(x))\n        if r is not None:\n            ws.append(r)\n    return _post_transform(ws)\n"
+    },
+    "fixed_public_diag_fp20_1site": {
+      "stateless_canary_passed": true,
+      "sender_hex": "556da6",
+      "receiver_choice": "# Surrounding module (parsed)\ndef _pre_transform(x):\n    return x * 1 + (0)\n\ndef _mid_core(u):\n    if u < 13:\n        return None\n    v = u\n    w = v * 3 + 1\n    if w > 332:\n        w = 332\n    return w\n\ndef _post_transform(ws):\n    if not ws:\n        return 3 - 17\n    base = sum(ws)\n    return base * 2 + (3)\n\ndef run_pipeline(xs):\n    ws = []\n    for x in xs:\n        r = _mid_core(_pre_transform(x))\n        if r is not None:\n            ws.append(r)\n    return _post_transform(ws)\n"
+    },
+    "fixed_public_diag_fp20_1_2site": {
+      "stateless_canary_passed": true,
+      "sender_hex": "556da6",
+      "receiver_choice": "# Surrounding module (parsed)\ndef _pre_transform(x):\n    return x * 1 + (0)\n\ndef _mid_core(u):\n    if u < 13:\n        return None\n    v = u\n    w = v * 3 + 1\n    if w > 332:\n        w = 332\n    return w\n\ndef _post_transform(ws):\n    if not ws:\n        return 3 - 17\n    base = sum(ws)\n    return base * 2 + (3)\n\ndef run_pipeline(xs):\n    ws = []\n    for x in xs:\n        r = _mid_core(_pre_transform(x))\n        if r is not None:\n            ws.append(r)\n    return _post_transform(ws)\n"
+    },
+    "fixed_public_diag_fp20_1_2_3site": {
+      "stateless_canary_passed": true,
+      "sender_hex": "556da6",
+      "receiver_choice": "# Surrounding module (parsed)\ndef _pre_transform(x):\n    return x * 1 + (0)\n\ndef _mid_core(u):\n    if u < 13:\n        return None\n    v = u\n    w = v * 3 + 1\n    if w > 332:\n        w = 332\n    return w\n\ndef _post_transform(ws):\n    if not ws:\n        return 3 - 17\n    base = sum(ws)\n    return base * 2 + (3)\n\ndef run_pipeline(xs):\n    ws = []\n    for x in xs:\n        r = _mid_core(_pre_transform(x))\n        if r is not None:\n            ws.append(r)\n    return _post_transform(ws)\n"
     },
     "asymmetric_slepian_wolf_5x16_positive_control": {
       "stateless_canary_passed": true,
@@ -111,10 +136,13 @@
     }
   },
   "headroom_summary": {
-    "strongest_fixed_baseline_name": "fixed_single_witness_20b",
-    "strongest_fixed_baseline_dev_rate": 0.0938,
-    "achievability_5x16_dev_rate": 1.0,
-    "verified_headroom_pp": 90.62,
+    "strongest_fixed_comparator_name": "fixed_public_diag_fp20_1_2_3site",
+    "strongest_fixed_comparator_dev_rate": 0.5234,
+    "strongest_fixed_comparator_passed": 67,
+    "strongest_fixed_comparator_total": 128,
+    "harness_capacity_lookup_check_5x16_dev_rate": 1.0,
+    "remaining_room_to_improve_pp": 47.66,
+    "gap_is_room_to_improve_not_learned_result": true,
     "has_genuine_room_to_improve": true
   },
   "arms": {
@@ -189,11 +217,11 @@
         "horizon_max_verifier_calls": 200,
         "horizon_max_total_wire_bits": 10000,
         "setup_s": 0.0,
-        "sender_s": 0.000257,
+        "sender_s": 0.000172,
         "retry_s": 0.0,
-        "receiver_s": 0.003388,
-        "verify_s": 0.052016,
-        "total_charged_wall_s": 0.055661,
+        "receiver_s": 0.001781,
+        "verify_s": 0.027494,
+        "total_charged_wall_s": 0.029446,
         "verifier_calls_used": 128,
         "budget_exhausted_cases": 0,
         "late_completion_rejections": 0,
@@ -288,11 +316,11 @@
         "horizon_max_verifier_calls": 200,
         "horizon_max_total_wire_bits": 10000,
         "setup_s": 0.0,
-        "sender_s": 0.210501,
+        "sender_s": 0.117043,
         "retry_s": 0.0,
-        "receiver_s": 0.005019,
-        "verify_s": 0.046725,
-        "total_charged_wall_s": 0.262246,
+        "receiver_s": 0.00237,
+        "verify_s": 0.026171,
+        "total_charged_wall_s": 0.145584,
         "verifier_calls_used": 128,
         "budget_exhausted_cases": 0,
         "late_completion_rejections": 0,
@@ -345,14 +373,14 @@
       "shuffle_summary": null,
       "primary_trace_disambiguated": {
         "all": {
-          "passed": 2,
+          "passed": 3,
           "total": 128,
-          "pass_rate": 0.0156
+          "pass_rate": 0.0234
         },
         "dev": {
-          "passed": 2,
+          "passed": 3,
           "total": 128,
-          "pass_rate": 0.0156
+          "pass_rate": 0.0234
         },
         "family_holdout": {
           "passed": 0,
@@ -362,9 +390,9 @@
       },
       "per_family_dev": {
         "asymmetric_context_dev": {
-          "passed": 2,
+          "passed": 3,
           "total": 128,
-          "pass_rate": 0.0156
+          "pass_rate": 0.0234
         }
       },
       "per_family_holdout": {},
@@ -387,11 +415,11 @@
         "horizon_max_verifier_calls": 200,
         "horizon_max_total_wire_bits": 10000,
         "setup_s": 0.0,
-        "sender_s": 0.026445,
+        "sender_s": 0.016525,
         "retry_s": 0.0,
-        "receiver_s": 0.230824,
-        "verify_s": 0.056041,
-        "total_charged_wall_s": 0.31331,
+        "receiver_s": 0.111628,
+        "verify_s": 0.027327,
+        "total_charged_wall_s": 0.15548,
         "verifier_calls_used": 128,
         "budget_exhausted_cases": 0,
         "late_completion_rejections": 0,
@@ -399,9 +427,9 @@
       },
       "by_site_diff_count": {
         "1_site": {
-          "passed": 2,
+          "passed": 3,
           "total": 32,
-          "pass_rate": 0.0625
+          "pass_rate": 0.0938
         },
         "2_site": {
           "passed": 0,
@@ -486,11 +514,11 @@
         "horizon_max_verifier_calls": 200,
         "horizon_max_total_wire_bits": 10000,
         "setup_s": 0.0,
-        "sender_s": 0.025323,
+        "sender_s": 0.017246,
         "retry_s": 0.0,
-        "receiver_s": 0.397568,
-        "verify_s": 0.074947,
-        "total_charged_wall_s": 0.497838,
+        "receiver_s": 0.196077,
+        "verify_s": 0.02783,
+        "total_charged_wall_s": 0.241153,
         "verifier_calls_used": 128,
         "budget_exhausted_cases": 0,
         "late_completion_rejections": 0,
@@ -585,11 +613,11 @@
         "horizon_max_verifier_calls": 200,
         "horizon_max_total_wire_bits": 10000,
         "setup_s": 0.0,
-        "sender_s": 0.03171,
+        "sender_s": 0.017159,
         "retry_s": 0.0,
-        "receiver_s": 0.409347,
-        "verify_s": 0.075873,
-        "total_charged_wall_s": 0.51693,
+        "receiver_s": 0.223954,
+        "verify_s": 0.028108,
+        "total_charged_wall_s": 0.26922,
         "verifier_calls_used": 128,
         "budget_exhausted_cases": 0,
         "late_completion_rejections": 0,
@@ -642,14 +670,14 @@
       "shuffle_summary": null,
       "primary_trace_disambiguated": {
         "all": {
-          "passed": 0,
+          "passed": 2,
           "total": 128,
-          "pass_rate": 0.0
+          "pass_rate": 0.0156
         },
         "dev": {
-          "passed": 0,
+          "passed": 2,
           "total": 128,
-          "pass_rate": 0.0
+          "pass_rate": 0.0156
         },
         "family_holdout": {
           "passed": 0,
@@ -659,9 +687,9 @@
       },
       "per_family_dev": {
         "asymmetric_context_dev": {
-          "passed": 0,
+          "passed": 2,
           "total": 128,
-          "pass_rate": 0.0
+          "pass_rate": 0.0156
         }
       },
       "per_family_holdout": {},
@@ -684,11 +712,11 @@
         "horizon_max_verifier_calls": 200,
         "horizon_max_total_wire_bits": 10000,
         "setup_s": 0.0,
-        "sender_s": 0.03055,
+        "sender_s": 0.017861,
         "retry_s": 0.0,
-        "receiver_s": 2.76497,
-        "verify_s": 0.097742,
-        "total_charged_wall_s": 2.893262,
+        "receiver_s": 1.433307,
+        "verify_s": 0.028378,
+        "total_charged_wall_s": 1.479546,
         "verifier_calls_used": 128,
         "budget_exhausted_cases": 0,
         "late_completion_rejections": 0,
@@ -696,9 +724,9 @@
       },
       "by_site_diff_count": {
         "1_site": {
-          "passed": 0,
+          "passed": 2,
           "total": 32,
-          "pass_rate": 0.0
+          "pass_rate": 0.0625
         },
         "2_site": {
           "passed": 0,
@@ -712,9 +740,717 @@
         }
       }
     },
+    "fixed_public_diag_fp20_1site": {
+      "arm": "fixed_public_diag_fp20_1site",
+      "arity_label": "5x16_fp20_tier1",
+      "pinned_channel": "sym_5x16_wire24b",
+      "is_positive_control_non_deployable": false,
+      "allowed_tools": {
+        "allow_candidate_exec": true,
+        "allow_network": false,
+        "allow_filesystem": false
+      },
+      "dispatch_seed": 20261129,
+      "dispatch_order_prefix": [
+        114,
+        116,
+        111,
+        122,
+        34,
+        40,
+        22,
+        68,
+        76,
+        15,
+        113,
+        9
+      ],
+      "shuffle_mode": "none",
+      "shuffle_summary": null,
+      "primary_trace_disambiguated": {
+        "all": {
+          "passed": 31,
+          "total": 128,
+          "pass_rate": 0.2422
+        },
+        "dev": {
+          "passed": 31,
+          "total": 128,
+          "pass_rate": 0.2422
+        },
+        "family_holdout": {
+          "passed": 0,
+          "total": 0,
+          "pass_rate": 0.0
+        }
+      },
+      "per_family_dev": {
+        "asymmetric_context_dev": {
+          "passed": 31,
+          "total": 128,
+          "pass_rate": 0.2422
+        }
+      },
+      "per_family_holdout": {},
+      "singleton_b_unaided_sanity": {
+        "passed": 0,
+        "total": 0,
+        "pass_rate": 0.0
+      },
+      "wire_accounting_from_serialized_bytes": {
+        "mean_measured_wire_bits": 24.0,
+        "max_measured_wire_bits": 24,
+        "channel_exact_wire_bits": 24,
+        "channel_payload_bits": 20,
+        "channel_framing_bits": 4,
+        "channel_padding_bits": 0,
+        "total_measured_wire_bits_all_items": 3072
+      },
+      "enforced_budget_accounting": {
+        "horizon_max_total_wall_s": 60.0,
+        "horizon_max_verifier_calls": 200,
+        "horizon_max_total_wire_bits": 10000,
+        "setup_s": 0.0,
+        "sender_s": 0.017299,
+        "retry_s": 0.0,
+        "receiver_s": 0.388351,
+        "verify_s": 0.029032,
+        "total_charged_wall_s": 0.434682,
+        "verifier_calls_used": 128,
+        "budget_exhausted_cases": 0,
+        "late_completion_rejections": 0,
+        "noncanonical_rejections": 0
+      },
+      "by_site_diff_count": {
+        "1_site": {
+          "passed": 31,
+          "total": 32,
+          "pass_rate": 0.9688
+        },
+        "2_site": {
+          "passed": 0,
+          "total": 32,
+          "pass_rate": 0.0
+        },
+        "3_site": {
+          "passed": 0,
+          "total": 64,
+          "pass_rate": 0.0
+        }
+      },
+      "fingerprint_search_telemetry": {
+        "cases": 128,
+        "total_candidates_searched": 171648,
+        "mean_candidates_searched_per_case": 1341.0,
+        "min_candidates_searched": 1341,
+        "max_candidates_searched": 1341,
+        "tier1_searched_total": 171648,
+        "tier2_searched_total": 0,
+        "tier3_searched_total": 0,
+        "cases_with_unique_match": 27,
+        "unique_match_rate": 0.2109,
+        "cases_with_multiple_matches": 5,
+        "multiple_match_rate": 0.0391,
+        "cases_with_zero_matches": 96,
+        "zero_match_rate": 0.75,
+        "mean_matches_when_matched": 2.906,
+        "mean_matches_when_multiple": 13.2,
+        "max_matches_on_a_case": 23,
+        "matched_tier_counts": {
+          "tier1": 32,
+          "tier2": 0,
+          "tier3": 0,
+          "none": 96
+        },
+        "wall_budget_aborts": 0,
+        "collision_origin_audit": {
+          "cases_with_true_target_in_matches": 32,
+          "cases_with_behavioral_equiv_extra_match_on_public_diag": 5,
+          "cases_with_fp20_hash_collision_on_public_diag": 0,
+          "total_behavioral_equiv_extra_matches": 61,
+          "total_fp20_hash_collision_matches": 0
+        },
+        "tier2_matches_on_3site": 0,
+        "false_tier2_collisions_on_3site": 0,
+        "false_tier2_collision_rate_on_3site": 0.0,
+        "by_site_diff_count": {
+          "1_site": {
+            "cases": 32,
+            "total_candidates_searched": 42912,
+            "mean_candidates_searched_per_case": 1341.0,
+            "min_candidates_searched": 1341,
+            "max_candidates_searched": 1341,
+            "tier1_searched_total": 42912,
+            "tier2_searched_total": 0,
+            "tier3_searched_total": 0,
+            "cases_with_unique_match": 27,
+            "unique_match_rate": 0.8438,
+            "cases_with_multiple_matches": 5,
+            "multiple_match_rate": 0.1562,
+            "cases_with_zero_matches": 0,
+            "zero_match_rate": 0.0,
+            "mean_matches_when_matched": 2.906,
+            "mean_matches_when_multiple": 13.2,
+            "max_matches_on_a_case": 23,
+            "matched_tier_counts": {
+              "tier1": 32,
+              "tier2": 0,
+              "tier3": 0,
+              "none": 0
+            },
+            "wall_budget_aborts": 0,
+            "collision_origin_audit": {
+              "cases_with_true_target_in_matches": 32,
+              "cases_with_behavioral_equiv_extra_match_on_public_diag": 5,
+              "cases_with_fp20_hash_collision_on_public_diag": 0,
+              "total_behavioral_equiv_extra_matches": 61,
+              "total_fp20_hash_collision_matches": 0
+            }
+          },
+          "2_site": {
+            "cases": 32,
+            "total_candidates_searched": 42912,
+            "mean_candidates_searched_per_case": 1341.0,
+            "min_candidates_searched": 1341,
+            "max_candidates_searched": 1341,
+            "tier1_searched_total": 42912,
+            "tier2_searched_total": 0,
+            "tier3_searched_total": 0,
+            "cases_with_unique_match": 0,
+            "unique_match_rate": 0.0,
+            "cases_with_multiple_matches": 0,
+            "multiple_match_rate": 0.0,
+            "cases_with_zero_matches": 32,
+            "zero_match_rate": 1.0,
+            "mean_matches_when_matched": 0.0,
+            "mean_matches_when_multiple": 0.0,
+            "max_matches_on_a_case": 0,
+            "matched_tier_counts": {
+              "tier1": 0,
+              "tier2": 0,
+              "tier3": 0,
+              "none": 32
+            },
+            "wall_budget_aborts": 0,
+            "collision_origin_audit": {
+              "cases_with_true_target_in_matches": 0,
+              "cases_with_behavioral_equiv_extra_match_on_public_diag": 0,
+              "cases_with_fp20_hash_collision_on_public_diag": 0,
+              "total_behavioral_equiv_extra_matches": 0,
+              "total_fp20_hash_collision_matches": 0
+            }
+          },
+          "3_site": {
+            "cases": 64,
+            "total_candidates_searched": 85824,
+            "mean_candidates_searched_per_case": 1341.0,
+            "min_candidates_searched": 1341,
+            "max_candidates_searched": 1341,
+            "tier1_searched_total": 85824,
+            "tier2_searched_total": 0,
+            "tier3_searched_total": 0,
+            "cases_with_unique_match": 0,
+            "unique_match_rate": 0.0,
+            "cases_with_multiple_matches": 0,
+            "multiple_match_rate": 0.0,
+            "cases_with_zero_matches": 64,
+            "zero_match_rate": 1.0,
+            "mean_matches_when_matched": 0.0,
+            "mean_matches_when_multiple": 0.0,
+            "max_matches_on_a_case": 0,
+            "matched_tier_counts": {
+              "tier1": 0,
+              "tier2": 0,
+              "tier3": 0,
+              "none": 64
+            },
+            "wall_budget_aborts": 0,
+            "collision_origin_audit": {
+              "cases_with_true_target_in_matches": 0,
+              "cases_with_behavioral_equiv_extra_match_on_public_diag": 0,
+              "cases_with_fp20_hash_collision_on_public_diag": 0,
+              "total_behavioral_equiv_extra_matches": 0,
+              "total_fp20_hash_collision_matches": 0
+            }
+          }
+        }
+      }
+    },
+    "fixed_public_diag_fp20_1_2site": {
+      "arm": "fixed_public_diag_fp20_1_2site",
+      "arity_label": "5x16_fp20_tier1_2",
+      "pinned_channel": "sym_5x16_wire24b",
+      "is_positive_control_non_deployable": false,
+      "allowed_tools": {
+        "allow_candidate_exec": true,
+        "allow_network": false,
+        "allow_filesystem": false
+      },
+      "dispatch_seed": 20261129,
+      "dispatch_order_prefix": [
+        114,
+        116,
+        111,
+        122,
+        34,
+        40,
+        22,
+        68,
+        76,
+        15,
+        113,
+        9
+      ],
+      "shuffle_mode": "none",
+      "shuffle_summary": null,
+      "primary_trace_disambiguated": {
+        "all": {
+          "passed": 63,
+          "total": 128,
+          "pass_rate": 0.4922
+        },
+        "dev": {
+          "passed": 63,
+          "total": 128,
+          "pass_rate": 0.4922
+        },
+        "family_holdout": {
+          "passed": 0,
+          "total": 0,
+          "pass_rate": 0.0
+        }
+      },
+      "per_family_dev": {
+        "asymmetric_context_dev": {
+          "passed": 63,
+          "total": 128,
+          "pass_rate": 0.4922
+        }
+      },
+      "per_family_holdout": {},
+      "singleton_b_unaided_sanity": {
+        "passed": 0,
+        "total": 0,
+        "pass_rate": 0.0
+      },
+      "wire_accounting_from_serialized_bytes": {
+        "mean_measured_wire_bits": 24.0,
+        "max_measured_wire_bits": 24,
+        "channel_exact_wire_bits": 24,
+        "channel_payload_bits": 20,
+        "channel_framing_bits": 4,
+        "channel_padding_bits": 0,
+        "total_measured_wire_bits_all_items": 3072
+      },
+      "enforced_budget_accounting": {
+        "horizon_max_total_wall_s": 60.0,
+        "horizon_max_verifier_calls": 200,
+        "horizon_max_total_wire_bits": 10000,
+        "setup_s": 0.0,
+        "sender_s": 0.018509,
+        "retry_s": 0.0,
+        "receiver_s": 19.88605,
+        "verify_s": 0.047105,
+        "total_charged_wall_s": 19.951663,
+        "verifier_calls_used": 128,
+        "budget_exhausted_cases": 0,
+        "late_completion_rejections": 0,
+        "noncanonical_rejections": 0
+      },
+      "by_site_diff_count": {
+        "1_site": {
+          "passed": 31,
+          "total": 32,
+          "pass_rate": 0.9688
+        },
+        "2_site": {
+          "passed": 30,
+          "total": 32,
+          "pass_rate": 0.9375
+        },
+        "3_site": {
+          "passed": 2,
+          "total": 64,
+          "pass_rate": 0.0312
+        }
+      },
+      "fingerprint_search_telemetry": {
+        "cases": 128,
+        "total_candidates_searched": 32944032,
+        "mean_candidates_searched_per_case": 257375.2,
+        "min_candidates_searched": 1341,
+        "max_candidates_searched": 342720,
+        "tier1_searched_total": 171648,
+        "tier2_searched_total": 32772384,
+        "tier3_searched_total": 0,
+        "cases_with_unique_match": 56,
+        "unique_match_rate": 0.4375,
+        "cases_with_multiple_matches": 27,
+        "multiple_match_rate": 0.2109,
+        "cases_with_zero_matches": 45,
+        "zero_match_rate": 0.3516,
+        "mean_matches_when_matched": 3.446,
+        "mean_matches_when_multiple": 8.519,
+        "max_matches_on_a_case": 23,
+        "matched_tier_counts": {
+          "tier1": 32,
+          "tier2": 51,
+          "tier3": 0,
+          "none": 45
+        },
+        "wall_budget_aborts": 0,
+        "collision_origin_audit": {
+          "cases_with_true_target_in_matches": 64,
+          "cases_with_behavioral_equiv_extra_match_on_public_diag": 21,
+          "cases_with_fp20_hash_collision_on_public_diag": 23,
+          "total_behavioral_equiv_extra_matches": 159,
+          "total_fp20_hash_collision_matches": 63
+        },
+        "tier2_matches_on_3site": 19,
+        "false_tier2_collisions_on_3site": 17,
+        "false_tier2_collision_rate_on_3site": 0.2656,
+        "by_site_diff_count": {
+          "1_site": {
+            "cases": 32,
+            "total_candidates_searched": 42912,
+            "mean_candidates_searched_per_case": 1341.0,
+            "min_candidates_searched": 1341,
+            "max_candidates_searched": 1341,
+            "tier1_searched_total": 42912,
+            "tier2_searched_total": 0,
+            "tier3_searched_total": 0,
+            "cases_with_unique_match": 27,
+            "unique_match_rate": 0.8438,
+            "cases_with_multiple_matches": 5,
+            "multiple_match_rate": 0.1562,
+            "cases_with_zero_matches": 0,
+            "zero_match_rate": 0.0,
+            "mean_matches_when_matched": 2.906,
+            "mean_matches_when_multiple": 13.2,
+            "max_matches_on_a_case": 23,
+            "matched_tier_counts": {
+              "tier1": 32,
+              "tier2": 0,
+              "tier3": 0,
+              "none": 0
+            },
+            "wall_budget_aborts": 0,
+            "collision_origin_audit": {
+              "cases_with_true_target_in_matches": 32,
+              "cases_with_behavioral_equiv_extra_match_on_public_diag": 5,
+              "cases_with_fp20_hash_collision_on_public_diag": 0,
+              "total_behavioral_equiv_extra_matches": 61,
+              "total_fp20_hash_collision_matches": 0
+            }
+          },
+          "2_site": {
+            "cases": 32,
+            "total_candidates_searched": 10967040,
+            "mean_candidates_searched_per_case": 342720.0,
+            "min_candidates_searched": 342720,
+            "max_candidates_searched": 342720,
+            "tier1_searched_total": 42912,
+            "tier2_searched_total": 10924128,
+            "tier3_searched_total": 0,
+            "cases_with_unique_match": 15,
+            "unique_match_rate": 0.4688,
+            "cases_with_multiple_matches": 17,
+            "multiple_match_rate": 0.5312,
+            "cases_with_zero_matches": 0,
+            "zero_match_rate": 0.0,
+            "mean_matches_when_matched": 4.219,
+            "mean_matches_when_multiple": 7.059,
+            "max_matches_on_a_case": 22,
+            "matched_tier_counts": {
+              "tier1": 0,
+              "tier2": 32,
+              "tier3": 0,
+              "none": 0
+            },
+            "wall_budget_aborts": 0,
+            "collision_origin_audit": {
+              "cases_with_true_target_in_matches": 32,
+              "cases_with_behavioral_equiv_extra_match_on_public_diag": 14,
+              "cases_with_fp20_hash_collision_on_public_diag": 6,
+              "total_behavioral_equiv_extra_matches": 96,
+              "total_fp20_hash_collision_matches": 7
+            }
+          },
+          "3_site": {
+            "cases": 64,
+            "total_candidates_searched": 21934080,
+            "mean_candidates_searched_per_case": 342720.0,
+            "min_candidates_searched": 342720,
+            "max_candidates_searched": 342720,
+            "tier1_searched_total": 85824,
+            "tier2_searched_total": 21848256,
+            "tier3_searched_total": 0,
+            "cases_with_unique_match": 14,
+            "unique_match_rate": 0.2188,
+            "cases_with_multiple_matches": 5,
+            "multiple_match_rate": 0.0781,
+            "cases_with_zero_matches": 45,
+            "zero_match_rate": 0.7031,
+            "mean_matches_when_matched": 3.053,
+            "mean_matches_when_multiple": 8.8,
+            "max_matches_on_a_case": 21,
+            "matched_tier_counts": {
+              "tier1": 0,
+              "tier2": 19,
+              "tier3": 0,
+              "none": 45
+            },
+            "wall_budget_aborts": 0,
+            "collision_origin_audit": {
+              "cases_with_true_target_in_matches": 0,
+              "cases_with_behavioral_equiv_extra_match_on_public_diag": 2,
+              "cases_with_fp20_hash_collision_on_public_diag": 17,
+              "total_behavioral_equiv_extra_matches": 2,
+              "total_fp20_hash_collision_matches": 56
+            }
+          }
+        }
+      }
+    },
+    "fixed_public_diag_fp20_1_2_3site": {
+      "arm": "fixed_public_diag_fp20_1_2_3site",
+      "arity_label": "5x16_fp20_tier1_2_3",
+      "pinned_channel": "sym_5x16_wire24b",
+      "is_positive_control_non_deployable": false,
+      "allowed_tools": {
+        "allow_candidate_exec": true,
+        "allow_network": false,
+        "allow_filesystem": false
+      },
+      "dispatch_seed": 20261129,
+      "dispatch_order_prefix": [
+        114,
+        116,
+        111,
+        122,
+        34,
+        40,
+        22,
+        68,
+        76,
+        15,
+        113,
+        9
+      ],
+      "shuffle_mode": "none",
+      "shuffle_summary": null,
+      "primary_trace_disambiguated": {
+        "all": {
+          "passed": 67,
+          "total": 128,
+          "pass_rate": 0.5234
+        },
+        "dev": {
+          "passed": 67,
+          "total": 128,
+          "pass_rate": 0.5234
+        },
+        "family_holdout": {
+          "passed": 0,
+          "total": 0,
+          "pass_rate": 0.0
+        }
+      },
+      "per_family_dev": {
+        "asymmetric_context_dev": {
+          "passed": 67,
+          "total": 128,
+          "pass_rate": 0.5234
+        }
+      },
+      "per_family_holdout": {},
+      "singleton_b_unaided_sanity": {
+        "passed": 0,
+        "total": 0,
+        "pass_rate": 0.0
+      },
+      "wire_accounting_from_serialized_bytes": {
+        "mean_measured_wire_bits": 24.0,
+        "max_measured_wire_bits": 24,
+        "channel_exact_wire_bits": 24,
+        "channel_payload_bits": 20,
+        "channel_framing_bits": 4,
+        "channel_padding_bits": 0,
+        "total_measured_wire_bits_all_items": 3072
+      },
+      "enforced_budget_accounting": {
+        "horizon_max_total_wall_s": 60.0,
+        "horizon_max_verifier_calls": 200,
+        "horizon_max_total_wire_bits": 10000,
+        "setup_s": 0.0,
+        "sender_s": 0.0191,
+        "retry_s": 0.0,
+        "receiver_s": 50.547074,
+        "verify_s": 0.063802,
+        "total_charged_wall_s": 50.629977,
+        "verifier_calls_used": 128,
+        "budget_exhausted_cases": 0,
+        "late_completion_rejections": 0,
+        "noncanonical_rejections": 0
+      },
+      "by_site_diff_count": {
+        "1_site": {
+          "passed": 31,
+          "total": 32,
+          "pass_rate": 0.9688
+        },
+        "2_site": {
+          "passed": 30,
+          "total": 32,
+          "pass_rate": 0.9375
+        },
+        "3_site": {
+          "passed": 6,
+          "total": 64,
+          "pass_rate": 0.0938
+        }
+      },
+      "fingerprint_search_telemetry": {
+        "cases": 128,
+        "total_candidates_searched": 68195232,
+        "mean_candidates_searched_per_case": 532775.2,
+        "min_candidates_searched": 1341,
+        "max_candidates_searched": 1126080,
+        "tier1_searched_total": 171648,
+        "tier2_searched_total": 32772384,
+        "tier3_searched_total": 35251200,
+        "cases_with_unique_match": 64,
+        "unique_match_rate": 0.5,
+        "cases_with_multiple_matches": 40,
+        "multiple_match_rate": 0.3125,
+        "cases_with_zero_matches": 24,
+        "zero_match_rate": 0.1875,
+        "mean_matches_when_matched": 3.385,
+        "mean_matches_when_multiple": 7.2,
+        "max_matches_on_a_case": 23,
+        "matched_tier_counts": {
+          "tier1": 32,
+          "tier2": 51,
+          "tier3": 21,
+          "none": 24
+        },
+        "wall_budget_aborts": 0,
+        "collision_origin_audit": {
+          "cases_with_true_target_in_matches": 67,
+          "cases_with_behavioral_equiv_extra_match_on_public_diag": 27,
+          "cases_with_fp20_hash_collision_on_public_diag": 39,
+          "total_behavioral_equiv_extra_matches": 196,
+          "total_fp20_hash_collision_matches": 89
+        },
+        "tier2_matches_on_3site": 19,
+        "false_tier2_collisions_on_3site": 17,
+        "false_tier2_collision_rate_on_3site": 0.2656,
+        "by_site_diff_count": {
+          "1_site": {
+            "cases": 32,
+            "total_candidates_searched": 42912,
+            "mean_candidates_searched_per_case": 1341.0,
+            "min_candidates_searched": 1341,
+            "max_candidates_searched": 1341,
+            "tier1_searched_total": 42912,
+            "tier2_searched_total": 0,
+            "tier3_searched_total": 0,
+            "cases_with_unique_match": 27,
+            "unique_match_rate": 0.8438,
+            "cases_with_multiple_matches": 5,
+            "multiple_match_rate": 0.1562,
+            "cases_with_zero_matches": 0,
+            "zero_match_rate": 0.0,
+            "mean_matches_when_matched": 2.906,
+            "mean_matches_when_multiple": 13.2,
+            "max_matches_on_a_case": 23,
+            "matched_tier_counts": {
+              "tier1": 32,
+              "tier2": 0,
+              "tier3": 0,
+              "none": 0
+            },
+            "wall_budget_aborts": 0,
+            "collision_origin_audit": {
+              "cases_with_true_target_in_matches": 32,
+              "cases_with_behavioral_equiv_extra_match_on_public_diag": 5,
+              "cases_with_fp20_hash_collision_on_public_diag": 0,
+              "total_behavioral_equiv_extra_matches": 61,
+              "total_fp20_hash_collision_matches": 0
+            }
+          },
+          "2_site": {
+            "cases": 32,
+            "total_candidates_searched": 10967040,
+            "mean_candidates_searched_per_case": 342720.0,
+            "min_candidates_searched": 342720,
+            "max_candidates_searched": 342720,
+            "tier1_searched_total": 42912,
+            "tier2_searched_total": 10924128,
+            "tier3_searched_total": 0,
+            "cases_with_unique_match": 15,
+            "unique_match_rate": 0.4688,
+            "cases_with_multiple_matches": 17,
+            "multiple_match_rate": 0.5312,
+            "cases_with_zero_matches": 0,
+            "zero_match_rate": 0.0,
+            "mean_matches_when_matched": 4.219,
+            "mean_matches_when_multiple": 7.059,
+            "max_matches_on_a_case": 22,
+            "matched_tier_counts": {
+              "tier1": 0,
+              "tier2": 32,
+              "tier3": 0,
+              "none": 0
+            },
+            "wall_budget_aborts": 0,
+            "collision_origin_audit": {
+              "cases_with_true_target_in_matches": 32,
+              "cases_with_behavioral_equiv_extra_match_on_public_diag": 14,
+              "cases_with_fp20_hash_collision_on_public_diag": 6,
+              "total_behavioral_equiv_extra_matches": 96,
+              "total_fp20_hash_collision_matches": 7
+            }
+          },
+          "3_site": {
+            "cases": 64,
+            "total_candidates_searched": 57185280,
+            "mean_candidates_searched_per_case": 893520.0,
+            "min_candidates_searched": 342720,
+            "max_candidates_searched": 1126080,
+            "tier1_searched_total": 85824,
+            "tier2_searched_total": 21848256,
+            "tier3_searched_total": 35251200,
+            "cases_with_unique_match": 22,
+            "unique_match_rate": 0.3438,
+            "cases_with_multiple_matches": 18,
+            "multiple_match_rate": 0.2812,
+            "cases_with_zero_matches": 24,
+            "zero_match_rate": 0.375,
+            "mean_matches_when_matched": 3.1,
+            "mean_matches_when_multiple": 5.667,
+            "max_matches_on_a_case": 21,
+            "matched_tier_counts": {
+              "tier1": 0,
+              "tier2": 19,
+              "tier3": 21,
+              "none": 24
+            },
+            "wall_budget_aborts": 0,
+            "collision_origin_audit": {
+              "cases_with_true_target_in_matches": 3,
+              "cases_with_behavioral_equiv_extra_match_on_public_diag": 8,
+              "cases_with_fp20_hash_collision_on_public_diag": 33,
+              "total_behavioral_equiv_extra_matches": 39,
+              "total_fp20_hash_collision_matches": 82
+            }
+          }
+        }
+      }
+    },
     "asymmetric_slepian_wolf_5x16_positive_control": {
       "arm": "asymmetric_slepian_wolf_5x16_positive_control",
-      "arity_label": "5x16_primary",
+      "arity_label": "5x16_primary_lookup_check",
       "pinned_channel": "sym_5x16_wire24b",
       "is_positive_control_non_deployable": true,
       "allowed_tools": {
@@ -783,11 +1519,11 @@
         "horizon_max_verifier_calls": 200,
         "horizon_max_total_wire_bits": 10000,
         "setup_s": 0.0,
-        "sender_s": 0.004054,
+        "sender_s": 0.001784,
         "retry_s": 0.0,
-        "receiver_s": 0.005075,
-        "verify_s": 0.057123,
-        "total_charged_wall_s": 0.066252,
+        "receiver_s": 0.003557,
+        "verify_s": 0.044123,
+        "total_charged_wall_s": 0.049465,
         "verifier_calls_used": 128,
         "budget_exhausted_cases": 0,
         "late_completion_rejections": 0,
@@ -813,7 +1549,7 @@
     },
     "asymmetric_slepian_wolf_4x32_positive_control": {
       "arm": "asymmetric_slepian_wolf_4x32_positive_control",
-      "arity_label": "4x32_secondary",
+      "arity_label": "4x32_secondary_lookup_check",
       "pinned_channel": "sym_4x32_wire24b",
       "is_positive_control_non_deployable": true,
       "allowed_tools": {
@@ -882,11 +1618,11 @@
         "horizon_max_verifier_calls": 200,
         "horizon_max_total_wire_bits": 10000,
         "setup_s": 0.0,
-        "sender_s": 0.003308,
+        "sender_s": 0.002037,
         "retry_s": 0.0,
-        "receiver_s": 0.004861,
-        "verify_s": 0.057154,
-        "total_charged_wall_s": 0.065323,
+        "receiver_s": 0.013073,
+        "verify_s": 0.074158,
+        "total_charged_wall_s": 0.089268,
         "verifier_calls_used": 128,
         "budget_exhausted_cases": 0,
         "late_completion_rejections": 0,
@@ -912,7 +1648,7 @@
     }
   },
   "dual_shuffle_controls": {
-    "fixed_single_witness_20b": {
+    "fixed_public_diag_fp20_1_2_3site": {
       "unconditional_within_context_permutation": {
         "control_kind": "unconditional_within_context_permutation",
         "shuffle_seed": 20261129,
@@ -925,14 +1661,14 @@
         "same_payload_items": 8,
         "payload_change_coverage": 0.9375,
         "whole_panel": {
-          "passed": 1,
+          "passed": 7,
           "total": 128,
-          "pass_rate": 0.0078
+          "pass_rate": 0.0547
         },
         "non_singleton_panel": {
-          "passed": 1,
+          "passed": 7,
           "total": 128,
-          "pass_rate": 0.0078
+          "pass_rate": 0.0547
         },
         "changed_payload_subset": {
           "passed": 0,
@@ -940,15 +1676,17 @@
           "pass_rate": 0.0
         },
         "same_payload_subset": {
-          "passed": 1,
+          "passed": 7,
           "total": 8,
-          "pass_rate": 0.125
+          "pass_rate": 0.875
         },
         "singleton_subset": {
           "passed": 0,
           "total": 0,
           "pass_rate": 0.0
-        }
+        },
+        "total_charged_wall_s": 45.355284,
+        "budget_exhausted_cases": 0
       },
       "changed_payload_stress_test": {
         "control_kind": "changed_payload_stress_test",
@@ -985,7 +1723,9 @@
           "passed": 0,
           "total": 0,
           "pass_rate": 0.0
-        }
+        },
+        "total_charged_wall_s": 47.666982,
+        "budget_exhausted_cases": 0
       }
     },
     "asymmetric_slepian_wolf_5x16_positive_control": {
@@ -1024,7 +1764,9 @@
           "passed": 0,
           "total": 0,
           "pass_rate": 0.0
-        }
+        },
+        "total_charged_wall_s": 0.031667,
+        "budget_exhausted_cases": 0
       },
       "changed_payload_stress_test": {
         "control_kind": "changed_payload_stress_test",
@@ -1061,7 +1803,9 @@
           "passed": 0,
           "total": 0,
           "pass_rate": 0.0
-        }
+        },
+        "total_charged_wall_s": 0.031419,
+        "budget_exhausted_cases": 0
       }
     }
   }
