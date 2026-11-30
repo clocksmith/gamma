@@ -1,0 +1,11 @@
+# Fixed-vocabulary subset pilot
+
+Development only: 24 seeded batches of 2, 4, 8 or 16 programs from the previously exposed 80-file `rewrite-v1` output, a fixed 256-entry dictionary. This does not test a 1,000-file training set, new repositories, BPE, rank-assisted Six-Bit, or semantic program equivalence. File IDs and input SHA-256 hashes are retained in frozen.json. Original manifest reconstructions were checked byte for byte against their source files and source digests.
+
+For each file, construct the exact byte-segmentation graph; retain only edges on some full-vocabulary minimum-token path. The baseline chooses one such path (longest usable token first; ascending dictionary index as tiebreak) then drops unused tokens. The ordinary tie-aware control minimizes shared active labels across a one-unit flow per file. Labels are binary; flow may be continuous because every feasible unit flow implies a path using the selected labels. SciPy/HiGHS reported optimal status and equal integer lower bounds in all 24 runs; this is not a separately checkable optimality certificate. The code checks every witness by reparsing and separately decoding packed bytes.
+
+Each local encoding uses a 32-byte membership bitmap over the shared, already installed inventory, a 2-byte file count, 4-byte token counts per file, and a byte-aligned fixed-width stream. File names and a shared-vocabulary version identifier are out of scope and would need identical accounting for both arms. The code computes actual serialized bytes and decodes them; no standalone archive files are retained.
+
+All token counts were unchanged. Active entry counts fell in 23/24 batches. Three crossed a bit-width boundary, saving 100 bytes total across those cases: 34→31 (76→71 bytes), 129→127 (439→393), 129→125 (465→416); none newly crossed 64. This is a stronger ordinary control than drop-unused and does not claim a Six-Bit gain.
+
+From `legacy`, run `python3 replay.py subset` with SciPy installed. It checks the frozen subsets, all decisions, archive sizes and oracle outputs against the prior record, omitting runtime from comparison. The toy assertion keeps a,b,c,d mandatory and shows why one shortest parse per file is not sufficient: four tokens overall use six active entries for the fixed choices, five for the optimal shared choice.

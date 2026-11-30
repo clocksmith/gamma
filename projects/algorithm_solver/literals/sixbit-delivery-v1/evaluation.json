@@ -1,0 +1,15 @@
+{
+  "schema": "sixbit-delivery/evaluation-v1",
+  "budgets_total_entries_including_escape": [64, 128, 256],
+  "primary_budget": 64,
+  "training_files": 1000,
+  "batch_files": 100,
+  "ordinary_arms": ["bpe_native", "bpe_exact", "drop_unused", "tie_aware", "ordinary_tokens", "ordinary_bytes"],
+  "treatment_arms": ["sixbit_tokens", "sixbit_bytes"],
+  "frames": "One independently decodable frame per named file; same directory in every codec. zstd 3 and 19 per file with no shared dictionary. Random access may read the header and shared dictionary.",
+  "objectives": "Tokens = local-ID emissions plus escaped raw-byte values. A literal escape consumes an ESC ID plus the next 8 bits. Measured dictionary bytes, payload bits, per-file end padding, paths, original lengths, and offsets are all charged. Installed mode charges SHA-256 and the full local-to-global ID map. Standalone mode sends actual local entry length and bytes. Common decoder binaries excluded.",
+  "training_protocol": "Train pool on exactly 1000 files. Fit every cap and freeze all train plans before reading held bytes. Score known 100-file subsets and independent, repository-disjoint 100-file batches with frozen plans. Only after every frozen score is written, adapt to each batch and score again. Adaptation can use batch bytes and all fitting cost is logged.",
+  "primary_gate": "On frozen unseen batches at 64 entries, Six-Bit must reduce total charged tokens versus ordinary_tokens at matched search proposals, beat both BPE arms in total, and win versus ordinary_tokens in a strict majority of repository clusters (equal file membership within each paired comparison); all files must reproduce exactly. This is a descriptive panel gate. One cap is primary.",
+  "other_claims": "At other caps, provide curves and losses. On both regimes compare sixbit_bytes versus ordinary_bytes, both BPE arms, and independently framed zstd on actual complete sizes. Claim a storage win at a budget only if it beats all these controls on pooled complete bytes. Report training and batch adaptation wall times separately. All known, adapted, and per-repository comparisons are secondary. No tuning or data exclusions after unsealing.",
+  "methodology": "Tie-aware pruning is a deterministic heuristic on equal-cost parses, not a minimum union proof. Report per-budget, per-batch and per-repository paired bytes and tokens, leave-one-repository-out token deltas, repository count, tie counts and file roundtrip failures. Repository breakdown assigns token units and frame bytes exactly; shared headers, index, vocabulary and common directory are counted in each complete batch only."
+}
