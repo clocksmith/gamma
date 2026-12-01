@@ -28,6 +28,25 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def independent_rank(programs):
+    sys.path.insert(0, str(PANEL))
+    import verify_independent as verifier
+    letters = {ch: i for i, ch in enumerate(sorted(set("".join(programs))))}
+    blocks = verifier.compute_forced_blocks_w2(programs)
+    ranks = []
+    for modulus, base in ((1_000_000_007, 2), (998_244_353, 3)):
+        rows = []
+        for block in blocks:
+            row = [0] * len(letters)
+            coefficient = 1
+            for ch in block:
+                row[letters[ch]] = (row[letters[ch]] + coefficient) % modulus
+                coefficient = coefficient * base % modulus
+            rows.append(row)
+        ranks.append(len(verifier.rref_rows(rows, modulus)))
+    return max(ranks)
+
+
 def own(case, programs, out, seconds):
     out.mkdir()
     job = {"corpus_id": case, "programs": programs, "arm": ARM, "wall_limit_s": max(.01, seconds - .35),
@@ -62,20 +81,7 @@ def own(case, programs, out, seconds):
     dictionary = result.get("dictionary")
     result["checked_dictionary"] = bool(dictionary) and check_witness(programs, dictionary, len(dictionary))
     certificate = result.get("certificate")
-    letters = {ch: i for i, ch in enumerate(sorted(set("".join(programs))))}
-    blocks = verifier.compute_forced_blocks_w2(programs)
-    ranks = []
-    for modulus, base in ((1_000_000_007, 2), (998_244_353, 3)):
-        rows = []
-        for block in blocks:
-            row = [0] * len(letters)
-            coefficient = 1
-            for ch in block:
-                row[letters[ch]] = (row[letters[ch]] + coefficient) % modulus
-                coefficient = coefficient * base % modulus
-            rows.append(row)
-        ranks.append(len(verifier.rref_rows(rows, modulus)))
-    result["checked_lower_bound"] = max(ranks)
+    result["checked_lower_bound"] = independent_rank(programs)
     if certificate:
         try:
             verdict = verifier.verify_certificate(programs, certificate, enforce_caps=True)
@@ -94,7 +100,9 @@ def main():
     outside.add_argument("--scip", type=Path)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--seconds", type=float, default=60)
-    parser.add_argument("--a08", action="store_true")
+    workload = parser.add_mutually_exclusive_group()
+    workload.add_argument("--a08", action="store_true")
+    workload.add_argument("--fresh", type=Path)
     parser.add_argument("--only")
     parser.add_argument("--shards", type=int, default=1)
     parser.add_argument("--shard", type=int, default=0)
@@ -106,6 +114,11 @@ def main():
     corpora = {case: entry["programs"] for path in files
                for case, entry in load(path)["corpora"].items()}
     assert len(decisions) == 225 and len(corpora) == 73
+    if options.fresh:
+        panel = load(options.fresh)
+        corpora = {case: entry["programs"] for case, entry in panel["corpora"].items()}
+        decisions = panel["decisions"]
+        files = [options.fresh]
     if options.a08:
         corpora = {"A08": a08(PANEL.parent)}
         decisions = [{"corpus_id": "A08", "budget_k": k, "decision_id": f"A08@{k}"} for k in (70, 71, 72)]
