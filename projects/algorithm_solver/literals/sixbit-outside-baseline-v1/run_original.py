@@ -54,6 +54,7 @@ def solve(binary, programs, trial, seconds):
             break
     receipt = {"wall_seconds": wall, "preparation_seconds": prep, "exit": code, "timed_out": timed_out,
                "reported_lower_bound": score, "checked_lower_bound": None, "dictionary": dictionary,
+               "resource_failure": "memory" if "std::bad_alloc" in text else None,
                "input_sha256": [digest(program.encode()) for program in programs], "log_sha256": digest(log.read_bytes())}
     (trial / "result.json").write_text(json.dumps(receipt, indent=2) + "\n")
     return receipt

@@ -36,7 +36,7 @@ def evidence(result, budget, *, bits):
 def interrupted(result):
     if result.get("timed_out"):
         return "timeout"
-    if "memory limit" in (result.get("scip_status") or ""):
+    if result.get("resource_failure") == "memory" or "memory limit" in (result.get("scip_status") or ""):
         return "memory_limit"
     if result.get("exit", 0) not in (0, None):
         return "process_error"
@@ -70,7 +70,7 @@ def summary(config, runs):
                 pair = "neither_checked"
             rows.append({"decision_id": question["decision_id"], "bits": b, "outside": o, "pair": pair})
         counts = Counter(row["pair"] for row in rows)
-        shares = counts["both_checked"] > 0 and not (counts["bits_only_checked"] or counts["outside_only_checked"])
+        shares = counts["both_checked"] > 0 and not (counts["bits_only_checked"] or counts["outside_only_checked"] or counts["checked_contradiction"])
         time = {
             "bits": run["bits"].get("end_to_end_seconds", run["bits"].get("wall_seconds")),
             "outside": run["outside"].get("wall_seconds"),
