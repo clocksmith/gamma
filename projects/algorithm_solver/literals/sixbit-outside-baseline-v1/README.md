@@ -38,6 +38,7 @@ curl -fL https://storage.googleapis.com/google-code-archive-source/v2/code.googl
 python3 -B prepare_original.py /tmp/string-cover.zip /tmp/canzar-w2
 python3 -B qualify_original.py --original /tmp/canzar-w2/original-w2 --out /tmp/canzar-qualify
 taskset -c 10 python3 -B matched_panel.py --original /tmp/canzar-w2/original-w2 --out /tmp/outside-panel
+# For a four-core run, add --shards 4 --shard {0,1,2,3} to four workers on distinct cores.
 python3 -B summarize.py /tmp/outside-panel
 python3 -B qualify.py --scip /path/to/scip --out /tmp/scip-qualify
 python3 -B run_scip.py --scip /path/to/scip --out /tmp/scip-a08 --budgets 70 71 72
@@ -50,16 +51,26 @@ per corpus; no corpus is rerun for a repeated budget. Engines alternate
 order, each with one logical CPU, a 60 s outer wall limit and a 4 GiB
 memory limit. Time includes file preparation, model or interval construction,
 process startup, solving and exporting the result. Independent witness and
-proof replay is recorded separately. A timeout may retain a checked Canzar
-incumbent. BITS must return its receipt within the outer clock.
+proof replay is recorded separately. Both engines can retain checked
+evidence found before a deadline. Canzar logs complete incumbents and BITS
+writes an atomic snapshot after improving a bound or dictionary. The
+wrapper also makes BITS honor the CPU inherited from the parent. The pilot
+is retained but excluded because the frozen worker unconditionally moved
+to CPU 0 while Canzar stayed on CPU 10. Four panel shards can run in
+parallel on distinct CPUs. Each individual pair runs serially on the same
+CPU, with order alternated within each shard.
 
 ## Six-file qualification
 
 Both independent BITS checkers replayed the existing proof that 70 entries
 cannot work. The separate byte checker replayed the three manuscript
-dictionaries of size 72, 73 and 72. The primary matched A08 trial on Orin gave
+dictionaries of size 72, 73 and 72. The initial A08 diagnostic on Orin gave
 no new answer: BITS hit the wall deadline, and the original Canzar program
-threw `std::bad_alloc` under the 4 GiB cap. Exact SCIP reached its 4 GiB cap
+threw `std::bad_alloc` under the 4 GiB cap. Its CPU assignment differed between contenders. Exact SCIP reached its 4 GiB cap
 at each of 70, 71 and 72 on the Mac. These are interruptions, not proofs of
 infeasibility. They do not narrow the independently verified 71–72 interval.
 The raw trial records and qualification checks are under `receipts/`.
+
+At 71, raising the exact SCIP limit to 10,000 MiB and the time limit
+to 120 s produced a timeout. This sensitivity run has no paired timing
+claim.

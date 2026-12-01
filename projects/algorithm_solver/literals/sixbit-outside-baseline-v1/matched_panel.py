@@ -32,21 +32,30 @@ def own(case, programs, out, seconds):
     out.mkdir()
     job = {"corpus_id": case, "programs": programs, "arm": ARM, "wall_limit_s": max(.01, seconds - .35),
            "mem_mib": 4096, "rule_path": str(PANEL / "frozen_gating_rule.json")}
+    checkpoint = out / "checkpoint.json"
+    timed_out = False
     started = time.monotonic()
     try:
-        child = subprocess.run([sys.executable, "-B", str(PANEL / "run.py"), "--worker"],
+        child = subprocess.run([sys.executable, "-B", str(Path(__file__).with_name("bits_worker.py")), "--worker"],
                                input=json.dumps(job), text=True, capture_output=True, timeout=seconds,
-                               env=os.environ | THREAD_LIMITS, check=False)
+                               env=os.environ | THREAD_LIMITS | {"W2_CHECKPOINT": str(checkpoint.resolve())}, check=False)
+        wall = time.monotonic() - started
+        (out / "worker.log").write_text(child.stderr)
+        exit_code = child.returncode
+        result = json.loads(child.stdout) if exit_code == 0 and child.stdout else {}
     except subprocess.TimeoutExpired as error:
+        wall = time.monotonic() - started
         (out / "worker.log").write_bytes((error.stdout or b"") + (error.stderr or b""))
-        return {"timed_out": True, "wall_seconds": time.monotonic() - started}
-    wall = time.monotonic() - started
-    (out / "worker.log").write_text(child.stderr)
-    if child.returncode or not child.stdout:
-        return {"timed_out": False, "exit": child.returncode, "wall_seconds": wall}
-    result = json.loads(child.stdout)
-    result["end_to_end_seconds"] = wall
-    result["timed_out"] = False
+        timed_out, exit_code, result = True, None, {}
+    if not result and checkpoint.is_file():
+        result = load(checkpoint)
+        result["checkpoint_retained"] = True
+    result.update(end_to_end_seconds=wall, timed_out=timed_out, exit=exit_code)
+    if not result.get("certified_interval"):
+        (out / "result.json").write_text(json.dumps(result, indent=2) + "\n")
+        return result
+    if checkpoint.is_file():
+        result["cpu_affinity"] = load(checkpoint)["cpu_affinity"]
     start_check = time.monotonic()
     sys.path.insert(0, str(PANEL))
     import verify_independent as verifier
@@ -87,6 +96,8 @@ def main():
     parser.add_argument("--seconds", type=float, default=60)
     parser.add_argument("--a08", action="store_true")
     parser.add_argument("--only")
+    parser.add_argument("--shards", type=int, default=1)
+    parser.add_argument("--shard", type=int, default=0)
     options = parser.parse_args()
     options.out.mkdir()
     files = [PANEL / "instances-hard.json", PANEL / "instances-ordinary.json"]
@@ -101,21 +112,30 @@ def main():
     if options.only:
         corpora = {options.only: corpora[options.only]}
         decisions = [row for row in decisions if row["corpus_id"] == options.only]
+    if not 0 <= options.shard < options.shards:
+        parser.error("--shard must be in [0, --shards)")
+    ordered = {case: i for i, case in enumerate(corpora)}
+    corpora = {case: programs for case, programs in corpora.items() if ordered[case] % options.shards == options.shard}
+    decisions = [row for row in decisions if row["corpus_id"] in corpora]
+    if not hasattr(os, "sched_getaffinity") or len(os.sched_getaffinity(0)) != 1:
+        parser.error("pin both contenders to one logical CPU with taskset")
     config = {"mode": "original" if options.original else "scip-exact", "arm": ARM,
               "hardware": platform.uname()._asdict(), "python": sys.version,
               "cpu_affinity": sorted(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else None,
-              "seconds": options.seconds, "memory_mib": 4096, "corpora": len(corpora),
+              "shard": options.shard, "shards": options.shards, "seconds": options.seconds, "memory_mib": 4096, "corpora": len(corpora),
               "decisions": decisions, "inputs": {p.name: sha(p) for p in [*files, decision_index]},
               "binary_sha256": sha(options.original or options.scip)}
     (options.out / "config.json").write_text(json.dumps(config, indent=2) + "\n")
     with (options.out / "runs.jsonl").open("w") as rows:
-        for i, (case, programs) in enumerate(corpora.items()):
+        for case, programs in corpora.items():
             directory = options.out / case
             directory.mkdir()
             run = {"bits": lambda: own(case, programs, directory / "bits", options.seconds),
                    "outside": lambda: (solve_original if options.original else solve_scip)(
                        options.original or options.scip, programs, directory / "outside", options.seconds)}
-            order = ["bits", "outside"] if i % 2 == 0 else ["outside", "bits"]
+            rank = ordered[case]
+            bits_first = ((rank % options.shards) + (rank // options.shards)) % 2 == 0
+            order = ["bits", "outside"] if bits_first else ["outside", "bits"]
             results = {engine: run[engine]() for engine in order}
             # The pinned inputs and generator reproduce the large matrix byte for byte.
             if options.scip:
