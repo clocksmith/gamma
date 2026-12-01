@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check and combine the disjoint shards of a complete matched panel."""
 import argparse
+import hashlib
 import json
 from pathlib import Path
 
@@ -20,7 +21,18 @@ def merge(inputs, out):
     affinity = set()
     rows = {}
     decisions = {}
-    for part, runs in parts:
+    root = Path(__file__).resolve().parent.parent / "capacity-hybrid-certificate-v1"
+    expected = {}
+    for name in ("instances-hard.json", "instances-ordinary.json"):
+        path = root / name
+        if hashlib.sha256(path.read_bytes()).hexdigest() != config["inputs"][name]:
+            raise ValueError("Frozen input manifest changed")
+        for case, entry in json.loads(path.read_bytes())["corpora"].items():
+            checksums = [hashlib.sha256(program.encode("utf-8")).hexdigest() for program in entry["programs"]]
+            if checksums != [file["sha256"] for file in entry["files"]]:
+                raise ValueError(f"Input bytes differ for {case}")
+            expected[case] = checksums
+    for path, (part, runs) in zip(inputs, parts):
         if any(part[key] != config[key] for key in MATCHED_KEYS):
             raise ValueError("Conflicting solver, input or hardware identity")
         if part["shard"] in shards or len(part["cpu_affinity"]) != 1 or tuple(part["cpu_affinity"]) in affinity:
@@ -35,6 +47,19 @@ def merge(inputs, out):
             row_affinity = record["bits"].get("cpu_affinity")
             if row_affinity and row_affinity != part["cpu_affinity"]:
                 raise ValueError("The BITS worker changed its CPU affinity")
+            outside = record["outside"]
+            if outside["input_sha256"] != expected[case]:
+                raise ValueError(f"Original Canzar received different bytes for {case}")
+            log = path / case / "outside" / "original.log"
+            if log.is_file():
+                body = log.read_bytes()
+                if hashlib.sha256(body).hexdigest() != outside["log_sha256"]:
+                    raise ValueError(f"Original output log differs for {case}")
+                if b"std::bad_alloc" in body:
+                    outside["resource_failure"] = "memory"
+            bits_log = path / case / "bits" / "worker.log"
+            if bits_log.is_file() and b"MemoryError" in bits_log.read_bytes():
+                record["bits"]["resource_failure"] = "memory"
             rows[case] = {**record, "cpu_affinity": part["cpu_affinity"]}
         for question in part["decisions"]:
             key, case = question["decision_id"], question["corpus_id"]

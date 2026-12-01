@@ -68,7 +68,9 @@ def summary(config, runs):
                 pair = "outside_only_checked"
             else:
                 pair = "neither_checked"
-            rows.append({"decision_id": question["decision_id"], "bits": b, "outside": o, "pair": pair})
+            incompatible = b != "open" and o != "open" and b.split("_")[-1] != o.split("_")[-1]
+            rows.append({"decision_id": question["decision_id"], "bits": b, "outside": o, "pair": pair,
+                         "verdict_disagreement": incompatible})
         counts = Counter(row["pair"] for row in rows)
         shares = counts["both_checked"] > 0 and not (counts["bits_only_checked"] or counts["outside_only_checked"] or counts["checked_contradiction"])
         time = {
@@ -80,7 +82,7 @@ def summary(config, runs):
             scope = scopes.setdefault(stratum, {"groups": 0, "questions": 0, "bits": Counter(), "outside": Counter(),
                                                "pair": Counter(), "groups_with_checked_advantage": Counter(),
                                                "termination": {"bits": Counter(), "outside": Counter()},
-                                               "same_answer_timing_groups": 0})
+                                               "same_answer_timing_groups": 0, "verdict_disagreements": 0})
             scope["groups"] += 1
             scope["questions"] += len(rows)
             scope["pair"].update(counts)
@@ -89,6 +91,7 @@ def summary(config, runs):
                 scope["termination"][engine][observed[engine]] += 1
                 scope["groups_with_checked_advantage"][engine] += bool(counts[f"{engine}_only_checked"])
             scope["same_answer_timing_groups"] += timing is not None
+            scope["verdict_disagreements"] += sum(r["verdict_disagreement"] for r in rows)
         cases.append({"corpus_id": name, "questions": rows, "termination": observed,
                       "end_to_end_seconds": time, "same_checked_set_times": timing})
     return {"planned_groups": config["corpora"], "planned_questions": len(config["decisions"]),

@@ -74,3 +74,47 @@ The raw trial records and qualification checks are under `receipts/`.
 At 71, raising the exact SCIP limit to 10,000 MiB and the time limit
 to 120 s produced a timeout. This sensitivity run has no paired timing
 claim.
+
+## Completed comparisons
+
+[Matched panel](receipts/panel/summary.json) · [Cold replay](receipts/panel/cold-replay.json) ·
+[Fresh panel](receipts/fresh/summary.json) · [Runtime and binary identities](receipts/environment.json)
+
+| Group stratum | File groups | Questions | Checked BITS | Checked Canzar | BITS only | Canzar only | Both checked | Neither checked |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Hard | 40 | 139 | 107 | 21 | 95 | 9 | 12 | 23 |
+| Ordinary | 33 | 86 | 70 | 11 | 66 | 7 | 4 | 9 |
+| All | 73 | 225 | 177 | 32 | 161 | 16 | 16 | 32 |
+
+BITS produced 88 checked yes and 89 checked no verdicts. Canzar produced 32
+checked yes verdicts and nine additional solver-reported no verdicts, all
+agreeing with separately checked BITS no verdicts. Thus 152 BITS-only checked
+questions had no external verdict. Canzar supplied a checked yes for 16
+questions left open by BITS. At least one checked-only answer occurred in
+66 groups for BITS and in nine for Canzar. A group can contribute to both
+counts. There were zero conflicting verdicts.
+
+The BITS processes completed in 45 groups, timed out in 26 and encountered
+the memory cap in two. Canzar completed in 15, timed out in 18 and
+encountered the memory cap in 40. A process can still earn a checked answer
+from a retained pre-interruption dictionary or proof. The two
+complete-invocation timings with identical nonempty sets of checked
+decisions were H30 (11.29 versus 23.08 seconds) and OF19 (0.52 versus
+1.22 seconds), BITS versus Canzar. These are individual cases.
+
+The [corrected A08 pair](receipts/a08-matched/runs.jsonl) ran both engines on
+Orin CPU 7 under the 60-second and 4-GiB limits. BITS checkpointed a proof
+that ruled out 70. The original Canzar program ran out of memory before
+retaining a legal dictionary. Both left 71 and 72 unresolved within their
+run budgets. The existing 72-entry dictionary remains independently checked,
+and the minimum remains 71 or 72.
+
+The fresh test followed the [sealed selection rule](FRESH-PROTOCOL.md).
+Seven new groups qualified. Across the five full-rank groups BITS checked
+10 of 10 questions and Canzar checked one, with one additional concordant
+solver-only no. Across two lower-rank groups the counts were four versus
+zero checked answers. The original solver hit four time limits and two
+memory limits. Only the picomatch pair qualified for the preregistered timing
+comparison (0.51 versus 14.00 seconds); one pair is below the minimum of
+three for a median. The cold replay checked the dictionaries and stronger
+bounds in both ledger releases without invoking a solver.
