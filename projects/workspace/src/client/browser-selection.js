@@ -1,4 +1,4 @@
-// Blitzen workspace launch defaults to stock Chrome; an explicitly requested Fawn build has no fallback.
+// Gammatron workspace launch defaults to stock Chrome; an explicitly requested Fawn build has no fallback.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { isDeepStrictEqual } from 'node:util';

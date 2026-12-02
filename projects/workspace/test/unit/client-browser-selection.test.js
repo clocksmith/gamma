@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { loadServiceConfig } from '../../src/config.js';
 import { loadClientServiceConfig } from '../../src/client/browser-selection.js';
 
-const directory = realpathSync.native(mkdtempSync(join(tmpdir(), 'blitzen-client-browser-')));
+const directory = realpathSync.native(mkdtempSync(join(tmpdir(), 'gammatron-client-browser-')));
 const path = join(directory, 'browser-profile.json');
 const artifact = name => {
   const path = join(directory, name);
@@ -14,7 +14,7 @@ const artifact = name => {
   return { path, sha256: createHash('sha256').update(name).digest('hex') };
 };
 try {
-  // Blitzen defaults to stock Google Chrome out of the box.
+  // Gammatron defaults to stock Google Chrome out of the box.
   assert.equal(loadClientServiceConfig({ directory }).browser.channel, 'chrome');
   assert.equal(loadClientServiceConfig({ directory, headless: false }).browser.headless, false);
   for (const browserChannel of ['chrome', 'chromium', 'chromium-headless-shell']) {
@@ -49,5 +49,5 @@ try {
   assert.throws(() => loadClientServiceConfig({ directory, browserChannel: 'fawn' }), /channel "fawn"/);
   writeFileSync(path, '{');
   assert.throws(() => loadClientServiceConfig({ directory, browserChannel: 'fawn' }), SyntaxError);
-  console.log('ok: Blitzen stock-Chrome default, explicit Fawn pinned closure, frozen service policy, no silent fallback');
+  console.log('ok: Gammatron stock-Chrome default, explicit Fawn pinned closure, frozen service policy, no silent fallback');
 } finally { rmSync(directory, { recursive: true, force: true }); }

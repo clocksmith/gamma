@@ -1,6 +1,6 @@
-# CATSCAN: Blitzen product client
+# CATSCAN: Gammatron product client
 
-Parent: [Blitzen workspace](../../CATSCAN.md)
+Parent: [Gammatron workspace](../../CATSCAN.md)
 
 ## Target
 

@@ -410,8 +410,8 @@ POSIX signal on Windows.
 
 ## Human workspace client
 
-Normal launches of **Blitzen** use installed Google Chrome (`--browser-channel chrome`) by default,
-storing workspace state under `~/.local/state/blitzen`. To run Blitzen against a
+Normal launches of **Gammatron** use installed Google Chrome (`--browser-channel chrome`) by default,
+storing workspace state under `~/.local/state/gammatron`. To run Gammatron against a
 hash-pinned **Fawn** browser build instead (`--browser-channel fawn` or
 `--browser-config`), create a private profile with
 [`qualification/create-browser-profile.js`](qualification/create-browser-profile.js)
@@ -421,10 +421,10 @@ the explicit `doe-c` or `dawn` runtime, and the build's dependency files. When
 startup with zero fallback to Chrome.
 
 ```bash
-# Default: launch Blitzen on installed Google Chrome:
+# Default: launch Gammatron on installed Google Chrome:
 npm --prefix projects/workspace start
 # Optional explicit planner configuration:
-BLITZEN_MODEL=<selected-model> ANTHROPIC_API_KEY=<credential> npm --prefix projects/workspace start
+GAMMATRON_MODEL=<selected-model> ANTHROPIC_API_KEY=<credential> npm --prefix projects/workspace start
 # Explicit hash-pinned Fawn browser build (no fallback):
 npm --prefix projects/workspace start -- --browser-config /absolute/browser-profile.json
 ```
@@ -454,12 +454,12 @@ that they were never dispatched and the error is correctable. Rejected proposals
 and corrections consume the ordinary request budget. Unknown effects, denied
 authority and service failures still stop the run; they are not automatic retries.
 
-State defaults to `~/.local/state/blitzen` (`BLITZEN_STATE_DIR`; legacy
+State defaults to `~/.local/state/gammatron` (`GAMMATRON_STATE_DIR`; legacy
 `FAWN_WORKSPACE_STATE_DIR` is also accepted); use `--state-dir` to select another
 directory. Admin credentials stay in its private `client-credentials.json`.
 `--port`, `--adapter playwright|cdp` and `--headless` select local presentation.
-`BLITZEN_BROWSER_CHANNEL` (`chrome` default; `chromium`, `chromium-headless-shell`,
-or `fawn`) selects a browser channel, while `BLITZEN_BROWSER_CONFIG` selects a
+`GAMMATRON_BROWSER_CHANNEL` (`chrome` default; `chromium`, `chromium-headless-shell`,
+or `fawn`) selects a browser channel, while `GAMMATRON_BROWSER_CONFIG` selects a
 pinned Fawn profile (`FAWN_BROWSER_*` aliases remain supported). A Fawn profile
 and a stock channel cannot be combined. Browser selection does not change
 workspace authority. The planner is disabled unless both model and credential are
@@ -480,7 +480,7 @@ With an already authenticated Claude Code installation, select the planner-only
 CLI port instead of an API key:
 
 ```bash
-BLITZEN_PLANNER=claude-cli npm --prefix projects/workspace start
+GAMMATRON_PLANNER=claude-cli npm --prefix projects/workspace start
 ```
 
 The CLI port disables built-in tools, MCP, plugins/project discovery and session
