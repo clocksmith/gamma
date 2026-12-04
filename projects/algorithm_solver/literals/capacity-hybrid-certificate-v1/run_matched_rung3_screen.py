@@ -75,6 +75,7 @@ def run_highs_mip_restricted(
     allowed_tids: set[int] | list[int],
     *,
     time_budget_s: float = 20.0,
+    arc_cap: int = 150_000,
 ) -> dict[str, Any]:
     """HiGHS Flow MILP restricted to `allowed_tids`. Supplies YES witnesses ONLY (never NO)."""
     t0 = time.perf_counter()
@@ -100,6 +101,8 @@ def run_highs_mip_restricted(
     num_a = len(sub_arcs)
     if num_a == 0 or num_t == 0:
         return {"status": "empty", "dictionary": None, "num_tokens": num_t, "num_arcs": num_a, "elapsed_seconds": round(time.perf_counter() - t0, 6)}
+    if num_a > arc_cap:
+        return {"status": "skipped_arc_cap", "dictionary": None, "num_tokens": num_t, "num_arcs": num_a, "elapsed_seconds": round(time.perf_counter() - t0, 6)}
 
     offsets: list[int] = []
     nodes = 0
@@ -336,7 +339,7 @@ def _solve_in_process(
                 p_tids, sub_meta = _compute_subspace_tids(programs, pre, d, rem_s, max_steps=3)
                 stage2_meta.update(sub_meta)
                 if p_tids is not None and rem_s() > 0.5:
-                    mip_sub = run_highs_mip_restricted(pre, p_tids, time_budget_s=min(rem_s() * 0.45, 20.0))
+                    mip_sub = run_highs_mip_restricted(pre, p_tids, time_budget_s=min(rem_s() * 0.45, 20.0), arc_cap=highs_arc_cap)
                     # Soundness: YES witness ONLY, never adopt dual bound from restricted MILP
                     adopted = adopt_dict(mip_sub.get("dictionary"))
                     stage2_meta["subspace_mip"] = {
@@ -402,7 +405,7 @@ def run_child_and_verify(
         input=json.dumps(payload),
         capture_output=True,
         text=True,
-        timeout=wall_limit_s + 20.0,
+        timeout=wall_limit_s + 120.0,
         check=False,
     )
     if proc.returncode != 0 or not proc.stdout.strip():
@@ -468,6 +471,17 @@ def main() -> int:
     parser.add_argument("--cids", type=str, default="", help="Optional comma-separated corpus IDs subset")
     parser.add_argument("--output", type=Path, default=HERE / "matched-rung3-screen-receipt.json")
     parser.add_argument("--artifact-dir", type=Path, default=HERE / "matched-screen-artifacts")
+    parser.add_argument(
+        "--progress-log",
+        type=Path,
+        default=None,
+        help="Incremental JSONL checkpoint file (default: <artifact-dir>/progress.jsonl)",
+    )
+    parser.add_argument(
+        "--resume",
+        action="store_true",
+        help="Resume from existing progress log, skipping completed (corpus_id, arm) jobs",
+    )
     args = parser.parse_args()
 
     if args.worker:
@@ -498,7 +512,8 @@ def main() -> int:
         open_cids = [c for c in open_cids if c in wanted]
 
     tasks = [(cid, arm) for cid in open_cids for arm in ARMS]
-    print(f"[matched-screen] running {len(open_cids)} corpora x {len(ARMS)} arms = {len(tasks)} isolated jobs (workers={args.workers}, cap={args.seconds}s)", flush=True)
+    args.artifact_dir.mkdir(parents=True, exist_ok=True)
+    progress_log = args.progress_log or (args.artifact_dir / "progress.jsonl")
 
     results: dict[str, dict[str, Any]] = {
         cid: {
@@ -511,21 +526,59 @@ def main() -> int:
         for cid in open_cids
     }
 
+    completed_keys: set[tuple[str, str]] = set()
+    if args.resume and progress_log.exists():
+        for raw_line in progress_log.read_text(encoding="utf-8", errors="replace").splitlines():
+            line = raw_line.strip()
+            if not line:
+                continue
+            try:
+                rec = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            cid = rec.get("corpus_id")
+            arm = rec.get("arm")
+            if cid in results and arm in ARMS:
+                results[cid]["arms"][arm] = rec
+                completed_keys.add((cid, arm))
+    elif not args.resume and progress_log.exists():
+        progress_log.unlink()
+
+    remaining_tasks = [(cid, arm) for cid, arm in tasks if (cid, arm) not in completed_keys]
+    print(
+        f"[matched-screen] running {len(open_cids)} corpora x {len(ARMS)} arms = {len(tasks)} isolated jobs "
+        f"(resumed={len(completed_keys)}, remaining={len(remaining_tasks)}, workers={args.workers}, cap={args.seconds}s)",
+        flush=True,
+    )
+
     t_all0 = time.perf_counter()
-    with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
+    pool = concurrent.futures.ThreadPoolExecutor(max_workers=max(1, args.workers))
+    try:
         futs = {
             pool.submit(run_child_and_verify, cid, all_inst[cid]["programs"], arm, args.seconds, args.mem_mib, args.artifact_dir): (cid, arm)
-            for cid, arm in tasks
+            for cid, arm in remaining_tasks
         }
-        done = 0
+        done = len(completed_keys)
         for fut in concurrent.futures.as_completed(futs):
             cid, arm = futs[fut]
-            rec = fut.result()
+            try:
+                rec = fut.result()
+            except BaseException as exc:
+                print(f"[matched-screen] ERROR on {cid} {arm}: {exc}", file=sys.stderr, flush=True)
+                raise
             results[cid]["arms"][arm] = rec
+            with progress_log.open("a", encoding="utf-8") as fh:
+                fh.write(json.dumps(rec) + "\n")
+                fh.flush()
             done += 1
             iv = rec["verified_certified_interval"]
             exact_tag = "EXACT" if iv[0] == iv[1] else "open"
             print(f"[{done:2d}/{len(tasks)}] {cid:4s} {arm:24s} iv={iv[0]:3d}..{iv[1]:3d} ({exact_tag:5s}) wall={rec['wall_seconds']:5.2f}s", flush=True)
+    except BaseException:
+        pool.shutdown(wait=False, cancel_futures=True)
+        raise
+    else:
+        pool.shutdown(wait=True)
 
     summary: dict[str, Any] = {}
     for arm in ARMS:
