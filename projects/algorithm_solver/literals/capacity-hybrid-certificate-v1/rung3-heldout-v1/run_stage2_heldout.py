@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import concurrent.futures
 import json
+import subprocess
 import sys
 import time
 from collections import defaultdict
@@ -29,8 +30,91 @@ sys.path.insert(0, str(PARENT))
 import run_matched_rung3_screen_v2 as v2  # noqa: E402
 import score as sc  # noqa: E402
 import select_instances as si  # noqa: E402
+import verify_independent as vi  # noqa: E402
 
 ARMS = v2.ARMS
+
+
+def run_frozen_worker_and_verify(
+    corpus_id: str,
+    programs: list[str],
+    arm: str,
+    wall_limit_s: float,
+    mem_mib: int,
+    artifact_dir: Path,
+) -> dict[str, Any]:
+    """Invoke the exact unchanged v2 `--worker` subprocess with a wider parent grace timeout."""
+    payload = {
+        "corpus_id": corpus_id,
+        "programs": programs,
+        "arm": arm,
+        "wall_limit_s": wall_limit_s,
+        "mem_mib": mem_mib,
+    }
+    proc = subprocess.run(
+        [sys.executable, "-B", str(PARENT / "run_matched_rung3_screen_v2.py"), "--worker"],
+        input=json.dumps(payload),
+        capture_output=True,
+        text=True,
+        timeout=wall_limit_s + 240.0,
+        check=False,
+    )
+    if proc.returncode != 0 or not proc.stdout.strip():
+        raise RuntimeError(f"Worker failed on {corpus_id}/{arm}: {proc.stderr[-500:]}")
+
+    rec = json.loads(proc.stdout)
+    cert = rec.pop("certificate", None)
+    dictionary = rec.pop("dictionary", None)
+
+    arm_dir = artifact_dir / arm
+    arm_dir.mkdir(parents=True, exist_ok=True)
+    dict_path = None
+    cert_path = None
+    if dictionary is not None:
+        dict_path = arm_dir / f"{corpus_id}.dict.json"
+        dict_path.write_text(
+            json.dumps({"corpus_id": corpus_id, "arm": arm, "dictionary": dictionary}, indent=2) + "\n",
+            encoding="utf-8",
+        )
+    if cert is not None:
+        cert_path = arm_dir / f"{corpus_id}.cert.json"
+        cert_path.write_text(json.dumps(cert, indent=2) + "\n", encoding="utf-8")
+
+    ver: dict[str, Any] = {
+        "certificate_checked": False,
+        "verified_lower_bound": rec["rank"],
+        "verify_cert_seconds": 0.0,
+        "within_hard_caps": True,
+        "dictionary_checked": False,
+        "verified_upper_bound": rec["alphabet"],
+        "verify_dict_seconds": 0.0,
+        "contradiction": False,
+    }
+    if cert is not None:
+        ver["certificate_checked"] = True
+        vres = vi.verify_certificate(programs, cert, enforce_caps=False)
+        ver["verify_cert_seconds"] = vres["verify_seconds"]
+        ver["within_hard_caps"] = vres["within_hard_caps"]
+        if vres["within_hard_caps"]:
+            ver["verified_lower_bound"] = max(rec["rank"], int(vres["certified_lower_bound"]))
+
+    if dictionary is not None:
+        t_dv = time.perf_counter()
+        dsz = vi.verify_dictionary_w2(programs, dictionary)
+        ver["dictionary_checked"] = True
+        ver["verify_dict_seconds"] = round(time.perf_counter() - t_dv, 6)
+        ver["verified_upper_bound"] = min(rec["alphabet"], int(dsz))
+
+    if ver["verified_lower_bound"] > ver["verified_upper_bound"]:
+        ver["contradiction"] = True
+
+    rec["verified_certified_interval"] = [ver["verified_lower_bound"], ver["verified_upper_bound"]]
+    rec["independent_verification"] = ver
+    rec["dict_artifact"] = None if dict_path is None else str(dict_path)
+    rec["cert_artifact"] = None if cert_path is None else str(cert_path)
+    rec["status"] = "CONTRADICTION" if ver["contradiction"] else "OK"
+    rec["wall_cap_overrun"] = float(rec["wall_seconds"]) > float(wall_limit_s) + 5.0
+    return rec
 
 
 def _rel_to_here(path_str: str | None) -> str | None:
@@ -206,7 +290,7 @@ def main() -> int:
     try:
         futs = {
             pool.submit(
-                v2.run_child_and_verify,
+                run_frozen_worker_and_verify,
                 cid,
                 corpora_in[cid]["programs"],
                 arm,
