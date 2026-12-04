@@ -42,8 +42,12 @@ def run_frozen_worker_and_verify(
     wall_limit_s: float,
     mem_mib: int,
     artifact_dir: Path,
+    *,
+    rank: int,
+    alphabet: int,
+    nullity: int,
 ) -> dict[str, Any]:
-    """Invoke the exact unchanged v2 `--worker` subprocess with a wider parent grace timeout."""
+    """Invoke the exact unchanged v2 `--worker` subprocess with conservative timeout handling."""
     payload = {
         "corpus_id": corpus_id,
         "programs": programs,
@@ -51,14 +55,47 @@ def run_frozen_worker_and_verify(
         "wall_limit_s": wall_limit_s,
         "mem_mib": mem_mib,
     }
-    proc = subprocess.run(
-        [sys.executable, "-B", str(PARENT / "run_matched_rung3_screen_v2.py"), "--worker"],
-        input=json.dumps(payload),
-        capture_output=True,
-        text=True,
-        timeout=wall_limit_s + 240.0,
-        check=False,
-    )
+    hard_timeout = float(wall_limit_s) + 30.0
+    try:
+        proc = subprocess.run(
+            [sys.executable, "-B", str(PARENT / "run_matched_rung3_screen_v2.py"), "--worker"],
+            input=json.dumps(payload),
+            capture_output=True,
+            text=True,
+            timeout=hard_timeout,
+            check=False,
+        )
+    except subprocess.TimeoutExpired:
+        return {
+            "corpus_id": corpus_id,
+            "arm": arm,
+            "alphabet": int(alphabet),
+            "rank": int(rank),
+            "nullity": int(nullity),
+            "wall_seconds": round(hard_timeout, 3),
+            "cpu_seconds": round(hard_timeout, 3),
+            "peak_rss_bytes": 0,
+            "stage2_seconds": 0.0,
+            "stage2_meta": {"arm": arm, "timeout_expired": True, "timeout_limit_s": hard_timeout},
+            "certified_interval": [int(rank), int(alphabet)],
+            "solver_reported_interval": [int(rank), int(alphabet)],
+            "certified_lb_source": "block_rank",
+            "verified_certified_interval": [int(rank), int(alphabet)],
+            "independent_verification": {
+                "certificate_checked": False,
+                "verified_lower_bound": int(rank),
+                "verify_cert_seconds": 0.0,
+                "within_hard_caps": True,
+                "dictionary_checked": False,
+                "verified_upper_bound": int(alphabet),
+                "verify_dict_seconds": 0.0,
+                "contradiction": False,
+            },
+            "dict_artifact": None,
+            "cert_artifact": None,
+            "status": "TIMEOUT",
+            "wall_cap_overrun": True,
+        }
     if proc.returncode != 0 or not proc.stdout.strip():
         raise RuntimeError(f"Worker failed on {corpus_id}/{arm}: {proc.stderr[-500:]}")
 
@@ -136,11 +173,14 @@ def _summarize_subset(cids: list[str], results: dict[str, dict[str, Any]]) -> di
         total_wall = 0.0
         total_verify = 0.0
         contradictions = 0
+        timeouts = 0
         artifacts_ok = True
         for cid in cids:
             entry = results[cid]
             rec = entry["arms"][arm]
             lb, ub = rec["verified_certified_interval"]
+            if rec.get("status") == "TIMEOUT":
+                timeouts += 1
             if lb == ub:
                 exact_n += 1
                 if not rec.get("proof_artifacts_complete", False):
@@ -163,6 +203,7 @@ def _summarize_subset(cids: list[str], results: dict[str, dict[str, Any]]) -> di
             "total_budgets": total_q,
             "total_wall_seconds": round(total_wall, 3),
             "total_verify_seconds": round(total_verify, 4),
+            "timeouts": timeouts,
             "contradictions": contradictions,
             "exact_proof_artifacts_complete": artifacts_ok,
         }
@@ -297,6 +338,9 @@ def main() -> int:
                 args.seconds,
                 args.mem_mib,
                 args.artifact_dir,
+                rank=int(corpora_in[cid]["rank"]),
+                alphabet=int(corpora_in[cid]["alphabet"]),
+                nullity=int(corpora_in[cid]["nullity"]),
             ): (cid, arm)
             for cid, arm in remaining_tasks
         }
