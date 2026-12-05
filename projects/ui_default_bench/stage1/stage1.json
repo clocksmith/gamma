@@ -1,0 +1,23 @@
+{
+  "schema": "gamma.ui-default-bench.stage1/v1",
+  "model": "claude-sonnet-5-5",
+  "app": "inventory",
+  "simFile": "inventory-service.js",
+  "simDir": "example/src/services",
+  "arms": {
+    "v0": { "line": "vanilla", "localPath": "/Users/xyz/deco/vanilla-web-starter", "commit": "e703a3e5dcd0fb440c2be9fbd9808c80de967bcc" },
+    "v1": { "line": "vanilla", "localPath": "/Users/xyz/deco/vanilla-web-starter", "commit": "08ccd57c6758ae11376310af60d3a7d1fc553dcb" },
+    "r0": { "line": "react", "localPath": "/Users/xyz/deco/react_starter", "commit": "98dc08635eab5062ea34d7110f55422ac5e68b28" },
+    "r1": { "line": "react", "localPath": "/Users/xyz/deco/react_starter", "commit": "ece455497f9dfcba98edc8d41a1821ea2bd3acb1" }
+  },
+  "chainsPerArm": 3,
+  "links": ["release", "change1", "change2"],
+  "limits": {
+    "buildMinutes": 20,
+    "changeMinutes": 12,
+    "buildUsd": 2.0,
+    "changeUsd": 0.9,
+    "totalUsd": 45.6,
+    "maxLoadPerCoreAtLaunch": 1.0
+  }
+}
