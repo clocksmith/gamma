@@ -1,7 +1,8 @@
-# Improvement round 1: vanilla starter, from the Stage 0 builds
+# Improvement round 1: both starters, from the Stage 0 builds
 
 **Status: development evaluation, 2026-12-05. Not a scored comparison.** The owner paused Stage 1
-on 2026-12-05 to improve the vanilla starter first.
+on 2026-12-05 to improve the vanilla starter first. React then got the matching round, as the
+protocol requires.
 
 ## Evidence used
 
@@ -17,7 +18,7 @@ passed. What they showed (n of 6 first releases):
   allowed to create elements. The three spreadsheets built near-identical grids; the three
   inboxes built the same composer, message log, filter group, list row and search field.
 
-## What changed (V0 `e703a3e5` to V1 `78c6ff83`)
+## What changed in vanilla (V0 `e703a3e5` to V1 `08ccd57c`)
 
 | Change | Why |
 | --- | --- |
@@ -30,6 +31,20 @@ passed. What they showed (n of 6 first releases):
 | Guide: where code goes, how state reaches the DOM, what each control renders | |
 
 The checking advice in the two starters' guides was also made the same (a confound in Stage 0).
+After the development check below, V1 also gained `createStore` and `followAfterLoad` in core,
+shared with React; the vanilla builds below ran on `78c6ff83`, before that addition.
+
+## What changed in React (R0 `98dc0863` to R1 `ece45549`)
+
+The six React builds showed the same friction (6 of 6 rewrote the smoke test, edited the boundary
+policy and formatting list, deleted the task example, and put 414 to 599 lines of app components
+into the shared package) and their own repeated work: 6 of 6 hand-wrote an external store, an
+event buffer for the first load and a stale-load guard, and store ownership under StrictMode was
+done three different ways.
+
+R1 gets the same gate, layer, formatting and guide changes as V1, the same controls as React
+components, and `createStore`, `followAfterLoad`, `createHistory` in core with `useStoreSelector`,
+`useOwned`, `useLatest` and `useFollowBottom` in the UI package.
 
 ## Development check
 
@@ -46,6 +61,10 @@ checks, which are no longer sealed.
 | V1 `78c6ff83` | inbox | passes | 569 | 0 | 0 | 8.1 KB |
 | V1 `78c6ff83` | inbox | passes | 616 | 0 | 0 | 7.9 KB |
 | V1 `78c6ff83` | sheet | passes | 381 | 0 | 0 | 7.6 KB |
+| R0, Stage 0 (three each) | inbox | 3 of 3 pass | 1,253 to 1,333 | 570 to 599 | every build | 72.6 to 72.8 KB |
+| R0, Stage 0 (three each) | sheet | 3 of 3 pass | 987 to 1,043 | 414 to 443 | every build | 71.9 to 72.5 KB |
+| R1 `ece45549` | inbox | passes | 579 | 0 | 0 | 73.8 KB |
+| R1 `ece45549` | sheet | passes | 429 | 0 | 0 | 73.3 KB |
 
 The first attempt made things worse before it made them better:
 
@@ -56,19 +75,20 @@ The first attempt made things worse before it made them better:
   297-line control and used none of the new pieces.
 - The formatting gate covered the supplied service, so the agent reformatted it.
 
-V1 fixes those three. On V1, the two inbox builds used `bind` (5 and 6 bindings) and six or seven
+V1 fixes those three, and R1 was built with the fixes from the start. On V1, the two inbox builds used `bind` (5 and 6 bindings) and six or seven
 of the shipped controls; the spreadsheet used `createGrid`, `createHistory`, `createStatus` and
-`bind`.
+`bind`. On R1 both builds used the store, `followAfterLoad`, `useOwned` and the shipped controls.
 
 ## What this does and does not show
 
-- It shows V1 removes the starter work every Stage 0 agent repeated, and that agents use the new
+- It shows V1 and R1 remove the starter work every Stage 0 agent repeated, and that agents use the new
   pieces when the guide says what each renders.
 - It does not show transfer. The controls were mined from these two briefs, so these builds are a
   regression check, not a test on unseen work. The protocol's transfer test, a different app with
-  no hint of the fix, is still owed; the Stage 1 challenges are the place for it, with V0 and V1
-  both as arms.
-- Shipped JavaScript rose by about 1 to 2 KB gzip.
-- React has not had its matching round yet. Until it has, a V1 against R0 comparison is tuned
-  against untuned.
-- Seven builds, one model, an operator-session harness. Time and cost were not measured.
+  no hint of the fix, is still owed; the Stage 1 challenges are the place for it, with the old and
+  new starters as arms.
+- Shipped JavaScript rose by about 1 to 2 KB gzip in both starters. The gap between them is
+  unchanged: about 8 KB against about 73 KB.
+- Both starters now write about the same amount of app code for these two apps (381 to 616 lines).
+  The round removed repeated starter work from both; it did not separate them.
+- Nine builds, one model, an operator-session harness. Time and cost were not measured.
