@@ -1,0 +1,103 @@
+/* Shared by every arm, unmodified. Selectors use only the page contract. */
+:root {
+  color-scheme: light;
+  font: 14px/1.45 system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+}
+
+[data-app] {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  height: 100vh;
+}
+
+[data-sidebar] {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-right: 1px solid #d0d0d0;
+}
+
+[data-testid='thread-filter'] {
+  margin: 8px;
+  padding: 6px 8px;
+  font: inherit;
+}
+
+[data-testid='thread-list'] {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+[data-testid='thread-row'] {
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+  padding: 6px 8px;
+  cursor: pointer;
+}
+
+[data-testid='thread-row'][aria-selected='true'] {
+  background: #e8e8e8;
+}
+
+[data-main] {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+[data-testid='transcript'] {
+  flex: 1;
+  min-height: 0;
+  padding: 12px 16px;
+  overflow-y: auto;
+}
+
+[data-testid='message'] {
+  max-width: 72ch;
+  margin: 0 0 12px;
+}
+
+[data-testid='message'][data-role='user'] {
+  font-weight: 600;
+}
+
+[data-testid='message-text'] {
+  white-space: pre-wrap;
+}
+
+[data-composer] {
+  display: flex;
+  gap: 8px;
+  padding: 8px 16px;
+  border-top: 1px solid #d0d0d0;
+}
+
+[data-testid='composer'] {
+  flex: 1;
+  height: 64px;
+  font: inherit;
+  resize: none;
+}
+
+[data-testid='token-count'] {
+  font-variant-numeric: tabular-nums;
+}
+
+[data-testid='rows'] {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-testid='row'][aria-selected='true'] {
+  background: #e8e8e8;
+}

@@ -15,6 +15,7 @@ applications are listed in [apps](../apps/README.md).
 | [Workspace](workspace/README.md) | Browser observation, action, workflow reuse and recovery. Stock Chrome is the default, with optional pinned Fawn integration. |
 | [Shared study catalogue](problem_catalogue/README.md) | Cross-repo schema and migration tools. |
 | [Question bank](question_bank/README.md) | Source inventories for interview and programming problems. |
+| [UI default bench](ui_default_bench/README.md) | Matched comparison of direct DOM, React and SolidJS on one interactive app. Draft contract and shared kernel; no results yet. |
 | [enwiki9](enwiki9/README.md) | Archived compression research and [retained-output restoration](enwiki9/docs/archive-maintenance/README.md). |
 
 The Python test entry points run from a source checkout with adjacent inputs.
