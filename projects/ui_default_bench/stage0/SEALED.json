@@ -1,13 +1,59 @@
 {
-  "note": "SHA-256 of material kept out of this repository until Stage 0 is scored. Hidden checks are added before the first build is launched.",
-  "changes": {
-    "inbox-change.md": "352c8260e846142d90277425b9e4f43e212fa33d7fa54cd88666ff198fa29198",
-    "sheet-change.md": "95eecd0d552ac7f3cf6474bc2d3bad2ad988df5a146235640d3bbf43396b8392"
+  "frozenAt": "2026-12-05T03:02:56Z",
+  "note": "Stage 0 freeze. SHA-256 of everything an assignment or its scoring depends on. The change requests and hidden checks stay outside this repository until every run is scored.",
+  "starters": {
+    "vanilla": "e703a3e5dcd0fb440c2be9fbd9808c80de967bcc",
+    "react": "98dc08635eab5062ea34d7110f55422ac5e68b28"
   },
   "public": {
-    "stage0/briefs/inbox.md": "49eae4667abe1ff4010e2c30abfb24a9cc04719809e77ea3cee93d6042a095ac",
-    "stage0/briefs/sheet.md": "7e4ee97171d7687f07834ea9df7b4d919037773f3f56d421696cd69cdc28275a",
-    "stage0/sim/inbox-service.js": "cc7db6a273822a6db7cfd40ad3939f4a5576b31470dc95f516d3761061c96ef6",
-    "stage0/sim/sheet-service.js": "eed9ed98f7f3a85c0b5888f553b400ff5b34e5673c76a9be0e8048a22a6764e1"
-  }
+    "stage0/briefs/inbox.md": "969afc4a42494f482116491a5a6cae8e38a72e67a56bdb57ef149d1ce901a66d",
+    "stage0/briefs/sheet.md": "22c60875a6398856b49d9f7d66d3e53cb8528abdb15ba854fbdf5f792941cbd3",
+    "stage0/sim/inbox-service.js": "5d025ec8bcea2fe915596c90822c6aa160ed290c3c468064f6b3f22814203e6e",
+    "stage0/sim/sheet-service.js": "eed9ed98f7f3a85c0b5888f553b400ff5b34e5673c76a9be0e8048a22a6764e1",
+    "stage0/runner/run.mjs": "4b6ed34df8698324e50202246fdc61557743fc20a524d3c34b63f360bf66cd6e",
+    "stage0/runner/screen.mjs": "77a05c54198df798f24b004fea7645b432f0d267a4c4a31c2be5ac377a8d9de1",
+    "stage0/stage0.json": "a5f401acf4d95b85be5778b57be6d6ca4e88068e9b6373b2c664176b7bf38b74"
+  },
+  "sealed": {
+    "changes": {
+      "inbox-change.md": "352c8260e846142d90277425b9e4f43e212fa33d7fa54cd88666ff198fa29198",
+      "sheet-change.md": "95eecd0d552ac7f3cf6474bc2d3bad2ad988df5a146235640d3bbf43396b8392"
+    },
+    "checks": {
+      "inbox": {
+        "check.mjs": "fa47ee43ac860c02d4ef94bf05b0d49d1653b34febced34d3e563d8c75b02d6c",
+        "validate.mjs": "2ae43e1e37cb5927692e236004ce438986b4cc9fcebf78d768ae7e0145bfb2a6",
+        "tree": "56fcdfeecebc3ca66e7df30aeafc78277f81fde52c8991237894ef42ce06eb9d"
+      },
+      "sheet": {
+        "check.mjs": "53a070e42ea61f17774c92b78c2ef35e858bf902a7c5979d41033b7aa0fb0337",
+        "validate.mjs": "642d46762401ff2e5b045bb29e1cad3332c7d203b06f9eab09eb9f875958cc30",
+        "tree": "11409cc476bd78e7e8b643c512997b8a3f1fccfd4707d7aa16a50744f322446f"
+      }
+    }
+  },
+  "checkValidation": {
+    "inbox": {
+      "releaseItems": 29,
+      "changeItems": 37,
+      "referencesPassing": 2,
+      "plantedDefectsCaught": "33 of 33"
+    },
+    "sheet": {
+      "releaseItems": 34,
+      "changeItems": 45,
+      "referencesPassing": 2,
+      "plantedDefectsCaught": "30 of 30"
+    }
+  },
+  "checkAuthorTokens": {
+    "inbox": 191089,
+    "sheet": 208899,
+    "note": "Subagent tokens inside the operator session; not metered in dollars and outside the $40 ceiling."
+  },
+  "limitsOfTheChecks": [
+    "Shortcuts are tested with the macOS modifier only; the Ctrl path was not run.",
+    "Paste is a synthetic paste event, not clipboard integration.",
+    "Reference-app timings were taken on a loaded host and support no timing claim."
+  ]
 }

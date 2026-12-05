@@ -3,7 +3,7 @@
 The rules are in the [study protocol](../STUDY_PROTOCOL.md#stage-0-the-12-build-screen).
 This directory holds what the screen runs on.
 
-**State: materials written. No build has been launched.**
+**State: frozen. See [SEALED.json](SEALED.json) for the hashes and the time.**
 
 | Path | What it is | Who sees it |
 | --- | --- | --- |

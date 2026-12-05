@@ -137,16 +137,10 @@ Go on to the later stages if either holds:
 
 ### Meaningful differences for this screen
 
-| Measure | A difference counts at |
-| --- | --- |
-| Time to an accepted change | 25% |
-| Tokens to an accepted change | 25% |
-| Initial gzipped JavaScript | 25% and 10 KiB |
-| Cold readiness | 100 ms and 10% |
-| Input to paint under load, 75th percentile | 16.7 ms and 20% |
-
-Time and tokens are scored separately. Comparisons are between equivalent
-behavior and completed work, not smooth frames alone.
+The thresholds are in [stage0.json](stage0/stage0.json) under `meaningful`, and
+that file is the only place they are set. Time and tokens are scored
+separately. Comparisons are between equivalent behavior and completed work,
+not smooth frames alone.
 
 ### Budget
 
