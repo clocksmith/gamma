@@ -61,6 +61,7 @@ checks, which are no longer sealed.
 | V1 `78c6ff83` | inbox | passes | 569 | 0 | 0 | 8.1 KB |
 | V1 `78c6ff83` | inbox | passes | 616 | 0 | 0 | 7.9 KB |
 | V1 `78c6ff83` | sheet | passes | 381 | 0 | 0 | 7.6 KB |
+| V1 `08ccd57c` (the pinned commit) | inbox | passes | 833 | 0 | 0 | 8.3 KB |
 | R0, Stage 0 (three each) | inbox | 3 of 3 pass | 1,253 to 1,333 | 570 to 599 | every build | 72.6 to 72.8 KB |
 | R0, Stage 0 (three each) | sheet | 3 of 3 pass | 987 to 1,043 | 414 to 443 | every build | 71.9 to 72.5 KB |
 | R1 `ece45549` | inbox | passes | 579 | 0 | 0 | 73.8 KB |
@@ -91,4 +92,13 @@ of the shipped controls; the spreadsheet used `createGrid`, `createHistory`, `cr
   unchanged: about 8 KB against about 73 KB.
 - Both starters now write about the same amount of app code for these two apps (381 to 616 lines).
   The round removed repeated starter work from both; it did not separate them.
-- Nine builds, one model, an operator-session harness. Time and cost were not measured.
+- The pinned V1 commit has one build. It used `createStore` and `followAfterLoad`, and wrote more
+  than the earlier V1 inbox builds (833 lines against 569 and 616): a 243-line store, and its own
+  88-line thread list because `createSelectableList` joins label and marker without the comma the
+  brief's accessible name needs. It also reset the log's Tab stop and hand-wrote types for the
+  supplied `.js` service. These are recorded for round 2, not fixed: V1 and R1 are unchanged.
+- The R1 spreadsheet build did not run its browser smoke. The operator prompt said not to use the
+  installed Chrome and the agent read that as no browser; it checked in jsdom only and still
+  passed the hidden checks. The Stage 1 runner must record that the browser smoke ran and fail a
+  release where it did not, instead of relying on prompt wording.
+- Ten builds, one model, an operator-session harness. Time and cost were not measured.
