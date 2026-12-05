@@ -43,6 +43,20 @@ function sh(command, args, options = {}) {
   return { code: result.status, out: (result.stdout || '') + (result.stderr || '') };
 }
 
+function shAsync(command, args, timeoutMs) {
+  return new Promise((resolve) => {
+    const child = spawn(command, args, { stdio: ['ignore', 'pipe', 'pipe'] });
+    let out = '';
+    child.stdout.on('data', (chunk) => (out += chunk));
+    child.stderr.on('data', (chunk) => (out += chunk));
+    const timer = setTimeout(() => child.kill('SIGKILL'), timeoutMs);
+    child.on('close', (code) => {
+      clearTimeout(timer);
+      resolve({ code, out });
+    });
+  });
+}
+
 function must(command, args, options) {
   const result = sh(command, args, options);
   if (result.code !== 0) throw new Error(`${command} ${args.join(' ')} failed:\n${result.out.slice(-2000)}`);
@@ -282,7 +296,8 @@ async function score(options) {
     try {
       const out = path.join(dir, `check.${stage}.json`);
       fs.rmSync(out, { force: true });
-      const check = sh('node', [path.join(SEALED, 'checks', options.app, 'check.mjs'), '--url', url, '--stage', stage, '--out', out], { timeout: 30 * 60 * 1000 });
+      // Asynchronous on purpose: the static server above runs in this process.
+      const check = await shAsync('node', [path.join(SEALED, 'checks', options.app, 'check.mjs'), '--url', url, '--stage', stage, '--out', out], 30 * 60 * 1000);
       if (fs.existsSync(out)) {
         const checked = JSON.parse(fs.readFileSync(out, 'utf8'));
         result.gate = checked.gate;
