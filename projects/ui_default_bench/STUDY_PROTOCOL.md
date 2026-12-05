@@ -1,6 +1,6 @@
 # Starter study: protocol
 
-**Status: plan recorded 2026-12-04. Nothing in this file has been run, and
+**Status: plan recorded 2026-12-04, Stage 0 added the same day. Nothing in this file has been run, and
 nothing is frozen.** This is the owner's brief for the study. The
 [runtime contract](CONTRACT.md) is its runtime pilot.
 
@@ -52,6 +52,82 @@ accessibility requirements.
 - For the runtime experiment, arms are matched on behavior, content, visual
   constraints and browser workloads.
 
+## Stage 0: the 12-build screen
+
+Stage 0 runs before any starter is changed. **It decides whether to invest in
+the rest of the study. It does not decide what the paper may claim**, and its
+rule below is a spending rule, not statistical evidence.
+
+### Design
+
+- **Apps:** the support inbox and the spreadsheet review tool. The inbox
+  stresses concurrent updates, focus and scroll. The spreadsheet gives React a
+  credible chance to win on complex UI state.
+- **Starters:** V0 and R0 as shipped. The React starter does not use the React
+  Compiler, and the report says so.
+- **Builds:** two apps × two starters × three independent builds, 12 in all.
+- **Change:** each passing build goes to a fresh agent for one surprise change.
+- **No starter tuning** until all 12 runs are recorded.
+- Failed and over-budget runs are kept and reported. Lines of code are not
+  used as a measure of quality.
+
+### Shared test contract
+
+- Frozen: user-facing roles, labels, keyboard behavior and deterministic event
+  schedules.
+- Free: layout and architecture.
+- The check author sees only the brief. The builders do not see the checks.
+- The checks include repeated switch or mount cycles, a return to the same UI
+  state, and inspection for growing detached trees and live subscriptions.
+
+The node growth seen in the Reploid case study is the reason to test for
+retention. It is not yet proof of what retained those nodes.
+
+### Primary outcome
+
+Joint passes: the first release and the surprise change both pass, counted out
+of all six assignments per starter. Results are shown paired by app.
+
+### Advance rule
+
+Go on to the later stages if either holds:
+
+- vanilla has at least two more joint passes than React and does not lose an
+  app outright; or
+- joint passes tie, vanilla has a meaningful advantage on both apps, and there
+  is no material runtime or correctness regression.
+
+### Meaningful differences for this screen
+
+| Measure | A difference counts at |
+| --- | --- |
+| Time to an accepted change | 25% |
+| Tokens to an accepted change | 25% |
+| Initial gzipped JavaScript | 25% and 10 KiB |
+| Cold readiness | 100 ms and 10% |
+| Input to paint under load, 75th percentile | 16.7 ms and 20% |
+
+Time and tokens are scored separately. Comparisons are between equivalent
+behavior and completed work, not smooth frames alone.
+
+### Budget
+
+- Proposed: 20 minutes per build and 12 minutes per change, with the same
+  pinned model and hard token limits in both arms. That is up to 6.4
+  agent-hours before parallelism.
+- A dollar ceiling is approved by the owner before any paid run is launched.
+- Review: the pass gate is automated. Equivalent submissions in both stacks
+  are spot-reviewed. Timed review is kept for the scored study.
+
+### After the screen
+
+- If there is a signal, an independent React advocate gets one matched-budget
+  attempt with idiomatic React before any conclusion is drawn.
+- If React wins on the spreadsheet, that is published. If only bytes win, the
+  report says only bytes won.
+- No Stage 0 brief, change or answer key becomes final evaluation material.
+- The pickup desk and the workflow editor are kept for the later study.
+
 ## Arms
 
 | Arm | What it is | Used for |
@@ -68,11 +144,13 @@ starters. A claim about DOM versus React needs the free DOM arm as well.
 
 ## Improvement loop
 
+The loop starts only if Stage 0 says to advance, and it works from the failures
+Stage 0 recorded.
+
 1. **Pin V0 and R0.**
-2. **Development pilot.** Two small app briefs, several fresh runs per stack.
-   Record where agents get stuck, what they duplicate, what reviewers have to
-   explain, and what breaks on the next change. Keep the failed runs. The pilot
-   sizes the study; it proves nothing.
+2. **Start from Stage 0.** Its runs show where agents get stuck, what they
+   duplicate, what reviewers have to explain, and what breaks on the next
+   change. Stage 0 sizes the study; it proves nothing.
 3. **One failure, one upstream change.** An agent proposes the smallest
    reusable code, test or guide change. A separate verifier owns the regression
    test, and the proposal cannot lower its bar. The starter gets no
@@ -160,9 +238,12 @@ does not block the first paper.
 ## First moves
 
 1. Keep the current runtime harness.
-2. Write the app briefs and scoring rules before building more arms.
-3. Use the support inbox and the pickup desk as development pilots.
-4. Have an independent author write and seal different final tasks across all
+2. Write the Stage 0 briefs, shared test contract and hidden checks for the
+   inbox and the spreadsheet.
+3. Get the dollar ceiling approved, then run Stage 0.
+4. If Stage 0 says to advance, run the React advocate challenge, then the
+   improvement loop.
+5. Have an independent author write and seal different final tasks across all
    four families.
 
 The result worth having is not that our best agent can write one impressive

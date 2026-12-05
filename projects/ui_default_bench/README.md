@@ -25,7 +25,8 @@ node --test projects/ui_default_bench/kernel/kernel.test.mjs
 ## Order of work
 
 1. Reproduce the earlier Reploid measurement as a separate case study.
-2. Write the app briefs and scoring rules.
-3. Run the development pilots on the support inbox and the pickup desk.
-4. Improve the starters in bounded rounds, keeping only changes that transfer.
-5. Freeze the finalists; an independent author seals the final tasks; score once.
+2. Stage 0: a 12-build screen on the unmodified starters (inbox and
+   spreadsheet), which decides whether to invest further.
+3. If it says to advance: a React advocate challenge, then bounded improvement
+   rounds that keep only changes that transfer.
+4. Freeze the finalists; an independent author seals the final tasks; score once.
