@@ -3,8 +3,8 @@
  * Evaluates LLM responses against expected outputs and criteria
  */
 
-import { execSync } from 'child_process';
-import { writeFileSync, unlinkSync, mkdirSync, rmSync } from 'fs';
+import { execSync, spawnSync } from 'child_process';
+import { writeFileSync, unlinkSync, mkdirSync, mkdtempSync, rmSync } from 'fs';
 import { join } from 'path';
 import { tmpdir } from 'os';
 
@@ -100,6 +100,9 @@ export class Evaluator {
         benchmarks.testsFailed = testResult.failed;
         benchmarks.testsTotal = testResult.total;
         benchmarks.accuracyScore = testResult.accuracy;
+        benchmarks.testFailures = testResult.failures || [];
+        if (testResult.loadError) benchmarks.loadError = testResult.loadError;
+        if (testResult.unscored) benchmarks.unscored = testResult.unscored;
       } else if (task.expectedOutput) {
         benchmarks.accuracyScore = await this.evaluateAccuracy(code, task, variant);
       } else if (task.bugLocation) {
@@ -108,6 +111,10 @@ export class Evaluator {
         benchmarks.accuracyScore = await this.evaluateNeedleInHaystack(response.content, task.needleText, task.needleLocation);
       } else if (task.expectedAnalysis) {
         benchmarks.accuracyScore = this.evaluateAnalysis(response.content, task.expectedAnalysis);
+      } else {
+        // No check exists for this task. Its correctness is unknown, not zero.
+        benchmarks.accuracyScore = null;
+        benchmarks.unscored = 'task defines no correctness check';
       }
     }
 
@@ -165,6 +172,12 @@ export class Evaluator {
     return `
       import * as mod from './module${codeExt}';
 
+      // console.assert only logs in Node. Task tests are written with it, so a
+      // failed assertion must throw or no test could ever fail.
+      console.assert = (condition, ...message) => {
+        if (!condition) throw new Error(message.join(' ') || 'Assertion failed');
+      };
+
       for (const key in mod) {
         global[key] = mod[key];
       }
@@ -177,30 +190,37 @@ export class Evaluator {
 
       async function runTests() {
         let passedCount = 0;
-        let failedCount = 0;
+        const failures = [];
         for (let i = 0; i < testCases.length; i++) {
           try {
             await testCases[i]();
             passedCount++;
           } catch (e) {
-            failedCount++;
+            failures.push({ index: i, message: String(e && e.message || e).slice(0, 300) });
           }
         }
 
-        // Output results as JSON
         console.log('RESULTS:' + JSON.stringify({
           passedCount,
-          failedCount,
-          totalCount: testCases.length
+          failedCount: failures.length,
+          totalCount: testCases.length,
+          failures
         }));
-
-        if (passedCount !== testCases.length) {
-          process.exit(1);
-        }
+        // The exit code stays 0 so a partial result is recorded as partial.
+        process.exit(0);
       }
 
       runTests();
     `;
+  }
+
+  // Why a task's tests cannot be run by the Node test runner, or null if they can.
+  // An unrunnable check is reported as unscored. It is never a pass or a fail.
+  _unrunnableReason(testCases) {
+    const text = testCases.map(tc => tc.test || '').join('\n');
+    if (/\bpage\.\w+\(/.test(text)) return 'tests drive a browser page, which this runner does not provide';
+    if (/\brequire\(/.test(text)) return 'tests use require() and fixtures this runner does not provide';
+    return null;
   }
 
   async evaluateTestCases(code, testCases, variant) {
@@ -213,8 +233,12 @@ export class Evaluator {
       };
     }
 
-    const tempDir = join(tmpdir(), `benchmark-${Date.now()}`);
-    mkdirSync(tempDir, { recursive: true });
+    const unrunnable = this._unrunnableReason(testCases);
+    if (unrunnable) {
+      return { accuracy: null, passed: 0, failed: 0, total: testCases.length, unscored: unrunnable };
+    }
+
+    const tempDir = mkdtempSync(join(tmpdir(), 'benchmark-'));
 
     try {
       const isTs = variant.includes('typescript');
@@ -228,26 +252,27 @@ export class Evaluator {
       const runnerCode = this._createTestRunnerCode(testCases, codeExt);
       writeFileSync(runnerFile, runnerCode);
 
-      const command = isTs ? `npx tsx ${runnerFile}` : `node ${runnerFile}`;
-      const output = execSync(command, { cwd: tempDir, stdio: 'pipe', encoding: 'utf-8', timeout: 30000 });
+      // Node runs TypeScript itself, so both languages use the same runtime and
+      // neither depends on a package download at scoring time.
+      const args = isTs ? ['--experimental-transform-types', '--no-warnings', runnerFile] : ['--no-warnings', runnerFile];
+      const run = spawnSync(process.execPath, args, { cwd: tempDir, encoding: 'utf-8', timeout: 30000 });
 
-      // Parse results
-      const resultLine = output.split('\n').find(line => line.startsWith('RESULTS:'));
+      const resultLine = (run.stdout || '').split('\n').find(line => line.startsWith('RESULTS:'));
       if (resultLine) {
         const results = JSON.parse(resultLine.replace('RESULTS:', ''));
         return {
           accuracy: results.passedCount / results.totalCount,
           passed: results.passedCount,
           failed: results.failedCount,
-          total: results.totalCount
+          total: results.totalCount,
+          failures: results.failures
         };
       }
 
-      // Fallback if parsing failed but command succeeded
-      return { accuracy: 1.0, passed: testCases.length, failed: 0, total: testCases.length };
-    } catch (error) {
-      console.warn(`Test execution failed: ${error.message}`);
-      return { accuracy: 0, passed: 0, failed: testCases.length, total: testCases.length };
+      // No result line: the generated module did not load, or it hung. That is
+      // the submission's failure, and it is recorded with the reason.
+      const reason = run.error ? String(run.error.message) : (run.stderr || '').trim().split('\n').slice(0, 6).join('\n');
+      return { accuracy: 0, passed: 0, failed: testCases.length, total: testCases.length, loadError: reason.slice(0, 600) };
     } finally {
       rmSync(tempDir, { recursive: true, force: true });
     }

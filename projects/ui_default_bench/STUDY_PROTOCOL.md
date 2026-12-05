@@ -164,6 +164,57 @@ not smooth frames alone.
 - No Stage 0 brief, change or answer key becomes final evaluation material.
 - The pickup desk and the workflow editor are kept for the later study.
 
+## Stage 1 proposal: harder and more varied challenges
+
+**Status: proposal, 2026-12-05. Not frozen, not funded, nothing authored.**
+Owner direction on 2026-12-05: the challenges need to be a lot more
+challenging and more varied.
+
+Why: the first four Stage 0 builds all passed their hidden checks in 3.6 to
+4.5 minutes, for $0.63 to $0.72 each, with 280 to 480 lines of app code. A
+screen where every build passes cannot separate the starters on correctness.
+It can only separate them on bytes and cost.
+
+Design changes from Stage 0:
+
+1. **More challenges, one build each.** Eight challenges on two starters, in
+   place of two apps built three times. Spread across tasks is what lets a
+   result generalize; repeats of one easy task do not.
+2. **A chain, not one change.** Each challenge is a first release followed by
+   four sealed changes. Each change goes to a fresh agent that inherits the
+   code as the last agent left it. The outcome is how many of the five links
+   pass, and every earlier check reruns at every link, so regressions count.
+3. **Calibrated difficulty.** A challenge is admitted only if pilot builds,
+   pooled across both starters and read without the starter labels, pass
+   between 30% and 70% of the time. Too easy or impossible is rewritten or
+   dropped before the freeze.
+4. **Different kinds of difficulty**, one per challenge:
+
+   | Challenge | What makes it hard |
+   | --- | --- |
+   | Log viewer | 200,000 rows, windowing required, search with highlights, follow-the-tail under a fast stream |
+   | Board | Pointer and keyboard drag and drop, multi-select, optimistic moves the server can reject, rollback, undo |
+   | Shared notes | Remote edits merged into text being typed, caret kept, offline queue and replay |
+   | Node graph | Drawn surface (SVG or canvas), pan, zoom, connect, marquee select, 2,000 nodes |
+   | Long form | Dependent fields, slow validation, draft autosave, server conflicts, deep links, back and forward |
+   | Live dashboard | 40 tiles on separate subscriptions, add, remove, reorder, pause, no subscription left behind |
+   | Controls from scratch | Combobox, tree, menu and modal dialog with correct focus and keyboard behavior |
+   | Inherit and extend | A passing Stage 0 build from another agent, then a feature that cuts across it |
+
+5. **One library-allowed variant.** "Controls from scratch" also runs with
+   added libraries allowed in both arms. That is the one agent-facing argument
+   for an ecosystem that Stage 0 leaves untested.
+6. **Same independence rules.** Hidden checks by authors who never see a
+   build, two differently structured reference apps, planted defects, and a
+   freeze before the first paid assignment.
+
+The four app families named above stay sealed for the scored study. These
+eight are development material.
+
+Open before any of this starts: the budget (a chain is five assignments, so
+sixteen chains are eighty), how many of the eight to build first, and whether
+a second builder model is added as a cheaper way to vary difficulty.
+
 ## Arms
 
 | Arm | What it is | Used for |
