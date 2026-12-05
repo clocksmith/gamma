@@ -71,6 +71,32 @@ rule below is a spending rule, not statistical evidence.
 - Failed and over-budget runs are kept and reported. Lines of code are not
   used as a measure of quality.
 
+### Freeze
+
+The starter commits, the runner, the briefs, the simulators, the change
+requests and the hidden checks are frozen together, by hash, before the first
+assignment starts. Nothing is re-pinned to a newer commit after that.
+
+### Pairing and timing
+
+- Builds run in pairs: one per starter on the same app at the same time, with
+  the arm that starts first alternating. Retries and timeouts are logged.
+- Running in pairs does not make contention equal, so agent time is reported
+  with the machine load recorded beside it.
+- Browser timings are taken afterwards, one finished app at a time, in a
+  seeded random order, on a quiet machine. They are never mixed with agent
+  build time.
+
+### Hidden checks
+
+- The checks are written from the brief alone and must pass on two reference
+  apps with different structures, one imperative and one that re-renders from
+  state, so they do not prescribe how an app is built.
+- Seeded defects must fail them.
+- The retention check grades growth after warm-up and after returning to the
+  same state. It does not grade absolute node counts or say how an app must
+  clean up.
+
 ### Shared test contract
 
 - Frozen: user-facing roles, labels, keyboard behavior and deterministic event

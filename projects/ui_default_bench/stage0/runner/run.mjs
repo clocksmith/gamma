@@ -4,6 +4,7 @@
 //   node run.mjs build  --app inbox|sheet --starter vanilla|react --rep 1
 //   node run.mjs change --app inbox|sheet --starter vanilla|react --rep 1
 //   node run.mjs score  --app ... --starter ... --rep ... --stage release|change
+//   node run.mjs measure --app ... --starter ... --rep ... --stage release|change
 //
 // Every assignment gets the same model, time limit and dollar cap in both arms.
 // The agent's full event stream is kept, including failed and over-budget runs.
@@ -319,6 +320,37 @@ async function score(options) {
   console.log(JSON.stringify({ run: path.basename(dir), stage, pass: result.pass, built: result.built, simUnmodified: result.simUnmodified, failed, jsGzipBytes: result.jsGzipBytes }));
 }
 
+// Browser timings for one finished build, taken on its own, never while agents
+// or other measurements are running. The pass or fail decision comes from
+// `score`; only the metrics are read here.
+async function measure(options) {
+  const dir = runDir(options);
+  const stage = options.stage;
+  const dist = path.join(dir, `score-${stage}`, 'example/dist/web');
+  if (!fs.existsSync(path.join(dist, 'index.html'))) throw new Error(`No built app at ${dist}`);
+  const loadBefore = loadAverage();
+  const { server, url } = await serve(dist);
+  const out = path.join(dir, `measure.${stage}.check.json`);
+  fs.rmSync(out, { force: true });
+  try {
+    await shAsync('node', [path.join(SEALED, 'checks', options.app, 'check.mjs'), '--url', url, '--stage', stage, '--out', out], 30 * 60 * 1000);
+  } finally {
+    server.close();
+  }
+  const checked = fs.existsSync(out) ? JSON.parse(fs.readFileSync(out, 'utf8')) : null;
+  const record = {
+    ...options,
+    measuredAt: new Date().toISOString(),
+    loadBefore,
+    loadAfter: loadAverage(),
+    cores: os.cpus().length,
+    metrics: checked?.metrics ?? null,
+    errors: checked?.errors ?? ['check produced no output'],
+  };
+  fs.writeFileSync(path.join(dir, `measure.${stage}.json`), `${JSON.stringify(record, null, 2)}\n`);
+  console.log(JSON.stringify({ run: path.basename(dir), stage, loadBefore, metrics: record.metrics }));
+}
+
 const args = parseArgs(process.argv.slice(2));
 const options = { app: args.app, starter: args.starter, rep: Number(args.rep) };
 if (!['inbox', 'sheet'].includes(options.app) || !config.starters[options.starter] || !options.rep) {
@@ -327,4 +359,5 @@ if (!['inbox', 'sheet'].includes(options.app) || !config.starters[options.starte
 if (args._[0] === 'build') await build(options);
 else if (args._[0] === 'change') await change(options);
 else if (args._[0] === 'score') await score({ ...options, stage: args.stage });
+else if (args._[0] === 'measure') await measure({ ...options, stage: args.stage });
 else throw new Error('Unknown command');

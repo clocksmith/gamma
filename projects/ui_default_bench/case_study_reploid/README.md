@@ -65,11 +65,12 @@ Both runs of each build gave the same counts to within a few nodes.
 
 ## What this establishes
 
-- The first direct-DOM port kept about 25,000 more DOM nodes and 2,000 more
-  listeners alive after every 20 thread switches, without limit. React, given
-  the same script, did not grow.
-- The direct-DOM build on `main` at `4f15acc30` does not grow, and holds fewer
-  listeners than the React build.
+- The first direct-DOM port showed severe, sustained growth across 120 thread
+  switches: about 25,000 more DOM nodes and 2,000 more listeners after every
+  20. React, given the same script, did not grow.
+- The direct-DOM build on `main` at `4f15acc30` did not grow in this run. It
+  held more DOM nodes than the React build (about 2,650 against 1,852) and
+  fewer listeners (357 against 550).
 - The original run's +2.53 MB was the first 20 switches of that growth.
 
 ## What it does not establish
@@ -77,6 +78,8 @@ Both runs of each build gave the same counts to within a few nodes.
 - Which object retained the nodes in the first port. That was not traced.
 - Any timing comparison. The original timings came from one desktop machine,
   and the reproduction's timings were taken under load.
+- Whether the growth would continue past 120 switches, or that a direct-DOM
+  app cannot leak. One later build not growing in one run is all that was seen.
 - Anything about React and direct DOM in general.
 
 ## Run it
