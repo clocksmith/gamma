@@ -32,9 +32,10 @@ agent's full event stream is kept so its file access can be audited.
 
 ## Limits
 
-One model for every assignment. A build gets 20 minutes and $2.20; a change
-gets 12 minutes and $1.00. Twelve builds and up to twelve changes cost at most
-$38.40 against the owner's $40 ceiling.
+One model for every assignment. A build gets 20 minutes and $2.00; a change
+gets 12 minutes and $0.90. Twelve builds and up to twelve changes cost at most
+$34.80. The owner's ceiling is $40; the rest is kept for reruns after host
+faults, as the protocol defines them.
 
 ## Run
 

@@ -87,6 +87,18 @@ assignment starts. Nothing is re-pinned to a newer commit after that.
   seeded random order, on a quiet machine. They are never mixed with agent
   build time.
 
+### Host faults and reruns
+
+- A pair starts only when the machine's one-minute load is at or below one per
+  core. The wait is logged.
+- A whole pair is rerun only for a documented host fault: a model API outage,
+  authentication failure or rate-limit refusal; an unreachable package
+  registry; the machine sleeping, crashing or logging out; or a runner defect
+  that stops the assignment. Both arms of the pair are rerun, and the faulted
+  runs are kept and reported.
+- An assignment that reaches its time or dollar limit is a result, not a
+  fault. It is never rerun.
+
 ### Hidden checks
 
 - The checks are written from the brief alone and must pass on two reference
@@ -138,10 +150,14 @@ behavior and completed work, not smooth frames alone.
 
 ### Budget
 
-- Proposed: 20 minutes per build and 12 minutes per change, with the same
-  pinned model and hard token limits in both arms. That is up to 6.4
-  agent-hours before parallelism.
-- A dollar ceiling is approved by the owner before any paid run is launched.
+- 20 minutes per build and 12 minutes per change, with the same pinned model
+  in both arms. That is up to 6.4 agent-hours before parallelism.
+- The owner approved a ceiling of $40 on 2026-12-04. A build is capped at
+  $2.00 and a change at $0.90, $34.80 in all, which leaves $5.16 for reruns
+  after host faults. Reruns stop when the ceiling is reached.
+- The check authors ran inside the operator's own session, which is not
+  metered in dollars. Their cost is outside this ceiling and is reported as
+  token counts.
 - Review: the pass gate is automated. Equivalent submissions in both stacks
   are spot-reviewed. Timed review is kept for the scored study.
 

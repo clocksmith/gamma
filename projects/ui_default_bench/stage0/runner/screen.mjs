@@ -39,6 +39,22 @@ const runDir = (app, starter, rep) => path.join(STATE, 'runs', `${app}-${starter
 const exists = (app, starter, rep, file) => fs.existsSync(path.join(runDir(app, starter, rep), file));
 const readJson = (app, starter, rep, file) => JSON.parse(fs.readFileSync(path.join(runDir(app, starter, rep), file), 'utf8'));
 
+// A pair starts only on a quiet machine: hard time limits make a loaded host
+// part of the result otherwise. The wait is logged, never skipped.
+async function quiet(label) {
+  const limit = (config.limits.maxLoadPerCoreAtLaunch ?? 1) * os.cpus().length;
+  let waitedMinutes = 0;
+  while (os.loadavg()[0] > limit) {
+    if (waitedMinutes % 10 === 0) {
+      const line = `[${new Date().toISOString()}] waiting to start ${label}: load ${os.loadavg()[0].toFixed(1)} > ${limit}`;
+      console.log(line);
+      fs.appendFileSync(path.join(STATE, 'screen.log'), `${line}\n`);
+    }
+    await wait(60000);
+    waitedMinutes += 1;
+  }
+}
+
 function pairs() {
   const out = [];
   let index = 0;
@@ -55,6 +71,8 @@ function pairs() {
 async function pairPhase(command, eligible, doneFile, stage) {
   for (const { app, rep, order } of pairs()) {
     const jobs = [];
+    const starting = order.filter((starter) => !exists(app, starter, rep, doneFile) && eligible(app, starter, rep));
+    if (starting.length > 0) await quiet(`${command} ${app} rep ${rep}`);
     for (const starter of order) {
       if (exists(app, starter, rep, doneFile) || !eligible(app, starter, rep)) continue;
       jobs.push(run([command, '--app', app, '--starter', starter, '--rep', String(rep)]));
