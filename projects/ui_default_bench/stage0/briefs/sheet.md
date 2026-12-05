@@ -80,6 +80,13 @@ else about the markup is yours.
 | Grand total | `status` | `Grand total` | Text content is the number alone with two decimals, for example `48213.07` |
 | Save indicator | `status` | `Save state` | Text content is `Saving` or `Saved` |
 
+**Benchmark constraint, not a product requirement:** every data row is in the
+document at all times. Do not window or virtualize the grid. This keeps the
+runtime measurements like for like between builds.
+
+**Shortcuts** written as "Ctrl or Cmd" mean the platform's own modifier: Cmd on
+macOS, Ctrl elsewhere. Honouring both is fine.
+
 The page title is `Purchase review`. The grid is one Tab stop: Tab from
 outside lands on the active cell, and Tab while not editing leaves the grid.
 

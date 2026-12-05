@@ -55,3 +55,13 @@ test('sheet: saves apply, remote edits arrive, and the grand total follows', asy
   assert.equal(events.length, 25);
   assert.deepEqual(sim.saved(), [{ rowId: row.id, key: 'qty', value: row.qty + 1 }]);
 });
+
+test('inbox: subjects and tokens are whole words', async () => {
+  const sim = globalThis.__sim.kind === 'inbox' ? globalThis.__sim : null;
+  const { createInboxService } = await import('./inbox-service.js?words');
+  const service = createInboxService();
+  const threads = await service.listThreads();
+  assert.match(threads[0].subject, /^[A-Z][a-z]+ [a-z]+ [a-z]+ #1000$/);
+  assert.ok(threads[0].messages[0].text.split(' ').every((word) => word.length > 2));
+  void sim;
+});

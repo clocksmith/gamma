@@ -17,10 +17,11 @@ function createRandom(seed) {
   };
 }
 
-const WORDS =
+const WORDS = (
   'order refund invoice delivery account password update shipping address payment card ' +
   'renewal upgrade cancel return replace warranty login email phone receipt discount ' +
-  'thanks please again still waiting today tomorrow morning support team manager reply'.split(' ');
+  'thanks please again still waiting today tomorrow morning support team manager reply'
+).split(' ');
 const FIRST = ['Ada', 'Bo', 'Cy', 'Dee', 'Eli', 'Fay', 'Gus', 'Hal', 'Ivy', 'Jo'];
 const LAST = ['Reyes', 'Okafor', 'Lindqvist', 'Tanaka', 'Moreau', 'Novak', 'Silva', 'Haddad'];
 const STATUSES = ['open', 'pending', 'closed'];

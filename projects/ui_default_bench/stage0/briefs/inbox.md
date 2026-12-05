@@ -77,6 +77,14 @@ else about the markup is yours.
 | Reply box | `textbox` (a `textarea`) | `Reply` | |
 | Send | `button` | `Send` | A real `disabled` attribute when unavailable |
 
+**Benchmark constraint, not a product requirement:** every listed thread and
+every message of the open thread is in the document. Do not window or
+virtualize either list. This keeps the runtime measurements like for like
+between builds.
+
+**Shortcuts** written as "Ctrl or Cmd" mean the platform's own modifier: Cmd on
+macOS, Ctrl elsewhere. Honouring both is fine.
+
 The page title is `Support inbox`. The app is usable by keyboard alone: Tab
 reaches the search box, the status buttons, the thread buttons, the reply box
 and Send, in that order.
