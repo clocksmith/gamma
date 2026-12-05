@@ -22,10 +22,10 @@
   },
   "testCases": [
     {
-      "test": "fetchUserData(1).then(data => console.assert(data.id === 1, 'Should return user with id'));"
+      "test": "await fetchUserData(1).then(data => console.assert(data.id === 1, 'Should return user with id'));"
     },
     {
-      "test": "fetchUserData(0).catch(err => console.assert(err instanceof Error, 'Should throw for invalid id'));"
+      "test": "let err = null; try { await fetchUserData(0); } catch (e) { err = e; } console.assert(err instanceof Error, 'Should throw for invalid id');"
     }
   ],
   "performanceBenchmarks": [

@@ -23,6 +23,9 @@
   "testCases": [
     {
       "test": "let attempts = 0; const fn = async () => { attempts++; if (attempts < 3) throw new Error('fail'); return 'success'; }; await retryWithBackoff(fn, 5, 10).then(result => console.assert(result === 'success' && attempts === 3, 'Should retry until success'));"
+    },
+    {
+      "test": "let attempts = 0; const fn = async () => { attempts++; throw new Error('always fails'); }; let err = null; try { await retryWithBackoff(fn, 2, 5); } catch (e) { err = e; } console.assert(err instanceof Error && attempts >= 2, 'Should retry, then throw when every attempt fails');"
     }
   ],
   "performanceBenchmarks": [
