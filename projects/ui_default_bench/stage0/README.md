@@ -3,7 +3,7 @@
 The rules are in the [study protocol](../STUDY_PROTOCOL.md#stage-0-the-12-build-screen).
 This directory holds what the screen runs on.
 
-**State: frozen. See [SEALED.json](SEALED.json) for the hashes and the time.**
+**State: run and scored. See [RESULT.md](RESULT.md). The freeze is recorded in [SEALED.json](SEALED.json).**
 
 | Path | What it is | Who sees it |
 | --- | --- | --- |

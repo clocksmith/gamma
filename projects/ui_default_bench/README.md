@@ -4,9 +4,9 @@ A study of whether a starter that learns from agent failures lets fresh agents
 ship and change browser apps faster than strong React alternatives, with fewer
 regressions and a lower runtime cost.
 
-**State: Stage 0, a 12-build screen of the two starters, was frozen on
-2026-12-05 and is running. See [stage0](stage0/README.md). No result is
-reported yet.** The runtime contract and kernel below are an earlier draft
+**State: Stage 0, a 12-build screen of the two starters, ran on 2026-12-05.
+See the [result](stage0/RESULT.md): both starters passed everything, and the
+vanilla builds shipped about a tenth of the JavaScript.** The runtime contract and kernel below are an earlier draft
 pilot that nothing runs on.
 
 - [Study protocol](STUDY_PROTOCOL.md): the full plan. Two experiments kept
