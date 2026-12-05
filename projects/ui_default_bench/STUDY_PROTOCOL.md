@@ -164,56 +164,53 @@ not smooth frames alone.
 - No Stage 0 brief, change or answer key becomes final evaluation material.
 - The pickup desk and the workflow editor are kept for the later study.
 
-## Stage 1 proposal: harder and more varied challenges
+## Stage 1 proposal: harder because requirements collide
 
-**Status: proposal, 2026-12-05. Not frozen, not funded, nothing authored.**
-Owner direction on 2026-12-05: the challenges need to be a lot more
-challenging and more varied.
+**Status: proposal, revised 2026-12-05. Not frozen, not funded, nothing
+authored.** Owner direction on 2026-12-05: the challenges need to be a lot
+more challenging and more varied.
 
-Why: the first four Stage 0 builds all passed their hidden checks in 3.6 to
-4.5 minutes, for $0.63 to $0.72 each, with 280 to 480 lines of app code. A
-screen where every build passes cannot separate the starters on correctness.
-It can only separate them on bytes and cost.
+Stage 0 stays frozen and is reported as it lands. Four first releases passing
+does not show the screen is too easy; the surprise changes by fresh agents are
+the part that tests maintenance. If both arms pass those cleanly, the report
+says the screen did not separate the starters on correctness.
 
-Design changes from Stage 0:
+Design:
 
-1. **More challenges, one build each.** Eight challenges on two starters, in
-   place of two apps built three times. Spread across tasks is what lets a
-   result generalize; repeats of one easy task do not.
-2. **A chain, not one change.** Each challenge is a first release followed by
-   four sealed changes. Each change goes to a fresh agent that inherits the
-   code as the last agent left it. The outcome is how many of the five links
-   pass, and every earlier check reruns at every link, so regressions count.
-3. **Calibrated difficulty.** A challenge is admitted only if pilot builds,
-   pooled across both starters and read without the starter labels, pass
-   between 30% and 70% of the time. Too easy or impossible is rewritten or
-   dropped before the freeze.
-4. **Different kinds of difficulty**, one per challenge:
+1. **Difficulty comes from colliding requirements, not size.** Each app has a
+   different failure mode.
 
-   | Challenge | What makes it hard |
+   | Challenge | The collision |
    | --- | --- |
-   | Log viewer | 200,000 rows, windowing required, search with highlights, follow-the-tail under a fast stream |
-   | Board | Pointer and keyboard drag and drop, multi-select, optimistic moves the server can reject, rollback, undo |
-   | Shared notes | Remote edits merged into text being typed, caret kept, offline queue and replay |
-   | Node graph | Drawn surface (SVG or canvas), pan, zoom, connect, marquee select, 2,000 nodes |
-   | Long form | Dependent fields, slow validation, draft autosave, server conflicts, deep links, back and forward |
-   | Live dashboard | 40 tiles on separate subscriptions, add, remove, reorder, pause, no subscription left behind |
-   | Controls from scratch | Combobox, tree, menu and modal dialog with correct focus and keyboard behavior |
-   | Inherit and extend | A passing Stage 0 build from another agent, then a feature that cuts across it |
+   | Inventory desk | A reservation times out after the server committed it, and the user switches accounts before the reply. Recover without a duplicate reservation and without leaking it into the new account. |
+   | Visual editor | Reconnect edges after a multi-select drag, then undo, keeping inspector focus, the viewport and the saved document. |
+   | Live operations console | Events arrive out of order during a reconnect while the user filters and pins a row. Stay responsive, keep the selection, converge to the right state, replay no action. |
+   | Shared notes | Remote edits merge into text being typed. Keep the caret; queue offline and replay once. |
 
-5. **One library-allowed variant.** "Controls from scratch" also runs with
-   added libraries allowed in both arms. That is the one agent-facing argument
-   for an ecosystem that Stage 0 leaves untested.
-6. **Same independence rules.** Hidden checks by authors who never see a
-   build, two differently structured reference apps, planted defects, and a
-   freeze before the first paid assignment.
+2. **Three links per chain:** ship, change, change again. Each change goes to
+   a fresh agent that inherits the code. At least one change per chain forces
+   the agent to work with the first agent's state design. A change is judged
+   as hard as the first build, and every earlier check reruns.
+3. **Replicate chains with fresh builders** before adding challenges, so a
+   starter effect can be told apart from one agent's architecture choice.
+4. **Report where each chain breaks**, counted against the original
+   assignment.
+5. **No calibration on scored tasks.** Difficulty is tuned on sibling briefs.
+   The real challenges are frozen before either arm runs. A clean sweep is an
+   honest result.
+6. **The library-allowed comparison is separate**, with the same dependency
+   freedom in both arms.
+7. **Same independence rules as Stage 0:** check authors who never see a
+   build, two differently structured reference apps, planted defects, one
+   freeze.
 
-The four app families named above stay sealed for the scored study. These
-eight are development material.
+Failures on these development challenges feed the improvement loop. The
+improved starters are then tested on sealed variants that do not repeat the
+same examples.
 
-Open before any of this starts: the budget (a chain is five assignments, so
-sixteen chains are eighty), how many of the eight to build first, and whether
-a second builder model is added as a cheaper way to vary difficulty.
+Open: the owner's choice of challenges (two reviews proposed overlapping
+lists; the table above merges them), the number of replicated chains, and the
+budget. No weaker builder model is added to Stage 0.
 
 ## Arms
 

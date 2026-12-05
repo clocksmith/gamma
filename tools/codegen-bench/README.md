@@ -1,5 +1,17 @@
 # Codegen: TS/JS Prompt Ladder Benchmarks
 
+> **Scores from before 2026-12-05 are unreliable.** Until then the scorer
+> passed any code that did not crash: a `fibonacci` returning 42 scored 4 of 4,
+> because the task tests use `console.assert`, which only logs in Node. Do not
+> cite an earlier pass rate unless the raw model outputs are rescored with the
+> current evaluator. Tasks whose tests need a browser page or fixtures, and
+> tasks with no tests, are now reported as unscored. `npm test` proves the
+> runnable tasks against known correct and deliberately wrong solutions.
+>
+> This suite is for cheap diagnostics on small non-UI contracts. Whether a
+> language or a framework helps agents ship an app is tested in
+> [projects/ui_default_bench](../../projects/ui_default_bench/README.md).
+
 A comprehensive benchmark suite for evaluating LLMs on TypeScript vs JavaScript code generation tasks.
 
 ## Quick Start
