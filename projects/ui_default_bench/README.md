@@ -6,23 +6,15 @@ regressions and a lower runtime cost.
 
 **State: Stage 0, a 12-build screen of the two starters, ran on 2026-12-05.
 See the [result](stage0/RESULT.md): both starters passed everything, and the
-vanilla builds shipped about a tenth of the JavaScript.** The runtime contract and kernel below are an earlier draft
-pilot that nothing runs on.
+vanilla builds shipped about a tenth of the JavaScript.**
 
 - [Study protocol](STUDY_PROTOCOL.md): the full plan. Two experiments kept
   apart: one improves the starters, one judges them on sealed work.
-- [Runtime contract](CONTRACT.md): the runtime pilot. The question, what every arm shares, the correctness
-  gate, scenarios, primary outcomes and the decision rule. Draft, not frozen.
-- [contract.json](contract.json): the same sizes, pins and thresholds for the
-  harness.
-- [Kernel](kernel/): the seeded data, the event feed and the stylesheet that
-  every arm uses unmodified.
+- [Stage 0](stage0/README.md): the briefs, simulators, runner, freeze record
+  and result.
 
-## Check
-
-```sh
-node --test projects/ui_default_bench/kernel/kernel.test.mjs
-```
+An earlier draft runtime pilot (a contract and a shared kernel) was never run
+and was removed after Stage 0; it is in the Git history before 2026-12-05.
 
 ## Order of work
 

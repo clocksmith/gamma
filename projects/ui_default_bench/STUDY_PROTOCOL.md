@@ -1,10 +1,9 @@
 # Starter study: protocol
 
-**Status: plan recorded 2026-12-04. Stage 0 was frozen on 2026-12-05 and is
-running; see [stage0/SEALED.json](stage0/SEALED.json). Everything after Stage 0
+**Status: plan recorded 2026-12-04. Stage 0 was frozen and run on 2026-12-05;
+see [stage0/RESULT.md](stage0/RESULT.md). Everything after Stage 0
 is still a plan.** The study is about agent-written code only. No human
-writes code in any arm. This is the owner's brief for the study. The
-[runtime contract](CONTRACT.md) is its runtime pilot.
+writes code in any arm. This is the owner's brief for the study.
 
 ## Two experiments, kept apart
 
@@ -27,8 +26,8 @@ anywhere.
 
 ## What is and is not the paper
 
-- The streaming workbench in the [runtime contract](CONTRACT.md) is a runtime
-  pilot.
+- The streaming workbench runtime pilot was drafted, never run, and removed
+  after Stage 0.
 - The Reploid port is a separate production case study.
 - Neither is the paper alone. The paper is about what happens when a new agent
   inherits the starter, and then another agent inherits its code.
