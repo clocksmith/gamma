@@ -7,6 +7,7 @@
 //
 // It is not part of the freeze: it only reads results.
 
+import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -49,6 +50,46 @@ function outsidePaths(eventsFile, repo) {
   return [...found];
 }
 
+// Read from the submitted repository: rules the brief sets that the pass gate
+// does not enforce, and how much code each agent wrote and where. Agents may
+// add to the starter's packages, so authored lines are counted across the
+// whole repository, not the example workspace alone.
+function repoAudit(repo, starterCommit) {
+  if (!fs.existsSync(repo)) return null;
+  const git = (...args) => spawnSync('git', ['-C', repo, ...args], { encoding: 'utf8' }).stdout || '';
+  const deps = (ref) => {
+    try {
+      const manifest = JSON.parse(git('show', `${ref}:example/package.json`));
+      return Object.keys({ ...manifest.dependencies, ...manifest.devDependencies });
+    } catch {
+      return [];
+    }
+  };
+  // Oldest first: the runner's base commit, the first release, then the change.
+  const commits = git('log', '--reverse', '--format=%H', `${starterCommit}..HEAD`).split('\n').filter(Boolean);
+  const authored = (from, to) => {
+    if (!from || !to) return null;
+    let added = 0;
+    let removed = 0;
+    let inPackages = 0;
+    for (const line of git('diff', '--numstat', from, to, '--', '.', ':!*package-lock.json', ':!example/src/sim').split('\n').filter(Boolean)) {
+      const [plus, minus, file] = line.split('\t');
+      if (plus === '-') continue;
+      added += Number(plus);
+      removed += Number(minus);
+      if (file.startsWith('packages/')) inPackages += Number(plus);
+    }
+    return { added, removed, inPackages };
+  };
+  const before = new Set(deps(starterCommit));
+  return {
+    addedDependencies: deps('HEAD').filter((name) => !before.has(name)),
+    simHandleReferences: git('grep', '-n', '__sim', 'HEAD', '--', 'example/src', 'packages', ':!example/src/sim').split('\n').filter(Boolean).length,
+    release: authored(commits[0], commits[1]),
+    change: authored(commits[1], commits[2]),
+  };
+}
+
 function stage(dir, name, repo) {
   const agent = read(path.join(dir, `${name === 'release' ? 'build' : 'change'}.json`))?.agent || null;
   const score = read(path.join(dir, `score.${name}.json`));
@@ -86,7 +127,8 @@ for (const app of config.apps) {
       const repo = path.join(dir, 'repo');
       const release = stage(dir, 'release', repo);
       const change = stage(dir, 'change', repo);
-      rows.push({ app, starter, rep, release, change, joint: Boolean(release?.pass && change?.pass) });
+      const rules = release ? repoAudit(repo, config.starters[starter].commit) : null;
+      rows.push({ app, starter, rep, release, change, rules, joint: Boolean(release?.pass && change?.pass) });
     }
   }
 }
@@ -113,14 +155,14 @@ out.push('');
 for (const starter of STARTERS) out.push(`- **${starter}:** ${rows.filter((row) => row.starter === starter && row.joint).length} joint passes of ${rows.filter((row) => row.starter === starter).length}.`);
 out.push('');
 
-out.push('## Cost of accepted work (medians over passing runs)', '', '| App | Starter | Stage | Minutes | Dollars | Output tokens | Turns | JS gzip bytes | App lines |', '| --- | --- | --- | --- | --- | --- | --- | --- | --- |');
+out.push('## Cost of accepted work (medians over passing runs)', '', '| App | Starter | Stage | Minutes | Dollars | Output tokens | Turns | JS gzip bytes |', '| --- | --- | --- | --- | --- | --- | --- | --- |');
 for (const app of config.apps) {
   for (const name of ['release', 'change']) {
     for (const starter of STARTERS) {
       const list = cell(app, starter).map((row) => row[name]).filter((item) => item?.pass);
       if (!list.length) continue;
       const mid = (key) => median(list.map((item) => item[key]));
-      out.push(`| ${app} | ${starter} | ${name} | ${fmt(mid('seconds') / 60, 1)} | ${fmt(mid('usd'), 2)} | ${fmt(mid('outputTokens'))} | ${fmt(mid('turns'))} | ${fmt(mid('jsGzipBytes'))} | ${fmt(mid('appLines'))} |`);
+      out.push(`| ${app} | ${starter} | ${name} | ${fmt(mid('seconds') / 60, 1)} | ${fmt(mid('usd'), 2)} | ${fmt(mid('outputTokens'))} | ${fmt(mid('turns'))} | ${fmt(mid('jsGzipBytes'))} |`);
     }
   }
 }
@@ -143,6 +185,19 @@ else {
   }
   out.push('');
 }
+
+const broken = rows.filter((row) => row.rules && (row.rules.addedDependencies.length || row.rules.simHandleReferences));
+out.push('## Brief rules not enforced by the gate', '', 'Audited from each submitted repository. These do not change a pass.', '');
+out.push(...(broken.length
+  ? broken.map((row) => `- ${row.app}-${row.starter}-${row.rep}: added dependencies [${row.rules.addedDependencies.join(', ')}]; references to the test handle ${row.rules.simHandleReferences}`)
+  : ['No run added a dependency or referenced the test handle.']), '');
+
+out.push('## Code written by the agent (medians, whole repository)', '', '| App | Starter | Stage | Lines added | Lines removed | Added inside starter packages |', '| --- | --- | --- | --- | --- | --- |');
+for (const app of config.apps) for (const name of ['release', 'change']) for (const starter of STARTERS) {
+  const list = cell(app, starter).map((row) => row.rules?.[name]).filter(Boolean);
+  if (list.length) out.push(`| ${app} | ${starter} | ${name} | ${fmt(median(list.map((item) => item.added)))} | ${fmt(median(list.map((item) => item.removed)))} | ${fmt(median(list.map((item) => item.inPackages)))} |`);
+}
+out.push('');
 
 const all = rows.flatMap((row) => [row.release, row.change]).filter((item) => item?.ran);
 out.push('## Spend', '', `- Metered: $${fmt(sum(all.map((item) => item.usd)), 2)} of the $${config.limits.totalUsd} ceiling, over ${all.length} assignments and ${fmt(sum(all.map((item) => item.seconds)) / 3600, 1)} agent-hours.`);

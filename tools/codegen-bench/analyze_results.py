@@ -34,6 +34,10 @@ class BenchmarkAnalyzer:
         with open(self.results_file) as f:
             data = json.load(f)
 
+        # The report generator writes an object with the rows under rawResults.
+        if isinstance(data, dict):
+            data = data.get('rawResults', [])
+
         self.raw_data = data  # Store for code variation analysis
 
         processed_records = []

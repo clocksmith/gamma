@@ -78,8 +78,7 @@ node tools/codegen-bench/index.js \
 - Compare JS and TS only at identical prompt/provider/temperature/run settings.
 - Separate deterministic rows from temperature sweeps.
 - Confirm provider availability before live runs.
-- Use `query_cli.js` only after artifacts exist:
-  `node tools/codegen-bench/query_cli.js "Which model is strongest for TypeScript?"`
+- Read correctness from the behavioral score and the separate `typeCheck` result. A task reported as `unscored` has no runnable check and is neither a pass nor a fail.
 
 ## Validation
 

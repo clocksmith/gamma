@@ -5,8 +5,13 @@
 
 import { execSync, spawnSync } from 'child_process';
 import { writeFileSync, unlinkSync, mkdirSync, mkdtempSync, rmSync } from 'fs';
-import { join } from 'path';
+import { join, dirname } from 'path';
 import { tmpdir } from 'os';
+import { createRequire } from 'module';
+
+// Generated code is untrusted. It runs with no API keys or other secrets in
+// its environment.
+const SANDBOX_ENV = { PATH: process.env.PATH || '', NODE_NO_WARNINGS: '1' };
 
 // Playwright is optional - only needed for UI component testing
 let PlaywrightEvaluator = null;
@@ -124,6 +129,9 @@ export class Evaluator {
 
     // Evaluate completeness
     benchmarks.completeness = this.evaluateCompleteness(code, task, variant);
+
+    // Type checking is its own result, separate from behavioral correctness.
+    benchmarks.typeCheck = this.evaluateTypeCheck(code, variant);
 
     // Auto-rater will be populated by benchmark runner (requires LLM call)
 
@@ -255,7 +263,7 @@ export class Evaluator {
       // Node runs TypeScript itself, so both languages use the same runtime and
       // neither depends on a package download at scoring time.
       const args = isTs ? ['--experimental-transform-types', '--no-warnings', runnerFile] : ['--no-warnings', runnerFile];
-      const run = spawnSync(process.execPath, args, { cwd: tempDir, encoding: 'utf-8', timeout: 30000 });
+      const run = spawnSync(process.execPath, args, { cwd: tempDir, encoding: 'utf-8', timeout: 30000, env: SANDBOX_ENV });
 
       const resultLine = (run.stdout || '').split('\n').find(line => line.startsWith('RESULTS:'));
       if (resultLine) {
@@ -278,6 +286,40 @@ export class Evaluator {
     }
   }
 
+
+  // Static type check, reported on its own. It never changes the behavioral
+  // score: code can be well typed and wrong, or ill typed and right.
+  //   TypeScript variants: tsc --strict.
+  //   JSDoc variants: tsc --allowJs --checkJs.
+  //   Plain JavaScript: not applicable.
+  evaluateTypeCheck(code, variant) {
+    const isTs = variant.includes('typescript');
+    const isJsDoc = variant.includes('jsdoc');
+    if (!isTs && !isJsDoc) return { applicable: false };
+    if (this.dryRun) return { applicable: true, checked: false, reason: 'dry run' };
+
+    let tsc;
+    try {
+      tsc = join(dirname(createRequire(import.meta.url).resolve('typescript/package.json')), 'bin', 'tsc');
+    } catch {
+      return { applicable: true, checked: false, reason: 'typescript is not installed; run npm install' };
+    }
+
+    const tempDir = mkdtempSync(join(tmpdir(), 'benchmark-types-'));
+    try {
+      const file = join(tempDir, isTs ? 'module.ts' : 'module.js');
+      writeFileSync(file, code);
+      const args = [tsc, '--noEmit', '--strict', '--target', 'es2022', '--module', 'nodenext', '--lib', 'es2023,dom', '--skipLibCheck', '--pretty', 'false'];
+      if (!isTs) args.push('--allowJs', '--checkJs');
+      args.push(file);
+      const run = spawnSync(process.execPath, args, { cwd: tempDir, encoding: 'utf-8', timeout: 60000, env: SANDBOX_ENV });
+      if (run.error) return { applicable: true, checked: false, reason: String(run.error.message) };
+      const errors = (run.stdout || '').split('\n').filter(line => /error TS\d+/.test(line)).map(line => line.replace(/^.*module\.(ts|js)/, 'module.$1'));
+      return { applicable: true, checked: true, pass: run.status === 0, errorCount: errors.length, errors: errors.slice(0, 10) };
+    } finally {
+      rmSync(tempDir, { recursive: true, force: true });
+    }
+  }
 
   async evaluateAccuracy(code, task, variant) {
     // This is a simpler evaluator, you might want to deprecate or merge with evaluateTestCases

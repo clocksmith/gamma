@@ -4,12 +4,12 @@ Parent: [Gamma research projects](../CATSCAN.md)
 
 ## Target
 
-Decide, under a contract frozen before scoring, whether React buys enough on one matched interactive app to be the default over direct DOM.
+Decide, under materials frozen before scoring, whether fresh agents ship and change browser apps better on the vanilla starter than on the React starter. Agent-written code only.
 
 ## Authority
 
-- Owns the contract, the shared kernel, the harness, the arms and their run records.
-- Does not own the starters the arms are built from, or the Reploid case study.
+- Owns the [study protocol](STUDY_PROTOCOL.md), [Stage 0](stage0/README.md) (briefs, simulators, runner, freeze record), the [Reploid case study](case_study_reploid/README.md) record, and the draft runtime contract and kernel.
+- Does not own the starters, which live in their own repositories and are pinned by commit, or the hidden checks and change requests, which stay outside this repository until scoring ends.
 
 ## Scope
 
@@ -17,7 +17,7 @@ Decide, under a contract frozen before scoring, whether React buys enough on one
 
 ## Contracts
 
-- Input: the [contract](CONTRACT.md), its [machine-readable form](contract.json) and the [kernel](kernel/).
+- Input: [stage0.json](stage0/stage0.json) (model, pins, limits, thresholds) and [SEALED.json](stage0/SEALED.json) (hashes at the freeze). The draft pilot's inputs are the [contract](CONTRACT.md), its [machine-readable form](contract.json) and the [kernel](kernel/).
 - Output: per-run raw measurements, the correctness-gate result per arm and browser, and one of refuted, supported or undecided.
 
 ## Invariants

@@ -71,7 +71,7 @@ node index.js --category simple
 - **Multi-Variant Testing**: Compare TypeScript, JavaScript, and JavaScript+JSDoc
 - **Prompt Quality Levels**: Test with 5 instruction clarity levels (novice → expert)
 - **Multiple Providers**: OpenAI, Anthropic, Gemini, and local Ollama models
-- **Comprehensive Tasks**: 31 tasks across 7 categories
+- **Tasks**: 38 across 7 categories; 13 have checks proven against correct and wrong solutions, and the rest are reported as unscored
 - **Detailed Evaluation**: Accuracy, performance, code quality, completeness metrics
 - **Rich Reports**: Markdown summaries and interactive HTML dashboards
 

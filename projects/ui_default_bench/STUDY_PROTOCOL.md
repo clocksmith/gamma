@@ -1,7 +1,9 @@
 # Starter study: protocol
 
-**Status: plan recorded 2026-12-04, Stage 0 added the same day. Nothing in this file has been run, and
-nothing is frozen.** This is the owner's brief for the study. The
+**Status: plan recorded 2026-12-04. Stage 0 was frozen on 2026-12-05 and is
+running; see [stage0/SEALED.json](stage0/SEALED.json). Everything after Stage 0
+is still a plan.** The study is about agent-written code only. No human
+writes code in any arm. This is the owner's brief for the study. The
 [runtime contract](CONTRACT.md) is its runtime pilot.
 
 ## Two experiments, kept apart
@@ -148,12 +150,14 @@ not smooth frames alone.
   in both arms. That is up to 6.4 agent-hours before parallelism.
 - The owner approved a ceiling of $40 on 2026-12-04. A build is capped at
   $2.00 and a change at $0.90, $34.80 in all, which leaves $5.16 for reruns
-  after host faults. Reruns stop when the ceiling is reached.
+  after host faults ($0.04 went on one command-line probe before the freeze).
+  Reruns stop when the ceiling is reached. The runner caps each assignment;
+  the running total is read from the report, not enforced by the runner.
 - The check authors ran inside the operator's own session, which is not
   metered in dollars. Their cost is outside this ceiling and is reported as
   token counts.
 - Review: the pass gate is automated. Equivalent submissions in both stacks
-  are spot-reviewed. Timed review is kept for the scored study.
+  are spot-reviewed.
 
 ### After the screen
 
@@ -269,7 +273,7 @@ has to let a later agent do better on work the earlier one never saw.
   independent end-to-end tests, starting from install. Failures at the budget
   cap are reported. Successful runs are not compared alone.
 - **Iteration speed.** Time and tokens to land a surprise change, plus rework,
-  regressions and timed human review to acceptance. A second change lands on
+  and regressions. A second change lands on
   top of the first, to see whether complexity compounds.
 - **Understandability by a fresh LLM.** Given the repository and a fixed
   budget, it must find the owner of a state transition, explain who cancels the
@@ -315,9 +319,8 @@ without materially worse correctness or runtime on the frozen measures.
 
 ## Claim boundary
 
-This study can show which starter works better with agents. Claiming that
-agents changed which starter wins needs a comparable human-only arm. That arm
-does not block the first paper.
+This study can show which starter works better with agents. It has no human
+arm and makes no claim about human developers.
 
 ## First moves
 

@@ -20,15 +20,17 @@ every run is scored. Their hashes are recorded first.
 
 - **Brief and change author:** the operator session.
 - **Check authors:** one independent agent per app. Each saw the brief, the
-  simulator and the change request, and no starter or build. Each also wrote a
-  plain-JavaScript reference app to prove its checks pass, and planted defects
-  to prove they fail.
+  simulator and the change request, and no starter or build. Each also wrote
+  two differently structured reference apps to prove its checks pass, and
+  planted defects to prove they fail.
 - **Builders and maintainers:** one fresh headless agent per assignment, with
   no shared memory, no other tools than files and a shell, and no view of the
   checks, the other arm, or other runs.
 
 Isolation is by instruction and separate directories, not a sandbox. Each
-agent's full event stream is kept so its file access can be audited.
+agent's full event stream is kept, and `node runner/report.mjs` lists every
+path outside its repository that an agent's tool calls named, any added
+dependency and any reference to the test handle.
 
 ## Limits
 
