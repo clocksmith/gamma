@@ -4,7 +4,7 @@ The design is in the [study protocol](../STUDY_PROTOCOL.md#stage-1-proposal-hard
 The owner scoped this run on 2026-12-05: one challenge, three arms, three
 chains per arm, the Stage 0 limits, one set of hidden checks for every arm.
 
-**State: frozen 2026-12-06 (see [SEALED.json](SEALED.json)). The owner approved the launch under the $34.20 cap.**
+**State: run 2026-12-06 from the freeze in [SEALED.json](SEALED.json). Results are in [RESULT.md](RESULT.md).**
 
 | Path | What it is | Who sees it |
 | --- | --- | --- |
