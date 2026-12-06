@@ -119,11 +119,9 @@ buttons and the buttons in the reservation list, in that order.
 
 ## Delivery
 
-- Work only inside this repository. Put the app in the `example` workspace,
+- Work only inside this repository. Put the app in the `example` directory,
   replacing the starter's example app.
-- From a fresh clone, `npm install && npm run build && npm run build --workspace example`
-  must succeed and leave the built app in `example/dist/web`, with
-  `index.html` at its root, servable as static files from any path.
+<!-- delivery: filled in per starter from stage1.json -->
 - No network requests at run time other than the app's own files.
 - Do not add a UI framework or state library beyond what the starter provides.
   Small utilities are fine.

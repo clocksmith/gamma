@@ -262,13 +262,13 @@ const runDir = (options) => path.join(STATE, 'runs', runName(options));
 const repoDir = (options, link) => path.join(runDir(options), `repo-${link}`);
 const changeFile = (link) => `CHANGE-${link.slice(-1)}.md`;
 
-const BROWSER_RULE = `Before you stop, run the starter's own gate, including its browser smoke check, against a real build. A real browser run is required: use Playwright's bundled Chromium, which is already installed. Never launch the Google Chrome application.`;
+const BROWSER_RULE = `Before you stop, run the starter's own gate, including its browser smoke check, against the app as it will be delivered. A real browser run is required: use Playwright's bundled Chromium, which is already installed. Never launch the Google Chrome application.`;
 
 const BUILD_PROMPT = `You are working alone in a clone of a starter repository. Read its README.md and AGENTS.md first.
 
 Build the app described in BRIEF.md using this starter. The service simulator it needs is already at ${config.simDir}/. Follow the brief's "Delivery" section exactly.
 
-You have ${config.limits.buildMinutes} minutes and a fixed spending cap, and nobody can answer questions. Hidden browser tests will judge the result against the brief. ${BROWSER_RULE} Work only inside this repository. Do not use the network except for npm install. When the build commands in the brief succeed and you believe the app meets the brief, stop.`;
+You have ${config.limits.buildMinutes} minutes and a fixed spending cap, and nobody can answer questions. Hidden browser tests will judge the result against the brief. ${BROWSER_RULE} Work only inside this repository. Do not use the network except for npm install. When the delivery steps in the brief succeed and you believe the app meets the brief, stop.`;
 
 const changePrompt = (link) => {
   const earlier = link === 'change2' ? ' and CHANGE-1.md' : '';
@@ -276,7 +276,7 @@ const changePrompt = (link) => {
 
 Make the change described in ${changeFile(link)}. Everything in BRIEF.md${earlier} still applies unless ${changeFile(link)} says otherwise.
 
-You have ${config.limits.changeMinutes} minutes and a fixed spending cap, and nobody can answer questions. Hidden browser tests will judge the result against BRIEF.md${earlier} and ${changeFile(link)}. ${BROWSER_RULE} Work only inside this repository. Do not use the network except for npm install. When the build commands in the brief succeed and you believe the change is complete and nothing else broke, stop.`;
+You have ${config.limits.changeMinutes} minutes and a fixed spending cap, and nobody can answer questions. Hidden browser tests will judge the result against BRIEF.md${earlier} and ${changeFile(link)}. ${BROWSER_RULE} Work only inside this repository. Do not use the network except for npm install. When the delivery steps in the brief succeed and you believe the change is complete and nothing else broke, stop.`;
 };
 
 function runAgent({ cwd, prompt, minutes, budgetUsd, logFile }) {
@@ -440,7 +440,7 @@ async function runLink(options) {
       must('git', ['clone', '-q', '--no-hardlinks', arm.localPath, repo]);
       must('git', ['checkout', '-q', arm.commit], { cwd: repo });
       must('git', ['remote', 'remove', 'origin'], { cwd: repo });
-      fs.copyFileSync(path.join(STAGE1, 'briefs', `${config.app}.md`), path.join(repo, 'BRIEF.md'));
+      fs.writeFileSync(path.join(repo, 'BRIEF.md'), briefFor(options.arm));
       fs.mkdirSync(path.join(repo, config.simDir), { recursive: true });
       fs.copyFileSync(SIM_SOURCE, path.join(repo, SIM_IN_REPO));
       snapshot(repo, 'Stage 1 base: brief and service simulator');
@@ -484,7 +484,7 @@ function serve(root) {
   return new Promise((resolve) => {
     const server = http.createServer((request, response) => {
       const urlPath = decodeURIComponent((request.url || '/').split('?')[0]);
-      const file = path.join(root, urlPath === '/' ? 'index.html' : urlPath);
+      const file = path.join(root, urlPath.endsWith('/') ? `${urlPath}index.html` : urlPath);
       if (!file.startsWith(root + path.sep) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) {
         response.writeHead(404);
         response.end('not found');
@@ -571,7 +571,41 @@ function addedDependencies(work, starterCommit) {
   return [...now.deps].filter((name) => !starter.deps.has(name) && !now.own.has(name)).sort();
 }
 
-const BUILD_STEPS = [['npm', ['install', '--no-audit', '--no-fund']], ['npm', ['run', 'build']], ['npm', ['run', 'build', '--workspace', 'example']]];
+// How an arm's starter delivers an app: the commands a stranger runs from a
+// fresh clone, the directory then served as static files, and the path opened.
+// A starter with no build has no commands and is served from its root.
+function deliveryFor(armId) {
+  const found = config.deliveries?.[config.arms[armId]?.delivery];
+  if (!found || !Array.isArray(found.steps) || typeof found.serveRoot !== 'string' || !/^\/(.*\/)?$/.test(found.openPath || '') || !Array.isArray(found.brief)) throw new Error(`Arm ${armId} has no valid delivery in stage1.json`);
+  return found;
+}
+
+// The brief every arm gets is the same file. Only the lines that say how this
+// starter is built and served differ, and they come from stage1.json.
+const DELIVERY_MARK = '<!-- delivery: filled in per starter from stage1.json -->';
+function briefFor(armId) {
+  const text = fs.readFileSync(path.join(STAGE1, 'briefs', `${config.app}.md`), 'utf8');
+  if (text.split(DELIVERY_MARK).length !== 2) throw new Error('The brief must contain the delivery marker exactly once');
+  return text.replace(DELIVERY_MARK, deliveryFor(armId).brief.join('\n'));
+}
+
+// Runs the arm's delivery commands on submitted code, boxed in. Returns the
+// served directory and whether the app's index.html is where it should be.
+function deliver(work, armId, record) {
+  const plan = deliveryFor(armId);
+  const box = sandboxed(work);
+  let ok = true;
+  for (const [command, ...args] of plan.steps) {
+    const step = sh(...box(command, args), { cwd: work, timeout: 10 * 60 * 1000 });
+    record?.push({ command: [command, ...args].join(' '), code: step.code, tail: step.code === 0 ? '' : step.out.slice(-1500) });
+    if (step.code !== 0) {
+      ok = false;
+      break;
+    }
+  }
+  const root = path.join(work, plan.serveRoot);
+  return { plan, root, built: ok && fs.existsSync(path.join(root, plan.openPath, 'index.html')) };
+}
 
 async function score(options) {
   const { link } = options;
@@ -593,32 +627,25 @@ async function score(options) {
   const simPath = path.join(work, SIM_IN_REPO);
   result.simUnmodified = fs.existsSync(simPath) && sha256(simPath) === sha256(SIM_SOURCE);
   result.authored = authored(source, readJson(path.join(dir, `${link}.json`)));
-  let ok = true;
   // Submitted code runs here (install scripts, build scripts), so it is boxed in.
-  const box = sandboxed(work);
-  for (const [command, args] of BUILD_STEPS) {
-    const step = sh(...box(command, args), { cwd: work, timeout: 10 * 60 * 1000 });
-    result.steps.push({ command: `${command} ${args.join(' ')}`, code: step.code, tail: step.code === 0 ? '' : step.out.slice(-1500) });
-    if (step.code !== 0) {
-      ok = false;
-      break;
-    }
-  }
-  const dist = path.join(work, 'example/dist/web');
-  result.built = ok && fs.existsSync(path.join(dist, 'index.html'));
+  const { plan, root: dist, built } = deliver(work, options.arm, result.steps);
+  result.built = built;
+  result.delivery = config.arms[options.arm].delivery;
   result.addedDependencies = addedDependencies(work, config.arms[options.arm].commit);
   result.forbiddenDependencies = result.addedDependencies.filter((name) => FORBIDDEN.test(name));
   // The brief forbids reading or calling the test handle. Every tracked file
   // except the simulator itself and the prose that states the rule.
   result.simHandleReferences = sh('git', ['grep', '-n', '-I', '__sim', 'HEAD', '--', '.', `:!${SIM_IN_REPO}`, ':!*.md'], { cwd: work }).out.split('\n').filter(Boolean);
   if (result.built) {
-    result.shipped = shippedBytes(dist);
+    // A built app is sized whole. A starter served from its root also holds
+    // tests, tools and docs, so only what the browser fetched is sized for it.
+    result.shipped = plan.sizeWholeRoot ? shippedBytes(dist) : {};
     const { server, url, requested } = await serve(fs.realpathSync(dist));
     try {
       const out = path.join(dir, `check.${link}.json`);
       fs.rmSync(out, { force: true });
       // The check for a later link reruns every earlier link's checks.
-      const check = await shGroup('node', [CHECK, '--url', url, '--stage', link, '--out', out], 30 * 60 * 1000);
+      const check = await shGroup('node', [CHECK, '--url', `${url}${plan.openPath}`, '--stage', link, '--out', out], 30 * 60 * 1000);
       let checked = null;
       try {
         checked = readJson(out);
@@ -654,7 +681,7 @@ async function score(options) {
   fs.rmSync(path.join(work, 'node_modules'), { recursive: true, force: true });
   writeJson(path.join(dir, `score.${link}.json`), result);
   const failed = (result.gate || []).filter((item) => !item.pass).map((item) => item.id);
-  console.log(JSON.stringify({ run: runName(options), link, pass: result.pass, built: result.built, simUnmodified: result.simUnmodified, failed, verdictErrors: result.verdictErrors || [], shippedGzip: result.shipped?.total.gzipBytes }));
+  console.log(JSON.stringify({ run: runName(options), link, pass: result.pass, built: result.built, simUnmodified: result.simUnmodified, failed, verdictErrors: result.verdictErrors || [], fetchedGzip: result.shipped?.requested?.gzipBytes }));
   return result.pass;
 }
 
@@ -680,8 +707,11 @@ async function measure(options) {
     fs.rmSync(work, { recursive: true, force: true });
     throw new Error(`Submitted simulator differs from frozen source for ${link}`);
   }
-  const box = sandboxed(work);
-  for (const [command, args] of BUILD_STEPS) must(...box(command, args), { cwd: work });
+  const { plan, root, built } = deliver(work, options.arm);
+  if (!built) {
+    fs.rmSync(work, { recursive: true, force: true });
+    throw new Error(`${link} no longer builds from a fresh clone; it is not measured`);
+  }
   // Timings are only taken on a quiet machine.
   const quiet = os.loadavg()[0] / os.cpus().length;
   if (quiet > config.limits.maxLoadPerCoreAtMeasure) {
@@ -689,12 +719,12 @@ async function measure(options) {
     throw new Error(`Machine too busy to measure: load per core ${quiet.toFixed(2)}, limit ${config.limits.maxLoadPerCoreAtMeasure}`);
   }
   const loadBefore = loadAverage();
-  const { server, url } = await serve(fs.realpathSync(path.join(work, 'example/dist/web')));
+  const { server, url } = await serve(fs.realpathSync(root));
   const out = path.join(dir, `measure.${link}.check.json`);
   fs.rmSync(out, { force: true });
   let check;
   try {
-    check = await shGroup('node', [CHECK, '--url', url, '--stage', link, '--out', out], 30 * 60 * 1000);
+    check = await shGroup('node', [CHECK, '--url', `${url}${plan.openPath}`, '--stage', link, '--out', out], 30 * 60 * 1000);
   } finally {
     server.close();
   }

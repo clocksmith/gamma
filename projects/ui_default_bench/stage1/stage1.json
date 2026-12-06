@@ -5,10 +5,34 @@
   "simFile": "inventory-service.js",
   "simDir": "example/src/services",
   "arms": {
-    "v0": { "line": "vanilla", "localPath": "/Users/xyz/deco/vanilla-web-starter", "commit": "e703a3e5dcd0fb440c2be9fbd9808c80de967bcc" },
-    "v1": { "line": "vanilla", "localPath": "/Users/xyz/deco/vanilla-web-starter", "commit": "08ccd57c6758ae11376310af60d3a7d1fc553dcb" },
-    "r0": { "line": "react", "localPath": "/Users/xyz/deco/react_starter", "commit": "98dc08635eab5062ea34d7110f55422ac5e68b28" },
-    "r1": { "line": "react", "localPath": "/Users/xyz/deco/react_starter", "commit": "ece455497f9dfcba98edc8d41a1821ea2bd3acb1" }
+    "v1": { "line": "vanilla, TypeScript and Vite", "delivery": "npm", "localPath": "/Users/xyz/deco/vanilla-web-starter", "commit": "08ccd57c6758ae11376310af60d3a7d1fc553dcb" },
+    "v2": { "line": "vanilla, plain JavaScript, no build", "delivery": "static", "localPath": "/Users/xyz/deco/vanilla-web-starter", "commit": "PENDING-repaired-successor-of-deee9bf" },
+    "r1": { "line": "react", "delivery": "npm", "localPath": "/Users/xyz/deco/react_starter", "commit": "ece455497f9dfcba98edc8d41a1821ea2bd3acb1" }
+  },
+  "deliveries": {
+    "npm": {
+      "steps": [["npm", "install", "--no-audit", "--no-fund"], ["npm", "run", "build"], ["npm", "run", "build", "--workspace", "example"]],
+      "serveRoot": "example/dist/web",
+      "openPath": "/",
+      "sizeWholeRoot": true,
+      "brief": [
+        "- From a fresh clone, `npm install && npm run build && npm run build --workspace example`",
+        "  must succeed and leave the built app in `example/dist/web`, with",
+        "  `index.html` at its root, servable as static files from any path."
+      ]
+    },
+    "static": {
+      "steps": [],
+      "serveRoot": ".",
+      "openPath": "/example/",
+      "sizeWholeRoot": false,
+      "brief": [
+        "- This starter has no build step and no `package.json`; do not add either.",
+        "  From a fresh clone, with no command run, the repository root is served as",
+        "  static files and the app is opened at `example/index.html`. It must work",
+        "  when the repository is served from any path."
+      ]
+    }
   },
   "chainsPerArm": 3,
   "links": ["release", "change1", "change2"],
@@ -17,7 +41,7 @@
     "changeMinutes": 12,
     "buildUsd": 2.0,
     "changeUsd": 0.9,
-    "totalUsd": 45.6,
+    "totalUsd": 34.2,
     "maxLoadPerCoreAtLaunch": 1.0,
     "maxLoadPerCoreAtMeasure": 0.5
   }

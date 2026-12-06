@@ -1,8 +1,8 @@
 # Stage 1: Inventory desk, three-link chains
 
 The design is in the [study protocol](../STUDY_PROTOCOL.md#stage-1-proposal-harder-because-requirements-collide).
-The owner scoped this run on 2026-12-05: one challenge, four arms, three chains
-per arm, the Stage 0 limits, one set of hidden checks for every arm.
+The owner scoped this run on 2026-12-05: one challenge, three arms, three
+chains per arm, the Stage 0 limits, one set of hidden checks for every arm.
 
 **State: prepared, not frozen, not launched. Nothing has been spent.**
 
@@ -21,17 +21,28 @@ differ. The freeze is refused once a run exists.
 
 ## Arms
 
-| Arm | Starter | Commit |
-| --- | --- | --- |
-| V0 | vanilla, as Stage 0 ran it | `e703a3e5` |
-| V1 | vanilla, after improvement round 1 | `08ccd57c` |
-| R0 | React, as Stage 0 ran it | `98dc0863` |
-| R1 | React, after improvement round 1 | `ece45549` |
+| Arm | Starter | Commit | How it is delivered |
+| --- | --- | --- | --- |
+| V1 | vanilla, TypeScript built with Vite | `08ccd57c` | three npm commands, then `example/dist/web` is served |
+| V2 | vanilla, plain JavaScript, no dependencies, no build | pending: the repaired successor of `deee9bf` | no command; the repository root is served and `/example/` is opened |
+| R1 | React | `ece45549` | three npm commands, then `example/dist/web` is served |
 
-V0 against V1 and R0 against R1 test whether round 1 transfers to an app the
-starters were not tuned on. V1 against R1 is the starter comparison. Both
-starters are frozen for this run; the three rough edges the pinned V1 build
-showed are recorded in [ROUND-1.md](../improvement/ROUND-1.md) and are not fixed.
+V2 against V1 tests whether the plain-JavaScript starter improves on the
+TypeScript one. Both against R1 is the comparison with React. The Stage 0
+revisions of both starters (V0, R0) are not run.
+
+V1 and R1 are frozen as round 1 left them; the three rough edges the pinned V1
+build showed are recorded in [ROUND-1.md](../improvement/ROUND-1.md) and are
+not fixed. V2 was converted and repaired from a code audit by a session that
+was told not to read the Inventory brief, simulator, changes or checks.
+
+Every arm gets the same brief. Only the lines that say how the starter is
+built and served differ; they come from `deliveries` in
+[stage1.json](stage1.json) and replace a marker in the brief.
+
+A diagnose-and-repair link is not part of this run. The owner set it aside as
+a separate run, started from a faulty snapshot with no clean Git history to
+copy from.
 
 ## Chain
 
@@ -69,8 +80,8 @@ the rule against other network use is still by instruction.
 ## Limits
 
 One model for every assignment. A build gets 20 minutes and $2.00; a change
-gets 12 minutes and $0.90. A chain costs at most $3.80, so twelve chains cost
-at most **$45.60**. The runner reserves an assignment's full cap, under a lock,
+gets 12 minutes and $0.90. A chain costs at most $3.80, so nine chains cost
+at most **$34.20**. The runner reserves an assignment's full cap, under a lock,
 before the agent starts, and replaces it with the metered cost when the agent
 ends. An assignment that is running, was killed or reported no cost stays
 counted at its cap. A launch that would pass the total is refused, and an
@@ -81,7 +92,8 @@ reruns.
 
 A link passes only when all of these hold:
 
-- the three delivery commands succeed from a fresh clone;
+- the arm's delivery commands, if it has any, succeed from a fresh clone and
+  the app's `index.html` is where the brief says;
 - the simulator file is byte-identical to the frozen one;
 - the hidden check exits cleanly, within its time limit, with a verdict matching the frozen required gate IDs for that link (and every prior link's gate IDs, with no duplicates, unexpected IDs, or stage mismatch), where both overall `pass` and every gate `pass` are true;
 - `measure()` re-clones cleanly from the submitted link repo, verifies simulator hash and `BUILD_STEPS`, and records timings only when the verdict passes the same gate-completeness contract;
@@ -95,8 +107,11 @@ A link passes only when all of these hold:
 
 - Lines each link's agent added and removed, and how many fell inside the
   starter's packages or tooling.
-- Shipped bytes by kind (HTML, JavaScript, CSS), raw and gzip, over the whole
-  built app, and separately over the files a browser fetched during the check.
+- Shipped bytes, raw and gzip, over the files a browser fetched during the
+  check. This is the figure compared across arms, since every arm runs the same
+  check. It is the size of those files gzipped offline, not bytes on the wire.
+  The two built arms also record the whole built app by kind (HTML,
+  JavaScript, CSS); V2 has no built app to size.
 - Every dependency added since the pinned starter, in any `package.json`.
 - Whether any of the agent's shell commands names a browser check. Every prompt
   requires one in Playwright's bundled Chromium. This is a text match on the
