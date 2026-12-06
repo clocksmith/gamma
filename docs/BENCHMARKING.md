@@ -13,6 +13,7 @@ GAMMA benchmarking has four primary lanes:
 
 ```bash
 python gamma.py benchmark --models pytorch:google/gemma-2-2b-it --tokens 100
+python gamma.py help benchmark
 python gamma.py benchmark --list-models
 ```
 
@@ -22,8 +23,31 @@ python gamma.py benchmark --list-models
 python gamma.py benchmark \
   --models pytorch:google/gemma-2-2b-it llamacpp:models/gemma-2b-q4.gguf \
   --tokens 100 \
-  --iterations 5
+  --iterations 5 --save
 ```
+
+Smoke each intended lane with one iteration before comparing it. Use identical
+inputs, token budgets, device policy, warmup, and iteration count. Report the
+exact command, model revisions, engines, device, precision, run count, metric,
+variance, and saved results. An undeclared fallback invalidates that row.
+Get authorization before paid runs or model downloads. For a runtime audit,
+use the shared [Deco performance-audit workflow](https://github.com/clocksmith/ouroboros/blob/main/deco/skills/deco-perf-audit/SKILL.md).
+
+### Engine compatibility preflight
+
+From the Gamma root, use the same interpreter as the intended run:
+
+```bash
+python tools/test_gpu_setup.py
+python gamma.py benchmark --list-models
+python tools/check_specs.py --require-logits pytorch:google/gemma-2-2b-it
+```
+
+Check only the intended `engine:model` candidates, and require raw logits when
+the workload consumes them. Confirm other required capabilities such as attention
+or KV access in a minimal smoke on the declared device and model revision. Record
+actual device and fallback state. If asked to select a lane, use the supplied
+criteria.
 
 ### Core Metrics
 

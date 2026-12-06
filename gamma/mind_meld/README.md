@@ -80,6 +80,14 @@ aliases:
 
 ## Operational Status and Guardrails
 
+For a reproducible smoke from the Gamma root, run
+`DRY_RUN=1 bash tools/mind_meld_smoke.sh MODEL_A MODEL_B 'PROMPT'` to inspect the
+command before running it. Use the [engine preflight](../../docs/BENCHMARKING.md#engine-compatibility-preflight)
+when logits support is uncertain. For comparisons, change only the declared
+strategy while holding model revisions, prompt, steps, templates, and decoding
+policy fixed. Record the exact command, seed or determinism policy, diagnostics
+flags, and raw output. Exclude rows with an undeclared fallback.
+
 Current stable behavior:
 
 - PyTorch single-model inference is stable.

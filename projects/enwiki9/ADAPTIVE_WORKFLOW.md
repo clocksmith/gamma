@@ -271,6 +271,14 @@ measurement or promotion credit. Backfill and audit the projection with
 
 ### Record a closed comparison
 
+For an authorized result update, require the immutable receipt, exact candidate
+and population, counted bytes, correctness evidence, source paths, and explicit
+disposition. Preserve failures and the original objective binding. A proof frontier
+update must satisfy the [frontier schema](docs/hutter_frontier_schema.md) and the
+active objective's complete proof requirements. Follow the
+[canonical record map](ledger/README.md#record-map) and stop on missing evidence
+or an ambiguous disposition.
+
 Use `record_driver_result.py --terminal-index` to record a reviewed set of arms
 in one command. Have the runner or terminal normalization step retain an index
 before creating its reflection, then include the index in `reflect --evidence`.
@@ -294,6 +302,7 @@ python3 tools/record_driver_result.py CANDIDATE \
 python3 tools/record_driver_result.py CANDIDATE \
   --terminal-index results/CANDIDATE/terminal-index.json
 python3 tools/enwiki9_normalize_receipts.py --profile routine --json
+python3 skills/enwiki9-status/scripts/report.py --project-root . --strict
 ```
 
 The recorder verifies the closed job and resource guard, existing reflection,

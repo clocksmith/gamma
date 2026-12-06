@@ -10,11 +10,11 @@ import os
 import sys
 
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-from src.core.model_validator import ModelValidator  # noqa: E402
+from gamma.core.model_validator import ModelValidator  # noqa: E402
 
 
 def parse_args() -> argparse.Namespace:

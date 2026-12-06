@@ -9,27 +9,17 @@ Required aliases:
 - `.gemini/skills -> ../skills`
 
 Primary skills:
-- `skills/gamma-benchmarking/SKILL.md`
-- `skills/gamma-translation-distill/SKILL.md`
-- `skills/gamma-embedding-distill/SKILL.md`
-- `skills/gamma-distill-report/SKILL.md`
-- `skills/gamma-mind-meld-ops/SKILL.md`
-- `skills/gamma-engine-compat/SKILL.md`
-- `skills/gamma-codegen-ladder/SKILL.md`
+- [Codegen ladder](gamma-codegen-ladder/SKILL.md)
+- [Distillation](gamma-distillation/SKILL.md)
 
 Project-local skills remain owned by their nearest project instructions:
 
-- `projects/enwiki9/skills/enwiki9-status/SKILL.md`
-- `projects/enwiki9/skills/enwiki9-record-result/SKILL.md`
+- [enwiki9 status](../projects/enwiki9/skills/enwiki9-status/SKILL.md)
 
 Open-ended Gamma development follows `AGENTS.md` and the applicable CATSCAN chain;
 it is not registered as a catch-all skill.
 
-Quick validation:
-
-```bash
-for d in skills/*/ projects/enwiki9/skills/*/; do
-  [ -f "${d}SKILL.md" ] || continue
-  python3 /home/x/.codex/skills/.system/skill-creator/scripts/quick_validate.py "$d"
-done
-```
+For runtime benchmarking and engine preflight, use the [benchmark guide](../docs/BENCHMARKING.md).
+For Mind Meld, use the [runner guide](../gamma/mind_meld/README.md). The
+[enwiki9 workflow](../projects/enwiki9/ADAPTIVE_WORKFLOW.md#record-a-closed-comparison)
+owns result recording.

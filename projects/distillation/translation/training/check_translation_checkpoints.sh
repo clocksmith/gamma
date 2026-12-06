@@ -23,7 +23,9 @@ analyze_stage() {
   local checkpoints=()
   local latest_valid=""
 
-  mapfile -t checkpoints < <(find "$stage_dir" -maxdepth 1 -type d -name "checkpoint-*" | sort -V)
+  while IFS= read -r checkpoint; do
+    checkpoints+=("$checkpoint")
+  done < <(find "$stage_dir" -maxdepth 1 -type d -name "checkpoint-*" | sort -V)
 
   echo
   echo "Stage: $stage_dir"
@@ -66,7 +68,10 @@ analyze_stage() {
   fi
 }
 
-mapfile -t STAGE_DIRS < <(collect_stage_dirs "$INPUT_PATH")
+STAGE_DIRS=()
+while IFS= read -r stage_dir; do
+  STAGE_DIRS+=("$stage_dir")
+done < <(collect_stage_dirs "$INPUT_PATH")
 
 if [[ "${#STAGE_DIRS[@]}" -eq 0 ]]; then
   echo "No stage_a/stage_b directories found under: $INPUT_PATH"

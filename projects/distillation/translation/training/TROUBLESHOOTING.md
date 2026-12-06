@@ -38,7 +38,20 @@ For direct trainer usage, set both flags explicitly:
   --teacher-device cpu
 ```
 
-## Resume guidance after crash/reboot
+## Launch and resume
+
+From the Gamma root, follow the [run contract and device checks](../../../../AGENTS.md#distillation-process-rules-critical).
+Use `bash projects/distillation/translation/training/run_translation_distill.sh A_then_B`
+to launch the declared run. To inspect checkpoint completeness before resuming,
+run:
+
+```bash
+bash projects/distillation/translation/training/check_translation_checkpoints.sh <run-directory>
+```
+
+Resume only the declared stage and checkpoint. The shell launcher accepts
+`RESUME=1 RESUME_FROM=<checkpoint-or-run-root>`. Verify that the startup log
+identifies the checkpoint and stage you chose.
 
 - Resume from the latest valid checkpoint directory under:
   - `.../stage_a/checkpoint-*` for Stage A
