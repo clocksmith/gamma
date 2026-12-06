@@ -1,6 +1,6 @@
 # Stage 2: a fresh task, production builds, serial timing
 
-**State: frozen 2026-12-06 (see [SEALED.json](SEALED.json)). Not launched, nothing spent. The launch waits for the owner's approval of the $34.20 cap.**
+**State: sealed again 2026-12-06 (see [SEALED.json](SEALED.json)) after runner fixes. Not launched, nothing spent. The owner is holding the $34.20 launch.**
 
 Owner direction, 2026-12-06, after [Stage 1](../stage1/RESULT.md): preserve
 Stage 1, fix the overbroad `__sim` rule, reproduce the shared release bug, then
@@ -21,13 +21,38 @@ freeze a fresh task with matched production builds and serial browser timing.
 - **The `__sim` rule covers application source only.** A builder's own tests
   and tools may drive the simulator.
 - **Browser timings are taken serially** after all chains are scored:
-  `runner/measure-all.sh` measures one passing link at a time in a seeded
+  `runner/measure-all.mjs` measures one passing link at a time in a seeded
   random order and waits while load per core is above 0.5.
+- **Scoring, timing and inheritance are pinned to the submitted commit.** Each
+  clones the repository, checks out the commit the link's record names, and
+  stops if that is not what it got. The score and the timing receipt record
+  the commit.
+- **Every eligible link gets a timing receipt or a stated failure.** A
+  measurement with no valid timings writes `valid: false` with the reason and
+  exits 2. The wrapper exits 0 only when every passing link has a valid
+  receipt for its submitted commit, and reports the rest as failed or missing.
+- **A check that does not return a complete verdict is a harness fault**, not
+  a failed link: the scorer exits 2, the chain stops, and the launch driver
+  exits 2 if any chain ended without a result.
 
 Arms, limits, chain shape, isolation, hash freeze and spend rules are those of
 [Stage 1](../stage1/README.md). The arms are V1 `08ccd57c`, V2 `5158422a` and
 R1 `ece45549`; nine chains cost at most $34.20, which the owner has not yet
 approved for this stage.
+
+## Seals
+
+| Seal | Gamma commit | What it covers |
+| --- | --- | --- |
+| [SEALED.first-freeze-5355c45c.json](SEALED.first-freeze-5355c45c.json) | `5355c45cd` | First freeze: config, brief, simulator, `run.mjs`, the bundler lockfile, changes and checks. Never launched. |
+| [SEALED.json](SEALED.json) | this commit | The same brief, simulator, changes and checks, byte for byte, with the fixed `run.mjs`, the timing wrapper `measure-all.mjs`, `launch.sh` and `package.json` added, and `requiredTimings` in the config. |
+
+The first freeze was superseded before any launch because the runner scored
+and timed whatever a run's repository had at `HEAD`, a failed measurement
+exited 0, and the timing wrapper was outside the seal.
+`node --test stage2/runner/pipeline.test.mjs` exercises each of these on a
+disposable fixture with no agent and no spend: seven tests, all passing on the
+sealed runner and all failing on the first-frozen one.
 
 ## The task and its checks
 

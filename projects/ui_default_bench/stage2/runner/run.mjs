@@ -67,7 +67,7 @@ function frozenFiles() {
       for (const name of fs.readdirSync(full).sort()) if (!skip.has(name)) add(label, root, path.join(relative, name));
     } else out[`${label}:${relative}`] = sha256(full);
   };
-  for (const file of ['stage2.json', `briefs/${config.app}.md`, `sim/${config.simFile}`, 'runner/run.mjs', 'runner/package-lock.json']) add('repo', STAGE1, file);
+  for (const file of ['stage2.json', `briefs/${config.app}.md`, `sim/${config.simFile}`, 'runner/run.mjs', 'runner/measure-all.mjs', 'runner/launch.sh', 'runner/package.json', 'runner/package-lock.json']) add('repo', STAGE1, file);
   add('sealed', SEALED, 'changes');
   add('sealed', SEALED, path.join('checks', config.app));
   return out;
@@ -222,6 +222,26 @@ export function sandboxed(ownDir) {
   ].join('\n');
   return (command, args) => ['sandbox-exec', ['-p', profile, command, ...args]];
 }
+
+// A clone of exactly the commit a link's record names. The source repository's
+// HEAD is not trusted: anything that moved it after the agent stopped is not
+// what was submitted. Stops if the commit is missing or the clone is not it.
+function cloneAt(source, sha, target) {
+  if (!/^[0-9a-f]{40}$/.test(sha || '')) throw new Error(`No submitted commit is recorded for ${source}`);
+  fs.rmSync(target, { recursive: true, force: true });
+  must('git', ['clone', '-q', '--no-hardlinks', '--no-checkout', source, target]);
+  const checkout = sh('git', ['checkout', '-q', '-B', 'submitted', sha], { cwd: target });
+  const head = sh('git', ['rev-parse', 'HEAD'], { cwd: target }).out.trim();
+  const dirty = sh('git', ['status', '--porcelain'], { cwd: target }).out.trim();
+  if (checkout.code !== 0 || head !== sha || dirty) {
+    fs.rmSync(target, { recursive: true, force: true });
+    throw new Error(`Could not check out submitted commit ${sha} of ${source}: ${checkout.code !== 0 ? checkout.out.trim().slice(-300) : dirty ? 'working tree differs from the commit' : `HEAD is ${head}`}`);
+  }
+  return head;
+}
+
+// A failure of the harness itself, as opposed to a submission that failed.
+class HarnessFault extends Error {}
 
 function sh(command, args, options = {}) {
   const result = spawnSync(command, args, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, ...options });
@@ -451,7 +471,7 @@ async function runLink(options) {
     } else {
       const previous = LINKS[index - 1];
       // The next agent inherits the submitted source only: no dependencies, no build output.
-      must('git', ['clone', '-q', '--no-hardlinks', repoDir(options, previous), repo]);
+      cloneAt(repoDir(options, previous), readJson(path.join(dir, `${previous}.json`))?.submitted, repo);
       must('git', ['remote', 'remove', 'origin'], { cwd: repo });
       fs.copyFileSync(path.join(SEALED, 'changes', `${config.app}-change-${link.slice(-1)}.md`), path.join(repo, changeFile(link)));
       snapshot(repo, `Stage 2 base: ${changeFile(link)}`);
@@ -655,16 +675,16 @@ async function score(options) {
   validateRep(options.rep);
   const dir = runDir(options);
   const source = repoDir(options, link);
-  if (!readJson(path.join(dir, `${link}.json`))?.submitted) throw new Error(`${link} has not finished running`);
+  const submitted = readJson(path.join(dir, `${link}.json`))?.submitted;
+  if (!submitted) throw new Error(`${link} has not finished running`);
   const manifest = verifyFrozen();
   const previousGateIds = index > 0
     ? (readJson(path.join(dir, `score.${LINKS[index - 1]}.json`))?.gate || []).map((item) => item.id).filter(Boolean)
     : [];
   // Score a clean copy of the submitted commit, from install, as a stranger would.
   const work = path.join(dir, `score-${link}`);
-  fs.rmSync(work, { recursive: true, force: true });
-  must('git', ['clone', '-q', '--no-hardlinks', source, work]);
-  const result = { arm: options.arm, rep: options.rep, link, pass: false, built: false, simUnmodified: false, steps: [] };
+  const scoredCommit = cloneAt(source, submitted, work);
+  const result = { arm: options.arm, rep: options.rep, link, scoredCommit, pass: false, built: false, simUnmodified: false, steps: [] };
   const simPath = path.join(work, SIM_IN_REPO);
   result.simUnmodified = fs.existsSync(simPath) && sha256(simPath) === sha256(SIM_SOURCE);
   result.authored = authored(source, readJson(path.join(dir, `${link}.json`)));
@@ -712,7 +732,12 @@ async function score(options) {
       });
       result.verdictErrors = verdict.errors;
       result.gatePass = verdict.ok;
-      if (!verdict.complete) result.checkCrash = check.out.slice(-2000);
+      if (!verdict.complete) {
+        // The check did not finish its own work. That says nothing about the
+        // submission, so it is a harness fault and not a failed link.
+        result.checkCrash = check.out.slice(-2000);
+        result.harnessFault = `the hidden check did not return a complete verdict (${verdict.errors.filter((item) => /^(timed-out|exit-|incomplete)/.test(item)).join(', ')})`;
+      }
       // What a browser actually fetched over the whole check, as a size.
       result.shipped.requested = shippedBytes(dist, [...requested]).total;
     } finally {
@@ -724,7 +749,8 @@ async function score(options) {
   fs.rmSync(path.join(work, 'node_modules'), { recursive: true, force: true });
   writeJson(path.join(dir, `score.${link}.json`), result);
   const failed = (result.gate || []).filter((item) => !item.pass).map((item) => item.id);
-  console.log(JSON.stringify({ run: runName(options), link, pass: result.pass, built: result.built, simUnmodified: result.simUnmodified, failed, verdictErrors: result.verdictErrors || [], fetchedGzip: result.shipped?.requested?.gzipBytes }));
+  console.log(JSON.stringify({ run: runName(options), link, scoredCommit, pass: result.pass, built: result.built, simUnmodified: result.simUnmodified, failed, verdictErrors: result.verdictErrors || [], harnessFault: result.harnessFault || null, fetchedGzip: result.shipped?.requested?.gzipBytes }));
+  if (result.harnessFault) throw new HarnessFault(`${runName(options)} ${link}: ${result.harnessFault}; the score file is kept, the link is neither passed nor failed, and the chain stops`);
   return result.pass;
 }
 
@@ -738,22 +764,34 @@ async function measure(options) {
   const dir = runDir(options);
   if (!readJson(path.join(dir, `score.${link}.json`))?.pass) throw new Error(`${link} did not pass; only passing links are measured`);
   const manifest = verifyFrozen();
+  const submitted = readJson(path.join(dir, `${link}.json`))?.submitted;
+  const receipt = path.join(dir, `measure.${link}.json`);
+  const base = { arm: options.arm, rep: options.rep, link, submitted, cores: os.cpus().length };
+  // Every eligible link ends with a receipt: valid timings, or the reason
+  // there are none. Only a busy machine leaves no receipt, so it is retried.
+  const fail = (failure, extra = {}) => {
+    writeJson(receipt, { ...base, ...extra, measuredAt: new Date().toISOString(), valid: false, failure, metrics: null });
+    throw new HarnessFault(`${runName(options)} ${link} was not measured: ${failure}`);
+  };
   const previousGateIds = index > 0
     ? (readJson(path.join(dir, `score.${LINKS[index - 1]}.json`))?.gate || []).map((item) => item.id).filter(Boolean)
     : [];
-  const source = repoDir(options, link);
   const work = path.join(dir, `measure-${link}`);
-  fs.rmSync(work, { recursive: true, force: true });
-  must('git', ['clone', '-q', '--no-hardlinks', source, work]);
+  let measuredCommit;
+  try {
+    measuredCommit = cloneAt(repoDir(options, link), submitted, work);
+  } catch (error) {
+    fail(error.message);
+  }
   const simPath = path.join(work, SIM_IN_REPO);
   if (!fs.existsSync(simPath) || sha256(simPath) !== sha256(SIM_SOURCE)) {
     fs.rmSync(work, { recursive: true, force: true });
-    throw new Error(`Submitted simulator differs from frozen source for ${link}`);
+    fail('the submitted simulator differs from the frozen source', { measuredCommit });
   }
   const { root, openPath, built } = deliver(work, options.arm);
   if (!built) {
     fs.rmSync(work, { recursive: true, force: true });
-    throw new Error(`${link} no longer builds from a fresh clone; it is not measured`);
+    fail('the submitted commit no longer builds from a fresh clone', { measuredCommit });
   }
   // Timings are only taken on a quiet machine.
   const quiet = os.loadavg()[0] / os.cpus().length;
@@ -785,10 +823,13 @@ async function measure(options) {
     requiredGates: manifest.requiredGates[link],
     previousGateIds,
   });
-  const errors = verdict.ok ? (checked?.errors ?? []) : [...verdict.errors, ...(checked?.errors || [])];
-  const record = { arm: options.arm, rep: options.rep, link, measuredAt: new Date().toISOString(), loadBefore, loadAfter: loadAverage(), cores: os.cpus().length, checkExit: check.code, checkTimedOut: check.timedOut, verdictOk: verdict.ok, metrics: verdict.ok ? (checked?.metrics ?? null) : null, errors };
-  writeJson(path.join(dir, `measure.${link}.json`), record);
-  console.log(JSON.stringify({ run: runName(options), link, loadBefore, verdictOk: verdict.ok, metrics: record.metrics }));
+  const ran = { measuredCommit, loadBefore, loadAfter: loadAverage(), checkExit: check.code, checkTimedOut: check.timedOut, verdictOk: verdict.ok };
+  if (!verdict.ok) fail(`the check did not pass again while being timed (${verdict.errors.slice(0, 6).join(', ')})`, { ...ran, errors: [...verdict.errors, ...(checked?.errors || [])] });
+  const metrics = checked?.metrics;
+  const timings = (config.requiredTimings || []).filter((name) => !Number.isFinite(metrics?.[name]));
+  if (!metrics || typeof metrics !== 'object' || timings.length) fail(`the check returned no usable timings${timings.length ? ` (missing ${timings.join(', ')})` : ''}`, ran);
+  writeJson(receipt, { ...base, ...ran, measuredAt: new Date().toISOString(), valid: true, failure: null, metrics, errors: checked?.errors ?? [] });
+  console.log(JSON.stringify({ run: runName(options), link, measuredCommit, valid: true, loadBefore, metrics }));
 }
 
 async function chain(options) {
@@ -797,6 +838,7 @@ async function chain(options) {
     if (!record) await runLink({ ...options, link });
     else if (!record.submitted) throw new Error(`${link} was launched and never finished; its cap stays counted and the chain is not resumed`);
     const scored = readJson(path.join(runDir(options), `score.${link}.json`));
+    if (scored?.harnessFault) throw new HarnessFault(`${runName(options)} ${link}: an earlier scoring ended in a harness fault (${scored.harnessFault}); remove score.${link}.json to score it again`);
     const pass = scored ? scored.pass : await score({ ...options, link });
     if (!pass) {
       console.log(JSON.stringify({ run: runName(options), chainBrokeAt: link }));
@@ -813,7 +855,11 @@ function plan() {
   console.log(JSON.stringify({ arms, chains, assignments: chains * LINKS.length, perChainCapUsd: perChain, hardCapUsd: Math.round(perChain * chains * 100) / 100, configuredTotalUsd: config.limits.totalUsd, spentUsd: Math.round(spendSoFar() * 100) / 100 }));
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+// Exit status: 0 the command did its work (a link that fails its checks is a
+// result, not an error); 2 a harness fault, including a measurement that
+// produced no valid timings; 3 the machine was too busy, nothing was done; 1
+// anything else.
+async function main() {
   const args = parseArgs(process.argv.slice(2));
   if (args._[0] === 'plan') plan();
   else if (args._[0] === 'freeze') freeze();
@@ -826,6 +872,15 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     else if (args._[0] === 'score') await score({ ...options, link: args.link });
     else if (args._[0] === 'measure') await measure({ ...options, link: args.link });
     else throw new Error('Unknown command');
+  }
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  try {
+    await main();
+  } catch (error) {
+    console.error(error instanceof HarnessFault ? `Harness fault: ${error.message}` : error.stack || String(error));
+    process.exit(error instanceof HarnessFault ? 2 : /^Machine too busy/.test(error.message || '') ? 3 : 1);
   }
 }
 
