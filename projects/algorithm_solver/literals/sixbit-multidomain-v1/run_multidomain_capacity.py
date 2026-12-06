@@ -207,21 +207,24 @@ Path(sys.argv[2]).write_text(json.dumps(out))
 """
 
 PB_WORKER = """
-import json, os, sys
+import json, os, sys, tempfile
 from pathlib import Path
 job = json.loads(Path(sys.argv[1]).read_text())
 os.environ["ROUNDINGSAT_BIN"] = job["roundingsat_bin"]
 os.environ["VERIPB_BIN"] = job["veripb_bin"]
 sys.path.insert(0, job["work_dir"])
-from pb_w2_peel_race import run_pb_case
-res = run_pb_case(
-    job["programs"],
-    job["budget"],
-    cap_bytes=job["cap_bytes"],
-    wall_limit_s=job["wall_limit_s"],
-    mem_bytes=job["mem_bytes"],
-    replay_limit_s=job["replay_limit_s"],
-)
+from pb_w2_peel_race import solve_and_verify_pb
+with tempfile.TemporaryDirectory(prefix="pb-work-") as td:
+    res = solve_and_verify_pb(
+        job["programs"],
+        job["budget"],
+        Path(td),
+        "pbjob",
+        cap_bytes=job["cap_bytes"],
+        wall_limit_s=job["wall_limit_s"],
+        mem_bytes=job["mem_bytes"],
+        replay_limit_s=job["replay_limit_s"],
+    )
 Path(sys.argv[2]).write_text(json.dumps(res))
 """
 
