@@ -14,7 +14,10 @@ per arm, the Stage 0 limits, one set of hidden checks for every arm.
 | [runner/run.mjs](runner/run.mjs) | Launches one link or one chain and scores it | Operator |
 
 The two change requests and the hidden checks stay outside this repository
-until every chain is scored. Their hashes are recorded here before any launch.
+until every chain is scored. `run.mjs freeze` records the SHA-256 of the brief,
+simulator, config, runner, changes and checks in `SEALED.json`. The runner
+recomputes them before every launch, score and measurement and stops if any
+differ. The freeze is refused once a run exists.
 
 ## Arms
 
@@ -49,31 +52,62 @@ checks of every earlier link. A chain is reported by where it broke.
 - **Operator:** the session that tuned V1 and R1. It wrote the runner, read
   the brief, and has not read the changes or the checks.
 
-Isolation is by instruction and separate directories, not a sandbox.
+## Isolation
+
+Every agent, and every command that runs submitted code (`npm install`, the
+builds), runs under macOS `sandbox-exec`. Inside it the sealed changes and
+checks, every other run, the starter and Gamma checkouts and the operator's
+agent transcripts cannot be read or written; the assignment's own directory
+can. The hidden check itself is trusted code and runs outside the sandbox.
+
+Tested with planted install scripts: reads of the sealed directory, a sibling
+run and this repository were all refused. Not tested: a paid agent launch
+inside the sandbox. The network stays open, because `npm install` needs it, so
+the rule against other network use is still by instruction.
 
 ## Limits
 
 One model for every assignment. A build gets 20 minutes and $2.00; a change
 gets 12 minutes and $0.90. A chain costs at most $3.80, so twelve chains cost
-at most **$45.60**. The runner adds up metered spend, counts an assignment that
-reported no cost at its full cap, and refuses to launch one that would pass the
-total. There is no reserve for reruns.
+at most **$45.60**. The runner reserves an assignment's full cap, under a lock,
+before the agent starts, and replaces it with the metered cost when the agent
+ends. An assignment that is running, was killed or reported no cost stays
+counted at its cap. A launch that would pass the total is refused, and an
+assignment that never finished is not relaunched. There is no reserve for
+reruns.
+
+## What decides a pass
+
+A link passes only when all of these hold:
+
+- the three delivery commands succeed from a fresh clone;
+- the simulator file is byte-identical to the frozen one;
+- the hidden check exits cleanly, within its time limit, with a verdict in
+  which every gate result is a pass;
+- no UI framework or state library was added to any `package.json` since the
+  pinned starter (a fixed name list in the runner; other additions are
+  reported, since the brief allows small utilities);
+- no tracked file outside the simulator and the Markdown names the test handle
+  `__sim`. This is a text match and does not catch a name built at run time.
 
 ## What the runner records beyond pass or fail
 
 - Lines each link's agent added and removed, and how many fell inside the
   starter's packages or tooling.
-- Shipped bytes by kind (HTML, JavaScript, CSS), raw and gzip.
-- Whether the agent's shell commands ran a browser check. Every prompt requires
-  one in Playwright's bundled Chromium. This is reported, not gated: the hidden
-  checks, which always run in a real browser, decide the pass.
-- Added dependencies and references to the test handle.
-- Browser timings, taken afterwards for passing links only.
+- Shipped bytes by kind (HTML, JavaScript, CSS), raw and gzip, over the whole
+  built app, and separately over the files a browser fetched during the check.
+- Every dependency added since the pinned starter, in any `package.json`.
+- Whether any of the agent's shell commands names a browser check. Every prompt
+  requires one in Playwright's bundled Chromium. This is a text match on the
+  commands: it does not show a browser ran, and it is not evidence of one.
+- Browser timings, taken afterwards for passing links only, and refused when
+  load per core is above 0.5.
 
 ## Run
 
 ```sh
 node stage1/runner/run.mjs plan
+node stage1/runner/run.mjs freeze
 node stage1/runner/run.mjs chain --arm v1 --rep 1
 node stage1/runner/run.mjs measure --arm v1 --rep 1 --link release
 ```

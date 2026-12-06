@@ -2,6 +2,7 @@
 // Stage 1 runner: three-link chains (ship, change, change again) on one app.
 //
 //   node run.mjs plan
+//   node run.mjs freeze                                 record hashes in SEALED.json
 //   node run.mjs chain   --arm v0|v1|r0|r1 --rep N      run links until one fails
 //   node run.mjs link    --arm ... --rep N --link release|change1|change2
 //   node run.mjs score   --arm ... --rep N --link ...
@@ -10,6 +11,12 @@
 // Every assignment gets the same model, time limit and dollar cap in every arm.
 // A link is assigned only when the link before it passed. The runner refuses to
 // launch an assignment whose cap would take metered spend past limits.totalUsd.
+//
+// Trust boundary. Agents and every command that runs submitted code (npm
+// install, the builds) run under sandbox-exec with no read or write access to
+// the sealed material, other runs, the starters, this repository or the
+// operator's agent transcripts. Nothing is launched, scored or measured unless
+// the frozen files match SEALED.json.
 
 import { spawn, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -28,6 +35,8 @@ const SEALED = path.join(STATE, 'sealed');
 const LINKS = config.links;
 const SIM_SOURCE = path.join(STAGE1, 'sim', config.simFile);
 const SIM_IN_REPO = path.join(config.simDir, config.simFile);
+const MANIFEST = path.join(STAGE1, 'SEALED.json');
+const CHECK = path.join(SEALED, 'checks', config.app, 'check.mjs');
 
 function parseArgs(argv) {
   const out = { _: [] };
@@ -44,6 +53,65 @@ const sha256 = (file) => createHash('sha256').update(fs.readFileSync(file)).dige
 const readJson = (file) => (fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : null);
 const writeJson = (file, value) => fs.writeFileSync(file, `${JSON.stringify(value, null, 2)}\n`);
 const loadAverage = () => os.loadavg().map((value) => Math.round(value * 10) / 10);
+
+// Files whose bytes decide the result. Build output, dependencies and the
+// check author's working files are not part of it.
+function frozenFiles() {
+  const skip = new Set(['node_modules', 'dist', 'results', '.work', '.DS_Store']);
+  const out = {};
+  const add = (label, root, relative) => {
+    const full = path.join(root, relative);
+    if (!fs.existsSync(full)) return;
+    if (fs.statSync(full).isDirectory()) {
+      for (const name of fs.readdirSync(full).sort()) if (!skip.has(name)) add(label, root, path.join(relative, name));
+    } else out[`${label}:${relative}`] = sha256(full);
+  };
+  for (const file of ['stage1.json', `briefs/${config.app}.md`, `sim/${config.simFile}`, 'runner/run.mjs']) add('repo', STAGE1, file);
+  add('sealed', SEALED, 'changes');
+  add('sealed', SEALED, path.join('checks', config.app));
+  return out;
+}
+
+function freeze() {
+  if (!fs.existsSync(CHECK)) throw new Error('The hidden checks are not in place; nothing to freeze');
+  if (fs.existsSync(path.join(STATE, 'runs'))) throw new Error('Runs exist; the freeze is not rewritten after a launch');
+  const files = frozenFiles();
+  writeJson(MANIFEST, { frozenAt: new Date().toISOString(), app: config.app, files });
+  console.log(JSON.stringify({ frozen: Object.keys(files).length, manifest: MANIFEST }));
+}
+
+function verifyFrozen() {
+  const manifest = readJson(MANIFEST);
+  if (!manifest) throw new Error('Not frozen: SEALED.json is missing; nothing is launched or scored before the freeze');
+  const now = frozenFiles();
+  const names = new Set([...Object.keys(manifest.files), ...Object.keys(now)]);
+  const changed = [...names].filter((name) => manifest.files[name] !== now[name]);
+  if (changed.length) throw new Error(`Frozen files differ from SEALED.json: ${changed.slice(0, 10).join(', ')}`);
+}
+
+// A sandbox-exec profile for anything that runs an agent or submitted code. It
+// may read and write its own directory and the usual system and tool paths. It
+// may not read or write the bench state (sealed checks, changes, other runs),
+// the Deco checkouts (starters, this repository) or agent transcripts.
+function sandboxed(ownDir) {
+  const home = os.homedir();
+  const real = fs.realpathSync(ownDir);
+  const slug = real.replace(/[^a-zA-Z0-9]/g, '-');
+  const taskRoot = `/private/tmp/claude-${os.userInfo().uid}`;
+  const denied = [fs.realpathSync(STATE), path.join(home, '.local/state/deco'), path.join(home, 'deco'), path.join(home, '.claude/projects'), path.join(home, '.claude/file-history'), path.join(home, '.codex'), taskRoot];
+  const allowed = [real, path.join(home, '.claude/projects', slug), path.join(taskRoot, slug)];
+  const ancestors = [];
+  for (let dir = path.dirname(real); dir !== path.dirname(dir); dir = path.dirname(dir)) ancestors.push(dir);
+  const q = (value) => JSON.stringify(value);
+  const profile = [
+    '(version 1)',
+    '(allow default)',
+    `(deny file-read* file-write* ${denied.map((dir) => `(subpath ${q(dir)})`).join(' ')})`,
+    `(allow file-read-metadata ${ancestors.map((dir) => `(literal ${q(dir)})`).join(' ')})`,
+    `(allow file-read* file-write* ${allowed.map((dir) => `(subpath ${q(dir)})`).join(' ')})`,
+  ].join('\n');
+  return (command, args) => ['sandbox-exec', ['-p', profile, command, ...args]];
+}
 
 function sh(command, args, options = {}) {
   const result = spawnSync(command, args, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, ...options });
@@ -70,11 +138,15 @@ function shGroup(command, args, timeoutMs) {
         // already gone
       }
     };
-    const timer = setTimeout(kill, timeoutMs);
+    let timedOut = false;
+    const timer = setTimeout(() => {
+      timedOut = true;
+      kill();
+    }, timeoutMs);
     child.on('close', (code) => {
       clearTimeout(timer);
       kill();
-      resolve({ code, out });
+      resolve({ code, out, timedOut });
     });
   });
 }
@@ -117,7 +189,8 @@ function runAgent({ cwd, prompt, minutes, budgetUsd, logFile }) {
     ];
     const startedAt = Date.now();
     const log = fs.createWriteStream(logFile);
-    const child = spawn('claude', args, { cwd, stdio: ['ignore', 'pipe', 'pipe'], detached: true });
+    const [command, wrapped] = sandboxed(cwd)('claude', args);
+    const child = spawn(command, wrapped, { cwd, stdio: ['ignore', 'pipe', 'pipe'], detached: true });
     let buffer = '';
     let result = null;
     let timedOut = false;
@@ -144,13 +217,15 @@ function runAgent({ cwd, prompt, minutes, budgetUsd, logFile }) {
       }
     });
     child.stderr.on('data', (chunk) => log.write(chunk));
+    let killTimer = null;
     const timer = setTimeout(() => {
       timedOut = true;
       killGroup('SIGTERM');
-      setTimeout(() => killGroup('SIGKILL'), 5000);
+      killTimer = setTimeout(() => killGroup('SIGKILL'), 5000);
     }, minutes * 60 * 1000);
     child.on('close', (code) => {
       clearTimeout(timer);
+      clearTimeout(killTimer);
       // Dev servers and browsers the agent left running die with its group.
       killGroup('SIGKILL');
       log.end();
@@ -173,9 +248,10 @@ function runAgent({ cwd, prompt, minutes, budgetUsd, logFile }) {
   });
 }
 
-// Whether the agent's shell commands ran a browser check. Read from the kept
-// event stream; reported, never part of the pass decision.
-function browserCheckSeen(eventsFile) {
+// Whether any of the agent's shell commands names a browser check. A text match
+// on the kept event stream: it cannot tell whether a browser ran, so it is a
+// note for the reader and never evidence or part of the pass decision.
+function browserCommandNamed(eventsFile) {
   if (!fs.existsSync(eventsFile)) return null;
   const commands = [];
   for (const line of fs.readFileSync(eventsFile, 'utf8').split('\n')) {
@@ -192,7 +268,9 @@ function browserCheckSeen(eventsFile) {
 }
 
 // Metered spend so far, plus the full cap of any assignment whose cost was not
-// reported (a killed agent may have spent up to its cap).
+// reported: one still running, or one that was killed (it may have spent up to
+// its cap). The record is written before the agent starts, so an assignment in
+// flight is already counted.
 function spendSoFar() {
   const runs = path.join(STATE, 'runs');
   if (!fs.existsSync(runs)) return 0;
@@ -222,14 +300,35 @@ async function runLink(options) {
   const isBuild = index === 0;
   const capUsd = isBuild ? config.limits.buildUsd : config.limits.changeUsd;
   if (fs.existsSync(repo)) throw new Error(`${repo} already exists; a run is never overwritten`);
-  if (!fs.existsSync(path.join(SEALED, 'checks', config.app, 'check.mjs'))) throw new Error('The hidden checks are not in place; nothing is launched before the freeze');
-  const spent = spendSoFar();
-  if (spent + capUsd > config.limits.totalUsd + 1e-9) throw new Error(`Spend cap: $${spent.toFixed(2)} used; a $${capUsd} assignment would pass $${config.limits.totalUsd}`);
+  verifyFrozen();
   const load = os.loadavg()[0] / os.cpus().length;
   if (load > config.limits.maxLoadPerCoreAtLaunch) throw new Error(`Machine too busy to launch: load per core ${load.toFixed(2)}`);
+  if (!isBuild && !readJson(path.join(dir, `score.${LINKS[index - 1]}.json`))?.pass) throw new Error(`${LINKS[index - 1]} did not pass; ${link} is not assigned`);
+  // Reserve the cap before anything is spent. The lock makes the check and the
+  // reservation one step, so chains running side by side cannot both take the
+  // last of the budget.
+  fs.mkdirSync(dir, { recursive: true });
+  const recordFile = path.join(dir, `${link}.json`);
+  const lock = path.join(STATE, 'spend.lock');
+  for (let tries = 0; ; tries += 1) {
+    try {
+      fs.mkdirSync(lock);
+      break;
+    } catch {
+      if (tries > 200) throw new Error(`Could not take ${lock}; remove it if no runner is alive`);
+      await new Promise((resolve) => setTimeout(resolve, 50));
+    }
+  }
+  try {
+    if (fs.existsSync(recordFile)) throw new Error(`${link} was already launched for ${runName(options)}`);
+    const spent = spendSoFar();
+    if (spent + capUsd > config.limits.totalUsd + 1e-9) throw new Error(`Spend cap: $${spent.toFixed(2)} used or reserved; a $${capUsd} assignment would pass $${config.limits.totalUsd}`);
+    writeJson(recordFile, { arm: options.arm, rep: options.rep, link, capUsd, state: 'launched', launchedAt: new Date().toISOString(), agent: null });
+  } finally {
+    fs.rmdirSync(lock);
+  }
 
   if (isBuild) {
-    fs.mkdirSync(dir, { recursive: true });
     must('git', ['clone', '-q', '--no-hardlinks', arm.localPath, repo]);
     must('git', ['checkout', '-q', arm.commit], { cwd: repo });
     must('git', ['remote', 'remove', 'origin'], { cwd: repo });
@@ -239,8 +338,6 @@ async function runLink(options) {
     snapshot(repo, 'Stage 1 base: brief and service simulator');
   } else {
     const previous = LINKS[index - 1];
-    const previousScore = readJson(path.join(dir, `score.${previous}.json`));
-    if (!previousScore?.pass) throw new Error(`${previous} did not pass; ${link} is not assigned`);
     // The next agent inherits the submitted source only: no dependencies, no build output.
     must('git', ['clone', '-q', '--no-hardlinks', repoDir(options, previous), repo]);
     must('git', ['remote', 'remove', 'origin'], { cwd: repo });
@@ -261,28 +358,30 @@ async function runLink(options) {
   const record = {
     arm: options.arm, rep: options.rep, link, model: config.model, starterCommit: arm.commit, capUsd, base,
     submitted: must('git', ['rev-parse', 'HEAD'], { cwd: repo }).trim(),
-    loadBefore, loadAfter: loadAverage(), agent, browserCheckSeen: browserCheckSeen(eventsFile),
+    loadBefore, loadAfter: loadAverage(), agent, browserCommandNamed: browserCommandNamed(eventsFile),
   };
-  writeJson(path.join(dir, `${link}.json`), record);
+  writeJson(recordFile, record);
   console.log(JSON.stringify(record));
 }
 
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.map': 'application/json' };
 
 function serve(root) {
+  const requested = new Set();
   return new Promise((resolve) => {
     const server = http.createServer((request, response) => {
       const urlPath = decodeURIComponent((request.url || '/').split('?')[0]);
       const file = path.join(root, urlPath === '/' ? 'index.html' : urlPath);
-      if (!file.startsWith(root) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) {
+      if (!file.startsWith(root + path.sep) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) {
         response.writeHead(404);
         response.end('not found');
         return;
       }
+      requested.add(file);
       response.writeHead(200, { 'Content-Type': MIME[path.extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-store' });
       fs.createReadStream(file).pipe(response);
     });
-    server.listen(0, '127.0.0.1', () => resolve({ server, url: `http://127.0.0.1:${server.address().port}` }));
+    server.listen(0, '127.0.0.1', () => resolve({ server, requested, url: `http://127.0.0.1:${server.address().port}` }));
   });
 }
 
@@ -296,13 +395,14 @@ function walk(dir) {
   return out;
 }
 
-// Shipped bytes by kind, raw and gzip, over everything in the built app except source maps.
-function shippedBytes(dist) {
+// Shipped bytes by kind, raw and gzip. With no file list, everything in the
+// built app except source maps; with one, only the files a browser asked for.
+function shippedBytes(dist, only) {
   const kinds = { html: /\.html$/, js: /\.(js|mjs)$/, css: /\.css$/ };
   const out = {};
   let total = 0;
   let totalGzip = 0;
-  for (const file of walk(dist).filter((item) => !item.endsWith('.map'))) {
+  for (const file of (only || walk(dist)).filter((item) => !item.endsWith('.map')).sort()) {
     const kind = Object.keys(kinds).find((key) => kinds[key].test(file)) || 'other';
     const raw = fs.readFileSync(file);
     const gzip = zlib.gzipSync(raw, { level: 9 }).length;
@@ -331,11 +431,41 @@ function authored(repo, record) {
   return sum;
 }
 
+// Package names the brief forbids adding: UI frameworks and state libraries.
+// Small utilities are allowed by the brief, so other additions are reported.
+const FORBIDDEN = /^(react|react-dom|preact|vue|svelte|solid-js|lit|lit-html|@angular\/.+|alpinejs|htmx\.org|mithril|inferno|ember-source|qwik|@builder\.io\/qwik|redux|@reduxjs\/toolkit|react-redux|zustand|jotai|recoil|valtio|mobx|mobx-.+|xstate|@xstate\/.+|effector|nanostores|@nanostores\/.+|rxjs|@preact\/signals.*|@tanstack\/.+|swr|immer|pinia|vuex|jquery)$/;
+
+// Every dependency named by any package.json in the submission that the pinned
+// starter did not already name, other than the repository's own workspaces.
+function addedDependencies(work, starterCommit) {
+  const read = (ref) => {
+    const deps = new Set();
+    const own = new Set();
+    const files = sh('git', ['ls-tree', '-r', '--name-only', ref], { cwd: work }).out.split('\n').filter((file) => /(^|\/)package\.json$/.test(file) && !file.includes('node_modules/'));
+    for (const file of files) {
+      try {
+        const manifest = JSON.parse(sh('git', ['show', `${ref}:${file}`], { cwd: work }).out);
+        if (manifest.name) own.add(manifest.name);
+        for (const key of ['dependencies', 'devDependencies', 'peerDependencies', 'optionalDependencies']) for (const name of Object.keys(manifest[key] || {})) deps.add(name);
+      } catch {
+        deps.add(`unreadable:${file}`);
+      }
+    }
+    return { deps, own };
+  };
+  const starter = read(starterCommit);
+  const now = read('HEAD');
+  return [...now.deps].filter((name) => !starter.deps.has(name) && !now.own.has(name)).sort();
+}
+
+const BUILD_STEPS = [['npm', ['install', '--no-audit', '--no-fund']], ['npm', ['run', 'build']], ['npm', ['run', 'build', '--workspace', 'example']]];
+
 async function score(options) {
   const { link } = options;
   const dir = runDir(options);
   const source = repoDir(options, link);
-  if (!readJson(path.join(dir, `${link}.json`))) throw new Error(`${link} has not been run`);
+  if (!readJson(path.join(dir, `${link}.json`))?.submitted) throw new Error(`${link} has not finished running`);
+  verifyFrozen();
   // Score a clean copy of the submitted commit, from install, as a stranger would.
   const work = path.join(dir, `score-${link}`);
   fs.rmSync(work, { recursive: true, force: true });
@@ -344,10 +474,11 @@ async function score(options) {
   const simPath = path.join(work, SIM_IN_REPO);
   result.simUnmodified = fs.existsSync(simPath) && sha256(simPath) === sha256(SIM_SOURCE);
   result.authored = authored(source, readJson(path.join(dir, `${link}.json`)));
-  const before = readJson(path.join(dir, 'score.release.json'))?.exampleDependencies;
   let ok = true;
-  for (const [command, args] of [['npm', ['install', '--no-audit', '--no-fund']], ['npm', ['run', 'build']], ['npm', ['run', 'build', '--workspace', 'example']]]) {
-    const step = sh(command, args, { cwd: work, timeout: 10 * 60 * 1000 });
+  // Submitted code runs here (install scripts, build scripts), so it is boxed in.
+  const box = sandboxed(work);
+  for (const [command, args] of BUILD_STEPS) {
+    const step = sh(...box(command, args), { cwd: work, timeout: 10 * 60 * 1000 });
     result.steps.push({ command: `${command} ${args.join(' ')}`, code: step.code, tail: step.code === 0 ? '' : step.out.slice(-1500) });
     if (step.code !== 0) {
       ok = false;
@@ -356,32 +487,44 @@ async function score(options) {
   }
   const dist = path.join(work, 'example/dist/web');
   result.built = ok && fs.existsSync(path.join(dist, 'index.html'));
-  const pkg = readJson(path.join(work, 'example/package.json')) || {};
-  result.exampleDependencies = Object.keys({ ...pkg.dependencies, ...pkg.devDependencies });
-  result.dependenciesAddedSinceRelease = before ? result.exampleDependencies.filter((name) => !before.includes(name)) : [];
-  result.simHandleReferences = sh('git', ['grep', '-n', '__sim', 'HEAD', '--', 'example/src', 'packages', `:!${SIM_IN_REPO}`], { cwd: work }).out.split('\n').filter(Boolean).length;
+  result.addedDependencies = addedDependencies(work, config.arms[options.arm].commit);
+  result.forbiddenDependencies = result.addedDependencies.filter((name) => FORBIDDEN.test(name));
+  // The brief forbids reading or calling the test handle. Every tracked file
+  // except the simulator itself and the prose that states the rule.
+  result.simHandleReferences = sh('git', ['grep', '-n', '-I', '__sim', 'HEAD', '--', '.', `:!${SIM_IN_REPO}`, ':!*.md'], { cwd: work }).out.split('\n').filter(Boolean);
   if (result.built) {
     result.shipped = shippedBytes(dist);
-    const { server, url } = await serve(dist);
+    const { server, url, requested } = await serve(fs.realpathSync(dist));
     try {
       const out = path.join(dir, `check.${link}.json`);
       fs.rmSync(out, { force: true });
       // The check for a later link reruns every earlier link's checks.
-      const check = await shGroup('node', [path.join(SEALED, 'checks', config.app, 'check.mjs'), '--url', url, '--stage', link, '--out', out], 30 * 60 * 1000);
-      const checked = readJson(out);
+      const check = await shGroup('node', [CHECK, '--url', url, '--stage', link, '--out', out], 30 * 60 * 1000);
+      let checked = null;
+      try {
+        checked = readJson(out);
+      } catch {
+        // a half-written verdict is no verdict
+      }
+      result.checkExit = check.code;
+      result.checkTimedOut = check.timedOut;
       if (checked) {
         result.gate = checked.gate;
         result.metrics = checked.metrics;
         result.checkErrors = checked.errors;
-        result.gatePass = checked.pass === true;
-      } else {
-        result.checkCrash = check.out.slice(-2000);
       }
+      // A verdict counts only from a check that ran to a clean exit and named
+      // every gate result itself.
+      const complete = check.code === 0 && !check.timedOut && checked && Array.isArray(checked.gate) && checked.gate.length > 0;
+      result.gatePass = Boolean(complete && checked.pass === true && checked.gate.every((item) => item.pass === true));
+      if (!complete) result.checkCrash = check.out.slice(-2000);
+      // What a browser actually fetched over the whole check, as a size.
+      result.shipped.requested = shippedBytes(dist, [...requested]).total;
     } finally {
       server.close();
     }
   }
-  result.pass = result.built && result.simUnmodified && result.gatePass === true;
+  result.pass = Boolean(result.built && result.simUnmodified && result.gatePass === true && result.forbiddenDependencies.length === 0 && result.simHandleReferences.length === 0);
   result.loadAtScore = loadAverage();
   fs.rmSync(path.join(work, 'node_modules'), { recursive: true, force: true });
   writeJson(path.join(dir, `score.${link}.json`), result);
@@ -396,29 +539,36 @@ async function measure(options) {
   const { link } = options;
   const dir = runDir(options);
   if (!readJson(path.join(dir, `score.${link}.json`))?.pass) throw new Error(`${link} did not pass; only passing links are measured`);
+  verifyFrozen();
   const work = path.join(dir, `score-${link}`);
-  must('npm', ['install', '--no-audit', '--no-fund'], { cwd: work });
-  must('npm', ['run', 'build'], { cwd: work });
-  must('npm', ['run', 'build', '--workspace', 'example'], { cwd: work });
+  const box = sandboxed(work);
+  for (const [command, args] of BUILD_STEPS) must(...box(command, args), { cwd: work });
+  // Timings are only taken on a quiet machine.
+  const quiet = os.loadavg()[0] / os.cpus().length;
+  if (quiet > config.limits.maxLoadPerCoreAtMeasure) throw new Error(`Machine too busy to measure: load per core ${quiet.toFixed(2)}, limit ${config.limits.maxLoadPerCoreAtMeasure}`);
   const loadBefore = loadAverage();
-  const { server, url } = await serve(path.join(work, 'example/dist/web'));
+  const { server, url } = await serve(fs.realpathSync(path.join(work, 'example/dist/web')));
   const out = path.join(dir, `measure.${link}.check.json`);
   fs.rmSync(out, { force: true });
+  let check;
   try {
-    await shGroup('node', [path.join(SEALED, 'checks', config.app, 'check.mjs'), '--url', url, '--stage', link, '--out', out], 30 * 60 * 1000);
+    check = await shGroup('node', [CHECK, '--url', url, '--stage', link, '--out', out], 30 * 60 * 1000);
   } finally {
     server.close();
   }
   fs.rmSync(path.join(work, 'node_modules'), { recursive: true, force: true });
-  const checked = readJson(out);
-  const record = { arm: options.arm, rep: options.rep, link, measuredAt: new Date().toISOString(), loadBefore, loadAfter: loadAverage(), cores: os.cpus().length, metrics: checked?.metrics ?? null, errors: checked?.errors ?? ['check produced no output'] };
+  const clean = check.code === 0 && !check.timedOut;
+  const checked = clean ? readJson(out) : null;
+  const record = { arm: options.arm, rep: options.rep, link, measuredAt: new Date().toISOString(), loadBefore, loadAfter: loadAverage(), cores: os.cpus().length, checkExit: check.code, checkTimedOut: check.timedOut, metrics: checked?.metrics ?? null, errors: checked?.errors ?? [clean ? 'check produced no output' : 'check did not exit cleanly; its timings are not used'] };
   writeJson(path.join(dir, `measure.${link}.json`), record);
   console.log(JSON.stringify({ run: runName(options), link, loadBefore, metrics: record.metrics }));
 }
 
 async function chain(options) {
   for (const link of LINKS) {
-    if (!readJson(path.join(runDir(options), `${link}.json`))) await runLink({ ...options, link });
+    const record = readJson(path.join(runDir(options), `${link}.json`));
+    if (!record) await runLink({ ...options, link });
+    else if (!record.submitted) throw new Error(`${link} was launched and never finished; its cap stays counted and the chain is not resumed`);
     const scored = readJson(path.join(runDir(options), `score.${link}.json`));
     const pass = scored ? scored.pass : await score({ ...options, link });
     if (!pass) {
@@ -438,6 +588,7 @@ function plan() {
 
 const args = parseArgs(process.argv.slice(2));
 if (args._[0] === 'plan') plan();
+else if (args._[0] === 'freeze') freeze();
 else {
   const options = { arm: args.arm, rep: Number(args.rep) };
   if (!config.arms[options.arm] || !options.rep) throw new Error('Usage: run.mjs plan | chain|link|score|measure --arm v0|v1|r0|r1 --rep N [--link release|change1|change2]');
