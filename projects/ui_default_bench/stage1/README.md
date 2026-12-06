@@ -4,7 +4,7 @@ The design is in the [study protocol](../STUDY_PROTOCOL.md#stage-1-proposal-hard
 The owner scoped this run on 2026-12-05: one challenge, three arms, three
 chains per arm, the Stage 0 limits, one set of hidden checks for every arm.
 
-**State: prepared, not frozen, not launched. Nothing has been spent.**
+**State: frozen 2026-12-06 (see [SEALED.json](SEALED.json)). The owner approved the launch under the $34.20 cap.**
 
 | Path | What it is | Who sees it |
 | --- | --- | --- |
@@ -63,6 +63,16 @@ checks of every earlier link. A chain is reported by where it broke.
 - **Operator & launch authority:** prepared by the session that tuned V1 and R1;
   freeze and launch ownership is pending explicit owner/bus-lane assignment
   before running `run.mjs freeze`. It has not read the changes or the checks.
+
+The operator has not read the changes, the check code or the reference apps.
+It has seen the names of some checks and planted defects, in the check
+author's progress log and summary report.
+
+The check author validated the checks before the freeze: both reference apps
+pass every check at every stage (44 at the first release, 58 after the first
+change, 68 after the second), three times in a row, and all 58 planted defects
+are caught. It reported four points where the brief leaves a behaviour open;
+the checks accept either reading of each, so none decides a pass.
 
 ## Isolation
 
@@ -124,6 +134,7 @@ A link passes only when all of these hold:
 ```sh
 node stage1/runner/run.mjs plan
 node stage1/runner/run.mjs freeze
+bash stage1/runner/launch.sh v1 v2 r1        # every chain, three at a time
 node stage1/runner/run.mjs chain --arm v1 --rep 1
 node stage1/runner/run.mjs measure --arm v1 --rep 1 --link release
 ```
