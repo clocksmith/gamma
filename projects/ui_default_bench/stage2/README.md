@@ -1,6 +1,6 @@
 # Stage 2: a fresh task, production builds, serial timing
 
-**State: being prepared. Not frozen, not launched, nothing spent.**
+**State: frozen 2026-12-06 (see [SEALED.json](SEALED.json)). Not launched, nothing spent. The launch waits for the owner's approval of the $34.20 cap.**
 
 Owner direction, 2026-12-06, after [Stage 1](../stage1/RESULT.md): preserve
 Stage 1, fix the overbroad `__sim` rule, reproduce the shared release bug, then
@@ -29,10 +29,30 @@ Arms, limits, chain shape, isolation, hash freeze and spend rules are those of
 R1 `ece45549`; nine chains cost at most $34.20, which the owner has not yet
 approved for this stage.
 
-## Still to do before the freeze
+## The task and its checks
 
-- Task author: brief, simulator, two change requests, notes.
-- Check author: hidden checks, two reference apps, planted defects, the list
-  of required check ids, validated against both a root-served build and the
-  harness bundle.
-- One end-to-end pass of the runner on a reference app in each delivery.
+- **Brief and simulator:** [briefs/editor.md](briefs/editor.md) and
+  [sim/editor-service.js](sim/editor-service.js). Panels are edited in place
+  while other users reorder, insert and remove them and while slow saves and
+  detail loads answer late; undo and redo cover the user's own confirmed edits
+  and moves. The first change adds duplicate and delete; the second adds a
+  split view of the same board. Both changes are sealed outside the repository.
+- **Hidden checks:** 66 at the first release, 84 after the first change, 94
+  after the second. Two differently structured reference apps pass every check
+  at every stage, also after bundling and minifying, three runs in a row. All
+  103 planted defects are caught and leave every unrelated check passing.
+- **One assertion is recorded, not gated:** that an in-progress IME composition
+  survives when the panel being typed in is itself moved. A React build may
+  have to restore focus after such a move, which cannot keep a composition, so
+  the operator kept it out of the pass decision. It is reported per link as an
+  observation. Focus, text, caret and selection in that case are gated.
+- **Open readings:** the check author listed twelve places where brief,
+  simulator, changes and notes leave a behaviour open. Each is either accepted
+  both ways or not tested. One is enforced from the brief's contract table
+  although the author's notes call the state unspecified: the panel list
+  exists and has `aria-busy="true"` until the board loads.
+- **Runner, end to end:** a reference app placed in a clone of the V2 starter
+  went through the harness bundle and the scorer with all 66 checks passing.
+  The built-app path is the one Stage 1 ran.
+- **Not measured:** whether the first release fits the 20-minute limit. It is
+  larger than Inventory desk and no agent has built it.
