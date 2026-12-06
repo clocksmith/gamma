@@ -1,0 +1,100 @@
+{
+  "schema": "sixbit-peel-qualification/v1",
+  "checks": {
+    "sa_shared_length_100x3": {
+      "passed": true,
+      "mismatches": 0
+    },
+    "exhaustive_200plus": {
+      "passed": true,
+      "tested": 220,
+      "proofs_emitted": 6,
+      "peel_proofs_emitted": 0,
+      "failures": []
+    },
+    "gap_above_rank_40": {
+      "passed": true,
+      "tested": 40,
+      "proofs_emitted": 40,
+      "peel_proofs_emitted": 2,
+      "failures": []
+    },
+    "four_string_gap": {
+      "passed": true,
+      "true_opt": 4,
+      "rank": 3,
+      "lb": 4
+    },
+    "utf8_byte_cap_vs_uncapped": {
+      "passed": true,
+      "capped_lb": 6,
+      "uncapped_lb": 5,
+      "rule_mismatch_rejected": true
+    },
+    "peel_dual_synthetic": {
+      "passed": true,
+      "lb": 9,
+      "nodes": 1,
+      "kinds": [
+        "peel_dual"
+      ]
+    },
+    "a08_budget_70_peel": {
+      "passed": true,
+      "solve_seconds": 0.260871,
+      "replay_seconds": 0.603222,
+      "nodes": 12,
+      "bytes": 11709,
+      "lb": 71
+    },
+    "corruptions_8_of_8": {
+      "passed": true,
+      "rejected": 8,
+      "total": 8,
+      "cases": [
+        {
+          "name": "bad_prime",
+          "rejected": true,
+          "error": "Invalid prime: 1000000008"
+        },
+        {
+          "name": "bad_kernel_orthogonality",
+          "rejected": true,
+          "error": "Kernel row is not orthogonal to block vector"
+        },
+        {
+          "name": "dropped_branch_child",
+          "rejected": true,
+          "error": "branch node 1 misses required child subspace(s)"
+        },
+        {
+          "name": "inflated_refutes",
+          "rejected": true,
+          "error": "Root refutes=71 != rank(67) + root_spare(3)"
+        },
+        {
+          "name": "fake_stuck_leaf_covered_pos",
+          "rejected": true,
+          "error": "stuck leaf 0 position IS covered in space"
+        },
+        {
+          "name": "peel_dual_duplicate_occ",
+          "rejected": true,
+          "error": "peel_dual 0 duplicate occurrence in packing"
+        },
+        {
+          "name": "peel_dual_bad_secondary_letters",
+          "rejected": true,
+          "error": "peel_dual 0 secondary_letters mismatch"
+        },
+        {
+          "name": "peel_dual_inflated_r_in",
+          "rejected": true,
+          "error": "peel_dual 0 r_in=5 != 4"
+        }
+      ]
+    }
+  },
+  "all_passed": true,
+  "elapsed_seconds": 2.998
+}
