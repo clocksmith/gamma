@@ -1,8 +1,10 @@
 # Starter study: protocol
 
 **Status: plan recorded 2026-12-04. Stage 0 was frozen and run on 2026-12-05;
-see [stage0/RESULT.md](stage0/RESULT.md). Everything after Stage 0
-is still a plan.** The study is about agent-written code only. No human
+see [stage0/RESULT.md](stage0/RESULT.md). Starter improvements (`V1`, `R1`) are
+recorded in [improvement/ROUND-1.md](improvement/ROUND-1.md). Stage 1 is
+scoped and prepared in [stage1/README.md](stage1/README.md) (unfrozen, $0
+spent).** The study is about agent-written code only. No human
 writes code in any arm. This is the owner's brief for the study.
 
 ## Two experiments, kept apart
@@ -169,9 +171,9 @@ not smooth frames alone.
 
 ## Stage 1 proposal: harder because requirements collide
 
-**Status: proposal, revised 2026-12-05. Not frozen, not funded, nothing
-authored.** Owner direction on 2026-12-05: the challenges need to be a lot
-more challenging and more varied.
+**Status: scoped and prepared on 2026-12-05 in [stage1/README.md](stage1/README.md);
+not frozen, nothing spent.** Owner direction on 2026-12-05: the challenges need
+to be a lot more challenging and more varied.
 
 Stage 0 stays frozen and is reported as it lands. Four first releases passing
 does not show the screen is too easy; the surprise changes by fresh agents are
@@ -211,9 +213,9 @@ Failures on these development challenges feed the improvement loop. The
 improved starters are then tested on sealed variants that do not repeat the
 same examples.
 
-Open: the owner's choice of challenges (two reviews proposed overlapping
-lists; the table above merges them), the number of replicated chains, and the
-budget. No weaker builder model is added to Stage 0.
+Scoped for the Inventory desk challenge in [stage1/README.md](stage1/README.md)
+(12 chains across `V0`, `V1`, `R0`, `R1`, `$45.60` hard ceiling, awaiting owner
+freeze and launch confirmation). No weaker builder model is added to Stage 0.
 
 ## Arms
 

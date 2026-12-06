@@ -49,8 +49,9 @@ checks of every earlier link. A chain is reported by where it broke.
   differently structured reference apps and planted defects to prove the
   checks pass and fail when they should.
 - **Builders and maintainers:** one fresh headless agent per link.
-- **Operator:** the session that tuned V1 and R1. It wrote the runner, read
-  the brief, and has not read the changes or the checks.
+- **Operator & launch authority:** prepared by the session that tuned V1 and R1;
+  freeze and launch ownership is pending explicit owner/bus-lane assignment
+  before running `run.mjs freeze`. It has not read the changes or the checks.
 
 ## Isolation
 
@@ -82,8 +83,8 @@ A link passes only when all of these hold:
 
 - the three delivery commands succeed from a fresh clone;
 - the simulator file is byte-identical to the frozen one;
-- the hidden check exits cleanly, within its time limit, with a verdict in
-  which every gate result is a pass;
+- the hidden check exits cleanly, within its time limit, with a verdict matching the frozen required gate IDs for that link (and every prior link's gate IDs, with no duplicates, unexpected IDs, or stage mismatch), where both overall `pass` and every gate `pass` are true;
+- `measure()` re-clones cleanly from the submitted link repo, verifies simulator hash and `BUILD_STEPS`, and records timings only when the verdict passes the same gate-completeness contract;
 - no UI framework or state library was added to any `package.json` since the
   pinned starter (a fixed name list in the runner; other additions are
   reported, since the brief allows small utilities);

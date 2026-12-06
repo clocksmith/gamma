@@ -72,11 +72,115 @@ function frozenFiles() {
   return out;
 }
 
+function validateRep(rep) {
+  if (!Number.isInteger(rep) || rep < 1 || rep > config.chainsPerArm) {
+    throw new Error(`Invalid rep ${rep}; expected integer 1..${config.chainsPerArm}`);
+  }
+}
+
+function validateRequiredGatesMap(map, links = LINKS) {
+  if (!map || typeof map !== 'object' || Array.isArray(map)) {
+    throw new Error('Required gates map must be an object keyed by link name');
+  }
+  let prior = [];
+  for (const link of links) {
+    const ids = map[link];
+    if (!Array.isArray(ids) || ids.length === 0) {
+      throw new Error(`Required gates for ${link} must be a non-empty array`);
+    }
+    const seen = new Set();
+    for (const id of ids) {
+      if (typeof id !== 'string' || !id.trim()) {
+        throw new Error(`Required gate id in ${link} must be a non-empty string`);
+      }
+      if (seen.has(id)) {
+        throw new Error(`Duplicate required gate id ${id} in ${link}`);
+      }
+      seen.add(id);
+    }
+    for (const prevId of prior) {
+      if (!seen.has(prevId)) {
+        throw new Error(`Required gates for ${link} omit prior-link gate ${prevId}`);
+      }
+    }
+    prior = ids;
+  }
+}
+
+function loadRequiredGates() {
+  if (config.requiredGates !== undefined) return config.requiredGates;
+  return readJson(path.join(SEALED, 'checks', config.app, 'gates.json'));
+}
+
+function evaluateVerdict(checked, { link, exitCode, timedOut, requiredGates, previousGateIds } = {}) {
+  const errors = [];
+  const hasArray = Boolean(checked && typeof checked === 'object' && Array.isArray(checked.gate) && checked.gate.length > 0);
+  const complete = exitCode === 0 && !timedOut && hasArray;
+  if (timedOut) errors.push('timed-out');
+  if (exitCode !== 0) errors.push(`exit-${exitCode}`);
+  if (!hasArray) errors.push('incomplete');
+  if (checked && typeof checked === 'object') {
+    if (checked.pass !== true) errors.push('overall-fail');
+    if (checked.stage !== undefined && checked.stage !== link) errors.push(`stage-mismatch:${checked.stage}`);
+  } else {
+    errors.push('overall-fail');
+  }
+  const seen = new Set();
+  const gateIds = [];
+  for (const item of hasArray ? checked.gate : []) {
+    const id = item && typeof item.id === 'string' ? item.id.trim() : '';
+    if (!id) {
+      errors.push('invalid-gate-id');
+      continue;
+    }
+    if (seen.has(id)) {
+      errors.push(`duplicate-gate:${id}`);
+    } else {
+      seen.add(id);
+      gateIds.push(id);
+    }
+    if (item.pass !== true) errors.push(`gate-failed:${id}`);
+  }
+  if (Array.isArray(previousGateIds) && previousGateIds.length > 0) {
+    for (const prevId of previousGateIds) {
+      if (!seen.has(prevId)) errors.push(`missing-prior-gate:${prevId}`);
+    }
+  }
+  if (Array.isArray(requiredGates)) {
+    if (requiredGates.length === 0) {
+      errors.push('empty-required-gates');
+    } else {
+      const requiredSet = new Set(requiredGates);
+      for (const reqId of requiredSet) {
+        if (!seen.has(reqId)) errors.push(`missing-required-gate:${reqId}`);
+      }
+      for (const id of seen) {
+        if (!requiredSet.has(id)) errors.push(`unexpected-gate:${id}`);
+      }
+    }
+  }
+  return { ok: errors.length === 0, complete, errors, gateIds };
+}
+
 function freeze() {
   if (!fs.existsSync(CHECK)) throw new Error('The hidden checks are not in place; nothing to freeze');
   if (fs.existsSync(path.join(STATE, 'runs'))) throw new Error('Runs exist; the freeze is not rewritten after a launch');
+  for (let i = 1; i < LINKS.length; i += 1) {
+    const link = LINKS[i];
+    const changePath = path.join(SEALED, 'changes', `${config.app}-change-${link.slice(-1)}.md`);
+    if (!fs.existsSync(changePath)) throw new Error(`Missing sealed change file for ${link}: ${changePath}`);
+  }
+  for (const [armId, arm] of Object.entries(config.arms)) {
+    if (!fs.existsSync(arm.localPath)) throw new Error(`Missing starter repo for arm ${armId}: ${arm.localPath}`);
+    must('git', ['rev-parse', '--verify', `${arm.commit}^{commit}`], { cwd: arm.localPath });
+  }
+  const requiredGates = loadRequiredGates();
+  if (!requiredGates) {
+    throw new Error(`Missing required gate contract: provide ${path.join(SEALED, 'checks', config.app, 'gates.json')} or stage1.json:requiredGates`);
+  }
+  validateRequiredGatesMap(requiredGates, LINKS);
   const files = frozenFiles();
-  writeJson(MANIFEST, { frozenAt: new Date().toISOString(), app: config.app, files });
+  writeJson(MANIFEST, { frozenAt: new Date().toISOString(), app: config.app, files, requiredGates });
   console.log(JSON.stringify({ frozen: Object.keys(files).length, manifest: MANIFEST }));
 }
 
@@ -87,6 +191,8 @@ function verifyFrozen() {
   const names = new Set([...Object.keys(manifest.files), ...Object.keys(now)]);
   const changed = [...names].filter((name) => manifest.files[name] !== now[name]);
   if (changed.length) throw new Error(`Frozen files differ from SEALED.json: ${changed.slice(0, 10).join(', ')}`);
+  validateRequiredGatesMap(manifest.requiredGates, LINKS);
+  return manifest;
 }
 
 // A sandbox-exec profile for anything that runs an agent or submitted code. It
@@ -228,9 +334,8 @@ function runAgent({ cwd, prompt, minutes, budgetUsd, logFile }) {
       clearTimeout(killTimer);
       // Dev servers and browsers the agent left running die with its group.
       killGroup('SIGKILL');
-      log.end();
       const usage = result?.usage || {};
-      resolve({
+      log.end(() => resolve({
         exitCode: code,
         timedOut,
         wallSeconds: Math.round((Date.now() - startedAt) / 100) / 10,
@@ -243,7 +348,7 @@ function runAgent({ cwd, prompt, minutes, budgetUsd, logFile }) {
           cacheRead: usage.cache_read_input_tokens ?? null,
           output: usage.output_tokens ?? null,
         },
-      });
+      }));
     });
   });
 }
@@ -294,6 +399,7 @@ async function runLink(options) {
   const { link } = options;
   const index = LINKS.indexOf(link);
   if (index < 0) throw new Error(`Unknown link ${link}`);
+  validateRep(options.rep);
   const dir = runDir(options);
   const repo = repoDir(options, link);
   const arm = config.arms[options.arm];
@@ -328,23 +434,30 @@ async function runLink(options) {
     fs.rmdirSync(lock);
   }
 
-  if (isBuild) {
-    must('git', ['clone', '-q', '--no-hardlinks', arm.localPath, repo]);
-    must('git', ['checkout', '-q', arm.commit], { cwd: repo });
-    must('git', ['remote', 'remove', 'origin'], { cwd: repo });
-    fs.copyFileSync(path.join(STAGE1, 'briefs', `${config.app}.md`), path.join(repo, 'BRIEF.md'));
-    fs.mkdirSync(path.join(repo, config.simDir), { recursive: true });
-    fs.copyFileSync(SIM_SOURCE, path.join(repo, SIM_IN_REPO));
-    snapshot(repo, 'Stage 1 base: brief and service simulator');
-  } else {
-    const previous = LINKS[index - 1];
-    // The next agent inherits the submitted source only: no dependencies, no build output.
-    must('git', ['clone', '-q', '--no-hardlinks', repoDir(options, previous), repo]);
-    must('git', ['remote', 'remove', 'origin'], { cwd: repo });
-    fs.copyFileSync(path.join(SEALED, 'changes', `${config.app}-change-${link.slice(-1)}.md`), path.join(repo, changeFile(link)));
-    snapshot(repo, `Stage 1 base: ${changeFile(link)}`);
+  let base;
+  try {
+    if (isBuild) {
+      must('git', ['clone', '-q', '--no-hardlinks', arm.localPath, repo]);
+      must('git', ['checkout', '-q', arm.commit], { cwd: repo });
+      must('git', ['remote', 'remove', 'origin'], { cwd: repo });
+      fs.copyFileSync(path.join(STAGE1, 'briefs', `${config.app}.md`), path.join(repo, 'BRIEF.md'));
+      fs.mkdirSync(path.join(repo, config.simDir), { recursive: true });
+      fs.copyFileSync(SIM_SOURCE, path.join(repo, SIM_IN_REPO));
+      snapshot(repo, 'Stage 1 base: brief and service simulator');
+    } else {
+      const previous = LINKS[index - 1];
+      // The next agent inherits the submitted source only: no dependencies, no build output.
+      must('git', ['clone', '-q', '--no-hardlinks', repoDir(options, previous), repo]);
+      must('git', ['remote', 'remove', 'origin'], { cwd: repo });
+      fs.copyFileSync(path.join(SEALED, 'changes', `${config.app}-change-${link.slice(-1)}.md`), path.join(repo, changeFile(link)));
+      snapshot(repo, `Stage 1 base: ${changeFile(link)}`);
+    }
+    base = must('git', ['rev-parse', 'HEAD'], { cwd: repo }).trim();
+  } catch (error) {
+    fs.rmSync(recordFile, { force: true });
+    fs.rmSync(repo, { recursive: true, force: true });
+    throw error;
   }
-  const base = must('git', ['rev-parse', 'HEAD'], { cwd: repo }).trim();
   const eventsFile = path.join(dir, `${link}.events.jsonl`);
   const loadBefore = loadAverage();
   const agent = await runAgent({
@@ -462,10 +575,16 @@ const BUILD_STEPS = [['npm', ['install', '--no-audit', '--no-fund']], ['npm', ['
 
 async function score(options) {
   const { link } = options;
+  const index = LINKS.indexOf(link);
+  if (index < 0) throw new Error(`Unknown link ${link}`);
+  validateRep(options.rep);
   const dir = runDir(options);
   const source = repoDir(options, link);
   if (!readJson(path.join(dir, `${link}.json`))?.submitted) throw new Error(`${link} has not finished running`);
-  verifyFrozen();
+  const manifest = verifyFrozen();
+  const previousGateIds = index > 0
+    ? (readJson(path.join(dir, `score.${LINKS[index - 1]}.json`))?.gate || []).map((item) => item.id).filter(Boolean)
+    : [];
   // Score a clean copy of the submitted commit, from install, as a stranger would.
   const work = path.join(dir, `score-${link}`);
   fs.rmSync(work, { recursive: true, force: true });
@@ -513,11 +632,17 @@ async function score(options) {
         result.metrics = checked.metrics;
         result.checkErrors = checked.errors;
       }
-      // A verdict counts only from a check that ran to a clean exit and named
-      // every gate result itself.
-      const complete = check.code === 0 && !check.timedOut && checked && Array.isArray(checked.gate) && checked.gate.length > 0;
-      result.gatePass = Boolean(complete && checked.pass === true && checked.gate.every((item) => item.pass === true));
-      if (!complete) result.checkCrash = check.out.slice(-2000);
+      // A verdict counts only from a clean exit with every required gate passing and no duplicates.
+      const verdict = evaluateVerdict(checked, {
+        link,
+        exitCode: check.code,
+        timedOut: check.timedOut,
+        requiredGates: manifest.requiredGates[link],
+        previousGateIds,
+      });
+      result.verdictErrors = verdict.errors;
+      result.gatePass = verdict.ok;
+      if (!verdict.complete) result.checkCrash = check.out.slice(-2000);
       // What a browser actually fetched over the whole check, as a size.
       result.shipped.requested = shippedBytes(dist, [...requested]).total;
     } finally {
@@ -529,7 +654,7 @@ async function score(options) {
   fs.rmSync(path.join(work, 'node_modules'), { recursive: true, force: true });
   writeJson(path.join(dir, `score.${link}.json`), result);
   const failed = (result.gate || []).filter((item) => !item.pass).map((item) => item.id);
-  console.log(JSON.stringify({ run: runName(options), link, pass: result.pass, built: result.built, simUnmodified: result.simUnmodified, failed, shippedGzip: result.shipped?.total.gzipBytes }));
+  console.log(JSON.stringify({ run: runName(options), link, pass: result.pass, built: result.built, simUnmodified: result.simUnmodified, failed, verdictErrors: result.verdictErrors || [], shippedGzip: result.shipped?.total.gzipBytes }));
   return result.pass;
 }
 
@@ -537,15 +662,32 @@ async function score(options) {
 // or other measurements are running.
 async function measure(options) {
   const { link } = options;
+  const index = LINKS.indexOf(link);
+  if (index < 0) throw new Error(`Unknown link ${link}`);
+  validateRep(options.rep);
   const dir = runDir(options);
   if (!readJson(path.join(dir, `score.${link}.json`))?.pass) throw new Error(`${link} did not pass; only passing links are measured`);
-  verifyFrozen();
-  const work = path.join(dir, `score-${link}`);
+  const manifest = verifyFrozen();
+  const previousGateIds = index > 0
+    ? (readJson(path.join(dir, `score.${LINKS[index - 1]}.json`))?.gate || []).map((item) => item.id).filter(Boolean)
+    : [];
+  const source = repoDir(options, link);
+  const work = path.join(dir, `measure-${link}`);
+  fs.rmSync(work, { recursive: true, force: true });
+  must('git', ['clone', '-q', '--no-hardlinks', source, work]);
+  const simPath = path.join(work, SIM_IN_REPO);
+  if (!fs.existsSync(simPath) || sha256(simPath) !== sha256(SIM_SOURCE)) {
+    fs.rmSync(work, { recursive: true, force: true });
+    throw new Error(`Submitted simulator differs from frozen source for ${link}`);
+  }
   const box = sandboxed(work);
   for (const [command, args] of BUILD_STEPS) must(...box(command, args), { cwd: work });
   // Timings are only taken on a quiet machine.
   const quiet = os.loadavg()[0] / os.cpus().length;
-  if (quiet > config.limits.maxLoadPerCoreAtMeasure) throw new Error(`Machine too busy to measure: load per core ${quiet.toFixed(2)}, limit ${config.limits.maxLoadPerCoreAtMeasure}`);
+  if (quiet > config.limits.maxLoadPerCoreAtMeasure) {
+    fs.rmSync(work, { recursive: true, force: true });
+    throw new Error(`Machine too busy to measure: load per core ${quiet.toFixed(2)}, limit ${config.limits.maxLoadPerCoreAtMeasure}`);
+  }
   const loadBefore = loadAverage();
   const { server, url } = await serve(fs.realpathSync(path.join(work, 'example/dist/web')));
   const out = path.join(dir, `measure.${link}.check.json`);
@@ -556,12 +698,24 @@ async function measure(options) {
   } finally {
     server.close();
   }
-  fs.rmSync(path.join(work, 'node_modules'), { recursive: true, force: true });
-  const clean = check.code === 0 && !check.timedOut;
-  const checked = clean ? readJson(out) : null;
-  const record = { arm: options.arm, rep: options.rep, link, measuredAt: new Date().toISOString(), loadBefore, loadAfter: loadAverage(), cores: os.cpus().length, checkExit: check.code, checkTimedOut: check.timedOut, metrics: checked?.metrics ?? null, errors: checked?.errors ?? [clean ? 'check produced no output' : 'check did not exit cleanly; its timings are not used'] };
+  fs.rmSync(work, { recursive: true, force: true });
+  let checked = null;
+  try {
+    if (check.code === 0 && !check.timedOut) checked = readJson(out);
+  } catch {
+    // a half-written verdict is no verdict
+  }
+  const verdict = evaluateVerdict(checked, {
+    link,
+    exitCode: check.code,
+    timedOut: check.timedOut,
+    requiredGates: manifest.requiredGates[link],
+    previousGateIds,
+  });
+  const errors = verdict.ok ? (checked?.errors ?? []) : [...verdict.errors, ...(checked?.errors || [])];
+  const record = { arm: options.arm, rep: options.rep, link, measuredAt: new Date().toISOString(), loadBefore, loadAfter: loadAverage(), cores: os.cpus().length, checkExit: check.code, checkTimedOut: check.timedOut, verdictOk: verdict.ok, metrics: verdict.ok ? (checked?.metrics ?? null) : null, errors };
   writeJson(path.join(dir, `measure.${link}.json`), record);
-  console.log(JSON.stringify({ run: runName(options), link, loadBefore, metrics: record.metrics }));
+  console.log(JSON.stringify({ run: runName(options), link, loadBefore, verdictOk: verdict.ok, metrics: record.metrics }));
 }
 
 async function chain(options) {
@@ -586,15 +740,20 @@ function plan() {
   console.log(JSON.stringify({ arms, chains, assignments: chains * LINKS.length, perChainCapUsd: perChain, hardCapUsd: Math.round(perChain * chains * 100) / 100, configuredTotalUsd: config.limits.totalUsd, spentUsd: Math.round(spendSoFar() * 100) / 100 }));
 }
 
-const args = parseArgs(process.argv.slice(2));
-if (args._[0] === 'plan') plan();
-else if (args._[0] === 'freeze') freeze();
-else {
-  const options = { arm: args.arm, rep: Number(args.rep) };
-  if (!config.arms[options.arm] || !options.rep) throw new Error('Usage: run.mjs plan | chain|link|score|measure --arm v0|v1|r0|r1 --rep N [--link release|change1|change2]');
-  if (args._[0] === 'chain') await chain(options);
-  else if (args._[0] === 'link') await runLink({ ...options, link: args.link });
-  else if (args._[0] === 'score') await score({ ...options, link: args.link });
-  else if (args._[0] === 'measure') await measure({ ...options, link: args.link });
-  else throw new Error('Unknown command');
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const args = parseArgs(process.argv.slice(2));
+  if (args._[0] === 'plan') plan();
+  else if (args._[0] === 'freeze') freeze();
+  else {
+    const options = { arm: args.arm, rep: Number(args.rep) };
+    if (!config.arms[options.arm]) throw new Error('Usage: run.mjs plan | chain|link|score|measure --arm v0|v1|r0|r1 --rep N [--link release|change1|change2]');
+    validateRep(options.rep);
+    if (args._[0] === 'chain') await chain(options);
+    else if (args._[0] === 'link') await runLink({ ...options, link: args.link });
+    else if (args._[0] === 'score') await score({ ...options, link: args.link });
+    else if (args._[0] === 'measure') await measure({ ...options, link: args.link });
+    else throw new Error('Unknown command');
+  }
 }
+
+export { evaluateVerdict, loadRequiredGates, validateRep, validateRequiredGatesMap };

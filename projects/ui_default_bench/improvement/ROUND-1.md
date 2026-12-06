@@ -1,8 +1,8 @@
 # Improvement round 1: both starters, from the Stage 0 builds
 
-**Status: development evaluation, 2026-12-05. Not a scored comparison.** The owner paused Stage 1
-on 2026-12-05 to improve the vanilla starter first. React then got the matching round, as the
-protocol requires.
+**Status: development evaluation, 2026-12-05. Not a scored comparison.** After pausing on
+2026-12-05 to improve both starters (`V1`, `R1`), Stage 1 is now prepared (unfrozen, $0 spent)
+in [stage1/README.md](../stage1/README.md).
 
 ## Evidence used
 
