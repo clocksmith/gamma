@@ -60,9 +60,9 @@ checks of every earlier link. A chain is reported by where it broke.
   differently structured reference apps and planted defects to prove the
   checks pass and fail when they should.
 - **Builders and maintainers:** one fresh headless agent per link.
-- **Operator & launch authority:** prepared by the session that tuned V1 and R1;
-  freeze and launch ownership is pending explicit owner/bus-lane assignment
-  before running `run.mjs freeze`. It has not read the changes or the checks.
+- **Operator and launch authority:** the session that tuned V1 and R1
+  (`claude-gamma-1` on the agent bus). The owner told it on 2026-12-05 to
+  freeze and launch under the $34.20 cap.
 
 The operator has not read the changes, the check code or the reference apps.
 It has seen the names of some checks and planted defects, in the check
