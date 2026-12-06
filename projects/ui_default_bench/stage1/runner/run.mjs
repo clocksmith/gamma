@@ -199,21 +199,24 @@ function verifyFrozen() {
 // may read and write its own directory and the usual system and tool paths. It
 // may not read or write the bench state (sealed checks, changes, other runs),
 // the Deco checkouts (starters, this repository) or agent transcripts.
-function sandboxed(ownDir) {
+export function sandboxed(ownDir) {
   const home = os.homedir();
   const real = fs.realpathSync(ownDir);
   const slug = real.replace(/[^a-zA-Z0-9]/g, '-');
   const taskRoot = `/private/tmp/claude-${os.userInfo().uid}`;
   const denied = [fs.realpathSync(STATE), path.join(home, '.local/state/deco'), path.join(home, 'deco'), path.join(home, '.claude/projects'), path.join(home, '.claude/file-history'), path.join(home, '.codex'), taskRoot];
   const allowed = [real, path.join(home, '.claude/projects', slug), path.join(taskRoot, slug)];
+  // Tools create their own directories with mkdir -p, which needs to see that
+  // each parent exists, so parents of every allowed directory can be opened.
+  // That exposes the names inside a parent, never the contents of a sibling.
   const ancestors = [];
-  for (let dir = path.dirname(real); dir !== path.dirname(dir); dir = path.dirname(dir)) ancestors.push(dir);
+  for (const leaf of allowed) for (let dir = path.dirname(leaf); dir !== path.dirname(dir); dir = path.dirname(dir)) if (!ancestors.includes(dir)) ancestors.push(dir);
   const q = (value) => JSON.stringify(value);
   const profile = [
     '(version 1)',
     '(allow default)',
     `(deny file-read* file-write* ${denied.map((dir) => `(subpath ${q(dir)})`).join(' ')})`,
-    `(allow file-read-metadata ${ancestors.map((dir) => `(literal ${q(dir)})`).join(' ')})`,
+    `(allow file-read* ${ancestors.map((dir) => `(literal ${q(dir)})`).join(' ')})`,
     `(allow file-read* file-write* ${allowed.map((dir) => `(subpath ${q(dir)})`).join(' ')})`,
   ].join('\n');
   return (command, args) => ['sandbox-exec', ['-p', profile, command, ...args]];
