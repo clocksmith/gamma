@@ -24,7 +24,7 @@ differ. The freeze is refused once a run exists.
 | Arm | Starter | Commit | How it is delivered |
 | --- | --- | --- | --- |
 | V1 | vanilla, TypeScript built with Vite | `08ccd57c` | three npm commands, then `example/dist/web` is served |
-| V2 | vanilla, plain JavaScript, no dependencies, no build | pending: the repaired successor of `deee9bf` | no command; the repository root is served and `/example/` is opened |
+| V2 | vanilla, plain JavaScript, no dependencies, no build | `5158422a`, the repaired successor of `deee9bf` | no command; the repository root is served and `/example/` is opened |
 | R1 | React | `ece45549` | three npm commands, then `example/dist/web` is served |
 
 V2 against V1 tests whether the plain-JavaScript starter improves on the
