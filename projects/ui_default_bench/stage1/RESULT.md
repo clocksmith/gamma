@@ -29,6 +29,24 @@ Two failures recur across starters: the release bug in both V1 and R1, the
 pending-count bug in both V1 and V2. Two of the three V2 releases failed on
 that single check.
 
+### The release failure, reproduced by hand
+
+Rebuilt from the submitted commits and driven in a browser, outside the hidden
+check:
+
+| App | Release a row the service listed at load | Release a row reserved in this session |
+| --- | --- | --- |
+| v1-1 first change (failed) | Row stays `reserved`, 50 ms and 2 s later | Row disappears |
+| r1-3 first change (failed) | Row stays `reserved`, 50 ms and 2 s later | Row disappears |
+| v1-3 first change (passed) | Row disappears | Row disappears |
+
+The change request says every reserved row has a Release button "whoever made
+the reservation". Both failing apps release only reservations the app itself
+made. So the check is right and the bug is in the apps: the maintainer
+extended the first agent's record of its own requests and left rows that come
+from the service's list unhandled. r1-1 failed the same checks and was not
+rebuilt.
+
 ## Cost of each link (every run, pass or fail)
 
 | Arm | Link | Runs | Seconds, median | Dollars, median | Lines added, median |
@@ -53,6 +71,22 @@ not clean timings.
 These are the files requested over the whole check, gzipped offline. V2 ships
 unbundled, unminified modules.
 
+Measured after the run, not part of the frozen scoring: the three V2 first
+releases bundled and minified by the harness (esbuild 0.25.10, the Stage 2
+runner's `productionBundle`) come to 11,113, 11,458 and 10,684 bytes gzip for
+the page, script and stylesheet, and each loads with no console error. That is
+V1's range. The byte gap between V1 and V2 above is the delivery, not the
+code.
+
+## Preserved
+
+The frozen files are at Gamma commit `8c26e16e9`; this stage's runner, config,
+brief and simulator are not edited again. The whole state directory (runs,
+event streams, scores, sealed changes and checks) is archived read-only at
+`~/.local/state/deco/ui-bench-stage1-archive-20261206.tgz`, SHA-256
+`c7f85a0acb1d373255d85f5b17fabae496482b09575c4da43ed0259b4c5f6cb0`. It exists
+on one machine only.
+
 ## Limits
 
 - One model, one app, one machine, three chains per arm.
@@ -60,8 +94,6 @@ unbundled, unminified modules.
 - The rule against naming the test handle `__sim` matched a test file the
   agent wrote in v2-1 and v2-3. Both had already failed a hidden check, so the
   rule decided nothing here, but as written it would fail a link for its own
-  test code. It should be narrowed to served application files before reuse.
+  test code. The Stage 2 runner applies it to application source only.
 - The V2 starter was converted and repaired the same day and no agent had
   built on it before one smoke build of the Stage 0 inbox task.
-- The cause given for the release failure is read from the check's message
-  and one app's code, not reproduced by hand.

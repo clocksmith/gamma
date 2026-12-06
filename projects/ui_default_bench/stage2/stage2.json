@@ -1,0 +1,87 @@
+{
+  "schema": "gamma.ui-default-bench.stage2/v1",
+  "model": "claude-sonnet-5-5",
+  "app": "editor",
+  "simFile": "editor-service.js",
+  "simDir": "example/src/services",
+  "arms": {
+    "v1": {
+      "line": "vanilla, TypeScript and Vite",
+      "delivery": "npm",
+      "localPath": "/Users/xyz/deco/vanilla-web-starter",
+      "commit": "08ccd57c6758ae11376310af60d3a7d1fc553dcb"
+    },
+    "v2": {
+      "line": "vanilla, plain JavaScript, no build",
+      "delivery": "static",
+      "localPath": "/Users/xyz/deco/vanilla-web-starter",
+      "commit": "5158422aac43c647991b402a0c9dcc90b3f39783"
+    },
+    "r1": {
+      "line": "react",
+      "delivery": "npm",
+      "localPath": "/Users/xyz/deco/react_starter",
+      "commit": "ece455497f9dfcba98edc8d41a1821ea2bd3acb1"
+    }
+  },
+  "deliveries": {
+    "npm": {
+      "steps": [
+        [
+          "npm",
+          "install",
+          "--no-audit",
+          "--no-fund"
+        ],
+        [
+          "npm",
+          "run",
+          "build"
+        ],
+        [
+          "npm",
+          "run",
+          "build",
+          "--workspace",
+          "example"
+        ]
+      ],
+      "serveRoot": "example/dist/web",
+      "openPath": "/",
+      "sizeWholeRoot": true,
+      "brief": [
+        "- From a fresh clone, `npm install && npm run build && npm run build --workspace example`",
+        "  must succeed and leave the built app in `example/dist/web`, with",
+        "  `index.html` at its root, servable as static files from any path."
+      ]
+    },
+    "static": {
+      "steps": [],
+      "serveRoot": ".",
+      "openPath": "/example/",
+      "sizeWholeRoot": false,
+      "brief": [
+        "- This starter has no build step and no `package.json`; do not add either.",
+        "  From a fresh clone, with no command run, the repository root is served as",
+        "  static files and the app is opened at `example/index.html`. It must work",
+        "  when the repository is served from any path."
+      ],
+      "production": "harness-bundle"
+    }
+  },
+  "chainsPerArm": 3,
+  "links": [
+    "release",
+    "change1",
+    "change2"
+  ],
+  "limits": {
+    "buildMinutes": 20,
+    "changeMinutes": 12,
+    "buildUsd": 2,
+    "changeUsd": 0.9,
+    "totalUsd": 34.2,
+    "maxLoadPerCoreAtLaunch": 1,
+    "maxLoadPerCoreAtMeasure": 0.5
+  }
+}
