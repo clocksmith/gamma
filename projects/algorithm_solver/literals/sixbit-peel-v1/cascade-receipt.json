@@ -1,0 +1,2260 @@
+{
+  "schema": "sixbit-peel-cascade/v1",
+  "host": {
+    "node": "suby",
+    "machine": "x86_64",
+    "release": "6.8.0-90-generic",
+    "python": "3.12.3"
+  },
+  "pinned_sha256": {
+    "peel_solver.py": "084e12c45154cf689b735f292bed29a8238cc2ec5fdc52f577068b0570b1b33c",
+    "verify_peel.py": "6ffb5f6990a9389485dfd1dc0066844f1102018bfeee29b7b51773968801eceb",
+    "hybrid.py": "e2a843700e9df6ff2c373921e2e4e02fc09ce879da30329a2f1dbbdfe05a74b4",
+    "verify_independent.py": "dabbce2d978eeffd8e1ae13cf0c331f5dc6ef14c054e0e9688e88508a2a942c0"
+  },
+  "limits": {
+    "total_solve_wall_s": 60.0,
+    "pass1_timeout_s": 2.0,
+    "replay_s": 30.0,
+    "mem_bytes": 4294967296,
+    "cores": 1
+  },
+  "summary": {
+    "questions": 43,
+    "contradictions": [],
+    "d07_54_regression_pass": true,
+    "d07_55_regression_pass": true,
+    "old_alone": {
+      "verified_no": 19,
+      "verified_yes": 4,
+      "total_solve_wall_s": 379.113,
+      "no_solve_wall_sum_s": 180.416,
+      "median_no_solve_s": 7.177911,
+      "p90_no_solve_s": 18.219999,
+      "max_rss_bytes": 833597440
+    },
+    "peel_cascade": {
+      "verified_no": 19,
+      "verified_yes": 4,
+      "peel_hit_count": 15,
+      "fallback_count": 28,
+      "total_solve_wall_s": 279.629,
+      "no_solve_wall_sum_s": 76.026,
+      "median_no_solve_s": 0.338499,
+      "p90_no_solve_s": 19.383209,
+      "max_rss_bytes": 800116736
+    },
+    "matched_both_no": 19,
+    "median_paired_no_speedup": 20.802618,
+    "median_paired_all_speedup": 1.033702,
+    "losses_vs_old_no": [],
+    "wins_over_old_no": []
+  },
+  "questions": {
+    "D01:77": {
+      "experiment": "cascade_vs_old",
+      "corpus_id": "D01",
+      "source": "httpx",
+      "language": "python",
+      "rank": 77,
+      "nullity": 2,
+      "budget": 77,
+      "old_alone": {
+        "status": "SAT",
+        "solve_wall_seconds": 4.33877,
+        "peak_rss_bytes": 86052864,
+        "proof_bytes": 0,
+        "nodes": 0,
+        "leaf_kinds": [],
+        "replay_ok": true,
+        "replay_seconds": 0.195025,
+        "replay_note": "dict_len=77"
+      },
+      "peel_cascade": {
+        "cascade_path": "fallback_after_no_cert",
+        "status": "SAT",
+        "replay_ok": true,
+        "replay_seconds": 0.123465,
+        "replay_note": "dict_len=77",
+        "total_solve_wall_seconds": 5.164043,
+        "pass1_peel": {
+          "status": "NO_CERT",
+          "solve_wall_seconds": 0.468804,
+          "peak_rss_bytes": 78237696,
+          "proof_bytes": 0,
+          "nodes": 0,
+          "leaf_kinds": [],
+          "replay_ok": null,
+          "replay_seconds": null,
+          "replay_note": "level 0: undecided"
+        },
+        "pass2_old": {
+          "status": "SAT",
+          "solve_wall_seconds": 4.695239,
+          "peak_rss_bytes": 85516288,
+          "proof_bytes": 0,
+          "nodes": 0,
+          "leaf_kinds": [],
+          "replay_ok": true,
+          "replay_seconds": 0.123465,
+          "replay_note": "dict_len=77"
+        },
+        "peak_rss_bytes": 85516288,
+        "proof_bytes": 0,
+        "nodes": 0
+      }
+    },
+    "D01:78": {
+      "experiment": "cascade_vs_old",
+      "corpus_id": "D01",
+      "source": "httpx",
+      "language": "python",
+      "rank": 77,
+      "nullity": 2,
+      "budget": 78,
+      "old_alone": {
+        "status": "NO_CERT",
+        "solve_wall_seconds": 3.858686,
+        "peak_rss_bytes": 79683584,
+        "proof_bytes": 0,
+        "nodes": 0,
+        "leaf_kinds": [],
+        "replay_ok": null,
+        "replay_seconds": null,
+        "replay_note": "level 1: undecided"
+      },
+      "peel_cascade": {
+        "cascade_path": "fallback_after_no_cert",
+        "status": "NO_CERT",
+        "replay_ok": null,
+        "replay_seconds": null,
+        "replay_note": "level 1: undecided",
+        "total_solve_wall_seconds": 3.687717,
+        "pass1_peel": {
+          "status": "NO_CERT",
+          "solve_wall_seconds": 0.214583,
+          "peak_rss_bytes": 76058624,
+          "proof_bytes": 0,
+          "nodes": 0,
+          "leaf_kinds": [],
+          "replay_ok": null,
+          "replay_seconds": null,
+          "replay_note": "level 1: undecided"
+        },
+        "pass2_old": {
+          "status": "NO_CERT",
+          "solve_wall_seconds": 3.473134,
+          "peak_rss_bytes": 79974400,
+          "proof_bytes": 0,
+          "nodes": 0,
+          "leaf_kinds": [],
+          "replay_ok": null,
+          "replay_seconds": null,
+          "replay_note": "level 1: undecided"
+        },
+        "peak_rss_bytes": 79974400,
+        "proof_bytes": 0,
+        "nodes": 0
+      }
+    },
+    "D02:51": {
+      "experiment": "cascade_vs_old",
+      "corpus_id": "D02",
+      "source": "fastapi",
+      "language": "python",
+      "rank": 51,
+      "nullity": 6,
+      "budget": 51,
+      "old_alone": {
+        "status": "UNSAT",
+        "solve_wall_seconds": 4.967398,
+        "peak_rss_bytes": 192073728,
+        "proof_bytes": 1574,
+        "nodes": 1,
+        "leaf_kinds": [
+          "stuck"
+        ],
+        "replay_ok": true,
+        "replay_seconds": 0.141034,
+        "replay_note": "lb=52"
+      },
+      "peel_cascade": {
+        "cascade_path": "peel_hit",
+        "status": "UNSAT",
+        "replay_ok": true,
+        "replay_seconds": 0.079198,
+        "replay_note": "lb=52",
+        "total_solve_wall_seconds": 0.182494,
+        "pass1_peel": {
+          "status": "UNSAT",
+          "solve_wall_seconds": 0.182494,
+          "peak_rss_bytes": 75395072,
+          "proof_bytes": 1431,
+          "nodes": 1,
+          "leaf_kinds": [
+            "stuck"
+          ],
+          "replay_ok": true,
+          "replay_seconds": 0.079198,
+          "replay_note": "lb=52"
+        },
+        "pass2_old": null,
+        "peak_rss_bytes": 75395072,
+        "proof_bytes": 1431,
+        "nodes": 1
+      }
+    },
+    "D02:52": {
+      "experiment": "cascade_vs_old",
+      "corpus_id": "D02",
+      "source": "fastapi",
+      "language": "python",
+      "rank": 51,
+      "nullity": 6,
+      "budget": 52,
+      "old_alone": {
+        "status": "UNSAT",
+        "solve_wall_seconds": 5.276825,
+        "peak_rss_bytes": 192622592,
+        "proof_bytes": 1532,
+        "nodes": 2,
+        "leaf_kinds": [
+          "stuck"
+        ],
+        "replay_ok": true,
+        "replay_seconds": 0.145638,
+        "replay_note": "lb=53"
+      },
+      "peel_cascade": {
+        "cascade_path": "peel_hit",
+        "status": "UNSAT",
+        "replay_ok": true,
+        "replay_seconds": 0.080804,
+        "replay_note": "lb=53",
+        "total_solve_wall_seconds": 0.201265,
+        "pass1_peel": {
+          "status": "UNSAT",
+          "solve_wall_seconds": 0.201265,
+          "peak_rss_bytes": 75526144,
+          "proof_bytes": 1537,
+          "nodes": 2,
+          "leaf_kinds": [
+            "stuck"
+          ],
+          "replay_ok": true,
+          "replay_seconds": 0.080804,
+          "replay_note": "lb=53"
+        },
+        "pass2_old": null,
+        "peak_rss_bytes": 75526144,
+        "proof_bytes": 1537,
+        "nodes": 2
+      }
+    },
+    "D02:53": {
+      "experiment": "cascade_vs_old",
+      "corpus_id": "D02",
+      "source": "fastapi",
+      "language": "python",
+      "rank": 51,
+      "nullity": 6,
+      "budget": 53,
+      "old_alone": {
+        "status": "NO_CERT",
+        "solve_wall_seconds": 9.131494,
+        "peak_rss_bytes": 206929920,
+        "proof_bytes": 0,
+        "nodes": 0,
+        "leaf_kinds": [],
+        "replay_ok": null,
+        "replay_seconds": null,
+        "replay_note": "level 2: undecided"
+      },
+      "peel_cascade": {
+        "cascade_path": "fallback_after_timeout",
+        "status": "NO_CERT",
+        "replay_ok": null,
+        "replay_seconds": null,
+        "replay_note": "level 2: undecided",
+        "total_solve_wall_seconds": 11.120548,
+        "pass1_peel": {
+          "status": "TIMEOUT",
+          "solve_wall_seconds": 2.007804,
+          "peak_rss_bytes": 0,
+          "proof_bytes": 0,
+          "nodes": 0,
+          "leaf_kinds": [],
+          "replay_ok": null,
+          "replay_seconds": null,
+          "replay_note": "hard timeout 2.0s"
+        },
+        "pass2_old": {
+          "status": "NO_CERT",
+          "solve_wall_seconds": 9.112744,
+          "peak_rss_bytes": 206901248,
+          "proof_bytes": 0,
+          "nodes": 0,
+          "leaf_kinds": [],
+          "replay_ok": null,
+          "replay_seconds": null,
+          "replay_note": "level 2: undecided"
+        },
+        "peak_rss_bytes": 206901248,
+        "proof_bytes": 0,
+        "nodes": 0
+      }
+    },
+    "D03:62": {
+      "experiment": "cascade_vs_old",
+      "corpus_id": "D03",
+      "source": "zod",
+      "language": "typescript",
+      "rank": 62,
+      "nullity": 7,
+      "budget": 62,
+      "old_alone": {
+        "status": "UNSAT",
+        "solve_wall_seconds": 14.098539,
+        "peak_rss_bytes": 833536000,
+        "proof_bytes": 4662,
+        "nodes": 1,
+        "leaf_kinds": [
+          "stuck"
+        ],
+        "replay_ok": true,
+        "replay_seconds": 0.875838,
+        "replay_note": "lb=63"
+      },
+      "peel_cascade": {
+        "cascade_path": "peel_hit",
+        "status": "UNSAT",
+        "replay_ok": true,
+        "replay_seconds": 0.305849,
+        "replay_note": "lb=63",
+        "total_solve_wall_seconds": 0.295198,
+        "pass1_peel": {
+          "status": "UNSAT",
+          "solve_wall_seconds": 0.295198,
+          "peak_rss_bytes": 73560064,
+          "proof_bytes": 4667,
+          "nodes": 1,
+          "leaf_kinds": [
+            "stuck"
+          ],
+          "replay_ok": true,
+          "replay_seconds": 0.305849,
+          "replay_note": "lb=63"
+        },
+        "pass2_old": null,
+        "peak_rss_bytes": 73560064,
+        "proof_bytes": 4667,
+        "nodes": 1
+      }
+    },
+    "D03:63": {
+      "experiment": "cascade_vs_old",
+      "corpus_id": "D03",
+      "source": "zod",
+      "language": "typescript",
+      "rank": 62,
+      "nullity": 7,
+      "budget": 63,
+      "old_alone": {
+        "status": "UNSAT",
+        "solve_wall_seconds": 14.224001,
+        "peak_rss_bytes": 833597440,
+        "proof_bytes": 7900,
+        "nodes": 2,
+        "leaf_kinds": [
+          "stuck"
+        ],
+        "replay_ok": true,
+        "replay_seconds": 1.124278,
+        "replay_note": "lb=64"
+      },
+      "peel_cascade": {
+        "cascade_path": "peel_hit",
+        "status": "UNSAT",
+        "replay_ok": true,
+        "replay_seconds": 0.636389,
+        "replay_note": "lb=64",
+        "total_solve_wall_seconds": 0.402974,
+        "pass1_peel": {
+          "status": "UNSAT",
+          "solve_wall_seconds": 0.402974,
+          "peak_rss_bytes": 73822208,
+          "proof_bytes": 7905,
+          "nodes": 2,
+          "leaf_kinds": [
+            "stuck"
+          ],
+          "replay_ok": true,
+          "replay_seconds": 0.636389,
+          "replay_note": "lb=64"
+        },
+        "pass2_old": null,
+        "peak_rss_bytes": 73822208,
+        "proof_bytes": 7905,
+        "nodes": 2
+      }
+    },
+    "D03:64": {
+      "experiment": "cascade_vs_old",
+      "corpus_id": "D03",
+      "source": "zod",
+      "language": "typescript",
+      "rank": 62,
+      "nullity": 7,
+      "budget": 64,
+      "old_alone": {
+        "status": "UNSAT",
+        "solve_wall_seconds": 14.302134,
+        "peak_rss_bytes": 832843776,
+        "proof_bytes": 11155,
+        "nodes": 3,
+        "leaf_kinds": [
+          "stuck"
+        ],
+        "replay_ok": true,
+        "replay_seconds": 0.782287,
+        "replay_note": "lb=65"
+      },
+      "peel_cascade": {
+        "cascade_path": "peel_hit",
+        "status": "UNSAT",
+        "replay_ok": true,
+        "replay_seconds": 0.757852,
+        "replay_note": "lb=65",
+        "total_solve_wall_seconds": 0.360854,
+        "pass1_peel": {
+          "status": "UNSAT",
+          "solve_wall_seconds": 0.360854,
+          "peak_rss_bytes": 73830400,
+          "proof_bytes": 11160,
+          "nodes": 3,
+          "leaf_kinds": [
+            "stuck"
+          ],
+          "replay_ok": true,
+          "replay_seconds": 0.757852,
+          "replay_note": "lb=65"
+        },
+        "pass2_old": null,
+        "peak_rss_bytes": 73830400,
+        "proof_bytes": 11160,
+        "nodes": 3
+      }
+    },
+    "D04:62": {
+      "experiment": "cascade_vs_old",
+      "corpus_id": "D04",
+      "source": "preact",
+      "language": "typescript",
+      "rank": 62,
+      "nullity": 4,
+      "budget": 62,
+      "old_alone": {
+        "status": "NO_CERT",
+        "solve_wall_seconds": 3.685564,
+        "peak_rss_bytes": 61112320,
+        "proof_bytes": 0,
+        "nodes": 0,
+        "leaf_kinds": [],
+        "replay_ok": null,
+        "replay_seconds": null,
+        "replay_note": "level 0: undecided"
+      },
+      "peel_cascade": {
+        "cascade_path": "fallback_after_no_cert",
+        "status": "NO_CERT",
+        "replay_ok": null,
+        "replay_seconds": null,
+        "replay_note": "level 0: undecided",
+        "total_solve_wall_seconds": 3.733943,
+        "pass1_peel": {
+          "status": "NO_CERT",
+          "solve_wall_seconds": 0.117638,
+          "peak_rss_bytes": 75776000,
+          "proof_bytes": 0,
+          "nodes": 0,
+          "leaf_kinds": [],
+          "replay_ok": null,
+          "replay_seconds": null,
+          "replay_note": "level 0: undecided"
+        },
+        "pass2_old": {
+          "status": "NO_CERT",
+          "solve_wall_seconds": 3.616305,
+          "peak_rss_bytes": 60850176,
+          "proof_bytes": 0,
+          "nodes": 0,
+          "leaf_kinds": [],
+          "replay_ok": null,
+          "replay_seconds": null,
+          "replay_note": "level 0: undecided"
+        },
+        "peak_rss_bytes": 75776000,
+        "proof_bytes": 0,
+        "nodes": 0
+      }
+    },
+    "D04:63": {
+      "experiment": "cascade_vs_old",
+      "corpus_id": "D04",
+      "source": "preact",
+      "language": "typescript",
+      "rank": 62,
+      "nullity": 4,
+      "budget": 63,
+      "old_alone": {
+        "status": "NO_CERT",
+        "solve_wall_seconds": 1.558598,
+        "peak_rss_bytes": 56528896,
+        "proof_bytes": 0,
+        "nodes": 0,
+        "leaf_kinds": [],
+        "replay_ok": null,
+        "replay_seconds": null,
+        "replay_note": "level 1: undecided"
+      },
+      "peel_cascade": {
+        "cascade_path": "fallback_after_no_cert",
+        "status": "NO_CERT",
+        "replay_ok": null,
+        "replay_seconds": null,
+        "replay_note": "level 1: undecided",
+        "total_solve_wall_seconds": 1.666908,
+        "pass1_peel": {
+          "status": "NO_CERT",
+          "solve_wall_seconds": 0.105019,
+          "peak_rss_bytes": 73154560,
+          "proof_bytes": 0,
+          "nodes": 0,
+          "leaf_kinds": [],
+          "replay_ok": null,
+          "replay_seconds": null,
+          "replay_note": "level 1: undecided"
+        },
+        "pass2_old": {
+          "status": "NO_CERT",
+          "solve_wall_seconds": 1.561889,
+          "peak_rss_bytes": 56655872,
+          "proof_bytes": 0,
+          "nodes": 0,
+          "leaf_kinds": [],
+          "replay_ok": null,
+          "replay_seconds": null,
+          "replay_note": "level 1: undecided"
+        },
+        "peak_rss_bytes": 73154560,
+        "proof_bytes": 0,
+        "nodes": 0
+      }
+    },
+    "D04:64": {
+      "experiment": "cascade_vs_old",
+      "corpus_id": "D04",
+      "source": "preact",
+      "language": "typescript",
+      "rank": 62,
+      "nullity": 4,
+      "budget": 64,
+      "old_alone": {
+        "status": "NO_CERT",
+        "solve_wall_seconds": 1.647767,
+        "peak_rss_bytes": 56659968,
+        "proof_bytes": 0,
+        "nodes": 0,
+        "leaf_kinds": [],
+        "replay_ok": null,
+        "replay_seconds": null,
+        "replay_note": "level 2: undecided"
+      },
+      "peel_cascade": {
+        "cascade_path": "fallback_after_no_cert",
+        "status": "NO_CERT",
+        "replay_ok": null,
+        "replay_seconds": null,
+        "replay_note": "level 2: undecided",
+        "total_solve_wall_seconds": 1.805108,
+        "pass1_peel": {
+          "status": "NO_CERT",
+          "solve_wall_seconds": 0.117236,
+          "peak_rss_bytes": 73019392,
+          "proof_bytes": 0,
+          "nodes": 0,
+          "leaf_kinds": [],
+          "replay_ok": null,
+          "replay_seconds": null,
+          "replay_note": "level 2: undecided"
+        },
+        "pass2_old": {
+          "status": "NO_CERT",
+          "solve_wall_seconds": 1.687872,
+          "peak_rss_bytes": 56651776,
+          "proof_bytes": 0,
+          "nodes": 0,
+          "leaf_kinds": [],
+          "replay_ok": null,
+          "replay_seconds": null,
+          "replay_note": "level 2: undecided"
+        },
+        "peak_rss_bytes": 73019392,
+        "proof_bytes": 0,
+        "nodes": 0
+      }
+    },
+    "D05:81": {
+      "experiment": "cascade_vs_old",
+      "corpus_id": "D05",
+      "source": "cobra",
+      "language": "go",
+      "rank": 81,
+      "nullity": 2,
+      "budget": 81,
+      "old_alone": {
+        "status": "UNSAT",
+        "solve_wall_seconds": 6.581241,
+        "peak_rss_bytes": 204464128,
+        "proof_bytes": 1554,
+        "nodes": 1,
+        "leaf_kinds": [
+          "stuck"
+        ],
+        "replay_ok": true,
+        "replay_seconds": 0.44994,
+        "replay_note": "lb=82"
+      },
+      "peel_cascade": {
+        "cascade_path": "peel_hit",
+        "status": "UNSAT",
+        "replay_ok": true,
+        "replay_seconds": 0.370778,
+        "replay_note": "lb=82",
+        "total_solve_wall_seconds": 0.316366,
+        "pass1_peel": {
+          "status": "UNSAT",
+          "solve_wall_seconds": 0.316366,
+          "peak_rss_bytes": 73945088,
+          "proof_bytes": 1559,
+          "nodes": 1,
+          "leaf_kinds": [
+            "stuck"
+          ],
+          "replay_ok": true,
+          "replay_seconds": 0.370778,
+          "replay_note": "lb=82"
+        },
+        "pass2_old": null,
+        "peak_rss_bytes": 73945088,
+        "proof_bytes": 1559,
+        "nodes": 1
+      }
+    },
+    "D05:82": {
+      "experiment": "cascade_vs_old",
+      "corpus_id": "D05",
+      "source": "cobra",
+      "language": "go",
+      "rank": 81,
+      "nullity": 2,
+      "budget": 82,
+      "old_alone": {
+        "status": "SAT",
+        "solve_wall_seconds": 7.183991,
+        "peak_rss_bytes": 231669760,
+        "proof_bytes": 0,
+        "nodes": 0,
+        "leaf_kinds": [],
+        "replay_ok": true,
+        "replay_seconds": 0.296997,
+        "replay_note": "dict_len=82"
+      },
+      "peel_cascade": {
+        "cascade_path": "fallback_after_no_cert",
+        "status": "SAT",
+        "replay_ok": true,
+        "replay_seconds": 0.290563,
+        "replay_note": "dict_len=82",
+        "total_solve_wall_seconds": 7.506086,
+        "pass1_peel": {
+          "status": "NO_CERT",
+          "solve_wall_seconds": 0.363082,
+          "peak_rss_bytes": 78544896,
+          "proof_bytes": 0,
+          "nodes": 0,
+          "leaf_kinds": [],
+          "replay_ok": null,
+          "replay_seconds": null,
+          "replay_note": "level 1: undecided"
+        },
+        "pass2_old": {
+          "status": "SAT",
+          "solve_wall_seconds": 7.143004,
+          "peak_rss_bytes": 231755776,
+          "proof_bytes": 0,
+          "nodes": 0,
+          "leaf_kinds": [],
+          "replay_ok": true,
+          "replay_seconds": 0.290563,
+          "replay_note": "dict_len=82"
+        },
+        "peak_rss_bytes": 231755776,
+        "proof_bytes": 0,
+        "nodes": 0
+      }
+    },
+    "D06:77": {
+      "experiment": "cascade_vs_old",
+      "corpus_id": "D06",
+      "source": "chi",
+      "language": "go",
+      "rank": 77,
+      "nullity": 2,
+      "budget": 77,
+      "old_alone": {
+        "status": "SAT",
+        "solve_wall_seconds": 3.674462,
+        "peak_rss_bytes": 84774912,
+        "proof_bytes": 0,
+        "nodes": 0,
+        "leaf_kinds": [],
+        "replay_ok": true,
+        "replay_seconds": 0.117003,
+        "replay_note": "dict_len=77"
+      },
+      "peel_cascade": {
+        "cascade_path": "fallback_after_no_cert",
+        "status": "SAT",
+        "replay_ok": true,
+        "replay_seconds": 0.125706,
+        "replay_note": "dict_len=77",
+        "total_solve_wall_seconds": 4.077312,
+        "pass1_peel": {
+          "status": "NO_CERT",
+          "solve_wall_seconds": 0.279557,
+          "peak_rss_bytes": 76439552,
+          "proof_bytes": 0,
+          "nodes": 0,
+          "leaf_kinds": [],
+          "replay_ok": null,
+          "replay_seconds": null,
+          "replay_note": "level 0: undecided"
+        },
+        "pass2_old": {
+          "status": "SAT",
+          "solve_wall_seconds": 3.797755,
+          "peak_rss_bytes": 84774912,
+          "proof_bytes": 0,
+          "nodes": 0,
+          "leaf_kinds": [],
+          "replay_ok": true,
+          "replay_seconds": 0.125706,
+          "replay_note": "dict_len=77"
+        },
+        "peak_rss_bytes": 84774912,
+        "proof_bytes": 0,
+        "nodes": 0
+      }
+    },
+    "D06:78": {
+      "experiment": "cascade_vs_old",
+      "corpus_id": "D06",
+      "source": "chi",
+      "language": "go",
+      "rank": 77,
+      "nullity": 2,
+      "budget": 78,
+      "old_alone": {
+        "status": "NO_CERT",
+        "solve_wall_seconds": 3.483207,
+        "peak_rss_bytes": 76779520,
+        "proof_bytes": 0,
+        "nodes": 0,
+        "leaf_kinds": [],
+        "replay_ok": null,
+        "replay_seconds": null,
+        "replay_note": "level 1: undecided"
+      },
+      "peel_cascade": {
+        "cascade_path": "fallback_after_no_cert",
+        "status": "NO_CERT",
+        "replay_ok": null,
+        "replay_seconds": null,
+        "replay_note": "level 1: undecided",
+        "total_solve_wall_seconds": 3.972787,
+        "pass1_peel": {
+          "status": "NO_CERT",
+          "solve_wall_seconds": 0.234451,
+          "peak_rss_bytes": 74080256,
+          "proof_bytes": 0,
+          "nodes": 0,
+          "leaf_kinds": [],
+          "replay_ok": null,
+          "replay_seconds": null,
+          "replay_note": "level 1: undecided"
+        },
+        "pass2_old": {
+          "status": "NO_CERT",
+          "solve_wall_seconds": 3.738336,
+          "peak_rss_bytes": 76648448,
+          "proof_bytes": 0,
+          "nodes": 0,
+          "leaf_kinds": [],
+          "replay_ok": null,
+          "replay_seconds": null,
+          "replay_note": "level 1: undecided"
+        },
+        "peak_rss_bytes": 76648448,
+        "proof_bytes": 0,
+        "nodes": 0
+      }
+    },
+    "D07:53": {
+      "experiment": "cascade_vs_old",
+      "corpus_id": "D07",
+      "source": "serde",
+      "language": "rust",
+      "rank": 53,
+      "nullity": 10,
+      "budget": 53,
+      "old_alone": {
+        "status": "UNSAT",
+        "solve_wall_seconds": 18.219999,
+        "peak_rss_bytes": 787644416,
+        "proof_bytes": 3025,
+        "nodes": 1,
+        "leaf_kinds": [
+          "stuck"
+        ],
+        "replay_ok": true,
+        "replay_seconds": 0.420453,
+        "replay_note": "lb=54"
+      },
+      "peel_cascade": {
+        "cascade_path": "fallback_after_timeout",
+        "status": "UNSAT",
+        "replay_ok": true,
+        "replay_seconds": 0.434886,
+        "replay_note": "lb=54",
+        "total_solve_wall_seconds": 20.807868,
+        "pass1_peel": {
+          "status": "TIMEOUT",
+          "solve_wall_seconds": 2.018629,
+          "peak_rss_bytes": 0,
+          "proof_bytes": 0,
+          "nodes": 0,
+          "leaf_kinds": [],
+          "replay_ok": null,
+          "replay_seconds": null,
+          "replay_note": "hard timeout 2.0s"
+        },
+        "pass2_old": {
+          "status": "UNSAT",
+          "solve_wall_seconds": 18.789239,
+          "peak_rss_bytes": 787881984,
+          "proof_bytes": 3025,
+          "nodes": 1,
+          "leaf_kinds": [
+            "stuck"
+          ],
+          "replay_ok": true,
+          "replay_seconds": 0.434886,
+          "replay_note": "lb=54"
+        },
+        "peak_rss_bytes": 787881984,
+        "proof_bytes": 3025,
+        "nodes": 1
+      }
+    },
+    "D07:54": {
+      "experiment": "cascade_vs_old",
+      "corpus_id": "D07",
+      "source": "serde",
+      "language": "rust",
+      "rank": 53,
+      "nullity": 10,
+      "budget": 54,
+      "old_alone": {
+        "status": "UNSAT",
+        "solve_wall_seconds": 18.949839,
+        "peak_rss_bytes": 800116736,
+        "proof_bytes": 3723,
+        "nodes": 5,
+        "leaf_kinds": [
+          "stuck"
+        ],
+        "replay_ok": true,
+        "replay_seconds": 0.440289,
+        "replay_note": "lb=55"
+      },
+      "peel_cascade": {
+        "cascade_path": "fallback_after_timeout",
+        "status": "UNSAT",
+        "replay_ok": true,
+        "replay_seconds": 0.437007,
+        "replay_note": "lb=55",
+        "total_solve_wall_seconds": 19.383209,
+        "pass1_peel": {
+          "status": "TIMEOUT",
+          "solve_wall_seconds": 2.014119,
+          "peak_rss_bytes": 0,
+          "proof_bytes": 0,
+          "nodes": 0,
+          "leaf_kinds": [],
+          "replay_ok": null,
+          "replay_seconds": null,
+          "replay_note": "hard timeout 2.0s"
+        },
+        "pass2_old": {
+          "status": "UNSAT",
+          "solve_wall_seconds": 17.36909,
+          "peak_rss_bytes": 799969280,
+          "proof_bytes": 3723,
+          "nodes": 5,
+          "leaf_kinds": [
+            "stuck"
+          ],
+          "replay_ok": true,
+          "replay_seconds": 0.437007,
+          "replay_note": "lb=55"
+        },
+        "peak_rss_bytes": 799969280,
+        "proof_bytes": 3723,
+        "nodes": 5
+      }
+    },
+    "D07:55": {
+      "experiment": "cascade_vs_old",
+      "corpus_id": "D07",
+      "source": "serde",
+      "language": "rust",
+      "rank": 53,
+      "nullity": 10,
+      "budget": 55,
+      "old_alone": {
+        "status": "UNSAT",
+        "solve_wall_seconds": 18.300612,
+        "peak_rss_bytes": 800616448,
+        "proof_bytes": 5401,
+        "nodes": 9,
+        "leaf_kinds": [
+          "stuck"
+        ],
+        "replay_ok": true,
+        "replay_seconds": 0.295815,
+        "replay_note": "lb=56"
+      },
+      "peel_cascade": {
+        "cascade_path": "fallback_after_timeout",
+        "status": "UNSAT",
+        "replay_ok": true,
+        "replay_seconds": 0.455263,
+        "replay_note": "lb=56",
+        "total_solve_wall_seconds": 20.702221,
+        "pass1_peel": {
+          "status": "TIMEOUT",
+          "solve_wall_seconds": 2.018914,
+          "peak_rss_bytes": 0,
+          "proof_bytes": 0,
+          "nodes": 0,
+          "leaf_kinds": [],
+          "replay_ok": null,
+          "replay_seconds": null,
+          "replay_note": "hard timeout 2.0s"
+        },
+        "pass2_old": {
+          "status": "UNSAT",
+          "solve_wall_seconds": 18.683307,
+          "peak_rss_bytes": 800116736,
+          "proof_bytes": 5401,
+          "nodes": 9,
+          "leaf_kinds": [
+            "stuck"
+          ],
+          "replay_ok": true,
+          "replay_seconds": 0.455263,
+          "replay_note": "lb=56"
+        },
+        "peak_rss_bytes": 800116736,
+        "proof_bytes": 5401,
+        "nodes": 9
+      }
+    },
+    "D08:68": {
+      "experiment": "cascade_vs_old",
+      "corpus_id": "D08",
+      "source": "clap",
+      "language": "rust",
+      "rank": 68,
+      "nullity": 13,
+      "budget": 68,
+      "old_alone": {
+        "status": "UNSAT",
+        "solve_wall_seconds": 8.069215,
+        "peak_rss_bytes": 348475392,
+        "proof_bytes": 3438,
+        "nodes": 1,
+        "leaf_kinds": [
+          "stuck"
+        ],
+        "replay_ok": true,
+        "replay_seconds": 0.384045,
+        "replay_note": "lb=69"
+      },
+      "peel_cascade": {
+        "cascade_path": "peel_hit",
+        "status": "UNSAT",
+        "replay_ok": true,
+        "replay_seconds": 0.256659,
+        "replay_note": "lb=69",
+        "total_solve_wall_seconds": 0.755384,
+        "pass1_peel": {
+          "status": "UNSAT",
+          "solve_wall_seconds": 0.755384,
+          "peak_rss_bytes": 108290048,
+          "proof_bytes": 3443,
+          "nodes": 1,
+          "leaf_kinds": [
+            "stuck"
+          ],
+          "replay_ok": true,
+          "replay_seconds": 0.256659,
+          "replay_note": "lb=69"
+        },
+        "pass2_old": null,
+        "peak_rss_bytes": 108290048,
+        "proof_bytes": 3443,
+        "nodes": 1
+      }
+    },
+    "D08:69": {
+      "experiment": "cascade_vs_old",
+      "corpus_id": "D08",
+      "source": "clap",
+      "language": "rust",
+      "rank": 68,
+      "nullity": 13,
+      "budget": 69,
+      "old_alone": {
+        "status": "UNSAT",
+        "solve_wall_seconds": 7.97724,
+        "peak_rss_bytes": 351010816,
+        "proof_bytes": 17237,
+        "nodes": 17,
+        "leaf_kinds": [
+          "stuck"
+        ],
+        "replay_ok": true,
+        "replay_seconds": 3.208632,
+        "replay_note": "lb=70"
+      },
+      "peel_cascade": {
+        "cascade_path": "fallback_after_timeout",
+        "status": "UNSAT",
+        "replay_ok": true,
+        "replay_seconds": 2.962488,
+        "replay_note": "lb=70",
+        "total_solve_wall_seconds": 10.166891,
+        "pass1_peel": {
+          "status": "TIMEOUT",
+          "solve_wall_seconds": 2.019094,
+          "peak_rss_bytes": 0,
+          "proof_bytes": 0,
+          "nodes": 0,
+          "leaf_kinds": [],
+          "replay_ok": null,
+          "replay_seconds": null,
+          "replay_note": "hard timeout 2.0s"
+        },
+        "pass2_old": {
+          "status": "UNSAT",
+          "solve_wall_seconds": 8.147797,
+          "peak_rss_bytes": 350928896,
+          "proof_bytes": 17237,
+          "nodes": 17,
+          "leaf_kinds": [
+            "stuck"
+          ],
+          "replay_ok": true,
+          "replay_seconds": 2.962488,
+          "replay_note": "lb=70"
+        },
+        "peak_rss_bytes": 350928896,
+        "proof_bytes": 17237,
+        "nodes": 17
+      }
+    },
+    "D08:70": {
+      "experiment": "cascade_vs_old",
+      "corpus_id": "D08",
+      "source": "clap",
+      "language": "rust",
+      "rank": 68,
+      "nullity": 13,
+      "budget": 70,
+      "old_alone": {
+        "status": "TIMEOUT",
+        "solve_wall_seconds": 61.210351,
+        "peak_rss_bytes": 0,
+        "proof_bytes": 0,
+        "nodes": 0,
+        "leaf_kinds": [],
+        "replay_ok": null,
+        "replay_seconds": null,
+        "replay_note": "hard timeout 61.0s"
+      },
+      "peel_cascade": {
+        "cascade_path": "fallback_after_timeout",
+        "status": "TIMEOUT",
+        "replay_ok": null,
+        "replay_seconds": null,
+        "replay_note": "hard timeout 58.984278s",
+        "total_solve_wall_seconds": 61.25199,
+        "pass1_peel": {
+          "status": "TIMEOUT",
+          "solve_wall_seconds": 2.015722,
+          "peak_rss_bytes": 0,
+          "proof_bytes": 0,
+          "nodes": 0,
+          "leaf_kinds": [],
+          "replay_ok": null,
+          "replay_seconds": null,
+          "replay_note": "hard timeout 2.0s"
+        },
+        "pass2_old": {
+          "status": "TIMEOUT",
+          "solve_wall_seconds": 59.236268,
+          "peak_rss_bytes": 0,
+          "proof_bytes": 0,
+          "nodes": 0,
+          "leaf_kinds": [],
+          "replay_ok": null,
+          "replay_seconds": null,
+          "replay_note": "hard timeout 58.984278s"
+        },
+        "peak_rss_bytes": 0,
+        "proof_bytes": 0,
+        "nodes": 0
+      }
+    },
+    "D09:77": {
+      "experiment": "cascade_vs_old",
+      "corpus_id": "D09",
+      "source": "yyjson",
+      "language": "c_cpp",
+      "rank": 77,
+      "nullity": 4,
+      "budget": 77,
+      "old_alone": {
+        "status": "UNSAT",
+        "solve_wall_seconds": 12.549258,
+        "peak_rss_bytes": 487477248,
+        "proof_bytes": 2202,
+        "nodes": 1,
+        "leaf_kinds": [
+          "stuck"
+        ],
+        "replay_ok": true,
+        "replay_seconds": 0.667333,
+        "replay_note": "lb=78"
+      },
+      "peel_cascade": {
+        "cascade_path": "peel_hit",
+        "status": "UNSAT",
+        "replay_ok": true,
+        "replay_seconds": 0.369387,
+        "replay_note": "lb=78",
+        "total_solve_wall_seconds": 0.338499,
+        "pass1_peel": {
+          "status": "UNSAT",
+          "solve_wall_seconds": 0.338499,
+          "peak_rss_bytes": 73814016,
+          "proof_bytes": 2207,
+          "nodes": 1,
+          "leaf_kinds": [
+            "stuck"
+          ],
+          "replay_ok": true,
+          "replay_seconds": 0.369387,
+          "replay_note": "lb=78"
+        },
+        "pass2_old": null,
+        "peak_rss_bytes": 73814016,
+        "proof_bytes": 2207,
+        "nodes": 1
+      }
+    },
+    "D09:78": {
+      "experiment": "cascade_vs_old",
+      "corpus_id": "D09",
+      "source": "yyjson",
+      "language": "c_cpp",
+      "rank": 77,
+      "nullity": 4,
+      "budget": 78,
+      "old_alone": {
+        "status": "NO_CERT",
+        "solve_wall_seconds": 18.964104,
+        "peak_rss_bytes": 641875968,
+        "proof_bytes": 0,
+        "nodes": 0,
+        "leaf_kinds": [],
+        "replay_ok": null,
+        "replay_seconds": null,
+        "replay_note": "level 1: undecided"
+      },
+      "peel_cascade": {
+        "cascade_path": "fallback_after_no_cert",
+        "status": "NO_CERT",
+        "replay_ok": null,
+        "replay_seconds": null,
+        "replay_note": "level 1: undecided",
+        "total_solve_wall_seconds": 19.564882,
+        "pass1_peel": {
+          "status": "NO_CERT",
+          "solve_wall_seconds": 0.405379,
+          "peak_rss_bytes": 77631488,
+          "proof_bytes": 0,
+          "nodes": 0,
+          "leaf_kinds": [],
+          "replay_ok": null,
+          "replay_seconds": null,
+          "replay_note": "level 1: undecided"
+        },
+        "pass2_old": {
+          "status": "NO_CERT",
+          "solve_wall_seconds": 19.159503,
+          "peak_rss_bytes": 641941504,
+          "proof_bytes": 0,
+          "nodes": 0,
+          "leaf_kinds": [],
+          "replay_ok": null,
+          "replay_seconds": null,
+          "replay_note": "level 1: undecided"
+        },
+        "peak_rss_bytes": 641941504,
+        "proof_bytes": 0,
+        "nodes": 0
+      }
+    },
+    "D09:79": {
+      "experiment": "cascade_vs_old",
+      "corpus_id": "D09",
+      "source": "yyjson",
+      "language": "c_cpp",
+      "rank": 77,
+      "nullity": 4,
+      "budget": 79,
+      "old_alone": {
+        "status": "NO_CERT",
+        "solve_wall_seconds": 19.981509,
+        "peak_rss_bytes": 649666560,
+        "proof_bytes": 0,
+        "nodes": 0,
+        "leaf_kinds": [],
+        "replay_ok": null,
+        "replay_seconds": null,
+        "replay_note": "level 2: undecided"
+      },
+      "peel_cascade": {
+        "cascade_path": "fallback_after_no_cert",
+        "status": "NO_CERT",
+        "replay_ok": null,
+        "replay_seconds": null,
+        "replay_note": "level 2: undecided",
+        "total_solve_wall_seconds": 20.025125,
+        "pass1_peel": {
+          "status": "NO_CERT",
+          "solve_wall_seconds": 1.108725,
+          "peak_rss_bytes": 81555456,
+          "proof_bytes": 0,
+          "nodes": 0,
+          "leaf_kinds": [],
+          "replay_ok": null,
+          "replay_seconds": null,
+          "replay_note": "level 2: undecided"
+        },
+        "pass2_old": {
+          "status": "NO_CERT",
+          "solve_wall_seconds": 18.9164,
+          "peak_rss_bytes": 649699328,
+          "proof_bytes": 0,
+          "nodes": 0,
+          "leaf_kinds": [],
+          "replay_ok": null,
+          "replay_seconds": null,
+          "replay_note": "level 2: undecided"
+        },
+        "peak_rss_bytes": 649699328,
+        "proof_bytes": 0,
+        "nodes": 0
+      }
+    },
+    "D10:69": {
+      "experiment": "cascade_vs_old",
+      "corpus_id": "D10",
+      "source": "fmt",
+      "language": "c_cpp",
+      "rank": 69,
+      "nullity": 7,
+      "budget": 69,
+      "old_alone": {
+        "status": "UNSAT",
+        "solve_wall_seconds": 7.177911,
+        "peak_rss_bytes": 243953664,
+        "proof_bytes": 2502,
+        "nodes": 1,
+        "leaf_kinds": [
+          "stuck"
+        ],
+        "replay_ok": true,
+        "replay_seconds": 0.503815,
+        "replay_note": "lb=70"
+      },
+      "peel_cascade": {
+        "cascade_path": "peel_hit",
+        "status": "UNSAT",
+        "replay_ok": true,
+        "replay_seconds": 0.345197,
+        "replay_note": "lb=70",
+        "total_solve_wall_seconds": 0.223721,
+        "pass1_peel": {
+          "status": "UNSAT",
+          "solve_wall_seconds": 0.223721,
+          "peak_rss_bytes": 73285632,
+          "proof_bytes": 2507,
+          "nodes": 1,
+          "leaf_kinds": [
+            "stuck"
+          ],
+          "replay_ok": true,
+          "replay_seconds": 0.345197,
+          "replay_note": "lb=70"
+        },
+        "pass2_old": null,
+        "peak_rss_bytes": 73285632,
+        "proof_bytes": 2507,
+        "nodes": 1
+      }
+    },
+    "D10:70": {
+      "experiment": "cascade_vs_old",
+      "corpus_id": "D10",
+      "source": "fmt",
+      "language": "c_cpp",
+      "rank": 69,
+      "nullity": 7,
+      "budget": 70,
+      "old_alone": {
+        "status": "NO_CERT",
+        "solve_wall_seconds": 12.132995,
+        "peak_rss_bytes": 283877376,
+        "proof_bytes": 0,
+        "nodes": 0,
+        "leaf_kinds": [],
+        "replay_ok": null,
+        "replay_seconds": null,
+        "replay_note": "level 1: undecided"
+      },
+      "peel_cascade": {
+        "cascade_path": "fallback_after_no_cert",
+        "status": "NO_CERT",
+        "replay_ok": null,
+        "replay_seconds": null,
+        "replay_note": "level 1: undecided",
+        "total_solve_wall_seconds": 12.196652,
+        "pass1_peel": {
+          "status": "NO_CERT",
+          "solve_wall_seconds": 0.341277,
+          "peak_rss_bytes": 78925824,
+          "proof_bytes": 0,
+          "nodes": 0,
+          "leaf_kinds": [],
+          "replay_ok": null,
+          "replay_seconds": null,
+          "replay_note": "level 1: undecided"
+        },
+        "pass2_old": {
+          "status": "NO_CERT",
+          "solve_wall_seconds": 11.855375,
+          "peak_rss_bytes": 285249536,
+          "proof_bytes": 0,
+          "nodes": 0,
+          "leaf_kinds": [],
+          "replay_ok": null,
+          "replay_seconds": null,
+          "replay_note": "level 1: undecided"
+        },
+        "peak_rss_bytes": 285249536,
+        "proof_bytes": 0,
+        "nodes": 0
+      }
+    },
+    "D10:71": {
+      "experiment": "cascade_vs_old",
+      "corpus_id": "D10",
+      "source": "fmt",
+      "language": "c_cpp",
+      "rank": 69,
+      "nullity": 7,
+      "budget": 71,
+      "old_alone": {
+        "status": "NO_CERT",
+        "solve_wall_seconds": 7.607313,
+        "peak_rss_bytes": 244469760,
+        "proof_bytes": 0,
+        "nodes": 0,
+        "leaf_kinds": [],
+        "replay_ok": null,
+        "replay_seconds": null,
+        "replay_note": "level 2: undecided"
+      },
+      "peel_cascade": {
+        "cascade_path": "fallback_after_no_cert",
+        "status": "NO_CERT",
+        "replay_ok": null,
+        "replay_seconds": null,
+        "replay_note": "level 2: undecided",
+        "total_solve_wall_seconds": 7.1017,
+        "pass1_peel": {
+          "status": "NO_CERT",
+          "solve_wall_seconds": 0.326699,
+          "peak_rss_bytes": 76959744,
+          "proof_bytes": 0,
+          "nodes": 0,
+          "leaf_kinds": [],
+          "replay_ok": null,
+          "replay_seconds": null,
+          "replay_note": "level 2: undecided"
+        },
+        "pass2_old": {
+          "status": "NO_CERT",
+          "solve_wall_seconds": 6.775001,
+          "peak_rss_bytes": 243802112,
+          "proof_bytes": 0,
+          "nodes": 0,
+          "leaf_kinds": [],
+          "replay_ok": null,
+          "replay_seconds": null,
+          "replay_note": "level 2: undecided"
+        },
+        "peak_rss_bytes": 243802112,
+        "proof_bytes": 0,
+        "nodes": 0
+      }
+    },
+    "D11:42": {
+      "experiment": "cascade_vs_old",
+      "corpus_id": "D11",
+      "source": "fastapi",
+      "language": "python",
+      "rank": 42,
+      "nullity": 9,
+      "budget": 42,
+      "old_alone": {
+        "status": "UNSAT",
+        "solve_wall_seconds": 3.877914,
+        "peak_rss_bytes": 213315584,
+        "proof_bytes": 1567,
+        "nodes": 1,
+        "leaf_kinds": [
+          "stuck"
+        ],
+        "replay_ok": true,
+        "replay_seconds": 0.119161,
+        "replay_note": "lb=43"
+      },
+      "peel_cascade": {
+        "cascade_path": "peel_hit",
+        "status": "UNSAT",
+        "replay_ok": true,
+        "replay_seconds": 0.068396,
+        "replay_note": "lb=43",
+        "total_solve_wall_seconds": 0.159414,
+        "pass1_peel": {
+          "status": "UNSAT",
+          "solve_wall_seconds": 0.159414,
+          "peak_rss_bytes": 74641408,
+          "proof_bytes": 1572,
+          "nodes": 1,
+          "leaf_kinds": [
+            "stuck"
+          ],
+          "replay_ok": true,
+          "replay_seconds": 0.068396,
+          "replay_note": "lb=43"
+        },
+        "pass2_old": null,
+        "peak_rss_bytes": 74641408,
+        "proof_bytes": 1572,
+        "nodes": 1
+      }
+    },
+    "D11:43": {
+      "experiment": "cascade_vs_old",
+      "corpus_id": "D11",
+      "source": "fastapi",
+      "language": "python",
+      "rank": 42,
+      "nullity": 9,
+      "budget": 43,
+      "old_alone": {
+        "status": "UNSAT",
+        "solve_wall_seconds": 3.834381,
+        "peak_rss_bytes": 214777856,
+        "proof_bytes": 2189,
+        "nodes": 2,
+        "leaf_kinds": [
+          "stuck"
+        ],
+        "replay_ok": true,
+        "replay_seconds": 0.103939,
+        "replay_note": "lb=44"
+      },
+      "peel_cascade": {
+        "cascade_path": "peel_hit",
+        "status": "UNSAT",
+        "replay_ok": true,
+        "replay_seconds": 0.031571,
+        "replay_note": "lb=44",
+        "total_solve_wall_seconds": 0.209431,
+        "pass1_peel": {
+          "status": "UNSAT",
+          "solve_wall_seconds": 0.209431,
+          "peak_rss_bytes": 76570624,
+          "proof_bytes": 1770,
+          "nodes": 2,
+          "leaf_kinds": [
+            "stuck"
+          ],
+          "replay_ok": true,
+          "replay_seconds": 0.031571,
+          "replay_note": "lb=44"
+        },
+        "pass2_old": null,
+        "peak_rss_bytes": 76570624,
+        "proof_bytes": 1770,
+        "nodes": 2
+      }
+    },
+    "D11:44": {
+      "experiment": "cascade_vs_old",
+      "corpus_id": "D11",
+      "source": "fastapi",
+      "language": "python",
+      "rank": 42,
+      "nullity": 9,
+      "budget": 44,
+      "old_alone": {
+        "status": "UNSAT",
+        "solve_wall_seconds": 4.040943,
+        "peak_rss_bytes": 214233088,
+        "proof_bytes": 11786,
+        "nodes": 17,
+        "leaf_kinds": [
+          "stuck"
+        ],
+        "replay_ok": true,
+        "replay_seconds": 1.979673,
+        "replay_note": "lb=45"
+      },
+      "peel_cascade": {
+        "cascade_path": "peel_hit",
+        "status": "UNSAT",
+        "replay_ok": true,
+        "replay_seconds": 0.039747,
+        "replay_note": "lb=45",
+        "total_solve_wall_seconds": 0.216978,
+        "pass1_peel": {
+          "status": "UNSAT",
+          "solve_wall_seconds": 0.216978,
+          "peak_rss_bytes": 76832768,
+          "proof_bytes": 2405,
+          "nodes": 3,
+          "leaf_kinds": [
+            "stuck"
+          ],
+          "replay_ok": true,
+          "replay_seconds": 0.039747,
+          "replay_note": "lb=45"
+        },
+        "pass2_old": null,
+        "peak_rss_bytes": 76832768,
+        "proof_bytes": 2405,
+        "nodes": 3
+      }
+    },
+    "D12:76": {
+      "experiment": "cascade_vs_old",
+      "corpus_id": "D12",
+      "source": "cobra",
+      "language": "go",
+      "rank": 76,
+      "nullity": 3,
+      "budget": 76,
+      "old_alone": {
+        "status": "UNSAT",
+        "solve_wall_seconds": 5.469664,
+        "peak_rss_bytes": 237498368,
+        "proof_bytes": 66779,
+        "nodes": 1,
+        "leaf_kinds": [
+          "Lg"
+        ],
+        "replay_ok": true,
+        "replay_seconds": 0.454113,
+        "replay_note": "lb=77"
+      },
+      "peel_cascade": {
+        "cascade_path": "peel_hit",
+        "status": "UNSAT",
+        "replay_ok": true,
+        "replay_seconds": 0.285984,
+        "replay_note": "lb=77",
+        "total_solve_wall_seconds": 0.418181,
+        "pass1_peel": {
+          "status": "UNSAT",
+          "solve_wall_seconds": 0.418181,
+          "peak_rss_bytes": 75661312,
+          "proof_bytes": 1683,
+          "nodes": 1,
+          "leaf_kinds": [
+            "stuck"
+          ],
+          "replay_ok": true,
+          "replay_seconds": 0.285984,
+          "replay_note": "lb=77"
+        },
+        "pass2_old": null,
+        "peak_rss_bytes": 75661312,
+        "proof_bytes": 1683,
+        "nodes": 1
+      }
+    },
+    "D12:77": {
+      "experiment": "cascade_vs_old",
+      "corpus_id": "D12",
+      "source": "cobra",
+      "language": "go",
+      "rank": 76,
+      "nullity": 3,
+      "budget": 77,
+      "old_alone": {
+        "status": "UNSAT",
+        "solve_wall_seconds": 6.309445,
+        "peak_rss_bytes": 237461504,
+        "proof_bytes": 5382,
+        "nodes": 6,
+        "leaf_kinds": [
+          "stuck"
+        ],
+        "replay_ok": true,
+        "replay_seconds": 0.668201,
+        "replay_note": "lb=78"
+      },
+      "peel_cascade": {
+        "cascade_path": "peel_hit",
+        "status": "UNSAT",
+        "replay_ok": true,
+        "replay_seconds": 0.70301,
+        "replay_note": "lb=78",
+        "total_solve_wall_seconds": 0.2481,
+        "pass1_peel": {
+          "status": "UNSAT",
+          "solve_wall_seconds": 0.2481,
+          "peak_rss_bytes": 75788288,
+          "proof_bytes": 3880,
+          "nodes": 4,
+          "leaf_kinds": [
+            "stuck"
+          ],
+          "replay_ok": true,
+          "replay_seconds": 0.70301,
+          "replay_note": "lb=78"
+        },
+        "pass2_old": null,
+        "peak_rss_bytes": 75788288,
+        "proof_bytes": 3880,
+        "nodes": 4
+      }
+    },
+    "D12:78": {
+      "experiment": "cascade_vs_old",
+      "corpus_id": "D12",
+      "source": "cobra",
+      "language": "go",
+      "rank": 76,
+      "nullity": 3,
+      "budget": 78,
+      "old_alone": {
+        "status": "UNSAT",
+        "solve_wall_seconds": 6.189329,
+        "peak_rss_bytes": 237727744,
+        "proof_bytes": 15918,
+        "nodes": 20,
+        "leaf_kinds": [
+          "stuck"
+        ],
+        "replay_ok": true,
+        "replay_seconds": 2.734181,
+        "replay_note": "lb=79"
+      },
+      "peel_cascade": {
+        "cascade_path": "peel_hit",
+        "status": "UNSAT",
+        "replay_ok": true,
+        "replay_seconds": 1.17894,
+        "replay_note": "lb=79",
+        "total_solve_wall_seconds": 0.636725,
+        "pass1_peel": {
+          "status": "UNSAT",
+          "solve_wall_seconds": 0.636725,
+          "peak_rss_bytes": 75792384,
+          "proof_bytes": 8374,
+          "nodes": 10,
+          "leaf_kinds": [
+            "stuck"
+          ],
+          "replay_ok": true,
+          "replay_seconds": 1.17894,
+          "replay_note": "lb=79"
+        },
+        "pass2_old": null,
+        "peak_rss_bytes": 75792384,
+        "proof_bytes": 8374,
+        "nodes": 10
+      }
+    },
+    "D13:74": {
+      "experiment": "cascade_vs_old",
+      "corpus_id": "D13",
+      "source": "chi",
+      "language": "go",
+      "rank": 74,
+      "nullity": 2,
+      "budget": 74,
+      "old_alone": {
+        "status": "SAT",
+        "solve_wall_seconds": 1.788462,
+        "peak_rss_bytes": 52084736,
+        "proof_bytes": 0,
+        "nodes": 0,
+        "leaf_kinds": [],
+        "replay_ok": true,
+        "replay_seconds": 0.049764,
+        "replay_note": "dict_len=74"
+      },
+      "peel_cascade": {
+        "cascade_path": "fallback_after_no_cert",
+        "status": "SAT",
+        "replay_ok": true,
+        "replay_seconds": 0.044711,
+        "replay_note": "dict_len=74",
+        "total_solve_wall_seconds": 1.531511,
+        "pass1_peel": {
+          "status": "NO_CERT",
+          "solve_wall_seconds": 0.121942,
+          "peak_rss_bytes": 75145216,
+          "proof_bytes": 0,
+          "nodes": 0,
+          "leaf_kinds": [],
+          "replay_ok": null,
+          "replay_seconds": null,
+          "replay_note": "level 0: undecided"
+        },
+        "pass2_old": {
+          "status": "SAT",
+          "solve_wall_seconds": 1.409569,
+          "peak_rss_bytes": 51949568,
+          "proof_bytes": 0,
+          "nodes": 0,
+          "leaf_kinds": [],
+          "replay_ok": true,
+          "replay_seconds": 0.044711,
+          "replay_note": "dict_len=74"
+        },
+        "peak_rss_bytes": 75145216,
+        "proof_bytes": 0,
+        "nodes": 0
+      }
+    },
+    "D13:75": {
+      "experiment": "cascade_vs_old",
+      "corpus_id": "D13",
+      "source": "chi",
+      "language": "go",
+      "rank": 74,
+      "nullity": 2,
+      "budget": 75,
+      "old_alone": {
+        "status": "NO_CERT",
+        "solve_wall_seconds": 1.17342,
+        "peak_rss_bytes": 50388992,
+        "proof_bytes": 0,
+        "nodes": 0,
+        "leaf_kinds": [],
+        "replay_ok": null,
+        "replay_seconds": null,
+        "replay_note": "level 1: undecided"
+      },
+      "peel_cascade": {
+        "cascade_path": "fallback_after_no_cert",
+        "status": "NO_CERT",
+        "replay_ok": null,
+        "replay_seconds": null,
+        "replay_note": "level 1: undecided",
+        "total_solve_wall_seconds": 1.234611,
+        "pass1_peel": {
+          "status": "NO_CERT",
+          "solve_wall_seconds": 0.08252,
+          "peak_rss_bytes": 72773632,
+          "proof_bytes": 0,
+          "nodes": 0,
+          "leaf_kinds": [],
+          "replay_ok": null,
+          "replay_seconds": null,
+          "replay_note": "level 1: undecided"
+        },
+        "pass2_old": {
+          "status": "NO_CERT",
+          "solve_wall_seconds": 1.152091,
+          "peak_rss_bytes": 50507776,
+          "proof_bytes": 0,
+          "nodes": 0,
+          "leaf_kinds": [],
+          "replay_ok": null,
+          "replay_seconds": null,
+          "replay_note": "level 1: undecided"
+        },
+        "peak_rss_bytes": 72773632,
+        "proof_bytes": 0,
+        "nodes": 0
+      }
+    },
+    "D14:71": {
+      "experiment": "cascade_vs_old",
+      "corpus_id": "D14",
+      "source": "clap",
+      "language": "rust",
+      "rank": 71,
+      "nullity": 3,
+      "budget": 71,
+      "old_alone": {
+        "status": "NO_CERT",
+        "solve_wall_seconds": 10.116078,
+        "peak_rss_bytes": 301285376,
+        "proof_bytes": 0,
+        "nodes": 0,
+        "leaf_kinds": [],
+        "replay_ok": null,
+        "replay_seconds": null,
+        "replay_note": "level 0: undecided"
+      },
+      "peel_cascade": {
+        "cascade_path": "fallback_after_no_cert",
+        "status": "NO_CERT",
+        "replay_ok": null,
+        "replay_seconds": null,
+        "replay_note": "level 0: undecided",
+        "total_solve_wall_seconds": 10.114532,
+        "pass1_peel": {
+          "status": "NO_CERT",
+          "solve_wall_seconds": 0.279467,
+          "peak_rss_bytes": 75792384,
+          "proof_bytes": 0,
+          "nodes": 0,
+          "leaf_kinds": [],
+          "replay_ok": null,
+          "replay_seconds": null,
+          "replay_note": "level 0: undecided"
+        },
+        "pass2_old": {
+          "status": "NO_CERT",
+          "solve_wall_seconds": 9.835065,
+          "peak_rss_bytes": 301395968,
+          "proof_bytes": 0,
+          "nodes": 0,
+          "leaf_kinds": [],
+          "replay_ok": null,
+          "replay_seconds": null,
+          "replay_note": "level 0: undecided"
+        },
+        "peak_rss_bytes": 301395968,
+        "proof_bytes": 0,
+        "nodes": 0
+      }
+    },
+    "D14:72": {
+      "experiment": "cascade_vs_old",
+      "corpus_id": "D14",
+      "source": "clap",
+      "language": "rust",
+      "rank": 71,
+      "nullity": 3,
+      "budget": 72,
+      "old_alone": {
+        "status": "NO_CERT",
+        "solve_wall_seconds": 7.70146,
+        "peak_rss_bytes": 261627904,
+        "proof_bytes": 0,
+        "nodes": 0,
+        "leaf_kinds": [],
+        "replay_ok": null,
+        "replay_seconds": null,
+        "replay_note": "level 1: undecided"
+      },
+      "peel_cascade": {
+        "cascade_path": "fallback_after_no_cert",
+        "status": "NO_CERT",
+        "replay_ok": null,
+        "replay_seconds": null,
+        "replay_note": "level 1: undecided",
+        "total_solve_wall_seconds": 7.450366,
+        "pass1_peel": {
+          "status": "NO_CERT",
+          "solve_wall_seconds": 0.116741,
+          "peak_rss_bytes": 73162752,
+          "proof_bytes": 0,
+          "nodes": 0,
+          "leaf_kinds": [],
+          "replay_ok": null,
+          "replay_seconds": null,
+          "replay_note": "level 1: undecided"
+        },
+        "pass2_old": {
+          "status": "NO_CERT",
+          "solve_wall_seconds": 7.333625,
+          "peak_rss_bytes": 261640192,
+          "proof_bytes": 0,
+          "nodes": 0,
+          "leaf_kinds": [],
+          "replay_ok": null,
+          "replay_seconds": null,
+          "replay_note": "level 1: undecided"
+        },
+        "peak_rss_bytes": 261640192,
+        "proof_bytes": 0,
+        "nodes": 0
+      }
+    },
+    "D14:73": {
+      "experiment": "cascade_vs_old",
+      "corpus_id": "D14",
+      "source": "clap",
+      "language": "rust",
+      "rank": 71,
+      "nullity": 3,
+      "budget": 73,
+      "old_alone": {
+        "status": "NO_CERT",
+        "solve_wall_seconds": 7.547071,
+        "peak_rss_bytes": 261636096,
+        "proof_bytes": 0,
+        "nodes": 0,
+        "leaf_kinds": [],
+        "replay_ok": null,
+        "replay_seconds": null,
+        "replay_note": "level 2: undecided"
+      },
+      "peel_cascade": {
+        "cascade_path": "fallback_after_no_cert",
+        "status": "NO_CERT",
+        "replay_ok": null,
+        "replay_seconds": null,
+        "replay_note": "level 2: undecided",
+        "total_solve_wall_seconds": 8.537028,
+        "pass1_peel": {
+          "status": "NO_CERT",
+          "solve_wall_seconds": 0.136229,
+          "peak_rss_bytes": 73158656,
+          "proof_bytes": 0,
+          "nodes": 0,
+          "leaf_kinds": [],
+          "replay_ok": null,
+          "replay_seconds": null,
+          "replay_note": "level 2: undecided"
+        },
+        "pass2_old": {
+          "status": "NO_CERT",
+          "solve_wall_seconds": 8.400799,
+          "peak_rss_bytes": 261656576,
+          "proof_bytes": 0,
+          "nodes": 0,
+          "leaf_kinds": [],
+          "replay_ok": null,
+          "replay_seconds": null,
+          "replay_note": "level 2: undecided"
+        },
+        "peak_rss_bytes": 261656576,
+        "proof_bytes": 0,
+        "nodes": 0
+      }
+    },
+    "D15:46": {
+      "experiment": "cascade_vs_old",
+      "corpus_id": "D15",
+      "source": "fastapi",
+      "language": "python",
+      "rank": 46,
+      "nullity": 3,
+      "budget": 46,
+      "old_alone": {
+        "status": "NO_CERT",
+        "solve_wall_seconds": 2.462533,
+        "peak_rss_bytes": 62021632,
+        "proof_bytes": 0,
+        "nodes": 0,
+        "leaf_kinds": [],
+        "replay_ok": null,
+        "replay_seconds": null,
+        "replay_note": "level 0: undecided"
+      },
+      "peel_cascade": {
+        "cascade_path": "fallback_after_no_cert",
+        "status": "NO_CERT",
+        "replay_ok": null,
+        "replay_seconds": null,
+        "replay_note": "level 0: undecided",
+        "total_solve_wall_seconds": 2.550097,
+        "pass1_peel": {
+          "status": "NO_CERT",
+          "solve_wall_seconds": 0.029288,
+          "peak_rss_bytes": 75636736,
+          "proof_bytes": 0,
+          "nodes": 0,
+          "leaf_kinds": [],
+          "replay_ok": null,
+          "replay_seconds": null,
+          "replay_note": "level 0: undecided"
+        },
+        "pass2_old": {
+          "status": "NO_CERT",
+          "solve_wall_seconds": 2.520809,
+          "peak_rss_bytes": 62119936,
+          "proof_bytes": 0,
+          "nodes": 0,
+          "leaf_kinds": [],
+          "replay_ok": null,
+          "replay_seconds": null,
+          "replay_note": "level 0: undecided"
+        },
+        "peak_rss_bytes": 75636736,
+        "proof_bytes": 0,
+        "nodes": 0
+      }
+    },
+    "D15:47": {
+      "experiment": "cascade_vs_old",
+      "corpus_id": "D15",
+      "source": "fastapi",
+      "language": "python",
+      "rank": 46,
+      "nullity": 3,
+      "budget": 47,
+      "old_alone": {
+        "status": "NO_CERT",
+        "solve_wall_seconds": 1.139482,
+        "peak_rss_bytes": 57921536,
+        "proof_bytes": 0,
+        "nodes": 0,
+        "leaf_kinds": [],
+        "replay_ok": null,
+        "replay_seconds": null,
+        "replay_note": "level 1: undecided"
+      },
+      "peel_cascade": {
+        "cascade_path": "fallback_after_no_cert",
+        "status": "NO_CERT",
+        "replay_ok": null,
+        "replay_seconds": null,
+        "replay_note": "level 1: undecided",
+        "total_solve_wall_seconds": 0.982408,
+        "pass1_peel": {
+          "status": "NO_CERT",
+          "solve_wall_seconds": 0.017705,
+          "peak_rss_bytes": 71974912,
+          "proof_bytes": 0,
+          "nodes": 0,
+          "leaf_kinds": [],
+          "replay_ok": null,
+          "replay_seconds": null,
+          "replay_note": "level 1: undecided"
+        },
+        "pass2_old": {
+          "status": "NO_CERT",
+          "solve_wall_seconds": 0.964703,
+          "peak_rss_bytes": 57921536,
+          "proof_bytes": 0,
+          "nodes": 0,
+          "leaf_kinds": [],
+          "replay_ok": null,
+          "replay_seconds": null,
+          "replay_note": "level 1: undecided"
+        },
+        "peak_rss_bytes": 71974912,
+        "proof_bytes": 0,
+        "nodes": 0
+      }
+    },
+    "D15:48": {
+      "experiment": "cascade_vs_old",
+      "corpus_id": "D15",
+      "source": "fastapi",
+      "language": "python",
+      "rank": 46,
+      "nullity": 3,
+      "budget": 48,
+      "old_alone": {
+        "status": "NO_CERT",
+        "solve_wall_seconds": 1.174365,
+        "peak_rss_bytes": 58052608,
+        "proof_bytes": 0,
+        "nodes": 0,
+        "leaf_kinds": [],
+        "replay_ok": null,
+        "replay_seconds": null,
+        "replay_note": "level 2: undecided"
+      },
+      "peel_cascade": {
+        "cascade_path": "fallback_after_no_cert",
+        "status": "NO_CERT",
+        "replay_ok": null,
+        "replay_seconds": null,
+        "replay_note": "level 2: undecided",
+        "total_solve_wall_seconds": 0.956018,
+        "pass1_peel": {
+          "status": "NO_CERT",
+          "solve_wall_seconds": 0.030556,
+          "peak_rss_bytes": 71987200,
+          "proof_bytes": 0,
+          "nodes": 0,
+          "leaf_kinds": [],
+          "replay_ok": null,
+          "replay_seconds": null,
+          "replay_note": "level 2: undecided"
+        },
+        "pass2_old": {
+          "status": "NO_CERT",
+          "solve_wall_seconds": 0.925462,
+          "peak_rss_bytes": 58052608,
+          "proof_bytes": 0,
+          "nodes": 0,
+          "leaf_kinds": [],
+          "replay_ok": null,
+          "replay_seconds": null,
+          "replay_note": "level 2: undecided"
+        },
+        "peak_rss_bytes": 71987200,
+        "proof_bytes": 0,
+        "nodes": 0
+      }
+    },
+    "D16:62": {
+      "experiment": "cascade_vs_old",
+      "corpus_id": "D16",
+      "source": "chi",
+      "language": "go",
+      "rank": 62,
+      "nullity": 2,
+      "budget": 62,
+      "old_alone": {
+        "status": "NO_CERT",
+        "solve_wall_seconds": 4.549764,
+        "peak_rss_bytes": 88064000,
+        "proof_bytes": 0,
+        "nodes": 0,
+        "leaf_kinds": [],
+        "replay_ok": null,
+        "replay_seconds": null,
+        "replay_note": "level 0: undecided"
+      },
+      "peel_cascade": {
+        "cascade_path": "fallback_after_no_cert",
+        "status": "NO_CERT",
+        "replay_ok": null,
+        "replay_seconds": null,
+        "replay_note": "level 0: undecided",
+        "total_solve_wall_seconds": 5.019446,
+        "pass1_peel": {
+          "status": "NO_CERT",
+          "solve_wall_seconds": 0.196777,
+          "peak_rss_bytes": 75911168,
+          "proof_bytes": 0,
+          "nodes": 0,
+          "leaf_kinds": [],
+          "replay_ok": null,
+          "replay_seconds": null,
+          "replay_note": "level 0: undecided"
+        },
+        "pass2_old": {
+          "status": "NO_CERT",
+          "solve_wall_seconds": 4.822669,
+          "peak_rss_bytes": 87408640,
+          "proof_bytes": 0,
+          "nodes": 0,
+          "leaf_kinds": [],
+          "replay_ok": null,
+          "replay_seconds": null,
+          "replay_note": "level 0: undecided"
+        },
+        "peak_rss_bytes": 87408640,
+        "proof_bytes": 0,
+        "nodes": 0
+      }
+    },
+    "D16:63": {
+      "experiment": "cascade_vs_old",
+      "corpus_id": "D16",
+      "source": "chi",
+      "language": "go",
+      "rank": 62,
+      "nullity": 2,
+      "budget": 63,
+      "old_alone": {
+        "status": "NO_CERT",
+        "solve_wall_seconds": 2.585303,
+        "peak_rss_bytes": 78888960,
+        "proof_bytes": 0,
+        "nodes": 0,
+        "leaf_kinds": [],
+        "replay_ok": null,
+        "replay_seconds": null,
+        "replay_note": "level 1: undecided"
+      },
+      "peel_cascade": {
+        "cascade_path": "fallback_after_no_cert",
+        "status": "NO_CERT",
+        "replay_ok": null,
+        "replay_seconds": null,
+        "replay_note": "level 1: undecided",
+        "total_solve_wall_seconds": 2.35277,
+        "pass1_peel": {
+          "status": "NO_CERT",
+          "solve_wall_seconds": 0.042077,
+          "peak_rss_bytes": 72507392,
+          "proof_bytes": 0,
+          "nodes": 0,
+          "leaf_kinds": [],
+          "replay_ok": null,
+          "replay_seconds": null,
+          "replay_note": "level 1: undecided"
+        },
+        "pass2_old": {
+          "status": "NO_CERT",
+          "solve_wall_seconds": 2.310693,
+          "peak_rss_bytes": 78757888,
+          "proof_bytes": 0,
+          "nodes": 0,
+          "leaf_kinds": [],
+          "replay_ok": null,
+          "replay_seconds": null,
+          "replay_note": "level 1: undecided"
+        },
+        "peak_rss_bytes": 78757888,
+        "proof_bytes": 0,
+        "nodes": 0
+      }
+    }
+  }
+}
