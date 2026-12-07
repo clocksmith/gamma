@@ -27,6 +27,7 @@ Use a Python environment with PyTorch. These tests exercise CPU control paths.
 | [self_transform_curvature_v1](self_transform_curvature_v1/README.md) | `node projects/self_transform/self_transform_curvature_v1/test.mjs` |
 | [self_transform_secant_regen_v1](self_transform_secant_regen_v1/README.md) | `node projects/self_transform/self_transform_secant_regen_v1/test.mjs` |
 | [self_transform_subspace_v1](self_transform_subspace_v1/README.md) | `node projects/self_transform/self_transform_subspace_v1/test.mjs` |
+| [self_transform_transfer_audit_v1](self_transform_transfer_audit_v1/README.md) (development) | `(cd projects/self_transform/self_transform_transfer_audit_v1/benchmark && python3 -m unittest test_benchmark)` |
 | [self_transform_v1](self_transform_v1/README.md) | `node projects/self_transform/self_transform_v1/test.mjs` |
 | [self_transform_v2](self_transform_v2/README.md) | `node projects/self_transform/self_transform_v2/test.mjs` |
 | [self_transform_v3](self_transform_v3/README.md) | `node projects/self_transform/self_transform_v3/test.mjs` |
