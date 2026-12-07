@@ -1,0 +1,41 @@
+{
+  "dataset": "published xpq/ypq toy; development plumbing",
+  "solver": "WMaxCDCL-PL",
+  "solver_source": "https://doi.org/10.5281/zenodo.17581176",
+  "source_zip_sha256": "bf84c94725928b1a102cbd444c9c0d8588b7741b408387ffa79312705338de13",
+  "build": "Linux x86_64, released code/simp target, serial make; unmodified macOS build failed at explicit template specialization",
+  "binary_sha256": "406a7d3f979646d3040e5ad5db7a62854cd9b2948f4262712f588bb8fae38a05",
+  "args": [
+    "-disable-gpw",
+    "-disable-LS",
+    "-prooffile=toy.pbp",
+    "toy.wcnf"
+  ],
+  "solver_log_sha256": "2e72ae6029746368258cec2bc4e60427f26e1915ec8dc4257327e8085b00a57d",
+  "solver_verdict": "s OPTIMUM FOUND",
+  "objective": 3,
+  "assignment": "11001",
+  "formula_sha256": "b5d247778a9b0f3e6bdf165154571cf6af7e59dc51eedd792a7af3dd4fac04b2",
+  "proof_sha256": "7c07571f80c4257bf7e3058b9dd8bcf1c6ff97eb8e1c49cfa1fe41ea866ddcf8",
+  "checker": "VeriPB 2.3.0",
+  "checker_source_commit": "235094177667f2b060002d84b7d85db8d7eaa1f3",
+  "checker_build": "Unmodified Python modules and C++ pybindings compiled from the four optimized sources listed in setup.py. CPython 3.13, macOS arm64, pybind11 3.0.1, GMP and zlib.",
+  "checker_extension_sha256": "2d5aebf8cab76cb1967daf6ca8e173ff277cd161f40f2a917c9331e3b56b34de",
+  "checker_flags": [
+    "--wcnf"
+  ],
+  "checks": [
+    {
+      "proof": "toy.pbp",
+      "exit": 0,
+      "stdout": "Running VeriPB version 2.3.0\ns VERIFIED BOUNDS 3 <= obj <= 3\nVerification succeeded.\n",
+      "stderr": ""
+    },
+    {
+      "proof": "toy-truncated.pbp",
+      "exit": 5,
+      "stdout": "Running VeriPB version 2.3.0\nVerification failed.\nHint: Proof is missing conclusion (If proof does not have a conclusion, use 'conclusion NONE').\n",
+      "stderr": ""
+    }
+  ]
+}
