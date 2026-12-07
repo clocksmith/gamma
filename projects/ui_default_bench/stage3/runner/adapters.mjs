@@ -1,0 +1,264 @@
+// Multi-CLI adapters and sandbox wrappers for Stage 3 (claude, agy, codex).
+// Every CLI runs inside the same filesystem-isolated container on Linux so no
+// builder can read ~/deco, ~/.local/state/deco, or host conversation transcripts.
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+
+export function resolvePath(p) {
+  return typeof p === 'string' && p.startsWith('~/') ? path.join(os.homedir(), p.slice(2)) : p;
+}
+
+/**
+ * Wraps a command for sandboxed execution inside `ownDir`.
+ * On Linux, uses Docker with read-only host tool mounts and isolated tmpfs
+ * overlays over host agent session/transcript directories.
+ */
+export function sandboxedForCli(ownDir, cli = 'claude') {
+  const home = os.homedir();
+  const real = fs.realpathSync(ownDir);
+
+  if (process.platform === 'linux') {
+    const info = os.userInfo();
+    const image = process.env.STAGE3_DOCKER_IMAGE || 'ubuntu:24.04';
+    const baseRoMounts = [
+      '/usr',
+      '/lib',
+      '/lib64',
+      '/etc/ssl',
+      '/etc/ca-certificates',
+      '/etc/passwd',
+      '/etc/group',
+      path.join(home, '.local/bin'),
+      path.join(home, '.cache/ms-playwright'),
+      path.join(home, '.gitconfig'),
+    ];
+    const dockerArgs = [
+      'run', '--rm', '--network=host', '--shm-size=1g',
+      '--user', `${info.uid}:${info.gid}`,
+      '-e', `HOME=${home}`,
+      '-e', `PATH=${path.join(home, '.local/bin')}:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`,
+      '-e', 'CI=1',
+      '-w', real,
+    ];
+    for (const src of baseRoMounts) {
+      if (fs.existsSync(src)) dockerArgs.push('-v', `${src}:${src}:ro`);
+    }
+
+    if (cli === 'claude') {
+      const shareClaude = path.join(home, '.local/share/claude');
+      const claudeJson = path.join(home, '.claude.json');
+      const claudeDir = path.join(home, '.claude');
+      if (fs.existsSync(shareClaude)) dockerArgs.push('-v', `${shareClaude}:${shareClaude}:ro`);
+      if (fs.existsSync(claudeJson)) dockerArgs.push('-v', `${claudeJson}:${claudeJson}`);
+      if (fs.existsSync(claudeDir)) dockerArgs.push('-v', `${claudeDir}:${claudeDir}`);
+      dockerArgs.push(
+        '--tmpfs', path.join(home, '.claude/projects'),
+        '--tmpfs', path.join(home, '.claude/file-history'),
+      );
+    } else if (cli === 'codex') {
+      const codexDir = path.join(home, '.codex');
+      dockerArgs.push('--tmpfs', codexDir);
+      for (const rel of ['packages', 'auth.json', 'config.toml']) {
+        const p = path.join(codexDir, rel);
+        if (fs.existsSync(p)) dockerArgs.push('-v', `${p}:${p}:ro`);
+      }
+    } else if (cli === 'agy') {
+      const geminiDir = path.join(home, '.gemini');
+      const agyDir = path.join(geminiDir, 'antigravity-cli');
+      dockerArgs.push('--tmpfs', geminiDir, '--tmpfs', agyDir);
+      for (const rel of ['antigravity-oauth-token', 'builtin', 'settings.json']) {
+        const p = path.join(agyDir, rel);
+        if (fs.existsSync(p)) dockerArgs.push('-v', `${p}:${p}:ro`);
+      }
+    } else if (cli !== 'none') {
+      throw new Error(`Unknown CLI for sandbox: ${cli}`);
+    }
+
+    dockerArgs.push(
+      '--tmpfs', path.join(home, '.npm'),
+      '-v', `${real}:${real}`,
+      image,
+    );
+    return (command, args) => ['docker', [...dockerArgs, command, ...args]];
+  }
+
+  // macOS sandbox-exec fallback.
+  const slug = real.replace(/[^a-zA-Z0-9]/g, '-');
+  const taskRoot = `/private/tmp/claude-${os.userInfo().uid}`;
+  const denied = [
+    path.join(home, '.local/state/deco'),
+    path.join(home, 'deco'),
+    path.join(home, '.claude/projects'),
+    path.join(home, '.claude/file-history'),
+    path.join(home, '.codex/sessions'),
+    path.join(home, '.gemini/antigravity-cli/brain'),
+    taskRoot,
+  ];
+  const allowed = [real, path.join(home, '.claude/projects', slug), path.join(taskRoot, slug)];
+  const ancestors = [];
+  for (const leaf of allowed) {
+    for (let dir = path.dirname(leaf); dir !== path.dirname(dir); dir = path.dirname(dir)) {
+      if (!ancestors.includes(dir)) ancestors.push(dir);
+    }
+  }
+  const q = (v) => JSON.stringify(v);
+  const profile = [
+    '(version 1)',
+    '(allow default)',
+    `(deny file-read* file-write* ${denied.map((d) => `(subpath ${q(d)})`).join(' ')})`,
+    `(allow file-read* ${ancestors.map((d) => `(literal ${q(d)})`).join(' ')})`,
+    `(allow file-read* file-write* ${allowed.map((d) => `(subpath ${q(d)})`).join(' ')})`,
+  ].join('\n');
+  return (command, args) => ['sandbox-exec', ['-p', profile, command, ...args]];
+}
+
+/**
+ * Builds the headless CLI invocation for a pinned agent configuration.
+ */
+export function buildCliInvocation(agent, prompt, { cwd, capUsd, timeoutMinutes = 20 } = {}) {
+  const { cli, model, effort = 'medium' } = agent;
+  if (cli === 'claude') {
+    const args = [
+      '--print', prompt,
+      '--model', model,
+      '--effort', effort,
+      '--output-format', 'stream-json',
+      '--verbose',
+      '--dangerously-skip-permissions',
+      '--setting-sources', 'project',
+      '--strict-mcp-config',
+      '--mcp-config', '{"mcpServers":{}}',
+      '--disallowedTools', 'Agent', 'WebSearch', 'WebFetch', 'Workflow', 'Skill', 'ScheduleWakeup',
+    ];
+    if (capUsd != null) args.push('--max-budget-usd', String(capUsd));
+    return { command: 'claude', args };
+  }
+  if (cli === 'agy') {
+    const args = [
+      '--print', prompt,
+      '--model', model,
+      '--effort', effort,
+      '--output-format', 'stream-json',
+      '--print-timeout', `${timeoutMinutes}m`,
+      '--dangerously-skip-permissions',
+      '--disable-slash-commands',
+    ];
+    return { command: 'agy', args };
+  }
+  if (cli === 'codex') {
+    const args = [
+      'exec', prompt,
+      '--model', model,
+      '-c', `model_reasoning_effort="${effort}"`,
+      '--json',
+      '--dangerously-bypass-approvals-and-sandbox',
+      '--ephemeral',
+      '--skip-git-repo-check',
+    ];
+    if (cwd) args.push('-C', cwd);
+    return { command: 'codex', args };
+  }
+  throw new Error(`Unsupported CLI: ${cli}`);
+}
+
+/**
+ * Computes USD from token counts using a pinned per-1M-token price table.
+ * Pricing fields: { inputPerM, cacheReadPerM, cacheWritePerM, outputPerM }.
+ */
+export function estimateCostUsd(tokens, pricing) {
+  if (!pricing || !tokens) return null;
+  const n = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : 0);
+  const total =
+    (n(tokens.input) * n(pricing.inputPerM) +
+      n(tokens.cacheRead) * n(pricing.cacheReadPerM) +
+      n(tokens.cacheWrite) * n(pricing.cacheWritePerM) +
+      (n(tokens.output) + n(tokens.thinking)) * n(pricing.outputPerM)) /
+    1_000_000;
+  return Math.round(total * 1e6) / 1e6;
+}
+
+/**
+ * Parses NDJSON / JSON event streams from claude, agy, or codex into one normalized record.
+ */
+export function parseCliEvents(cli, rawText, pricing = null) {
+  const lines = String(rawText || '')
+    .split('\n')
+    .map((l) => l.trim())
+    .filter(Boolean);
+  const events = [];
+  for (const line of lines) {
+    try {
+      events.push(JSON.parse(line));
+    } catch {
+      // ignore non-JSON diagnostic lines
+    }
+  }
+
+  if (cli === 'claude') {
+    const result = [...events].reverse().find((e) => e.type === 'result') || null;
+    if (!result) return { ended: 'no-result', turns: null, tokens: null, costUsd: null, costSource: null };
+    const u = result.usage || {};
+    const tokens = {
+      input: u.input_tokens ?? 0,
+      cacheRead: u.cache_read_input_tokens ?? 0,
+      cacheWrite: u.cache_creation_input_tokens ?? 0,
+      output: u.output_tokens ?? 0,
+      thinking: u.output_tokens_details?.thinking_tokens ?? 0,
+    };
+    const reported = typeof result.total_cost_usd === 'number' ? result.total_cost_usd : null;
+    return {
+      ended: result.subtype || (result.is_error ? 'error' : 'success'),
+      turns: result.num_turns ?? null,
+      tokens,
+      costUsd: reported ?? estimateCostUsd(tokens, pricing),
+      costSource: reported != null ? 'cli-reported' : pricing ? 'price-table' : null,
+    };
+  }
+
+  if (cli === 'agy') {
+    const result = [...events].reverse().find((e) => typeof e.status === 'string' && e.usage) || null;
+    if (!result) return { ended: 'no-result', turns: null, tokens: null, costUsd: null, costSource: null };
+    const u = result.usage || {};
+    const tokens = {
+      input: u.input_tokens ?? 0,
+      cacheRead: u.cache_read_tokens ?? 0,
+      cacheWrite: 0,
+      output: u.output_tokens ?? 0,
+      thinking: u.thinking_tokens ?? 0,
+    };
+    return {
+      ended: result.status === 'SUCCESS' ? 'success' : String(result.status).toLowerCase(),
+      turns: result.num_turns ?? null,
+      tokens,
+      costUsd: estimateCostUsd(tokens, pricing),
+      costSource: pricing ? 'price-table' : null,
+    };
+  }
+
+  if (cli === 'codex') {
+    const completed = events.filter((e) => e.type === 'turn.completed');
+    const failed = events.find((e) => e.type === 'turn.failed');
+    if (completed.length === 0) {
+      return { ended: failed ? 'error' : 'no-result', turns: null, tokens: null, costUsd: null, costSource: null };
+    }
+    const tokens = { input: 0, cacheRead: 0, cacheWrite: 0, output: 0, thinking: 0 };
+    for (const ev of completed) {
+      const u = ev.usage || {};
+      tokens.input += u.input_tokens ?? 0;
+      tokens.cacheRead += u.cached_input_tokens ?? 0;
+      tokens.cacheWrite += u.cache_write_input_tokens ?? 0;
+      tokens.output += u.output_tokens ?? 0;
+      tokens.thinking += u.reasoning_output_tokens ?? 0;
+    }
+    return {
+      ended: failed ? 'error' : 'success',
+      turns: completed.length,
+      tokens,
+      costUsd: estimateCostUsd(tokens, pricing),
+      costSource: pricing ? 'price-table' : null,
+    };
+  }
+
+  throw new Error(`Unsupported CLI: ${cli}`);
+}
