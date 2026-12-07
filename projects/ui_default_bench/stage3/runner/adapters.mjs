@@ -30,6 +30,7 @@ export function sandboxedForCli(ownDir, cli = 'claude', extraEnv = {}) {
       '/etc/passwd',
       '/etc/group',
       path.join(home, '.local/bin'),
+      path.join(home, '.nvm'),
       path.join(home, '.cache/ms-playwright'),
       path.join(home, '.gitconfig'),
     ];
