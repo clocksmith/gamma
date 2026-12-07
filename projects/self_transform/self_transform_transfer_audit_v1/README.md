@@ -1,6 +1,6 @@
 # Transfer audit v1 (development)
 
-**Status:** development. Nothing sealed. Route A steps 1 and 2 of the owner's 2026-12-06 plan: can a
+**Status:** development. Nothing sealed. Route A steps 1 to 3 of the owner's 2026-12-06 plan: can a
 cheap same-parent audit predict, before the next research cycle, whether a proposer change will
 transfer, needs its carried state, or does nothing? Route B (another self-modifying proposer) stays
 closed under the [v4_dev reopen condition](../self_transform_neural_proposer_v4_dev/README.md). The
@@ -11,6 +11,7 @@ Self-Transform paper remains a negative result.
 | [exploratory/crossed-probe-2026-12-06](exploratory/crossed-probe-2026-12-06/RECORD.md) | Step 1. The unarchived 10/12 vs 7/12 probe, recorded with its provenance, and a pinned, replayed reconstruction. The reported pattern does not reproduce. |
 | [benchmark/](benchmark/build_benchmark.py) | Step 2. Retrospective benchmark: 126 decision items from 16 archived lineage groups. Whole groups (study × family) are held out; the audit view exposes only records known at each decision point. |
 | [PROTOCOL-DRAFT.md](PROTOCOL-DRAFT.md) | Proposed transfer metric, equal-cost baselines, win criteria and reserved confirmation seeds. Waits for owner decisions before anything is sealed. |
+| [lab/](lab/RECORD.md) | Step 3, development only. Audit, five equal-budget baselines and planted controls on fresh secant lineages; transfer, attribution and refusal scored separately with lineage-paired uncertainty. The audit did not qualify: below reset-only on planted transfers (-0.110 BA, CI [-0.272, -0.042]). Not sealed. |
 
 ## Commands (from the Gamma root)
 

@@ -8,6 +8,7 @@ const projects = [
   "self_transform_curvature_v1",
   "self_transform_secant_regen_v1",
   "self_transform_subspace_v1",
+  "self_transform_transfer_audit_v1/lab",
   "self_transform_v1",
   "self_transform_v2",
   "self_transform_v3",

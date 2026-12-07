@@ -1,0 +1,375 @@
+{
+ "schema": "gamma.self-transform-transfer-audit.tuned-config/v1",
+ "status": "frozen before the check run; development",
+ "tuneCells": {
+  "path": ".work/transfer-audit-dev-tune-01.json",
+  "sha256": "8d2862eaaf8f541800a2bbd1570c8540a6062c714101eb09c392a37c5bb2d3b8"
+ },
+ "selection": "max transfer BA, then attribution BA, then lower mean calls, on tune lineages only",
+ "chosen": {
+  "audit": {
+   "n0": 3,
+   "q": 0.9,
+   "capCells": 16
+  },
+  "auditHalf": {
+   "n0": 2,
+   "q": 0.95,
+   "capCells": 8
+  },
+  "q": {
+   "end_to_end": 0.975,
+   "reset_only": 0.95,
+   "retain_only": 0.9,
+   "factorial": 0.9,
+   "base_rate": 0.9
+  }
+ },
+ "baseRate": {
+  "cls": "NO_GAIN",
+  "attr": "neither",
+  "pTransfer": 0.041666666666666664
+ },
+ "budgetCalls": 14432,
+ "delta": 0.01,
+ "truthQ": 0.975,
+ "grid": [
+  {
+   "cfg": {
+    "n0": 3,
+    "q": 0.9,
+    "capCells": 16
+   },
+   "n": 120,
+   "compatible": 96,
+   "transferBA": 0.44915966386554623,
+   "transferBrier": 0.2097528454202063,
+   "attributionBA": 0.3492302543507363,
+   "refusalRecall": 1,
+   "refusalPrecision": 1,
+   "meanCalls": 11034.466666666667,
+   "meanCallsCompatible": 13793.083333333334
+  },
+  {
+   "cfg": {
+    "n0": 2,
+    "q": 0.9,
+    "capCells": 16
+   },
+   "n": 120,
+   "compatible": 96,
+   "transferBA": 0.40154061624649856,
+   "transferBrier": 0.20937048269035344,
+   "attributionBA": 0.34621820615796517,
+   "refusalRecall": 1,
+   "refusalPrecision": 1,
+   "meanCalls": 10350.45,
+   "meanCallsCompatible": 12938.0625
+  },
+  {
+   "cfg": {
+    "n0": 2,
+    "q": 0.95,
+    "capCells": 8
+   },
+   "n": 120,
+   "compatible": 96,
+   "transferBA": 0.36918767507002803,
+   "transferBrier": 0.22346531883840212,
+   "attributionBA": 0.2476572958500669,
+   "refusalRecall": 1,
+   "refusalPrecision": 1,
+   "meanCalls": 5772.8,
+   "meanCallsCompatible": 7216
+  },
+  {
+   "cfg": {
+    "n0": 3,
+    "q": 0.975,
+    "capCells": 16
+   },
+   "n": 120,
+   "compatible": 96,
+   "transferBA": 0.365266106442577,
+   "transferBrier": 0.19155175385674741,
+   "attributionBA": 0.2784471218206158,
+   "refusalRecall": 1,
+   "refusalPrecision": 1,
+   "meanCalls": 11432.85,
+   "meanCallsCompatible": 14291.0625
+  },
+  {
+   "cfg": {
+    "n0": 2,
+    "q": 0.975,
+    "capCells": 16
+   },
+   "n": 120,
+   "compatible": 96,
+   "transferBA": 0.36134453781512604,
+   "transferBrier": 0.19935399861726333,
+   "attributionBA": 0.2784471218206158,
+   "refusalRecall": 1,
+   "refusalPrecision": 1,
+   "meanCalls": 11305.066666666668,
+   "meanCallsCompatible": 14131.333333333334
+  },
+  {
+   "cfg": {
+    "n0": 3,
+    "q": 0.95,
+    "capCells": 16
+   },
+   "n": 120,
+   "compatible": 96,
+   "transferBA": 0.3535014005602241,
+   "transferBrier": 0.19357649597850934,
+   "attributionBA": 0.39139892904953144,
+   "refusalRecall": 1,
+   "refusalPrecision": 1,
+   "meanCalls": 11297.55,
+   "meanCallsCompatible": 14121.9375
+  },
+  {
+   "cfg": {
+    "n0": 2,
+    "q": 0.9,
+    "capCells": 8
+   },
+   "n": 120,
+   "compatible": 96,
+   "transferBA": 0.3535014005602241,
+   "transferBrier": 0.22346531883840212,
+   "attributionBA": 0.26639892904953144,
+   "refusalRecall": 1,
+   "refusalPrecision": 1,
+   "meanCalls": 5772.8,
+   "meanCallsCompatible": 7216
+  },
+  {
+   "cfg": {
+    "n0": 2,
+    "q": 0.95,
+    "capCells": 16
+   },
+   "n": 120,
+   "compatible": 96,
+   "transferBA": 0.34957983193277314,
+   "transferBrier": 0.2005887754656407,
+   "attributionBA": 0.3853748326639893,
+   "refusalRecall": 1,
+   "refusalPrecision": 1,
+   "meanCalls": 10921.716666666667,
+   "meanCallsCompatible": 13652.145833333334
+  },
+  {
+   "cfg": {
+    "n0": 2,
+    "q": 0.975,
+    "capCells": 8
+   },
+   "n": 120,
+   "compatible": 96,
+   "transferBA": 0.3254901960784314,
+   "transferBrier": 0.22346531883840212,
+   "attributionBA": 0.2319277108433735,
+   "refusalRecall": 1,
+   "refusalPrecision": 1,
+   "meanCalls": 5772.8,
+   "meanCallsCompatible": 7216
+  }
+ ],
+ "baselineGrid": {
+  "end_to_end": [
+   {
+    "q": 0.975,
+    "n": 120,
+    "compatible": 96,
+    "transferBA": 0.5294117647058824,
+    "transferBrier": 0.4324425859325884,
+    "attributionBA": 0.28647925033467203,
+    "refusalRecall": 0,
+    "refusalPrecision": null,
+    "meanCalls": 13848,
+    "meanCallsCompatible": 13848
+   },
+   {
+    "q": 0.95,
+    "n": 120,
+    "compatible": 96,
+    "transferBA": 0.5254901960784314,
+    "transferBrier": 0.4324425859325884,
+    "attributionBA": 0.2834672021419009,
+    "refusalRecall": 0,
+    "refusalPrecision": null,
+    "meanCalls": 13848,
+    "meanCallsCompatible": 13848
+   },
+   {
+    "q": 0.9,
+    "n": 120,
+    "compatible": 96,
+    "transferBA": 0.5176470588235295,
+    "transferBrier": 0.4324425859325884,
+    "attributionBA": 0.30522088353413657,
+    "refusalRecall": 0,
+    "refusalPrecision": null,
+    "meanCalls": 13848,
+    "meanCallsCompatible": 13848
+   }
+  ],
+  "reset_only": [
+   {
+    "q": 0.95,
+    "n": 120,
+    "compatible": 96,
+    "transferBA": 0.4127450980392157,
+    "transferBrier": 0.14656707905557334,
+    "attributionBA": 0.30254350736278446,
+    "refusalRecall": 0,
+    "refusalPrecision": null,
+    "meanCalls": 14432,
+    "meanCallsCompatible": 14432
+   },
+   {
+    "q": 0.9,
+    "n": 120,
+    "compatible": 96,
+    "transferBA": 0.4049019607843138,
+    "transferBrier": 0.14656707905557334,
+    "attributionBA": 0.2965194109772423,
+    "refusalRecall": 0,
+    "refusalPrecision": null,
+    "meanCalls": 14432,
+    "meanCallsCompatible": 14432
+   },
+   {
+    "q": 0.975,
+    "n": 120,
+    "compatible": 96,
+    "transferBA": 0.3333333333333333,
+    "transferBrier": 0.14656707905557334,
+    "attributionBA": 0.2777777777777778,
+    "refusalRecall": 0,
+    "refusalPrecision": null,
+    "meanCalls": 14432,
+    "meanCallsCompatible": 14432
+   }
+  ],
+  "retain_only": [
+   {
+    "q": 0.9,
+    "n": 120,
+    "compatible": 96,
+    "transferBA": 0.39705882352941174,
+    "transferBrier": 0.16794810426181914,
+    "attributionBA": 0.31827309236947793,
+    "refusalRecall": 1,
+    "refusalPrecision": 1,
+    "meanCalls": 11545.6,
+    "meanCallsCompatible": 14432
+   },
+   {
+    "q": 0.975,
+    "n": 120,
+    "compatible": 96,
+    "transferBA": 0.3333333333333333,
+    "transferBrier": 0.16794810426181914,
+    "attributionBA": 0.3055555555555556,
+    "refusalRecall": 1,
+    "refusalPrecision": 1,
+    "meanCalls": 11545.6,
+    "meanCallsCompatible": 14432
+   },
+   {
+    "q": 0.95,
+    "n": 120,
+    "compatible": 96,
+    "transferBA": 0.3254901960784314,
+    "transferBrier": 0.16794810426181914,
+    "attributionBA": 0.2995314591700134,
+    "refusalRecall": 1,
+    "refusalPrecision": 1,
+    "meanCalls": 11545.6,
+    "meanCallsCompatible": 14432
+   }
+  ],
+  "factorial": [
+   {
+    "q": 0.9,
+    "n": 120,
+    "compatible": 96,
+    "transferBA": 0.46876750700280106,
+    "transferBrier": 0.1867418247226662,
+    "attributionBA": 0.37332663989290493,
+    "refusalRecall": 1,
+    "refusalPrecision": 1,
+    "meanCalls": 12988.8,
+    "meanCallsCompatible": 14432
+   },
+   {
+    "q": 0.95,
+    "n": 120,
+    "compatible": 96,
+    "transferBA": 0.36134453781512604,
+    "transferBrier": 0.1867418247226662,
+    "attributionBA": 0.27242302543507363,
+    "refusalRecall": 1,
+    "refusalPrecision": 1,
+    "meanCalls": 12988.8,
+    "meanCallsCompatible": 14432
+   },
+   {
+    "q": 0.975,
+    "n": 120,
+    "compatible": 96,
+    "transferBA": 0.3254901960784314,
+    "transferBrier": 0.1867418247226662,
+    "attributionBA": 0.2597054886211513,
+    "refusalRecall": 1,
+    "refusalPrecision": 1,
+    "meanCalls": 12988.8,
+    "meanCallsCompatible": 14432
+   }
+  ],
+  "base_rate": [
+   {
+    "q": 0.9,
+    "n": 120,
+    "compatible": 96,
+    "transferBA": 0.3333333333333333,
+    "transferBrier": 0.03993055555555559,
+    "attributionBA": 0.25,
+    "refusalRecall": 0,
+    "refusalPrecision": null,
+    "meanCalls": 0,
+    "meanCallsCompatible": 0
+   },
+   {
+    "q": 0.95,
+    "n": 120,
+    "compatible": 96,
+    "transferBA": 0.3333333333333333,
+    "transferBrier": 0.03993055555555559,
+    "attributionBA": 0.25,
+    "refusalRecall": 0,
+    "refusalPrecision": null,
+    "meanCalls": 0,
+    "meanCallsCompatible": 0
+   },
+   {
+    "q": 0.975,
+    "n": 120,
+    "compatible": 96,
+    "transferBA": 0.3333333333333333,
+    "transferBrier": 0.03993055555555559,
+    "attributionBA": 0.25,
+    "refusalRecall": 0,
+    "refusalPrecision": null,
+    "meanCalls": 0,
+    "meanCallsCompatible": 0
+   }
+  ]
+ },
+ "evaluatorSha256": "fb57105181890e7c02a593f40b2ebb0eff322d886342b9656a04adbb36b84ec3"
+}
