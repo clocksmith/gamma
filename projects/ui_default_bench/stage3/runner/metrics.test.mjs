@@ -22,6 +22,10 @@ describe('Stage 3 CLI adapters and token/dollar accounting', () => {
     const x = buildCliInvocation({ cli: 'codex', model: 'gpt-6.2-sol', effort: 'medium' }, 'hi', { cwd: '/tmp/work' });
     assert.equal(x.command, 'codex');
     assert.ok(x.args.includes('exec') && x.args.includes('--ephemeral'));
+
+    const o = buildCliInvocation({ cli: 'openai-api', model: 'gpt-6.2-sol', effort: 'medium' }, 'hi');
+    assert.equal(o.command, 'node');
+    assert.ok(o.args.includes('--model') && o.args.includes('gpt-6.2-sol'));
   });
 
   it('computes exact USD for all three providers without double-counting cached or reasoning tokens', () => {

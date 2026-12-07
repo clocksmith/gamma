@@ -4,6 +4,11 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ADAPTER_DIR = path.dirname(fileURLToPath(import.meta.url));
+const OPENAI_AGENT_HOST = path.join(ADAPTER_DIR, 'openai_api_agent.mjs');
+const OPENAI_AGENT_CONTAINER = '/opt/stage3/openai_api_agent.mjs';
 
 export function resolvePath(p) {
   return typeof p === 'string' && p.startsWith('~/') ? path.join(os.homedir(), p.slice(2)) : p;
@@ -75,6 +80,9 @@ export function sandboxedForCli(ownDir, cli = 'claude', extraEnv = {}) {
         const p = path.join(agyDir, rel);
         if (fs.existsSync(p)) dockerArgs.push('-v', `${p}:${p}:ro`);
       }
+    } else if (cli === 'openai-api') {
+      dockerArgs.push('-v', `${OPENAI_AGENT_HOST}:${OPENAI_AGENT_CONTAINER}:ro`);
+      if (process.env.OPENAI_API_KEY) dockerArgs.push('-e', 'OPENAI_API_KEY');
     } else if (cli !== 'none') {
       throw new Error(`Unknown CLI for sandbox: ${cli}`);
     }
@@ -162,6 +170,13 @@ export function buildCliInvocation(agent, prompt, { cwd, capUsd, timeoutMinutes 
     ];
     if (cwd) args.push('-C', cwd);
     return { command: 'codex', args };
+  }
+  if (cli === 'openai-api') {
+    const script = process.platform === 'linux' ? OPENAI_AGENT_CONTAINER : OPENAI_AGENT_HOST;
+    return {
+      command: 'node',
+      args: [script, '--model', model, '--effort', effort, '--prompt', prompt],
+    };
   }
   throw new Error(`Unsupported CLI: ${cli}`);
 }
@@ -266,7 +281,7 @@ export function parseCliEvents(cli, rawText, pricing = null) {
     };
   }
 
-  if (cli === 'codex') {
+  if (cli === 'codex' || cli === 'openai-api') {
     const completed = events.filter((e) => e.type === 'turn.completed');
     const failed = events.find((e) => e.type === 'turn.failed');
     if (completed.length === 0) {
