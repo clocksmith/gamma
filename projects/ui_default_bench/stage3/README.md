@@ -17,7 +17,7 @@ Every chain pairs `v2` and `r2` on the **exact same task, CLI, model, effort lev
 | --- | --- | --- | --- | --- |
 | **Opus** | `anthropic` | `claude` `2.1.332` | `claude-opus-5-5`, `--effort medium` | **Verified** (`ISO_OK`, exit `0`, `cli-reported` USD) |
 | **Neon** | `gemini` | `agy` `1.1.27` | `gemini-4-neon-medium`, `--effort medium` | **Verified** (`ISO_OK`, exit `0`, `stream-json` usage parsed) |
-| **Sol** | `openai` | `codex` `0.164.0` | **`gpt-6.2-sol`**, `model_reasoning_effort="medium"` | **BLOCKED on `suby` ChatGPT auth** (`model_not_in_accessible_catalog`; `gpt-6.2-sol` IS present in `mars`’s Codex catalog. Never substitute `gpt-6.1-sol` as `6.2`.) |
+| **Sol** | `openai` | `codex` `0.174.0` | **`gpt-6.2-sol`**, `model_reasoning_effort="medium"` | **Verified** (`ISO_OK`, exit `0`, `40.6 s`, `$0.0179` via price-table; never substitute `gpt-6.1-sol`) |
 
 ## Frozen Comparison Rules
 

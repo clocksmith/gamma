@@ -4,7 +4,13 @@
   "sealFile": "SEALED.pilot.json",
   "task": {
     "id": "dev-inventory-desk",
+    "app": "inventory",
     "role": "development-pilot",
+    "briefPath": "../stage1/briefs/inventory.md",
+    "simPath": "../stage1/sim/inventory-service.js",
+    "simDir": "example/src/services",
+    "simFile": "inventory-service.js",
+    "sealedSubdir": "pilot-sealed",
     "note": "Known development task kept strictly separate from the unseen Stage 3 scored holdout."
   },
   "arms": {
@@ -19,6 +25,34 @@
       "delivery": "npm",
       "localPath": "~/deco/react_starter",
       "commit": "a93843f2089f440409981bb08d48e8dac6b0fdd8"
+    }
+  },
+  "deliveries": {
+    "npm": {
+      "steps": [
+        ["npm", "install", "--no-audit", "--no-fund"],
+        ["npm", "run", "build"],
+        ["npm", "run", "build", "--workspace", "example"]
+      ],
+      "serveRoot": "example/dist/web",
+      "openPath": "/",
+      "brief": [
+        "- From a fresh clone, `npm install && npm run build && npm run build --workspace example`",
+        "  must succeed and leave the built app in `example/dist/web`, with",
+        "  `index.html` at its root, servable as static files from any path."
+      ]
+    },
+    "static": {
+      "steps": [],
+      "serveRoot": ".",
+      "openPath": "/example/",
+      "production": "harness-bundle",
+      "brief": [
+        "- This starter has no build step and no `package.json`; do not add either.",
+        "  From a fresh clone, with no command run, the repository root is served as",
+        "  static files and the app is opened at `example/index.html`. It must work",
+        "  when the repository is served from any path."
+      ]
     }
   },
   "agents": {
@@ -63,9 +97,7 @@
   "links": [
     "release",
     "change1",
-    "change2",
-    "diagnose",
-    "repair"
+    "change2"
   ],
   "providerCapsUsd": {
     "anthropic": 50.0,
