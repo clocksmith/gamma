@@ -45,6 +45,9 @@ def score(cases_path, frozen_hash, receipts_path):
                 controls[0]["parent_loss"] == controls[1]["parent_loss"], "Unmatched frozen parent")
         for row in controls:
             control, cells = row["control"], row["cells"]
+            parent_bytes = json.dumps(row["parent"], sort_keys=True, separators=(",", ":")).encode()
+            require(hashlib.sha256(parent_bytes).hexdigest() == row["parent_digest"], "Parent hash differs")
+            require(row["parent_gradient_calls"] == 3 and row["parent_loss_calls"] == 1, "Prefix budget")
             require(row["family"] == family, "Family mismatch")
             for rule in RULES:
                 for policy in POLICIES:
