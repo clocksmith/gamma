@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Runs the Stage 3 calibration pilot (1 matched v2/r2 pair per verified agent).
-# Waits when host load per core exceeds maxLoadPerCoreAtLaunch; stops immediately
-# on any unreconciled spend or provider cap block.
+# Agents (distinct providers) run in parallel so coding isn't serialized; serial
+# sequencing and load gating apply only to browser performance measurement.
 #
 #   bash stage3/runner/launch-pilot.sh opus neon sol
 set -u
@@ -28,12 +28,23 @@ run_chain() {
   return 1
 }
 
-stopped=0
-for agent in "${agents[@]}"; do
+run_agent_pair() {
+  local agent="$1" failed=0
   echo "$(date -u +%FT%TZ) pilot agent=$agent (paired v2 vs r2)"
   for arm in v2 r2; do
-    run_chain "$agent" "$arm" 1 || stopped=$((stopped + 1))
+    run_chain "$agent" "$arm" 1 || failed=$((failed + 1))
   done
+  return "$failed"
+}
+
+stopped=0
+pids=()
+for agent in "${agents[@]}"; do
+  run_agent_pair "$agent" &
+  pids+=("$!")
+done
+for pid in "${pids[@]}"; do
+  wait "$pid" || stopped=$((stopped + 1))
 done
 
 echo "$(date -u +%FT%TZ) pilot finished; chains stopped without result: $stopped"

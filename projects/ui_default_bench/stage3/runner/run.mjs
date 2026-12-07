@@ -413,10 +413,12 @@ async function runLink(config, { agentId, armId, rep, link }) {
   if (!arm) throw new Error(`Unknown arm: ${armId}`);
   verifyProbeReceipt(agentId, agent);
 
-  const lpc = loadPerCore();
-  if (lpc > config.limits.maxLoadPerCoreAtLaunch) {
-    console.error(`Machine too busy to launch: load per core ${lpc.toFixed(2)}`);
-    process.exit(3);
+  if (typeof config.limits.maxLoadPerCoreAtLaunch === 'number') {
+    const lpc = loadPerCore();
+    if (lpc > config.limits.maxLoadPerCoreAtLaunch) {
+      console.error(`Machine too busy to launch: load per core ${lpc.toFixed(2)}`);
+      process.exit(3);
+    }
   }
 
   const runId = `${config.task.app}-${agentId}-${armId}-${rep}`;
