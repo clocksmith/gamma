@@ -217,7 +217,8 @@ export function parseCliEvents(cli, rawText, pricing = null) {
   }
 
   if (cli === 'agy') {
-    const result = [...events].reverse().find((e) => typeof e.status === 'string' && e.usage) || null;
+    const wrapped = [...events].reverse().find((e) => e.event === 'result' && e.result) || null;
+    const result = wrapped ? wrapped.result : [...events].reverse().find((e) => typeof e.status === 'string' && e.usage) || null;
     if (!result) return { ended: 'no-result', turns: null, tokens: null, costUsd: null, costSource: null };
     const u = result.usage || {};
     const tokens = {

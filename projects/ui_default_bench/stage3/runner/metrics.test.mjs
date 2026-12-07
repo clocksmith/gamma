@@ -35,9 +35,12 @@ describe('Stage 3 CLI adapters', () => {
     assert.equal(claude.costSource, 'cli-reported');
 
     const agyRaw = JSON.stringify({
-      status: 'SUCCESS',
-      num_turns: 3,
-      usage: { input_tokens: 10000, output_tokens: 1000, thinking_tokens: 500, cache_read_tokens: 2000 },
+      event: 'result',
+      result: {
+        status: 'SUCCESS',
+        num_turns: 3,
+        usage: { input_tokens: 10000, output_tokens: 1000, thinking_tokens: 500, cache_read_tokens: 2000 },
+      },
     });
     const agy = parseCliEvents('agy', agyRaw, pricing);
     assert.equal(agy.ended, 'success');
