@@ -80,6 +80,16 @@ function must(command, args, options = {}) {
 }
 
 function loadPerCore() {
+  if (process.env.STAGE3_TEST_LOAD_FILE && fs.existsSync(process.env.STAGE3_TEST_LOAD_FILE)) {
+    const raw = fs.readFileSync(process.env.STAGE3_TEST_LOAD_FILE, 'utf8').trim();
+    const lines = raw.split('\n').filter(Boolean);
+    if (lines.length > 0) {
+      const val = Number(lines[0]);
+      if (lines.length > 1) fs.writeFileSync(process.env.STAGE3_TEST_LOAD_FILE, lines.slice(1).join('\n') + '\n');
+      else fs.rmSync(process.env.STAGE3_TEST_LOAD_FILE, { force: true });
+      if (Number.isFinite(val)) return val;
+    }
+  }
   return os.loadavg()[0] / Math.max(1, os.cpus().length);
 }
 
@@ -209,8 +219,10 @@ export function scoreDeterministicDiagnosis({ faultedDir, cleanControlDir, repro
 export function runSandboxedAgent(agent, prompt, { cwd, capUsd, timeoutMinutes, logFile, pricing }) {
   return new Promise((resolve) => {
     const inv = buildCliInvocation(agent, prompt, { cwd, capUsd, timeoutMinutes });
-    const box = sandboxedForCli(cwd, agent.cli);
-    const [cmd, args] = box(inv.command, inv.args);
+    const [cmd, args] =
+      process.env.STAGE3_TEST_NO_SANDBOX === '1'
+        ? [inv.command, inv.args]
+        : sandboxedForCli(cwd, agent.cli)(inv.command, inv.args);
     const startedAt = Date.now();
     const outChunks = [];
     const errChunks = [];
@@ -366,7 +378,10 @@ function sealedRoot(config) {
 
 function deliverWork(config, workDir, armId, stepsLog) {
   const delivery = config.deliveries[config.arms[armId].delivery];
-  const box = sandboxedForCli(workDir, 'none');
+  const box =
+    process.env.STAGE3_TEST_NO_SANDBOX === '1'
+      ? (c, a) => [c, a]
+      : sandboxedForCli(workDir, 'none');
   let ok = true;
   for (const [command, ...args] of delivery.steps) {
     const step = sh(...box(command, args), { cwd: workDir, timeout: 10 * 60_000 });

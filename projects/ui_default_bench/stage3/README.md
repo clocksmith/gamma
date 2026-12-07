@@ -40,6 +40,9 @@ Every chain pairs `v2` and `r2` on the **exact same task, CLI, model, effort lev
 
 ## Budget & Pilot Separation
 
-- **Approved hard cap:** **$50.00 per provider** (`anthropic`, `gemini`, `openai`), enforced atomically by `reserveAssignmentBudget()` across all three CLIs before every launch.
-- **Calibration pilot (`stage3.pilot.json`):** 1 matched pair (`v2` vs. `r2`) per verified agent on a **development task** (`dev-inventory-desk`), kept strictly separate from the unseen Stage 3 scored holdout. Per-assignment caps: `$8` release, `$4` change1, `$4` change2, `$3` diagnose, `$4` repair (`$23` max/chain → `$46` max/provider for 1 matched pair, safely under the `$50` provider cap).
+- **Approved hard dollar ceilings:** **$50.00 per provider** (`anthropic`, `gemini`, `openai` — **$150.00** total across all three providers), enforced atomically by `reserveAssignmentBudget()` across all three CLIs before every launch.
+- **Calibration pilot (`stage3.pilot.json`):**
+  - **Scope:** 1 matched pair (`v2` vs. `r2`) per verified agent (`opus`, `neon`, `sol` = **6 chains total**) on the known development task (`dev-inventory-desk`), kept strictly separate from the unseen Stage 3 scored holdout.
+  - **Links per chain:** **3 links** (`release`, `change1`, `change2`) — **no `diagnose` or `repair` links** in the calibration pilot (those are reserved for the unseen Stage 3 scored study).
+  - **Planned reservations:** `$8` (`release`) + `$4` (`change1`) + `$4` (`change2`) = **`$16` max per chain** → **`$32.00` planned reservations per provider pair** (**`$96.00`** total planned reservations across all three providers, well under the `$50.00/provider` / `$150.00` total hard ceilings).
 - **Reporting:** Never pool results across agents or tasks to hide that one agent or task is driving the difference.
