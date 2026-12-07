@@ -227,7 +227,7 @@ export function sandboxed(ownDir) {
       [path.join(home, '.claude'), path.join(home, '.claude'), 'rw'],
     ];
     const dockerArgs = [
-      'run', '--rm', '--init', '--network=host', '--shm-size=1g',
+      'run', '--rm', '--network=host', '--shm-size=1g',
       '--user', `${info.uid}:${info.gid}`,
       '-e', `HOME=${home}`,
       '-e', `PATH=${path.join(home, '.local/bin')}:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`,
