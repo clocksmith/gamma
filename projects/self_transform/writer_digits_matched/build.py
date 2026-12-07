@@ -13,7 +13,8 @@ PREFIX = 16
 STEPS = 24
 PILOT = 1487215
 ORACLE = [0, 0]  # calls and processed example gradients, including rejected line-search points
-RATES = {'fixed_retain': [.005, .012, .025, .05], 'tuned_sgd': [.1, .3, 1., 3.],
+CROSSED = ('fixed_reset', 'fixed_retain', 'evolving_reset', 'evolving_retain')
+RATES = {**{name: [.005, .012, .025, .05] for name in CROSSED}, 'tuned_sgd': [.1, .3, 1., 3.],
          'tuned_adam': [.003, .01, .03, .1], 'tuned_lbfgs': [.25, .5, 1., 2.]}
 
 
@@ -163,6 +164,10 @@ def main():
         calibration_budgets[name] = used
         rates[name] = grid[int(np.argmin(scores))]
         calibration[name] = scores
+    # Equal weights for the four calibration cells; every crossed outcome uses the same rate.
+    joint_scores = np.mean([calibration[name] for name in CROSSED], axis=0)
+    joint_rate = RATES['fixed_reset'][int(np.argmin(joint_scores))]
+    rates.update({name: joint_rate for name in CROSSED})
     names = ['static_parent', 'fixed_reset', 'fixed_retain', 'evolving_reset', 'evolving_retain',
              'tuned_adam', 'tuned_sgd', 'tuned_lbfgs']
     arrays = {name: [] for name in names}
@@ -177,7 +182,7 @@ def main():
                         'rms_learned_log_scale': float(np.sqrt(np.mean(state.phi**2)))})
         for name in names:
             start = ORACLE.copy()
-            w = state.w if name == 'static_parent' else fork(state, batches, train, name, rates.get(name, rates['fixed_retain']))
+            w = state.w if name == 'static_parent' else fork(state, batches, train, name, rates[name])
             calls, work = [end - old for old, end in zip(start, ORACLE)]
             if work != (0 if name == 'static_parent' else STEPS * 3072):
                 raise AssertionError('Fork budget mismatch')
