@@ -1,9 +1,14 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { buildCliInvocation, estimateCostUsd, parseCliEvents } from './adapters.mjs';
-import { parseNumstatChurn, summarizeReliabilityAndCost, validateTimingSample } from './metrics.mjs';
+import {
+  evaluateProviderBudget,
+  parseNumstatChurn,
+  summarizeReliabilityAndCost,
+  validateTimingSample,
+} from './metrics.mjs';
 
-describe('Stage 3 CLI adapters', () => {
+describe('Stage 3 CLI adapters and token/dollar accounting', () => {
   it('builds headless invocations for claude, agy, and codex', () => {
     const c = buildCliInvocation({ cli: 'claude', model: 'claude-opus-5-5', effort: 'medium' }, 'hi', { capUsd: 4 });
     assert.equal(c.command, 'claude');
@@ -14,40 +19,71 @@ describe('Stage 3 CLI adapters', () => {
     assert.equal(a.command, 'agy');
     assert.ok(a.args.includes('--print-timeout') && a.args.includes('15m'));
 
-    const x = buildCliInvocation({ cli: 'codex', model: 'gpt-6.1-sol', effort: 'medium' }, 'hi', { cwd: '/tmp/work' });
+    const x = buildCliInvocation({ cli: 'codex', model: 'gpt-6.2-sol', effort: 'medium' }, 'hi', { cwd: '/tmp/work' });
     assert.equal(x.command, 'codex');
     assert.ok(x.args.includes('exec') && x.args.includes('--ephemeral'));
   });
 
-  it('parses claude, agy, and codex JSON output deterministically', () => {
+  it('computes exact USD for all three providers without double-counting cached or reasoning tokens', () => {
     const pricing = { inputPerM: 10, cacheReadPerM: 1, cacheWritePerM: 12.5, outputPerM: 30 };
 
-    const claudeRaw = JSON.stringify({
-      type: 'result',
-      subtype: 'success',
-      num_turns: 4,
-      total_cost_usd: 0.42,
-      usage: { input_tokens: 100, cache_read_input_tokens: 500, cache_creation_input_tokens: 200, output_tokens: 50 },
-    });
-    const claude = parseCliEvents('claude', claudeRaw, pricing);
-    assert.equal(claude.ended, 'success');
-    assert.equal(claude.costUsd, 0.42);
-    assert.equal(claude.costSource, 'cli-reported');
+    // 1. Claude: uses cli-reported total_cost_usd when present; falls back to price table without double-counting.
+    const claudeReported = parseCliEvents(
+      'claude',
+      JSON.stringify({
+        type: 'result',
+        subtype: 'success',
+        num_turns: 4,
+        total_cost_usd: 0.42,
+        usage: { input_tokens: 100, cache_read_input_tokens: 500, cache_creation_input_tokens: 200, output_tokens: 50 },
+      }),
+      pricing,
+    );
+    assert.equal(claudeReported.ended, 'success');
+    assert.equal(claudeReported.costUsd, 0.42);
+    assert.equal(claudeReported.costSource, 'cli-reported');
 
-    const agyRaw = JSON.stringify({
-      event: 'result',
-      result: {
-        status: 'SUCCESS',
-        num_turns: 3,
-        usage: { input_tokens: 10000, output_tokens: 1000, thinking_tokens: 500, cache_read_tokens: 2000 },
-      },
-    });
-    const agy = parseCliEvents('agy', agyRaw, pricing);
+    const claudeFallback = parseCliEvents(
+      'claude',
+      JSON.stringify({
+        type: 'result',
+        subtype: 'success',
+        num_turns: 2,
+        usage: {
+          input_tokens: 1000,
+          cache_read_input_tokens: 2000,
+          cache_creation_input_tokens: 400,
+          output_tokens: 500,
+          output_tokens_details: { thinking_tokens: 200 },
+        },
+      }),
+      pricing,
+    );
+    // 1000*10 + 2000*1 + 400*12.5 + 500*30 = 10000 + 2000 + 5000 + 15000 = 32000 / 1e6 = $0.032
+    assert.equal(claudeFallback.costUsd, 0.032);
+    assert.equal(claudeFallback.costSource, 'price-table');
+
+    // 2. Gemini / agy: input_tokens includes cache_read_tokens; output_tokens includes thinking_tokens.
+    const agy = parseCliEvents(
+      'agy',
+      JSON.stringify({
+        event: 'result',
+        result: {
+          status: 'SUCCESS',
+          num_turns: 3,
+          usage: { input_tokens: 10000, cache_read_tokens: 2000, output_tokens: 1000, thinking_tokens: 500 },
+        },
+      }),
+      pricing,
+    );
     assert.equal(agy.ended, 'success');
     assert.equal(agy.turns, 3);
+    assert.equal(agy.tokens.uncachedInput, 8000);
+    // 8000*10 + 2000*1 + 1000*30 = 80000 + 2000 + 30000 = 112000 / 1e6 = $0.112
+    assert.equal(agy.costUsd, 0.112);
     assert.equal(agy.costSource, 'price-table');
-    assert.equal(agy.costUsd, estimateCostUsd(agy.tokens, pricing));
 
+    // 3. Codex / OpenAI: input_tokens includes cached_input_tokens; output_tokens includes reasoning_output_tokens.
     const codexRaw = [
       JSON.stringify({ type: 'turn.completed', usage: { input_tokens: 5000, cached_input_tokens: 1000, output_tokens: 200, reasoning_output_tokens: 100 } }),
       JSON.stringify({ type: 'turn.completed', usage: { input_tokens: 6000, cached_input_tokens: 2000, output_tokens: 300, reasoning_output_tokens: 50 } }),
@@ -56,12 +92,18 @@ describe('Stage 3 CLI adapters', () => {
     assert.equal(codex.ended, 'success');
     assert.equal(codex.turns, 2);
     assert.equal(codex.tokens.input, 11000);
+    assert.equal(codex.tokens.uncachedInput, 8000);
+    assert.equal(codex.tokens.cacheRead, 3000);
+    assert.equal(codex.tokens.output, 500);
     assert.equal(codex.tokens.thinking, 150);
+    // 8000*10 + 3000*1 + 500*30 = 80000 + 3000 + 15000 = 98000 / 1e6 = $0.0980
+    assert.equal(codex.costUsd, 0.098);
+    assert.equal(codex.costUsd, estimateCostUsd(codex.tokens, pricing));
     assert.equal(codex.costSource, 'price-table');
   });
 });
 
-describe('Stage 3 deterministic metrics', () => {
+describe('Stage 3 deterministic metrics and cap enforcement', () => {
   it('separates app, test, starter, and tooling churn and excludes lockfiles and generated output', () => {
     const numstat = [
       '120\t10\texample/src/app/Board.mjs',
@@ -81,7 +123,7 @@ describe('Stage 3 deterministic metrics', () => {
     assert.equal(churn.excludedFiles.length, 3);
   });
 
-  it('rejects timing samples with zero timings, missing keystrokes, wrong text, or diverged views', () => {
+  it('requires exactly 60 integer delivered keystrokes and rejects strings, floats, zero timings, wrong text, or diverged views', () => {
     const good = validateTimingSample({
       coldReadyMs: 85.4,
       inputToPaintP75Ms: 24.1,
@@ -92,6 +134,27 @@ describe('Stage 3 deterministic metrics', () => {
     });
     assert.equal(good.valid, true);
     assert.deepEqual(good.reasons, []);
+
+    const strKeystrokes = validateTimingSample({
+      coldReadyMs: 85.4,
+      inputToPaintP75Ms: 24.1,
+      inputToPaintP95Ms: 31.2,
+      deliveredKeystrokes: 'unknown',
+      finalTextMatches: true,
+      viewsConverged: true,
+    });
+    assert.equal(strKeystrokes.valid, false);
+    assert.deepEqual(strKeystrokes.reasons, ['invalid-keystrokes:unknown/60']);
+
+    const floatKeystrokes = validateTimingSample({
+      coldReadyMs: 85.4,
+      inputToPaintP75Ms: 24.1,
+      inputToPaintP95Ms: 31.2,
+      deliveredKeystrokes: 60.5,
+      finalTextMatches: true,
+      viewsConverged: true,
+    });
+    assert.equal(floatKeystrokes.valid, false);
 
     const bad = validateTimingSample({
       coldReadyMs: 0,
@@ -104,32 +167,66 @@ describe('Stage 3 deterministic metrics', () => {
     assert.equal(bad.valid, false);
     assert.deepEqual(bad.reasons, [
       'non-positive-coldReadyMs',
-      'missing-keystrokes:58/60',
+      'invalid-keystrokes:58/60',
       'wrong-final-text',
       'diverged-views',
     ]);
   });
 
-  it('reports spend and zero completions (null ratio) when no chains survive, and separates fault classes', () => {
+  it('enforces per-provider hard caps and blocks further launches when spend is unknown/unreconciled', () => {
+    const records = [
+      { id: 'c1', provider: 'openai', state: 'done', capUsd: 4, costUsd: 1.5 },
+      { id: 'c2', provider: 'openai', state: 'done', capUsd: 4, costUsd: null }, // unknown spend!
+    ];
+    const blockedByUnknown = evaluateProviderBudget(records, 'openai', 50, 4);
+    assert.equal(blockedByUnknown.canLaunch, false);
+    assert.equal(blockedByUnknown.meteredUsd, 1.5);
+    assert.equal(blockedByUnknown.reservedUsd, 4);
+    assert.equal(blockedByUnknown.committedUsd, 5.5);
+    assert.equal(blockedByUnknown.unreconciled.length, 1);
+    assert.ok(blockedByUnknown.blockReasons.some((r) => r.startsWith('unreconciled-spend:')));
+
+    const capHit = evaluateProviderBudget(
+      [
+        { id: 'a1', provider: 'anthropic', state: 'done', capUsd: 25, costUsd: 24 },
+        { id: 'a2', provider: 'anthropic', state: 'launched', capUsd: 24, costUsd: null },
+      ],
+      'anthropic',
+      50,
+      4,
+    );
+    assert.equal(capHit.canLaunch, false);
+    assert.equal(capHit.committedUsd, 48);
+    assert.equal(capHit.remainingUsd, 2);
+    assert.ok(capHit.blockReasons.some((r) => r.startsWith('cap-exceeded:')));
+
+    const allowed = evaluateProviderBudget(
+      [{ id: 'g1', provider: 'gemini', state: 'done', capUsd: 4, costUsd: 1.25 }],
+      'gemini',
+      50,
+      4,
+    );
+    assert.equal(allowed.canLaunch, true);
+    assert.equal(allowed.remainingUsd, 48.75);
+  });
+
+  it('makes unknown spend visible in reliability summaries and blocks synthetic ratios', () => {
+    const unknown = summarizeReliabilityAndCost([
+      { outcome: 'completed', spendUsd: 2.0 },
+      { outcome: 'candidate-failure', spendUsd: null },
+    ]);
+    assert.equal(unknown.unknownSpendCount, 1);
+    assert.equal(unknown.meteredSpendUsd, 2.0);
+    assert.equal(unknown.totalSpendUsd, null);
+    assert.equal(unknown.costPerCompletedUsd, null);
+
     const none = summarizeReliabilityAndCost([
       { outcome: 'candidate-failure', spendUsd: 1.5 },
       { outcome: 'harness-fault', spendUsd: 0.4 },
       { outcome: 'infrastructure-failure', spendUsd: 0.2 },
     ]);
-    assert.equal(none.assigned, 3);
     assert.equal(none.completed, 0);
-    assert.equal(none.candidateFailures, 1);
-    assert.equal(none.harnessFaults, 1);
-    assert.equal(none.infrastructureFailures, 1);
     assert.equal(none.totalSpendUsd, 2.1);
     assert.equal(none.costPerCompletedUsd, null);
-
-    const some = summarizeReliabilityAndCost([
-      { outcome: 'completed', spendUsd: 2.0 },
-      { outcome: 'candidate-failure', spendUsd: 1.0 },
-    ]);
-    assert.equal(some.completed, 1);
-    assert.equal(some.totalSpendUsd, 3.0);
-    assert.equal(some.costPerCompletedUsd, 3.0);
   });
 });

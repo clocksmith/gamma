@@ -14,7 +14,7 @@ export function resolvePath(p) {
  * On Linux, uses Docker with read-only host tool mounts and isolated tmpfs
  * overlays over host agent session/transcript directories.
  */
-export function sandboxedForCli(ownDir, cli = 'claude') {
+export function sandboxedForCli(ownDir, cli = 'claude', extraEnv = {}) {
   const home = os.homedir();
   const real = fs.realpathSync(ownDir);
 
@@ -41,6 +41,9 @@ export function sandboxedForCli(ownDir, cli = 'claude') {
       '-e', 'CI=1',
       '-w', real,
     ];
+    for (const [k, v] of Object.entries(extraEnv)) {
+      if (v !== undefined && v !== null) dockerArgs.push('-e', `${k}=${v}`);
+    }
     for (const src of baseRoMounts) {
       if (fs.existsSync(src)) dockerArgs.push('-v', `${src}:${src}:ro`);
     }
@@ -163,23 +166,36 @@ export function buildCliInvocation(agent, prompt, { cwd, capUsd, timeoutMinutes 
 }
 
 /**
- * Computes USD from token counts using a pinned per-1M-token price table.
- * Pricing fields: { inputPerM, cacheReadPerM, cacheWritePerM, outputPerM }.
+ * Computes USD from normalized token counts using a pinned per-1M-token price table.
+ *
+ * Normalized token contract (all providers):
+ *   uncachedInput: input tokens billed at `inputPerM` (excludes cacheRead/cacheWrite)
+ *   cacheRead:     cached input tokens billed at `cacheReadPerM`
+ *   cacheWrite:    cache-creation input tokens billed at `cacheWritePerM`
+ *   output:        total billable output tokens billed at `outputPerM` (already includes thinking/reasoning)
  */
 export function estimateCostUsd(tokens, pricing) {
   if (!pricing || !tokens) return null;
-  const n = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : 0);
+  const n = (v) => (typeof v === 'number' && Number.isFinite(v) && v >= 0 ? v : 0);
   const total =
-    (n(tokens.input) * n(pricing.inputPerM) +
+    (n(tokens.uncachedInput) * n(pricing.inputPerM) +
       n(tokens.cacheRead) * n(pricing.cacheReadPerM) +
       n(tokens.cacheWrite) * n(pricing.cacheWritePerM) +
-      (n(tokens.output) + n(tokens.thinking)) * n(pricing.outputPerM)) /
+      n(tokens.output) * n(pricing.outputPerM)) /
     1_000_000;
   return Math.round(total * 1e6) / 1e6;
 }
 
 /**
  * Parses NDJSON / JSON event streams from claude, agy, or codex into one normalized record.
+ *
+ * Provider-specific token inclusion rules:
+ * - claude: `input_tokens` is uncached input; `cache_read_input_tokens` and
+ *   `cache_creation_input_tokens` are additive; `output_tokens` includes thinking.
+ * - agy: `input_tokens` includes `cache_read_tokens`; `output_tokens` includes
+ *   `thinking_tokens` (verified: input_tokens + output_tokens === total_tokens).
+ * - codex (OpenAI): `input_tokens` includes `cached_input_tokens`; `output_tokens`
+ *   includes `reasoning_output_tokens`.
  */
 export function parseCliEvents(cli, rawText, pricing = null) {
   const lines = String(rawText || '')
@@ -199,14 +215,20 @@ export function parseCliEvents(cli, rawText, pricing = null) {
     const result = [...events].reverse().find((e) => e.type === 'result') || null;
     if (!result) return { ended: 'no-result', turns: null, tokens: null, costUsd: null, costSource: null };
     const u = result.usage || {};
+    const uncachedInput = u.input_tokens ?? 0;
+    const cacheRead = u.cache_read_input_tokens ?? 0;
+    const cacheWrite = u.cache_creation_input_tokens ?? 0;
+    const output = u.output_tokens ?? 0;
+    const thinking = u.output_tokens_details?.thinking_tokens ?? 0;
     const tokens = {
-      input: u.input_tokens ?? 0,
-      cacheRead: u.cache_read_input_tokens ?? 0,
-      cacheWrite: u.cache_creation_input_tokens ?? 0,
-      output: u.output_tokens ?? 0,
-      thinking: u.output_tokens_details?.thinking_tokens ?? 0,
+      input: uncachedInput + cacheRead + cacheWrite,
+      uncachedInput,
+      cacheRead,
+      cacheWrite,
+      output,
+      thinking,
     };
-    const reported = typeof result.total_cost_usd === 'number' ? result.total_cost_usd : null;
+    const reported = typeof result.total_cost_usd === 'number' && Number.isFinite(result.total_cost_usd) ? result.total_cost_usd : null;
     return {
       ended: result.subtype || (result.is_error ? 'error' : 'success'),
       turns: result.num_turns ?? null,
@@ -221,12 +243,18 @@ export function parseCliEvents(cli, rawText, pricing = null) {
     const result = wrapped ? wrapped.result : [...events].reverse().find((e) => typeof e.status === 'string' && e.usage) || null;
     if (!result) return { ended: 'no-result', turns: null, tokens: null, costUsd: null, costSource: null };
     const u = result.usage || {};
+    const input = u.input_tokens ?? 0;
+    const cacheRead = u.cache_read_tokens ?? 0;
+    const uncachedInput = Math.max(0, input - cacheRead);
+    const output = u.output_tokens ?? 0;
+    const thinking = u.thinking_tokens ?? 0;
     const tokens = {
-      input: u.input_tokens ?? 0,
-      cacheRead: u.cache_read_tokens ?? 0,
+      input,
+      uncachedInput,
+      cacheRead,
       cacheWrite: 0,
-      output: u.output_tokens ?? 0,
-      thinking: u.thinking_tokens ?? 0,
+      output,
+      thinking,
     };
     return {
       ended: result.status === 'SUCCESS' ? 'success' : String(result.status).toLowerCase(),
@@ -243,15 +271,21 @@ export function parseCliEvents(cli, rawText, pricing = null) {
     if (completed.length === 0) {
       return { ended: failed ? 'error' : 'no-result', turns: null, tokens: null, costUsd: null, costSource: null };
     }
-    const tokens = { input: 0, cacheRead: 0, cacheWrite: 0, output: 0, thinking: 0 };
+    let input = 0;
+    let cacheRead = 0;
+    let cacheWrite = 0;
+    let output = 0;
+    let thinking = 0;
     for (const ev of completed) {
       const u = ev.usage || {};
-      tokens.input += u.input_tokens ?? 0;
-      tokens.cacheRead += u.cached_input_tokens ?? 0;
-      tokens.cacheWrite += u.cache_write_input_tokens ?? 0;
-      tokens.output += u.output_tokens ?? 0;
-      tokens.thinking += u.reasoning_output_tokens ?? 0;
+      input += u.input_tokens ?? 0;
+      cacheRead += u.cached_input_tokens ?? 0;
+      cacheWrite += u.cache_write_input_tokens ?? 0;
+      output += u.output_tokens ?? 0;
+      thinking += u.reasoning_output_tokens ?? 0;
     }
+    const uncachedInput = Math.max(0, input - cacheRead - cacheWrite);
+    const tokens = { input, uncachedInput, cacheRead, cacheWrite, output, thinking };
     return {
       ended: failed ? 'error' : 'success',
       turns: completed.length,

@@ -1,5 +1,6 @@
-// Deterministic metrics, churn classification, timing receipt validation, and
-// reliability/cost aggregation for Stage 3. Zero LLM judges.
+// Deterministic metrics, churn classification, timing receipt validation,
+// spend/cap enforcement, and reliability/cost aggregation for Stage 3.
+// Zero LLM judges.
 import { spawnSync } from 'node:child_process';
 
 const EXCLUDED_CHURN_RE = [
@@ -76,9 +77,8 @@ export function measureRepoChurn(repoDir, baseSha, headSha = 'HEAD') {
 
 /**
  * Strictly validates a browser timing sample (Rule 4).
- * Rejects any sample with non-positive timings, missing keystrokes, wrong final
- * text, or diverged views, returning explicit rejection reasons so rejected and
- * missing samples are always published alongside valid ones.
+ * Rejects any sample with non-positive timings, non-integer or non-exact
+ * delivered keystrokes, wrong final text, or diverged views.
  */
 export function validateTimingSample(sample, contract = {}) {
   const requiredKeystrokes = contract.requiredKeystrokes ?? 60;
@@ -95,8 +95,8 @@ export function validateTimingSample(sample, contract = {}) {
   if (!(typeof sample.inputToPaintP95Ms === 'number' && Number.isFinite(sample.inputToPaintP95Ms) && sample.inputToPaintP95Ms > 0)) {
     reasons.push('non-positive-inputToPaintP95Ms');
   }
-  if ((sample.deliveredKeystrokes ?? 0) < requiredKeystrokes) {
-    reasons.push(`missing-keystrokes:${sample.deliveredKeystrokes ?? 0}/${requiredKeystrokes}`);
+  if (!Number.isInteger(sample.deliveredKeystrokes) || sample.deliveredKeystrokes !== requiredKeystrokes) {
+    reasons.push(`invalid-keystrokes:${String(sample.deliveredKeystrokes)}/${requiredKeystrokes}`);
   }
   if (sample.finalTextMatches !== true) {
     reasons.push('wrong-final-text');
@@ -108,9 +108,75 @@ export function validateTimingSample(sample, contract = {}) {
 }
 
 /**
+ * Evaluates a provider's spend ledger and decides whether a new assignment
+ * costing up to `nextCapUsd` is allowed to launch.
+ *
+ * Rules:
+ * - Unknown / missing spend is NEVER counted as $0: it is reserved at its
+ *   assignment `capUsd` and marked unreconciled.
+ * - Any unreconciled (finished without known spend) assignment BLOCKS all
+ *   further launches for that provider until reconciled.
+ * - Launching is blocked if `committedUsd + nextCapUsd > providerCapUsd`.
+ */
+export function evaluateProviderBudget(records, provider, providerCapUsd, nextCapUsd = 0) {
+  let meteredUsd = 0;
+  let reservedUsd = 0;
+  const unreconciled = [];
+  const inFlight = [];
+
+  for (const rec of records) {
+    if (rec.provider !== provider) continue;
+    const cap = typeof rec.capUsd === 'number' && Number.isFinite(rec.capUsd) && rec.capUsd >= 0 ? rec.capUsd : null;
+    const cost = typeof rec.costUsd === 'number' && Number.isFinite(rec.costUsd) && rec.costUsd >= 0 ? rec.costUsd : null;
+
+    if (rec.state === 'launched') {
+      if (cap === null) {
+        unreconciled.push({ id: rec.id, reason: 'in-flight-missing-cap' });
+      } else {
+        reservedUsd += cap;
+        inFlight.push(rec.id);
+      }
+      continue;
+    }
+
+    if (cost !== null) {
+      meteredUsd += cost;
+    } else {
+      if (cap !== null) reservedUsd += cap;
+      unreconciled.push({ id: rec.id, reason: 'unknown-spend', reservedCapUsd: cap });
+    }
+  }
+
+  const round = (v) => Math.round(v * 1e4) / 1e4;
+  const committedUsd = round(meteredUsd + reservedUsd);
+  const remainingUsd = round(providerCapUsd - committedUsd);
+  const blockReasons = [];
+
+  if (unreconciled.length > 0) {
+    blockReasons.push(`unreconciled-spend:${unreconciled.map((u) => u.id).join(',')}`);
+  }
+  if (committedUsd + nextCapUsd > providerCapUsd + 1e-9) {
+    blockReasons.push(`cap-exceeded:${committedUsd}+${nextCapUsd}>${providerCapUsd}`);
+  }
+
+  return {
+    provider,
+    providerCapUsd,
+    meteredUsd: round(meteredUsd),
+    reservedUsd: round(reservedUsd),
+    committedUsd,
+    remainingUsd,
+    inFlight,
+    unreconciled,
+    canLaunch: blockReasons.length === 0,
+    blockReasons,
+  };
+}
+
+/**
  * Summarizes reliability and cost per arm/agent (Rule 1).
- * Never emits a synthetic cost-per-completed ratio when completed === 0.
- * Keeps candidate failures, harness faults, and infrastructure failures separate.
+ * Never counts unknown spend as $0 and never emits a synthetic ratio when
+ * completed === 0 or when spend is unreconciled.
  */
 export function summarizeReliabilityAndCost(chains) {
   const assigned = chains.length;
@@ -118,10 +184,15 @@ export function summarizeReliabilityAndCost(chains) {
   let candidateFailures = 0;
   let harnessFaults = 0;
   let infrastructureFailures = 0;
-  let totalSpendUsd = 0;
+  let meteredSpendUsd = 0;
+  let unknownSpendCount = 0;
 
   for (const chain of chains) {
-    totalSpendUsd += typeof chain.spendUsd === 'number' && Number.isFinite(chain.spendUsd) ? chain.spendUsd : 0;
+    if (typeof chain.spendUsd === 'number' && Number.isFinite(chain.spendUsd) && chain.spendUsd >= 0) {
+      meteredSpendUsd += chain.spendUsd;
+    } else {
+      unknownSpendCount += 1;
+    }
     if (chain.outcome === 'completed') completed += 1;
     else if (chain.outcome === 'candidate-failure') candidateFailures += 1;
     else if (chain.outcome === 'harness-fault') harnessFaults += 1;
@@ -129,14 +200,17 @@ export function summarizeReliabilityAndCost(chains) {
     else throw new Error(`Unknown chain outcome: ${chain.outcome}`);
   }
 
-  const roundedSpend = Math.round(totalSpendUsd * 1e4) / 1e4;
+  const roundedSpend = Math.round(meteredSpendUsd * 1e4) / 1e4;
+  const spendComplete = unknownSpendCount === 0;
   return {
     assigned,
     completed,
     candidateFailures,
     harnessFaults,
     infrastructureFailures,
-    totalSpendUsd: roundedSpend,
-    costPerCompletedUsd: completed > 0 ? Math.round((roundedSpend / completed) * 1e4) / 1e4 : null,
+    totalSpendUsd: spendComplete ? roundedSpend : null,
+    meteredSpendUsd: roundedSpend,
+    unknownSpendCount,
+    costPerCompletedUsd: spendComplete && completed > 0 ? Math.round((roundedSpend / completed) * 1e4) / 1e4 : null,
   };
 }
