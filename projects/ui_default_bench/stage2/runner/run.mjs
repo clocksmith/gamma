@@ -31,6 +31,10 @@ import { createRequire } from 'node:module';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const STAGE1 = path.resolve(HERE, '..');
 const config = JSON.parse(fs.readFileSync(path.join(STAGE1, 'stage2.json'), 'utf8'));
+function resolvePath(p) {
+  return typeof p === 'string' && p.startsWith('~/') ? path.join(os.homedir(), p.slice(2)) : p;
+}
+
 const STATE = process.env.STAGE2_STATE || path.join(os.homedir(), '.local/state/deco/ui-bench-stage2');
 const SEALED = path.join(STATE, 'sealed');
 const LINKS = config.links;
@@ -172,8 +176,9 @@ function freeze() {
     if (!fs.existsSync(changePath)) throw new Error(`Missing sealed change file for ${link}: ${changePath}`);
   }
   for (const [armId, arm] of Object.entries(config.arms)) {
-    if (!fs.existsSync(arm.localPath)) throw new Error(`Missing starter repo for arm ${armId}: ${arm.localPath}`);
-    must('git', ['rev-parse', '--verify', `${arm.commit}^{commit}`], { cwd: arm.localPath });
+    const armPath = resolvePath(arm.localPath);
+    if (!fs.existsSync(armPath)) throw new Error(`Missing starter repo for arm ${armId}: ${armPath}`);
+    must('git', ['rev-parse', '--verify', `${arm.commit}^{commit}`], { cwd: armPath });
   }
   const requiredGates = loadRequiredGates();
   if (!requiredGates) {
@@ -196,13 +201,51 @@ function verifyFrozen() {
   return manifest;
 }
 
-// A sandbox-exec profile for anything that runs an agent or submitted code. It
+// Sandbox wrapper for anything that runs an agent or submitted code. It
 // may read and write its own directory and the usual system and tool paths. It
 // may not read or write the bench state (sealed checks, changes, other runs),
 // the Deco checkouts (starters, this repository) or agent transcripts.
 export function sandboxed(ownDir) {
   const home = os.homedir();
   const real = fs.realpathSync(ownDir);
+  if (process.platform === 'linux') {
+    const info = os.userInfo();
+    const image = process.env.STAGE2_DOCKER_IMAGE || 'ubuntu:24.04';
+    const mounts = [
+      ['/usr', '/usr', 'ro'],
+      ['/lib', '/lib', 'ro'],
+      ['/lib64', '/lib64', 'ro'],
+      ['/etc/ssl', '/etc/ssl', 'ro'],
+      ['/etc/ca-certificates', '/etc/ca-certificates', 'ro'],
+      ['/etc/passwd', '/etc/passwd', 'ro'],
+      ['/etc/group', '/etc/group', 'ro'],
+      [path.join(home, '.local/bin'), path.join(home, '.local/bin'), 'ro'],
+      [path.join(home, '.local/share/claude'), path.join(home, '.local/share/claude'), 'ro'],
+      [path.join(home, '.cache/ms-playwright'), path.join(home, '.cache/ms-playwright'), 'ro'],
+      [path.join(home, '.gitconfig'), path.join(home, '.gitconfig'), 'ro'],
+      [path.join(home, '.claude.json'), path.join(home, '.claude.json'), 'rw'],
+      [path.join(home, '.claude'), path.join(home, '.claude'), 'rw'],
+    ];
+    const dockerArgs = [
+      'run', '--rm', '--init', '--network=host', '--shm-size=1g',
+      '--user', `${info.uid}:${info.gid}`,
+      '-e', `HOME=${home}`,
+      '-e', `PATH=${path.join(home, '.local/bin')}:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`,
+      '-e', 'CI=1',
+      '-w', real,
+    ];
+    for (const [src, dst, mode] of mounts) {
+      if (fs.existsSync(src)) dockerArgs.push('-v', mode === 'ro' ? `${src}:${dst}:ro` : `${src}:${dst}`);
+    }
+    dockerArgs.push(
+      '--tmpfs', path.join(home, '.claude/projects'),
+      '--tmpfs', path.join(home, '.claude/file-history'),
+      '--tmpfs', path.join(home, '.npm'),
+      '-v', `${real}:${real}`,
+      image,
+    );
+    return (command, args) => ['docker', [...dockerArgs, command, ...args]];
+  }
   const slug = real.replace(/[^a-zA-Z0-9]/g, '-');
   const taskRoot = `/private/tmp/claude-${os.userInfo().uid}`;
   const denied = [fs.realpathSync(STATE), path.join(home, '.local/state/deco'), path.join(home, 'deco'), path.join(home, '.claude/projects'), path.join(home, '.claude/file-history'), path.join(home, '.codex'), taskRoot];
@@ -461,7 +504,7 @@ async function runLink(options) {
   let base;
   try {
     if (isBuild) {
-      must('git', ['clone', '-q', '--no-hardlinks', arm.localPath, repo]);
+      must('git', ['clone', '-q', '--no-hardlinks', resolvePath(arm.localPath), repo]);
       must('git', ['checkout', '-q', arm.commit], { cwd: repo });
       must('git', ['remote', 'remove', 'origin'], { cwd: repo });
       fs.writeFileSync(path.join(repo, 'BRIEF.md'), briefFor(options.arm));
