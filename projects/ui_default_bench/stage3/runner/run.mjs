@@ -138,6 +138,11 @@ export function reserveAssignmentBudget({
       );
     }
     const ledgerFile = path.join(runsDir, runId, `${stepId}.ledger.json`);
+    if (fs.existsSync(ledgerFile)) {
+      throw new Error(
+        `Refusing to overwrite existing ledger for ${runId}/${stepId} (${ledgerFile}); prior charge must be preserved`,
+      );
+    }
     const record = {
       id: `${runId}/${stepId}`,
       provider,
@@ -604,21 +609,55 @@ async function scoreLink(config, { agentId, armId, rep, link }) {
   return score;
 }
 
+/**
+ * Inspects an existing run directory to determine where a chain should resume
+ * after a transient load refusal (exit 3). Never re-runs a link that already
+ * has a submitted commit or score receipt, preserving prior charges.
+ */
+export function planChainResume(links, runDir) {
+  const skipped = [];
+  for (const link of links) {
+    const score = readJson(path.join(runDir, `score.${link}.json`));
+    if (score) {
+      if (score.pass) {
+        skipped.push(link);
+        continue;
+      }
+      return { done: true, skipped, nextLink: null, needRun: false, chainOutcome: score.outcome || 'candidate-failure', brokeAt: link };
+    }
+    const linkRec = readJson(path.join(runDir, `${link}.json`));
+    if (linkRec?.submitted) {
+      return { done: false, skipped, nextLink: link, needRun: false, chainOutcome: null, brokeAt: null };
+    }
+    return { done: false, skipped, nextLink: link, needRun: true, chainOutcome: null, brokeAt: null };
+  }
+  return { done: true, skipped, nextLink: null, needRun: false, chainOutcome: 'completed', brokeAt: null };
+}
+
 async function runChain(config, { agentId, armId, rep }) {
   const runId = `${config.task.app}-${agentId}-${armId}-${rep}`;
+  const runDir = path.join(RUNS_DIR, runId);
   let chainOutcome = 'completed';
   let brokeAt = null;
-  for (const link of config.links) {
-    await runLink(config, { agentId, armId, rep, link });
-    const score = await scoreLink(config, { agentId, armId, rep, link });
+  while (true) {
+    const plan = planChainResume(config.links, runDir);
+    if (plan.done) {
+      chainOutcome = plan.chainOutcome;
+      brokeAt = plan.brokeAt;
+      break;
+    }
+    if (plan.needRun) {
+      await runLink(config, { agentId, armId, rep, link: plan.nextLink });
+    }
+    const score = await scoreLink(config, { agentId, armId, rep, link: plan.nextLink });
     if (!score.pass) {
       chainOutcome = score.outcome;
-      brokeAt = link;
+      brokeAt = plan.nextLink;
       break;
     }
   }
   const summary = { runId, agentId, armId, rep, chainOutcome, brokeAt };
-  writeJson(path.join(RUNS_DIR, runId, 'chain.json'), summary);
+  writeJson(path.join(runDir, 'chain.json'), summary);
   console.log(JSON.stringify(summary));
   if (chainOutcome === 'harness-fault') process.exit(2);
   return summary;

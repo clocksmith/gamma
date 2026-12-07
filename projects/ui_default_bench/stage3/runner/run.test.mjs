@@ -5,6 +5,7 @@ import path from 'node:path';
 import { describe, it } from 'node:test';
 import {
   finalizeAssignmentBudget,
+  planChainResume,
   reserveAssignmentBudget,
   scoreDeterministicDiagnosis,
 } from './run.mjs';
@@ -56,6 +57,22 @@ describe('Stage 3 runner cap enforcement and deterministic diagnosis', () => {
 
       // Reconciling spend unblocks subsequent launches within cap.
       finalizeAssignmentBudget(first.ledgerFile, { costUsd: 1.75, costSource: 'price-table', ended: 'success' });
+      // Re-reserving the same runId/stepId must refuse to overwrite the prior charge!
+      assert.throws(
+        () =>
+          reserveAssignmentBudget({
+            runsDir,
+            runId: 'sol-v2-1',
+            stepId: 'release',
+            provider: 'openai',
+            providerCapUsd: 50,
+            capUsd: 6,
+          }),
+        /Refusing to overwrite existing ledger/,
+      );
+      const preserved = JSON.parse(fs.readFileSync(first.ledgerFile, 'utf8'));
+      assert.equal(preserved.costUsd, 1.75);
+
       const second = reserveAssignmentBudget({
         runsDir,
         runId: 'sol-r2-1',
@@ -66,6 +83,65 @@ describe('Stage 3 runner cap enforcement and deterministic diagnosis', () => {
       });
       assert.equal(second.budgetBefore.meteredUsd, 1.75);
       assert.equal(second.budgetBefore.canLaunch, true);
+    } finally {
+      fs.rmSync(tmp, { recursive: true, force: true });
+    }
+  });
+
+  it('resumes at the next unfinished link after a load retry and preserves the first release charge', () => {
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 's3-resume-test-'));
+    const runDir = path.join(tmp, 'inventory-opus-v2-1');
+    fs.mkdirSync(runDir, { recursive: true });
+    const links = ['release', 'change1', 'change2'];
+    try {
+      // Fresh chain starts at release.
+      assert.deepEqual(planChainResume(links, runDir), {
+        done: false,
+        skipped: [],
+        nextLink: 'release',
+        needRun: true,
+        chainOutcome: null,
+        brokeAt: null,
+      });
+
+      // After release finishes and passes, a retry (e.g. change1 hit load exit 3) must resume at change1.
+      fs.writeFileSync(path.join(runDir, 'release.json'), JSON.stringify({ submitted: 'abc123' }));
+      fs.writeFileSync(path.join(runDir, 'score.release.json'), JSON.stringify({ pass: true, outcome: 'completed' }));
+      fs.writeFileSync(path.join(runDir, 'release.ledger.json'), JSON.stringify({ id: 'inventory-opus-v2-1/release', costUsd: 1.42 }));
+
+      assert.deepEqual(planChainResume(links, runDir), {
+        done: false,
+        skipped: ['release'],
+        nextLink: 'change1',
+        needRun: true,
+        chainOutcome: null,
+        brokeAt: null,
+      });
+
+      // If change1 submitted a commit but crashed before scoring, resume at scoring (needRun: false).
+      fs.writeFileSync(path.join(runDir, 'change1.json'), JSON.stringify({ submitted: 'def456' }));
+      assert.deepEqual(planChainResume(links, runDir), {
+        done: false,
+        skipped: ['release'],
+        nextLink: 'change1',
+        needRun: false,
+        chainOutcome: null,
+        brokeAt: null,
+      });
+
+      // If change1 failed scoring, chain is already broken—do not re-run.
+      fs.writeFileSync(path.join(runDir, 'score.change1.json'), JSON.stringify({ pass: false, outcome: 'candidate-failure' }));
+      assert.deepEqual(planChainResume(links, runDir), {
+        done: true,
+        skipped: ['release'],
+        nextLink: null,
+        needRun: false,
+        chainOutcome: 'candidate-failure',
+        brokeAt: 'change1',
+      });
+
+      // First release charge is completely untouched.
+      assert.equal(JSON.parse(fs.readFileSync(path.join(runDir, 'release.ledger.json'), 'utf8')).costUsd, 1.42);
     } finally {
       fs.rmSync(tmp, { recursive: true, force: true });
     }
