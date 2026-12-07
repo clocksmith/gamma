@@ -71,6 +71,23 @@ function sh(command, args, options = {}) {
   return { code: res.status, out: (res.stdout || '') + (res.stderr || '') };
 }
 
+function shAsync(command, args, options = {}) {
+  return new Promise((resolve) => {
+    const child = spawn(command, args, { stdio: ['ignore', 'pipe', 'pipe'], ...options });
+    const chunks = [];
+    child.stdout.on('data', (c) => chunks.push(c));
+    child.stderr.on('data', (c) => chunks.push(c));
+    let timer = null;
+    if (options.timeout) {
+      timer = setTimeout(() => child.kill('SIGTERM'), options.timeout);
+    }
+    child.on('close', (code) => {
+      if (timer) clearTimeout(timer);
+      resolve({ code, out: Buffer.concat(chunks).toString('utf8') });
+    });
+  });
+}
+
 function must(command, args, options = {}) {
   const res = sh(command, args, options);
   if (res.code !== 0) {
@@ -571,9 +588,11 @@ async function scoreLink(config, { agentId, armId, rep, link }) {
     fs.rmSync(outFile, { force: true });
     const { server, url } = await serveDir(fs.realpathSync(distDir));
     try {
-      const checkRes = sh(process.execPath, [checkScript, '--url', `${url}${openPath}`, '--stage', link, '--out', outFile], {
-        timeout: 20 * 60_000,
-      });
+      const checkRes = await shAsync(
+        process.execPath,
+        [checkScript, '--url', `${url}${openPath}`, '--stage', link, '--out', outFile],
+        { timeout: 20 * 60_000 },
+      );
       checkExit = checkRes.code;
       const checked = readJson(outFile);
       if (!checked || !Array.isArray(checked.gate)) {
