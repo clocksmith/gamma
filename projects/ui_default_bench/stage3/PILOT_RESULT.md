@@ -7,16 +7,16 @@ Three frontier agents paired `v2` (`vanilla-web-starter` `b4ec520b`) vs. `r2` (`
 - **Starter/tooling discipline:** `0` lines added in `packages/` and `0` lines added in `tool/` across all **15 scored links**.
 - **Codex CLI note:** `sol` (`codex` on ChatGPT auth) hit ChatGPT’s usage limit on Turn 1 (`$0.00`, reconciled as `reconciled-quota-refusal-0-tokens` and excluded from `sol-api`). `sol-api` ran `gpt-6.2-sol` (`medium`) directly via OpenAI `/v1/responses` (`cli: "openai-api"`, burning the OpenAI API credit) and is reported separately as its own agent harness.
 
-## Per-agent, per-arm summary (never pooled)
+## Per-agent, per-arm summary (never pooled; equal-depth spend shown separately)
 
-| Agent (model, CLI) | Arm | Completed chains | Total spend | Cost / completed | Where chain broke (failing gate) |
-| :--- | --- | ---: | ---: | ---: | :--- |
-| **`opus`** (`claude-opus-5-5`, `claude`) | **`v2`** | **1 / 1** | **$6.04** | **$6.04** | — (68/68 passed) |
-| **`opus`** (`claude-opus-5-5`, `claude`) | **`r2`** | 0 / 1 | $4.97 | — | `change1` 57/58 (`releasing-reload`) |
-| **`neon`** (`gemini-4-neon-medium`, `agy`) | **`v2`** | 0 / 1 | $2.99 | — | `change2` 67/68 (`pinned-and-current-agree`) |
-| **`neon`** (`gemini-4-neon-medium`, `agy`) | **`r2`** | **1 / 1** | **$3.70** | **$3.70** | — (68/68 passed) |
-| **`sol-api`** (`gpt-6.2-sol`, `openai-api`) | **`v2`** | 0 / 1 | $1.66 | — | `change1` 57/58 (`releasing-reload`) |
-| **`sol-api`** (`gpt-6.2-sol`, `openai-api`) | **`r2`** | 0 / 1 | $2.47 | — | `change1` 57/58 (`releasing-reload`) |
+| Agent (model, CLI) | Arm | Completed chains | Equal-depth spend (`v2` vs. `r2`) | Total chain spend | Cost / completed | Where chain broke (failing gate) |
+| :--- | --- | ---: | ---: | ---: | ---: | :--- |
+| **`opus`** (`claude-opus-5-5`, `claude`) | **`v2`** | **1 / 1** | $4.29 (`release+change1`) | $6.04 | $6.04 | — (68/68 passed) |
+| **`opus`** (`claude-opus-5-5`, `claude`) | **`r2`** | 0 / 1 | $4.97 (`release+change1`) | $4.97 | — | `change1` 57/58 (`releasing-reload`) |
+| **`neon`** (`gemini-4-neon-medium`, `agy`) | **`v2`** | 0 / 1 | $2.99 (`all 3 links`) | $2.99 | — | `change2` 67/68 (`pinned-and-current-agree`) |
+| **`neon`** (`gemini-4-neon-medium`, `agy`) | **`r2`** | **1 / 1** | $3.70 (`all 3 links`) | $3.70 | $3.70 | — (68/68 passed) |
+| **`sol-api`** (`gpt-6.2-sol`, `openai-api`) | **`v2`** | 0 / 1 | $1.66 (`release+change1`) | $1.66 | — | `change1` 57/58 (`releasing-reload`) |
+| **`sol-api`** (`gpt-6.2-sol`, `openai-api`) | **`r2`** | 0 / 1 | $2.47 (`release+change1`) | $2.47 | — | `change1` 57/58 (`releasing-reload`) |
 
 ## Per-link receipts
 
