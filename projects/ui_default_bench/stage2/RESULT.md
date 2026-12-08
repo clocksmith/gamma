@@ -11,16 +11,19 @@ Metered spend **$12.80** of the $30.40 cap. Zero timeouts, zero harness faults, 
 | `v2` | `vanilla-web-starter` (plain JS, zero dependencies, no build) | `b4ec520b` | Harness `esbuild 0.25.10` production bundle |
 | `r2` | `react_starter` (React 19 + TypeScript + React Compiler) | `a93843f2` | `npm install && npm run build && npm run build --workspace example` |
 
-## Summary verdict against preset bars
+## Summary verdict against Stage 0 thresholds
 
-Using the Stage 0 meaningfulness thresholds ([stage0.json](../stage0/stage0.json)):
+Checked against the Stage 0 meaningfulness thresholds ([stage0.json](../stage0/stage0.json)):
 
-1. **Shipped JS size — clear win for `v2`.** At the final handoff (`change2`), `v2` ships **10.7 KB** vs. **76.4 KB** gzipped JS (**7.1× smaller**, −86%), clearing both the `≥ 10 KiB` and `≥ 25%` bars at every link. Total gzipped size (HTML + CSS + JS) is **5.7× smaller** (14.0 KB vs. 79.4 KB).
-2. **Browser speed (`mars`, 24 / 24 valid) — fails the preset meaningfulness bar.**
-   - *Cold readiness:* `v2` medians are 52.2–68.0 ms (27–34%) lower than `r2`, with non-overlapping min–max ranges at all three links. However, the preset rule requires **both** `≥ 100 ms` and `≥ 10%`; because every link falls under `100 ms`, **the cold-readiness claim fails the preset rule**.
-   - *Typing under 4× CPU throttle:* Tied (~29 ms p75, ~33 ms p95; fails both the `16.7 ms` and `20%` bars).
-3. **Spend — direction toward `v2` (`n = 4`), not an established result.** Total spend was **$6.07** (`v2`) vs. **$6.73** (`r2`) (−9.8% overall), with `v2` cheaper in 3 of 4 paired rounds—well within chance at `n = 4` and below the `25%` preset bar.
-4. **Survival — does not separate the arms.** Both arms went **4 / 4** whole chains (12 / 12 links each); four chains per arm cannot separate failure rates.
+1. **Shipped JS size — clears both bars for `v2`.** At the final handoff (`change2`), `v2` ships **10.7 KB** vs. **76.4 KB** gzipped JS (**7.1× smaller**, −86%), clearing both the `10 KiB` and `25%` bars at every link. Total gzipped size (HTML + CSS + JS) is **5.7× smaller** (14.0 KB vs. 79.4 KB).
+2. **Browser speed (`mars`, 24 / 24 valid) — mixed on cold readiness, tied on typing.**
+   - *Cold readiness:* `v2` medians are 52.2–68.0 ms (27–34%) lower than `r2`, with non-overlapping min–max ranges at all three links. Reported against each bar separately: **clears the 10% relative bar** at every link, and **misses the 100 ms absolute bar** at every link.
+   - *Typing under 4× CPU throttle:* Tied (~29 ms p75, ~33 ms p95; misses both the `16.7 ms` and `20%` bars).
+3. **Time and output tokens (25% preset bars) — below the bar overall.**
+   - *Wall time:* Total chain wall time per surviving app was nearly identical (`948.2 s` `v2` vs. `953.5 s` `r2`, −0.6% — misses the 25% bar). Per-link medians were `release` +9.0%, `change1` −10.7%, and `change2` −28.4% (only `change2` clears 25% in isolation, and agent coding ran under concurrent host load on `suby`).
+   - *Output tokens:* `v2` used fewer median output tokens at every link (`release` −9.1%, `change1` −11.1%, `change2` −17.7%; −11.6% across summed link medians) — **below the 25% bar at every link**.
+4. **Spend (no preset bar) — direction toward `v2` (`n = 4`), not an established result.** Total spend was **$6.07** (`v2`) vs. **$6.73** (`r2`) (−9.8% overall), with `v2` cheaper in 3 of 4 paired rounds—well within chance at `n = 4`.
+5. **Survival — does not separate the arms.** Both arms went **4 / 4** whole chains (12 / 12 links each); four chains per arm cannot separate failure rates.
 
 ## Surviving chains and spend (all assigned chains, all spend)
 
@@ -54,20 +57,23 @@ Using the Stage 0 meaningfulness thresholds ([stage0.json](../stage0/stage0.json
 
 ## Serial browser timings (`mars`, 24 / 24 valid, 0 failed, 0 missing)
 
-All 24 scored commits were timed serially on one machine (`mars`, macOS Apple Silicon, 8 cores, interleaved order via `--seed 33998635`, `measure-all.mjs` `rc=0`) under the sealed gate (`maxLoadPerCoreAtMeasure: 0.5`, i.e., `load ≤ 4.0` on 8 cores). Observed 1-minute `loadBefore` across the 24 receipts was **2.5 to 3.9** (`0.31–0.49/core`; 0 of 24 exceeded `4.0`, and all 24 were above `2.0`). Every receipt passed strict validation (positive timings, all 60 keystrokes delivered, exact final text, converged views, 0 node/listener retention growth; 0 rejected). Values below are **median (min–max)** across `n = 4` builds per cell:
+All 24 scored commits were timed serially on one 8-core macOS machine (`mars`, Apple Silicon, interleaved order via `--seed 33998635`, `measure-all.mjs` `rc=0`) within the sealed gate (`maxLoadPerCoreAtMeasure: 0.5`, i.e., `load ≤ 4.0` on 8 cores). Observed 1-minute `loadBefore` across the 24 receipts was **2.5 to 3.9** (`0.31–0.49/core`: within the gate, not idle; 0 of 24 exceeded `4.0`, and all 24 were above `2.0`). Every receipt passed strict validation (positive timings, all 60 keystrokes delivered, exact final text, converged views, 0 node/listener retention growth; 0 rejected). Values below are **median (min–max)** across `n = 4` builds per cell:
 
-| Link | Arm | Cold ready ms — med (min–max) | Typing p75 ms — med (min–max) | Typing p95 ms — med (min–max) | Preset bar verdict (`≥100 ms` & `≥10%`) |
+| Link | Arm | Cold ready ms — med (min–max) | Typing p75 ms — med (min–max) | Typing p95 ms — med (min–max) | Cold bars (`100 ms` / `10%`) & typing |
 | --- | --- | ---: | ---: | ---: | :--- |
-| `release` | `v2` | 130.1 (125.4–130.9) | 28.9 (28.1–30.4) | 32.7 (32.1–34.3) | Cold −68.0 ms (−34%): misses 100 ms bar; typing tied |
+| `release` | `v2` | 130.1 (125.4–130.9) | 28.9 (28.1–30.4) | 32.7 (32.1–34.3) | −68.0 ms (−34%): clears 10%, misses 100 ms; typing tied |
 | `release` | `r2` | 198.1 (185.6–218.2) | 29.1 (29.0–29.7) | 33.1 (32.5–33.6) | — |
-| `change1` | `v2` | 139.1 (129.0–175.8) | 29.4 (28.7–30.2) | 32.5 (32.2–33.4) | Cold −52.2 ms (−27%): misses 100 ms bar; typing tied |
+| `change1` | `v2` | 139.1 (129.0–175.8) | 29.4 (28.7–30.2) | 32.5 (32.2–33.4) | −52.2 ms (−27%): clears 10%, misses 100 ms; typing tied |
 | `change1` | `r2` | 191.3 (180.9–203.5) | 29.6 (28.8–30.2) | 32.7 (32.4–32.9) | — |
-| `change2` | `v2` | 143.4 (132.1–162.6) | 29.8 (29.3–29.9) | 32.9 (32.4–33.9) | Cold −55.9 ms (−28%): misses 100 ms bar; typing tied |
+| `change2` | `v2` | 143.4 (132.1–162.6) | 29.8 (29.3–29.9) | 32.9 (32.4–33.9) | −55.9 ms (−28%): clears 10%, misses 100 ms; typing tied |
 | `change2` | `r2` | 199.3 (181.1–203.5) | 29.5 (29.3–31.0) | 33.3 (33.0–33.4) | — |
 
 ## Separate calibration pilot (Stage 3, `dev-inventory-desk`, `n = 1` per agent)
 
-Not part of Stage 2’s headline claims; recorded in full in [../stage3/PILOT_RESULT.md](../stage3/PILOT_RESULT.md) to verify the 3-agent pipeline and size the unseen Stage 3 holdout. Comparing spend strictly at **equal link depth**:
+Not part of Stage 2’s headline claims; recorded in full in [../stage3/PILOT_RESULT.md](../stage3/PILOT_RESULT.md) to verify the 3-agent pipeline and size the unseen Stage 3 holdout.
+
+- **Pilot survival:** All 6/6 first releases passed; **1 of 3 `v2` chains (`opus`)** and **1 of 3 `r2` chains (`neon`)** completed all three links. Three of the four follow-up failures (`opus:r2`, `sol-api:v2`, `sol-api:r2`) hit the same `releasing-reload` check.
+- **Equal-depth spend comparison:**
 
 | Agent (model, CLI) | Equal-depth links compared | `v2` spend | `r2` spend | Whole-chain survival (`v2` vs. `r2`) |
 | --- | --- | ---: | ---: | --- |
@@ -78,5 +84,6 @@ Not part of Stage 2’s headline claims; recorded in full in [../stage3/PILOT_RE
 ## Limits
 
 - **Four chains per arm cannot separate failure rates or establish a 9.8% spend difference.**
+- **Different build pipelines.** `r2` is built by its own Vite + TypeScript + React Compiler pipeline (`npm install && npm run build && npm run build --workspace example`), whereas `v2` has no build step of its own and is bundled and minified for scoring and timing by the harness (`esbuild 0.25.10`).
 - **Different task from Stage 1.** Going from `0/3` on Stage 1’s Inventory desk (`5158422a`) to `4/4` on Stage 2’s Panel board editor (`b4ec520b`) is not a like-for-like starter-improvement proof; it shows the current plain-JS starter handles this harder task cleanly.
-- **Single model (`claude-sonnet-5-5`), single app, desktop Chromium only.** Agent coding ran in Linux Docker on `suby` under concurrent background load (making agent wall seconds noisy); browser timing ran serially on quiet macOS `mars` (never mixed across machines).
+- **Single model (`claude-sonnet-5-5`), single app, desktop Chromium only.** Agent coding ran in Linux Docker on `suby` under concurrent background load (making agent wall seconds noisy); browser timing ran serially on `mars` within the `≤ 0.5/core` gate (not idle; observed load 2.5–3.9 on 8 cores), and machines were never mixed across timing receipts.
