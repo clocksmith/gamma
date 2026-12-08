@@ -65,7 +65,8 @@ def run_unit(setting, unit_seed, P, A, conditions):
 # ---------------------------------------------------------------- design view
 # Published designs (baselines) and the protocol. The two *_ind / *_crn variants
 # marked 'secondary' are constructed comparisons reported with equal prominence.
-DESIGNS = ('fork4', 'before_after', 'ablation_iter', 'ablation_compute', 'fork4_ind', 'ablation_compute_crn')
+DESIGNS = ('fork4', 'before_after', 'ablation_iter', 'ablation_compute', 'fork4_ind', 'ablation_compute_crn', 'fork3')
+BASELINES = ('before_after', 'ablation_iter', 'ablation_compute')
 PRIMARY = ('fork4', 'before_after', 'ablation_iter', 'ablation_compute')
 
 
@@ -74,6 +75,7 @@ def unit_cost(design, P, A, a_sys):
     return {
         'fork4': P + 3 * a_sys,            # fixed, frozen-at-fork and evolving arms; untouched copy is free
         'fork4_ind': P + 3 * a_sys,
+        'fork3': P + 2 * a_sys,            # fork4 without the frozen-at-fork arm
         'before_after': P + a_sys,
         'ablation_iter': 2 * P + a_sys + A,
         'ablation_compute': 2 * P + 2 * a_sys,
@@ -88,6 +90,7 @@ def effect(design, rec, cond, A):
     e, ref = {
         'fork4': (rec['E_sh'][n], rec['F_sh'][a]),
         'fork4_ind': (rec['E_in'][n], rec['F_in'][a]),
+        'fork3': (rec['E_sh'][n], rec['F_sh'][a]),
         'before_after': (rec['E_in'][n], rec['U']),
         'ablation_iter': (rec['E_in'][n], rec['Q_in'][str(A)]),
         'ablation_compute': (rec['E_in'][n], rec['Q_in'][a]),
@@ -179,6 +182,42 @@ def analyse(records, conditions, P, A, n_ref, alpha, fpr_target):
         eq['max_fpr'] = max(eq['fpr'].values())
         out['designs'][d] = {'conditions': per, 'equal_fpr': eq}
     return out
+
+
+def promotion(result, fpr_target, min_gap=0.10):
+    """Rung 3 promotion rule for one setting (see PROTOCOL.md, section 6)."""
+    d = result['designs']
+    f = d['fork4']
+    checks = {}
+    # (a) fixed-rule false-positive rate of fork4 within target + 2 Monte Carlo SE, every null/spurious condition.
+    a_ok = {}
+    for name, c in f['conditions'].items():
+        if c['kind'] == 'real':
+            continue
+        se = math.sqrt(fpr_target * (1 - fpr_target) / c['experiments'])
+        a_ok[name] = c['fixed_rule_rate'] <= fpr_target + 2 * se
+    checks['a_fixed_rule_fpr'] = a_ok
+
+    def mean_var(design):
+        conds = d[design]['conditions']
+        pw = d[design]['equal_fpr']['power']
+        return sum(p * (1 - p) / conds[k]['experiments'] for k, p in pw.items()) / len(pw) ** 2
+
+    b_ok, c_ok = {}, {}
+    for base in BASELINES:
+        gap = f['equal_fpr']['mean_power'] - d[base]['equal_fpr']['mean_power']
+        se = math.sqrt(mean_var('fork4') + mean_var(base))
+        b_ok[base] = {'gap': gap, 'se': se, 'pass': gap > max(min_gap, 2 * se)}
+        per = {}
+        for k, p in f['equal_fpr']['power'].items():
+            q = d[base]['equal_fpr']['power'][k]
+            se_k = math.sqrt(p * (1 - p) / f['conditions'][k]['experiments'] + q * (1 - q) / d[base]['conditions'][k]['experiments'])
+            per[k] = p >= q - 2 * se_k
+        c_ok[base] = per
+    checks['b_mean_power_gap'] = b_ok
+    checks['c_no_size_worse'] = c_ok
+    passed = all(a_ok.values()) and all(v['pass'] for v in b_ok.values()) and all(all(v.values()) for v in c_ok.values())
+    return {'pass': passed, 'checks': checks}
 
 
 def ground_truth(records, conditions, A):

@@ -1,4 +1,4 @@
-"""Run digits units for the fork4 planted-control study: python3 run_digits.py CONFIG.json OUT.jsonl"""
+"""Run digits units for the fork4 planted-control study: python3 run_digits.py CONFIG.json OUT.jsonl [WORKERS]"""
 import json
 import sys
 from multiprocessing import Pool
@@ -26,6 +26,8 @@ def _one(seed):
 def main():
     cfg = json.load(open(sys.argv[1]))
     seeds = list(range(cfg['seed_start'], cfg['seed_start'] + cfg['units']))
+    if len(sys.argv) > 3:
+        cfg['workers'] = int(sys.argv[3])
     with Pool(cfg.get('workers', 1), initializer=_init, initargs=(cfg,)) as pool, open(sys.argv[2], 'x') as out:
         for rec in pool.imap(_one, seeds, chunksize=4):
             out.write(json.dumps(rec) + '\n')

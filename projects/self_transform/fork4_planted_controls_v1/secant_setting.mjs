@@ -15,6 +15,7 @@ const INNER = 7;
 const POOL = 8;
 const PICK = 6;
 const HOLDOUT = 64;
+const GEN = 6; // meta steps per generation; history resets at each generation boundary (v1 reset policy)
 let ORACLE_STEPS = 18;
 
 function seedOf(parts) {
@@ -44,6 +45,7 @@ export class Secant {
     let theta = [...state.phi];
     let history = null;
     for (let t = 0; t < steps; t += 1) {
+      if (t % GEN === 0) history = null;
       const pool = sampleTasks(this.family, seedOf([...env, t]), POOL);
       const order = pool.map((_, i) => [pr(), i]).sort((a, b) => a[0] - b[0]).slice(0, PICK).map(x => x[1]).sort((a, b) => a - b);
       const support = order.map(i => pool[i]);
