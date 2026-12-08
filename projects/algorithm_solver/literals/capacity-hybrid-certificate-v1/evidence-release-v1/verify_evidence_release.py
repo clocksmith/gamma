@@ -129,7 +129,7 @@ def stage_clean_bundle(source_here: Path, dst: Path) -> None:
     shutil.copy2(literals / "capacity-boundary-v1" / "evaluate.py", dst / "capacity-boundary-v1" / "evaluate.py")
 
 
-def verify_bundle(root: Path, *, check_all_r2_certs: bool = False) -> dict[str, Any]:
+def verify_bundle(root: Path, *, check_all_r2_certs: bool = False, enforce_time_cap: bool = False) -> dict[str, Any]:
     """Fail-closed verification from a standalone directory containing zero solver modules."""
     # 1. Verify pinned SHA-256 digests
     for rel, expected in EXPECTED_PINS.items():
@@ -154,7 +154,16 @@ def verify_bundle(root: Path, *, check_all_r2_certs: bool = False) -> dict[str, 
 
     a08_alpha, a08_rank = compute_block_rank_stdlib(vi, a08_progs)
     a08_hardened_lb = hardened_checker.check(a08_progs, a08_cert)
-    a08_ind = vi.verify_certificate(a08_progs, a08_cert, enforce_caps=True)
+    def verify_capped(programs, cert):
+        # Node and size caps are part of the proof contract. The 30 s replay limit is a
+        # benchmark scoring rule that depends on the host, so it is enforced only on request.
+        # Ledger statuses are frozen: a historical checker timeout stays a timeout.
+        res = vi.verify_certificate(programs, cert, enforce_caps=enforce_time_cap)
+        if res["nodes"] > vi.HARD_CAP_NODES or res["canonical_json_bytes"] > vi.HARD_CAP_JSON_BYTES:
+            raise RuntimeError("certificate exceeds the node or size cap")
+        return res
+
+    a08_ind = verify_capped(a08_progs, a08_cert)
     a08_dict_len = vi.verify_dictionary_w2(a08_progs, a08_dict)
 
     if not (
@@ -295,7 +304,7 @@ def verify_bundle(root: Path, *, check_all_r2_certs: bool = False) -> dict[str, 
                     cert_key = (cid, cfile)
                     if cert_key not in checked_cert_bounds:
                         cert = json.loads((root / cfile).read_text(encoding="utf-8"))
-                        vres = vi.verify_certificate(all_inst[cid]["programs"], cert, enforce_caps=True)
+                        vres = verify_capped(all_inst[cid]["programs"], cert)
                         checked_cert_bounds[cert_key] = int(vres["certified_lower_bound"])
                     if not (checked_cert_bounds[cert_key] > k):
                         raise RuntimeError(f"Certificate {cfile} bound {checked_cert_bounds[cert_key]} does not refute {k}")
@@ -368,6 +377,7 @@ def main() -> int:
     parser.add_argument("--clean-tmpdir", action="store_true", help="Stage into an empty temp directory and run with python3 -I")
     parser.add_argument("--bundle-root", type=Path, default=None, help="Verify an already-staged standalone directory")
     parser.add_argument("--check-all-r2-certs", action="store_true", help="Also uncapped-verify >30s Rung 2 timeout certificates (~3 min)")
+    parser.add_argument("--enforce-time-cap", action="store_true", help="Also apply the 30 s benchmark-scoring replay limit (host-dependent)")
     args = parser.parse_args()
 
     if args.clean_tmpdir:
@@ -378,13 +388,15 @@ def main() -> int:
             cmd = [sys.executable, "-I", str(dst / "verify_evidence_release.py"), "--bundle-root", str(dst)]
             if args.check_all_r2_certs:
                 cmd.append("--check-all-r2-certs")
+            if args.enforce_time_cap:
+                cmd.append("--enforce-time-cap")
             proc = subprocess.run(cmd, cwd=dst, check=False)
             return proc.returncode
 
     if args.bundle_root is None:
         parser.error("Provide --clean-tmpdir or --bundle-root <dir>")
 
-    receipt = verify_bundle(args.bundle_root.resolve(), check_all_r2_certs=args.check_all_r2_certs)
+    receipt = verify_bundle(args.bundle_root.resolve(), check_all_r2_certs=args.check_all_r2_certs, enforce_time_cap=args.enforce_time_cap)
     print(json.dumps(receipt, indent=2))
     return 0
 

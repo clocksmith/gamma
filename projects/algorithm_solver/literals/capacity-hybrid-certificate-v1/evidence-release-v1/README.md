@@ -11,7 +11,7 @@ shasum -a 256 -c SHA256SUMS-EVIDENCE-RELEASE
 python3 -B verify_evidence_release.py --clean-tmpdir
 ```
 
-The replay stages the frozen evidence in an empty directory and runs the checker in Python isolated mode. It checks A08 with both certificate checkers, verifies the 72-entry dictionary, checks the panel dictionaries and retained lower bounds, and reconciles the six rows. Timed-out checks remain censored. The original search and timing experiment are historical measurements.
+The replay stages the frozen evidence in an empty directory and runs the checker in Python isolated mode. It checks A08 with both certificate checkers, verifies the 72-entry dictionary, checks the panel dictionaries and retained lower bounds, and reconciles the six rows. Timed-out checks remain censored. Node and size caps are enforced on every certificate; the 30-second replay limit is a benchmark scoring rule that depends on the host, so it applies only with `--enforce-time-cap`. Ledger statuses are frozen, so a historical checker timeout is never counted as a proof. The original search and timing experiment are historical measurements.
 
 ## Origin of the evidence
 
