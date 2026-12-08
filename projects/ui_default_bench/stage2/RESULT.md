@@ -54,7 +54,7 @@ Using the Stage 0 meaningfulness thresholds ([stage0.json](../stage0/stage0.json
 
 ## Serial browser timings (`mars`, 24 / 24 valid, 0 failed, 0 missing)
 
-All 24 scored commits were timed serially on one quiet machine (`mars`, macOS Apple Silicon, 8 cores, `load ≤ 0.5/core`, interleaved order via `--seed 33998635`, `measure-all.mjs` `rc=0`). Every receipt passed strict validation (positive timings, all 60 keystrokes delivered, exact final text, converged views; 0 rejected). Values below are **median (min–max)** across `n = 4` builds per cell:
+All 24 scored commits were timed serially on one machine (`mars`, macOS Apple Silicon, 8 cores, interleaved order via `--seed 33998635`, `measure-all.mjs` `rc=0`) under the sealed gate (`maxLoadPerCoreAtMeasure: 0.5`, i.e., `load ≤ 4.0` on 8 cores). Observed 1-minute `loadBefore` across the 24 receipts was **2.5 to 3.9** (`0.31–0.49/core`; 0 of 24 exceeded `4.0`, and all 24 were above `2.0`). Every receipt passed strict validation (positive timings, all 60 keystrokes delivered, exact final text, converged views, 0 node/listener retention growth; 0 rejected). Values below are **median (min–max)** across `n = 4` builds per cell:
 
 | Link | Arm | Cold ready ms — med (min–max) | Typing p75 ms — med (min–max) | Typing p95 ms — med (min–max) | Preset bar verdict (`≥100 ms` & `≥10%`) |
 | --- | --- | ---: | ---: | ---: | :--- |
