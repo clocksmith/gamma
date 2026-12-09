@@ -1,0 +1,713 @@
+{
+ "units_sha256": "00161a0c64d10b9adaabd3b8138751512d737a9ff2e3c164485a09ca44130dc2",
+ "config_sha256": "84b151ccbcdd5ca1288306f295c945fc1a24db40857152eb1ed932c5823c4c47",
+ "units": 2400,
+ "alpha": 0.025,
+ "fpr_target": 0.05,
+ "n_ref": 12,
+ "ground_truth_fork_median": {
+  "null": 0.0001539955945504755,
+  "spurious_plus1": 0.00018744306138142146,
+  "spurious_plus2": 9.618021139412356e-05,
+  "spurious_plus3": 0.0012692506252754516,
+  "real_lam0.004": 0.0253518599955743,
+  "real_lam0.008": 0.052255709797577654,
+  "real_lam0.016": 0.09843247531801133,
+  "real_lam0.032": 0.1835441607443538
+ },
+ "ground_truth_by_design": {
+  "fork4": {
+   "null": 0.0001539955945504755,
+   "spurious_plus1": 0.00018744306138142146,
+   "spurious_plus2": 9.618021139412356e-05,
+   "spurious_plus3": 0.0012692506252754516,
+   "real_lam0.004": 0.0253518599955743,
+   "real_lam0.008": 0.052255709797577654,
+   "real_lam0.016": 0.09843247531801133,
+   "real_lam0.032": 0.1835441607443538
+  },
+  "before_after": {
+   "null": 0.13267260270686554,
+   "spurious_plus1": 0.21855916411414716,
+   "spurious_plus2": 0.23252804917416495,
+   "spurious_plus3": 0.23770075577720876,
+   "real_lam0.004": 0.15797065853780584,
+   "real_lam0.008": 0.18487361670985258,
+   "real_lam0.016": 0.22475469141451015,
+   "real_lam0.032": 0.2960254031350683
+  },
+  "ablation_iter": {
+   "null": 0.0012430866421523075,
+   "spurious_plus1": 0.08961263208495263,
+   "spurious_plus2": 0.11198976187818444,
+   "spurious_plus3": 0.11062335868281134,
+   "real_lam0.004": 0.024756830962993456,
+   "real_lam0.008": 0.05649065957839444,
+   "real_lam0.016": 0.10026719828437083,
+   "real_lam0.032": 0.18465270255250749
+  },
+  "ablation_compute": {
+   "null": 0.0012430866421523075,
+   "spurious_plus1": -0.0002529652707452806,
+   "spurious_plus2": -0.0038288296056135955,
+   "spurious_plus3": -0.001937331458188561,
+   "real_lam0.004": 0.024756830962993456,
+   "real_lam0.008": 0.05649065957839444,
+   "real_lam0.016": 0.10026719828437083,
+   "real_lam0.032": 0.18465270255250749
+  },
+  "fork4_ind": {
+   "null": 0.00027670471362344366,
+   "spurious_plus1": 0.003033687947103318,
+   "spurious_plus2": 0.0037637584544610685,
+   "spurious_plus3": -0.007050206980746461,
+   "real_lam0.004": 0.026303179063357274,
+   "real_lam0.008": 0.053826877597759594,
+   "real_lam0.016": 0.09811283441346458,
+   "real_lam0.032": 0.17984109683652216
+  },
+  "ablation_compute_crn": {
+   "null": 0.0027351599645854268,
+   "spurious_plus1": 0.002067650941112743,
+   "spurious_plus2": 0.0009031669179814759,
+   "spurious_plus3": 0.0041570269770380575,
+   "real_lam0.004": 0.02922137526770135,
+   "real_lam0.008": 0.053040988307185954,
+   "real_lam0.016": 0.10185804658805908,
+   "real_lam0.032": 0.18090770940699008
+  },
+  "fork3": {
+   "null": 0.0001539955945504755,
+   "spurious_plus1": 0.00018744306138142146,
+   "spurious_plus2": 9.618021139412356e-05,
+   "spurious_plus3": 0.0012692506252754516,
+   "real_lam0.004": 0.0253518599955743,
+   "real_lam0.008": 0.052255709797577654,
+   "real_lam0.016": 0.09843247531801133,
+   "real_lam0.032": 0.1835441607443538
+  }
+ },
+ "frozen_vs_fixed_median": {
+  "null": -9.985666809537125e-05,
+  "spurious_plus1": -9.390331764492123e-05,
+  "spurious_plus2": 0.00012116833784812218,
+  "spurious_plus3": 0.00043062720498428323,
+  "real_lam0.004": -9.985666809537125e-05,
+  "real_lam0.008": -9.985666809537125e-05,
+  "real_lam0.016": -9.985666809537125e-05,
+  "real_lam0.032": -9.985666809537125e-05
+ },
+ "result": {
+  "budget_steps_per_experiment": 360,
+  "designs": {
+   "fork4": {
+    "conditions": {
+     "null": {
+      "kind": "null",
+      "units_per_experiment": 12,
+      "experiments": 200,
+      "fixed_rule_rate": 0.01,
+      "median_of_medians": 0.0010973367896745787
+     },
+     "spurious_plus1": {
+      "kind": "spurious",
+      "units_per_experiment": 10,
+      "experiments": 240,
+      "fixed_rule_rate": 0.016666666666666666,
+      "median_of_medians": 0.0009959156276394304
+     },
+     "spurious_plus2": {
+      "kind": "spurious",
+      "units_per_experiment": 10,
+      "experiments": 240,
+      "fixed_rule_rate": 0.0125,
+      "median_of_medians": 0.0010168088690838417
+     },
+     "spurious_plus3": {
+      "kind": "spurious",
+      "units_per_experiment": 9,
+      "experiments": 266,
+      "fixed_rule_rate": 0.015037593984962405,
+      "median_of_medians": 0.0012498338826659673
+     },
+     "real_lam0.004": {
+      "kind": "real",
+      "units_per_experiment": 12,
+      "experiments": 200,
+      "fixed_rule_rate": 0.375,
+      "median_of_medians": 0.025439918169112636
+     },
+     "real_lam0.008": {
+      "kind": "real",
+      "units_per_experiment": 12,
+      "experiments": 200,
+      "fixed_rule_rate": 0.675,
+      "median_of_medians": 0.05292454009252468
+     },
+     "real_lam0.016": {
+      "kind": "real",
+      "units_per_experiment": 12,
+      "experiments": 200,
+      "fixed_rule_rate": 0.91,
+      "median_of_medians": 0.10144614210664868
+     },
+     "real_lam0.032": {
+      "kind": "real",
+      "units_per_experiment": 12,
+      "experiments": 200,
+      "fixed_rule_rate": 0.98,
+      "median_of_medians": 0.18323271445687153
+     }
+    },
+    "equal_fpr": {
+     "thresholds": [
+      0.07200757676262083,
+      0.06698263159556846
+     ],
+     "fpr": {
+      "null": 0.0,
+      "spurious_plus1": 0.008333333333333333,
+      "spurious_plus2": 0.025,
+      "spurious_plus3": 0.041353383458646614
+     },
+     "power": {
+      "real_lam0.004": 0.005,
+      "real_lam0.008": 0.125,
+      "real_lam0.016": 0.9099999999999999,
+      "real_lam0.032": 1.0
+     },
+     "mean_power": 0.51,
+     "max_fpr": 0.041353383458646614
+    }
+   },
+   "before_after": {
+    "conditions": {
+     "null": {
+      "kind": "null",
+      "units_per_experiment": 20,
+      "experiments": 120,
+      "fixed_rule_rate": 0.9916666666666667,
+      "median_of_medians": 0.13112670073651567
+     },
+     "spurious_plus1": {
+      "kind": "spurious",
+      "units_per_experiment": 18,
+      "experiments": 133,
+      "fixed_rule_rate": 1.0,
+      "median_of_medians": 0.21729492732913763
+     },
+     "spurious_plus2": {
+      "kind": "spurious",
+      "units_per_experiment": 18,
+      "experiments": 133,
+      "fixed_rule_rate": 1.0,
+      "median_of_medians": 0.22925361537020472
+     },
+     "spurious_plus3": {
+      "kind": "spurious",
+      "units_per_experiment": 17,
+      "experiments": 141,
+      "fixed_rule_rate": 1.0,
+      "median_of_medians": 0.23924795991844627
+     },
+     "real_lam0.004": {
+      "kind": "real",
+      "units_per_experiment": 20,
+      "experiments": 120,
+      "fixed_rule_rate": 0.9833333333333333,
+      "median_of_medians": 0.1550576990460933
+     },
+     "real_lam0.008": {
+      "kind": "real",
+      "units_per_experiment": 20,
+      "experiments": 120,
+      "fixed_rule_rate": 1.0,
+      "median_of_medians": 0.18567112714183853
+     },
+     "real_lam0.016": {
+      "kind": "real",
+      "units_per_experiment": 20,
+      "experiments": 120,
+      "fixed_rule_rate": 1.0,
+      "median_of_medians": 0.22440903620850697
+     },
+     "real_lam0.032": {
+      "kind": "real",
+      "units_per_experiment": 20,
+      "experiments": 120,
+      "fixed_rule_rate": 1.0,
+      "median_of_medians": 0.2985434727969963
+     }
+    },
+    "equal_fpr": {
+     "thresholds": [
+      0.2817416673064782,
+      0.28497470196625246
+     ],
+     "fpr": {
+      "null": 0.0,
+      "spurious_plus1": 0.015038444142921756,
+      "spurious_plus2": 0.037765716870194484,
+      "spurious_plus3": 0.06398390342052314
+     },
+     "power": {
+      "real_lam0.004": 0.0,
+      "real_lam0.008": 0.0,
+      "real_lam0.016": 0.008333333333333333,
+      "real_lam0.032": 0.7
+     },
+     "mean_power": 0.17708333333333331,
+     "max_fpr": 0.06398390342052314
+    }
+   },
+   "ablation_iter": {
+    "conditions": {
+     "null": {
+      "kind": "null",
+      "units_per_experiment": 10,
+      "experiments": 240,
+      "fixed_rule_rate": 0.0125,
+      "median_of_medians": 0.0013211558504101866
+     },
+     "spurious_plus1": {
+      "kind": "spurious",
+      "units_per_experiment": 9,
+      "experiments": 266,
+      "fixed_rule_rate": 0.21052631578947367,
+      "median_of_medians": 0.09018032789941402
+     },
+     "spurious_plus2": {
+      "kind": "spurious",
+      "units_per_experiment": 9,
+      "experiments": 266,
+      "fixed_rule_rate": 0.2857142857142857,
+      "median_of_medians": 0.11439991305918593
+     },
+     "spurious_plus3": {
+      "kind": "spurious",
+      "units_per_experiment": 9,
+      "experiments": 266,
+      "fixed_rule_rate": 0.2593984962406015,
+      "median_of_medians": 0.10572431437889612
+     },
+     "real_lam0.004": {
+      "kind": "real",
+      "units_per_experiment": 10,
+      "experiments": 240,
+      "fixed_rule_rate": 0.020833333333333332,
+      "median_of_medians": 0.03301386928112774
+     },
+     "real_lam0.008": {
+      "kind": "real",
+      "units_per_experiment": 10,
+      "experiments": 240,
+      "fixed_rule_rate": 0.0875,
+      "median_of_medians": 0.0568426841872633
+     },
+     "real_lam0.016": {
+      "kind": "real",
+      "units_per_experiment": 10,
+      "experiments": 240,
+      "fixed_rule_rate": 0.25833333333333336,
+      "median_of_medians": 0.09823742368538466
+     },
+     "real_lam0.032": {
+      "kind": "real",
+      "units_per_experiment": 10,
+      "experiments": 240,
+      "fixed_rule_rate": 0.6958333333333333,
+      "median_of_medians": 0.18531735471102823
+     }
+    },
+    "equal_fpr": {
+     "thresholds": [
+      0.22425613702821146,
+      0.2282303319275098
+     ],
+     "fpr": {
+      "null": 0.0,
+      "spurious_plus1": 0.018796992481203006,
+      "spurious_plus2": 0.03383458646616541,
+      "spurious_plus3": 0.045112781954887216
+     },
+     "power": {
+      "real_lam0.004": 0.0,
+      "real_lam0.008": 0.004166666666666667,
+      "real_lam0.016": 0.008333333333333333,
+      "real_lam0.032": 0.25833333333333336
+     },
+     "mean_power": 0.06770833333333334,
+     "max_fpr": 0.045112781954887216
+    }
+   },
+   "ablation_compute": {
+    "conditions": {
+     "null": {
+      "kind": "null",
+      "units_per_experiment": 10,
+      "experiments": 240,
+      "fixed_rule_rate": 0.0125,
+      "median_of_medians": 0.0013211558504101866
+     },
+     "spurious_plus1": {
+      "kind": "spurious",
+      "units_per_experiment": 9,
+      "experiments": 266,
+      "fixed_rule_rate": 0.018796992481203006,
+      "median_of_medians": 0.0013959154173833156
+     },
+     "spurious_plus2": {
+      "kind": "spurious",
+      "units_per_experiment": 9,
+      "experiments": 266,
+      "fixed_rule_rate": 0.015037593984962405,
+      "median_of_medians": -1.0297362203696411e-05
+     },
+     "spurious_plus3": {
+      "kind": "spurious",
+      "units_per_experiment": 8,
+      "experiments": 300,
+      "fixed_rule_rate": 0.01,
+      "median_of_medians": -0.005837051179888699
+     },
+     "real_lam0.004": {
+      "kind": "real",
+      "units_per_experiment": 10,
+      "experiments": 240,
+      "fixed_rule_rate": 0.020833333333333332,
+      "median_of_medians": 0.03301386928112774
+     },
+     "real_lam0.008": {
+      "kind": "real",
+      "units_per_experiment": 10,
+      "experiments": 240,
+      "fixed_rule_rate": 0.0875,
+      "median_of_medians": 0.0568426841872633
+     },
+     "real_lam0.016": {
+      "kind": "real",
+      "units_per_experiment": 10,
+      "experiments": 240,
+      "fixed_rule_rate": 0.25833333333333336,
+      "median_of_medians": 0.09823742368538466
+     },
+     "real_lam0.032": {
+      "kind": "real",
+      "units_per_experiment": 10,
+      "experiments": 240,
+      "fixed_rule_rate": 0.6958333333333333,
+      "median_of_medians": 0.18531735471102823
+     }
+    },
+    "equal_fpr": {
+     "thresholds": [
+      0.12791055525072842,
+      0.12157671210320102
+     ],
+     "fpr": {
+      "null": 0.025,
+      "spurious_plus1": 0.022556390977443608,
+      "spurious_plus2": 0.041353383458646614,
+      "spurious_plus3": 0.05333333333333333
+     },
+     "power": {
+      "real_lam0.004": 0.04166666666666667,
+      "real_lam0.008": 0.11249999999999999,
+      "real_lam0.016": 0.3625,
+      "real_lam0.032": 0.8541666666666666
+     },
+     "mean_power": 0.34270833333333334,
+     "max_fpr": 0.05333333333333333
+    }
+   },
+   "fork4_ind": {
+    "conditions": {
+     "null": {
+      "kind": "null",
+      "units_per_experiment": 12,
+      "experiments": 200,
+      "fixed_rule_rate": 0.02,
+      "median_of_medians": 0.0011193690137543035
+     },
+     "spurious_plus1": {
+      "kind": "spurious",
+      "units_per_experiment": 10,
+      "experiments": 240,
+      "fixed_rule_rate": 0.0125,
+      "median_of_medians": 0.003941852690385482
+     },
+     "spurious_plus2": {
+      "kind": "spurious",
+      "units_per_experiment": 10,
+      "experiments": 240,
+      "fixed_rule_rate": 0.0125,
+      "median_of_medians": 0.002493324242047587
+     },
+     "spurious_plus3": {
+      "kind": "spurious",
+      "units_per_experiment": 9,
+      "experiments": 266,
+      "fixed_rule_rate": 0.0037593984962406013,
+      "median_of_medians": -0.0027207089336641183
+     },
+     "real_lam0.004": {
+      "kind": "real",
+      "units_per_experiment": 12,
+      "experiments": 200,
+      "fixed_rule_rate": 0.105,
+      "median_of_medians": 0.028038090954671913
+     },
+     "real_lam0.008": {
+      "kind": "real",
+      "units_per_experiment": 12,
+      "experiments": 200,
+      "fixed_rule_rate": 0.28,
+      "median_of_medians": 0.052276603921397484
+     },
+     "real_lam0.016": {
+      "kind": "real",
+      "units_per_experiment": 12,
+      "experiments": 200,
+      "fixed_rule_rate": 0.635,
+      "median_of_medians": 0.098689980411931
+     },
+     "real_lam0.032": {
+      "kind": "real",
+      "units_per_experiment": 12,
+      "experiments": 200,
+      "fixed_rule_rate": 0.935,
+      "median_of_medians": 0.18165348224279235
+     }
+    },
+    "equal_fpr": {
+     "thresholds": [
+      0.09539079960496671,
+      0.0919197836202806
+     ],
+     "fpr": {
+      "null": 0.0,
+      "spurious_plus1": 0.029166666666666667,
+      "spurious_plus2": 0.05,
+      "spurious_plus3": 0.041353383458646614
+     },
+     "power": {
+      "real_lam0.004": 0.015,
+      "real_lam0.008": 0.12,
+      "real_lam0.016": 0.5449999999999999,
+      "real_lam0.032": 0.985
+     },
+     "mean_power": 0.41624999999999995,
+     "max_fpr": 0.05
+    }
+   },
+   "ablation_compute_crn": {
+    "conditions": {
+     "null": {
+      "kind": "null",
+      "units_per_experiment": 10,
+      "experiments": 240,
+      "fixed_rule_rate": 0.016666666666666666,
+      "median_of_medians": 0.0005917033624902607
+     },
+     "spurious_plus1": {
+      "kind": "spurious",
+      "units_per_experiment": 9,
+      "experiments": 266,
+      "fixed_rule_rate": 0.018796992481203006,
+      "median_of_medians": 0.0011838496501317193
+     },
+     "spurious_plus2": {
+      "kind": "spurious",
+      "units_per_experiment": 9,
+      "experiments": 266,
+      "fixed_rule_rate": 0.018796992481203006,
+      "median_of_medians": 0.002554970341869598
+     },
+     "spurious_plus3": {
+      "kind": "spurious",
+      "units_per_experiment": 8,
+      "experiments": 300,
+      "fixed_rule_rate": 0.0,
+      "median_of_medians": 0.011412828236186773
+     },
+     "real_lam0.004": {
+      "kind": "real",
+      "units_per_experiment": 10,
+      "experiments": 240,
+      "fixed_rule_rate": 0.0625,
+      "median_of_medians": 0.02628796392258107
+     },
+     "real_lam0.008": {
+      "kind": "real",
+      "units_per_experiment": 10,
+      "experiments": 240,
+      "fixed_rule_rate": 0.12916666666666668,
+      "median_of_medians": 0.05357236875243099
+     },
+     "real_lam0.016": {
+      "kind": "real",
+      "units_per_experiment": 10,
+      "experiments": 240,
+      "fixed_rule_rate": 0.4083333333333333,
+      "median_of_medians": 0.10179002500749545
+     },
+     "real_lam0.032": {
+      "kind": "real",
+      "units_per_experiment": 10,
+      "experiments": 240,
+      "fixed_rule_rate": 0.8083333333333333,
+      "median_of_medians": 0.1818955672468276
+     }
+    },
+    "equal_fpr": {
+     "thresholds": [
+      0.11740898331689432,
+      0.09437626969890876
+     ],
+     "fpr": {
+      "null": 0.008333333333333333,
+      "spurious_plus1": 0.03383458646616541,
+      "spurious_plus2": 0.03759398496240601,
+      "spurious_plus3": 0.030000000000000002
+     },
+     "power": {
+      "real_lam0.004": 0.04583333333333333,
+      "real_lam0.008": 0.10833333333333334,
+      "real_lam0.016": 0.4375,
+      "real_lam0.032": 0.95
+     },
+     "mean_power": 0.38541666666666663,
+     "max_fpr": 0.03759398496240601
+    }
+   },
+   "fork3": {
+    "conditions": {
+     "null": {
+      "kind": "null",
+      "units_per_experiment": 15,
+      "experiments": 160,
+      "fixed_rule_rate": 0.00625,
+      "median_of_medians": 0.0002753211452533726
+     },
+     "spurious_plus1": {
+      "kind": "spurious",
+      "units_per_experiment": 13,
+      "experiments": 184,
+      "fixed_rule_rate": 0.010869565217391304,
+      "median_of_medians": 0.0004303113791084308
+     },
+     "spurious_plus2": {
+      "kind": "spurious",
+      "units_per_experiment": 12,
+      "experiments": 200,
+      "fixed_rule_rate": 0.015,
+      "median_of_medians": 0.0030914083389336324
+     },
+     "spurious_plus3": {
+      "kind": "spurious",
+      "units_per_experiment": 12,
+      "experiments": 200,
+      "fixed_rule_rate": 0.015,
+      "median_of_medians": 0.0018290637273369824
+     },
+     "real_lam0.004": {
+      "kind": "real",
+      "units_per_experiment": 15,
+      "experiments": 160,
+      "fixed_rule_rate": 0.4375,
+      "median_of_medians": 0.02408808152244435
+     },
+     "real_lam0.008": {
+      "kind": "real",
+      "units_per_experiment": 15,
+      "experiments": 160,
+      "fixed_rule_rate": 0.725,
+      "median_of_medians": 0.053333321912782075
+     },
+     "real_lam0.016": {
+      "kind": "real",
+      "units_per_experiment": 15,
+      "experiments": 160,
+      "fixed_rule_rate": 0.95625,
+      "median_of_medians": 0.09780393202663733
+     },
+     "real_lam0.032": {
+      "kind": "real",
+      "units_per_experiment": 15,
+      "experiments": 160,
+      "fixed_rule_rate": 1.0,
+      "median_of_medians": 0.18408472391077058
+     }
+    },
+    "equal_fpr": {
+     "thresholds": [
+      0.06767548584427047,
+      0.06015504760360342
+     ],
+     "fpr": {
+      "null": 0.0,
+      "spurious_plus1": 0.010869565217391304,
+      "spurious_plus2": 0.025,
+      "spurious_plus3": 0.04
+     },
+     "power": {
+      "real_lam0.004": 0.00625,
+      "real_lam0.008": 0.25,
+      "real_lam0.016": 0.94375,
+      "real_lam0.032": 1.0
+     },
+     "mean_power": 0.55,
+     "max_fpr": 0.04
+    }
+   }
+  }
+ },
+ "promotion": {
+  "pass": false,
+  "checks": {
+   "a_fixed_rule_fpr": {
+    "null": true,
+    "spurious_plus1": true,
+    "spurious_plus2": true,
+    "spurious_plus3": true
+   },
+   "b_mean_power_gap": {
+    "before_after": {
+     "gap": 0.3329166666666667,
+     "se": 0.013229029964298075,
+     "pass": true
+    },
+    "ablation_iter": {
+     "gap": 0.44229166666666664,
+     "se": 0.010698403510506188,
+     "pass": true
+    },
+    "ablation_compute": {
+     "gap": 0.16729166666666667,
+     "se": 0.013796644630747349,
+     "pass": true
+    }
+   },
+   "c_no_size_worse": {
+    "before_after": {
+     "real_lam0.004": true,
+     "real_lam0.008": true,
+     "real_lam0.016": true,
+     "real_lam0.032": true
+    },
+    "ablation_iter": {
+     "real_lam0.004": true,
+     "real_lam0.008": true,
+     "real_lam0.016": true,
+     "real_lam0.032": true
+    },
+    "ablation_compute": {
+     "real_lam0.004": false,
+     "real_lam0.008": true,
+     "real_lam0.016": true,
+     "real_lam0.032": true
+    }
+   }
+  }
+ }
+}
