@@ -16,6 +16,7 @@ import { spawn, spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { checkScoredGate } from './factory.mjs';
+import { startWorkerHistory } from './worker-history.mjs';
 import { measureLink } from './measure-link.mjs';
 import {
   buildCliInvocation,
@@ -571,6 +572,7 @@ async function runLinkUnlocked(config, { agentId, armId, rep, link }) {
     }
   }
 
+  if (config.mode === 'scored') startWorkerHistory(repoDir);
   must('git', ['config', 'user.email', 'bench@local'], { cwd: repoDir });
   must('git', ['config', 'user.name', 'Stage3 Bench'], { cwd: repoDir });
   must('git', ['add', '-A'], { cwd: repoDir });

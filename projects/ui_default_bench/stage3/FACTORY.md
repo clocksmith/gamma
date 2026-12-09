@@ -58,7 +58,9 @@ public template.
 ## Score without changing the test
 
 - Build, change, and change again. Each fresh builder receives the last
-  submitted source plus the currently released request. Builders must not
+  submitted source plus the currently released request. The scored runner starts
+  a new Git history for that worktree after installing the current request or
+  fault, so earlier commits are not part of the agent's checkout. Builders must not
   receive hidden tests, future requests, reviewers' notes, or another arm's
   checkouts. Check the exact submitted commit, not whatever is at HEAD.
 - Diagnosis earns credit only if the submitted reproduction passes against a
