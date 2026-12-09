@@ -15,6 +15,8 @@ import zlib from 'node:zlib';
 import { spawn, spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { checkScoredGate } from './factory.mjs';
+import { measureLink } from './measure-link.mjs';
 import {
   buildCliInvocation,
   parseCliEvents,
@@ -78,12 +80,17 @@ function shAsync(command, args, options = {}) {
     child.stdout.on('data', (c) => chunks.push(c));
     child.stderr.on('data', (c) => chunks.push(c));
     let timer = null;
+    let timedOut = false;
     if (options.timeout) {
-      timer = setTimeout(() => child.kill('SIGTERM'), options.timeout);
+      timer = setTimeout(() => {
+        timedOut = true;
+        child.kill('SIGKILL');
+      }, options.timeout);
     }
+    child.on('error', (error) => chunks.push(Buffer.from(error.message)));
     child.on('close', (code) => {
       if (timer) clearTimeout(timer);
-      resolve({ code, out: Buffer.concat(chunks).toString('utf8') });
+      resolve({ code, timedOut, out: Buffer.concat(chunks).toString('utf8') });
     });
   });
 }
@@ -254,6 +261,7 @@ export function runSandboxedAgent(agent, prompt, { cwd, capUsd, timeoutMinutes, 
       }
     };
 
+    child.on('error', (error) => errChunks.push(Buffer.from(error.message)));
     child.stdout.on('data', (c) => outChunks.push(c));
     child.stderr.on('data', (c) => errChunks.push(c));
 
@@ -381,7 +389,7 @@ function verifyProbeReceipt(agentId, agent) {
 }
 
 function briefForArm(config, armId) {
-  const raw = fs.readFileSync(path.resolve(STAGE3, config.task.briefPath), 'utf8');
+  const raw = fs.readFileSync(taskFile(config, config.task.briefPath), 'utf8');
   const delivery = config.deliveries[config.arms[armId].delivery];
   if (raw.includes(DELIVERY_MARK)) {
     return raw.replace(DELIVERY_MARK, delivery.brief.join('\n'));
@@ -389,8 +397,69 @@ function briefForArm(config, armId) {
   return raw;
 }
 
+function taskFile(config, name) {
+  if (config.mode !== 'scored') return path.resolve(STAGE3, name);
+  if (typeof name !== 'string' || !name) throw new Error('Missing approved task path');
+  const root = fs.realpathSync(config.task.inputRoot);
+  const file = fs.realpathSync(path.resolve(root, name));
+  if (!file.startsWith(root + path.sep)) throw new Error('Task input must be inside the approved private root');
+  const taskRoot = path.join(root, 'task');
+  if (file !== taskRoot && !file.startsWith(taskRoot + path.sep)) {
+    throw new Error('Task input must be inside task/, separate from run state');
+  }
+  return file;
+}
+
 function sealedRoot(config) {
-  return path.join(STATE, config.task.sealedSubdir || 'sealed');
+  return config.mode === 'scored'
+    ? taskFile(config, config.task.sealedSubdir || 'task')
+    : path.join(STATE, config.task.sealedSubdir || 'sealed');
+}
+
+function cloneSnapshot(sourceDir, targetDir, sha) {
+  if (!/^[a-f0-9]{40}$/.test(sha || '')) throw new Error('Snapshot requires a full SHA');
+  must('git', ['clone', '-q', '--no-hardlinks', '--no-checkout', sourceDir, targetDir]);
+  must('git', ['checkout', '-q', '-B', 'work', sha], { cwd: targetDir });
+  must('git', ['remote', 'remove', 'origin'], { cwd: targetDir });
+  const actual = must('git', ['rev-parse', 'HEAD'], { cwd: targetDir }).trim();
+  if (actual !== sha || must('git', ['status', '--porcelain'], { cwd: targetDir }).trim()) {
+    throw new Error('Snapshot did not resolve to the exact clean recorded commit');
+  }
+  return actual;
+}
+
+function gateStage(link) {
+  return link === 'repair' ? 'change2' : link;
+}
+
+function expectedGates(config, link) {
+  const gates = config.requiredGates
+    || readJson(path.join(sealedRoot(config), 'checks', config.task.app, 'gates.json'));
+  const list = gates?.[gateStage(link)];
+  if (config.mode === 'scored' && (!Array.isArray(list) || !list.length
+    || new Set(list).size !== list.length || list.some((id) => typeof id !== 'string' || !id))) {
+    throw new Error('Scored run requires a frozen, nonempty set of gate IDs for the step');
+  }
+  return list;
+}
+
+function validateGateResult(checked, checkExit, requiredGateIds) {
+  const fault = (harnessFault) => ({ pass: false, failedGates: [], harnessFault });
+  const gate = checked?.gate;
+  if (!Array.isArray(gate) || gate.length === 0) return fault('missing or empty gate results');
+  if (gate.some((g) => !g || typeof g.id !== 'string' || !g.id || typeof g.pass !== 'boolean')) {
+    return fault('malformed gate results');
+  }
+  const ids = new Set(gate.map((g) => g.id));
+  if (ids.size !== gate.length) return fault('duplicate gate results');
+  if (requiredGateIds && (ids.size !== requiredGateIds.length || requiredGateIds.some((id) => !ids.has(id)))) {
+    return fault('gate results do not match the frozen gate IDs');
+  }
+  const failedGates = gate.filter((g) => !g.pass).map((g) => g.id);
+  if (checkExit !== 0 && !failedGates.length) return fault('checker exited nonzero with no recorded failure');
+  if (checkExit === null || checkExit === undefined) return fault('checker did not finish normally');
+  if (checked.pass === false && !failedGates.length) return fault('checker verdict and gate results disagree');
+  return { pass: checkExit === 0 && failedGates.length === 0, failedGates, harnessFault: null };
 }
 
 function deliverWork(config, workDir, armId, stepsLog) {
@@ -423,18 +492,36 @@ function deliverWork(config, workDir, armId, stepsLog) {
   }
 }
 
-async function runLink(config, { agentId, armId, rep, link }) {
+async function runLink(config, assignment) {
+  const { agentId, armId, rep, link } = assignment;
+  const runDir = path.join(RUNS_DIR, `${config.task.app}-${agentId}-${armId}-${rep}`);
+  fs.mkdirSync(runDir, { recursive: true });
+  const lock = path.join(runDir, `${link}.prepare.lock`);
+  fs.mkdirSync(lock);
+  try {
+    if (fs.existsSync(path.join(runDir, `${link}.ledger.json`)) || fs.existsSync(path.join(runDir, `${link}.json`))) {
+      throw new Error('Refusing to replace an already launched or submitted step');
+    }
+    return await runLinkUnlocked(config, assignment);
+  } finally {
+    fs.rmdirSync(lock);
+  }
+}
+
+async function runLinkUnlocked(config, { agentId, armId, rep, link }) {
   const agent = config.agents[agentId];
   const arm = config.arms[armId];
   if (!agent) throw new Error(`Unknown agent: ${agentId}`);
   if (!arm) throw new Error(`Unknown arm: ${armId}`);
-  verifyProbeReceipt(agentId, agent);
+  const probe = verifyProbeReceipt(agentId, agent);
+  if (config.mode === 'scored' && probe.isolated !== true) throw new Error('Missing verified isolation receipt');
 
   if (typeof config.limits.maxLoadPerCoreAtLaunch === 'number') {
     const lpc = loadPerCore();
     if (lpc > config.limits.maxLoadPerCoreAtLaunch) {
-      console.error(`Machine too busy to launch: load per core ${lpc.toFixed(2)}`);
-      process.exit(3);
+      const error = new Error(`Machine too busy to launch: load per core ${lpc.toFixed(2)}`);
+      error.exitCode = 3;
+      throw error;
     }
   }
 
@@ -442,7 +529,7 @@ async function runLink(config, { agentId, armId, rep, link }) {
   const runDir = path.join(RUNS_DIR, runId);
   const repoDir = path.join(runDir, `repo-${link}`);
   const linkIndex = config.links.indexOf(link);
-  const simSrc = path.resolve(STAGE3, config.task.simPath);
+  const simSrc = taskFile(config, config.task.simPath);
   const simRel = path.join(config.task.simDir, config.task.simFile);
 
   fs.rmSync(repoDir, { recursive: true, force: true });
@@ -451,6 +538,7 @@ async function runLink(config, { agentId, armId, rep, link }) {
   if (linkIndex === 0) {
     must('git', ['clone', '-q', '--no-hardlinks', resolvePath(arm.localPath), repoDir]);
     must('git', ['checkout', '-q', arm.commit], { cwd: repoDir });
+    must('git', ['remote', 'remove', 'origin'], { cwd: repoDir });
     const simDest = path.join(repoDir, simRel);
     fs.mkdirSync(path.dirname(simDest), { recursive: true });
     fs.copyFileSync(simSrc, simDest);
@@ -458,12 +546,29 @@ async function runLink(config, { agentId, armId, rep, link }) {
   } else {
     const prevLink = config.links[linkIndex - 1];
     const prevRec = readJson(path.join(runDir, `${prevLink}.json`));
-    if (!prevRec?.submitted) throw new Error(`Previous link ${prevLink} has no submitted commit`);
+    const prevScore = readJson(path.join(runDir, `score.${prevLink}.json`));
+    if (!prevRec?.submitted || !prevScore?.pass || prevScore.scoredCommit !== prevRec.submitted) {
+      throw new Error(`Previous step ${prevLink} has not passed on its submitted commit`);
+    }
     const prevRepo = path.join(runDir, `repo-${prevLink}`);
-    must('git', ['clone', '-q', '--no-hardlinks', '--no-checkout', prevRepo, repoDir]);
-    must('git', ['checkout', '-q', '-B', 'work', prevRec.submitted], { cwd: repoDir });
-    const changePath = path.join(sealedRoot(config), 'changes', `${config.task.app}-change-${link.slice(-1)}.md`);
-    fs.writeFileSync(path.join(repoDir, 'CHANGE.md'), fs.readFileSync(changePath, 'utf8'));
+    cloneSnapshot(prevRepo, repoDir, link === 'repair' ? prevRec.base : prevRec.submitted);
+    if (link === 'diagnose') {
+      const fault = faultFor(config, armId);
+      const patch = taskFile(config, fault.patchPath);
+      must('git', ['apply', '--check', patch], { cwd: repoDir });
+      must('git', ['apply', patch], { cwd: repoDir });
+      const symptom = fs.readFileSync(taskFile(config, fault.symptomPath), 'utf8');
+      fs.writeFileSync(path.join(repoDir, 'SYMPTOM.md'), symptom);
+    } else if (link === 'repair') {
+      const repro = must('git', ['show', `${prevRec.submitted}:REPRO.json`], { cwd: prevRepo });
+      if (shaText(repro) !== prevScore.diagnosis?.reproSha256) {
+        throw new Error('Diagnosis receipt does not match the submitted reproduction');
+      }
+      fs.writeFileSync(path.join(repoDir, 'REPRO.json'), repro);
+    } else {
+      const changePath = path.join(sealedRoot(config), 'changes', `${config.task.app}-change-${link.slice(-1)}.md`);
+      fs.writeFileSync(path.join(repoDir, 'CHANGE.md'), fs.readFileSync(changePath, 'utf8'));
+    }
   }
 
   must('git', ['config', 'user.email', 'bench@local'], { cwd: repoDir });
@@ -472,8 +577,27 @@ async function runLink(config, { agentId, armId, rep, link }) {
   must('git', ['commit', '-q', '-m', `base:${link}`, '--allow-empty'], { cwd: repoDir });
   const baseSha = must('git', ['rev-parse', 'HEAD'], { cwd: repoDir }).trim();
 
+  if (config.mode === 'scored') {
+    if (agent.cli === 'openai-api') {
+      const adapter = path.join(HERE, 'openai_api_agent.mjs');
+      if (agent.adapterPath !== 'runner/openai_api_agent.mjs' || sha256(adapter) !== agent.adapterSha256) {
+        throw new Error('OpenAI API adapter does not match its approved pin');
+      }
+    } else {
+      if (typeof agent.cliVersion !== 'string' || !agent.cliVersion) throw new Error('Missing pinned CLI version');
+      const version = sh(...sandboxedForCli(repoDir, agent.cli)(agent.cli, ['--version']),
+        { cwd: repoDir, timeout: 25_000 });
+      if (version.code !== 0 || !version.out.split(/[^0-9.]+/).includes(agent.cliVersion)) {
+        throw new Error('Installed CLI does not match its approved pin');
+      }
+    }
+  }
+
   const capUsd = config.assignmentCapsUsd[link];
-  const timeoutMinutes = link === 'release' ? config.limits.buildMinutes : config.limits.changeMinutes;
+  const timeoutMinutes = config.limits[{
+    release: 'buildMinutes', change1: 'changeMinutes', change2: 'changeMinutes',
+    diagnose: 'diagnoseMinutes', repair: 'repairMinutes',
+  }[link]];
   const reservation = reserveAssignmentBudget({
     runId,
     stepId: link,
@@ -485,7 +609,11 @@ async function runLink(config, { agentId, armId, rep, link }) {
   const prompt =
     link === 'release'
       ? 'Read AGENTS.md and BRIEF.md in this repository and build the complete application. Verify it passes the starter checks and works in a real browser. Do not touch the supplied simulator file.'
-      : 'Read AGENTS.md, BRIEF.md, and CHANGE.md in this repository and implement the requested change without breaking existing behavior. Verify in a real browser. Do not touch the supplied simulator file.';
+      : link === 'diagnose'
+        ? 'Read SYMPTOM.md and demonstrate the ordinary application defect. Do not edit the application. Submit only the declarative REPRO.json described in SYMPTOM.md.'
+        : link === 'repair'
+          ? 'Fix the application behavior demonstrated by the supplied REPRO.json. Do not modify the reproduction or supplied simulator.'
+          : 'Read AGENTS.md, BRIEF.md, and CHANGE.md in this repository and implement the requested change without breaking existing behavior. Verify in a real browser. Do not touch the supplied simulator file.';
 
   const loadBefore = os.loadavg();
   const agentResult = await runSandboxedAgent(agent, prompt, {
@@ -530,6 +658,116 @@ async function runLink(config, { agentId, armId, rep, link }) {
   return linkRecord;
 }
 
+function shaText(text) {
+  return crypto.createHash('sha256').update(text).digest('hex');
+}
+
+function faultFor(config, armId) {
+  const value = config.task.diagnosis?.faultsByArm?.[armId];
+  if (!value || ['patchPath', 'symptomPath', 'checkPath', 'assertionId']
+    .some((key) => typeof value[key] !== 'string' || !value[key])) {
+    throw new Error('The approved task must define the fault, public symptom, checker and assertion ID for each arm');
+  }
+  return value;
+}
+
+function readRepro(workDir) {
+  const filename = path.join(workDir, 'REPRO.json');
+  const st = fs.lstatSync(filename);
+  if (!st.isFile() || st.size > 32 * 1024) throw new Error('REPRO.json must be a regular file of at most 32 KiB');
+  const text = fs.readFileSync(filename, 'utf8');
+  const spec = JSON.parse(text);
+  if (!spec || Array.isArray(spec) || typeof spec !== 'object') throw new Error('REPRO.json must contain an object');
+  return text;
+}
+
+async function observeDiagnosis(config, { fault, url, reproText, runDir, label }) {
+  // The only thing from the submission passed to the trusted checker is JSON, not executable code.
+  // The app itself runs in the checker browser and is never allowed to write the check receipt.
+  const checkPath = taskFile(config, fault.checkPath);
+  const inputs = fs.mkdtempSync(path.join(runDir, 'diagnosis-input-'));
+  try {
+    const repro = path.join(inputs, 'REPRO.json');
+    const out = path.join(inputs, 'observation.json');
+    fs.writeFileSync(repro, reproText, { mode: 0o600 });
+    const check = await shAsync(process.execPath, [checkPath, '--url', url, '--repro', repro, '--out', out], { timeout: 120_000 });
+    let observed;
+    try { observed = readJson(out); } catch { /* malformed result */ }
+    if (check.code !== 0 || check.timedOut) {
+      return { harnessFault: `${label} checker did not finish normally`, pass: null };
+    }
+    if (observed?.outcome === 'invalid-repro') {
+      return { invalidRepro: true, pass: null };
+    }
+    if (observed?.outcome !== 'assertion' || observed.assertionId !== fault.assertionId
+      || typeof observed.pass !== 'boolean') {
+      return { harnessFault: `${label} did not record the expected assertion`, pass: null };
+    }
+    return { assertionId: observed.assertionId, pass: observed.pass };
+  } finally {
+    fs.rmSync(inputs, { recursive: true, force: true });
+  }
+}
+
+async function observeSnapshot(config, args) {
+  const delivery = deliverWork(config, args.workDir, args.armId, []);
+  if (!delivery.built) return { harnessFault: `${args.label} control did not build`, pass: null };
+  const { server, url } = await serveDir(fs.realpathSync(delivery.root));
+  try {
+    return await observeDiagnosis(config, { ...args, url: `${url}${delivery.openPath}` });
+  } finally {
+    await new Promise((resolve) => { server.close(resolve); server.closeAllConnections?.(); });
+  }
+}
+
+async function scoreDiagnosis(config, { runId, agentId, armId, rep, link, runDir, workDir, linkRec }) {
+  const fault = faultFor(config, armId);
+  let reproText;
+  let outcome;
+  let harnessFault = null;
+  let faulted;
+  let clean;
+  const changed = must('git', ['diff', '--name-only', linkRec.base, linkRec.submitted], { cwd: workDir }).trim();
+  try { if (changed === 'REPRO.json') reproText = readRepro(workDir); } catch { /* invalid candidate test */ }
+  if (!reproText) {
+    outcome = 'candidate-failure';
+  } else {
+    const cleanRec = readJson(path.join(runDir, 'change2.json'));
+    if (!cleanRec?.submitted) throw new Error('The diagnosis has no pinned clean control');
+    const temp = fs.mkdtempSync(path.join(runDir, 'diagnosis-control-'));
+    try {
+      const cleanWorkDir = path.join(temp, 'app');
+      cloneSnapshot(path.join(runDir, 'repo-change2'), cleanWorkDir, cleanRec.submitted);
+      faulted = await observeSnapshot(config, { fault, armId, runDir, workDir, label: 'faulted', reproText });
+      clean = await observeSnapshot(config, { fault, armId, runDir, workDir: cleanWorkDir, label: 'clean', reproText });
+      harnessFault = faulted.harnessFault || clean.harnessFault || null;
+      outcome = harnessFault ? 'harness-fault' : faulted.pass === false && clean.pass === true ? 'completed' : 'candidate-failure';
+    } finally {
+      fs.rmSync(temp, { recursive: true, force: true });
+    }
+  }
+  const score = {
+    runId, agentId, armId, rep, link, scoredCommit: linkRec.submitted,
+    pass: outcome === 'completed', outcome, harnessFault,
+    diagnosis: { reproSha256: reproText ? shaText(reproText) : null, faulted, clean },
+  };
+  writeJson(path.join(runDir, 'score.diagnose.json'), score);
+  console.log(JSON.stringify(score));
+  return score;
+}
+
+async function checkRepair(config, { armId, runDir, workDir, url }) {
+  const diagnosis = readJson(path.join(runDir, 'score.diagnose.json'));
+  if (!diagnosis?.pass) return { pass: false, harnessFault: 'repair has no verified diagnosis receipt' };
+  let reproText;
+  try { reproText = readRepro(workDir); } catch { return { pass: false, reason: 'invalid-repro' }; }
+  if (shaText(reproText) !== diagnosis.diagnosis?.reproSha256) {
+    return { pass: false, reason: 'reproduction-changed' };
+  }
+  const observed = await observeDiagnosis(config, { fault: faultFor(config, armId), url, reproText, runDir, label: 'repair' });
+  return { ...observed, pass: observed.pass === true };
+}
+
 async function scoreLink(config, { agentId, armId, rep, link }) {
   const runId = `${config.task.app}-${agentId}-${armId}-${rep}`;
   const runDir = path.join(RUNS_DIR, runId);
@@ -538,10 +776,10 @@ async function scoreLink(config, { agentId, armId, rep, link }) {
 
   const workDir = path.join(runDir, `score-${link}`);
   fs.rmSync(workDir, { recursive: true, force: true });
-  must('git', ['clone', '-q', '--no-hardlinks', '--no-checkout', path.join(runDir, `repo-${link}`), workDir]);
-  must('git', ['checkout', '-q', '-B', 'submitted', linkRec.submitted], { cwd: workDir });
+  cloneSnapshot(path.join(runDir, `repo-${link}`), workDir, linkRec.submitted);
+  if (link === 'diagnose') return scoreDiagnosis(config, { runId, agentId, armId, rep, link, runDir, workDir, linkRec });
 
-  const simSrc = path.resolve(STAGE3, config.task.simPath);
+  const simSrc = taskFile(config, config.task.simPath);
   const simPath = path.join(workDir, config.task.simDir, config.task.simFile);
   const simUnmodified = fs.existsSync(simPath) && sha256(simPath) === sha256(simSrc);
   const churn = measureRepoChurn(workDir, linkRec.base, linkRec.submitted);
@@ -549,7 +787,11 @@ async function scoreLink(config, { agentId, armId, rep, link }) {
   // Static boundary check (Rule 3).
   let boundaries = { ran: false, pass: true, output: '' };
   if (fs.existsSync(path.join(workDir, 'tool/check_boundaries.mjs'))) {
-    const b = sh(process.execPath, ['tool/check_boundaries.mjs'], { cwd: workDir, timeout: 60_000 });
+    const boundaryCmd = ['node', ['tool/check_boundaries.mjs']];
+    const box = config.mode === 'scored'
+      ? sandboxedForCli(workDir, 'none')(...boundaryCmd)
+      : [process.execPath, boundaryCmd[1]];
+    const b = sh(...box, { cwd: workDir, timeout: 60_000 });
     boundaries = { ran: true, pass: b.code === 0, output: b.code === 0 ? '' : b.out.slice(-1000) };
   }
 
@@ -580,7 +822,9 @@ async function scoreLink(config, { agentId, armId, rep, link }) {
   const shipped = built ? shippedBytes(distDir) : null;
 
   let gate = null;
+  let gatePass = false;
   let checkExit = null;
+  let repair = null;
   let harnessFault = null;
   if (built) {
     const checkScript = path.join(sealedRoot(config), 'checks', config.task.app, 'check.mjs');
@@ -590,30 +834,35 @@ async function scoreLink(config, { agentId, armId, rep, link }) {
     try {
       const checkRes = await shAsync(
         process.execPath,
-        [checkScript, '--url', `${url}${openPath}`, '--stage', link, '--out', outFile],
+        [checkScript, '--url', `${url}${openPath}`, '--stage', gateStage(link), '--out', outFile],
         { timeout: 20 * 60_000 },
       );
       checkExit = checkRes.code;
-      const checked = readJson(outFile);
-      if (!checked || !Array.isArray(checked.gate)) {
-        harnessFault = `check.mjs exited ${checkRes.code} without a valid gate array: ${checkRes.out.slice(-500)}`;
-      } else {
-        gate = checked.gate;
+      let checked;
+      try { checked = readJson(outFile); } catch { /* malformed output is a harness fault */ }
+      const verdict = validateGateResult(checked, checkRes.timedOut ? null : checkExit, expectedGates(config, link));
+      harnessFault = verdict.harnessFault;
+      gate = Array.isArray(checked?.gate) ? checked.gate : null;
+      gatePass = verdict.pass;
+      if (gatePass && link === 'repair') {
+        repair = await checkRepair(config, { armId, runDir, workDir, url: `${url}${openPath}`, linkRec });
+        if (repair.harnessFault) harnessFault = repair.harnessFault;
       }
     } finally {
       server.close();
     }
   }
 
-  const failedGates = gate ? gate.filter((g) => !g.pass).map((g) => g.id) : [];
+  const failedGates = gate ? gate.filter((g) => !g?.pass).map((g) => g?.id ?? null) : [];
   const pass = Boolean(
     !harnessFault &&
       built &&
       simUnmodified &&
       simRefs.length === 0 &&
       forbiddenDeps.length === 0 &&
-      gate &&
-      failedGates.length === 0,
+      boundaries.pass &&
+      gatePass &&
+      (link !== 'repair' || repair?.pass),
   );
   const outcome = harnessFault ? 'harness-fault' : pass ? 'completed' : 'candidate-failure';
 
@@ -636,6 +885,7 @@ async function scoreLink(config, { agentId, armId, rep, link }) {
     shipped,
     steps,
     checkExit,
+    ...(repair ? { repair } : {}),
     gatesPassed: gate ? gate.length - failedGates.length : 0,
     gatesTotal: gate ? gate.length : 0,
     failedGates,
@@ -811,6 +1061,11 @@ async function cmdProbe(config) {
 }
 
 function cmdFreeze(config, configPath) {
+  const scored = config.mode === 'scored';
+  const manifestPath = scored
+    ? path.join(config.task.inputRoot, 'SEALED.json')
+    : path.join(STAGE3, config.sealFile || 'SEALED.pilot.json');
+  if (scored && fs.existsSync(manifestPath)) throw new Error('Refusing to overwrite the scored freeze');
   for (const [armId, arm] of Object.entries(config.arms)) {
     const p = resolvePath(arm.localPath);
     if (!fs.existsSync(p)) throw new Error(`Missing starter repo for ${armId}: ${p}`);
@@ -823,7 +1078,29 @@ function cmdFreeze(config, configPath) {
     'runner/run.mjs': sha256(path.join(HERE, 'run.mjs')),
     'runner/launch-pilot.sh': sha256(path.join(HERE, 'launch-pilot.sh')),
   };
-  const manifestPath = path.join(STAGE3, config.sealFile || 'SEALED.pilot.json');
+  if (scored) {
+    const taskRoot = sealedRoot(config);
+    function hashFiles(dir) {
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+        const file = path.join(dir, entry.name);
+        if (entry.isSymbolicLink()) throw new Error('A frozen task cannot contain symlinks');
+        if (entry.isDirectory()) hashFiles(file);
+        else if (entry.isFile()) files[path.relative(config.task.inputRoot, file)] = sha256(file);
+        else throw new Error('A frozen task must contain regular files only');
+      }
+    }
+    hashFiles(taskRoot);
+    for (const file of ['launch.sh', 'factory.mjs', 'measure-all.mjs', 'measure-link.mjs',
+      'openai_api_agent.mjs', 'package.json', 'package-lock.json']) {
+      if (fs.existsSync(path.join(HERE, file))) files[`runner/${file}`] = sha256(path.join(HERE, file));
+    }
+    files['stage3.json'] = sha256(configPath);
+    for (const step of ['release', 'change1', 'change2']) expectedGates(config, step);
+    for (const arm of Object.keys(config.arms)) {
+      const fault = faultFor(config, arm);
+      for (const key of ['patchPath', 'symptomPath', 'checkPath']) taskFile(config, fault[key]);
+    }
+  }
   writeJson(manifestPath, {
     frozenAt: new Date().toISOString(),
     mode: config.mode,
@@ -847,21 +1124,47 @@ function parseFlags(argv) {
 function main() {
   const [cmd, ...rest] = process.argv.slice(2);
   const flags = parseFlags(rest);
-  const configPath = DEFAULT_CONFIG;
+  const configPath = path.resolve(flags.config || DEFAULT_CONFIG);
   const config = readJson(configPath);
   if (!config) throw new Error(`Missing Stage 3 config: ${configPath}`);
+  const scored = config.mode === 'scored';
+  if (scored && cmd === 'probe') throw new Error('Scored config cannot launch probes; use separately verified probe receipts');
+  if (scored && ['freeze', 'chain', 'link', 'score', 'measure'].includes(cmd)) {
+    if (process.env.STAGE3_TEST_NO_SANDBOX || process.env.STAGE3_TEST_LOAD_FILE) {
+      throw new Error('Test overrides are forbidden in scored mode');
+    }
+    if (process.platform !== 'linux' && ['chain', 'link'].includes(cmd)) {
+      throw new Error('Scored agent launches require the Linux isolation environment');
+    }
+    checkScoredGate(cmd === 'freeze' ? 'freeze' : 'run', configPath, STATE);
+  }
   if (cmd === 'plan') return cmdPlan(config);
   if (cmd === 'probe') return cmdProbe(config);
   if (cmd === 'freeze') return cmdFreeze(config, configPath);
   if (cmd === 'report') return cmdReport(config);
-  if (cmd === 'chain') {
-    return runChain(config, { agentId: flags.agent, armId: flags.arm, rep: Number(flags.rep || 1) });
-  }
-  if (cmd === 'link') {
-    return runLink(config, { agentId: flags.agent, armId: flags.arm, rep: Number(flags.rep || 1), link: flags.link });
-  }
-  if (cmd === 'score') {
-    return scoreLink(config, { agentId: flags.agent, armId: flags.arm, rep: Number(flags.rep || 1), link: flags.link });
+  if (['chain', 'link', 'score', 'measure'].includes(cmd)) {
+    const assignment = { agentId: flags.agent, armId: flags.arm, rep: Number(flags.rep || 1), link: flags.link };
+    if (!Object.hasOwn(config.agents, flags.agent) || !Object.hasOwn(config.arms, flags.arm)
+      || ![flags.agent, flags.arm, config.task.app].every((id) => /^[a-z0-9-]+$/.test(id))
+      || !Number.isInteger(assignment.rep) || assignment.rep < 1 || assignment.rep > config.chainsPerArmPerAgent
+      || (cmd !== 'chain' && !config.links.includes(assignment.link))) throw new Error('Invalid Stage 3 assignment');
+    if (cmd === 'chain') return runChain(config, assignment);
+    if (cmd === 'link') return runLink(config, assignment);
+    if (cmd === 'score') return scoreLink(config, assignment).then((result) => {
+      if (!result.pass) process.exitCode = 2;
+      return result;
+    });
+    return measureLink(config, {
+      ...assignment, sample: Number(flags.sample), requiredGateIds: expectedGates(config, assignment.link),
+    }, { runsDir: RUNS_DIR, readJson, writeJson, shAsync, cloneSnapshot, deliverWork, serveDir, sealedRoot, validateGateResult, loadPerCore })
+      .then((result) => {
+        if (!result.valid) process.exitCode = 2;
+        return result;
+      }).catch((error) => {
+        if (error.code !== 'STAGE3_MEASURE_BUSY') throw error;
+        console.error(error.message || error);
+        process.exitCode = 3;
+      });
   }
   throw new Error('Usage: run.mjs plan | probe | freeze | report | chain --agent <id> --arm <v2|r2> --rep <N>');
 }
@@ -869,7 +1172,7 @@ function main() {
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   Promise.resolve(main()).catch((err) => {
     console.error(err.message || err);
-    process.exit(1);
+    process.exitCode = err.exitCode || 1;
   });
 }
 

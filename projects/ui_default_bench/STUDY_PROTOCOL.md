@@ -1,11 +1,23 @@
 # Starter study: protocol
 
-**Status: plan recorded 2026-12-04. Stage 0 was frozen and run on 2026-12-05;
-see [stage0/RESULT.md](stage0/RESULT.md). Starter improvements (`V1`, `R1`) are
-recorded in [improvement/ROUND-1.md](improvement/ROUND-1.md). Stage 1 is
-scoped and prepared in [stage1/README.md](stage1/README.md) (unfrozen, $0
-spent).** The study is about agent-written code only. No human
-writes code in any arm. This is the owner's brief for the study.
+**Status:** This is the historical protocol for the starter studies. See the
+[results index](README.md) for completed stages and the status of the next
+study. In scored arms, agents write the application code; the human owner
+approves the task and spending separately.
+
+## Stage 3 owner decisions
+
+1. Approve the exact brief, changes, sealed checks and controls, and the two
+   independent reviewers' reports before the task is frozen. An edit after
+   approval requires a new review and approval.
+2. Approve per-step and per-provider spending ceilings before launching the
+   scored study. A practice-run reservation is not scored-run approval.
+3. Approve the exact sanitized material that will go public. This is separate
+   from approval to run the study.
+
+Keep the unseen materials in a private workspace. The runner, not an agent's
+prompt, must keep hidden checks, future changes, and other submissions out of
+a builder's view. [Stage 3 factory guide](stage3/FACTORY.md)
 
 ## Two experiments, kept apart
 
