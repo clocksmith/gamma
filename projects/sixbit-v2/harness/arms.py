@@ -76,9 +76,35 @@ def sixbit_veripb(job, jd, core, wall_s, mem):
             "translator": st}
 
 
-# ------------------------------------------------------------------------------- baselines (§3 blind)
-# Filled in from the blind encodings' DONE.md before freezing (see PROTOCOL.md §3).
-BASELINES = {}
+# ------------------------------------------------------------------------------------- baselines
+def _baseline(solver, no_proof):
+    def solve(job, q, jd, core, wall_s, mem):
+        cmd = [PY, "-B", HERE / "baseline_arm.py", job["question"], jd, "--solver", solver, "--config",
+               job["config"], "--wall", wall_s]
+        if no_proof:
+            cmd.append("--no-proof")
+        return run_limited(cmd, core=core, wall_s=wall_s, mem_bytes=mem)
+
+    def check(job, q, jd, core, wall_s, mem):
+        if not (jd / "answer.json").exists():
+            return {"answer": None, "cert_A": False, "cert_B": False, "claim": False}
+        r = run_limited([PY, "-B", HERE / "check_baseline.py", job["question"], jd], core=core, wall_s=wall_s,
+                        mem_bytes=mem)
+        try:
+            c = json.loads((r["stdout"] or "").strip().splitlines()[-1])
+        except Exception:
+            c = {"accepted": False, "error": "checker produced no verdict", "stderr": r["stderr_tail"]}
+        ans = json.loads((jd / "answer.json").read_text())
+        ok = bool(c.get("accepted"))
+        return {"answer": ans.get("answer"), "cert_A": ok, "cert_B": ok, "claim": bool(c.get("claim")),
+                "proof_bytes": c.get("proof_bytes"), "veripb_proof_bytes": c.get("proof_bytes") if ok else None,
+                "check_wall_s": r["wall_s"], "check_killed": r["killed"], "check": c,
+                "solver_answer": {k: ans.get(k) for k in ("status", "best_objective", "encode_s", "notes")}}
+    return solve, check
+
+
+BASELINES = {"roundingsat": _baseline("rs", False), "cgss": _baseline("cgss", False),
+             "roundingsat-nolog": _baseline("rs", True), "cgss-nolog": _baseline("cgss", True)}
 
 
 def run_and_check(job, jd, *, core, wall_s, solve_mem, check_wall_s, check_mem, veripb_for_sixbit=False):
@@ -90,6 +116,7 @@ def run_and_check(job, jd, *, core, wall_s, solve_mem, check_wall_s, check_mem, 
                    killed=s["killed"])
         if (jd / "answer.json").exists():
             rec.update(sixbit_check(job, jd, core, check_wall_s, check_mem, veripb_for_sixbit))
+            rec["claim"] = rec.get("answer") is not None
         else:
             rec.update(answer=None, cert_A=False, cert_B=False)
         return rec

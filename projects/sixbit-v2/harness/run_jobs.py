@@ -50,13 +50,16 @@ def main():
             jd = out / j["tag"]
             jd.mkdir(parents=True, exist_ok=True)
             t0 = time.time()
+            load0 = open("/proc/loadavg").read().split()[:3] if Path("/proc/loadavg").exists() else None
             try:
                 rec = arms.run_and_check(j, jd, core=core, wall_s=spec["wall_s"], solve_mem=spec["solve_mem"],
                                          check_wall_s=spec["check_wall_s"], check_mem=spec["check_mem"],
                                          veripb_for_sixbit=spec.get("veripb_for_sixbit", False))
             except Exception as exc:
                 rec = {"error": repr(exc)[:400]}
-            rec.update(tag=j["tag"], arm=j["arm"], config=j["config"], core=core, started=t0)
+            load1 = open("/proc/loadavg").read().split()[:3] if Path("/proc/loadavg").exists() else None
+            rec.update(tag=j["tag"], arm=j["arm"], config=j["config"], core=core, started=t0,
+                       host_load_start=load0, host_load_end=load1)
             with lock:
                 with open(rec_path, "a") as f:
                     f.write(json.dumps(rec) + "\n")
