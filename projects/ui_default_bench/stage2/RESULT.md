@@ -1,8 +1,25 @@
-# Stage 2 result: Panel board editor, plain-JS vanilla vs. React + Compiler
+# Stage 2 results: Panel Board Editor
 
-Run 2026-12-07 from the sealed freeze at Gamma commit `dcc6a0550` ([SEALED.json](SEALED.json)).
-Model `claude-sonnet-5-5`. Eight chains (four per arm), 24 links total.
-Metered spend **$12.80** of the $30.40 cap. Zero timeouts, zero harness faults, zero edits to `packages/` or `tool/` in any link.
+Both starters completed all four runs. In the median final build, vanilla had
+**10.7 KB of gzipped JavaScript** and React with React Compiler had **76.4 KB**.
+Vanilla was ready **52–68 ms sooner**, short of the **100 ms minimum** set before
+the test. Typing latency was about the same. The size difference held on this app;
+the study did not establish that either starter was faster overall or easier to work with.
+
+## What we did
+
+We gave both starters the same shared panel editor to build, then requested two
+changes. A fresh Claude Sonnet 5.5 assistant picked up the submitted code at each
+step, without seeing the previous assistant’s conversation. Hidden automated
+tests checked the build and both changes, with **66, 84, and 94** checks in order.
+Later steps rechecked earlier behavior. A run advanced only after passing the
+previous step.
+
+The study ran on December 7, 2026, from the sealed freeze at Gamma commit
+`dcc6a0550` ([SEALED.json](SEALED.json)). In the detail below, a **chain** is one
+three-step run, and a **link** is one step. There were eight chains and 24 links.
+Metered spend was **$12.80** of the $30.40 cap. No step timed out, no harness fault
+was recorded, and no submission changed `packages/` or `tool/`.
 
 ## Arms
 
@@ -16,11 +33,11 @@ Metered spend **$12.80** of the $30.40 cap. Zero timeouts, zero harness faults, 
 Checked against the Stage 0 meaningfulness thresholds ([stage0.json](../stage0/stage0.json)):
 
 1. **Shipped JS size — clears both bars for `v2`.** At the final handoff (`change2`), `v2` ships **10.7 KB** vs. **76.4 KB** gzipped JS (**7.1× smaller**, −86%), clearing both the `10 KiB` and `25%` bars at every link. Total gzipped size (HTML + CSS + JS) is **5.7× smaller** (14.0 KB vs. 79.4 KB).
-2. **Browser speed (`mars`, 24 / 24 valid) — cold readiness fails the pre-run rule; typing tied.**
+2. **Browser speed (24 / 24 valid) — cold readiness fails the pre-run rule; typing tied.**
    - *Cold readiness:* `v2` medians are 52.2–68.0 ms (27–34%) lower than `r2`, with non-overlapping min–max ranges at all three links. The difference clears the 10% bar and misses the 100 ms bar at every link. The rule written before any run requires **both**: at the Stage 0 freeze commit `29b91bcfd`, `CONTRACT.md:159` sets P2 (time to `ready`) as "100 ms or more and 10% or more", under a heading that says the thresholds were "Named before any scored run" and "proposed" (P1 typing likewise: 16.7 ms and 20%). `CONTRACT.md` was removed on December 5 (`ed658ed63`, "unrun runtime contract"), after the freeze and before Stage 2; [stage0.json](../stage0/stage0.json) keeps the same numbers without a combining rule. **Cold readiness therefore fails that pre-run reading at all three links.**
    - *Typing under 4× CPU throttle:* Tied (~29 ms p75, ~33 ms p95; misses both the `16.7 ms` and `20%` bars).
 3. **Time and output tokens (25% preset bars), scored per link as [STUDY_PROTOCOL.md](../STUDY_PROTOCOL.md) defines them (`release` = shipping speed; `change1`, `change2` = iteration speed).** The protocol does not name a token type; output tokens are used, as in Stage 0.
-   - *Wall time:* per-link medians `release` +9.0% (`v2` slower), `change1` −10.7%, `change2` −28.4%: **misses the 25% bar at `release` and `change1`, clears it at `change2`.** Agent coding ran under concurrent host load on `suby`, and the arms build differently (see Limits), so the `change2` result is weak evidence. For reference only, total chain wall time per surviving app was `948.2 s` vs. `953.5 s` (−0.6%); the whole chain is not a protocol measure.
+   - *Wall time:* per-link medians `release` +9.0% (`v2` slower), `change1` −10.7%, `change2` −28.4%: **misses the 25% bar at `release` and `change1`, clears it at `change2`.** Agent coding ran under concurrent host load on the Linux build machine, and the arms build differently (see Limits), so the `change2` result is weak evidence. For reference only, total chain wall time per surviving app was `948.2 s` vs. `953.5 s` (−0.6%); the whole chain is not a protocol measure.
    - *Output tokens:* `v2` used fewer median output tokens at every link (`release` −9.1%, `change1` −11.1%, `change2` −17.7%; −11.6% across summed link medians) — **below the 25% bar at every link**.
 4. **Spend (no preset bar) — direction toward `v2` (`n = 4`), not an established result.** Total spend was **$6.07** (`v2`) vs. **$6.73** (`r2`) (−9.8% overall), with `v2` cheaper in 3 of 4 paired rounds—well within chance at `n = 4`.
 5. **Survival — does not separate the arms.** Both arms went **4 / 4** whole chains (12 / 12 links each); four chains per arm cannot separate failure rates.
@@ -32,7 +49,7 @@ Checked against the Stage 0 meaningfulness thresholds ([stage0.json](../stage0/s
 | `v2` | 4 | **4 / 4** (12 / 12 links) | **$6.07** | **$1.52** | 948.2 s | 0 |
 | `r2` | 4 | **4 / 4** (12 / 12 links) | **$6.73** | **$1.68** | 953.5 s | 0 |
 
-### Matched rounds (paired by round on `suby`)
+### Spend by matched round
 
 | Round | `v2` spend | `r2` spend | Difference (`v2 − r2`) |
 | --- | ---: | ---: | ---: |
@@ -55,9 +72,9 @@ Checked against the Stage 0 meaningfulness thresholds ([stage0.json](../stage0/s
 
 `v2` authored **20–32% fewer lines** (`release` −24%, `change1` −20%, `change2` −32%).
 
-## Serial browser timings (`mars`, 24 / 24 valid, 0 failed, 0 missing)
+## Browser timings (24 / 24 valid)
 
-All 24 scored commits were timed serially on one 8-core macOS machine (`mars`, Apple Silicon, interleaved order via `--seed 33998635`, `measure-all.mjs` `rc=0`) within the sealed gate (`maxLoadPerCoreAtMeasure: 0.5`, i.e., `load ≤ 4.0` on 8 cores). Observed 1-minute `loadBefore` across the 24 receipts was **2.5 to 3.9** (`0.31–0.49/core`: within the gate, not idle; 0 of 24 exceeded `4.0`, and all 24 were above `2.0`). Every receipt passed strict validation (positive timings, all 60 keystrokes delivered, exact final text, converged views, 0 node/listener retention growth; 0 rejected). Values below are **median (min–max)** across `n = 4` builds per cell:
+All 24 scored commits were timed serially on one 8-core Apple Silicon Mac (interleaved order via `--seed 33998635`, `measure-all.mjs` `rc=0`) within the sealed gate (`maxLoadPerCoreAtMeasure: 0.5`, i.e., `load ≤ 4.0` on 8 cores). Observed 1-minute `loadBefore` across the 24 receipts was **2.5 to 3.9** (`0.31–0.49/core`: within the gate, not idle; 0 of 24 exceeded `4.0`, and all 24 were above `2.0`). Every receipt passed strict validation (positive timings, all 60 keystrokes delivered, exact final text, converged views, 0 node/listener retention growth; 0 rejected). Values below are **median (min–max)** across `n = 4` builds per cell:
 
 | Link | Arm | Cold ready ms — med (min–max) | Typing p75 ms — med (min–max) | Typing p95 ms — med (min–max) | Cold bars (`100 ms` and `10%`, both required) & typing |
 | --- | --- | ---: | ---: | ---: | :--- |
@@ -86,4 +103,4 @@ Not part of Stage 2’s headline claims; recorded in full in [../stage3/PILOT_RE
 - **Four chains per arm cannot separate failure rates or establish a 9.8% spend difference.**
 - **Different build pipelines.** `r2` is built by its own Vite + TypeScript + React Compiler pipeline (`npm install && npm run build && npm run build --workspace example`), whereas `v2` has no build step of its own and is bundled and minified for scoring and timing by the harness (`esbuild 0.25.10`).
 - **Different task from Stage 1.** Going from `0/3` on Stage 1’s Inventory desk (`5158422a`) to `4/4` on Stage 2’s Panel board editor (`b4ec520b`) is not a like-for-like starter-improvement proof; it shows the current plain-JS starter handles this harder task cleanly.
-- **Single model (`claude-sonnet-5-5`), single app, desktop Chromium only.** Agent coding ran in Linux Docker on `suby` under concurrent background load (making agent wall seconds noisy); browser timing ran serially on `mars` within the `≤ 0.5/core` gate (not idle; observed load 2.5–3.9 on 8 cores), and machines were never mixed across timing receipts.
+- **Single model (`claude-sonnet-5-5`), single app, desktop Chromium only.** Agent coding ran in Linux Docker on a separate machine under concurrent background load (making agent wall seconds noisy); browser timing ran serially on one Apple Silicon Mac within the `≤ 0.5/core` gate (not idle; observed load 2.5–3.9 on 8 cores), and machines were never mixed across timing receipts.
