@@ -87,7 +87,7 @@ def main():
             for q in scored for arm, c in choice.items()]
     spec = out / "scored-jobs.json"
     spec.write_text(json.dumps({"wall_s": 300, "check_wall_s": 1800, "solve_mem": SOLVE_MEM, "check_mem": CHECK_MEM,
-                                "seed": 20261208, "jobs": jobs}))
+                                "seed": 20261208, "veripb_for_sixbit": True, "jobs": jobs}))
     log(out, "scored_start", jobs=len(jobs), questions=len(scored))
     run(spec, out / "scored", a.workers, a.cores)
     log(out, "scored_done")
