@@ -35,3 +35,7 @@ After explicit approval, run each combination of base, grpo and sft with seeds 1
 Sources: google-research-datasets/mbpp sanitized/train at 4bb6404fdc6cacfda99d4ac4205087b89d32030c; openai/openai_humaneval test at 7dce6050a7d6d172f3cc5c32aa97f52fa1a2e544.
 
 When all nine full receipts exist, run `python report.py RECEIPTS OUTPUT` to generate `summary.json` and `pass-rates.svg`.
+
+## v2 (Orin CUDA / Base / Matched-KL)
+
+See [v2/README.md](v2/README.md) and [v2/PROTOCOL.md](v2/PROTOCOL.md) for the Orin-guarded `Qwen/Qwen3.5-0.8B-Base` loop (`rl_loop.py`) with `mu=1` token-normalized GRPO, matched $k_3$ KL on Online Filtered SFT, AST MBPP signature extraction, and a 12 GiB available-memory floor alongside live Orin Reploid services.
