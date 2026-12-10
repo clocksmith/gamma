@@ -17,6 +17,7 @@ applications are listed in [apps](../apps/README.md).
 | [Question bank](question_bank/README.md) | Source inventories for interview and programming problems. |
 | [RL basics](rl_basics/README.md) | Minimal GRPO vs. Online Filtered SFT comparisons (`train.py` v1 for Jupiter ROCm; [v2](rl_basics/v2/README.md) single-file Orin CUDA loop). |
 | [UI default bench](ui_default_bench/README.md) | Study of vanilla and React starters under agent use, with a runtime pilot. Plan, draft contract and shared kernel; no results yet. |
+| [Reading orders](reading_orders/README.md) | Study of how one model should read a file: whole at once, or in order with rereading. Plan only; nothing frozen and no runs yet. |
 | [enwiki9](enwiki9/README.md) | Archived compression research and [retained-output restoration](enwiki9/docs/archive-maintenance/README.md). |
 
 The Python test entry points run from a source checkout with adjacent inputs.
