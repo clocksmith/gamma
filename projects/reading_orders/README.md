@@ -30,8 +30,8 @@ Blind test files and answer keys are kept outside this repository.
 
 ## Recorded pilot decisions (2026-12-10)
 
-1. One pinned model, fixed decoding settings, 3 recorded repeats per `(file, arm)` (72 runs total: 12 files x 2 arms [R1, R8] x 3 repeats).
-2. No search (`search_ceiling = 0`). Cumulative tokens are measured in a deterministic offline dry run, one shared per-file token ceiling is set for both R1 and R8, and the 72 runs are priced for explicit spend approval. R6's raw-text load is measured analytically with zero model calls.
+1. One pinned model (`gemini-4-neon-medium` via `agy`, effort `medium`, exact `model_revision` recorded in every receipt), fixed decoding settings, 3 recorded repeats per `(file, arm)` (72 runs total: 12 files x 2 arms [R1, R8] x 3 repeats). The 12-file pilot measures variance, cost, and false alarms — not a verdict on the best reading method.
+2. No search (`search_ceiling = 0`). Cumulative tokens are measured in a deterministic offline dry run (`dry_run_budget.py`), one **per-run token ceiling** (`49,000` billable tokens per single `(file, arm, repeat)` run across 72 runs, NOT shared across all 6 runs of a file) is enforced alongside a strict `$20.00` cumulative `spend_cap_usd` across all billable tokens (input + output + thinking + max 1 retry/call). R6's raw-text load is measured analytically with zero model calls.
 3. Ledger only at answer time for both R1 and R8.
 4. Keep the existing 16-17-passage dev files for the pilot; test longer files separately.
 5. Keep blind files and answer keys outside Git, inaccessible to readers and the harness author; give the scorer only the key and anonymized answers.

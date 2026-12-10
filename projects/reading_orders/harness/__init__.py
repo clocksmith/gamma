@@ -1,9 +1,20 @@
 """Stdlib-only harness for the Reading Orders study protocol."""
 
-from .dry_run_budget import (
+from .agy_adapter import (
+    AgyAdapter,
+    AgyParsedStream,
+    build_prompt_for_request,
+    parse_agy_stream_json,
+)
+from .pricing import (
     DEFAULT_CANDIDATE_MODELS,
     ModelPricing,
+    model_pricing,
+    rates_for,
+)
+from .dry_run_budget import (
     compute_analytical_r6_load,
+    compute_spend_safe_per_run_ceiling,
     format_report_text,
     run_dry_run_budget,
 )
@@ -44,13 +55,16 @@ from .patterns import (
 )
 from .runner import (
     BudgetTracker,
+    CumulativeSpendTracker,
     FreezeManifest,
     FreezeMismatchError,
     FreezeVerificationResult,
     MockModelAdapter,
     ModelAdapter,
+    PricingRates,
     ReadingOrderRunner,
     RunBudget,
+    SpendCapExceededError,
     compute_file_sha256,
     estimate_tokens,
     read_receipts_jsonl,
@@ -73,10 +87,13 @@ from .scorer import (
 )
 
 __all__ = [
+    "AgyAdapter",
+    "AgyParsedStream",
     "ArmSummary",
     "BudgetCutoffSignal",
     "BudgetTracker",
     "Claim",
+    "CumulativeSpendTracker",
     "DEFAULT_CANDIDATE_MODELS",
     "DecisionScore",
     "FreezeManifest",
@@ -89,11 +106,14 @@ __all__ = [
     "ModelCallRequest",
     "ModelCallResponse",
     "ModelPricing",
+    "model_pricing",
+    "rates_for",
     "OUTCOME_NO_CHANGE",
     "OUTCOME_REVISED",
     "PairedComparison",
     "Passage",
     "PatternResult",
+    "PricingRates",
     "ReadingOrderRunner",
     "RevisionRecord",
     "RewindEvent",
@@ -102,18 +122,22 @@ __all__ = [
     "RunBudget",
     "RunScore",
     "SandboxedReaderWorkspace",
+    "SpendCapExceededError",
     "TYPE_LOOKALIKE",
     "TYPE_REAL_QUALIFIER",
     "TYPE_REASON_FAILS",
     "VALID_KINDS",
+    "build_prompt_for_request",
     "compare_arms_paired",
     "compute_analytical_r6_load",
     "compute_file_sha256",
+    "compute_spend_safe_per_run_ceiling",
     "compute_text_sha256",
     "derive_r7_rng",
     "estimate_tokens",
     "format_passages",
     "format_report_text",
+    "parse_agy_stream_json",
     "read_receipts_jsonl",
     "rewind_allowance",
     "run_dry_run_budget",

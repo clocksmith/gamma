@@ -7,6 +7,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import threading
 import time
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
@@ -15,6 +16,7 @@ from typing import Any, Callable, Dict, List, Optional, Protocol, Sequence, Set
 
 from .ledger import OUTCOME_NO_CHANGE, OUTCOME_REVISED
 from .passages import Passage
+from .pricing import PricingRates  # single pricing source, re-exported
 from .patterns import (
     BudgetCutoffSignal,
     ModelCallRequest,
@@ -59,14 +61,18 @@ class FreezeManifest:
     seed_r7: int
     file_hashes: Dict[str, str]
     freeze_id: str = "unfrozen-dev"
+    model_revision: str = "unpinned-dev"
+    spend_cap_usd: Optional[float] = None
 
     def to_dict(self) -> Dict[str, Any]:
         return {
             "freeze_id": self.freeze_id,
             "protocol_version": self.protocol_version,
             "model_id": self.model_id,
+            "model_revision": self.model_revision,
             "token_ceiling": self.token_ceiling,
             "search_ceiling": self.search_ceiling,
+            "spend_cap_usd": self.spend_cap_usd,
             "seed_r7": self.seed_r7,
             "file_hashes": dict(self.file_hashes),
         }
@@ -77,12 +83,15 @@ class FreezeManifest:
 
     @classmethod
     def from_dict(cls, data: Dict[str, Any]) -> "FreezeManifest":
+        raw_cap = data.get("spend_cap_usd")
         return cls(
             freeze_id=str(data.get("freeze_id", "unfrozen-dev")),
             protocol_version=str(data["protocol_version"]),
             model_id=str(data["model_id"]),
+            model_revision=str(data.get("model_revision", "unpinned-dev")),
             token_ceiling=int(data["token_ceiling"]),
             search_ceiling=int(data["search_ceiling"]),
+            spend_cap_usd=float(raw_cap) if raw_cap is not None else None,
             seed_r7=int(data.get("seed_r7", 0)),
             file_hashes={str(k): str(v) for k, v in data.get("file_hashes", {}).items()},
         )
@@ -134,10 +143,17 @@ def verify_freeze_manifest(
     return result
 
 
+class SpendCapExceededError(RuntimeError):
+    """Raised when cumulative billable spend reaches or would exceed spend_cap_usd."""
+
+
 class ModelAdapter(Protocol):
     """Pluggable interface for any model backend (offline mock or live API)."""
 
     model_id: str
+    model_revision: str
+    max_output_tokens: int
+    max_thinking_tokens: int
 
     def call(self, request: ModelCallRequest) -> ModelCallResponse:
         ...
@@ -145,32 +161,102 @@ class ModelAdapter(Protocol):
 
 @dataclass
 class RunBudget:
-    """Per-file token and search ceilings."""
+    """Per-run token/search ceilings plus optional hard USD spend cap and retry limit.
+
+    token_ceiling applies per single (file, arm, repeat) run across all billable
+    tokens (input + output + thinking + retries). max_output_tokens and
+    max_thinking_tokens bound the worst-case pre-call USD reservation checked
+    before every call and every retry.
+    """
 
     token_ceiling: int
     search_ceiling: int = 0
+    max_retries_per_call: int = 1
+    spend_cap_usd: Optional[float] = None
+    max_output_tokens: Optional[int] = None
+    max_thinking_tokens: Optional[int] = None
+    pricing: PricingRates = field(default_factory=PricingRates)
+
+
+class CumulativeSpendTracker:
+    """Thread-safe cumulative USD spend tracker with atomic pre-call reservations."""
+
+    def __init__(self, spend_cap_usd: Optional[float] = None) -> None:
+        self.spend_cap_usd = spend_cap_usd
+        self._lock = threading.Lock()
+        self.total_spend_usd: float = 0.0
+        self.reserved_spend_usd: float = 0.0
+
+    def remaining_usd(self) -> Optional[float]:
+        if self.spend_cap_usd is None:
+            return None
+        with self._lock:
+            return max(0.0, self.spend_cap_usd - self.total_spend_usd - self.reserved_spend_usd)
+
+    def would_exceed(self, additional_usd: float) -> bool:
+        if self.spend_cap_usd is None:
+            return False
+        with self._lock:
+            return (
+                self.total_spend_usd + self.reserved_spend_usd + additional_usd
+            ) > self.spend_cap_usd + 1e-12
+
+    def reserve_or_raise(self, reserved_usd: float) -> float:
+        """Atomically reserve worst-case call spend BEFORE dispatching a call."""
+        with self._lock:
+            if (
+                self.spend_cap_usd is not None
+                and (self.total_spend_usd + self.reserved_spend_usd + reserved_usd)
+                > self.spend_cap_usd + 1e-12
+            ):
+                raise SpendCapExceededError(
+                    f"Pre-call reservation ${reserved_usd:.6f} plus spent "
+                    f"${self.total_spend_usd:.6f} (reserved ${self.reserved_spend_usd:.6f}) "
+                    f"exceeds spend_cap_usd ${self.spend_cap_usd:.6f}"
+                )
+            self.reserved_spend_usd += reserved_usd
+            return reserved_usd
+
+    def reconcile(self, reserved_usd: float, actual_usd: float) -> None:
+        """Release the pre-call reservation and record actual billed spend."""
+        with self._lock:
+            self.reserved_spend_usd = max(0.0, self.reserved_spend_usd - reserved_usd)
+            self.total_spend_usd += actual_usd
+
+    def record(self, cost_usd: float) -> None:
+        with self._lock:
+            self.total_spend_usd += cost_usd
 
 
 class BudgetTracker:
-    """Tracks new vs repeated text tokens, output tokens, and searches."""
+    """Tracks new/repeated text, thinking, cache reads, retries, searches, and USD spend."""
 
-    def __init__(self, budget: RunBudget) -> None:
+    def __init__(
+        self,
+        budget: RunBudget,
+        cumulative_spend: Optional[CumulativeSpendTracker] = None,
+    ) -> None:
         self.budget = budget
+        self.cumulative_spend = cumulative_spend or CumulativeSpendTracker(budget.spend_cap_usd)
         self.seen_spans: Set[str] = set()
         self.tokens_new_text: int = 0
         self.tokens_repeated_text: int = 0
         self.tokens_other_input: int = 0
         self.tokens_output: int = 0
+        self.tokens_thinking: int = 0
+        self.tokens_cache_read: int = 0
+        self.retries_used: int = 0
         self.searches_used: int = 0
+        self.run_spend_usd: float = 0.0
+
+    @property
+    def total_input_tokens(self) -> int:
+        return self.tokens_new_text + self.tokens_repeated_text + self.tokens_other_input
 
     @property
     def total_tokens(self) -> int:
-        return (
-            self.tokens_new_text
-            + self.tokens_repeated_text
-            + self.tokens_other_input
-            + self.tokens_output
-        )
+        """Total billable tokens across input + output + thinking (including retries)."""
+        return self.total_input_tokens + self.tokens_output + self.tokens_thinking
 
     def _passage_token_split(self, passages: Sequence[Passage]) -> tuple[int, int]:
         new_toks = 0
@@ -188,7 +274,7 @@ class BudgetTracker:
         adapter: ModelAdapter,
         request: ModelCallRequest,
     ) -> ModelCallResponse:
-        """Run one model call while enforcing token and search ceilings."""
+        """Run one model call (with bounded retries) enforcing pre-call spend reservations."""
         new_toks, rep_toks = self._passage_token_split(request.passages_loaded)
         other_parts = [request.instructions]
         if request.ledger is not None:
@@ -198,53 +284,133 @@ class BudgetTracker:
         est_other = estimate_tokens("\n".join(other_parts))
         est_input = new_toks + rep_toks + est_other
 
-        if self.total_tokens + est_input > self.budget.token_ceiling:
-            raise BudgetCutoffSignal(reason="token_ceiling", step=request.step)
+        eff_max_out = (
+            self.budget.max_output_tokens
+            if self.budget.max_output_tokens is not None
+            else int(getattr(adapter, "max_output_tokens", 1024))
+        )
+        eff_max_think = (
+            self.budget.max_thinking_tokens
+            if self.budget.max_thinking_tokens is not None
+            else int(getattr(adapter, "max_thinking_tokens", 0))
+        )
 
-        response = adapter.call(request)
+        attempts = 0
+        max_attempts = 1 + max(0, self.budget.max_retries_per_call)
+        response: Optional[ModelCallResponse] = None
+        reserved_usd = 0.0
 
-        # Prefer adapter-reported token counts when provided, while keeping
-        # new vs repeated passage breakdown deterministic.
+        while attempts < max_attempts:
+            if self.total_tokens + est_input > self.budget.token_ceiling:
+                raise BudgetCutoffSignal(reason="token_ceiling", step=request.step)
+
+            # Worst-case pre-call reservation: estimated input + (max_output + max_thinking) at outputPerM.
+            reserved_usd = self.budget.pricing.compute_cost_usd(
+                input_tokens=est_input,
+                output_tokens=eff_max_out,
+                thinking_tokens=eff_max_think,
+                cache_read_tokens=0,
+            )
+            # Atomically reserve BEFORE dispatching the call or retry.
+            # Raises SpendCapExceededError with zero calls dispatched if cap would be exceeded.
+            self.cumulative_spend.reserve_or_raise(reserved_usd)
+
+            attempts += 1
+            try:
+                response = adapter.call(request)
+                break
+            except Exception:
+                # Reconcile reservation to failed-attempt input spend and count against ceilings.
+                failed_cost = self.budget.pricing.compute_cost_usd(
+                    input_tokens=est_input, output_tokens=0, thinking_tokens=0
+                )
+                self.cumulative_spend.reconcile(reserved_usd, failed_cost)
+                self.tokens_new_text += new_toks
+                self.tokens_repeated_text += rep_toks
+                self.tokens_other_input += est_other
+                self.run_spend_usd += failed_cost
+                if attempts >= max_attempts:
+                    raise
+                self.retries_used += 1
+                # Subsequent retry sees passages as repeated text.
+                for p in request.passages_loaded:
+                    self.seen_spans.add(p.span_id)
+                new_toks, rep_toks = self._passage_token_split(request.passages_loaded)
+                est_input = new_toks + rep_toks + est_other
+
+        assert response is not None
+
+        # Prefer adapter-reported token counts when provided, keeping new vs repeated split.
+        # Note: per Gamma PILOT_RESULT.md, cache_read_tokens is tracked separately and
+        # NOT subtracted from input_tokens.
         reported_in = response.input_tokens if response.input_tokens > 0 else est_input
         other_in = max(0, reported_in - (new_toks + rep_toks))
+        call_input = new_toks + rep_toks + other_in
         out_toks = (
             response.output_tokens
             if response.output_tokens > 0
             else estimate_tokens(response.raw_text or json.dumps(response.ledger_update))
         )
+        think_toks = max(0, response.thinking_tokens)
+        cache_toks = max(0, response.cache_read_tokens)
 
-        if self.total_tokens + new_toks + rep_toks + other_in + out_toks > self.budget.token_ceiling:
-            self.tokens_new_text += new_toks
-            self.tokens_repeated_text += rep_toks
-            self.tokens_other_input += other_in
-            self.tokens_output += out_toks
-            for p in request.passages_loaded:
-                self.seen_spans.add(p.span_id)
-            raise BudgetCutoffSignal(reason="token_ceiling", step=request.step)
+        call_cost = self.budget.pricing.compute_cost_usd(
+            input_tokens=call_input,
+            output_tokens=out_toks,
+            thinking_tokens=think_toks,
+            cache_read_tokens=cache_toks,
+        )
 
-        if self.searches_used + response.searches_used > self.budget.search_ceiling:
-            self.searches_used += response.searches_used
-            raise BudgetCutoffSignal(reason="search_ceiling", step=request.step)
+        # Reconcile pre-call reservation to actual billed spend.
+        self.cumulative_spend.reconcile(reserved_usd, call_cost)
+
+        exceeds_tokens = (self.total_tokens + call_input + out_toks + think_toks) > self.budget.token_ceiling
+        exceeds_search = (self.searches_used + response.searches_used) > self.budget.search_ceiling
 
         self.tokens_new_text += new_toks
         self.tokens_repeated_text += rep_toks
         self.tokens_other_input += other_in
         self.tokens_output += out_toks
+        self.tokens_thinking += think_toks
+        self.tokens_cache_read += cache_toks
         self.searches_used += response.searches_used
+        self.run_spend_usd += call_cost
         for p in request.passages_loaded:
             self.seen_spans.add(p.span_id)
+
+        if (
+            self.budget.spend_cap_usd is not None
+            and self.cumulative_spend.total_spend_usd > self.budget.spend_cap_usd + 1e-12
+        ):
+            raise SpendCapExceededError(
+                f"Actual spend ${self.cumulative_spend.total_spend_usd:.6f} "
+                f"exceeded spend_cap_usd ${self.budget.spend_cap_usd:.6f}"
+            )
+        if exceeds_tokens:
+            raise BudgetCutoffSignal(reason="token_ceiling", step=request.step)
+        if exceeds_search:
+            raise BudgetCutoffSignal(reason="search_ceiling", step=request.step)
+
         return response
 
-    def to_dict(self) -> Dict[str, int]:
+    def to_dict(self) -> Dict[str, Any]:
         return {
             "tokens_new_text": self.tokens_new_text,
             "tokens_repeated_text": self.tokens_repeated_text,
             "tokens_other_input": self.tokens_other_input,
+            "tokens_input_total": self.total_input_tokens,
             "tokens_output": self.tokens_output,
+            "tokens_thinking": self.tokens_thinking,
+            "tokens_cache_read": self.tokens_cache_read,
             "total_tokens": self.total_tokens,
+            "retries_used": self.retries_used,
             "searches_used": self.searches_used,
+            "per_run_token_ceiling": self.budget.token_ceiling,
             "token_ceiling": self.budget.token_ceiling,
             "search_ceiling": self.budget.search_ceiling,
+            "run_spend_usd": round(self.run_spend_usd, 6),
+            "cumulative_spend_usd": round(self.cumulative_spend.total_spend_usd, 6),
+            "spend_cap_usd": self.budget.spend_cap_usd,
         }
 
 
@@ -262,26 +428,43 @@ class MockModelAdapter:
     def __init__(
         self,
         model_id: str = "mock-offline-v1",
+        model_revision: str = "mock-rev-0000",
+        max_output_tokens: int = 1024,
+        max_thinking_tokens: int = 0,
         rewind_triggers: Optional[Dict[str, List[str]]] = None,
         revisions_on_rewind: Optional[Dict[tuple[str, str], Dict[str, Any]]] = None,
         answers_by_pattern: Optional[Dict[str, Dict[str, Dict[str, Any]]]] = None,
         default_answers: Optional[Dict[str, Dict[str, Any]]] = None,
         searches_per_read: int = 0,
         tokens_per_call_overhead: int = 0,
+        thinking_tokens_per_call: int = 0,
+        fail_first_n_calls: int = 0,
         custom_handler: Optional[Callable[[ModelCallRequest], ModelCallResponse]] = None,
     ) -> None:
         self.model_id = model_id
+        self.model_revision = model_revision
+        self.max_output_tokens = max_output_tokens
+        self.max_thinking_tokens = max_thinking_tokens
         self.rewind_triggers = dict(rewind_triggers or {})
         self.revisions_on_rewind = dict(revisions_on_rewind or {})
         self.answers_by_pattern = dict(answers_by_pattern or {})
         self.default_answers = dict(default_answers or {})
         self.searches_per_read = searches_per_read
         self.tokens_per_call_overhead = tokens_per_call_overhead
+        self.thinking_tokens_per_call = thinking_tokens_per_call
+        self._remaining_failures = fail_first_n_calls
         self.custom_handler = custom_handler
         self.call_history: List[ModelCallRequest] = []
 
+    @property
+    def call_count(self) -> int:
+        return len(self.call_history)
+
     def call(self, request: ModelCallRequest) -> ModelCallResponse:
         self.call_history.append(request)
+        if self._remaining_failures > 0:
+            self._remaining_failures -= 1
+            raise RuntimeError("Simulated transient adapter failure")
         if self.custom_handler is not None:
             return self.custom_handler(request)
 
@@ -301,6 +484,7 @@ class MockModelAdapter:
                 answers=answers,
                 input_tokens=in_toks,
                 output_tokens=out_toks,
+                thinking_tokens=self.thinking_tokens_per_call,
                 searches_used=self.searches_per_read,
             )
 
@@ -342,6 +526,7 @@ class MockModelAdapter:
                 rewind_reason=rewind_reason,
                 input_tokens=in_toks,
                 output_tokens=out_toks,
+                thinking_tokens=self.thinking_tokens_per_call,
                 searches_used=self.searches_per_read,
             )
 
@@ -351,6 +536,7 @@ class MockModelAdapter:
                 ledger_update=update,
                 input_tokens=in_toks,
                 output_tokens=16,
+                thinking_tokens=self.thinking_tokens_per_call,
                 searches_used=0,
             )
 
@@ -391,6 +577,7 @@ class MockModelAdapter:
                 ledger_update=update,
                 input_tokens=in_toks,
                 output_tokens=out_toks,
+                thinking_tokens=self.thinking_tokens_per_call,
                 searches_used=0,
             )
 
@@ -401,6 +588,7 @@ class MockModelAdapter:
                 answers=answers,
                 input_tokens=in_toks,
                 output_tokens=out_toks,
+                thinking_tokens=self.thinking_tokens_per_call,
                 searches_used=0,
             )
 
@@ -457,12 +645,14 @@ class ReadingOrderRunner:
         freeze_manifest: Optional[FreezeManifest] = None,
         base_dir: Optional[Path] = None,
         receipt_path: Optional[Path] = None,
+        cumulative_spend: Optional[CumulativeSpendTracker] = None,
     ) -> None:
         self.adapter = adapter
         self.budget = budget
         self.freeze_manifest = freeze_manifest
         self.base_dir = base_dir or Path.cwd()
         self.receipt_path = receipt_path
+        self.cumulative_spend = cumulative_spend or CumulativeSpendTracker(budget.spend_cap_usd)
 
     def verify_freeze(self) -> Optional[FreezeVerificationResult]:
         if self.freeze_manifest is None:
@@ -479,9 +669,17 @@ class ReadingOrderRunner:
         r8_schedule: Optional[RewindSchedule] = None,
         seed_r7: int = 42,
     ) -> Dict[str, Any]:
-        """Verify freeze (if set), execute one pattern on one file, and write receipt."""
+        """Verify freeze (if set), enforce spend cap, execute one pattern, and write receipt."""
         freeze_res = self.verify_freeze()
-        tracker = BudgetTracker(self.budget)
+        if (
+            self.cumulative_spend.spend_cap_usd is not None
+            and self.cumulative_spend.total_spend_usd >= self.cumulative_spend.spend_cap_usd
+        ):
+            raise SpendCapExceededError(
+                f"Cumulative spend ${self.cumulative_spend.total_spend_usd:.4f} "
+                f"reached hard cap ${self.cumulative_spend.spend_cap_usd:.4f}"
+            )
+        tracker = BudgetTracker(self.budget, cumulative_spend=self.cumulative_spend)
 
         def executor(req: ModelCallRequest) -> ModelCallResponse:
             return tracker.execute(self.adapter, req)
@@ -536,6 +734,7 @@ class ReadingOrderRunner:
             "file_id": file_id,
             "repeat_index": repeat_index,
             "model_id": self.adapter.model_id,
+            "model_revision": getattr(self.adapter, "model_revision", "unpinned"),
             "freeze_sha256": freeze_sha256,
             "timestamp_utc": datetime.now(timezone.utc).isoformat(),
             "elapsed_seconds": round(elapsed_seconds, 6),

@@ -119,12 +119,14 @@ Each is a named setting, so a win can be traced to one cause.
 Twelve development files, three each of code, contracts, manuals and papers.
 R1 and R8, three repeats each: 72 runs.
 
-The pilot measures run-to-run variation, token cost and elapsed time per arm,
-how often the two arms disagree on a file, and how correlated the decisions
-inside one file are. Because the 72-run pilot runs only R1 and R8 (12 files x
-2 arms x 3 repeats), R6's cumulative raw-text load and projected ceiling cutoff
-are computed analytically and deterministically from the passage lengths with
-zero model calls. The pilot does not declare a winner.
+The 12-file pilot measures **variance, cost, and false alarms — not a verdict
+on the best reading method**. Specifically, it measures run-to-run variation,
+token cost and elapsed time per arm, false-alarm behavior on lookalikes, how
+often the two arms disagree on a file, and how correlated the decisions inside
+one file are. Because the 72-run pilot runs only R1 and R8 (12 files x 2 arms
+x 3 repeats), R6's cumulative raw-text load and projected ceiling cutoff are
+computed analytically and deterministically from the passage lengths with zero
+model calls. The pilot does not declare a winner.
 
 Twelve files cannot size the blind round alone. If the arms disagree on 3 of
 12 files, the 95% interval for the disagreement rate is 5.5% to 57%. For a
@@ -314,14 +316,22 @@ second before the blind freeze.
 Before the pilot (decisions proposed 2026-12-10, pending owner confirmation, final model ID
 and spend approval before pilot freeze):
 
-1. **Model and sampling settings:** One pinned model, fixed decoding settings,
-   3 recorded repeats per (file, arm). Final pinned model ID to be confirmed at
-   spend approval.
-2. **Token, search, and spending ceilings:** No search (`search_ceiling = 0`).
-   Measure cumulative tokens in a deterministic offline dry run across the 12
-   dev files (`harness/dry_run_budget.py`), set one shared token ceiling per
-   file for both R1 and R8, and price the 72 runs for explicit spend approval
-   before launching.
+1. **Model and sampling settings:** One pinned model (`gemini-4-neon-medium`
+   via `agy` CLI, effort `medium`, recorded `model_revision` in every receipt),
+   fixed decoding settings, 3 recorded repeats per `(file, arm)` (72 runs).
+   Final pinned model revision to be confirmed at spend approval.
+2. **Per-run token ceiling, search ceiling, retries, and hard spend cap:**
+   No search (`search_ceiling = 0`). Measure cumulative tokens in a
+   deterministic offline dry run across the 12 dev files
+   (`harness/dry_run_budget.py`) and set one **per-run token ceiling**
+   (`49,000` billable tokens per single `(file, arm, repeat)` run across 72
+   runs, NOT one shared allowance across all 6 runs of a file). All billable
+   tokens — input, output, thinking tokens (billed at output rate), and up to
+   1 retry per failed call — count against the same per-run ceiling and a hard
+   `$20.00` cumulative `spend_cap_usd` across all 72 runs. Price the 72 runs
+   using Gamma's recorded rates (`$2.50` / 1M input, `$0.25` / 1M cache read
+   kept separate from `input_tokens`, `$15.00` / 1M output and thinking) for
+   explicit spend approval before launching.
 3. **Answer-time access:** Ledger only at answer time for both R1 and R8 (no
    raw text reloaded during the answer call).
 4. **File lengths:** Keep the existing 16-17-passage dev files for the pilot;

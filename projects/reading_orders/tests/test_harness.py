@@ -3,10 +3,20 @@
 from __future__ import annotations
 
 import json
+import os
+import stat
+import sys
 import tempfile
 import unittest
 from pathlib import Path
 
+from projects.reading_orders.harness.agy_adapter import (
+    AgyAdapter,
+    parse_agy_stream_json,
+)
+from projects.reading_orders.harness import dry_run_budget as dry_run_module
+from projects.reading_orders.harness import runner as runner_module
+from projects.reading_orders.harness.pricing import DEFAULT_CANDIDATE_MODELS, rates_for
 from projects.reading_orders.harness.dry_run_budget import (
     compute_analytical_r6_load,
     run_dry_run_budget,
@@ -34,8 +44,10 @@ from projects.reading_orders.harness.runner import (
     FreezeManifest,
     FreezeMismatchError,
     MockModelAdapter,
+    PricingRates,
     ReadingOrderRunner,
     RunBudget,
+    SpendCapExceededError,
     compute_file_sha256,
     read_receipts_jsonl,
 )
@@ -315,6 +327,143 @@ class TestPatternsAndRunner(unittest.TestCase):
             with self.assertRaises(FreezeMismatchError):
                 runner.run_pattern("R0", "doc1", self.passages, self.questions)
 
+    def test_pre_call_spend_reservation_blocks_before_dispatch(self) -> None:
+        """Regression test: single call whose worst-case reservation (~$0.009)
+        exceeds $0.005 spend_cap_usd MUST raise SpendCapExceededError with
+        zero calls dispatched and $0.00 spent.
+        """
+        neon_rates = rates_for("gemini-4-neon-medium")
+        adapter = MockModelAdapter(
+            model_id="gemini-4-neon-medium",
+            model_revision="agy-1.1.27-pinned",
+            max_output_tokens=300,
+            max_thinking_tokens=300,  # 600 * $15/1M = $0.0090 reserved > $0.005 cap
+        )
+        runner = ReadingOrderRunner(
+            adapter=adapter,
+            budget=RunBudget(
+                token_ceiling=49000,
+                search_ceiling=0,
+                max_retries_per_call=1,
+                spend_cap_usd=0.005,
+                pricing=neon_rates,
+            ),
+        )
+        with self.assertRaises(SpendCapExceededError):
+            runner.run_pattern("R0", "doc1", self.passages, self.questions)
+
+        self.assertEqual(adapter.call_count, 0)
+        self.assertEqual(runner.cumulative_spend.total_spend_usd, 0.0)
+        self.assertEqual(runner.cumulative_spend.reserved_spend_usd, 0.0)
+
+    def _assert_over_cap_dispatches_nothing(self, pattern: str) -> None:
+        """An over-cap pilot pattern must refuse before any provider call."""
+        adapter = MockModelAdapter(
+            model_id="gemini-4-neon-medium",
+            model_revision="agy-1.1.27-pinned",
+            max_output_tokens=300,
+            max_thinking_tokens=300,  # worst case per call ~= $0.0090 > $0.005 cap
+            rewind_triggers={"P12": ["P2"]},
+        )
+        runner = ReadingOrderRunner(
+            adapter=adapter,
+            budget=RunBudget(
+                token_ceiling=49000,
+                search_ceiling=0,
+                max_retries_per_call=1,
+                spend_cap_usd=0.005,
+                pricing=rates_for("gemini-4-neon-medium"),
+            ),
+        )
+        with self.assertRaises(SpendCapExceededError):
+            runner.run_pattern(pattern, "doc1", self.passages, self.questions)
+        self.assertEqual(adapter.call_count, 0, f"{pattern} dispatched a provider call over the cap")
+        self.assertEqual(runner.cumulative_spend.total_spend_usd, 0.0)
+        self.assertEqual(runner.cumulative_spend.reserved_spend_usd, 0.0)
+
+    def test_r1_over_cap_dispatches_zero_calls(self) -> None:
+        self._assert_over_cap_dispatches_nothing("R1")
+
+    def test_r8_over_cap_dispatches_zero_calls(self) -> None:
+        self._assert_over_cap_dispatches_nothing("R8")
+
+    def test_runner_and_dry_run_share_one_pricing_source(self) -> None:
+        """The dry run prices and the runner guards from the same table."""
+        self.assertIs(dry_run_module.DEFAULT_CANDIDATE_MODELS, DEFAULT_CANDIDATE_MODELS)
+        self.assertIs(runner_module.PricingRates, type(rates_for("gemini-4-neon-medium")))
+        for m in DEFAULT_CANDIDATE_MODELS:
+            r = rates_for(m.model_id)
+            self.assertEqual(
+                (r.input_per_1m_usd, r.cache_read_per_1m_usd, r.output_per_1m_usd),
+                (m.input_per_1m_usd, m.cache_read_per_1m_usd, m.output_per_1m_usd),
+            )
+        with self.assertRaises(KeyError):
+            rates_for("unpriced-model")
+
+    def test_retry_reservation_blocked_before_dispatch(self) -> None:
+        """If a failed attempt leaves insufficient budget for the retry's
+        worst-case reservation, the retry MUST NOT be dispatched.
+        """
+        neon_rates = rates_for("gemini-4-neon-medium")
+        # Worst-case reservation for R0 on self.passages: ~350 input ($0.0009) + 200 out+think ($0.0030) = ~$0.0039.
+        # Set spend_cap_usd = $0.0042 so attempt 1 reserves (~$0.0039 <= $0.0042) and fails,
+        # billing ~$0.0009; remaining ~$0.0033 < retry reservation ~$0.0039 -> retry blocked!
+        adapter = MockModelAdapter(
+            model_id="gemini-4-neon-medium",
+            model_revision="agy-1.1.27-pinned",
+            max_output_tokens=100,
+            max_thinking_tokens=100,
+            fail_first_n_calls=1,
+        )
+        runner = ReadingOrderRunner(
+            adapter=adapter,
+            budget=RunBudget(
+                token_ceiling=49000,
+                search_ceiling=0,
+                max_retries_per_call=1,
+                spend_cap_usd=0.0042,
+                pricing=neon_rates,
+            ),
+        )
+        with self.assertRaises(SpendCapExceededError):
+            runner.run_pattern("R0", "doc1", self.passages, self.questions)
+
+        # Only attempt 1 ran; retry was blocked BEFORE dispatch.
+        self.assertEqual(adapter.call_count, 1)
+        self.assertGreater(runner.cumulative_spend.total_spend_usd, 0.0)
+        self.assertLessEqual(runner.cumulative_spend.total_spend_usd, 0.0042)
+        self.assertEqual(runner.cumulative_spend.reserved_spend_usd, 0.0)
+
+    def test_spend_cap_usd_thinking_retries_and_model_revision(self) -> None:
+        neon_rates = rates_for("gemini-4-neon-medium")
+        # First test: retry succeeds and reconciles spend under a generous cap,
+        # recording model_revision, retries_used, and thinking_tokens in receipt.
+        adapter = MockModelAdapter(
+            model_id="gemini-4-neon-medium",
+            model_revision="agy-1.1.27-pinned",
+            max_output_tokens=500,
+            max_thinking_tokens=500,
+            thinking_tokens_per_call=200,
+            fail_first_n_calls=1,
+        )
+        runner = ReadingOrderRunner(
+            adapter=adapter,
+            budget=RunBudget(
+                token_ceiling=49000,
+                search_ceiling=0,
+                max_retries_per_call=1,
+                spend_cap_usd=1.00,
+                pricing=neon_rates,
+            ),
+        )
+        rec = runner.run_pattern("R0", "doc1", self.passages, self.questions)
+        self.assertEqual(rec["model_id"], "gemini-4-neon-medium")
+        self.assertEqual(rec["model_revision"], "agy-1.1.27-pinned")
+        self.assertEqual(rec["budget"]["retries_used"], 1)
+        self.assertEqual(rec["budget"]["tokens_thinking"], 200)
+        self.assertEqual(runner.cumulative_spend.reserved_spend_usd, 0.0)
+        self.assertGreater(rec["budget"]["run_spend_usd"], 0.0)
+
 
 class TestScorer(unittest.TestCase):
     def test_accuracy_false_alarms_missed_corrections_and_paired_diff(self) -> None:
@@ -551,8 +700,17 @@ class TestDevCorpusValidation(unittest.TestCase):
         self.assertEqual(report["total_pilot_runs"], 72)
         self.assertEqual(report["search_ceiling"], 0)
         self.assertEqual(report["answer_time_access"], "ledger_only")
-        self.assertGreater(report["recommended_shared_token_ceiling_per_file"], 0)
+        self.assertEqual(report["spend_cap_usd"], 20.0)
+        self.assertTrue(report["per_run_ceiling_covers_full_r8"])
+        self.assertEqual(report["recommended_per_run_token_ceiling"], 49000)
+        self.assertGreater(report["audit_old_89k_neon_80_20_usd"], 20.0)
         self.assertEqual(len(report["cost_table_72_runs"]), 3)
+        neon_row = report["cost_table_72_runs"][0]
+        self.assertEqual(neon_row["model_id"], "gemini-4-neon-medium")
+        self.assertEqual(neon_row["cli"], "agy")
+        self.assertEqual(neon_row["input_per_1m_usd"], 2.50)
+        self.assertEqual(neon_row["output_per_1m_usd"], 15.00)
+        self.assertLessEqual(neon_row["pilot_72_hard_ceiling_cap_usd"], 20.0)
         for row in report["per_file"]:
             self.assertEqual(row["R6_analytical"]["r6_model_calls_used"], 0)
             self.assertGreater(row["R6_analytical"]["r6_raw_multiplier"], 4.0)
@@ -623,6 +781,142 @@ class TestIsolationAccess(unittest.TestCase):
                 ws.read_file("../secret.json")
             with self.assertRaises(IsolationViolationError):
                 ws.list_dir("..")
+
+
+class TestAgyAdapter(unittest.TestCase):
+    def test_parse_agy_stream_json_additive_cache_and_thinking(self) -> None:
+        ndjson = "\n".join(
+            [
+                json.dumps(
+                    {
+                        "event": "step_update",
+                        "step_update": {
+                            "usage": {
+                                "input_tokens": 120,
+                                "cache_read_tokens": 900,
+                                "output_tokens": 40,
+                                "thinking_tokens": 60,
+                            }
+                        },
+                    }
+                ),
+                json.dumps(
+                    {
+                        "event": "result",
+                        "result": {
+                            "status": "SUCCESS",
+                            "model_revision": "gemini-4-neon-medium@20261209",
+                            "response": '```json\n{"answers": {"d1": {"reading": "keep", "cited_spans": ["P1"]}}}\n```',
+                            "usage": {
+                                "input_tokens": 150,
+                                "cache_read_tokens": 1200,
+                                "output_tokens": 55,
+                                "thinking_tokens": 85,
+                            },
+                        },
+                    }
+                ),
+            ]
+        )
+        parsed = parse_agy_stream_json(ndjson)
+        self.assertEqual(parsed.status, "success")
+        self.assertEqual(parsed.input_tokens, 150)
+        self.assertEqual(parsed.cache_read_tokens, 1200)
+        self.assertEqual(parsed.output_tokens, 55)
+        self.assertEqual(parsed.thinking_tokens, 85)
+        self.assertEqual(parsed.model_revision, "gemini-4-neon-medium@20261209")
+
+    def test_agy_adapter_fake_cli_env_isolation_and_spend_reconciliation(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            fake_agy = Path(tmpdir) / "fake_agy.py"
+            env_dump_path = Path(tmpdir) / "captured_env.json"
+            fake_agy.write_text(
+                f"#!{sys.executable}\n"
+                "import json, os, sys\n"
+                f"with open({str(env_dump_path)!r}, 'w', encoding='utf-8') as f:\n"
+                "    json.dump({'env_keys': sorted(os.environ.keys()), 'argv': sys.argv[1:]}, f)\n"
+                "payload = {'answers': {'d1': {'reading': 'keep', 'cited_spans': ['P1']}}}\n"
+                "print(json.dumps({\n"
+                "    'event': 'result',\n"
+                "    'result': {\n"
+                "        'status': 'SUCCESS',\n"
+                "        'model_revision': 'gemini-4-neon-medium@rev-test',\n"
+                "        'response': json.dumps(payload),\n"
+                "        'usage': {\n"
+                "            'input_tokens': 200,\n"
+                "            'cache_read_tokens': 1000,\n"
+                "            'output_tokens': 50,\n"
+                "            'thinking_tokens': 100,\n"
+                "        },\n"
+                "    },\n"
+                "}))\n",
+                encoding="utf-8",
+            )
+            os.chmod(fake_agy, os.stat(fake_agy).st_mode | stat.S_IXUSR)
+
+            adapter = AgyAdapter(
+                model_id="gemini-4-neon-medium",
+                model_revision="agy-1.1.27",
+                effort="medium",
+                max_output_tokens=300,
+                max_thinking_tokens=300,
+                timeout_secs=30,
+                agy_bin=str(fake_agy),
+            )
+            passages = split_passages("Passage one.\n\nPassage two.", kind="prose")
+            questions = [{"decision_id": "d1", "question": "Q1?", "choices": ["keep", "change"]}]
+            neon_rates = rates_for("gemini-4-neon-medium")
+
+            # 1) Pre-call guard blocks fake_agy when cap ($0.005) < reservation (~$0.009).
+            tight_runner = ReadingOrderRunner(
+                adapter=adapter,
+                budget=RunBudget(
+                    token_ceiling=49000,
+                    search_ceiling=0,
+                    spend_cap_usd=0.005,
+                    pricing=neon_rates,
+                ),
+            )
+            with self.assertRaises(SpendCapExceededError):
+                tight_runner.run_pattern("R0", "doc1", passages, questions)
+            self.assertEqual(adapter.call_count, 0)
+            self.assertFalse(env_dump_path.exists())
+
+            # 2) Under a $1.00 cap, fake_agy executes with sensitive env stripped and exact billing.
+            old_gh = os.environ.get("GITHUB_TOKEN")
+            os.environ["GITHUB_TOKEN"] = "secret-should-be-stripped"
+            try:
+                runner = ReadingOrderRunner(
+                    adapter=adapter,
+                    budget=RunBudget(
+                        token_ceiling=49000,
+                        search_ceiling=0,
+                        spend_cap_usd=1.00,
+                        pricing=neon_rates,
+                    ),
+                )
+                rec = runner.run_pattern("R0", "doc1", passages, questions)
+            finally:
+                if old_gh is None:
+                    os.environ.pop("GITHUB_TOKEN", None)
+                else:
+                    os.environ["GITHUB_TOKEN"] = old_gh
+
+            self.assertEqual(adapter.call_count, 1)
+            self.assertEqual(rec["model_revision"], "gemini-4-neon-medium@rev-test")
+            self.assertEqual(rec["answers"]["d1"]["reading"], "keep")
+            self.assertEqual(rec["budget"]["tokens_cache_read"], 1000)
+            self.assertEqual(rec["budget"]["tokens_thinking"], 100)
+            # Exact billed cost: 200*2.50/1e6 + 1000*0.25/1e6 + (50+100)*15.00/1e6 = $0.003000
+            self.assertAlmostEqual(rec["budget"]["run_spend_usd"], 0.003, places=6)
+            self.assertEqual(runner.cumulative_spend.reserved_spend_usd, 0.0)
+
+            captured = json.loads(env_dump_path.read_text(encoding="utf-8"))
+            self.assertNotIn("GITHUB_TOKEN", captured["env_keys"])
+            self.assertIn("--model", captured["argv"])
+            self.assertIn("gemini-4-neon-medium", captured["argv"])
+            self.assertIn("--output-format", captured["argv"])
+            self.assertIn("stream-json", captured["argv"])
 
 
 if __name__ == "__main__":

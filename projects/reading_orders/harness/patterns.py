@@ -45,6 +45,8 @@ class ModelCallResponse:
     answers: Dict[str, Dict[str, Any]] = field(default_factory=dict)
     input_tokens: int = 0
     output_tokens: int = 0
+    thinking_tokens: int = 0
+    cache_read_tokens: int = 0
     searches_used: int = 0
     raw_text: str = ""
 
@@ -56,6 +58,18 @@ class BudgetCutoffSignal(Exception):
         super().__init__(reason)
         self.reason = reason
         self.step = step
+
+
+class ModelRevisionMismatchError(RuntimeError):
+    """Raised when a provider returns a different model snapshot than pinned."""
+
+
+class UnknownBillingTimeoutError(RuntimeError):
+    """Raised when a request times out with unknown server-side billing.
+
+    Must NEVER be retried; the full pre-dispatch worst-case reservation stays
+    permanently committed against spend_cap_usd.
+    """
 
 
 @dataclass(frozen=True)
