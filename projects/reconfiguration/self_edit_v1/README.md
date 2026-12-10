@@ -78,10 +78,66 @@ Verified in this repository:
   only, not sealed. The simpler readout won.
   [v5](../query_swiglu_fastweight_v5/README.md).
 
-Not yet re-read for this plan, and so not cited as evidence here: the
-Self-Transform manuscript and matched-state receipts (the claim to check is that
-its apparent self-improvement mostly disappeared against an equal-budget
-fixed-rule baseline), the Doppler runtime paths, and the Inkling adapter result.
+- **Self-Transform matched-state receipts** (verified 2026-12-10; apparent
+  self-improvement vanished against equal-budget fixed rules):
+  - `writer_digits_matched` (commit `5f5054eb3`, private holdout freeze `f2ef6fb`,
+    [README](../../self_transform/writer_digits_matched/README.md#L3),
+    [scores](../../self_transform/writer_digits_matched/results/independent-score.json)):
+    48 paired seeds on writer-disjoint UCI `optdigits.tes`. Naive continuation
+    (`static_parent -> evolving_retain`) cut median NLL by `+25.97%`
+    (`[+25.53%, +27.08%]`, 48/48 wins). At matched state and equal budget
+    (`fixed -> evolving`), the gain dropped to `+0.35%` (`[-0.62%, +1.29%]`,
+    28/48, Holm `p = 0.312`) with reset history and `-1.19%`
+    (`[-2.10%, -0.43%]`) with retained history; both upper bounds exclude a
+    `+2%` gain, and tuned Adam beat `evolving_retain` 48/48 (`-11.09%`,
+    `[-13.12%, -9.05%]`).
+  - `writer_digits_three_arm` (commits `ae448c5ad`, `ea9aa18bc`,
+    [README](../../self_transform/writer_digits_three_arm/README.md#L5-L11),
+    [scores](../../self_transform/writer_digits_three_arm/results/independent-score.json)):
+    3x2 decomposition (`identity`, `frozen_learned`, `evolving` x `reset`,
+    `retain`) on 48 fresh seeds. Naive continuation `+25.98%` (48/48); ongoing
+    evolution vs frozen learned `-0.05%` (`[-0.38%, +0.56%]`, Holm `p = 1.000`)
+    reset and `-0.22%` (`[-0.82%, +0.30%]`, Holm `p = 1.000`) retain; all six
+    matched contrasts fell strictly inside `[-2%, +2%]`; tuned Adam (`-10.77%`)
+    and tuned SGD (`-5.46%`) both won 48/48.
+  - `audit_sensitivity_controls_v1` (commits `916f8e9f7`, `0e8b86729`,
+    `991ef7aff`, `830c759e4`,
+    [README](../../self_transform/audit_sensitivity_controls_v1/README.md#L3-L5),
+    [scores](../../self_transform/audit_sensitivity_controls_v1/scored.json)):
+    24 frozen quadratics. Planted curvature-aware rule reduced median loss
+    `90.56%` (reset) and `95.45%` (retain, 24/24 each); history-only control
+    reduced loss `25.24%` (24/24) while all 48 within-policy rule comparisons
+    tied (`0.0`), calibrating that the matched audit detects real rule gains
+    without fabricating them from carried state.
+  - `fork4_planted_controls_v1` (commits `5cc6a13ff`, `4abb6c235`, `1a5c68c01`,
+    `c114b4515`, `c1b85a5b1`,
+    [README](../../self_transform/fork4_planted_controls_v1/README.md)):
+    `digits` (4,800 units), `huber` (2,400), and `mlp` (2,400). Naive
+    `before_after` and iteration-matched `ablation_iter` inflated spurious
+    extra-compute controls (`+0.48` to `+0.70` and `+0.05` to `+0.39`), while
+    `fork4` kept null/spurious medians near `0`. The frozen promotion rule
+    passed in `digits` and `huber`, and failed in `mlp`
+    (`c_no_size_worse.ablation_compute.real_lam0.004: false`).
+  - `self_transform_transfer_audit_v1` (development only, nothing sealed;
+    [README](../../self_transform/self_transform_transfer_audit_v1/README.md#L11-L14),
+    [lab record](../../self_transform/self_transform_transfer_audit_v1/lab/RECORD.md#L55-L79)):
+    exploratory `10/12 vs 7/12` probe did not reproduce; retrospective
+    development groups had `0` positive transfers (44 none / 8 harm within
+    cycle; 3 none / 3 harm next cycle); in step 3 lab (24 check lineages), the
+    adaptive audit missed qualification against reset-only on planted transfers
+    (`0.422` vs `0.532`, `-0.110` BA, CI `[-0.272, -0.042]`), and real lineages
+    yielded only 1 genuine transfer in 24 (claim gate required >=5).
+
+Not yet re-read for this plan, and so not cited as evidence here: the Inkling
+adapter result.
+
+## Doppler gap (verified against Doppler `5c897c1e8`, 2026-12-10)
+
+| Surface | Verified in Doppler `5c897c1e8` | Stage 2 implication |
+| --- | --- | --- |
+| Public entrypoint (`src/index.js`) | Exports `DOPPLER_VERSION`, `GENERATION_CONTRACT`, `GenerationError`, `resolveGenerationOptions`, `validateGenerationInput`, `doppler` (`dr`), `generate`, `load`, `open`, `openCapsule`, `createDopplerProvider`, `createCapsuleStreamAccumulator`, `capsuleOperationSnapshots`. No `createSession()` or `{ Rig, Run }`. | `smoke_draft/stage1_doppler_bridge.mjs` fails at startup; any Doppler bridge must target `doppler`/`openCapsule` or a new session export. |
+| Qwen3.5 conversion configs (`src/config/conversion/qwen3/`) | Present for Qwen3.5 at `0.8B`, `2B`, `9B`, and for `27B` at Qwen3.6 / Qwen3.8 only. **None for Qwen3.5-27B.** | Patched HF shards cannot be converted into a Doppler Capsule until a Qwen3.5-27B config is added and reference-checked. |
+| Scoring / logits contract (`src/config/target-sequence-scoring.{json,js}`, `src/inference/target-sequence-scoring.js`) | `scoreTargetSequence` (`doppler.target-sequence-scoring-contract/v1`) accepts `prompt`/`messages` text + `target` string, sets `chatTemplateThinking: false`, caps `maxTargetTokens: 32`, and returns `tokenLogProbs` (not full float32 logits). `returnFullLogits`, `logitsF32`, `applyOverlay`, `clearOverlay`, `dtypePolicy`, `preserveFp32Gates` do not exist in `src/`. | **Claim boundary:** PyTorch-first Stage 2 (`--backend pytorch`) runs Checks 1, 3, 4, and 5 directly on HF shards (with owner approval) to support the research result **only**; it does **not** qualify Doppler. Qwen3.5-27B conversion and Doppler's full-logits scorer interface remain hard gates for any Doppler claim (`--backend doppler`), not prerequisites for the PyTorch reference. |
 
 ## Stages
 
@@ -91,16 +147,26 @@ before it, and anything billable only after the owner approves it.
 1. **Source audit, zero GPU.** Finish the second read of the paper; look for
    released artifacts; audit our own receipts with exact commits, files and lines:
    what ran, what failed before evaluation, what never reached sealed confirmation.
-2. **Compatibility smoke.** Verify checkpoint identity and conversion against a
-   reference, reproduce base behavior on a small sample, and apply the published
-   bias edit once. Stop if the baseline does not match. Show every arm's output
-   reaching the scorer, and count unscorable outputs apart from wrong ones; the
-   9B channel-gain study measured its wrapper because nothing got that far. Then
-   score the unchanged model against itself on fresh seeds. The paper samples at
-   temperature 0.6 with thinking on and says reruns diverge, so the margin and
-   seed counts come from that measured spread. An unrun
-   [draft harness](smoke_draft/README.md) for this stage is filed as received; it
-   does not start against Doppler as it stands.
+2. **Compatibility smoke (PyTorch-first adopted).** Answer the research
+   question first on the checkpoint we can pin using `--backend pytorch` in
+   [stage2/stage2_smoke_harness.py](stage2/README.md):
+   (a) verify tensor names, `F32` `dt_bias` dtypes, exact single-pass patch
+   diff, state reset (Check 3), and sequential fresh-process reload (Check 4);
+   (b) run the **noise pilot** (unchanged-vs-unchanged variance across fresh
+   seeds; the paper samples at temperature 0.6 with thinking on and says reruns
+   diverge, so the margin and seed counts come from that measured spread);
+   (c) run a small paired base-vs-patched comparison separating `CORRECT`,
+   `COMPLETED_WRONG`, `CAPPED`, and `INCOMPLETE_NO_EOS` under the
+   **scorable-output gate** (every arm's output reaches the scorer, non-EOS
+   early stops are graded `INCOMPLETE_NO_EOS` rather than finished, and
+   unscorable outputs are counted apart from wrong ones). Stop if the baseline
+   does not match. **Claim boundary:** a successful PyTorch run supports the
+   research result **only** and does **not** qualify Doppler; Qwen3.5-27B
+   conversion and Doppler's full-logits scorer interface remain hard gates for
+   Doppler claims (`--backend doppler`), not prerequisites for the PyTorch
+   reference. The unrun [draft harness](smoke_draft/README.md) stays untouched
+   for provenance; live execution remains gated on owner approval for model
+   download and compute.
 3. **Hindsight control.** A fixed sweep around the published bias. This tests
    whether choosing adds anything once the knob is known. It is not discovery.
 4. **Discovery track, frozen first.** Neither the model nor the search starts with
@@ -110,14 +176,16 @@ before it, and anything billable only after the owner approves it.
    - fixed or random search at equal budget, with its script and trace kept;
    - a deterministic activation-derived edit;
    - model-chosen edit;
-   - a placebo edit: same tensors and size as the candidate, with sign or layer
-     assignment randomized. It separates "this direction helps" from "any nudge
-     of that size shortens answers". A random search is a search arm, not this;
-   - finishing controls that leave the weights alone: thinking off or a thinking
-     budget, and a stop bias at decoding. If one matches the edit, the result is
-     a serving setting;
-   - a trained comparator: the same bias terms tuned by gradient on the same
-     practice examples at the same budget. Training needs the owner's approval.
+   - **placebo edit** (adopted control): same tensors and size as the candidate,
+     with sign or layer assignment randomized. It separates "this direction
+     helps" from "any nudge of that size shortens answers". A random search is a
+     search arm, not this;
+   - **finishing controls** (adopted control) that leave the weights alone:
+     thinking off or a thinking budget, and a stop bias at decoding. If one
+     matches the edit, the result is a serving setting;
+   - **trained comparator** (explicitly gated on owner compute approval): the
+     same bias terms tuned by gradient on the same practice examples at the same
+     budget. Do not launch without explicit owner approval for training compute.
 
    Every arm records which model diagnoses and proposes. In the paper the edited
    model is its own editor; a stronger outside model as editor is a separate arm
