@@ -98,7 +98,9 @@ before it, and anything billable only after the owner approves it.
    9B channel-gain study measured its wrapper because nothing got that far. Then
    score the unchanged model against itself on fresh seeds. The paper samples at
    temperature 0.6 with thinking on and says reruns diverge, so the margin and
-   seed counts come from that measured spread.
+   seed counts come from that measured spread. An unrun
+   [draft harness](smoke_draft/README.md) for this stage is filed as received; it
+   does not start against Doppler as it stands.
 3. **Hindsight control.** A fixed sweep around the published bias. This tests
    whether choosing adds anything once the knob is known. It is not discovery.
 4. **Discovery track, frozen first.** Neither the model nor the search starts with
