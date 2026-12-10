@@ -50,6 +50,18 @@ python3 projects/reconfiguration/self_edit_v1/stage2/stage2_smoke_harness.py --s
 ruff check projects/reconfiguration/self_edit_v1/stage2/
 ```
 
+## Stage 2 PyTorch-on-Jupiter plan: NOT APPROVED
+
+> **Status: not approved.** This is a proposal for a separate owner decision. No download, GPU allocation, or spend is authorized until the owner approves the pinned checkpoint SHA and this run sheet. Approving any other study does not approve this one.
+
+| Item | Specification |
+| --- | --- |
+| Approval scope | Strictly separate from all other studies; covers PyTorch-first Stage 2 smoke only (`--backend pytorch`, research result only; does **not** qualify Doppler). |
+| Checkpoint pin | Hugging Face repo `Qwen/Qwen3.5-27B` + exact commit SHA to be pinned before download (`--expected-index-sha256` recorded in receipt); verify BF16 weights with `F32` `linear_attn.dt_bias` both in safetensors headers and after `torch_dtype="auto"` load. |
+| Footprint estimate | Disk: ~55 GB for immutable base checkpoint (+ only touched shards copied for patched overlay; untouched files hardlinked). VRAM: ~60-68 GB for 16k-32k context (sequential fresh-process reload ensures only one 27B copy is loaded at a time). |
+| Smallest Jupiter smoke scope | Check 1 (identity, tensor names, `F32` `dt_bias` dtypes, single-pass patch diff); Check 3 (4-order state reset before patching); Check 4 (sequential fresh-process patched reload parity); Check 5 (greedy `temperature=0.0` cut-equivalence on 2 items + 10-problem unchanged-vs-unchanged fresh-seed noise pilot + 10-problem paired base-vs-patched comparison at 16,384 cap, `dev_smoke` tier). |
+| Cost & wall time | $0 cloud spend (local Jupiter GPU only). Wall time is unmeasured: record tokens/sec from the first approved run before stating one. |
+
 ## Blockers before any live run
 
 - **Owner approval** is required before downloading Qwen3.5-27B or allocating GPU compute.
