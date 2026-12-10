@@ -119,7 +119,25 @@ Two decisions are the owner's before any rerun:
 2. Whether Check 5 runs at this speed, with a faster runtime, or at a smaller
    cap.
 
+### Harness changes after the run
+
+Per the owner on 2026-12-10, Check 1 now expects the stored `BF16` `dt_bias`.
+The patcher decodes each value to F32, adds `+0.5`, and rounds back to BF16
+(round to nearest, ties to even), so the shard layout is unchanged.
+`patch_manifest.json` records the rounding: how many values moved by exactly
+`+0.5`, the realized delta range and mean, and the maximum
+`|patched - (base + 0.5)|`. The PyTorch worker checks that `dt_bias` loads as
+BF16.
+
+`--stop-after-check4` runs Checks 1, 3 and 4 plus one 256-token greedy
+base-versus-patched output, then records Check 5 as deferred. It needs no
+problem file. Check 5 waits for a faster backend; its caps stay as planned.
+Worker stderr now goes to a temporary file, so log output cannot fill the pipe
+and stall a long run. Only `--selftest` and `ruff` have run on these changes;
+nothing has run on Jupiter.
+
 ## Blockers before any live run
 
-- **Owner decision** on the BF16 `dt_bias` question above; Check 1 fails until then.
+- **Jupiter run of `--stop-after-check4`** with the BF16 patch has not happened.
+- **Check 5** needs a faster backend than about 2.8 tokens/s.
 - **Doppler qualification gates (only for `--backend doppler`, NOT prerequisites for `--backend pytorch`)**: verified against Doppler `5c897c1e8`, `src/index.js` exports `doppler`/`load`/`open`/`openCapsule`/`generate` (not `createSession()` or `{ Rig, Run }`), has no Qwen3.5-27B conversion config, and its `scoreTargetSequence` contract takes text (not token IDs), disables thinking, caps targets at 32 tokens, and returns per-token log-probabilities rather than full float32 logits. Qwen3.5-27B conversion and Doppler's full-logits scorer interface remain hard gates before making any Doppler claim.

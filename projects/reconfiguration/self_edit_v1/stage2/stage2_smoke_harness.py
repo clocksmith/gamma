@@ -66,6 +66,12 @@ EXPECTED_FULL_ATTN_LAYERS = 16  # l % 4 == 3
 EXPECTED_QWEN35_27B_SHARDS = 11
 EXPECTED_QWEN35_27B_TENSORS = 1199
 DT_BIAS_DELTA = 0.5
+# Every published Qwen/Qwen3.5-27B revision stores linear_attn.dt_bias in BF16
+# (checked 2026-12-10 on b7ca741b and 81a287ca). The edit is applied in F32 and
+# rounded back to the stored dtype so the shard layout stays identical.
+EXPECTED_DT_BIAS_DTYPE = "BF16"
+DT_BIAS_ITEMSIZE = {"F32": 4, "BF16": 2}
+SANITY_NEW_TOKENS = 256
 MIN_PARITY_SCORED_TOKENS_DEFAULT = 200
 DEFAULT_BASELINE_ACC_TOLERANCE = 0.05
 POWERED_MIN_PROBLEMS = 100
@@ -126,6 +132,30 @@ def write_minimal_f32_safetensors(
             f.write(b)
 
 
+def decode_dt_bias(raw: bytes, dtype: str, shape: list[int]) -> np.ndarray:
+    """Stored dt_bias bytes to float32, exactly."""
+    if dtype == "F32":
+        return np.frombuffer(raw, dtype="<f4").copy().reshape(shape)
+    if dtype == "BF16":
+        u16 = np.frombuffer(raw, dtype="<u2").astype(np.uint32)
+        return (u16 << 16).view(np.float32).reshape(shape).copy()
+    raise GateFailure(f"Unsupported dt_bias dtype {dtype}")
+
+
+def encode_dt_bias(values_f32: np.ndarray, dtype: str) -> bytes:
+    """float32 to stored bytes; BF16 rounds to nearest, ties to even."""
+    v = np.ascontiguousarray(values_f32, dtype="<f4")
+    if dtype == "F32":
+        return v.tobytes()
+    if dtype == "BF16":
+        if not np.all(np.isfinite(v)):
+            raise GateFailure("Non-finite dt_bias value before BF16 rounding")
+        u32 = v.view(np.uint32).astype(np.uint64)
+        rounded = (u32 + 0x7FFF + ((u32 >> 16) & 1)) >> 16
+        return rounded.astype("<u2").tobytes()
+    raise GateFailure(f"Unsupported dt_bias dtype {dtype}")
+
+
 # ---------------------------------------------------------------------------
 # Gate 1: Checkpoint & Tensor Identity Lock
 # ---------------------------------------------------------------------------
@@ -146,6 +176,7 @@ def verify_checkpoint_identity(
     model_dir: Path,
     expected_index_sha256: str | None = None,
     allow_nonstandard_shard_count: bool = False,
+    expected_dt_bias_dtype: str = EXPECTED_DT_BIAS_DTYPE,
 ) -> tuple[dict[str, Any], list[DtBiasLocation]]:
     index_path = model_dir / "model.safetensors.index.json"
     config_path = model_dir / "config.json"
@@ -204,12 +235,12 @@ def verify_checkpoint_identity(
                 dtype = meta["dtype"]
                 shape = list(meta["shape"])
                 rel_start, rel_end = meta["data_offsets"]
-                if dtype != "F32":
+                if dtype != expected_dt_bias_dtype:
                     raise GateFailure(
-                        f"{t_name} has dtype={dtype}, expected F32. "
-                        "Downcasting Qwen3.5-27B SSM gates to BF16 corrupts baseline decay."
+                        f"{t_name} has dtype={dtype}, expected {expected_dt_bias_dtype} "
+                        "(the dtype the published checkpoint stores)."
                     )
-                expected_nbytes = 4 * math.prod(shape)
+                expected_nbytes = DT_BIAS_ITEMSIZE[dtype] * math.prod(shape)
                 if (rel_end - rel_start) != expected_nbytes:
                     raise GateFailure(f"Byte-size mismatch on {t_name}")
                 locations.append(
@@ -248,6 +279,7 @@ def verify_checkpoint_identity(
         "num_tensors": len(weight_map),
         "f32_tensor_count": f32_tensor_count,
         "dt_bias_count": len(locations),
+        "dt_bias_dtype": expected_dt_bias_dtype,
         "dt_bias_shape": locations[0].shape,
         "shard_sha256": shard_hashes,
     }
@@ -285,7 +317,7 @@ def patch_shard_single_pass(
     expected_base_sha256: str,
     delta_f32: np.float32,
     chunk_size: int = STREAM_CHUNK_BYTES,
-) -> tuple[str, dict[str, np.ndarray], float, float]:
+) -> tuple[str, dict[str, np.ndarray], float, float, dict[str, Any]]:
     """
     Reads src_shard once in a single streaming pass, writes dst_shard with only
     target dt_bias byte ranges modified, and simultaneously verifies the source
@@ -312,6 +344,14 @@ def patch_shard_single_pass(
     delta_tensors: dict[str, np.ndarray] = {}
     l2_sq_sum = 0.0
     max_abs_delta = 0.0
+    rounding = {
+        "scalars": 0,
+        "exact": 0,
+        "max_abs_rounding_error": 0.0,
+        "realized_sum": 0.0,
+        "realized_min": math.inf,
+        "realized_max": -math.inf,
+    }
 
     cursor = 0
     with src_shard.open("rb") as src_f, dst_shard.open("wb") as dst_f:
@@ -331,14 +371,23 @@ def patch_shard_single_pass(
                 )
             src_hasher.update(raw)
 
-            before = np.frombuffer(raw, dtype="<f4").copy().reshape(loc.shape)
-            after = (before + delta_f32).astype("<f4")
+            before = decode_dt_bias(raw, loc.dtype, loc.shape)
+            after_bytes = encode_dt_bias(before + delta_f32, loc.dtype)
+            after = decode_dt_bias(after_bytes, loc.dtype, loc.shape)
             diff = after - before
+            err = np.abs(diff.astype(np.float64) - float(delta_f32))
+            rounding["scalars"] += int(diff.size)
+            rounding["exact"] += int(np.sum(err == 0.0))
+            rounding["max_abs_rounding_error"] = max(
+                rounding["max_abs_rounding_error"], float(err.max())
+            )
+            rounding["realized_sum"] += float(diff.astype(np.float64).sum())
+            rounding["realized_min"] = min(rounding["realized_min"], float(diff.min()))
+            rounding["realized_max"] = max(rounding["realized_max"], float(diff.max()))
             l2_sq_sum += float(np.sum(diff.astype(np.float64) ** 2))
             max_abs_delta = max(max_abs_delta, float(np.max(np.abs(diff))))
             delta_tensors[loc.tensor_name] = diff
 
-            after_bytes = after.tobytes()
             if len(after_bytes) != span:
                 raise GateFailure(f"Patched byte length mismatch on {loc.tensor_name}")
             dst_hasher.update(after_bytes)
@@ -360,7 +409,7 @@ def patch_shard_single_pass(
             f"Shard length changed after single-pass patch: {src_shard.name}"
         )
 
-    return dst_hasher.hexdigest(), delta_tensors, l2_sq_sum, max_abs_delta
+    return dst_hasher.hexdigest(), delta_tensors, l2_sq_sum, max_abs_delta, rounding
 
 
 def build_dt_bias_patch_and_overlay(
@@ -397,21 +446,25 @@ def build_dt_bias_patch_and_overlay(
     delta_f32 = np.float32(delta)
     l2_sq_sum = 0.0
     max_abs_delta = 0.0
+    rounding_parts: list[dict[str, Any]] = []
 
     for shard_name, shard_locs in sorted(touched_by_shard.items()):
         src_shard = base_model_dir / shard_name
         dst_shard = overlay_model_dir / shard_name
-        patched_sha, shard_deltas, shard_l2_sq, shard_max = patch_shard_single_pass(
-            src_shard=src_shard,
-            dst_shard=dst_shard,
-            shard_locs=shard_locs,
-            expected_base_sha256=base_shard_hashes[shard_name],
-            delta_f32=delta_f32,
+        patched_sha, shard_deltas, shard_l2_sq, shard_max, shard_round = (
+            patch_shard_single_pass(
+                src_shard=src_shard,
+                dst_shard=dst_shard,
+                shard_locs=shard_locs,
+                expected_base_sha256=base_shard_hashes[shard_name],
+                delta_f32=delta_f32,
+            )
         )
         patched_shard_hashes[shard_name] = patched_sha
         delta_tensors.update(shard_deltas)
         l2_sq_sum += shard_l2_sq
         max_abs_delta = max(max_abs_delta, shard_max)
+        rounding_parts.append(shard_round)
 
     patch_st_path = patch_out_dir / "patch.safetensors"
     write_minimal_f32_safetensors(
@@ -433,8 +486,30 @@ def build_dt_bias_patch_and_overlay(
     )
     rollback_sh.chmod(0o755)
 
+    n_scalars = sum(r["scalars"] for r in rounding_parts)
+    stored_dtypes = sorted({loc.dtype for loc in locations})
     manifest = {
         "delta_scalar": delta,
+        "stored_dtype": stored_dtypes[0] if len(stored_dtypes) == 1 else stored_dtypes,
+        "delta_applied_as": "base decoded to F32, plus delta in F32, rounded to stored dtype (nearest, ties to even)",
+        "rounding": {
+            "scalars": n_scalars,
+            "exactly_plus_delta": sum(r["exact"] for r in rounding_parts),
+            "max_abs_patched_minus_base_plus_delta": max(
+                (r["max_abs_rounding_error"] for r in rounding_parts), default=0.0
+            ),
+            "realized_delta_min": min(
+                (r["realized_min"] for r in rounding_parts), default=0.0
+            ),
+            "realized_delta_max": max(
+                (r["realized_max"] for r in rounding_parts), default=0.0
+            ),
+            "realized_delta_mean": (
+                sum(r["realized_sum"] for r in rounding_parts) / n_scalars
+            )
+            if n_scalars
+            else 0.0,
+        },
         "patch_mode": "single_pass_stream",
         "touched_tensor_count": len(locations),
         "touched_tensors": [loc.tensor_name for loc in locations],
@@ -491,19 +566,19 @@ class PyTorchWorkerProcess:
             "--model-dir",
             str(model_dir),
         ]
+        self._errf = tempfile.TemporaryFile("w+")
         self.proc = subprocess.Popen(
             cmd,
             stdin=subprocess.PIPE,
             stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
+            stderr=self._errf,
             text=True,
             bufsize=1,
         )
         assert self.proc.stdout is not None
         banner_line = self.proc.stdout.readline()
         if not banner_line:
-            err = self.proc.stderr.read() if self.proc.stderr else ""
-            raise GateFailure(f"PyTorch worker failed to start: {err}")
+            raise GateFailure(f"PyTorch worker failed to start: {self._stderr_tail()}")
         self.banner = json.loads(banner_line)
         if not self.banner.get("ready"):
             raise GateFailure(
@@ -519,12 +594,16 @@ class PyTorchWorkerProcess:
         self.proc.stdin.flush()
         line = self.proc.stdout.readline()
         if not line:
-            err = self.proc.stderr.read() if self.proc.stderr else ""
-            raise GateFailure(f"PyTorch worker EOF on {cmd}: {err}")
+            raise GateFailure(f"PyTorch worker EOF on {cmd}: {self._stderr_tail()}")
         resp = json.loads(line)
         if not resp.get("ok"):
             raise GateFailure(f"PyTorch worker error on {cmd}: {resp.get('error')}")
         return resp.get("data")
+
+    def _stderr_tail(self, limit: int = 4000) -> str:
+        self._errf.flush()
+        self._errf.seek(0)
+        return self._errf.read()[-limit:]
 
     def close(self) -> None:
         if self.proc.poll() is None:
@@ -533,6 +612,7 @@ class PyTorchWorkerProcess:
             except Exception:
                 self.proc.kill()
             self.proc.wait(timeout=15)
+        self._errf.close()
 
 
 def run_pytorch_worker(model_dir: Path) -> int:
@@ -558,18 +638,19 @@ def run_pytorch_worker(model_dir: Path) -> int:
     )
     model.eval()
 
-    # Verify dt_bias tensors stayed in FP32 after loading with torch_dtype="auto"
+    # Verify dt_bias tensors load in the stored dtype with torch_dtype="auto"
+    want = {"F32": torch.float32, "BF16": torch.bfloat16}[EXPECTED_DT_BIAS_DTYPE]
     non_f32_dt_bias = [
         name
         for name, param in model.named_parameters()
-        if name.endswith("linear_attn.dt_bias") and param.dtype != torch.float32
+        if name.endswith("linear_attn.dt_bias") and param.dtype != want
     ]
     if non_f32_dt_bias:
         sys.stdout.write(
             json.dumps(
                 {
                     "ready": False,
-                    "error": f"dt_bias cast away from float32 on load: {non_f32_dt_bias[:4]}",
+                    "error": f"dt_bias not {EXPECTED_DT_BIAS_DTYPE} after load: {non_f32_dt_bias[:4]}",
                 }
             )
             + "\n"
@@ -583,7 +664,7 @@ def run_pytorch_worker(model_dir: Path) -> int:
                 "ready": True,
                 "backend": "pytorch",
                 "supportsInSessionOverlay": False,
-                "dtBiasF32Verified": True,
+                "dtBiasDtypeVerified": EXPECTED_DT_BIAS_DTYPE,
             }
         )
         + "\n"
@@ -956,7 +1037,7 @@ def run_gate4_sequential_reload(
     if shift_vs_base <= min_shift_vs_base:
         raise GateFailure(
             f"Patched dt_bias+=0.5 produced near-zero logit change ({shift_vs_base:.3e}); "
-            "runtime likely served an unpatched cache or ignored F32 dt_bias."
+            "runtime likely served an unpatched cache or ignored the patched dt_bias."
         )
     return {
         "passed": True,
@@ -964,6 +1045,44 @@ def run_gate4_sequential_reload(
         "fresh_process_reload_max_abs_diff": reload_max_diff,
         "max_abs_logit_shift_vs_base": shift_vs_base,
     }
+
+
+def sanity_request(prompt_ids: list[int], eos_ids: list[int]) -> dict[str, Any]:
+    return {
+        "promptTokenIds": prompt_ids,
+        "maxNewTokens": SANITY_NEW_TOKENS,
+        "temperature": 0.0,
+        "topP": 1.0,
+        "seed": 777,
+        "eosTokenIds": eos_ids,
+    }
+
+
+def compare_sanity_generations(
+    base_ids: list[int],
+    patched_ids: list[int],
+    decode: Callable[[list[int]], str] | None = None,
+) -> dict[str, Any]:
+    """Greedy base vs patched output on one prompt. Records, never gates."""
+    first_diff: int | None = None
+    for i in range(max(len(base_ids), len(patched_ids))):
+        a = base_ids[i] if i < len(base_ids) else None
+        b = patched_ids[i] if i < len(patched_ids) else None
+        if a != b:
+            first_diff = i
+            break
+    out: dict[str, Any] = {
+        "max_new_tokens": SANITY_NEW_TOKENS,
+        "temperature": 0.0,
+        "base_tokens": len(base_ids),
+        "patched_tokens": len(patched_ids),
+        "identical": first_diff is None,
+        "first_differing_token_index": first_diff,
+    }
+    if decode is not None:
+        out["base_text"] = decode(base_ids)
+        out["patched_text"] = decode(patched_ids)
+    return out
 
 
 # ---------------------------------------------------------------------------
@@ -1367,7 +1486,7 @@ def run_live_stage2(args: argparse.Namespace) -> int:
             else list(tokenizer.eos_token_id)
         )
 
-        # GATE 1: Checkpoint identity & F32 dt_bias verification
+        # GATE 1: Checkpoint identity & stored-dtype (BF16) dt_bias verification
         g1, locations = verify_checkpoint_identity(base_dir, args.expected_index_sha256)
         receipt["gates"]["gate1_identity"] = {"passed": True, **g1}
 
@@ -1408,6 +1527,13 @@ def run_live_stage2(args: argparse.Namespace) -> int:
             )
             * 140
         )[:1536]
+        sanity_prompt_ids = tokenizer.apply_chat_template(
+            [{"role": "user", "content": "What is 17 * 23? Explain briefly."}],
+            add_generation_prompt=True,
+        )
+        if hasattr(sanity_prompt_ids, "keys"):
+            sanity_prompt_ids = sanity_prompt_ids["input_ids"]
+        sanity_prompt_ids = [int(t) for t in sanity_prompt_ids]
         poison_short = tokenizer.encode(
             "Compute the sum of the first five prime numbers step by step:",
             add_special_tokens=True,
@@ -1513,6 +1639,12 @@ def run_live_stage2(args: argparse.Namespace) -> int:
                 base_c0_logits = np.fromfile(base_c0_path, dtype="<f4").reshape(
                     c0_shape
                 )
+
+                base_sanity_ids: list[int] | None = None
+                if args.stop_after_check4:
+                    base_sanity_ids = base_proc.request(
+                        "generate", sanity_request(sanity_prompt_ids, eos_ids)
+                    )["outputTokenIds"]
             finally:
                 base_proc.close()
 
@@ -1551,6 +1683,32 @@ def run_live_stage2(args: argparse.Namespace) -> int:
                 **gate4_res,
                 "patch_manifest": patch_manifest,
             }
+
+            if args.stop_after_check4:
+                assert base_sanity_ids is not None
+                sanity_proc = open_patched("cache_patch_sanity")
+                try:
+                    patched_sanity_ids = sanity_proc.request(
+                        "generate", sanity_request(sanity_prompt_ids, eos_ids)
+                    )["outputTokenIds"]
+                finally:
+                    sanity_proc.close()
+                receipt["sanity_generation"] = compare_sanity_generations(
+                    base_sanity_ids, patched_sanity_ids, decode=tokenizer.decode
+                )
+                receipt["gates"]["gate5_prefix_sliced_4x4"] = {
+                    "status": "deferred",
+                    "reason": "--stop-after-check4: Check 5 waits for a faster backend; its caps are unchanged.",
+                }
+                receipt["checks_run"] = [
+                    "check1",
+                    "check3",
+                    "check4",
+                    "sanity_generation",
+                ]
+                receipt["passed_checks_run"] = True
+                receipt["passed_all_gates"] = False
+                return 0
 
         # GATE 5: Greedy cut-equivalence + unchanged-vs-unchanged noise pilot + paired 4x4 cap cut
         problems = [
@@ -1721,20 +1879,35 @@ def run_zero_gpu_selftest() -> int:
             '{"model_type":"qwen3_5"}', encoding="utf-8"
         )
 
-        # Synthetic shard with F32 dt_bias and untouched BF16-sized payload
-        t0 = np.ones((48,), dtype="<f4") * 0.25
+        # BF16 round trip: exact values survive, ties round to even, +0.5 rounding is measured
+        vals = np.array([0.25, 1.0, -3.0, 6.125], dtype="<f4")
+        assert np.array_equal(
+            decode_dt_bias(encode_dt_bias(vals, "BF16"), "BF16", [4]), vals
+        )
+        tie = np.array([1.0 + 2.0**-8, 1.0 + 3 * 2.0**-8], dtype="<f4")
+        assert np.array_equal(
+            decode_dt_bias(encode_dt_bias(tie, "BF16"), "BF16", [2]),
+            np.array([1.0, 1.0 + 2.0**-6], dtype="<f4"),
+        )
+
+        # Synthetic shard with BF16 dt_bias (as published) and an untouched BF16 payload.
+        # 0.25 + 0.5 is exact in BF16. 7.65625 + 0.5 = 8.15625 crosses into [8, 16), where the
+        # BF16 step is 2^-4, and is a tie between 8.125 and 8.1875; it rounds to the even 8.125.
+        t0_f32 = np.array([0.25] * 40 + [7.65625] * 8, dtype="<f4")
+        t0 = np.frombuffer(encode_dt_bias(t0_f32, "BF16"), dtype="<u2")
+        assert np.array_equal(decode_dt_bias(t0.tobytes(), "BF16", [48]), t0_f32)
         t1 = np.arange(64, dtype="<u2")
         header = {
             "__metadata__": {"format": "pt"},
             "model.language_model.layers.0.linear_attn.dt_bias": {
-                "dtype": "F32",
+                "dtype": "BF16",
                 "shape": [48],
-                "data_offsets": [0, 192],
+                "data_offsets": [0, 96],
             },
             "model.language_model.layers.0.linear_attn.out_proj.weight": {
                 "dtype": "BF16",
                 "shape": [8, 8],
-                "data_offsets": [192, 320],
+                "data_offsets": [96, 224],
             },
         }
         hb = json.dumps(header, separators=(",", ":")).encode("utf-8")
@@ -1764,7 +1937,44 @@ def run_zero_gpu_selftest() -> int:
             base_dir, patch_dir, overlay_dir, locs, g1["shard_sha256"], delta=0.5
         )
         assert manifest["patch_mode"] == "single_pass_stream"
-        assert math.isclose(manifest["max_abs_delta"], 0.5, rel_tol=1e-6)
+        assert manifest["stored_dtype"] == "BF16"
+        rnd = manifest["rounding"]
+        assert rnd["scalars"] == 48 and rnd["exactly_plus_delta"] == 40, rnd
+        assert rnd["max_abs_patched_minus_base_plus_delta"] == 0.03125, rnd
+        assert (
+            rnd["realized_delta_min"] == 0.46875 and rnd["realized_delta_max"] == 0.5
+        ), rnd
+        patched_vals = decode_dt_bias(
+            (overlay_dir / shard_name).read_bytes()[
+                locs[0].data_start : locs[0].data_end
+            ],
+            "BF16",
+            [48],
+        )
+        assert np.all(patched_vals[:40] == 0.75) and np.all(patched_vals[40:] == 8.125)
+
+        # Check 1 refuses a dtype other than the expected one, and the F32 path still works
+        try:
+            verify_checkpoint_identity(
+                base_dir,
+                allow_nonstandard_shard_count=True,
+                expected_dt_bias_dtype="F32",
+            )
+            raise AssertionError("Check 1 accepted BF16 dt_bias when F32 was expected")
+        except GateFailure as exc:
+            assert "expected F32" in str(exc)
+        f32_bytes = encode_dt_bias(np.array([0.1, 2.0], dtype="<f4"), "F32")
+        assert np.array_equal(
+            decode_dt_bias(f32_bytes, "F32", [2]), np.array([0.1, 2.0], dtype="<f4")
+        )
+
+        # Sanity generation comparison records the first differing token
+        same = compare_sanity_generations([1, 2, 3], [1, 2, 3])
+        assert same["identical"] and same["first_differing_token_index"] is None
+        diff = compare_sanity_generations([1, 2, 3], [1, 9, 3, 4])
+        assert not diff["identical"] and diff["first_differing_token_index"] == 1
+        shorter = compare_sanity_generations([1, 2], [1, 2, 5])
+        assert shorter["first_differing_token_index"] == 2
         _, ov_header = read_safetensors_header(overlay_dir / shard_name)
         assert ov_header == header
 
@@ -2020,6 +2230,14 @@ def build_arg_parser() -> argparse.ArgumentParser:
         help="Seed offset for unchanged-vs-unchanged fresh-seed noise pilot in Gate 5",
     )
     p.add_argument(
+        "--stop-after-check4",
+        action="store_true",
+        help=(
+            "Run Checks 1, 3 and 4 plus one 256-token greedy base-vs-patched output, "
+            "then stop; Check 5 is recorded as deferred and needs no problem file"
+        ),
+    )
+    p.add_argument(
         "--skip-noise-pilot",
         action="store_true",
         help="Skip the unchanged-vs-unchanged fresh-seed noise pilot in Gate 5",
@@ -2045,8 +2263,10 @@ if __name__ == "__main__":
         if not cli_args.model_dir:
             parser.error("--model-dir is required with --pytorch-worker")
         sys.exit(run_pytorch_worker(Path(cli_args.model_dir).resolve()))
-    if not cli_args.model_dir or not cli_args.smoke_problems_jsonl:
+    if not cli_args.model_dir:
+        parser.error("--model-dir is required unless --selftest is set")
+    if not cli_args.smoke_problems_jsonl and not cli_args.stop_after_check4:
         parser.error(
-            "--model-dir and --smoke-problems-jsonl are required unless --selftest is set"
+            "--smoke-problems-jsonl is required unless --stop-after-check4 is set"
         )
     sys.exit(run_live_stage2(cli_args))
