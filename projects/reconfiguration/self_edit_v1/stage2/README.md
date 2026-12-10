@@ -1,7 +1,8 @@
 # Stage 2 compatibility smoke harness
 
-Status: **offline checks and the Jupiter runtime preflight passed. The live
-checkpoint smoke awaits owner approval.**
+Status: **the owner approved the Jupiter run on 2026-12-10. It stopped at
+Check 1: the published checkpoint stores `linear_attn.dt_bias` in BF16, not
+F32.** See [the run](#jupiter-run-on-2026-12-10). No later check ran.
 Derived from [../smoke_draft/stage1_smoke_harness.py](../smoke_draft/stage1_smoke_harness.py)
 (kept untouched for provenance) and aligned with the [Self-Edit v1 plan](../README.md).
 
@@ -51,14 +52,14 @@ python3 projects/reconfiguration/self_edit_v1/stage2/stage2_smoke_harness.py --s
 ruff check projects/reconfiguration/self_edit_v1/stage2/
 ```
 
-## Stage 2 PyTorch-on-Jupiter plan: NOT APPROVED
+## Stage 2 PyTorch-on-Jupiter plan
 
 > **Status: not approved.** This is a proposal for a separate owner decision. No download, GPU allocation, or spend is authorized until the owner approves the pinned checkpoint SHA and this run sheet. Approving any other study does not approve this one.
 
 | Item | Specification |
 | --- | --- |
 | Approval scope | Strictly separate from all other studies; covers PyTorch-first Stage 2 smoke only (`--backend pytorch`, research result only; does **not** qualify Doppler). |
-| Checkpoint pin | `Qwen/Qwen3.5-27B@81a287ca484a5e71148f5beb7f367bb5286d70f9`. Pass `--expected-index-sha256 b3737e9d00bda0e37f0b873629d98bf9b407bef35735b9193c23d9844bcc96a6`. Check `F32` `linear_attn.dt_bias` both in safetensors headers and after `torch_dtype="auto"` loads the BF16 checkpoint. |
+| Checkpoint pin | `Qwen/Qwen3.5-27B@81a287ca484a5e71148f5beb7f367bb5286d70f9`. Pass `--expected-index-sha256 b3737e9d00bda0e37f0b873629d98bf9b407bef35735b9193c23d9844bcc96a6`. The plan expected `F32` `linear_attn.dt_bias`; the headers of this revision and of `b7ca741b` store all 48 as `BF16` (only `A_log` is `F32`). |
 | Footprint estimate | Disk: ~55 GB for immutable base checkpoint (+ only touched shards copied for patched overlay; untouched files hardlinked). VRAM: ~60-68 GB for 16k-32k context (sequential fresh-process reload ensures only one 27B copy is loaded at a time). |
 | Smallest Jupiter smoke scope | Check 1 (identity, tensor names, `F32` `dt_bias` dtypes, single-pass patch diff); Check 3 (4-order state reset before patching); Check 4 (sequential fresh-process patched reload parity); Check 5 (greedy `temperature=0.0` cut-equivalence on 2 items + 10-problem unchanged-vs-unchanged fresh-seed noise pilot + 10-problem paired base-vs-patched comparison at 16,384 cap, `dev_smoke` tier). |
 | Cost & wall time | $0 cloud spend (local Jupiter GPU only). Wall time is unmeasured: record tokens/sec from the first approved run before stating one. |
@@ -85,7 +86,40 @@ ruff check projects/reconfiguration/self_edit_v1/stage2/
   and add that overlay to `PYTHONPATH` for the approved smoke.
   [DeepScaleR dataset revision](https://huggingface.co/datasets/agentica-org/DeepScaleR-Preview-Dataset/tree/b6ae8c60f5c1f2b594e2140b91c49c9ad0949e29).
 
+### Jupiter run on 2026-12-10
+
+The owner approved the run on 2026-12-10. It used the harness from Gamma
+`31438173a` (SHA-256 `216621c5…`) with `--backend pytorch`, on Jupiter's
+existing local snapshot `Qwen/Qwen3.5-27B@b7ca741b86de18df552fd2cc952861e04621a4bd`.
+Its index SHA-256 is `b3737e9d…`, the same file as `81a287ca`. No weights were
+downloaded. The base checkpoint was read only.
+
+- **Check 1 stopped the run after 63 s:**
+  `model.language_model.layers.0.linear_attn.dt_bias has dtype=BF16, expected F32`.
+  All 48 `dt_bias` tensors are `BF16` in the headers; all 48 `A_log` are `F32`.
+  HTTP range reads of the `81a287ca` headers show the same. The plan's premise
+  of an `F32` `dt_bias` is false for every published revision, so no patch,
+  overlay, reload or sampled answer exists.
+- **Runtime measured separately** with AMD's `gfx1151` PyTorch
+  2.11.0+rocm7.13.0a20260426 and Transformers 5.27.0, outside the harness:
+  - Load: 98 s from the models drive, 55.0 GB peak GPU memory.
+  - Greedy decoding: about 2.8 tokens/s over 256 tokens, on Transformers'
+    PyTorch fallback (no `causal-conv1d` build).
+  - Loading `torch_dtype="auto"` kept `dt_bias` in BF16.
+  - Transformers fetched small `kernels-community` kernel repositories from the
+    Hub on first load.
+- **Check 5 is out of the smoke budget at this speed.** It plans 4 greedy runs
+  and 60 sampled answers, each up to 32,768 new tokens. At 2.8 tokens/s, one
+  full-length answer takes over three hours.
+
+Two decisions are the owner's before any rerun:
+1. Whether to apply `+0.5` to the BF16 `dt_bias` (BF16 rounding near the stored
+   values must be measured and reported) or to change the harness to upcast it.
+   The paper gives no tensor names or dtype.
+2. Whether Check 5 runs at this speed, with a faster runtime, or at a smaller
+   cap.
+
 ## Blockers before any live run
 
-- **Owner approval** is required before downloading Qwen3.5-27B or allocating GPU compute.
+- **Owner decision** on the BF16 `dt_bias` question above; Check 1 fails until then.
 - **Doppler qualification gates (only for `--backend doppler`, NOT prerequisites for `--backend pytorch`)**: verified against Doppler `5c897c1e8`, `src/index.js` exports `doppler`/`load`/`open`/`openCapsule`/`generate` (not `createSession()` or `{ Rig, Run }`), has no Qwen3.5-27B conversion config, and its `scoreTargetSequence` contract takes text (not token IDs), disables thinking, caps targets at 32 tokens, and returns per-token log-probabilities rather than full float32 logits. Qwen3.5-27B conversion and Doppler's full-logits scorer interface remain hard gates before making any Doppler claim.
