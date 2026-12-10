@@ -1,8 +1,8 @@
 # Stage 2 compatibility smoke harness
 
-Status: **the owner approved the Jupiter run on 2026-12-10. It stopped at
-Check 1: the published checkpoint stores `linear_attn.dt_bias` in BF16, not
-F32.** See [the run](#jupiter-run-on-2026-12-10). No later check ran.
+**The BF16 Jupiter rerun passed Checks 1, 3, and 4 and completed the
+256-token greedy comparison.** Check 5 is deferred to a faster runtime.
+See the [rerun receipt](#jupiter-bf16-rerun-on-2026-12-10).
 Derived from [../smoke_draft/stage1_smoke_harness.py](../smoke_draft/stage1_smoke_harness.py)
 (kept untouched for provenance) and aligned with the [Self-Edit v1 plan](../README.md).
 
@@ -14,11 +14,12 @@ survive a clean reload and change outcomes on the checkpoint we can pin?
 
 Execution sequence under `--backend pytorch`:
 
-1. **(a) Checkpoint identity & exact patch diff:** verify tensor names, `F32`
-   `dt_bias` dtypes (both in safetensors headers and after `torch_dtype="auto"`
-   load), single-pass binary patch diff, state reset (Check 3), and sequential
-   fresh-process reload parity (Check 4). Check 2 (Doppler reference parity) is
-   explicitly skipped and logged as `skipped_pytorch_backend`.
+1. **(a) Checkpoint identity and patch diff.** Verify the tensor names and BF16
+   `dt_bias` dtype in the safetensors headers and after loading with
+   `torch_dtype="auto"`. Run the state-reset probes (Check 3), build the
+   single-pass binary patch, and verify sequential fresh-process reload
+   parity (Check 4). The receipt records Doppler reference parity (Check 2)
+   as `skipped_pytorch_backend`.
 2. **(b) Unchanged-vs-unchanged variance:** measure fresh-seed spread on the
    unchanged base checkpoint (`noise_pilot_unchanged_vs_unchanged` in Check 5).
 3. **(c) Small paired comparison:** paired base-vs-patched cap-cut table
@@ -52,9 +53,10 @@ python3 projects/reconfiguration/self_edit_v1/stage2/stage2_smoke_harness.py --s
 ruff check projects/reconfiguration/self_edit_v1/stage2/
 ```
 
-## Stage 2 PyTorch-on-Jupiter plan
+## Original PyTorch-on-Jupiter proposal
 
-> **Status: not approved.** This is a proposal for a separate owner decision. No download, GPU allocation, or spend is authorized until the owner approves the pinned checkpoint SHA and this run sheet. Approving any other study does not approve this one.
+This proposal records the assumptions before the first Jupiter run. The run
+entries below record the checkpoint and scope the owner approved.
 
 | Item | Specification |
 | --- | --- |
@@ -112,7 +114,7 @@ downloaded. The base checkpoint was read only.
   and 60 sampled answers, each up to 32,768 new tokens. At 2.8 tokens/s, one
   full-length answer takes over three hours.
 
-Two decisions are the owner's before any rerun:
+The initial result raised two decisions for the owner before the rerun:
 1. Whether to apply `+0.5` to the BF16 `dt_bias` (BF16 rounding near the stored
    values must be measured and reported) or to change the harness to upcast it.
    The paper gives no tensor names or dtype.
@@ -132,12 +134,48 @@ BF16.
 `--stop-after-check4` runs Checks 1, 3 and 4 plus one 256-token greedy
 base-versus-patched output, then records Check 5 as deferred. It needs no
 problem file. Check 5 waits for a faster backend; its caps stay as planned.
-Worker stderr now goes to a temporary file, so log output cannot fill the pipe
-and stall a long run. Only `--selftest` and `ruff` have run on these changes;
-nothing has run on Jupiter.
+Worker stderr goes to a temporary file so log output cannot fill the pipe
+and stall a long run. The zero-GPU self-test, Ruff lint and format checks,
+and Python compile check passed before the rerun.
 
-## Blockers before any live run
+### Jupiter BF16 rerun on 2026-12-10
 
-- **Jupiter run of `--stop-after-check4`** with the BF16 patch has not happened.
-- **Check 5** needs a faster backend than about 2.8 tokens/s.
+The approved `--backend pytorch --stop-after-check4` run used the existing
+`Qwen/Qwen3.5-27B@b7ca741b86de18df552fd2cc952861e04621a4bd` snapshot.
+The index SHA-256 was
+`b3737e9d00bda0e37f0b873629d98bf9b407bef35735b9193c23d9844bcc96a6`.
+The harness from `2cd3b42d4` had SHA-256
+`1e713b2abf43ad5a9fcd9868780a13210f3f9711d0e4ce5a7d0892bae5efd3f8`.
+It ran on the local Radeon 8060S (`gfx1151`) with Python 3.14.4,
+PyTorch `2.11.0+rocm7.13.0a20260426`, and Transformers `5.27.0`.
+Hugging Face ran offline, and the launcher verified that IPv4, IPv6, and
+packet sockets were blocked for the harness and its workers. The run used
+zero downloads and $0 cloud spend. The harness exited 0 after 569.7 s.
+
+| Check | Verified result |
+| --- | --- |
+| 1. Checkpoint identity and BF16 patch | 11 shards, 1,199 indexed tensors, and 48 BF16 `linear_attn.dt_bias` tensors. Adding `+0.5` in F32 and rounding back to BF16 moved 2,177 of 2,304 scalars by exactly `+0.5`. The realized delta ranged from `0.4921875` to `0.515625` with a mean of `0.5000077618492974` and a maximum rounding error of `0.015625`. |
+| 3. State reset | Three orders on 57 scored tokens. Maximum absolute log-probability drift was `0.0` after both the long prefill and the short generation, within `1e-6`. The in-session overlay reset order was skipped because the PyTorch worker lacks that operation. |
+| 4. Sequential patched reload | The first patched worker exited before the second started. Maximum absolute logit difference between the two fresh loads was `0.0` at a tolerance of `1e-6`. The maximum absolute shift from the base checkpoint was `2.53125`. |
+| Greedy sanity generation | On “What is 17 * 23? Explain briefly.” both arms reached the 256-token cap at temperature zero. The outputs first differed at token 216 (zero-based index 215). |
+| 5. Cap-sliced comparison | Deferred to a faster runtime with the planned caps intact. |
+
+An independent byte comparison confirmed that every BF16 value matched
+PyTorch's CPU rounding and that the patched shard matched the base shard
+byte for byte outside the 48 target ranges. The other ten overlay shards
+resolved to the original files.
+
+The artifacts are on Jupiter under
+`/home/x/deco-scratch/self-edit-stage2/20261210-bf16-checks134/`.
+
+| File | SHA-256 |
+| --- | --- |
+| `stage2_receipt.json` | `fdca5af08167162087ddd681b6ef04fcd41cd585a38f3c6a3fb07d029cf76795` |
+| `patch_dt_bias_p05/patch_manifest.json` | `5e57974e883c2c69c12989e161d84558cfe80337f29a1d864748054d78be2bd6` |
+
+The same directory contains `run.log` and `launch.sh`.
+
+## Remaining qualification work
+
+- **Check 5** needs a faster backend than the measured PyTorch runtime.
 - **Doppler qualification gates (only for `--backend doppler`, NOT prerequisites for `--backend pytorch`)**: verified against Doppler `5c897c1e8`, `src/index.js` exports `doppler`/`load`/`open`/`openCapsule`/`generate` (not `createSession()` or `{ Rig, Run }`), has no Qwen3.5-27B conversion config, and its `scoreTargetSequence` contract takes text (not token IDs), disables thinking, caps targets at 32 tokens, and returns per-token log-probabilities rather than full float32 logits. Qwen3.5-27B conversion and Doppler's full-logits scorer interface remain hard gates before making any Doppler claim.
