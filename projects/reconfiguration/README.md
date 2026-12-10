@@ -50,3 +50,6 @@ No shader or cross-domain gain benefit has been established. Separate [Mac synth
 passed tiny two-state gain isolation, reset/discard and failure cleanup; they do not
 establish full-model concurrency. Later proposal and self-improvement rungs 6–9
 remain unstarted.
+
+[Self-edit v1](self_edit_v1/README.md) holds the goal and plan for testing whether a
+model-chosen persistent weight edit beats a fixed search. It is a plan; nothing has run.
