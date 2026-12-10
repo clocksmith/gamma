@@ -1,6 +1,8 @@
 # Self-edit v1: does a model's choice of weight edit beat a fixed search?
 
-Status: **plan only, 2026-12-10.** Nothing has run. No protocol is frozen, no GPU
+Status: **plan only, 2026-12-10.** Nothing has run. The placebo, finishing,
+trained-comparator, noise, budget-unit, exposure and checkpoint items were
+proposed by agent sessions the same day; they are not owner direction. No protocol is frozen, no GPU
 is reserved and no study is registered in
 [EXPERIMENTS.md](../../distillation/wgsl/EXPERIMENTS.md) yet. This file holds the
 goal, the plan and the audit of the paper we are answering. It follows the
@@ -91,7 +93,12 @@ before it, and anything billable only after the owner approves it.
    what ran, what failed before evaluation, what never reached sealed confirmation.
 2. **Compatibility smoke.** Verify checkpoint identity and conversion against a
    reference, reproduce base behavior on a small sample, and apply the published
-   bias edit once. Stop if the baseline does not match.
+   bias edit once. Stop if the baseline does not match. Show every arm's output
+   reaching the scorer, and count unscorable outputs apart from wrong ones; the
+   9B channel-gain study measured its wrapper because nothing got that far. Then
+   score the unchanged model against itself on fresh seeds. The paper samples at
+   temperature 0.6 with thinking on and says reruns diverge, so the margin and
+   seed counts come from that measured spread.
 3. **Hindsight control.** A fixed sweep around the published bias. This tests
    whether choosing adds anything once the knob is known. It is not discovery.
 4. **Discovery track, frozen first.** Neither the model nor the search starts with
@@ -100,7 +107,19 @@ before it, and anything billable only after the owner approves it.
    - unchanged weights with a frozen concise-answer prompt;
    - fixed or random search at equal budget, with its script and trace kept;
    - a deterministic activation-derived edit;
-   - model-chosen edit.
+   - model-chosen edit;
+   - a placebo edit: same tensors and size as the candidate, with sign or layer
+     assignment randomized. It separates "this direction helps" from "any nudge
+     of that size shortens answers". A random search is a search arm, not this;
+   - finishing controls that leave the weights alone: thinking off or a thinking
+     budget, and a stop bias at decoding. If one matches the edit, the result is
+     a serving setting;
+   - a trained comparator: the same bias terms tuned by gradient on the same
+     practice examples at the same budget. Training needs the owner's approval.
+
+   Every arm records which model diagnoses and proposes. In the paper the edited
+   model is its own editor; a stronger outside model as editor is a separate arm
+   and a different claim.
 
    Diagnosis, activation reads, generated code, candidate scoring and failed
    trials are all charged to the budget. Every arm is served at the same caps and
@@ -119,12 +138,31 @@ before it, and anything billable only after the owner approves it.
 - Before any scored run, a pushed protocol commit records input hashes, seeds,
   model revisions, exclusions, budgets, metrics, the practical margin against the
   strongest eligible control, and the multiple-comparison rule.
+- The budget unit is declared before the freeze (forward passes, code runs,
+  generated tokens or GPU seconds) so that "equal budget" can be checked. The
+  paper's session, 20 forward passes and 200 code runs, is the anchor.
+- Decoding settings and thinking mode are fixed across every arm.
+- Hidden confirmation items are written fresh. The paper's test items come from
+  the public DeepScaleR pool, so editing sessions get no network route to
+  benchmark material and the record states what each model could have seen.
+- The paper names no checkpoint revision. Ours is recorded with its precision and
+  quantization, and a miss on +6.6 is reported as "did not reproduce on our
+  checkpoint", not as a refutation. No model is downloaded without the owner.
 - The unit of replication is the problem and the editor seed, not the sampled
   answer. Intervals are paired. Every attempt is reported and a failed attempt
   spends budget.
 - Stop on baseline mismatch, disclosure of holdout material, an exceeded budget or
   broken reproducibility. Keep the failure record. A failed frozen study is not
   rescued by moving its threshold.
+
+## Deliverables
+
+A reproducible bundle: raw receipts, machine-readable scores, scripts and
+first-divergence diagnostics. A one-page verdict: what repeated, what beat the
+strongest control, what generalized, what remains unproven. If the model-chosen
+edit loses to a fixed sweep or only helps capped answers finish, the verdict says
+so. Before any paper, the claim is pinned against prior work; the fast-weight
+README already names FAAST for closed-form compilation.
 
 ## Who owns what
 
