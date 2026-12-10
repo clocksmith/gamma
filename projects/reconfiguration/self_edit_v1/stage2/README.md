@@ -1,6 +1,7 @@
 # Stage 2 compatibility smoke harness
 
-Status: **ready for zero-GPU self-test only (no live model run, no GPU spend).**
+Status: **offline checks and the Jupiter runtime preflight passed. The live
+checkpoint smoke awaits owner approval.**
 Derived from [../smoke_draft/stage1_smoke_harness.py](../smoke_draft/stage1_smoke_harness.py)
 (kept untouched for provenance) and aligned with the [Self-Edit v1 plan](../README.md).
 
@@ -57,13 +58,34 @@ ruff check projects/reconfiguration/self_edit_v1/stage2/
 | Item | Specification |
 | --- | --- |
 | Approval scope | Strictly separate from all other studies; covers PyTorch-first Stage 2 smoke only (`--backend pytorch`, research result only; does **not** qualify Doppler). |
-| Checkpoint pin | Hugging Face repo `Qwen/Qwen3.5-27B` + exact commit SHA to be pinned before download (`--expected-index-sha256` recorded in receipt); verify BF16 weights with `F32` `linear_attn.dt_bias` both in safetensors headers and after `torch_dtype="auto"` load. |
+| Checkpoint pin | `Qwen/Qwen3.5-27B@81a287ca484a5e71148f5beb7f367bb5286d70f9`. Pass `--expected-index-sha256 b3737e9d00bda0e37f0b873629d98bf9b407bef35735b9193c23d9844bcc96a6`. Check `F32` `linear_attn.dt_bias` both in safetensors headers and after `torch_dtype="auto"` loads the BF16 checkpoint. |
 | Footprint estimate | Disk: ~55 GB for immutable base checkpoint (+ only touched shards copied for patched overlay; untouched files hardlinked). VRAM: ~60-68 GB for 16k-32k context (sequential fresh-process reload ensures only one 27B copy is loaded at a time). |
 | Smallest Jupiter smoke scope | Check 1 (identity, tensor names, `F32` `dt_bias` dtypes, single-pass patch diff); Check 3 (4-order state reset before patching); Check 4 (sequential fresh-process patched reload parity); Check 5 (greedy `temperature=0.0` cut-equivalence on 2 items + 10-problem unchanged-vs-unchanged fresh-seed noise pilot + 10-problem paired base-vs-patched comparison at 16,384 cap, `dev_smoke` tier). |
 | Cost & wall time | $0 cloud spend (local Jupiter GPU only). Wall time is unmeasured: record tokens/sec from the first approved run before stating one. |
 
+### Jupiter preflight on 2026-12-10
+
+- The pinned index lists 48 `linear_attn.dt_bias` tensors in a single 2.15 GB
+  shard. Total indexed weights are 55.56 GB. The checkpoint filesystem had
+  313 GB free. The GPU probe loaded no weights. [Pinned safetensors index](https://huggingface.co/Qwen/Qwen3.5-27B/blob/81a287ca484a5e71148f5beb7f367bb5286d70f9/model.safetensors.index.json).
+- The existing Gamma `.venv_rocm` passed FP32 and BF16 matrix multiplication
+  without an override on `gfx1151`. Python was 3.14.4, PyTorch 2.12.1+rocm7.2,
+  HIP 7.2.53211, and Transformers 5.13.1 with the Qwen3.5 loader importable.
+  The ROCm 7.1 environment segfaulted both with and without
+  `HSA_OVERRIDE_GFX_VERSION=11.0.0`.
+- The GPU reported 65.95 GB (61.4 GiB) shared memory via PyTorch and 512 MiB
+  dedicated VRAM via ROCm SMI. Full-checkpoint residency and 32k generation
+  remain unverified. Use the checkpoint filesystem for the model and overlay.
+- Check 5's development fixture has ten deterministic text-only problems with
+  integer answers from the public DeepScaleR pool. On Jupiter,
+  `~/.local/state/deco/self-edit-stage2-preflight/inputs.json` records the
+  source revision, row IDs and verified JSONL digest. The same private root
+  contains `dev-smoke-problems.jsonl` and the isolated `pydeps/` overlay, which
+  provides the verified SymPy LaTeX parser dependency. Use `--max-problems 10`
+  and add that overlay to `PYTHONPATH` for the approved smoke.
+  [DeepScaleR dataset revision](https://huggingface.co/datasets/agentica-org/DeepScaleR-Preview-Dataset/tree/b6ae8c60f5c1f2b594e2140b91c49c9ad0949e29).
+
 ## Blockers before any live run
 
 - **Owner approval** is required before downloading Qwen3.5-27B or allocating GPU compute.
-- **Problem file**: Check 5 requires a JSONL file of `{"id", "problem", "answer"}` items (not stored in this repository).
 - **Doppler qualification gates (only for `--backend doppler`, NOT prerequisites for `--backend pytorch`)**: verified against Doppler `5c897c1e8`, `src/index.js` exports `doppler`/`load`/`open`/`openCapsule`/`generate` (not `createSession()` or `{ Rig, Run }`), has no Qwen3.5-27B conversion config, and its `scoreTargetSequence` contract takes text (not token IDs), disables thinking, caps targets at 32 tokens, and returns per-token log-probabilities rather than full float32 logits. Qwen3.5-27B conversion and Doppler's full-logits scorer interface remain hard gates before making any Doppler claim.
