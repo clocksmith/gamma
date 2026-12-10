@@ -19,8 +19,8 @@ function fixture(t) {
     },
     agents: {
       opus: { provider: 'anthropic', cli: 'claude', model: 'opus', effort: 'medium' },
-      neon: { provider: 'gemini', cli: 'agy', model: 'neon', effort: 'medium' },
-      'sol-api': { provider: 'openai', cli: 'openai-api', model: 'sol', effort: 'medium' },
+      neon: { provider: 'gemini', cli: 'agy', model: 'neon', effort: 'medium', pricing: { inputPerM: 2.5, outputPerM: 15 } },
+      'sol-api': { provider: 'openai', cli: 'openai-api', model: 'sol', effort: 'medium', pricing: { inputPerM: 5, outputPerM: 20 } },
     },
     arms: { v2: {}, r2: {} },
     links: ['release', 'change1', 'change2', 'diagnose', 'repair'],
@@ -108,7 +108,12 @@ test('measurement, audit and separate publication approval run in order and neve
   x.run('measure', true);
   assert.throws(() => x.run('report', true), /Audit/);
   x.run('audit', true);
-  assert.match(x.run('report', true).instruction, /Nothing has been published/);
+  const report = x.run('report', true);
+  assert.match(report.instruction, /Nothing has been published/);
+  // The figures are written by code from the audited scorecard.
+  assert.deepEqual(report.generated, ['summary.json', 'tables.md']);
+  const summary = JSON.parse(fs.readFileSync(join(x.root, 'publication/summary.json'), 'utf8'));
+  assert.equal(summary.schema, 'gamma.ui-stage3-public-summary/v1');
   fs.writeFileSync(join(x.root, 'publication/report.md'), 'sanitized fixture summary');
   const first = x.run('publication');
   assert.equal(first.approved, false);
@@ -117,6 +122,28 @@ test('measurement, audit and separate publication approval run in order and neve
   fs.appendFileSync(join(x.root, 'publication/report.md'), ' changed');
   assert.equal(x.run('publication').approved, false);
   assert.equal(x.calls.filter(([name]) => name === 'scorecard.mjs').length, 1);
+  // A retyped or edited figure stops the publication step until the report phase rewrites it.
+  const tables = join(x.root, 'publication/tables.md');
+  fs.writeFileSync(tables, fs.readFileSync(tables, 'utf8').replace('Assigned chains: n/a', 'Assigned chains: 6'));
+  assert.throws(() => x.run('publication'), /tables\.md is missing or differs from the audited scorecard/);
+  fs.rmSync(join(x.root, 'publication/summary.json'));
+  assert.throws(() => x.run('publication'), /summary\.json is missing or differs/);
+  x.run('report', true);
+  assert.equal(x.run('publication').approved, false);
+});
+
+test('a decorative approval flag or an unpriced route is refused', (t) => {
+  const x = fixture(t);
+  put(x.cfg, { ...x.config, launchApproved: true });
+  assert.throws(() => x.run(), /launchApproved: it approves nothing/);
+  put(x.cfg, { ...x.config, launchApproved: false });
+  assert.throws(() => x.run(), /launchApproved/);
+  const unpriced = structuredClone(x.config);
+  delete unpriced.agents.neon.pricing;
+  put(x.cfg, unpriced);
+  assert.throws(() => x.run(), /price table/);
+  put(x.cfg, x.config);
+  assert.equal(x.run().taskApproved, false);
 });
 
 test('Git-root inputs, symlinks, and temporary public configs are rejected', (t) => {

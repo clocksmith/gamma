@@ -115,9 +115,12 @@ test('diagnosis and repair require the trusted assertion, not an incidental fail
     const diagnosed = snapshot(faultRepo, 'submitted test');
     json(path.join(runDir, 'change2.json'), { submitted: clean });
     json(path.join(runDir, 'diagnose.json'), { base: faulted, submitted: diagnosed });
+    // The earlier change still has to work: this stands in for the full check suite of change2.
     fs.writeFileSync(path.join(checks, 'check.mjs'), `
 import fs from 'node:fs';
-fs.writeFileSync(process.argv[process.argv.indexOf('--out') + 1], JSON.stringify({gate:[{id:'previous-contract',pass:true}]}));`);
+const arg = (k) => process.argv[process.argv.indexOf(k) + 1];
+const html = await (await fetch(arg('--url'))).text();
+fs.writeFileSync(arg('--out'), JSON.stringify({gate:[{id:'previous-contract',pass:!html.includes('EARLIER_CHANGE_BROKEN')}]}));`);
     const cfg = path.join(tmp, 'config.json');
     json(cfg, {
       mode: 'calibration-pilot',
@@ -144,6 +147,28 @@ const pass = html.includes('COUNTER_OK');
     let scored = score('diagnose');
     assert.equal(scored.p.status, 2, scored.p.stderr);
     assert.equal(scored.result.outcome, 'harness-fault');
+    // The checker answering for a different assertion is a harness fault as well.
+    fs.writeFileSync(probe, probeScript + "write({outcome:'assertion',assertionId:'something-else',pass});");
+    scored = score('diagnose');
+    assert.equal(scored.p.status, 2, scored.p.stderr);
+    assert.equal(scored.result.outcome, 'harness-fault');
+    // A reproduction that holds on both snapshots, or on neither, tells the fault from nothing.
+    fs.writeFileSync(probe, probeScript + "write({outcome:'assertion',assertionId:'counter',pass:true});");
+    scored = score('diagnose');
+    assert.equal(scored.p.status, 2, scored.p.stderr);
+    assert.equal(scored.result.pass, false);
+    assert.equal(scored.result.outcome, 'candidate-failure');
+    assert.deepEqual([scored.result.diagnosis.faulted.pass, scored.result.diagnosis.clean.pass], [true, true]);
+    fs.writeFileSync(probe, probeScript + "write({outcome:'assertion',assertionId:'counter',pass:false});");
+    scored = score('diagnose');
+    assert.equal(scored.p.status, 2, scored.p.stderr);
+    assert.equal(scored.result.outcome, 'candidate-failure');
+    assert.deepEqual([scored.result.diagnosis.faulted.pass, scored.result.diagnosis.clean.pass], [false, false]);
+    // So does one the checker cannot run at all.
+    fs.writeFileSync(probe, probeScript + "write({outcome:'invalid-repro'});");
+    scored = score('diagnose');
+    assert.equal(scored.p.status, 2, scored.p.stderr);
+    assert.equal(scored.result.outcome, 'candidate-failure');
     fs.writeFileSync(probe, probeScript + "write({outcome:'assertion',assertionId:'counter',pass});");
     scored = score('diagnose');
     assert.equal(scored.p.status, 0, scored.p.stderr);
@@ -164,5 +189,17 @@ const pass = html.includes('COUNTER_OK');
     scored = score('repair');
     assert.equal(scored.p.status, 2, scored.p.stderr);
     assert.equal(scored.result.repair.reason, 'reproduction-changed');
+    // A repair that fixes the fault and breaks an earlier change does not count: the full
+    // checks fail, and the reproduction is not even consulted.
+    fs.writeFileSync(path.join(repairRepo, 'REPRO.json'), repro);
+    fs.writeFileSync(path.join(repairRepo, 'web', 'index.html'), '<p>COUNTER_OK</p><p>EARLIER_CHANGE_BROKEN</p>');
+    const regressed = snapshot(repairRepo, 'repair that breaks an earlier change');
+    json(path.join(runDir, 'repair.json'), { base: repairBase, submitted: regressed });
+    scored = score('repair');
+    assert.equal(scored.p.status, 2, scored.p.stderr);
+    assert.equal(scored.result.pass, false);
+    assert.equal(scored.result.outcome, 'candidate-failure');
+    assert.deepEqual(scored.result.failedGates, ['previous-contract']);
+    assert.equal(scored.result.repair, undefined);
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 });

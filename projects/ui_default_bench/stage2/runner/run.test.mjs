@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { evaluateVerdict, validateRep, validateRequiredGatesMap } from './run.mjs';
@@ -143,9 +144,11 @@ test('validateRequiredGatesMap enforces monotonic unique gate sets across links'
 });
 
 test('validateRep allows integers 1..chainsPerArm and rejects invalid reps', () => {
+  // The count comes from the config: the run was pinned again from three chains per arm to four.
+  const { chainsPerArm } = JSON.parse(readFileSync(new URL('../stage2.json', import.meta.url), 'utf8'));
   assert.doesNotThrow(() => validateRep(1));
-  assert.doesNotThrow(() => validateRep(3));
-  for (const bad of [0, -1, 1.5, 4, NaN, '1']) {
+  assert.doesNotThrow(() => validateRep(chainsPerArm));
+  for (const bad of [0, -1, 1.5, chainsPerArm + 1, NaN, '1']) {
     assert.throws(() => validateRep(bad), /Invalid rep/);
   }
 });

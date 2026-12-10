@@ -5,6 +5,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { describe, it } from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { sandboxFingerprint } from './adapters.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const LAUNCH_PILOT = path.join(HERE, 'launch-pilot.sh');
@@ -86,6 +87,7 @@ fs.writeFileSync(out, JSON.stringify({ stage, gate: [{ id: stage + '-ok', pass: 
           cli: 'claude',
           model: 'claude-opus-5-5',
           effort: 'medium',
+          sandbox: sandboxFingerprint(),
           isolated: true,
           ok: true,
         }),

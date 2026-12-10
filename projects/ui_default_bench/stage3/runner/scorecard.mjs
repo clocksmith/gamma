@@ -19,6 +19,9 @@ const median = (values) => {
   const sorted = [...values].sort((a, b) => a - b);
   return (sorted[Math.floor((sorted.length - 1) / 2)] + sorted[Math.ceil((sorted.length - 1) / 2)]) / 2;
 };
+// A median alone hides how far the values behind it are apart, so each one is reported with them.
+const lowest = (values) => (values.length ? Math.min(...values) : null);
+const highest = (values) => (values.length ? Math.max(...values) : null);
 
 function walkRun(config, root, run, issues, ledgerRecords) {
   const steps = [];
@@ -103,7 +106,7 @@ function stepSummary(runs, link) {
     unknownSpendCount: steps.filter((x) => !x.spendKnown).length,
     completedMedians: Object.fromEntries(['wallSeconds', 'outputTokens', 'gzipJsBytes', 'gzipTotalBytes'].map((metric) => {
       const values = complete.map((x) => x[metric]).filter(number);
-      return [metric, { count: values.length, median: median(values) }];
+      return [metric, { count: values.length, median: median(values), min: lowest(values), max: highest(values) }];
     })),
   };
 }
@@ -114,7 +117,7 @@ function timingTotals(raw) {
   return Object.fromEntries(names.map((name) => {
     const values = good.map((x) => x.metrics[name]).filter((v) => Number.isFinite(v) &&
       (name === 'postGcHeapDeltaBytes' || v >= 0));
-    return [name, { samples: values.length, median: median(values) }];
+    return [name, { samples: values.length, median: median(values), min: lowest(values), max: highest(values) }];
   }));
 }
 
@@ -160,7 +163,8 @@ export function buildScorecard(config, root) {
           const names = ['coldReadyMs', 'inputToPaintP75Ms', 'inputToPaintP95Ms', 'peakHeapBytes', 'postGcHeapDeltaBytes'];
           const metrics = Object.fromEntries(names.map((name) => {
             const medians = completeBuilds.map((x) => x.metrics[name]).filter((x) => x.samples === plan.reruns).map((x) => x.median);
-            return [name, { completeBuilds: medians.length, medianOfBuildMedians: median(medians) }];
+            return [name, { completeBuilds: medians.length, medianOfBuildMedians: median(medians),
+              minBuildMedian: lowest(medians), maxBuildMedian: highest(medians) }];
           }));
           return [link, { eligibleBuilds: builds.length, completeBuilds: completeBuilds.length, metrics, builds }];
         })),

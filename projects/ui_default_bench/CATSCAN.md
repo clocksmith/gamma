@@ -24,6 +24,7 @@ Decide, under materials frozen before scoring, whether fresh agents ship and cha
 
 - Every arm uses its app's simulator unmodified and shows everything the simulator delivers.
 - Primary outcomes and thresholds are fixed before a scored run; a change is a new freeze.
+- A Stage 3 scored freeze runs its controls first: the checks must pass two reference apps and fail the untouched starters and the planted faults, and the boundary check is the pinned starter's own copy.
 - An inconclusive result is reported as inconclusive, and every loss is reported.
 - A claim names the browser and device it was measured on.
 

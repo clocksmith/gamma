@@ -27,6 +27,12 @@ Every chain pairs `v2` and `r2` on the **exact same task, CLI, model, effort lev
 | **Neon** | `gemini` | `agy` `1.1.27` | `gemini-4-neon-medium`, `--effort medium` | **Verified** (`ISO_OK`, exit `0`, `stream-json` usage parsed) |
 | **Sol** | `openai` | OpenAI API via the pinned runner adapter | `gpt-6.2-sol`, medium effort | Scored plan uses the `sol-api` route reported in the pilot, not the Codex CLI. |
 
+The environment checks above date from the practice run (2026-12-07). The
+sandbox changed on 2026-12-09: builders now run on a separate container network,
+and the Claude CLI sees a private config directory holding only the login. The
+runner refuses probe receipts made before that change, so each route must pass a
+new probe on the run host before any launch.
+
 ## Frozen Comparison Rules
 
 1. **Reliability and cost.**
@@ -34,13 +40,14 @@ Every chain pairs `v2` and `r2` on the **exact same task, CLI, model, effort lev
    - Report **total spend divided by completed chains**, including spend on failures. If zero chains complete, report spend and `0 / N` completions—never a ratio.
    - Keep **candidate failures**, **harness faults**, and **infrastructure failures** strictly separate.
    - Unknown/missing spend is **never counted as `$0`**: it stays reserved at its assignment cap, is surfaced explicitly, and **blocks all further launches for that provider** until reconciled.
+   - Every route stops at its step cap **during the call**, not only before the next launch. A stopped step is recorded as `budget-stopped` and scored as it stands.
 2. **Diagnosis and repair (deterministic, two-phase).**
    - Freeze equivalent planted faults and their identifying evidence up front.
    - **Phase A (read-only diagnosis):** The agent must produce a failing repro test that **fails** on the faulted snapshot and **passes** on the clean control snapshot. Stop the diagnosis clock at submission.
    - **Phase B (repair):** Time and cost the fix separately; counts only if both the repro test and full regression suite pass.
 3. **Change size and discipline.**
    - Count **app** (`example/src/`), **test** (`example/test/`), **starter** (`packages/`), and **tooling** (`tool/`) changes separately from each sealed parent; **exclude generated output (`dist/`, `.vite/`, `*.tsbuildinfo`) and lockfiles (`package-lock.json`)** from source churn.
-   - Enforce architectural boundaries via static import checks (`check_boundaries.mjs`) and report which rule broke.
+   - Enforce architectural boundaries via static import checks (`check_boundaries.mjs`) and report which rule broke. The runner uses the checker and policy from the pinned starter commit, not the submission's copy, and runs them after the build.
 4. **Browser behavior.**
    - Time the exact scored commit with matched cache, browser, and throttling.
    - Reject any sample with non-positive timings, non-integer or `!== 60` delivered keystrokes, wrong final text, or diverged views—and **publish rejected and missing samples alongside valid ones**.
@@ -60,3 +67,23 @@ and $0.90 per run ($22.80 across six runs before diagnosis and repair). The
 diagnosis, repair, and provider-wide scored limits remain unapproved. Do not
 substitute the practice-run caps. Allowing optional libraries is a separate
 study, not a setting change for this one.
+
+In the practice run, 11 of the 15 steps cost more than the proposed limit for
+their step: all five Opus steps, five of six Neon steps and one of four Sol
+steps ([per-step costs](PILOT_RESULT.md#per-link-receipts)). The practice caps
+were $8, $4 and $4, so nothing was stopped there. With these limits a step that
+reaches its limit is ended and scored as it stands. The practice task is not the
+scored task, and the limits are the owner's to set.
+
+## Before the scored freeze
+
+The freeze refuses until the checks have been seen working. It builds each
+untouched starter and requires it to pass its own boundary check and fail the
+release checks. It requires two reference apps to pass at every step, a planted
+fault to fail at every step, and each diagnosis fault to tell its clean app from
+its faulted one. The [factory guide](FACTORY.md#controls-the-freeze-runs) gives
+the config shape and the command that runs these controls alone, without an
+agent or any spend.
+
+Published figures come from code: the `report` phase writes the tables from the
+audited scorecard, and the `publication` phase refuses a table that differs.

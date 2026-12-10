@@ -3,6 +3,7 @@ import crypto from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
+import { publicSummary, renderTables } from './public-summary.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const sha = (bytes) => crypto.createHash('sha256').update(bytes).digest('hex');
@@ -99,6 +100,9 @@ function plan(root) {
   const config = json(file);
   expect(config.mode === 'scored' && config.task?.inputRoot === root && config.sealFile === 'SEALED.json',
     'Expected a scored stage3.json with private task.inputRoot and sealFile set to SEALED.json.');
+  // Nothing reads such a flag, so it must not sit in a config looking like a switch.
+  expect(!Object.hasOwn(config, 'launchApproved'),
+    'Remove launchApproved: it approves nothing. The approvals are the digest files approve-task.json and approve-spend.json.');
   expect(Object.keys(config.agents ?? {}).sort().join(',') === identity.slice().sort().join(',') &&
     Object.keys(config.arms ?? {}).sort().join(',') === arms.slice().sort().join(',') &&
     eqArray(config.links, links), 'Scored plan must pin Opus, Neon, Sol API, both starters, and all five steps.');
@@ -111,6 +115,9 @@ function plan(root) {
   for (const agent of Object.values(config.agents)) {
     expect(typeof agent.provider === 'string' && token.test(agent.provider) && typeof agent.cli === 'string' && agent.model && agent.effort,
       'Pin provider, CLI or API adapter, model, and effort for each agent.');
+    // Without prices the runner can neither meter these routes nor stop them at their cap.
+    expect(agent.cli === 'claude' || ['inputPerM', 'outputPerM'].every((key) => Number.isFinite(agent.pricing?.[key]) && agent.pricing[key] > 0),
+      'Pin a price table for each agent whose CLI does not report its own cost.');
     providers.add(agent.provider);
   }
   expect(providers.size === 3 && Object.keys(config.providerCapsUsd ?? {}).length === 3, 'Pin separate caps for all three providers.');
@@ -263,11 +270,27 @@ export function runFactory({ root: requestedRoot, phase = 'inspect', execute = f
   }
   const audit = stateRead(root, 'audit.json');
   expect(audit?.spendDigest === p.spendDigest && audit?.measurement?.summarySha256 === measurement.summarySha256, 'Audit the receipts before reporting.');
+  // The published figures are written by code from the audited scorecard, never retyped.
+  const figures = publicSummary(audit.scorecard);
+  const generated = { 'summary.json': JSON.stringify(figures, null, 2) + '\n', 'tables.md': renderTables(figures) };
+  const publicationRoot = join(root, 'publication');
   if (phase === 'report') {
-    return { phase, auditedScorecard: join(state, 'audit.json'), publicationRoot: join(root, 'publication'),
-      instruction: 'Have the writing agent prepare a sanitized draft from the audited scorecard. Nothing has been published.' };
+    fs.mkdirSync(publicationRoot, { mode: 0o700, recursive: true });
+    safeStat(publicationRoot, 'dir');
+    for (const [name, text] of Object.entries(generated)) {
+      const target = join(publicationRoot, name);
+      if (fs.existsSync(target)) safeStat(target, 'file');
+      fs.writeFileSync(target, text, { mode: 0o600 });
+    }
+    return { phase, auditedScorecard: join(state, 'audit.json'), publicationRoot, generated: Object.keys(generated),
+      instruction: 'Have the writing agent prepare a sanitized draft around summary.json and tables.md, quoting figures only from them. Nothing has been published.' };
   }
-  const publication = entries(join(root, 'publication'));
+  for (const [name, text] of Object.entries(generated)) {
+    const target = join(publicationRoot, name);
+    expect(fs.existsSync(target) && safeStat(target, 'file') && fs.readFileSync(target, 'utf8') === text,
+      'publication/' + name + ' is missing or differs from the audited scorecard; run the report phase again.');
+  }
+  const publication = entries(publicationRoot);
   const digest = sha(JSON.stringify({ spendDigest: p.spendDigest, audit: sha(fs.readFileSync(join(state, 'audit.json'))), files: publication }));
   return { phase, digest, approved: approval(root, 'publication', digest), published: false };
 }

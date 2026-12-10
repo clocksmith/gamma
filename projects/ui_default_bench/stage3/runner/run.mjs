@@ -9,19 +9,24 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import http from 'node:http';
+import net from 'node:net';
 import os from 'node:os';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import { spawn, spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
+import { StringDecoder } from 'node:string_decoder';
 import { fileURLToPath } from 'node:url';
 import { checkScoredGate } from './factory.mjs';
 import { startWorkerHistory } from './worker-history.mjs';
 import { measureLink } from './measure-link.mjs';
 import {
   buildCliInvocation,
+  createSpendMeter,
   parseCliEvents,
+  prepareClaudeHome,
   resolvePath,
+  sandboxFingerprint,
   sandboxedForCli,
 } from './adapters.mjs';
 import {
@@ -210,49 +215,29 @@ export function finalizeAssignmentBudget(ledgerFile, { costUsd, costSource, ende
 }
 
 /**
- * Deterministic two-phase seeded-bug diagnosis scorer (Rule 2).
- * Passes iff `reproCommand` FAILS (non-zero exit) on `faultedDir` AND PASSES
- * (exit 0) on `cleanControlDir`. No LLM judge.
- */
-export function scoreDeterministicDiagnosis({ faultedDir, cleanControlDir, reproCommand, reproArgs }) {
-  const onFaulted = spawnSync(reproCommand, reproArgs, {
-    cwd: faultedDir,
-    encoding: 'utf8',
-    timeout: 120_000,
-  });
-  const onClean = spawnSync(reproCommand, reproArgs, {
-    cwd: cleanControlDir,
-    encoding: 'utf8',
-    timeout: 120_000,
-  });
-  const distinguishes = onFaulted.status !== 0 && onClean.status === 0;
-  return {
-    pass: distinguishes,
-    faultedExitCode: onFaulted.status,
-    cleanExitCode: onClean.status,
-    reason: distinguishes
-      ? 'repro-distinguishes-fault-from-clean-control'
-      : onFaulted.status === 0
-        ? 'repro-passed-on-faulted-snapshot'
-        : 'repro-failed-on-clean-control',
-  };
-}
-
-/**
  * Runs a single sandboxed CLI process with timeout and captures full NDJSON output.
+ *
+ * Spend is stopped inside the call, not only reconciled after it: the Claude CLI takes the cap
+ * as a flag, the OpenAI adapter stops itself between requests, and for every CLI that reports
+ * usage as it goes (agy, codex, the OpenAI adapter) the runner adds the usage up and ends the
+ * process once the total reaches the cap. A run ended that way reports `ended: 'budget-stopped'`.
  */
 export function runSandboxedAgent(agent, prompt, { cwd, capUsd, timeoutMinutes, logFile, pricing }) {
   return new Promise((resolve) => {
     const inv = buildCliInvocation(agent, prompt, { cwd, capUsd, timeoutMinutes });
-    const [cmd, args] =
-      process.env.STAGE3_TEST_NO_SANDBOX === '1'
-        ? [inv.command, inv.args]
-        : sandboxedForCli(cwd, agent.cli)(inv.command, inv.args);
+    const sandboxed = process.env.STAGE3_TEST_NO_SANDBOX !== '1';
+    const agentHome = sandboxed && process.platform === 'linux' && agent.cli === 'claude' ? prepareClaudeHome() : null;
+    const [cmd, args] = sandboxed
+      ? sandboxedForCli(cwd, agent.cli, {}, { agentHome })(inv.command, inv.args)
+      : [inv.command, inv.args];
     const startedAt = Date.now();
     const outChunks = [];
     const errChunks = [];
     const child = spawn(cmd, args, { cwd, stdio: ['ignore', 'pipe', 'pipe'], detached: true });
     let timedOut = false;
+    const meter = capUsd != null ? createSpendMeter(agent.cli, pricing) : null;
+    const decoder = new StringDecoder('utf8');
+    let spendAtStopUsd = null;
 
     const killGroup = (sig) => {
       try {
@@ -263,7 +248,16 @@ export function runSandboxedAgent(agent, prompt, { cwd, capUsd, timeoutMinutes, 
     };
 
     child.on('error', (error) => errChunks.push(Buffer.from(error.message)));
-    child.stdout.on('data', (c) => outChunks.push(c));
+    child.stdout.on('data', (c) => {
+      outChunks.push(c);
+      if (!meter || spendAtStopUsd !== null) return;
+      const spent = meter.push(decoder.write(c));
+      if (spent !== null && spent >= capUsd) {
+        spendAtStopUsd = spent;
+        killGroup('SIGTERM');
+        setTimeout(() => killGroup('SIGKILL'), 5000).unref();
+      }
+    });
     child.stderr.on('data', (c) => errChunks.push(c));
 
     const timer = setTimeout(() => {
@@ -281,11 +275,17 @@ export function runSandboxedAgent(agent, prompt, { cwd, capUsd, timeoutMinutes, 
         fs.writeFileSync(logFile, stdout + (stderr ? `\n--- STDERR ---\n${stderr}` : ''));
       }
       const parsed = parseCliEvents(agent.cli, stdout, pricing);
+      const home = agentHome ? agentHome.finish() : null;
+      if (home?.credentials === 'conflict') {
+        console.error('The Claude login changed on the host and in the sandbox during this run; the host copy was kept. Check that the login still works before the next launch.');
+      }
       resolve({
         exitCode,
         timedOut,
         wallSeconds: Math.round(((Date.now() - startedAt) / 1000) * 10) / 10,
         ...parsed,
+        ...(spendAtStopUsd !== null ? { ended: 'budget-stopped', spendAtStopUsd } : {}),
+        ...(home ? { agentHome: home } : {}),
       });
     });
   });
@@ -386,6 +386,11 @@ function verifyProbeReceipt(agentId, agent) {
       `Probe receipt for "${agentId}" (${receipt.cli}/${receipt.model}/${receipt.effort}) does not match config (${agent.cli}/${agent.model}/${agent.effort})`,
     );
   }
+  if (receipt.sandbox !== sandboxFingerprint()) {
+    throw new Error(
+      `Probe receipt for "${agentId}" was earned in a different sandbox (runner/adapters.mjs has changed since); run the probe again`,
+    );
+  }
   return receipt;
 }
 
@@ -463,6 +468,93 @@ function validateGateResult(checked, checkExit, requiredGateIds) {
   return { pass: checkExit === 0 && failedGates.length === 0, failedGates, harnessFault: null };
 }
 
+/**
+ * Runs the hidden checks for one step against a served page and validates what they report.
+ * Scoring and the freeze-time controls both go through here, so a control exercises the same
+ * path a submission does.
+ */
+async function runGateCheck(config, { url, stage, outFile }) {
+  const checkScript = path.join(sealedRoot(config), 'checks', config.task.app, 'check.mjs');
+  fs.rmSync(outFile, { force: true });
+  const res = await shAsync(
+    process.execPath,
+    [checkScript, '--url', url, '--stage', stage, '--out', outFile],
+    { timeout: 20 * 60_000 },
+  );
+  let checked;
+  try { checked = readJson(outFile); } catch { /* malformed output is a harness fault */ }
+  const verdict = validateGateResult(checked, res.timedOut ? null : res.code, expectedGates(config, stage));
+  return { checkExit: res.code, gate: Array.isArray(checked?.gate) ? checked.gate : null, verdict };
+}
+
+/** Puts the pinned starter, the simulator and the brief in `repoDir`: the state a release starts from. */
+function installStarter(config, armId, repoDir) {
+  const arm = config.arms[armId];
+  must('git', ['clone', '-q', '--no-hardlinks', resolvePath(arm.localPath), repoDir]);
+  must('git', ['checkout', '-q', arm.commit], { cwd: repoDir });
+  must('git', ['remote', 'remove', 'origin'], { cwd: repoDir });
+  const simDest = path.join(repoDir, config.task.simDir, config.task.simFile);
+  fs.mkdirSync(path.dirname(simDest), { recursive: true });
+  fs.copyFileSync(taskFile(config, config.task.simPath), simDest);
+  fs.writeFileSync(path.join(repoDir, 'BRIEF.md'), briefForArm(config, armId));
+}
+
+const BOUNDARY_FILES = ['tool/check_boundaries.mjs', 'tool/architecture.json'];
+
+/** The boundary checker and its policy as the pinned starter commit has them, or null. */
+function pinnedBoundaryFiles(arm) {
+  if (typeof arm?.localPath !== 'string' || !/^[a-f0-9]{40}$/.test(arm.commit || '')) return null;
+  const files = {};
+  for (const name of BOUNDARY_FILES) {
+    const res = spawnSync('git', ['show', `${arm.commit}:${name}`], {
+      cwd: resolvePath(arm.localPath), maxBuffer: 16 * 1024 * 1024,
+    });
+    if (res.status !== 0) return null;
+    files[name] = res.stdout;
+  }
+  return files;
+}
+
+/**
+ * Static boundary check (Rule 3). The checker and its policy come from the pinned starter
+ * commit, never from the submission: a builder who deletes, edits or loosens them changes
+ * nothing, and `replaced` records that they tried. Call it after delivery, because the React
+ * checker imports a package that exists only once the dependencies are installed.
+ *
+ * A checker that reports violations is a candidate failure. One that stops any other way
+ * (a crash, a missing package, a timeout) is a harness fault and never counts against a starter.
+ */
+function checkBoundaries(config, armId, workDir) {
+  const scored = config.mode === 'scored';
+  const pinned = pinnedBoundaryFiles(config.arms[armId]);
+  if (!pinned) {
+    return scored
+      ? { ran: false, pass: false, replaced: [], output: '', harnessFault: 'the pinned starter has no boundary checker' }
+      : { ran: false, pass: true, replaced: [], output: '' };
+  }
+  const toolDir = path.join(workDir, 'tool');
+  if (fs.existsSync(toolDir) && !fs.lstatSync(toolDir).isDirectory()) fs.rmSync(toolDir, { force: true });
+  fs.mkdirSync(toolDir, { recursive: true });
+  const replaced = [];
+  for (const [name, bytes] of Object.entries(pinned)) {
+    const target = path.join(workDir, name);
+    let same = false;
+    try { same = fs.lstatSync(target).isFile() && fs.readFileSync(target).equals(bytes); } catch { /* absent */ }
+    if (same) continue;
+    replaced.push(name);
+    fs.rmSync(target, { recursive: true, force: true });
+    fs.writeFileSync(target, bytes);
+  }
+  const command = scored
+    ? sandboxedForCli(workDir, 'none')('node', ['tool/check_boundaries.mjs'])
+    : [process.execPath, ['tool/check_boundaries.mjs']];
+  const res = sh(...command, { cwd: workDir, timeout: 60_000 });
+  if (res.code === 0) return { ran: true, pass: true, replaced, output: '' };
+  const output = res.out.slice(-1000);
+  if (res.code === 1 && /\b\d+ boundary violation\(s\)/.test(res.out)) return { ran: true, pass: false, replaced, output };
+  return { ran: true, pass: false, replaced, output, harnessFault: 'the boundary checker did not finish normally' };
+}
+
 function deliverWork(config, workDir, armId, stepsLog) {
   const delivery = config.deliveries[config.arms[armId].delivery];
   const box =
@@ -530,20 +622,12 @@ async function runLinkUnlocked(config, { agentId, armId, rep, link }) {
   const runDir = path.join(RUNS_DIR, runId);
   const repoDir = path.join(runDir, `repo-${link}`);
   const linkIndex = config.links.indexOf(link);
-  const simSrc = taskFile(config, config.task.simPath);
-  const simRel = path.join(config.task.simDir, config.task.simFile);
 
   fs.rmSync(repoDir, { recursive: true, force: true });
   fs.mkdirSync(runDir, { recursive: true });
 
   if (linkIndex === 0) {
-    must('git', ['clone', '-q', '--no-hardlinks', resolvePath(arm.localPath), repoDir]);
-    must('git', ['checkout', '-q', arm.commit], { cwd: repoDir });
-    must('git', ['remote', 'remove', 'origin'], { cwd: repoDir });
-    const simDest = path.join(repoDir, simRel);
-    fs.mkdirSync(path.dirname(simDest), { recursive: true });
-    fs.copyFileSync(simSrc, simDest);
-    fs.writeFileSync(path.join(repoDir, 'BRIEF.md'), briefForArm(config, armId));
+    installStarter(config, armId, repoDir);
   } else {
     const prevLink = config.links[linkIndex - 1];
     const prevRec = readJson(path.join(runDir, `${prevLink}.json`));
@@ -674,7 +758,10 @@ function faultFor(config, armId) {
 }
 
 function readRepro(workDir) {
-  const filename = path.join(workDir, 'REPRO.json');
+  return readReproFile(path.join(workDir, 'REPRO.json'));
+}
+
+function readReproFile(filename) {
   const st = fs.lstatSync(filename);
   if (!st.isFile() || st.size > 32 * 1024) throw new Error('REPRO.json must be a regular file of at most 32 KiB');
   const text = fs.readFileSync(filename, 'utf8');
@@ -786,17 +873,6 @@ async function scoreLink(config, { agentId, armId, rep, link }) {
   const simUnmodified = fs.existsSync(simPath) && sha256(simPath) === sha256(simSrc);
   const churn = measureRepoChurn(workDir, linkRec.base, linkRec.submitted);
 
-  // Static boundary check (Rule 3).
-  let boundaries = { ran: false, pass: true, output: '' };
-  if (fs.existsSync(path.join(workDir, 'tool/check_boundaries.mjs'))) {
-    const boundaryCmd = ['node', ['tool/check_boundaries.mjs']];
-    const box = config.mode === 'scored'
-      ? sandboxedForCli(workDir, 'none')(...boundaryCmd)
-      : [process.execPath, boundaryCmd[1]];
-    const b = sh(...box, { cwd: workDir, timeout: 60_000 });
-    boundaries = { ran: true, pass: b.code === 0, output: b.code === 0 ? '' : b.out.slice(-1000) };
-  }
-
   // App-source __sim check.
   const notApp = [
     path.join(config.task.simDir, config.task.simFile),
@@ -823,32 +899,29 @@ async function scoreLink(config, { agentId, armId, rep, link }) {
   const { root: distDir, openPath, built } = deliverWork(config, workDir, armId, steps);
   const shipped = built ? shippedBytes(distDir) : null;
 
+  // After delivery: see checkBoundaries.
+  const boundaries = built
+    ? checkBoundaries(config, armId, workDir)
+    : { ran: false, pass: false, replaced: [], output: 'not built' };
+
   let gate = null;
   let gatePass = false;
   let checkExit = null;
   let repair = null;
-  let harnessFault = null;
+  let harnessFault = boundaries.harnessFault ?? null;
   if (built) {
-    const checkScript = path.join(sealedRoot(config), 'checks', config.task.app, 'check.mjs');
-    const outFile = path.join(runDir, `check.${link}.json`);
-    fs.rmSync(outFile, { force: true });
     const { server, url } = await serveDir(fs.realpathSync(distDir));
     try {
-      const checkRes = await shAsync(
-        process.execPath,
-        [checkScript, '--url', `${url}${openPath}`, '--stage', gateStage(link), '--out', outFile],
-        { timeout: 20 * 60_000 },
-      );
-      checkExit = checkRes.code;
-      let checked;
-      try { checked = readJson(outFile); } catch { /* malformed output is a harness fault */ }
-      const verdict = validateGateResult(checked, checkRes.timedOut ? null : checkExit, expectedGates(config, link));
-      harnessFault = verdict.harnessFault;
-      gate = Array.isArray(checked?.gate) ? checked.gate : null;
-      gatePass = verdict.pass;
+      const checked = await runGateCheck(config, {
+        url: `${url}${openPath}`, stage: gateStage(link), outFile: path.join(runDir, `check.${link}.json`),
+      });
+      checkExit = checked.checkExit;
+      harnessFault = harnessFault || checked.verdict.harnessFault;
+      gate = checked.gate;
+      gatePass = checked.verdict.pass;
       if (gatePass && link === 'repair') {
         repair = await checkRepair(config, { armId, runDir, workDir, url: `${url}${openPath}`, linkRec });
-        if (repair.harnessFault) harnessFault = repair.harnessFault;
+        if (repair.harnessFault) harnessFault = harnessFault || repair.harnessFault;
       }
     } finally {
       server.close();
@@ -895,6 +968,189 @@ async function scoreLink(config, { agentId, armId, rep, link }) {
   writeJson(path.join(runDir, `score.${link}.json`), score);
   console.log(JSON.stringify({ runId, link, pass, outcome, gatesPassed: score.gatesPassed, gatesTotal: score.gatesTotal, failedGates }));
   return score;
+}
+
+const GATE_STAGES = ['release', 'change1', 'change2'];
+
+// A reference app that serves every step from one directory picks the step from its query string.
+const validControlQuery = (query) => query === undefined || (typeof query === 'string' && /^[A-Za-z0-9=&_.~%-]+$/.test(query));
+const controlUrl = (url, query) => `${url}/${query ? `?${query}` : ''}`;
+function declaredControls(config) {
+  const list = config.task?.controls;
+  if (list === undefined || list === null) return [];
+  if (!Array.isArray(list)) throw new Error('task.controls must be a list');
+  const seen = new Set();
+  for (const c of list) {
+    const intended = c?.failedGates;
+    if (!c || typeof c.id !== 'string' || !/^[a-z0-9-]+$/.test(c.id) || seen.has(c.id)
+      || typeof c.path !== 'string' || !c.path || !GATE_STAGES.includes(c.stage)
+      || !['pass', 'fail'].includes(c.expect) || !validControlQuery(c.query)
+      || (intended !== undefined && (c.expect !== 'fail' || !Array.isArray(intended) || !intended.length
+        || intended.some((id) => typeof id !== 'string' || !id)))) {
+      throw new Error('Each control needs a unique id, a path, a stage (release, change1 or change2) and expect "pass" or "fail"; a failing control may list the failedGates it must fail, and any control may give a query such as "stage=change1"');
+    }
+    seen.add(c.id);
+  }
+  return list;
+}
+
+function controlDir(config, name) {
+  const dir = taskFile(config, name);
+  if (!fs.existsSync(dir) || !fs.statSync(dir).isDirectory() || !fs.existsSync(path.join(dir, 'index.html'))) {
+    throw new Error(`A control must be a directory with index.html at its root: ${name}`);
+  }
+  return fs.realpathSync(dir);
+}
+
+async function withServedDir(dir, fn) {
+  const { server, url } = await serveDir(dir);
+  try {
+    return await fn(url);
+  } finally {
+    await new Promise((resolve) => { server.close(resolve); server.closeAllConnections?.(); });
+  }
+}
+
+/** A reference app or planted fault from the task packet, served as it is and checked. */
+async function runGateControl(config, control, workRoot) {
+  const verdict = await withServedDir(controlDir(config, control.path), async (url) => (await runGateCheck(config, {
+    url: controlUrl(url, control.query), stage: control.stage, outFile: path.join(workRoot, `gate-${control.id}.json`),
+  })).verdict);
+  return {
+    id: control.id, path: control.path, ...(control.query ? { query: control.query } : {}), stage: control.stage, expect: control.expect,
+    ...(control.failedGates ? { intendedGates: control.failedGates } : {}),
+    pass: verdict.pass, failedGates: verdict.failedGates, harnessFault: verdict.harnessFault,
+  };
+}
+
+/**
+ * The pinned starter with nothing built on it, taken through the same setup, delivery,
+ * boundary check and release checks as a submission. It has to build, pass its own boundary
+ * check and fail the release checks.
+ */
+async function runStarterControl(config, armId, workRoot) {
+  const workDir = path.join(workRoot, `starter-${armId}`);
+  installStarter(config, armId, workDir);
+  const steps = [];
+  const delivery = deliverWork(config, workDir, armId, steps);
+  const base = { armId, commit: config.arms[armId].commit };
+  if (!delivery.built) return { ...base, built: false, steps };
+  const boundaries = checkBoundaries(config, armId, workDir);
+  const verdict = await withServedDir(fs.realpathSync(delivery.root), async (url) => (await runGateCheck(config, {
+    url: `${url}${delivery.openPath}`, stage: 'release', outFile: path.join(workRoot, `starter-${armId}.json`),
+  })).verdict);
+  return {
+    ...base, built: true,
+    boundaries: { ran: boundaries.ran, pass: boundaries.pass, harnessFault: boundaries.harnessFault ?? null, output: boundaries.output },
+    pass: verdict.pass, failedGateCount: verdict.failedGates.length, harnessFault: verdict.harnessFault,
+  };
+}
+
+/** The fault checker run with a reference reproduction on a clean app and on a faulted one. */
+async function runDiagnosisControl(config, armId, workRoot) {
+  const fault = faultFor(config, armId);
+  const control = fault.control;
+  if (!control) return { armId, missing: true };
+  if (['reproPath', 'cleanPath', 'faultedPath'].some((key) => typeof control[key] !== 'string' || !control[key])
+    || !validControlQuery(control.query)) {
+    throw new Error('A fault control needs reproPath, cleanPath and faultedPath, and may give a query such as "stage=change1"');
+  }
+  const reproText = readReproFile(taskFile(config, control.reproPath));
+  const observe = (name, label) => withServedDir(controlDir(config, name), (url) =>
+    observeDiagnosis(config, { fault, url: controlUrl(url, control.query), reproText, runDir: workRoot, label }));
+  const clean = await observe(control.cleanPath, 'clean control');
+  const faulted = await observe(control.faultedPath, 'faulted control');
+  return { armId, assertionId: fault.assertionId, clean, faulted };
+}
+
+/**
+ * What the control results fail to show. An empty list means the checks were seen to accept
+ * good work and reject bad work before any scored run.
+ *
+ * A scored freeze also needs: two reference apps at different paths that pass; for each of
+ * release, change1 and change2 a control that passes and one that fails (the untouched starter
+ * is the failing control for release); and a clean and faulted control for each arm's fault.
+ */
+export function controlProblems(config, { starters = [], gates = [], diagnosis = [] }) {
+  const problems = [];
+  for (const s of starters) {
+    if (!s.built) {
+      problems.push(`The untouched ${s.armId} starter does not build under the harness.`);
+      continue;
+    }
+    if (s.boundaries.harnessFault || !s.boundaries.ran) {
+      problems.push(`The boundary check cannot run on the untouched ${s.armId} starter (${s.boundaries.harnessFault || 'no checker'}).`);
+    } else if (!s.boundaries.pass) {
+      problems.push(`The untouched ${s.armId} starter fails its own boundary check.`);
+    }
+    if (s.harnessFault) {
+      problems.push(`The release checks did not run normally on the untouched ${s.armId} starter (${s.harnessFault}).`);
+    } else if (s.pass) {
+      problems.push(`The untouched ${s.armId} starter passes the release checks, so they cannot tell finished work from none.`);
+    }
+  }
+  for (const g of gates) {
+    const missing = (g.intendedGates || []).filter((id) => !g.failedGates.includes(id));
+    if (g.harnessFault) problems.push(`Control ${g.id}: the ${g.stage} checks did not run normally (${g.harnessFault}).`);
+    else if (g.expect === 'pass' && !g.pass) problems.push(`Control ${g.id} should pass the ${g.stage} checks and fails ${g.failedGates.join(', ')}.`);
+    else if (g.expect === 'fail' && g.pass) problems.push(`Control ${g.id} should fail the ${g.stage} checks and passes them.`);
+    else if (missing.length) problems.push(`Control ${g.id} fails, but not the checks it was planted for: ${missing.join(', ')} passed.`);
+  }
+  for (const d of diagnosis) {
+    const fault = d.clean?.harnessFault || d.faulted?.harnessFault;
+    if (d.missing) problems.push(`The ${d.armId} fault has no clean and faulted control.`);
+    else if (fault) problems.push(`The ${d.armId} fault check did not run normally (${fault}).`);
+    else if (d.clean.invalidRepro || d.faulted.invalidRepro) problems.push(`The ${d.armId} fault check rejects its own reference reproduction.`);
+    else if (d.clean.pass !== true || d.faulted.pass !== false) {
+      problems.push(`The ${d.armId} fault check does not tell its clean control from its faulted one (clean ${d.clean.pass}, faulted ${d.faulted.pass}).`);
+    }
+  }
+  if (config.mode === 'scored') {
+    for (const stage of GATE_STAGES.filter((s) => config.links.some((link) => gateStage(link) === s))) {
+      // Two reference apps, each a different directory, have to pass every step the study scores.
+      const passing = new Set(gates.filter((g) => g.stage === stage && g.expect === 'pass').map((g) => g.path));
+      if (passing.size < 2) problems.push(`The ${stage} checks need two reference apps, at different paths, declared to pass.`);
+      const fails = gates.some((g) => g.stage === stage && g.expect === 'fail') || (stage === 'release' && starters.length > 0);
+      if (!fails) problems.push(`No control is declared to fail the ${stage} checks.`);
+    }
+  }
+  return problems;
+}
+
+function hasControls(config) {
+  return config.mode === 'scored' || config.task?.starterControls === true || declaredControls(config).length > 0
+    || Object.values(config.task?.diagnosis?.faultsByArm || {}).some((fault) => fault?.control);
+}
+
+/**
+ * Runs every control for this config and returns the results with `problems`. A scored config
+ * always runs the untouched starters and each arm's fault control; a practice config runs what
+ * it declares (`task.controls`, `task.starterControls`, a fault's `control`).
+ */
+export async function runControls(config) {
+  const scored = config.mode === 'scored';
+  const base = path.join(STATE, 'controls');
+  fs.mkdirSync(base, { recursive: true });
+  const workRoot = fs.mkdtempSync(path.join(base, 'run-'));
+  try {
+    const starters = [];
+    if (scored || config.task?.starterControls === true) {
+      for (const armId of Object.keys(config.arms)) starters.push(await runStarterControl(config, armId, workRoot));
+    }
+    const gates = [];
+    for (const control of declaredControls(config)) gates.push(await runGateControl(config, control, workRoot));
+    const diagnosis = [];
+    const faults = config.task?.diagnosis?.faultsByArm;
+    if (config.links.includes('diagnose')) {
+      for (const armId of Object.keys(config.arms)) {
+        if (scored || faults?.[armId]?.control) diagnosis.push(await runDiagnosisControl(config, armId, workRoot));
+      }
+    }
+    const results = { starters, gates, diagnosis };
+    return { ...results, problems: controlProblems(config, results) };
+  } finally {
+    fs.rmSync(workRoot, { recursive: true, force: true });
+  }
 }
 
 /**
@@ -1015,6 +1271,22 @@ function cmdReport(config) {
   console.log(JSON.stringify({ mode: config.mode, providers, perAgentArm: summary }, null, 2));
 }
 
+/** True when a service listening on the host's 127.0.0.1 cannot be reached from the sandbox. */
+async function hostLoopbackHidden(box) {
+  const server = net.createServer((socket) => socket.destroy());
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const { port } = server.address();
+  try {
+    const res = await shAsync(
+      ...box('bash', ['-c', `if (exec 3<>/dev/tcp/127.0.0.1/${port}) 2>/dev/null; then echo LOOPBACK_REACHED; else echo LOOPBACK_HIDDEN; fi`]),
+      { timeout: 60_000 },
+    );
+    return res.code === 0 && res.out.trim().endsWith('LOOPBACK_HIDDEN');
+  } finally {
+    server.close();
+  }
+}
+
 async function cmdProbe(config) {
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'stage3-probe-'));
   const results = {};
@@ -1027,7 +1299,10 @@ async function cmdProbe(config) {
         ...box('bash', ['-c', 'test ! -e "$HOME/deco" && test ! -e "$HOME/.local/state/deco" && echo ISO_OK']),
         { encoding: 'utf8' },
       );
-      const isolated = (iso.stdout || '').trim() === 'ISO_OK';
+      const filesHidden = (iso.stdout || '').trim() === 'ISO_OK';
+      // Only the Linux container separates the network; the macOS fallback does not claim to.
+      const loopbackHidden = process.platform === 'linux' ? await hostLoopbackHidden(box) : null;
+      const isolated = filesHidden && loopbackHidden !== false;
       const run = await runSandboxedAgent(agent, 'reply with ok', {
         cwd: probeDir,
         capUsd: 0.5,
@@ -1043,6 +1318,8 @@ async function cmdProbe(config) {
         effort: agent.effort,
         probedAt: new Date().toISOString(),
         host: os.hostname(),
+        sandbox: sandboxFingerprint(),
+        isolation: { filesHidden, hostLoopbackHidden: loopbackHidden },
         isolated,
         ok: isolated && run.exitCode === 0 && run.ended === 'success',
         exitCode: run.exitCode,
@@ -1062,24 +1339,53 @@ async function cmdProbe(config) {
   if (Object.values(results).some((r) => !r.ok)) process.exit(2);
 }
 
-function cmdFreeze(config, configPath) {
-  const scored = config.mode === 'scored';
-  const manifestPath = scored
+function sealPath(config) {
+  return config.mode === 'scored'
     ? path.join(config.task.inputRoot, 'SEALED.json')
-    : path.join(STAGE3, config.sealFile || 'SEALED.pilot.json');
+    : path.resolve(STAGE3, config.sealFile || 'SEALED.pilot.json');
+}
+
+/** Every file of the runner that takes part in a run: all of it except the tests. */
+function runnerFiles() {
+  const files = {};
+  for (const name of fs.readdirSync(HERE).sort()) {
+    if (name.endsWith('.test.mjs') || !/\.(mjs|sh)$|^package(-lock)?\.json$/.test(name)) continue;
+    files[`runner/${name}`] = sha256(path.join(HERE, name));
+  }
+  return files;
+}
+
+/**
+ * A practice config that has been frozen may only run while its seal still matches: the seal
+ * is meant to say which runner and config produced a result. (A scored run is held to its
+ * freeze by the factory digest.) A config that was never frozen runs as before.
+ */
+function assertSealMatches(config, configPath) {
+  const manifest = sealPath(config);
+  const seal = readJson(manifest);
+  if (!seal?.files || !Object.hasOwn(seal.files, path.relative(STAGE3, configPath))) return;
+  const changed = Object.entries(seal.files)
+    .filter(([name, hash]) => {
+      const file = path.resolve(STAGE3, name);
+      return !fs.existsSync(file) || sha256(file) !== hash;
+    })
+    .map(([name]) => name);
+  if (changed.length) {
+    throw new Error(`${path.basename(manifest)} no longer matches ${changed.join(', ')}; freeze again before running`);
+  }
+}
+
+async function cmdFreeze(config, configPath) {
+  const scored = config.mode === 'scored';
+  const manifestPath = sealPath(config);
   if (scored && fs.existsSync(manifestPath)) throw new Error('Refusing to overwrite the scored freeze');
   for (const [armId, arm] of Object.entries(config.arms)) {
     const p = resolvePath(arm.localPath);
     if (!fs.existsSync(p)) throw new Error(`Missing starter repo for ${armId}: ${p}`);
     must('git', ['rev-parse', '--verify', `${arm.commit}^{commit}`], { cwd: p });
+    if (scored && !pinnedBoundaryFiles(arm)) throw new Error(`The pinned ${armId} starter has no boundary checker`);
   }
-  const files = {
-    [path.relative(STAGE3, configPath)]: sha256(configPath),
-    'runner/adapters.mjs': sha256(path.join(HERE, 'adapters.mjs')),
-    'runner/metrics.mjs': sha256(path.join(HERE, 'metrics.mjs')),
-    'runner/run.mjs': sha256(path.join(HERE, 'run.mjs')),
-    'runner/launch-pilot.sh': sha256(path.join(HERE, 'launch-pilot.sh')),
-  };
+  const files = { [path.relative(STAGE3, configPath)]: sha256(configPath), ...runnerFiles() };
   if (scored) {
     const taskRoot = sealedRoot(config);
     function hashFiles(dir) {
@@ -1092,10 +1398,6 @@ function cmdFreeze(config, configPath) {
       }
     }
     hashFiles(taskRoot);
-    for (const file of ['launch.sh', 'factory.mjs', 'measure-all.mjs', 'measure-link.mjs',
-      'openai_api_agent.mjs', 'package.json', 'package-lock.json']) {
-      if (fs.existsSync(path.join(HERE, file))) files[`runner/${file}`] = sha256(path.join(HERE, file));
-    }
     files['stage3.json'] = sha256(configPath);
     for (const step of ['release', 'change1', 'change2']) expectedGates(config, step);
     for (const arm of Object.keys(config.arms)) {
@@ -1103,11 +1405,19 @@ function cmdFreeze(config, configPath) {
       for (const key of ['patchPath', 'symptomPath', 'checkPath']) taskFile(config, fault[key]);
     }
   }
+  // The checks have to be seen accepting good work and rejecting bad work before anything is sealed.
+  let controls = null;
+  if (hasControls(config)) {
+    const { problems, ...results } = await runControls(config);
+    if (problems.length) throw new Error(`Refusing to freeze. ${problems.join(' ')}`);
+    controls = results;
+  }
   writeJson(manifestPath, {
     frozenAt: new Date().toISOString(),
     mode: config.mode,
     task: config.task,
     files,
+    ...(controls ? { controls } : {}),
   });
   console.log(JSON.stringify({ frozen: Object.keys(files).length, manifest: manifestPath }));
 }
@@ -1131,18 +1441,29 @@ function main() {
   if (!config) throw new Error(`Missing Stage 3 config: ${configPath}`);
   const scored = config.mode === 'scored';
   if (scored && cmd === 'probe') throw new Error('Scored config cannot launch probes; use separately verified probe receipts');
-  if (scored && ['freeze', 'chain', 'link', 'score', 'measure'].includes(cmd)) {
+  if (scored && ['freeze', 'controls', 'chain', 'link', 'score', 'measure'].includes(cmd)) {
     if (process.env.STAGE3_TEST_NO_SANDBOX || process.env.STAGE3_TEST_LOAD_FILE) {
       throw new Error('Test overrides are forbidden in scored mode');
     }
     if (process.platform !== 'linux' && ['chain', 'link'].includes(cmd)) {
       throw new Error('Scored agent launches require the Linux isolation environment');
     }
-    checkScoredGate(cmd === 'freeze' ? 'freeze' : 'run', configPath, STATE);
+    // `controls` launches no agent and seals nothing, so the check author can run it before approval.
+    if (cmd !== 'controls') checkScoredGate(cmd === 'freeze' ? 'freeze' : 'run', configPath, STATE);
+    else if (path.resolve(STATE) !== path.join(path.dirname(configPath), 'state')) {
+      throw new Error('Scored controls keep their work in <private-root>/state: set STAGE3_STATE to that directory');
+    }
   }
+  if (!scored && ['chain', 'link', 'score', 'measure'].includes(cmd)) assertSealMatches(config, configPath);
   if (cmd === 'plan') return cmdPlan(config);
   if (cmd === 'probe') return cmdProbe(config);
   if (cmd === 'freeze') return cmdFreeze(config, configPath);
+  if (cmd === 'controls') {
+    return runControls(config).then((result) => {
+      console.log(JSON.stringify(result, null, 2));
+      if (result.problems.length) process.exitCode = 2;
+    });
+  }
   if (cmd === 'report') return cmdReport(config);
   if (['chain', 'link', 'score', 'measure'].includes(cmd)) {
     const assignment = { agentId: flags.agent, armId: flags.arm, rep: Number(flags.rep || 1), link: flags.link };
@@ -1168,7 +1489,7 @@ function main() {
         process.exitCode = 3;
       });
   }
-  throw new Error('Usage: run.mjs plan | probe | freeze | report | chain --agent <id> --arm <v2|r2> --rep <N>');
+  throw new Error('Usage: run.mjs plan | probe | controls | freeze | report | chain --agent <id> --arm <v2|r2> --rep <N>');
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

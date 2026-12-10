@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { buildCliInvocation, estimateCostUsd, parseCliEvents } from './adapters.mjs';
+import { buildCliInvocation, createSpendMeter, estimateCostUsd, parseCliEvents } from './adapters.mjs';
 import {
   evaluateProviderBudget,
   parseNumstatChurn,
@@ -26,6 +26,36 @@ describe('Stage 3 CLI adapters and token/dollar accounting', () => {
     const o = buildCliInvocation({ cli: 'openai-api', model: 'gpt-6.2-sol', effort: 'medium' }, 'hi');
     assert.equal(o.command, 'node');
     assert.ok(o.args.includes('--model') && o.args.includes('gpt-6.2-sol'));
+    assert.ok(!o.args.includes('--max-usd'));
+
+    // With a cap and a price table the adapter is told both, so it can stop itself.
+    const pricing = { inputPerM: 5, cacheReadPerM: 0.5, cacheWritePerM: 0, outputPerM: 20 };
+    const capped = buildCliInvocation({ cli: 'openai-api', model: 'gpt-6.2-sol', effort: 'medium', pricing }, 'hi', { capUsd: 0.9 });
+    assert.equal(capped.args[capped.args.indexOf('--max-usd') + 1], '0.9');
+    assert.deepEqual(JSON.parse(capped.args[capped.args.indexOf('--pricing') + 1]), pricing);
+  });
+
+  it('adds up spend while a CLI is still running, for the CLIs that report usage as they go', () => {
+    const pricing = { inputPerM: 10, cacheReadPerM: 1, cacheWritePerM: 12.5, outputPerM: 30 };
+    assert.equal(createSpendMeter('claude', pricing), null);
+    assert.equal(createSpendMeter('agy', null), null);
+
+    const agy = createSpendMeter('agy', pricing);
+    const step = (usage) => JSON.stringify({ event: 'step_update', step_update: { step_index: 1, usage } }) + '\n';
+    // A line split across two chunks counts once, when it completes.
+    const first = step({ input_tokens: 1000, cache_read_tokens: 0, output_tokens: 100 });
+    assert.equal(agy.push(first.slice(0, 20)), 0);
+    // 1000*10 + 100*30 = 13000 / 1e6
+    assert.equal(agy.push(first.slice(20)), 0.013);
+    agy.push('not json\n' + JSON.stringify({ event: 'step_update', step_update: { text_delta: 'no usage here' } }) + '\n');
+    // + 500*10 + 4000*1 + 200*30 = 15000 / 1e6
+    assert.equal(agy.push(step({ input_tokens: 500, cache_read_tokens: 4000, output_tokens: 200 })), 0.028);
+
+    const sol = createSpendMeter('openai-api', pricing);
+    const turn = JSON.stringify({ type: 'turn.completed', usage: { input_tokens: 5000, cached_input_tokens: 1000, output_tokens: 200 } }) + '\n';
+    // 4000*10 + 1000*1 + 200*30 = 47000 / 1e6
+    assert.equal(sol.push(turn), 0.047);
+    assert.equal(sol.push(turn), 0.094);
   });
 
   it('computes exact USD for all three providers without double-counting cached or reasoning tokens', () => {
@@ -67,7 +97,7 @@ describe('Stage 3 CLI adapters and token/dollar accounting', () => {
     assert.equal(claudeFallback.costUsd, 0.032);
     assert.equal(claudeFallback.costSource, 'price-table');
 
-    // 2. Gemini / agy: input_tokens includes cache_read_tokens; output_tokens includes thinking_tokens.
+    // 2. Gemini / agy: input_tokens is uncached and cache_read_tokens is additive; output_tokens includes thinking_tokens.
     const agy = parseCliEvents(
       'agy',
       JSON.stringify({
@@ -82,10 +112,29 @@ describe('Stage 3 CLI adapters and token/dollar accounting', () => {
     );
     assert.equal(agy.ended, 'success');
     assert.equal(agy.turns, 3);
-    assert.equal(agy.tokens.uncachedInput, 8000);
-    // 8000*10 + 2000*1 + 1000*30 = 80000 + 2000 + 30000 = 112000 / 1e6 = $0.112
-    assert.equal(agy.costUsd, 0.112);
+    assert.equal(agy.tokens.uncachedInput, 10000);
+    assert.equal(agy.tokens.input, 12000);
+    // 10000*10 + 2000*1 + 1000*30 = 100000 + 2000 + 30000 = 132000 / 1e6 = $0.132
+    assert.equal(agy.costUsd, 0.132);
     assert.equal(agy.costSource, 'price-table');
+
+    // The usage of a real practice-run release (agy 1.1.27): cache reads are 18 times
+    // input_tokens, so input_tokens cannot include them, and the uncached input is billed.
+    const practice = parseCliEvents(
+      'agy',
+      JSON.stringify({
+        event: 'result',
+        result: {
+          status: 'SUCCESS',
+          num_turns: 1,
+          usage: { input_tokens: 154749, output_tokens: 45472, thinking_tokens: 17518, cache_read_tokens: 2783251, total_tokens: 200221 },
+        },
+      }),
+      { inputPerM: 2.5, cacheReadPerM: 0.25, cacheWritePerM: 0, outputPerM: 15 },
+    );
+    assert.equal(practice.tokens.uncachedInput, 154749);
+    // 154749*2.5 + 2783251*0.25 + 45472*15 = 386872.5 + 695812.75 + 682080 = 1764765.25 / 1e6
+    assert.equal(practice.costUsd, 1.764765);
 
     // 3. Codex / OpenAI: input_tokens includes cached_input_tokens; output_tokens includes reasoning_output_tokens.
     const codexRaw = [

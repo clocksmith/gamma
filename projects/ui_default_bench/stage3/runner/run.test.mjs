@@ -7,10 +7,9 @@ import {
   finalizeAssignmentBudget,
   planChainResume,
   reserveAssignmentBudget,
-  scoreDeterministicDiagnosis,
 } from './run.mjs';
 
-describe('Stage 3 runner cap enforcement and deterministic diagnosis', () => {
+describe('Stage 3 runner cap enforcement and chain resume', () => {
   it('reserves caps atomically, blocks on unknown spend, and blocks when provider cap is exceeded', () => {
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 's3-ledger-test-'));
     const runsDir = path.join(tmp, 'runs');
@@ -142,50 +141,6 @@ describe('Stage 3 runner cap enforcement and deterministic diagnosis', () => {
 
       // First release charge is completely untouched.
       assert.equal(JSON.parse(fs.readFileSync(path.join(runDir, 'release.ledger.json'), 'utf8')).costUsd, 1.42);
-    } finally {
-      fs.rmSync(tmp, { recursive: true, force: true });
-    }
-  });
-
-  it('scores diagnosis deterministically: passes only when repro fails on faulted and passes on clean control', () => {
-    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 's3-diag-test-'));
-    const faulted = path.join(tmp, 'faulted');
-    const clean = path.join(tmp, 'clean');
-    fs.mkdirSync(faulted);
-    fs.mkdirSync(clean);
-    fs.writeFileSync(path.join(faulted, 'state.json'), JSON.stringify({ buggy: true }));
-    fs.writeFileSync(path.join(clean, 'state.json'), JSON.stringify({ buggy: false }));
-    try {
-      // Good repro: fails when buggy===true, passes when buggy===false.
-      const good = scoreDeterministicDiagnosis({
-        faultedDir: faulted,
-        cleanControlDir: clean,
-        reproCommand: process.execPath,
-        reproArgs: ['-e', 'if (JSON.parse(require("fs").readFileSync("state.json","utf8")).buggy) process.exit(1);'],
-      });
-      assert.equal(good.pass, true);
-      assert.equal(good.faultedExitCode, 1);
-      assert.equal(good.cleanExitCode, 0);
-
-      // Trivial always-fail test must NOT pass diagnosis.
-      const alwaysFail = scoreDeterministicDiagnosis({
-        faultedDir: faulted,
-        cleanControlDir: clean,
-        reproCommand: process.execPath,
-        reproArgs: ['-e', 'process.exit(1)'],
-      });
-      assert.equal(alwaysFail.pass, false);
-      assert.equal(alwaysFail.reason, 'repro-failed-on-clean-control');
-
-      // Trivial always-pass test must NOT pass diagnosis.
-      const alwaysPass = scoreDeterministicDiagnosis({
-        faultedDir: faulted,
-        cleanControlDir: clean,
-        reproCommand: process.execPath,
-        reproArgs: ['-e', 'process.exit(0)'],
-      });
-      assert.equal(alwaysPass.pass, false);
-      assert.equal(alwaysPass.reason, 'repro-passed-on-faulted-snapshot');
     } finally {
       fs.rmSync(tmp, { recursive: true, force: true });
     }
