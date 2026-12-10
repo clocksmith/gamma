@@ -15,7 +15,10 @@ const phases = ['inspect', 'freeze', 'run', 'measure', 'audit', 'report', 'publi
 const token = /^[a-zA-Z0-9_-]+$/;
 const hash = /^[a-f0-9]{64}$/;
 const identity = ['opus', 'neon', 'sol-api'];
-const links = ['release', 'change1', 'change2', 'diagnose', 'repair'];
+// A scored plan is one of two benchmarks: building and changing an app, or diagnosing and
+// repairing a fixed app the agent did not write. They are never chained in one plan, because a
+// planted fault cannot be matched across apps each agent wrote differently.
+const linkPlans = [['release', 'change1', 'change2'], ['diagnose', 'repair']];
 const arms = ['v2', 'r2'];
 
 function safeStat(target, type) {
@@ -105,7 +108,8 @@ function plan(root) {
     'Remove launchApproved: it approves nothing. The approvals are the digest files approve-task.json and approve-spend.json.');
   expect(Object.keys(config.agents ?? {}).sort().join(',') === identity.slice().sort().join(',') &&
     Object.keys(config.arms ?? {}).sort().join(',') === arms.slice().sort().join(',') &&
-    eqArray(config.links, links), 'Scored plan must pin Opus, Neon, Sol API, both starters, and all five steps.');
+    linkPlans.some((plan) => eqArray(config.links, plan)),
+    'Scored plan must pin Opus, Neon, Sol API and both starters, and its steps must be release, change1, change2 or diagnose, repair.');
   expect(config.agents?.['sol-api']?.cli === 'openai-api', 'Scored Sol must use the OpenAI API adapter.');
   expect(Number.isFinite(config.limits?.maxLoadPerCoreAtLaunch) && config.limits.maxLoadPerCoreAtLaunch > 0,
     'The scored plan needs a positive launch load limit.');
@@ -121,7 +125,7 @@ function plan(root) {
     providers.add(agent.provider);
   }
   expect(providers.size === 3 && Object.keys(config.providerCapsUsd ?? {}).length === 3, 'Pin separate caps for all three providers.');
-  const caps = links.map((step) => config.assignmentCapsUsd?.[step]);
+  const caps = config.links.map((step) => config.assignmentCapsUsd?.[step]);
   const budgetsReady = caps.every((n) => Number.isFinite(n) && n > 0) &&
     [...providers].every((id) => Number.isFinite(config.providerCapsUsd[id]) && config.providerCapsUsd[id] > 0);
   const taskRows = entries(join(root, 'task'));

@@ -13,8 +13,7 @@
     "sealedSubdir": "task",
     "inputRoot": "task",
     "controls": [],
-    "diagnosis": null,
-    "note": "Public template only. Task, changes, checks, reference apps and fault controls stay outside Git until approved for publication. FACTORY.md gives the shape of controls and of each fault's control; the freeze refuses while they are missing."
+    "note": "Public template only, for the build plan: release, change1, change2. Task, changes, checks, reference apps and fault controls stay outside Git until approved for publication. FACTORY.md gives the shape of the controls; the freeze refuses while they are missing. Diagnosis and repair are a separate plan: stage3.repair.json."
   },
   "arms": {
     "v2": {
@@ -119,9 +118,7 @@
   "links": [
     "release",
     "change1",
-    "change2",
-    "diagnose",
-    "repair"
+    "change2"
   ],
   "providerCapsUsd": {
     "anthropic": null,
@@ -129,17 +126,13 @@
     "openai": null
   },
   "assignmentCapsUsd": {
-    "release": 2,
-    "change1": 0.9,
-    "change2": 0.9,
-    "diagnose": null,
-    "repair": null
+    "release": null,
+    "change1": null,
+    "change2": null
   },
   "limits": {
     "buildMinutes": 20,
     "changeMinutes": 12,
-    "diagnoseMinutes": 10,
-    "repairMinutes": 12,
     "maxLoadPerCoreAtLaunch": 1,
     "maxLoadPerCoreAtMeasure": 0.5
   },

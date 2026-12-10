@@ -15,6 +15,11 @@ to a scored task.
    checks. The check author hands over those apps as the
    [controls](#controls-the-freeze-runs) the freeze runs. No scored run starts
    with these checks unvalidated.
+   For the repair plan the check author also builds one finished app on each
+   pinned starter, changing nothing under `packages/` or `tool/` and leaving the
+   supplied service untouched, and plants the same app-level fault in both. Each
+   fault patch removes the app's own tests of the faulted behavior, and the
+   faulted app must still pass its own test suite.
 2. Give the participant materials to separate reviewers. Ask one to make the
    case that the setup unfairly favors vanilla and the other to look for the
    opposite. Neither edits the tests. Save the two reports and any unresolved
@@ -60,6 +65,21 @@ its root, served as it is:
 } } }
 ```
 
+That `diagnosis` shape belongs to a practice config that chains diagnosis after
+an agent's own changes. A scored repair plan (`links` of `diagnose`, `repair`)
+declares its inherited apps instead:
+
+```json
+"diagnosis": { "faultsByArm": { "v2": {
+  "inheritedPath": "task/repair/inherited/v2", "patchPath": "task/repair/fault-v2.patch",
+  "symptomPath": "task/repair/SYMPTOM.md", "checkPath": "task/checks/<app>/check.mjs",
+  "assertionId": "...", "reproPath": "task/repair/REPRO.reference.json"
+} } }
+```
+
+`inheritedPath` is a plain source tree. Each top-level entry in it replaces the
+pinned starter's, so it normally holds `example/` alone.
+
 `stage` is `release`, `change1` or `change2`. `query` is optional, for a
 reference app that serves every step from one directory. The freeze refuses
 unless all of these hold:
@@ -73,6 +93,9 @@ unless all of these hold:
   only some other one.
 - For each arm's fault, the reference reproduction passes on the clean app and
   fails on the faulted app for the declared assertion.
+- In a repair plan, each inherited app builds under the harness clean and
+  faulted. Clean, it passes its boundary check and every check. Faulted, it
+  fails the check the fault was planted for.
 
 A check that crashes, or returns an incomplete verdict, on a control is reported
 as a fault of the check. The results are recorded in `SEALED.json`. To run the

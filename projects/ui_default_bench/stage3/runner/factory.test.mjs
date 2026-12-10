@@ -23,7 +23,7 @@ function fixture(t) {
       'sol-api': { provider: 'openai', cli: 'openai-api', model: 'sol', effort: 'medium', pricing: { inputPerM: 5, outputPerM: 20 } },
     },
     arms: { v2: {}, r2: {} },
-    links: ['release', 'change1', 'change2', 'diagnose', 'repair'],
+    links: ['diagnose', 'repair'],
     chainsPerArmPerAgent: 1,
     limits: { maxLoadPerCoreAtLaunch: 1 },
     assignmentCapsUsd: { release: 2, change1: 0.9, change2: 0.9, diagnose: 1, repair: 1 },

@@ -626,7 +626,10 @@ async function runLinkUnlocked(config, { agentId, armId, rep, link }) {
   fs.rmSync(repoDir, { recursive: true, force: true });
   fs.mkdirSync(runDir, { recursive: true });
 
-  if (linkIndex === 0) {
+  if (linkIndex === 0 && link === 'diagnose') {
+    installInheritedApp(config, armId, repoDir);
+    plantFault(config, armId, repoDir);
+  } else if (linkIndex === 0) {
     installStarter(config, armId, repoDir);
   } else {
     const prevLink = config.links[linkIndex - 1];
@@ -638,12 +641,7 @@ async function runLinkUnlocked(config, { agentId, armId, rep, link }) {
     const prevRepo = path.join(runDir, `repo-${prevLink}`);
     cloneSnapshot(prevRepo, repoDir, link === 'repair' ? prevRec.base : prevRec.submitted);
     if (link === 'diagnose') {
-      const fault = faultFor(config, armId);
-      const patch = taskFile(config, fault.patchPath);
-      must('git', ['apply', '--check', patch], { cwd: repoDir });
-      must('git', ['apply', patch], { cwd: repoDir });
-      const symptom = fs.readFileSync(taskFile(config, fault.symptomPath), 'utf8');
-      fs.writeFileSync(path.join(repoDir, 'SYMPTOM.md'), symptom);
+      plantFault(config, armId, repoDir);
     } else if (link === 'repair') {
       const repro = must('git', ['show', `${prevRec.submitted}:REPRO.json`], { cwd: prevRepo });
       if (shaText(repro) !== prevScore.diagnosis?.reproSha256) {
@@ -748,6 +746,47 @@ function shaText(text) {
   return crypto.createHash('sha256').update(text).digest('hex');
 }
 
+/** A repair benchmark starts from a fixed app the agent did not write, not from its own earlier work. */
+function startsFromInheritedApp(config) {
+  return config.links[0] === 'diagnose';
+}
+
+/**
+ * The pinned starter with the approved inherited app laid over it: the clean app of a repair
+ * benchmark. The app may add to the starter but may not change what the starter ships, its
+ * tooling or the supplied service, so both arms inherit the same kind of thing.
+ */
+function installInheritedApp(config, armId, repoDir) {
+  const fault = faultFor(config, armId);
+  if (typeof fault.inheritedPath !== 'string' || !fault.inheritedPath) {
+    throw new Error('A repair benchmark needs an inherited app (inheritedPath) for each arm');
+  }
+  const source = taskFile(config, fault.inheritedPath);
+  if (!fs.statSync(source).isDirectory()) throw new Error('inheritedPath must be a directory');
+  installStarter(config, armId, repoDir);
+  // Each top-level entry the app supplies replaces the starter's, so files the app removed stay removed.
+  for (const entry of fs.readdirSync(source)) {
+    if (entry === '.git') throw new Error('The inherited app must be a plain source tree');
+    fs.rmSync(path.join(repoDir, entry), { recursive: true, force: true });
+    fs.cpSync(path.join(source, entry), path.join(repoDir, entry), { recursive: true });
+  }
+  const touched = must('git', ['status', '--porcelain', '--', 'packages', 'tool'], { cwd: repoDir }).trim();
+  if (touched) throw new Error('The inherited app must not change the starter packages or tooling');
+  const simPath = path.join(repoDir, config.task.simDir, config.task.simFile);
+  if (!fs.existsSync(simPath) || sha256(simPath) !== sha256(taskFile(config, config.task.simPath))) {
+    throw new Error('The inherited app must carry the supplied service unchanged');
+  }
+}
+
+/** Plants the approved fault in `repoDir` and leaves the public symptom beside it. */
+function plantFault(config, armId, repoDir) {
+  const fault = faultFor(config, armId);
+  const patch = taskFile(config, fault.patchPath);
+  must('git', ['apply', '--check', patch], { cwd: repoDir });
+  must('git', ['apply', patch], { cwd: repoDir });
+  fs.writeFileSync(path.join(repoDir, 'SYMPTOM.md'), fs.readFileSync(taskFile(config, fault.symptomPath), 'utf8'));
+}
+
 function faultFor(config, armId) {
   const value = config.task.diagnosis?.faultsByArm?.[armId];
   if (!value || ['patchPath', 'symptomPath', 'checkPath', 'assertionId']
@@ -821,12 +860,14 @@ async function scoreDiagnosis(config, { runId, agentId, armId, rep, link, runDir
   if (!reproText) {
     outcome = 'candidate-failure';
   } else {
-    const cleanRec = readJson(path.join(runDir, 'change2.json'));
-    if (!cleanRec?.submitted) throw new Error('The diagnosis has no pinned clean control');
+    const inherited = startsFromInheritedApp(config);
+    const cleanRec = inherited ? null : readJson(path.join(runDir, 'change2.json'));
+    if (!inherited && !cleanRec?.submitted) throw new Error('The diagnosis has no pinned clean control');
     const temp = fs.mkdtempSync(path.join(runDir, 'diagnosis-control-'));
     try {
       const cleanWorkDir = path.join(temp, 'app');
-      cloneSnapshot(path.join(runDir, 'repo-change2'), cleanWorkDir, cleanRec.submitted);
+      if (inherited) installInheritedApp(config, armId, cleanWorkDir);
+      else cloneSnapshot(path.join(runDir, 'repo-change2'), cleanWorkDir, cleanRec.submitted);
       faulted = await observeSnapshot(config, { fault, armId, runDir, workDir, label: 'faulted', reproText });
       clean = await observeSnapshot(config, { fault, armId, runDir, workDir: cleanWorkDir, label: 'clean', reproText });
       harnessFault = faulted.harnessFault || clean.harnessFault || null;
@@ -1046,8 +1087,51 @@ async function runStarterControl(config, armId, workRoot) {
   };
 }
 
+/**
+ * A repair benchmark's inherited app, taken through the same delivery and checks as a submission.
+ * Clean, it has to build, pass its boundary check, pass every check and pass the reference
+ * reproduction. With the fault planted it has to build, fail the check the fault was planted for
+ * and fail the reference reproduction on that assertion.
+ */
+async function runInheritedControl(config, armId, workRoot) {
+  const fault = faultFor(config, armId);
+  if (typeof fault.reproPath !== 'string' || !fault.reproPath) {
+    throw new Error('An inherited-app fault needs a reference reproduction (reproPath)');
+  }
+  const reproText = readReproFile(taskFile(config, fault.reproPath));
+  const observe = async (label, plant) => {
+    const workDir = path.join(workRoot, `inherited-${armId}-${label}`);
+    installInheritedApp(config, armId, workDir);
+    if (plant) plantFault(config, armId, workDir);
+    const delivery = deliverWork(config, workDir, armId, []);
+    if (!delivery.built) return { built: false };
+    const checked = checkBoundaries(config, armId, workDir);
+    return withServedDir(fs.realpathSync(delivery.root), async (base) => {
+      const url = `${base}${delivery.openPath}`;
+      const verdict = (await runGateCheck(config, {
+        url, stage: 'change2', outFile: path.join(workRoot, `inherited-${armId}-${label}.json`),
+      })).verdict;
+      const repro = await observeDiagnosis(config, { fault, url, reproText, runDir: workRoot, label: `${label} inherited app` });
+      return {
+        built: true,
+        boundaries: { ran: checked.ran, pass: checked.pass, harnessFault: checked.harnessFault ?? null },
+        gate: { pass: verdict.pass, failedGates: verdict.failedGates, harnessFault: verdict.harnessFault },
+        repro,
+      };
+    });
+  };
+  const cleanApp = await observe('clean', false);
+  const faultedApp = await observe('faulted', true);
+  const notBuilt = (label) => ({ harnessFault: `the ${label} inherited app did not build`, pass: null });
+  return {
+    armId, assertionId: fault.assertionId, inherited: true, cleanApp, faultedApp,
+    clean: cleanApp.repro ?? notBuilt('clean'), faulted: faultedApp.repro ?? notBuilt('faulted'),
+  };
+}
+
 /** The fault checker run with a reference reproduction on a clean app and on a faulted one. */
 async function runDiagnosisControl(config, armId, workRoot) {
+  if (startsFromInheritedApp(config)) return runInheritedControl(config, armId, workRoot);
   const fault = faultFor(config, armId);
   const control = fault.control;
   if (!control) return { armId, missing: true };
@@ -1097,6 +1181,22 @@ export function controlProblems(config, { starters = [], gates = [], diagnosis =
     else if (missing.length) problems.push(`Control ${g.id} fails, but not the checks it was planted for: ${missing.join(', ')} passed.`);
   }
   for (const d of diagnosis) {
+    if (d.inherited) {
+      const { cleanApp: c, faultedApp: f } = d;
+      if (c.built) {
+        if (c.boundaries.harnessFault || !c.boundaries.ran) problems.push(`The boundary check cannot run on the clean ${d.armId} inherited app.`);
+        else if (!c.boundaries.pass) problems.push(`The clean ${d.armId} inherited app fails its boundary check.`);
+        if (c.gate.harnessFault) problems.push(`The checks did not run normally on the clean ${d.armId} inherited app (${c.gate.harnessFault}).`);
+        else if (!c.gate.pass) problems.push(`The clean ${d.armId} inherited app fails ${c.gate.failedGates.join(', ')}.`);
+      }
+      if (f.built) {
+        if (f.gate.harnessFault) problems.push(`The checks did not run normally on the faulted ${d.armId} inherited app (${f.gate.harnessFault}).`);
+        else if (f.gate.pass) problems.push(`The faulted ${d.armId} inherited app passes every check.`);
+        else if (!f.gate.failedGates.includes(d.assertionId)) {
+          problems.push(`The faulted ${d.armId} inherited app fails, but not the check it was planted for (${d.assertionId}).`);
+        }
+      }
+    }
     const fault = d.clean?.harnessFault || d.faulted?.harnessFault;
     if (d.missing) problems.push(`The ${d.armId} fault has no clean and faulted control.`);
     else if (fault) problems.push(`The ${d.armId} fault check did not run normally (${fault}).`);
@@ -1403,6 +1503,7 @@ async function cmdFreeze(config, configPath) {
     for (const arm of Object.keys(config.arms)) {
       const fault = faultFor(config, arm);
       for (const key of ['patchPath', 'symptomPath', 'checkPath']) taskFile(config, fault[key]);
+      if (startsFromInheritedApp(config)) for (const key of ['inheritedPath', 'reproPath']) taskFile(config, fault[key]);
     }
   }
   // The checks have to be seen accepting good work and rejecting bad work before anything is sealed.

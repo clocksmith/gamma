@@ -1,9 +1,15 @@
 # Stage 3: Frontier 3-Agent Study with Deterministic Scoring and Seeded-Bug Split
 
 **Status: the practice run is complete; the scored study has not run.** See
-[practice results](PILOT_RESULT.md). The [public scored config](stage3.json) is a
-blocked template, not an approval or a launch command. It contains no hidden
-briefs, checks, or fault materials.
+[practice results](PILOT_RESULT.md). The scored study is two separate plans, each
+with a public config that is a blocked template, not an approval or a launch
+command: [build, change, change](stage3.json) and
+[diagnose, repair](stage3.repair.json). Neither contains hidden briefs, checks,
+inherited apps or fault materials.
+
+The two plans are not chained. A planted fault cannot be matched across apps
+that each agent wrote differently, so diagnosis and repair run on one fixed app
+per starter that the agent did not write.
 
 The first scored task is planned as an unseen workflow editor. Keep its private
 inputs outside Git and use the [factory guide](FACTORY.md) to prepare them. The
@@ -27,6 +33,11 @@ Every chain pairs `v2` and `r2` on the **exact same task, CLI, model, effort lev
 | **Neon** | `gemini` | `agy` `1.1.27` | `gemini-4-neon-medium`, `--effort medium` | **Verified** (`ISO_OK`, exit `0`, `stream-json` usage parsed) |
 | **Sol** | `openai` | OpenAI API via the pinned runner adapter | `gpt-6.2-sol`, medium effort | Scored plan uses the `sol-api` route reported in the pilot, not the Codex CLI. |
 
+The practice run used starter commits `b4ec520b` and `a93843f2`. Both starters'
+histories were rewritten on 2026-12-10. The scored configs pin the rewritten
+commits `39c87ed8` and `6abc7ae5`, which hold the same files (tree ids
+`3cf5ea7c` and `b7d5deb9`, compared from clean clones on the build host).
+
 The environment checks above date from the practice run (2026-12-07). The
 sandbox changed on 2026-12-09: builders now run on a separate container network,
 and the Claude CLI sees a private config directory holding only the login. The
@@ -41,7 +52,10 @@ new probe on the run host before any launch.
    - Keep **candidate failures**, **harness faults**, and **infrastructure failures** strictly separate.
    - Unknown/missing spend is **never counted as `$0`**: it stays reserved at its assignment cap, is surfaced explicitly, and **blocks all further launches for that provider** until reconciled.
    - Every route stops at its step cap **during the call**, not only before the next launch. A stopped step is recorded as `budget-stopped` and scored as it stands.
-2. **Diagnosis and repair (deterministic, two-phase).**
+2. **Diagnosis and repair (deterministic, two-phase, its own plan).**
+   - Each arm inherits one fixed app, built on its starter by the check author and passing every check. The same app-level fault is planted in both. The agent gets the faulted app and the symptom, never the clean app or the diff.
+   - The fault patch also removes the app's own tests of the faulted behavior, and the faulted app must still pass its own test suite, so the tests do not point at the fault.
+   - Report diagnosis and repair apart from build and change survival. They are different apps and different agents' code.
    - Freeze equivalent planted faults and their identifying evidence up front.
    - **Phase A (read-only diagnosis):** The agent must produce a failing repro test that **fails** on the faulted snapshot and **passes** on the clean control snapshot. Stop the diagnosis clock at submission.
    - **Phase B (repair):** Time and cost the fix separately; counts only if both the repro test and full regression suite pass.
@@ -62,26 +76,44 @@ new probe on the run host before any launch.
   - **Planned reservations:** `$8` (`release`) + `$4` (`change1`) + `$4` (`change2`) = **`$16` max per chain** → **`$32.00` planned reservations per provider pair** (**`$96.00`** total planned reservations across all three providers, well under the `$50.00/provider` / `$150.00` total hard ceilings).
 - **Reporting:** Never pool results across agents or tasks to hide that one agent or task is driving the difference.
 
-For the new study, the proposed build and two change limits are $2.00, $0.90,
-and $0.90 per run ($22.80 across six runs before diagnosis and repair). The
-diagnosis, repair, and provider-wide scored limits remain unapproved. Do not
-substitute the practice-run caps. Allowing optional libraries is a separate
-study, not a setting change for this one.
+### Proposed limits for the scored study (not approved)
 
-In the practice run, 11 of the 15 steps cost more than the proposed limit for
-their step: all five Opus steps, five of six Neon steps and one of four Sol
-steps ([per-step costs](PILOT_RESULT.md#per-link-receipts)). The practice caps
-were $8, $4 and $4, so nothing was stopped there. With these limits a step that
-reaches its limit is ended and scored as it stands. The practice task is not the
-scored task, and the limits are the owner's to set.
+Each plan runs three pairs per agent: 3 agents, 2 starters, 3 repetitions, so 18
+chains per plan. The public templates carry no caps. These are the proposals:
+
+| Plan | Step ceilings | Ceiling per chain | Ceiling for 18 chains |
+| --- | --- | ---: | ---: |
+| Build, change, change | $6, $3, $3 | $12 | $216 |
+| Diagnose, repair | $2, $3 | $5 | $90 |
+| Both | | $17 | $306 |
+
+Proposed provider caps across both plans are $90 (Anthropic), $50 (Gemini) and
+$50 (OpenAI), $190 in all. **That is less than the $306 the step ceilings add up
+to.** A provider cap can therefore stop a provider's remaining assignments before
+all 18 chains finish. Stopped and unstarted assignments are reported as such and
+are never counted as failures of a starter.
+
+Expected spend, from practice-run chain costs, is about $82 for the build plan.
+No diagnosis or repair step has ever run, so the roughly $41 expected for the
+repair plan is an estimate, not a measurement.
+
+The earlier proposal of $2.00, $0.90 and $0.90 is withdrawn: in the practice run,
+11 of the 15 steps cost more than that ([per-step costs](PILOT_RESULT.md#per-link-receipts)).
+The step ceilings above sit above every practice step. A step that reaches its
+ceiling is ended and scored as it stands. The practice task is not the scored
+task. Do not substitute the practice-run caps. The limits are the owner's to
+set, and nothing here approves spending. Allowing optional libraries is a
+separate study, not a setting change for this one.
 
 ## Before the scored freeze
 
 The freeze refuses until the checks have been seen working. It builds each
 untouched starter and requires it to pass its own boundary check and fail the
-release checks. It requires two reference apps to pass at every step, a planted
-fault to fail at every step, and each diagnosis fault to tell its clean app from
-its faulted one. The [factory guide](FACTORY.md#controls-the-freeze-runs) gives
+release checks. It requires two reference apps to pass at every step and a planted
+fault to fail at every step. For the repair plan it builds each inherited app
+both clean and faulted: clean, it must pass its boundary check, every check and
+the reference reproduction; faulted, it must fail the check the fault was planted
+for and the reference reproduction on that assertion. The [factory guide](FACTORY.md#controls-the-freeze-runs) gives
 the config shape and the command that runs these controls alone, without an
 agent or any spend.
 

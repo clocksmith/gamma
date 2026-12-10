@@ -1,0 +1,161 @@
+{
+  "schema": "gamma.ui-default-bench.stage3/v1",
+  "mode": "scored",
+  "sealFile": "SEALED.json",
+  "task": {
+    "id": "inherited-workflow-editor-repair",
+    "app": "workflow-editor",
+    "role": "inherited-app-repair-holdout",
+    "briefPath": "task/briefs/workflow-editor.md",
+    "simPath": "task/sim/workflow-service.js",
+    "simDir": "example/src/services",
+    "simFile": "workflow-service.js",
+    "sealedSubdir": "task",
+    "inputRoot": "task",
+    "controls": [],
+    "diagnosis": {
+      "faultsByArm": {
+        "v2": {
+          "inheritedPath": null,
+          "patchPath": null,
+          "symptomPath": null,
+          "checkPath": null,
+          "assertionId": null,
+          "reproPath": null
+        },
+        "r2": {
+          "inheritedPath": null,
+          "patchPath": null,
+          "symptomPath": null,
+          "checkPath": null,
+          "assertionId": null,
+          "reproPath": null
+        }
+      }
+    },
+    "note": "Public template only, for the repair plan: diagnose, repair. Each arm inherits one fixed app built on its starter, with the same fault planted in both. The apps, the fault patches, the symptom and the reference reproduction stay outside Git. FACTORY.md gives the shape; the freeze refuses while they are missing."
+  },
+  "arms": {
+    "v2": {
+      "line": "vanilla, plain JavaScript, no build",
+      "delivery": "static",
+      "localPath": "~/deco/vanilla-web-starter",
+      "commit": "39c87ed8ba2663bb12f89bfab769cf9dfb47ba5e"
+    },
+    "r2": {
+      "line": "react with React Compiler",
+      "delivery": "npm",
+      "localPath": "~/deco/react_starter",
+      "commit": "6abc7ae5cbb517e04da9ef693d4f37737ed4e56c"
+    }
+  },
+  "deliveries": {
+    "npm": {
+      "steps": [
+        [
+          "npm",
+          "install",
+          "--no-audit",
+          "--no-fund"
+        ],
+        [
+          "npm",
+          "run",
+          "build"
+        ],
+        [
+          "npm",
+          "run",
+          "build",
+          "--workspace",
+          "example"
+        ]
+      ],
+      "serveRoot": "example/dist/web",
+      "openPath": "/",
+      "brief": [
+        "- From a fresh clone, `npm install && npm run build && npm run build --workspace example`",
+        "  must succeed and leave the built app in `example/dist/web`, with",
+        "  `index.html` at its root, servable as static files from any path."
+      ]
+    },
+    "static": {
+      "steps": [],
+      "serveRoot": ".",
+      "openPath": "/example/",
+      "production": "harness-bundle",
+      "brief": [
+        "- This starter has no build step and no `package.json`; do not add either.",
+        "  From a fresh clone, with no command run, the repository root is served as",
+        "  static files and the app is opened at `example/index.html`. It must work",
+        "  when the repository is served from any path."
+      ]
+    }
+  },
+  "agents": {
+    "opus": {
+      "provider": "anthropic",
+      "cli": "claude",
+      "model": "claude-opus-5-5",
+      "effort": "medium",
+      "pricing": {
+        "inputPerM": 15.0,
+        "cacheReadPerM": 1.5,
+        "cacheWritePerM": 18.75,
+        "outputPerM": 75.0
+      },
+      "cliVersion": "2.1.332"
+    },
+    "neon": {
+      "provider": "gemini",
+      "cli": "agy",
+      "model": "gemini-4-neon-medium",
+      "effort": "medium",
+      "pricing": {
+        "inputPerM": 2.5,
+        "cacheReadPerM": 0.25,
+        "cacheWritePerM": 0.0,
+        "outputPerM": 15.0
+      },
+      "cliVersion": "1.1.27"
+    },
+    "sol-api": {
+      "provider": "openai",
+      "cli": "openai-api",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "pricing": {
+        "inputPerM": 5.0,
+        "cacheReadPerM": 0.5,
+        "cacheWritePerM": 0.0,
+        "outputPerM": 20.0
+      },
+      "adapterPath": "runner/openai_api_agent.mjs",
+      "adapterSha256": null
+    }
+  },
+  "chainsPerArmPerAgent": 3,
+  "links": [
+    "diagnose",
+    "repair"
+  ],
+  "providerCapsUsd": {
+    "anthropic": null,
+    "gemini": null,
+    "openai": null
+  },
+  "assignmentCapsUsd": {
+    "diagnose": null,
+    "repair": null
+  },
+  "limits": {
+    "diagnoseMinutes": 10,
+    "repairMinutes": 12,
+    "maxLoadPerCoreAtLaunch": 1,
+    "maxLoadPerCoreAtMeasure": 0.5
+  },
+  "timingContract": {
+    "requiredKeystrokes": 60,
+    "rerunsPerBuild": 5
+  }
+}
