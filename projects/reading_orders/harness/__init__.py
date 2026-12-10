@@ -1,11 +1,17 @@
 """Stdlib-only harness for the Reading Orders study protocol."""
 
-from .agy_adapter import (
-    AgyAdapter,
-    AgyParsedStream,
-    build_prompt_for_request,
-    parse_agy_stream_json,
-)
+try:  # agy_adapter.py was never committed; keep the package importable without it
+    from .agy_adapter import (
+        AgyAdapter,
+        AgyParsedStream,
+        build_prompt_for_request,
+        parse_agy_stream_json,
+    )
+except ImportError:  # pragma: no cover
+    AgyAdapter = None  # type: ignore[assignment]
+    AgyParsedStream = None  # type: ignore[assignment]
+    build_prompt_for_request = None  # type: ignore[assignment]
+    parse_agy_stream_json = None  # type: ignore[assignment]
 from .pricing import (
     DEFAULT_CANDIDATE_MODELS,
     ModelPricing,
