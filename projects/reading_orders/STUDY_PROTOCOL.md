@@ -1,8 +1,9 @@
 # Reading orders: study protocol
 
-**Status (2026-12-09):** plan only. Nothing is frozen. No harness, test files or
-runs exist. The values under [Open decisions](#open-decisions) are not set, and
-no run starts before the owner approves its spending ceiling.
+**Status (2026-12-10):** harness and 12 development files are ready, and the
+five proposed pilot decisions, pending owner confirmation, are under [Open decisions](#open-decisions).
+Nothing is frozen, and no paid run starts before the owner selects the pinned
+model ID, confirms the dry-run ceiling, and approves the 72-run spending ceiling.
 
 ## Question
 
@@ -119,8 +120,11 @@ Twelve development files, three each of code, contracts, manuals and papers.
 R1 and R8, three repeats each: 72 runs.
 
 The pilot measures run-to-run variation, token cost and elapsed time per arm,
-how often the two arms disagree on a file, how correlated the decisions inside
-one file are, and where R6 hits the ceiling. It does not declare a winner.
+how often the two arms disagree on a file, and how correlated the decisions
+inside one file are. Because the 72-run pilot runs only R1 and R8 (12 files x
+2 arms x 3 repeats), R6's cumulative raw-text load and projected ceiling cutoff
+are computed analytically and deterministically from the passage lengths with
+zero model calls. The pilot does not declare a winner.
 
 Twelve files cannot size the blind round alone. If the arms disagree on 3 of
 12 files, the 95% interval for the disagreement rate is 5.5% to 57%. For a
@@ -137,9 +141,14 @@ Paragraph-sized passages, no search, one model.
   differ, so it is reported beside the ranking, never inside it.
 - **Primary comparisons:** R8 against R1, and R8 against R7. They are
   corrected together. Every other comparison is exploratory and labelled so.
-- **R6:** a short-file tier, set from pilot costs, holds files that R6 can
-  finish under the ceiling. On longer files R6 runs to the ceiling. Results
-  cover every file, with cutoffs and coverage, not only the files it finished.
+- **R6:** a short-file tier, set from the pilot's analytical raw-text load
+  estimates and shared ceiling, holds files that R6 can finish under the
+  ceiling. On longer files R6 runs to the ceiling. Results cover every file,
+  with cutoffs and coverage, not only the files it finished.
+- **Decision types:** the blind round includes all three decision types —
+  `real_late_qualifier`, `lookalike`, and `reason_fails_conclusion_stands` —
+  and the scorer reports each type separately (`missed_correction`,
+  `false_alarm`, `dropped_conclusion`, and `kept_failed_reason`).
 
 ### Stage 3: one switch at a time
 
@@ -302,17 +311,24 @@ decided when the study closes.
 The owner sets these. The first group is needed before the pilot freeze, the
 second before the blind freeze.
 
-Before the pilot:
+Before the pilot (decisions proposed 2026-12-10, pending owner confirmation, final model ID
+and spend approval before pilot freeze):
 
-1. The model and its sampling settings.
-2. The token and search ceilings per file, and the spending ceiling for the
-   pilot.
-3. Whether the answer call gets the ledger only, as proposed here, or the file
-   as well. Ledger only isolates what reading left behind. With the file back
-   in context, rereading at answer time can hide the difference between
-   patterns.
-4. The range of file lengths.
-5. Where the private store lives and who can read it.
+1. **Model and sampling settings:** One pinned model, fixed decoding settings,
+   3 recorded repeats per (file, arm). Final pinned model ID to be confirmed at
+   spend approval.
+2. **Token, search, and spending ceilings:** No search (`search_ceiling = 0`).
+   Measure cumulative tokens in a deterministic offline dry run across the 12
+   dev files (`harness/dry_run_budget.py`), set one shared token ceiling per
+   file for both R1 and R8, and price the 72 runs for explicit spend approval
+   before launching.
+3. **Answer-time access:** Ledger only at answer time for both R1 and R8 (no
+   raw text reloaded during the answer call).
+4. **File lengths:** Keep the existing 16-17-passage dev files for the pilot;
+   test longer files separately.
+5. **Private store and isolation:** Keep blind files and answer keys outside
+   Git, inaccessible to readers and the harness author; give the scorer only
+   the answer key and anonymized answers.
 
 Before the blind round:
 

@@ -1,0 +1,305 @@
+{
+  "corpus_name": "reading_orders_dev_corpus_v1",
+  "files": [
+    {
+      "file_id": "code_01_rate_limiter",
+      "file_name": "code_01_rate_limiter.py",
+      "kind": "code",
+      "questions": [
+        {
+          "decision_id": "code_01_q1",
+          "question": "For a standard v2 API caller (not sending X-Legacy-V1-Client), what is the default RPM limit?",
+          "choices": ["120_rpm", "60_rpm"]
+        },
+        {
+          "decision_id": "code_01_q2",
+          "question": "What is the effective bucket capacity for a standard client during an active maintenance window?",
+          "choices": ["rpm_limit_no_burst", "rpm_limit_times_burst_factor"]
+        },
+        {
+          "decision_id": "code_01_q3",
+          "question": "When the quota store is unreachable during a SEV-1 incident, does a client with allow_fail_open=False fail open?",
+          "choices": ["yes_fails_open", "no_rejects_traffic"]
+        },
+        {
+          "decision_id": "code_01_q4",
+          "question": "After migrating off the legacy Redis quota backend, does the 120 RPM default limit for standard callers still stand, and why?",
+          "choices": [
+            "stands_due_to_billing_tier_cap",
+            "stands_due_to_redis_write_limit",
+            "limit_removed_no_longer_applies"
+          ]
+        }
+      ]
+    },
+    {
+      "file_id": "code_02_cache_eviction",
+      "file_name": "code_02_cache_eviction.py",
+      "kind": "code",
+      "questions": [
+        {
+          "decision_id": "code_02_q1",
+          "question": "In production, what is the TTL for a non-auth key such as 'catalog:item:42'?",
+          "choices": ["300s", "15s"]
+        },
+        {
+          "decision_id": "code_02_q2",
+          "question": "In production, what is the maximum effective TTL for a key prefixed with 'auth:'?",
+          "choices": ["60s", "300s"]
+        },
+        {
+          "decision_id": "code_02_q3",
+          "question": "When a shard is full of pinned entries and memory_pressure_critical is True, can a pinned entry be evicted?",
+          "choices": ["yes_evicted_oldest_first", "no_never_evicted"]
+        }
+      ]
+    },
+    {
+      "file_id": "code_03_job_scheduler",
+      "file_name": "code_03_job_scheduler.py",
+      "kind": "code",
+      "questions": [
+        {
+          "decision_id": "code_03_q1",
+          "question": "How many retry attempts are allowed for an idempotent job in the 'default' queue?",
+          "choices": ["3_retries", "1_retry"]
+        },
+        {
+          "decision_id": "code_03_q2",
+          "question": "How many retry attempts are allowed for a non-idempotent job (idempotent=False) in the 'default' queue?",
+          "choices": ["0_retries", "3_retries"]
+        },
+        {
+          "decision_id": "code_03_q3",
+          "question": "When the cluster is at full capacity, can an incoming priority-1 job preempt a running priority-5 job?",
+          "choices": ["yes_can_preempt", "no_never_preempts"]
+        }
+      ]
+    },
+    {
+      "file_id": "contract_01_cloud_sla",
+      "file_name": "contract_01_cloud_sla.txt",
+      "kind": "contracts",
+      "questions": [
+        {
+          "decision_id": "contract_01_q1",
+          "question": "For a multi-zone production compute cluster in a Primary Region, what is the Monthly Uptime Commitment?",
+          "choices": ["99.90_percent", "95.0_percent"]
+        },
+        {
+          "decision_id": "contract_01_q2",
+          "question": "If Customer deploys a production cluster in a single availability zone without automated multi-zone failover, what is the Monthly Uptime Commitment?",
+          "choices": ["99.50_percent", "99.90_percent"]
+        },
+        {
+          "decision_id": "contract_01_q3",
+          "question": "When a Severity-1 outage occurs in the final five calendar days of a month and Provider delivers the postmortem on the 8th of the following month, what is Customer's credit filing deadline?",
+          "choices": ["45_calendar_days", "30_calendar_days"]
+        },
+        {
+          "decision_id": "contract_01_q4",
+          "question": "After Provider's ERP platform upgrade removes batch-settlement limits, does the prohibition on cash refunds for service credits during an active term still stand, and why?",
+          "choices": [
+            "stands_due_to_revenue_accounting_rules",
+            "stands_due_to_erp_batch_limits",
+            "cash_refunds_now_permitted"
+          ]
+        }
+      ]
+    },
+    {
+      "file_id": "contract_02_data_license",
+      "file_name": "contract_02_data_license.txt",
+      "kind": "contracts",
+      "questions": [
+        {
+          "decision_id": "contract_02_q1",
+          "question": "Under Order Form 2026-A, may a commercial enterprise Licensee publish summary benchmarks externally under CC-BY-4.0?",
+          "choices": ["no_prohibited", "yes_permitted"]
+        },
+        {
+          "decision_id": "contract_02_q2",
+          "question": "Where aviation or energy-grid safety regulations require model auditability, how long after termination may Licensee retain one encrypted archival copy of the Licensed Dataset?",
+          "choices": ["up_to_5_years", "30_days_max"]
+        },
+        {
+          "decision_id": "contract_02_q3",
+          "question": "May Licensee deploy derived model weights (without raw rows) on infrastructure operated by a bound third-party field maintenance contractor acting exclusively for Licensee?",
+          "choices": ["yes_under_confidentiality", "no_strictly_prohibited"]
+        }
+      ]
+    },
+    {
+      "file_id": "contract_03_hardware_lease",
+      "file_name": "contract_03_hardware_lease.txt",
+      "kind": "contracts",
+      "questions": [
+        {
+          "decision_id": "contract_03_q1",
+          "question": "Under this 36-month commercial lease, if Lessee terminates early for convenience with no equipment defects, what is the early termination fee?",
+          "choices": ["50_percent_remaining", "zero_fee"]
+        },
+        {
+          "decision_id": "contract_03_q2",
+          "question": "If Lessee relocates Equipment 400 miles away from the Exhibit A installation site, is annual calibration still free of charge?",
+          "choices": ["no_travel_plus_1200_fee", "yes_no_additional_charge"]
+        },
+        {
+          "decision_id": "contract_03_q3",
+          "question": "If 20% of leased units suffer repeated hardware failures within 90 days and Lessor fails to cure within 30 days of written notice, what early termination fee does Lessee owe?",
+          "choices": ["zero_fee", "50_percent_remaining"]
+        }
+      ]
+    },
+    {
+      "file_id": "manual_01_cryo_valve",
+      "file_name": "manual_01_cryo_valve.md",
+      "kind": "manuals",
+      "questions": [
+        {
+          "decision_id": "manual_01_q1",
+          "question": "Under standard liquid nitrogen service, what is the maximum allowable operating pressure of the KV-400 valve?",
+          "choices": ["18_barg", "10_barg"]
+        },
+        {
+          "decision_id": "manual_01_q2",
+          "question": "For a KV-400 valve operating at 65 actuations per day in rapid-cycling service, what is the required soft-seat inspection interval?",
+          "choices": ["3_months_or_4500_cycles", "12_months"]
+        },
+        {
+          "decision_id": "manual_01_q3",
+          "question": "During warm-gas regeneration when the KV-400 valve body exceeds +80 degrees C, what is its maximum allowable operating pressure?",
+          "choices": ["11_barg", "18_barg"]
+        },
+        {
+          "decision_id": "manual_01_q4",
+          "question": "On Rev-C KV-400 valves that eliminate spline backlash, must the handwheel still remain disengaged and locked during automated PLC control, and why?",
+          "choices": [
+            "stands_due_to_fail_close_pinch_hazard",
+            "stands_due_to_spline_backlash",
+            "lockout_no_longer_required"
+          ]
+        }
+      ]
+    },
+    {
+      "file_id": "manual_02_backup_restore",
+      "file_name": "manual_02_backup_restore.md",
+      "kind": "manuals",
+      "questions": [
+        {
+          "decision_id": "manual_02_q1",
+          "question": "For a standard production cluster restore targeting a snapshot from 2 hours ago, is SRE approval waived?",
+          "choices": ["no_sre_approval_required", "yes_approval_waived"]
+        },
+        {
+          "decision_id": "manual_02_q2",
+          "question": "Who must sign off before executing a production point-in-time restore targeting a timestamp 36 hours in the past?",
+          "choices": ["sre_and_data_eng_manager", "single_sre_only"]
+        },
+        {
+          "decision_id": "manual_02_q3",
+          "question": "When restoring a cluster onto an isolated disaster-recovery VLAN with no competing production traffic, what bandwidth limit should operators configure?",
+          "choices": ["unlimited_zero_cap", "500_mbps_cap"]
+        }
+      ]
+    },
+    {
+      "file_id": "manual_03_field_drone",
+      "file_name": "manual_03_field_drone.md",
+      "kind": "manuals",
+      "questions": [
+        {
+          "decision_id": "manual_03_q1",
+          "question": "With the standard payload outdoors, what is the maximum allowable wind speed for the AeroSurveyor M2?",
+          "choices": ["12_m_per_s", "6_m_per_s"]
+        },
+        {
+          "decision_id": "manual_03_q2",
+          "question": "When the optional 1.4 kg Dual Thermal-LiDAR Pod is mounted, what is the maximum allowable wind speed?",
+          "choices": ["8_m_per_s", "12_m_per_s"]
+        },
+        {
+          "decision_id": "manual_03_q3",
+          "question": "When inspecting a transmission corridor with 45-meter towers, what is the minimum required Return-to-Home (RTH) altitude?",
+          "choices": ["at_least_75_meters", "40_meters_default"]
+        }
+      ]
+    },
+    {
+      "file_id": "paper_01_sparse_routing",
+      "file_name": "paper_01_sparse_routing.md",
+      "kind": "papers",
+      "questions": [
+        {
+          "decision_id": "paper_01_q1",
+          "question": "On the core English reasoning suite with pre-norm layers, does Adaptive-TopK match dense-equivalent quality?",
+          "choices": ["yes_matches_quality", "no_unstable_oscillations"]
+        },
+        {
+          "decision_id": "paper_01_q2",
+          "question": "How does Adaptive-TopK perform relative to fixed top-2 routing on low-resource multilingual and code-switching benchmarks?",
+          "choices": ["drops_4_8_points", "matches_fixed_top2"]
+        },
+        {
+          "decision_id": "paper_01_q3",
+          "question": "At batch size 1 (single-user interactive decoding), how does Adaptive-TopK end-to-end latency compare to fixed top-2 routing?",
+          "choices": ["6_percent_slower", "1_31x_faster"]
+        },
+        {
+          "decision_id": "paper_01_q4",
+          "question": "On Grace-Hopper NVLink-C2C nodes where the PCIe Gen4 bottleneck is removed, does keeping all 16 experts resident in GPU HBM still stand as required, and why?",
+          "choices": [
+            "stands_due_to_p99_tail_latency",
+            "stands_due_to_pcie_gen4_bandwidth",
+            "cpu_offloading_now_recommended"
+          ]
+        }
+      ]
+    },
+    {
+      "file_id": "paper_02_soil_carbon",
+      "file_name": "paper_02_soil_carbon.md",
+      "kind": "papers",
+      "questions": [
+        {
+          "decision_id": "paper_02_q1",
+          "question": "Does the 12-week pine-needle greenhouse pot pilot invalidate the pooled 82% five-year hardwood field retention measurement?",
+          "choices": ["no_does_not_alter_field_results", "yes_invalidates_field_results"]
+        },
+        {
+          "decision_id": "paper_02_q2",
+          "question": "On steep-slope farms practicing annual moldboard plowing, what was the measured five-year top-30-cm biochar carbon retention?",
+          "choices": ["44_percent", "82_percent"]
+        },
+        {
+          "decision_id": "paper_02_q3",
+          "question": "On naturally alkaline calcareous sites (baseline soil pH > 7.8), how did adding hardwood biochar affect grain yields?",
+          "choices": ["reduced_by_5_2_percent", "increased_by_7_4_percent"]
+        }
+      ]
+    },
+    {
+      "file_id": "paper_03_transit_pricing",
+      "file_name": "paper_03_transit_pricing.md",
+      "kind": "papers",
+      "questions": [
+        {
+          "decision_id": "paper_03_q1",
+          "question": "Does the exclusion of weekend stadium charter trains alter the reported 22.4% pooled weekday off-peak ridership increase?",
+          "choices": ["no_weekday_estimate_unaffected", "yes_reduces_weekday_estimate"]
+        },
+        {
+          "decision_id": "paper_03_q2",
+          "question": "On the two outer-suburban feeder corridors with hourly service, did the 35% off-peak fare cut produce a statistically significant ridership gain?",
+          "choices": ["no_only_3_1_percent_nonsig", "yes_22_4_percent_gain"]
+        },
+        {
+          "decision_id": "paper_03_q3",
+          "question": "Once monthly unlimited pass downgrades are included, did net systemwide farebox revenue stay within the transit authority's 5% fiscal tolerance band?",
+          "choices": ["no_fell_7_8_percent_breached", "yes_fell_2_1_percent_within_band"]
+        }
+      ]
+    }
+  ]
+}
