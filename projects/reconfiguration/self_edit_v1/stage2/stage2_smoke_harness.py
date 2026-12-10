@@ -185,7 +185,9 @@ def verify_checkpoint_identity(
         shard_headers[shard_name] = read_safetensors_header(sp)
 
     # Locate all 48 Gated DeltaNet dt_bias tensors across both VLM and text-only HF prefixes.
-    dt_pat = re.compile(r"^model\.(?:language_model\.)?layers\.(\d+)\.linear_attn\.dt_bias$")
+    dt_pat = re.compile(
+        r"^model\.(?:language_model\.)?layers\.(\d+)\.linear_attn\.dt_bias$"
+    )
     locations: list[DtBiasLocation] = []
     f32_tensor_count = 0
 
@@ -224,10 +226,15 @@ def verify_checkpoint_identity(
 
     locations.sort(key=lambda x: x.layer_idx)
     found_layers = [loc.layer_idx for loc in locations]
-    expected_layers = [layer for layer in range(EXPECTED_NUM_LAYERS) if (layer % 4) != 3]
+    expected_layers = [
+        layer for layer in range(EXPECTED_NUM_LAYERS) if (layer % 4) != 3
+    ]
 
     if not allow_nonstandard_shard_count:
-        if len(locations) != EXPECTED_LINEAR_ATTN_LAYERS or found_layers != expected_layers:
+        if (
+            len(locations) != EXPECTED_LINEAR_ATTN_LAYERS
+            or found_layers != expected_layers
+        ):
             raise GateFailure(
                 f"Expected 48 Gated DeltaNet dt_bias layers at l%4!=3, found {len(locations)}: {found_layers}"
             )
@@ -289,7 +296,11 @@ def patch_shard_single_pass(
 
     prev_end = 0
     for loc in ordered_locs:
-        if loc.data_start < prev_end or loc.data_end > file_size or loc.data_end <= loc.data_start:
+        if (
+            loc.data_start < prev_end
+            or loc.data_end > file_size
+            or loc.data_end <= loc.data_start
+        ):
             raise GateFailure(
                 f"Invalid or overlapping tensor byte range on {loc.tensor_name}: "
                 f"[{loc.data_start}, {loc.data_end}) in file_size={file_size}"
@@ -307,13 +318,17 @@ def patch_shard_single_pass(
         for loc in ordered_locs:
             gap = loc.data_start - cursor
             if gap > 0:
-                _stream_copy_exact(src_f, dst_f, gap, src_hasher, dst_hasher, chunk_size)
+                _stream_copy_exact(
+                    src_f, dst_f, gap, src_hasher, dst_hasher, chunk_size
+                )
                 cursor += gap
 
             span = loc.data_end - loc.data_start
             raw = src_f.read(span)
             if len(raw) != span:
-                raise GateFailure(f"Truncated read on {loc.tensor_name} in {src_shard.name}")
+                raise GateFailure(
+                    f"Truncated read on {loc.tensor_name} in {src_shard.name}"
+                )
             src_hasher.update(raw)
 
             before = np.frombuffer(raw, dtype="<f4").copy().reshape(loc.shape)
@@ -341,7 +356,9 @@ def patch_shard_single_pass(
             f"(expected {expected_base_sha256}, observed {src_hasher.hexdigest()})"
         )
     if dst_shard.stat().st_size != file_size:
-        raise GateFailure(f"Shard length changed after single-pass patch: {src_shard.name}")
+        raise GateFailure(
+            f"Shard length changed after single-pass patch: {src_shard.name}"
+        )
 
     return dst_hasher.hexdigest(), delta_tensors, l2_sq_sum, max_abs_delta
 
@@ -425,7 +442,9 @@ def build_dt_bias_patch_and_overlay(
         "patch_safetensors_sha256": patch_sha,
         "l2_norm": math.sqrt(l2_sq_sum),
         "max_abs_delta": max_abs_delta,
-        "base_shard_sha256": {k: base_shard_hashes[k] for k in sorted(touched_by_shard)},
+        "base_shard_sha256": {
+            k: base_shard_hashes[k] for k in sorted(touched_by_shard)
+        },
         "patched_shard_sha256": patched_shard_hashes,
         "overlay_model_dir": str(overlay_model_dir.resolve()),
     }
@@ -487,7 +506,9 @@ class PyTorchWorkerProcess:
             raise GateFailure(f"PyTorch worker failed to start: {err}")
         self.banner = json.loads(banner_line)
         if not self.banner.get("ready"):
-            raise GateFailure(f"PyTorch worker returned non-ready banner: {self.banner}")
+            raise GateFailure(
+                f"PyTorch worker returned non-ready banner: {self.banner}"
+            )
         self._req_id = 0
 
     def request(self, cmd: str, params: dict[str, Any] | None = None) -> Any:
@@ -517,10 +538,18 @@ class PyTorchWorkerProcess:
 def run_pytorch_worker(model_dir: Path) -> int:
     """Isolated PyTorch reference worker process for Gate 3, Gate 4, and Gate 5."""
     import torch
-    from transformers import AutoConfig, AutoModelForCausalLM, AutoModelForImageTextToText
+    from transformers import (
+        AutoConfig,
+        AutoModelForCausalLM,
+        AutoModelForImageTextToText,
+    )
 
     cfg = AutoConfig.from_pretrained(model_dir, trust_remote_code=True)
-    loader = AutoModelForImageTextToText if hasattr(cfg, "vision_config") else AutoModelForCausalLM
+    loader = (
+        AutoModelForImageTextToText
+        if hasattr(cfg, "vision_config")
+        else AutoModelForCausalLM
+    )
     model = loader.from_pretrained(
         model_dir,
         torch_dtype="auto",
@@ -571,27 +600,39 @@ def run_pytorch_worker(model_dir: Path) -> int:
         params = req.get("params", {})
         try:
             if cmd == "shutdown":
-                sys.stdout.write(json.dumps({"id": req_id, "ok": True, "data": {}}) + "\n")
+                sys.stdout.write(
+                    json.dumps({"id": req_id, "ok": True, "data": {}}) + "\n"
+                )
                 sys.stdout.flush()
                 break
             if cmd == "score_tokens":
                 toks = [int(t) for t in params["tokenIds"]]
                 with torch.no_grad():
                     inp = torch.tensor([toks], dtype=torch.long, device=model.device)
-                    logits = model(input_ids=inp, use_cache=False).logits[0, :-1, :].to(
-                        torch.float32
+                    logits = (
+                        model(input_ids=inp, use_cache=False)
+                        .logits[0, :-1, :]
+                        .to(torch.float32)
                     )
                     log_probs = torch.log_softmax(logits, dim=-1)
-                    target_ids = torch.tensor(toks[1:], dtype=torch.long, device=logits.device)
-                    target_lp = log_probs.gather(-1, target_ids.unsqueeze(-1)).squeeze(-1)
+                    target_ids = torch.tensor(
+                        toks[1:], dtype=torch.long, device=logits.device
+                    )
+                    target_lp = log_probs.gather(-1, target_ids.unsqueeze(-1)).squeeze(
+                        -1
+                    )
                     data: dict[str, Any] = {
                         "vocabSize": int(logits.shape[-1]),
                         "targetLogprobs": target_lp.cpu().tolist(),
                     }
                     out_path = params.get("outLogitsPath")
                     if out_path:
-                        np.ascontiguousarray(logits.cpu().numpy(), dtype="<f4").tofile(out_path)
-                sys.stdout.write(json.dumps({"id": req_id, "ok": True, "data": data}) + "\n")
+                        np.ascontiguousarray(logits.cpu().numpy(), dtype="<f4").tofile(
+                            out_path
+                        )
+                sys.stdout.write(
+                    json.dumps({"id": req_id, "ok": True, "data": data}) + "\n"
+                )
                 sys.stdout.flush()
             elif cmd == "generate":
                 prompt_ids = [int(t) for t in params["promptTokenIds"]]
@@ -604,7 +645,9 @@ def run_pytorch_worker(model_dir: Path) -> int:
                 if torch.cuda.is_available():
                     torch.cuda.manual_seed_all(seed)
                 with torch.no_grad():
-                    inp = torch.tensor([prompt_ids], dtype=torch.long, device=model.device)
+                    inp = torch.tensor(
+                        [prompt_ids], dtype=torch.long, device=model.device
+                    )
                     gen_kwargs: dict[str, Any] = {
                         "max_new_tokens": max_new,
                         "do_sample": temp > 0.0,
@@ -614,7 +657,9 @@ def run_pytorch_worker(model_dir: Path) -> int:
                         gen_kwargs["temperature"] = temp
                         gen_kwargs["top_p"] = top_p
                     if eos_ids:
-                        gen_kwargs["eos_token_id"] = eos_ids if len(eos_ids) > 1 else eos_ids[0]
+                        gen_kwargs["eos_token_id"] = (
+                            eos_ids if len(eos_ids) > 1 else eos_ids[0]
+                        )
                     out = model.generate(input_ids=inp, **gen_kwargs)
                 new_ids = out[0, len(prompt_ids) :].cpu().tolist()
                 hit_eos = bool(new_ids and new_ids[-1] in set(eos_ids))
@@ -633,7 +678,9 @@ def run_pytorch_worker(model_dir: Path) -> int:
                 raise ValueError(f"Unknown worker command: {cmd}")
         except Exception as exc:
             sys.stdout.write(
-                json.dumps({"id": req_id, "ok": False, "error": f"{type(exc).__name__}: {exc}"})
+                json.dumps(
+                    {"id": req_id, "ok": False, "error": f"{type(exc).__name__}: {exc}"}
+                )
                 + "\n"
             )
             sys.stdout.flush()
@@ -673,7 +720,9 @@ class DopplerBridgeProcess:
             raise GateFailure(f"Doppler bridge failed to start: {err}")
         self.banner = json.loads(banner_line)
         if not self.banner.get("ready"):
-            raise GateFailure(f"Doppler bridge returned non-ready banner: {self.banner}")
+            raise GateFailure(
+                f"Doppler bridge returned non-ready banner: {self.banner}"
+            )
         self._req_id = 0
 
     def request(self, cmd: str, params: dict[str, Any] | None = None) -> Any:
@@ -713,7 +762,9 @@ def compute_exact_logit_parity(
         raise GateFailure(
             f"Logit shape mismatch: ref={ref_logits_f32.shape} vs dop={dop_logits_f32.shape}"
         )
-    if not np.all(np.isfinite(ref_logits_f32)) or not np.all(np.isfinite(dop_logits_f32)):
+    if not np.all(np.isfinite(ref_logits_f32)) or not np.all(
+        np.isfinite(dop_logits_f32)
+    ):
         raise GateFailure(f"Non-finite logits detected on {prompt_id}")
 
     ref64 = ref_logits_f32.astype(np.float64)
@@ -747,8 +798,12 @@ def compute_exact_logit_parity(
             "token_kl": float(per_token_kl[idx]),
             "ref_top1": int(ref_top1[idx]),
             "doppler_top1": int(dop_top1[idx]),
-            "ref_top5": [{"token_id": int(t), "logit": float(ref64[idx, t])} for t in r_top5],
-            "doppler_top5": [{"token_id": int(t), "logit": float(dop64[idx, t])} for t in d_top5],
+            "ref_top5": [
+                {"token_id": int(t), "logit": float(ref64[idx, t])} for t in r_top5
+            ],
+            "doppler_top5": [
+                {"token_id": int(t), "logit": float(dop64[idx, t])} for t in d_top5
+            ],
         }
 
     metrics: dict[str, Any] = {
@@ -773,7 +828,8 @@ def evaluate_parity_gate(
     total_tokens = sum(int(x["num_tokens"]) for x in parity_summaries)
     total_matches = sum(int(x["num_top1_matches"]) for x in parity_summaries)
     weighted_mean_kl = float(
-        sum(float(x["mean_kl"]) * int(x["num_tokens"]) for x in parity_summaries) / total_tokens
+        sum(float(x["mean_kl"]) * int(x["num_tokens"]) for x in parity_summaries)
+        / total_tokens
     )
     overall_top1 = float(total_matches / total_tokens)
     min_canary_top1 = float(min(float(x["top1_agreement"]) for x in parity_summaries))
@@ -830,13 +886,19 @@ def evaluate_state_reset_drifts(
             np.max(np.abs(np.asarray(after_long_logprobs, dtype=np.float64) - cold))
         ),
         "order3_after_short_generate_to_probe": float(
-            np.max(np.abs(np.asarray(after_short_gen_logprobs, dtype=np.float64) - cold))
+            np.max(
+                np.abs(np.asarray(after_short_gen_logprobs, dtype=np.float64) - cold)
+            )
         ),
     }
     overlay_checked = after_overlay_reset_logprobs is not None
     if after_overlay_reset_logprobs is not None:
         drifts["order4_after_in_session_overlay_reset"] = float(
-            np.max(np.abs(np.asarray(after_overlay_reset_logprobs, dtype=np.float64) - cold))
+            np.max(
+                np.abs(
+                    np.asarray(after_overlay_reset_logprobs, dtype=np.float64) - cold
+                )
+            )
         )
 
     worst_case, worst_val = max(drifts.items(), key=lambda kv: kv[1])
@@ -1066,16 +1128,29 @@ def build_transition_report(
             if key not in by_key_patched:
                 raise GateFailure(f"Missing paired patched trajectory for {key}")
             p_traj = by_key_patched[key]
-            b_cls = classify_prefix_at_cap(b_traj, cap, decode_fn, latex_status=resolved_latex)
-            p_cls = classify_prefix_at_cap(p_traj, cap, decode_fn, latex_status=resolved_latex)
+            b_cls = classify_prefix_at_cap(
+                b_traj, cap, decode_fn, latex_status=resolved_latex
+            )
+            p_cls = classify_prefix_at_cap(
+                p_traj, cap, decode_fn, latex_status=resolved_latex
+            )
             matrix[b_cls.outcome][p_cls.outcome] += 1
 
-            if b_cls.outcome in ("CORRECT", "COMPLETED_WRONG") and b_cls.extracted_boxed is None:
+            if (
+                b_cls.outcome in ("CORRECT", "COMPLETED_WRONG")
+                and b_cls.extracted_boxed is None
+            ):
                 base_missing_boxed += 1
-            if p_cls.outcome in ("CORRECT", "COMPLETED_WRONG") and p_cls.extracted_boxed is None:
+            if (
+                p_cls.outcome in ("CORRECT", "COMPLETED_WRONG")
+                and p_cls.extracted_boxed is None
+            ):
                 patched_missing_boxed += 1
             for cls_res in (b_cls, p_cls):
-                if cls_res.match_result and cls_res.match_result.method == "fallback_exact_only":
+                if (
+                    cls_res.match_result
+                    and cls_res.match_result.method == "fallback_exact_only"
+                ):
                     parser_fallback_count += 1
 
         b_corr = sum(matrix["CORRECT"].values())
@@ -1101,7 +1176,9 @@ def build_transition_report(
         )
 
         uncap_net = matrix["CAPPED"]["CORRECT"] - matrix["CORRECT"]["CAPPED"]
-        reasoning_net = matrix["COMPLETED_WRONG"]["CORRECT"] - matrix["CORRECT"]["COMPLETED_WRONG"]
+        reasoning_net = (
+            matrix["COMPLETED_WRONG"]["CORRECT"] - matrix["CORRECT"]["COMPLETED_WRONG"]
+        )
 
         reports[str(cap)] = {
             "n_draws": total,
@@ -1165,7 +1242,9 @@ def summarize_unchanged_noise_pilot(
             "abs_capped_rate_spread": abs(rep["capped_rate_delta"]),
             "discordant_a_only_correct": rep["discordant_base_only_correct"],
             "discordant_b_only_correct": rep["discordant_patched_only_correct"],
-            "matrix_4x4_seed_a_rows_seed_b_cols": rep["matrix_4x4_base_rows_patched_cols"],
+            "matrix_4x4_seed_a_rows_seed_b_cols": rep[
+                "matrix_4x4_base_rows_patched_cols"
+            ],
         }
     return {"mode": "unchanged_vs_unchanged_fresh_seeds", "by_cap": spread_by_cap}
 
@@ -1190,7 +1269,8 @@ def validate_baseline_gate(
         )
     return {
         "eval_tier": eval_tier,
-        "is_powered_confirmation": eval_tier == "powered" and n_problems >= POWERED_MIN_PROBLEMS,
+        "is_powered_confirmation": eval_tier == "powered"
+        and n_problems >= POWERED_MIN_PROBLEMS,
         "n_problems": n_problems,
         "draws_per_problem": draws_per_problem,
         "reference_16k_accuracy": reference_acc,
@@ -1214,10 +1294,18 @@ def run_reference_pytorch_canaries(
 ) -> list[Path]:
     """Runs isolated BF16 + FP32-gate reference prefill in PyTorch and dumps [T-1, V] f32 logits."""
     import torch
-    from transformers import AutoConfig, AutoModelForCausalLM, AutoModelForImageTextToText
+    from transformers import (
+        AutoConfig,
+        AutoModelForCausalLM,
+        AutoModelForImageTextToText,
+    )
 
     cfg = AutoConfig.from_pretrained(model_dir, trust_remote_code=True)
-    loader = AutoModelForImageTextToText if hasattr(cfg, "vision_config") else AutoModelForCausalLM
+    loader = (
+        AutoModelForImageTextToText
+        if hasattr(cfg, "vision_config")
+        else AutoModelForCausalLM
+    )
     model = loader.from_pretrained(
         model_dir,
         torch_dtype="auto",
@@ -1229,7 +1317,9 @@ def run_reference_pytorch_canaries(
     with torch.no_grad():
         for idx, toks in enumerate(canary_token_lists):
             inp = torch.tensor([toks], dtype=torch.long, device=model.device)
-            logits = model(input_ids=inp).logits[0, :-1, :].to(torch.float32).cpu().numpy()
+            logits = (
+                model(input_ids=inp).logits[0, :-1, :].to(torch.float32).cpu().numpy()
+            )
             p = out_dir / f"ref_canary_{idx}.f32"
             np.ascontiguousarray(logits, dtype="<f4").tofile(p)
             paths.append(p)
@@ -1249,7 +1339,9 @@ def run_live_stage2(args: argparse.Namespace) -> int:
     def open_runtime_process(target_dir: Path, cache_tag: str) -> Any:
         if backend == "pytorch":
             return PyTorchWorkerProcess(target_dir)
-        return DopplerBridgeProcess(bridge_mjs, target_dir, out_dir / cache_tag, args.doppler_entry)
+        return DopplerBridgeProcess(
+            bridge_mjs, target_dir, out_dir / cache_tag, args.doppler_entry
+        )
 
     latex_status = probe_latex_parser()
     claim_boundary = build_claim_boundary(backend)
@@ -1298,7 +1390,9 @@ def run_live_stage2(args: argparse.Namespace) -> int:
                 "and determine the remainder when a_{20} is divided by 17.\n"
             ),
         ]
-        canary_tokens = [tokenizer.encode(t, add_special_tokens=True) for t in canary_texts]
+        canary_tokens = [
+            tokenizer.encode(t, add_special_tokens=True) for t in canary_texts
+        ]
         state_probe_c = tokenizer.encode(
             (
                 "Prove that if p is prime and p > 3, then p^2 \\equiv 1 \\pmod{24}. "
@@ -1309,7 +1403,8 @@ def run_live_stage2(args: argparse.Namespace) -> int:
         )
         poison_long = (
             tokenizer.encode(
-                "Consider the sequence x_{n+1} = (x_n + 2/x_n)/2. ", add_special_tokens=False
+                "Consider the sequence x_{n+1} = (x_n + 2/x_n)/2. ",
+                add_special_tokens=False,
             )
             * 140
         )[:1536]
@@ -1324,7 +1419,9 @@ def run_live_stage2(args: argparse.Namespace) -> int:
             # GATE 2: Reference BF16 vs Doppler logit parity (Doppler backend only)
             ref_paths: list[Path] = []
             if backend == "doppler":
-                ref_paths = run_reference_pytorch_canaries(base_dir, canary_tokens, tmp_dir)
+                ref_paths = run_reference_pytorch_canaries(
+                    base_dir, canary_tokens, tmp_dir
+                )
 
             base_proc = open_runtime_process(base_dir, "cache_base")
             try:
@@ -1333,15 +1430,20 @@ def run_live_stage2(args: argparse.Namespace) -> int:
                     for idx, toks in enumerate(canary_tokens):
                         dop_path = tmp_dir / f"dop_canary_{idx}.f32"
                         meta = base_proc.request(
-                            "score_tokens", {"tokenIds": toks, "outLogitsPath": str(dop_path)}
+                            "score_tokens",
+                            {"tokenIds": toks, "outLogitsPath": str(dop_path)},
                         )
                         vocab_size = int(meta["vocabSize"])
                         t_len = len(toks) - 1
                         ref_arr = np.fromfile(ref_paths[idx], dtype="<f4").reshape(
                             t_len, vocab_size
                         )
-                        dop_arr = np.fromfile(dop_path, dtype="<f4").reshape(t_len, vocab_size)
-                        m, div = compute_exact_logit_parity(ref_arr, dop_arr, f"canary_{idx}")
+                        dop_arr = np.fromfile(dop_path, dtype="<f4").reshape(
+                            t_len, vocab_size
+                        )
+                        m, div = compute_exact_logit_parity(
+                            ref_arr, dop_arr, f"canary_{idx}"
+                        )
                         parity_summaries.append(m)
                         if div:
                             first_divergences.append(div)
@@ -1360,13 +1462,13 @@ def run_live_stage2(args: argparse.Namespace) -> int:
                     }
 
                 # GATE 3: Resident linear-attention state-reset (4 orders, evaluated BEFORE patching)
-                cold_lp = base_proc.request("score_tokens", {"tokenIds": state_probe_c})[
-                    "targetLogprobs"
-                ]
+                cold_lp = base_proc.request(
+                    "score_tokens", {"tokenIds": state_probe_c}
+                )["targetLogprobs"]
                 base_proc.request("score_tokens", {"tokenIds": poison_long})
-                after_long_lp = base_proc.request("score_tokens", {"tokenIds": state_probe_c})[
-                    "targetLogprobs"
-                ]
+                after_long_lp = base_proc.request(
+                    "score_tokens", {"tokenIds": state_probe_c}
+                )["targetLogprobs"]
                 base_proc.request(
                     "generate",
                     {
@@ -1378,9 +1480,9 @@ def run_live_stage2(args: argparse.Namespace) -> int:
                         "eosTokenIds": eos_ids,
                     },
                 )
-                after_short_lp = base_proc.request("score_tokens", {"tokenIds": state_probe_c})[
-                    "targetLogprobs"
-                ]
+                after_short_lp = base_proc.request(
+                    "score_tokens", {"tokenIds": state_probe_c}
+                )["targetLogprobs"]
 
                 after_overlay_lp: list[float] | None = None
                 if base_proc.banner.get("supportsInSessionOverlay"):
@@ -1391,12 +1493,14 @@ def run_live_stage2(args: argparse.Namespace) -> int:
                     )["targetLogprobs"]
 
                 # Evaluate Gate 3 BEFORE building the on-disk patched copy
-                receipt["gates"]["gate3_linear_attn_state_reset"] = evaluate_state_reset_drifts(
-                    cold_lp,
-                    after_long_lp,
-                    after_short_lp,
-                    after_overlay_reset_logprobs=after_overlay_lp,
-                    require_overlay_reset=args.require_overlay_reset,
+                receipt["gates"]["gate3_linear_attn_state_reset"] = (
+                    evaluate_state_reset_drifts(
+                        cold_lp,
+                        after_long_lp,
+                        after_short_lp,
+                        after_overlay_reset_logprobs=after_overlay_lp,
+                        require_overlay_reset=args.require_overlay_reset,
+                    )
                 )
 
                 # Save base logits on canary_0 before closing for Gate 4 intervention proof
@@ -1406,7 +1510,9 @@ def run_live_stage2(args: argparse.Namespace) -> int:
                     {"tokenIds": canary_tokens[0], "outLogitsPath": str(base_c0_path)},
                 )
                 c0_shape = (len(canary_tokens[0]) - 1, int(c0_meta["vocabSize"]))
-                base_c0_logits = np.fromfile(base_c0_path, dtype="<f4").reshape(c0_shape)
+                base_c0_logits = np.fromfile(base_c0_path, dtype="<f4").reshape(
+                    c0_shape
+                )
             finally:
                 base_proc.close()
 
@@ -1414,7 +1520,12 @@ def run_live_stage2(args: argparse.Namespace) -> int:
             patch_dir = out_dir / "patch_dt_bias_p05"
             overlay_dir = out_dir / "overlay_qwen35_27b_dt_p05"
             patch_manifest = build_dt_bias_patch_and_overlay(
-                base_dir, patch_dir, overlay_dir, locations, g1["shard_sha256"], DT_BIAS_DELTA
+                base_dir,
+                patch_dir,
+                overlay_dir,
+                locations,
+                g1["shard_sha256"],
+                DT_BIAS_DELTA,
             )
 
             # GATE 4: Fresh-process patch reload parity (strictly sequential; no dual 27B load)
@@ -1428,11 +1539,14 @@ def run_live_stage2(args: argparse.Namespace) -> int:
                 call_idx += 1
                 p_path = tmp_dir / f"patch_p{call_idx}.f32"
                 proc.request(
-                    "score_tokens", {"tokenIds": canary_tokens[0], "outLogitsPath": str(p_path)}
+                    "score_tokens",
+                    {"tokenIds": canary_tokens[0], "outLogitsPath": str(p_path)},
                 )
                 return np.fromfile(p_path, dtype="<f4").reshape(c0_shape)
 
-            gate4_res = run_gate4_sequential_reload(open_patched, score_patched, base_c0_logits)
+            gate4_res = run_gate4_sequential_reload(
+                open_patched, score_patched, base_c0_logits
+            )
             receipt["gates"]["gate4_patch_reload_parity"] = {
                 **gate4_res,
                 "patch_manifest": patch_manifest,
@@ -1441,7 +1555,9 @@ def run_live_stage2(args: argparse.Namespace) -> int:
         # GATE 5: Greedy cut-equivalence + unchanged-vs-unchanged noise pilot + paired 4x4 cap cut
         problems = [
             json.loads(line)
-            for line in Path(args.smoke_problems_jsonl).read_text(encoding="utf-8").splitlines()
+            for line in Path(args.smoke_problems_jsonl)
+            .read_text(encoding="utf-8")
+            .splitlines()
             if line.strip()
         ]
         problems = problems[: args.max_problems]
@@ -1526,7 +1642,10 @@ def run_live_stage2(args: argparse.Namespace) -> int:
 
         decode_fn = lambda ids: tokenizer.decode(ids, skip_special_tokens=True)  # noqa: E731
         base_trajs = collect_32k_arm(
-            base_dir, "cache_eval_base", check_greedy_cut_invariance=True, seed_base=10_000
+            base_dir,
+            "cache_eval_base",
+            check_greedy_cut_invariance=True,
+            seed_base=10_000,
         )
 
         noise_pilot: dict[str, Any] | None = None
@@ -1545,7 +1664,10 @@ def run_live_stage2(args: argparse.Namespace) -> int:
             )
 
         patched_trajs = collect_32k_arm(
-            overlay_dir, "cache_eval_patched", check_greedy_cut_invariance=False, seed_base=10_000
+            overlay_dir,
+            "cache_eval_patched",
+            check_greedy_cut_invariance=False,
+            seed_base=10_000,
         )
 
         transitions = build_transition_report(
@@ -1581,7 +1703,9 @@ def run_live_stage2(args: argparse.Namespace) -> int:
         return 2
     finally:
         receipt["finished_at_unix"] = time.time()
-        (out_dir / "stage2_receipt.json").write_text(json.dumps(receipt, indent=2), encoding="utf-8")
+        (out_dir / "stage2_receipt.json").write_text(
+            json.dumps(receipt, indent=2), encoding="utf-8"
+        )
         (out_dir / "first_divergence.json").write_text(
             json.dumps(first_divergences, indent=2), encoding="utf-8"
         )
@@ -1593,7 +1717,9 @@ def run_zero_gpu_selftest() -> int:
         root = Path(tmp)
         base_dir = root / "mock qwen35 'base'"
         base_dir.mkdir()
-        (base_dir / "config.json").write_text('{"model_type":"qwen3_5"}', encoding="utf-8")
+        (base_dir / "config.json").write_text(
+            '{"model_type":"qwen3_5"}', encoding="utf-8"
+        )
 
         # Synthetic shard with F32 dt_bias and untouched BF16-sized payload
         t0 = np.ones((48,), dtype="<f4") * 0.25
@@ -1622,12 +1748,16 @@ def run_zero_gpu_selftest() -> int:
             f.write(t1.tobytes())
 
         (base_dir / "model.safetensors.index.json").write_text(
-            json.dumps({"weight_map": {k: shard_name for k in header if k != "__metadata__"}}),
+            json.dumps(
+                {"weight_map": {k: shard_name for k in header if k != "__metadata__"}}
+            ),
             encoding="utf-8",
         )
 
         # (10) Single-pass shard patcher + (9) shlex.quote rollback.sh
-        g1, locs = verify_checkpoint_identity(base_dir, allow_nonstandard_shard_count=True)
+        g1, locs = verify_checkpoint_identity(
+            base_dir, allow_nonstandard_shard_count=True
+        )
         overlay_dir = root / "overlay $test 'quoted'"
         patch_dir = root / "patch"
         manifest = build_dt_bias_patch_and_overlay(
@@ -1651,9 +1781,14 @@ def run_zero_gpu_selftest() -> int:
         rollback_text = rollback_path.read_text(encoding="utf-8")
         assert shlex.quote(str(overlay_dir.resolve())) in rollback_text
         syntax_check = subprocess.run(
-            ["bash", "-n", str(rollback_path)], capture_output=True, text=True, check=False
+            ["bash", "-n", str(rollback_path)],
+            capture_output=True,
+            text=True,
+            check=False,
         )
-        assert syntax_check.returncode == 0, f"rollback.sh syntax error: {syntax_check.stderr}"
+        assert syntax_check.returncode == 0, (
+            f"rollback.sh syntax error: {syntax_check.stderr}"
+        )
 
         # (1) Check 4 sequential reload: verify max concurrent processes == 1
         active_procs = 0
@@ -1678,7 +1813,9 @@ def run_zero_gpu_selftest() -> int:
             base_c0_logits=base_logits,
         )
         assert g4["passed"] and g4["sequential_process_isolation"]
-        assert max_concurrent == 1, f"Expected max 1 concurrent process, got {max_concurrent}"
+        assert max_concurrent == 1, (
+            f"Expected max 1 concurrent process, got {max_concurrent}"
+        )
         assert active_procs == 0
 
         # (3) Check 3 supports 4 orders including explicit overlay-reset hook
@@ -1704,7 +1841,9 @@ def run_zero_gpu_selftest() -> int:
             )
         except GateFailure:
             caught_overlay_leak = True
-        assert caught_overlay_leak, "Gate 3 failed to catch 4th-order overlay-reset leak"
+        assert caught_overlay_leak, (
+            "Gate 3 failed to catch 4th-order overlay-reset leak"
+        )
 
         # (4) Check 2 enforces >= 200 scored tokens and reports exact token counts
         rng = np.random.default_rng(0)
@@ -1723,18 +1862,26 @@ def run_zero_gpu_selftest() -> int:
         assert g2["total_scored_tokens"] == 220 and g2["total_top1_matches"] == 220
 
         # (6) Check 5 tightened baseline tolerance + dev_smoke vs powered labeling
-        b_ok = validate_baseline_gate(0.55, n_problems=25, draws_per_problem=2, eval_tier="dev_smoke")
+        b_ok = validate_baseline_gate(
+            0.55, n_problems=25, draws_per_problem=2, eval_tier="dev_smoke"
+        )
         assert b_ok["eval_tier"] == "dev_smoke" and not b_ok["is_powered_confirmation"]
         caught_loose = False
         try:
-            validate_baseline_gate(0.45, n_problems=25, draws_per_problem=2, eval_tier="dev_smoke")
+            validate_baseline_gate(
+                0.45, n_problems=25, draws_per_problem=2, eval_tier="dev_smoke"
+            )
         except GateFailure:
             caught_loose = True
-        assert caught_loose, "Tightened baseline tolerance (0.05) failed to reject 0.45 vs 0.572"
+        assert caught_loose, (
+            "Tightened baseline tolerance (0.05) failed to reject 0.45 vs 0.572"
+        )
 
         caught_underpowered = False
         try:
-            validate_baseline_gate(0.572, n_problems=25, draws_per_problem=2, eval_tier="powered")
+            validate_baseline_gate(
+                0.572, n_problems=25, draws_per_problem=2, eval_tier="powered"
+            )
         except GateFailure:
             caught_underpowered = True
         assert caught_underpowered, "Powered tier failed to reject 25-problem run"
@@ -1745,11 +1892,19 @@ def run_zero_gpu_selftest() -> int:
         def decode(ids: list[int]) -> str:
             return "".join(vocab.get(i, "x") for i in ids)
 
-        b0 = Trajectory32k("p1", 0, "\\frac{1}{2}", [1] * 19998 + [2, 99], hit_eos_at_32k=True)
-        p0 = Trajectory32k("p1", 0, "\\frac{1}{2}", [1] * 11998 + [2, 99], hit_eos_at_32k=True)
+        b0 = Trajectory32k(
+            "p1", 0, "\\frac{1}{2}", [1] * 19998 + [2, 99], hit_eos_at_32k=True
+        )
+        p0 = Trajectory32k(
+            "p1", 0, "\\frac{1}{2}", [1] * 11998 + [2, 99], hit_eos_at_32k=True
+        )
         # Draw 1: Base stops short at 500 tokens WITHOUT EOS -> INCOMPLETE_NO_EOS (not finished)
-        b1 = Trajectory32k("p2", 0, "\\frac{1}{2}", [1] * 499 + [2], hit_eos_at_32k=False)
-        p1 = Trajectory32k("p2", 0, "\\frac{1}{2}", [1] * 498 + [3, 99], hit_eos_at_32k=True)
+        b1 = Trajectory32k(
+            "p2", 0, "\\frac{1}{2}", [1] * 499 + [2], hit_eos_at_32k=False
+        )
+        p1 = Trajectory32k(
+            "p2", 0, "\\frac{1}{2}", [1] * 498 + [3, 99], hit_eos_at_32k=True
+        )
 
         rep = build_transition_report(
             [b0, b1],
@@ -1758,7 +1913,9 @@ def run_zero_gpu_selftest() -> int:
             caps=(16384, 32768),
             latex_status=(False, "ImportError: antlr4 not installed"),
         )
-        assert rep["16384"]["matrix_4x4_base_rows_patched_cols"]["CAPPED"]["CORRECT"] == 1
+        assert (
+            rep["16384"]["matrix_4x4_base_rows_patched_cols"]["CAPPED"]["CORRECT"] == 1
+        )
         assert (
             rep["16384"]["matrix_4x4_base_rows_patched_cols"]["INCOMPLETE_NO_EOS"][
                 "COMPLETED_WRONG"
@@ -1781,8 +1938,12 @@ def run_zero_gpu_selftest() -> int:
         assert math.isclose(noise["by_cap"]["16384"]["abs_accuracy_spread"], 0.5)
         assert build_claim_boundary("pytorch")["qualifies_doppler"] is False
         assert build_claim_boundary("doppler")["qualifies_doppler"] is True
-        parsed_pt = build_arg_parser().parse_args(["--backend", "pytorch", "--selftest"])
-        parsed_dop = build_arg_parser().parse_args(["--backend", "doppler", "--selftest"])
+        parsed_pt = build_arg_parser().parse_args(
+            ["--backend", "pytorch", "--selftest"]
+        )
+        parsed_dop = build_arg_parser().parse_args(
+            ["--backend", "doppler", "--selftest"]
+        )
         assert parsed_pt.backend == "pytorch" and parsed_dop.backend == "doppler"
 
     print(
@@ -1798,7 +1959,9 @@ def build_arg_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         description="Stage 2 Self-Edit v1 Compatibility, Parity & 4x4 Transition Smoke Harness"
     )
-    p.add_argument("--selftest", action="store_true", help="Run zero-GPU self-tests and exit")
+    p.add_argument(
+        "--selftest", action="store_true", help="Run zero-GPU self-tests and exit"
+    )
     p.add_argument(
         "--backend",
         choices=("pytorch", "doppler"),
@@ -1814,18 +1977,29 @@ def build_arg_parser() -> argparse.ArgumentParser:
         help=argparse.SUPPRESS,
     )
     p.add_argument(
-        "--model-dir", type=str, help="Immutable base Qwen/Qwen3.5-27B checkpoint directory"
-    )
-    p.add_argument("--bridge-mjs", type=str, default="../smoke_draft/stage1_doppler_bridge.mjs")
-    p.add_argument(
-        "--doppler-entry", type=str, default=None, help="Path to local doppler/src/index.js"
+        "--model-dir",
+        type=str,
+        help="Immutable base Qwen/Qwen3.5-27B checkpoint directory",
     )
     p.add_argument(
-        "--smoke-problems-jsonl", type=str, help="JSONL with {'id', 'problem', 'answer'} fields"
+        "--bridge-mjs", type=str, default="../smoke_draft/stage1_doppler_bridge.mjs"
+    )
+    p.add_argument(
+        "--doppler-entry",
+        type=str,
+        default=None,
+        help="Path to local doppler/src/index.js",
+    )
+    p.add_argument(
+        "--smoke-problems-jsonl",
+        type=str,
+        help="JSONL with {'id', 'problem', 'answer'} fields",
     )
     p.add_argument("--out-dir", type=str, default="./stage2_out")
     p.add_argument("--expected-index-sha256", type=str, default=None)
-    p.add_argument("--min-parity-tokens", type=int, default=MIN_PARITY_SCORED_TOKENS_DEFAULT)
+    p.add_argument(
+        "--min-parity-tokens", type=int, default=MIN_PARITY_SCORED_TOKENS_DEFAULT
+    )
     p.add_argument(
         "--allow-short-parity-canaries",
         action="store_true",
@@ -1872,5 +2046,7 @@ if __name__ == "__main__":
             parser.error("--model-dir is required with --pytorch-worker")
         sys.exit(run_pytorch_worker(Path(cli_args.model_dir).resolve()))
     if not cli_args.model_dir or not cli_args.smoke_problems_jsonl:
-        parser.error("--model-dir and --smoke-problems-jsonl are required unless --selftest is set")
+        parser.error(
+            "--model-dir and --smoke-problems-jsonl are required unless --selftest is set"
+        )
     sys.exit(run_live_stage2(cli_args))
