@@ -103,6 +103,9 @@ seeded random order; a strict alternation is what ran.
 
 ## Raw records
 
+[RUN-STATS.md](RUN-STATS.md) lists every run's numbers with median, mean and 75th percentile,
+including heap, listener and node counts the tables above leave out.
+
 Both state directories (the run and the timing copy: runs, event streams,
 scores, timing receipts, the seed search script, and the sealed changes and
 hidden checks) are archived read-only at
