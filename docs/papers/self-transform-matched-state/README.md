@@ -1,9 +1,11 @@
 # Self-Transform v1: author handoff
 
-**Status:** independently preprint-ready for author preview; not submitted. This is the first submission candidate. The review is pinned to source `f5d175d14db4f4921ccc4fa612c0850bf291b4c6` and the two hashes below. The files are identical to the Gamma freeze at `3239791b2`.
+**Status:** independently preprint-ready for author preview; not submitted. This is the first submission candidate. The review is pinned to source `3afa5ebb5b496b2eac9010c0745fcb1733b23238` and the two hashes below. The independently reviewed update names the two fixed proposer snapshots on page one. The previous edition remains at `3239791b201eba40a626b5dd42051022c6efabee`.
 
-- [Upload archive](arxiv-submission.tar.gz): 65 files, 4,793,570 bytes. SHA-256: `58c41ece94eeaa8f0fadf80acfc9a80e2761060c1d615d96ddde27642012803a`.
-- [Expected PDF](main.pdf): 13 pages, two figures, six tables. SHA-256: `c486d545c82bda33562818201fcc76d2d98f21d373cdefc01a91dbc979e6838c`. The opening checkpoint forks and exact update replay are part of this edition.
+- [Upload archive](arxiv-submission.tar.gz): 65 files, 4,793,581 bytes. SHA-256: `58ac25fc028a42153186b8ccd81813df703751c0429691360b15372fcc775043`.
+- [Expected PDF](main.pdf): 13 pages, two figures, six tables. SHA-256: `fc278ad52ae17f8ad34dc5e1153f01e190a7ce2ab95bc3526d30aa0d3d1dbe16`. The opening checkpoint forks and exact update replay are part of this edition.
+
+Independent delta-review SHA-256 `419f37a8a863c6a28580e9623de08e9a593c9af7ba5d652168adc9404cd7d31c`.
 
 ## Author preview
 
