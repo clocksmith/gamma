@@ -38,3 +38,26 @@ try {
   await assert.rejects(repositoryEvidence(root, 'source.js', 2), /bounded/);
   console.log('ok: investigation revisions, dependent invalidation, replay, source hashes and repository containment');
 } finally { store?.close(); rmSync(root, { recursive: true, force: true }); }
+
+// Rejected writes leave a replayable journal. A failed replay releases its lock for inspection.
+{
+  const directory = mkdtempSync(join(tmpdir(), 'fawn-investigation-replay-'));
+  try {
+    const writer = new InvestigationStore(directory);
+    writer.create({ id: 'case', goal: 'Review' });
+    const count = writer.journal.records.length;
+    assert.throws(() => writer.run('missing', {}), /Unknown investigation/);
+    assert.throws(() => writer.activity('missing', { event: 'note' }), /Unknown investigation/);
+    assert.equal(writer.journal.records.length, count);
+    writer.activity('case', { event: 'note', projectId: 'missing' });
+    writer.revise('case', { id: 'item', text: 'Original', kind: 'finding' });
+    writer.getArtifact('case', 'item').text = 'External edit';
+    assert.equal(writer.getArtifact('case', 'item').text, 'Original');
+    writer.close();
+    const reader = new InvestigationStore(directory);
+    assert.equal(reader.get('case').activity[0].projectId, 'case');
+    reader.journal.append('unknown-record-type', { projectId: 'case' });
+    reader.close();
+    for (let attempt = 0; attempt < 2; attempt++) assert.throws(() => new InvestigationStore(directory), /Unknown investigation record/);
+  } finally { rmSync(directory, { recursive: true, force: true }); }
+}

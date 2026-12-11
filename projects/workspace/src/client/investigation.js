@@ -21,7 +21,12 @@ export class InvestigationStore {
   constructor(directory) {
     this.journal = Journal.open({ directory, fileName: 'investigation.jsonl', lockFileName: 'investigation.lock' });
     this.projects = new Map();
-    for (const record of this.journal.records) this.apply(record);
+    try {
+      for (const record of this.journal.records) this.apply(record);
+    } catch (error) {
+      this.journal.close();
+      throw error;
+    }
   }
   apply(record) {
     const { body, type } = record;
@@ -57,10 +62,19 @@ export class InvestigationStore {
     this.append('project-created', { id, goal: goal.trim(), repositoryRoot, createdAt: new Date().toISOString() });
     return this.get(id);
   }
-  get(id) { const project = this.projects.get(id); if (!project) throw Error('Unknown investigation'); return structuredClone(project); }
+  #project(id) {
+    const project = this.projects.get(id);
+    if (!project) throw Error('Unknown investigation');
+    return project;
+  }
+  get(id) { return structuredClone(this.#project(id)); }
+  getArtifact(projectId, artifactId) {
+    const { artifacts } = this.#project(projectId);
+    return Object.hasOwn(artifacts, artifactId) ? structuredClone(artifacts[artifactId]) : null;
+  }
   revise(projectId, { id = randomUUID(), kind, text, dependsOn = [], source = null, expectedRevision = 0, disposition }) {
     if (typeof id !== 'string' || !/^[a-z0-9][a-z0-9:._-]{0,127}$/i.test(id) || ['constructor', 'prototype'].includes(id)) throw Error('Invalid artifact identity');
-    const project = this.get(projectId), previous = Object.hasOwn(project.artifacts, id) ? project.artifacts[id] : null;
+    const project = this.#project(projectId), previous = Object.hasOwn(project.artifacts, id) ? project.artifacts[id] : null;
     if (!KINDS.includes(kind) || typeof text !== 'string' || !text.trim()) throw Error('Artifact kind and text are required');
     if ((previous?.revision ?? 0) !== expectedRevision) throw Error('Artifact changed; reload before editing');
     if (!Array.isArray(dependsOn) || new Set(dependsOn).size !== dependsOn.length
@@ -81,7 +95,13 @@ export class InvestigationStore {
     artifact.contentHash = sha256Hex(canonicalJson(revision));
     this.append('artifact-revised', { projectId, artifact }); return artifact;
   }
-  activity(projectId, event) { return this.append('activity-recorded', { projectId, ...event }); }
-  run(projectId, run) { this.append('run-updated', { projectId, run }); }
+  activity(projectId, event) {
+    this.#project(projectId);
+    return this.append('activity-recorded', { ...event, projectId });
+  }
+  run(projectId, run) {
+    this.#project(projectId);
+    this.append('run-updated', { projectId, run });
+  }
   close() { this.journal.close(); }
 }

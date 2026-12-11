@@ -98,6 +98,19 @@ gcloud run services replace browser/workspace/deploy/cloud-run/cloud-run-service
 node browser/workspace/test/unit/recipe-service.test.js
 ```
 
+### Trace receipts
+
+`POST /v1/traces` keys a submission ID by workspace and client. Retrying the
+same validated trace returns its committed receipt; any other payload under
+that ID, including another scope, template or verification ID, returns HTTP
+409 `submission-conflict`. Graph edits, the namespace revision and the receipt
+commit in one batch, guarded by the revision read for the reduction; a
+concurrent writer forces a re-read, and a lost commit response is recovered
+from the receipt. Namespace-keyed receipts from the earlier format are still
+checked against their digest. The oldest receipts lack a payload digest and
+return HTTP 409 `legacy-submission`. Run
+`node projects/workspace/test/unit/recipe-transactions.test.js`.
+
 ### Generation migration seam (internal)
 
 The engine's internal `acceptTrace` method records one normalized structural

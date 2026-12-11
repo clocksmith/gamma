@@ -14,7 +14,7 @@ Server-side authoring, cross-template composition, graph reduction and empirical
 
 ## Scope
 
-- Portable graph engine (`engine.js`), Web-standard HTTP router (`http-handler.js`), `node:sqlite` store (`store-sqlite.js` for Cloud Run / Node 22), Cloudflare D1 store (`store-d1.js`, `worker.js`), and zero-trust client (`../client/recipe-client.js`).
+- Portable graph engine (`engine.js`), atomic graph revisions and receipts (`graph-store.js`), Web-standard HTTP router (`http-handler.js`), `node:sqlite` store (`store-sqlite.js` for Cloud Run / Node 22), Cloudflare D1 store (`store-d1.js`, `worker.js`), and zero-trust client (`../client/recipe-client.js`).
 
 ## Contracts
 
@@ -35,7 +35,7 @@ Outputs:
 
 ## Acceptance
 
-- Evidence: [Managed recipe service tests](../../test/unit/recipe-service.test.js): sub-recipe composition, detour compression, quorum gating, empirical DP routing, PII rejection and zero-trust client disclosure refusal.
+- Evidence: [Managed recipe service tests](../../test/unit/recipe-service.test.js): sub-recipe composition, detour compression, quorum gating, empirical DP routing, PII rejection and zero-trust client disclosure refusal; [recipe transactions](../../test/unit/recipe-transactions.test.js): atomic retries and receipt isolation.
 
 ## Non-goals
 

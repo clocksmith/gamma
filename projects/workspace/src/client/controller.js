@@ -159,7 +159,7 @@ export class WorkspaceController {
     const content = observation.text;
     const source = { kind: 'page', pageId, url: observation.url, observationVersion: observation.observationVersion,
       capturedAt: new Date().toISOString(), regions: observation.readScope?.regions ?? null, content, sha256: sha256Hex(content) };
-    const previous = artifactId ? this.store.get(id).artifacts[artifactId] : null;
+    const previous = artifactId ? this.store.getArtifact(id, artifactId) : null;
     if (artifactId && (previous?.source?.kind !== 'page' || previous.source.pageId !== pageId)) throw Error('Source identity does not match this page');
     if (previous && observation.url === 'about:blank') throw Error('Reopen the source page before refreshing its evidence');
     if (previous?.source.sha256 === source.sha256 && previous.source.url === source.url) return previous;
@@ -167,7 +167,7 @@ export class WorkspaceController {
   }
   async readRepository(id, { path, artifactId, expectedRevision = 0 }) {
     const source = await repositoryEvidence(this.store.get(id).repositoryRoot, path, this.config.maxEvidenceBytes);
-    const previous = artifactId ? this.store.get(id).artifacts[artifactId] : null;
+    const previous = artifactId ? this.store.getArtifact(id, artifactId) : null;
     if (artifactId && (previous?.source?.kind !== 'repository' || previous.source.path !== source.path)) throw Error('Source identity does not match this repository file');
     if (previous?.source.sha256 === source.sha256) return previous;
     return this.store.revise(id, { id: artifactId, expectedRevision, kind: 'evidence', text: `Repository evidence: ${path}`, source });
@@ -175,13 +175,12 @@ export class WorkspaceController {
   /** A person's note for whoever continues: kept in the journal and shown in every handoff. */
   humanNote(id, text) {
     if (typeof text !== 'string' || !text.trim() || Buffer.byteLength(text) > this.config.maxInputBytes) throw Error('Provide a non-empty note within budget');
-    this.store.get(id);
     return this.store.activity(id, { event: 'human-note', text: text.trim() });
   }
   /** What a returning agent or person sees: prior sessions, attempts, human notes, unknown outcomes. */
   async handoff(id, options = {}) { return handoffBrief(this.store.get(id), await this.service.inspect(this.admin(id)), options); }
   record(id, input) {
-    if (input.kind === 'evidence' || (input.id && this.store.get(id).artifacts[input.id]?.kind === 'evidence')) throw Error('Capture a page or repository file to create evidence');
+    if (input.kind === 'evidence' || (input.id && this.store.getArtifact(id, input.id)?.kind === 'evidence')) throw Error('Capture a page or repository file to create evidence');
     return this.store.revise(id, input);
   }
   /**

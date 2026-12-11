@@ -178,6 +178,8 @@ class WorkspaceService {
   #adviseWrite;
   #runtime = new Map();
   #ready = false;
+  #closing = null;
+  #journalClosed = false;
 
   constructor({ journal, state, config, adapter, hooks, clock, uploads,
     assertPrerequisite = null, requirePrerequisiteCheck = false, requireConditionalWrite = false,
@@ -1311,16 +1313,44 @@ class WorkspaceService {
   }
 
   /** Stop accepting commands and release the browser and journal. Reports how each browser was released. */
-  async close() {
+  close() {
     this.#ready = false;
-    const released = await this.#adapter.close();
-    const releases = Array.isArray(released) ? released.filter(value => value?.workspaceId && value.release) : [];
-    const retained = new Set([...this.#state.workspaces.values()].flatMap(workspace => [...workspace.grants.values()]
-      .filter(grant => grant.expiresAt === null || Date.parse(grant.expiresAt) > this.#nowMs())
-      .flatMap(grant => (grant.uploadFiles ?? []).map(file => file.fileId))));
-    try { this.#uploads.retireUnused(retained); }
-    finally { this.#journal.close(); }
-    return { releases };
+    this.#closing ??= Promise.resolve().then(() => this.#releaseBrowsers());
+    return this.#closing;
+  }
+
+  async #releaseBrowsers() {
+    let settled = false;
+    try {
+      const released = await this.#adapter.close();
+      const releases = Array.isArray(released) ? released.filter(value => value?.workspaceId && value.release) : [];
+      const closed = new Set(releases.filter(value => ['graceful', 'forced', 'already-exited'].includes(value.release))
+        .map(value => value.workspaceId));
+      settled = releases.every(value => closed.has(value.workspaceId));
+      if (!this.#journalClosed) {
+        const retained = new Set();
+        for (const workspace of this.#state.workspaces.values()) {
+          for (const grant of workspace.grants.values()) {
+            if (grant.expiresAt !== null && Date.parse(grant.expiresAt) <= this.#nowMs()) continue;
+            for (const file of grant.uploadFiles ?? []) retained.add(file.fileId);
+          }
+          // A previously dispatched attachment may still be in use after a crash or unresolved close.
+          if (!closed.has(workspace.workspaceId)) {
+            for (const { dispatch, request } of workspace.actions.values()) {
+              if (!dispatch || request.kind !== 'upload') continue;
+              for (const id of request.params.fileIds) retained.add(id);
+            }
+          }
+        }
+        this.#uploads.retireUnused(retained);
+      }
+      return { releases };
+    } finally {
+      this.#journal.close();
+      this.#journalClosed = true;
+      // Retry only browser release. A newer service may already own the journal and staged files.
+      if (!settled) this.#closing = null;
+    }
   }
 }
 

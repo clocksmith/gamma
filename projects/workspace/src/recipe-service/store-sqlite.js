@@ -29,10 +29,9 @@ export function createSqliteRecipeStore(filename = ':memory:') {
     async batch(statements) {
       db.exec('BEGIN IMMEDIATE');
       try {
-        for (const { sql, params = [] } of statements) {
-          db.prepare(sql).run(...params);
-        }
+        const rows = statements.map(({ sql, params = [] }) => db.prepare(sql).all(...params));
         db.exec('COMMIT');
+        return rows;
       } catch (error) {
         try { db.exec('ROLLBACK'); } catch {}
         throw error;
