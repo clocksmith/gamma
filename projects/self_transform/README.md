@@ -59,3 +59,5 @@ The [six-way sensor screen](activity_programs_v1/README.md) qualified both full 
 [Inkling 2 Mini on CPU](inkling_cpu_v1/README.md) tied fixed search on parity. The threshold control had one base error in 24. The study stopped at validation, leaving the test unscored.
 
 [Reversible lattice programs](lattice_subspace_v1/README.md) restored the quantized checkpoint exactly. In a synthetic shift screen the evolving basis beat the frozen fork in 24/24 streams and lost to reset Adam in 24/24. Neither promotion gate passed.
+
+The [forward-only replay](forward_only_v1/README.md) held each arm to 16 scalar support calls. Evolution beat coordinate and full-space probes but lost to fixed Walsh and missed the frozen-fork comparison. Closed at development.
