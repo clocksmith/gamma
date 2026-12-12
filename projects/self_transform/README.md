@@ -55,3 +55,5 @@ output paths. Historical receipts retain their original identifiers and paths.
 The [character comparison](compact_programs_v1/README.md) is closed. Both specialists and the full adapter lost to the untouched model on sealed decisions. Target-only development gains cost 7–10 points on other languages. The [touched-block comparison](compact_programs_v1/touched_backup/README.md) measures the original packets, including a separate intermediate rewind.
 
 The [six-way sensor screen](activity_programs_v1/README.md) qualified both full adapters. The reversible programs recovered 81.8% of the motion gain and 35.5% of the posture gain. The joint gate failed. No selector evolution was run.
+
+[Inkling 2 Mini on CPU](inkling_cpu_v1/README.md) tied fixed search on parity. The threshold control had one base error in 24. The study stopped at validation, leaving the test unscored.
