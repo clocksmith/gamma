@@ -3,6 +3,10 @@
 The Node studies and Python neural-proposer studies live here as sibling
 versions. Each version owns its operator, tests and protocol.
 
+## Sequential adaptation
+
+[Shift audit](shift_audit_v1/README.md) compares an endpoint bound with exact replay on recorded streams. It includes the failed rolling-window speed test and the separate MovieLens accuracy result. Run `./replay.sh check` from that directory.
+
 ## Tests
 
 From this directory, `npm test` runs all ten original CPU tests from a foreign
