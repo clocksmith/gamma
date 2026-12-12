@@ -57,3 +57,5 @@ The [character comparison](compact_programs_v1/README.md) is closed. Both specia
 The [six-way sensor screen](activity_programs_v1/README.md) qualified both full adapters. The reversible programs recovered 81.8% of the motion gain and 35.5% of the posture gain. The joint gate failed. No selector evolution was run.
 
 [Inkling 2 Mini on CPU](inkling_cpu_v1/README.md) tied fixed search on parity. The threshold control had one base error in 24. The study stopped at validation, leaving the test unscored.
+
+[Reversible lattice programs](lattice_subspace_v1/README.md) restored the quantized checkpoint exactly. In a synthetic shift screen the evolving basis beat the frozen fork in 24/24 streams and lost to reset Adam in 24/24. Neither promotion gate passed.
