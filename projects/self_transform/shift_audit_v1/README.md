@@ -1,6 +1,6 @@
 # How much replay does an adaptation audit need?
 
-**The cumulative ridge audit passed its scoped method test.** On 24 recorded digit and motion-sensor streams, the faster audit reached the same 24 decisions as independent full replay. It was faster on every stream. On 12 rolling bike-demand streams it kept the decisions right but lost on speed. The earlier experiment on changing user preferences also missed its separate accuracy gate.
+**A narrow audit timing result against the implementations tested. No Self-Transform Rung 3 credit.** On 24 recorded digit and motion-sensor streams, the faster audit reached the same 24 decisions as independent full replay. It was faster on every stream. On 12 rolling bike-demand streams it kept the decisions right but lost on speed. The earlier experiment on changing user preferences also missed its separate accuracy gate.
 
 These experiments are separate from the reviewed Self-Transform manuscript. They establish neither a new optimizer nor autonomous self-improvement. The comparator continues updating the predictor in every case.
 
@@ -11,6 +11,12 @@ At the fork both learners inherit the same ridge fit. After each batch one refre
 Within a block, one factorization at each end encloses every intermediate inverse. Use those factors to estimate many fits together, then turn the remaining residual into lower and upper bounds on total loss. If the interval straddles the threshold, replay the stream and charge that time. See the [derivation, assumptions and comparison with prior work](audit/BOUND.md) and [frozen implementation](audit/fast.py).
 
 For example, on mnist_01 the independent reference measured 5,321.60 loss against 5,347.58 fixed. A 2% win required at most 5,240.63. The audit bounded loss below by 5,260.22, already too high to win. Both learners had seen exactly the same examples.
+
+### Limits on interpretation
+
+The fixed-curvature comparator became unstable. Its squared loss reached 5.02 × 10³³ to 7.81 × 10⁴¹ on mnist_09, _10 and _12, the only three digit streams clearing 2%. On har_09 it reached 1.81 × 10¹⁸¹. A runaway denominator makes the threshold easy to clear. Agreement with replay on these decisions says little about adaptation against a competitive stable learner. See the [recorded losses](audit/first/results.json) and [fixed update](audit/methods.py).
+
+The direct and prefix solvers increment the normal matrix and factor it afresh. The comparison also includes block Woodbury. **An incremental Cholesky factor update was never timed.** The ranking against that alternative is unknown. The study is closed at the original measurements.
 
 ## Measured results
 

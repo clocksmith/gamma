@@ -49,3 +49,7 @@ show historical paths; the [relocation map](../../docs/path-relocations-20261116
 connects them to the current layout. Keep full sibling closures for v2-v7 and curvature reproductions.
 Use each study README for explicit run/selection/confirmation commands and fresh
 output paths. Historical receipts retain their original identifiers and paths.
+
+## Reversible weight programs
+
+The [character comparison](compact_programs_v1/README.md) is closed. Both specialists and the full adapter lost to the untouched model on sealed decisions. Target-only development gains cost 7–10 points on other languages. The [touched-block comparison](compact_programs_v1/touched_backup/README.md) measures the original packets, including a separate intermediate rewind.
