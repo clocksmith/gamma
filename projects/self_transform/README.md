@@ -3,6 +3,11 @@
 The Node studies and Python neural-proposer studies live here as sibling
 versions. Each version owns its operator, tests and protocol.
 
+## Reversible Inkling specialization
+
+[Parked pending a compact, task-aligned direction](inkling_activation_ridge_v1/README.md).
+A GPU window alone cannot reopen the study.
+
 ## Sequential adaptation
 
 [Shift audit](shift_audit_v1/README.md) compares an endpoint bound with exact replay on recorded streams. It includes the failed rolling-window speed test and the separate MovieLens accuracy result. Run `./replay.sh check` from that directory.
