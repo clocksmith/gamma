@@ -250,7 +250,7 @@ const stop=()=>{
 };
 const {encode}=await import('./contrast.mjs');
 const {fit,dev:queries}=JSON.parse(read('inputs.json'));
-const begin=tick(),labels={},keys=[[],[]];
+const begin=tick(),labels={},pairedKeys=[[],[]];
 for(const item of fit){
   const messages=item.messages;
   const n=session.advanced.tokenizePrompt(messages,{useChatTemplate:true}).length;
@@ -260,10 +260,10 @@ for(const item of fit){
   labels[item.label]=r.targetTokenIds[0];
   for(const l of layers){
     assert(coverage[l][n-1]);
-    keys[l-22].push(normalized(new Float32Array(await snapshot(keyBuffers[l])).slice(0,W)));
+    pairedKeys[l-22].push(normalized(new Float32Array(await snapshot(keyBuffers[l])).slice(0,W)));
   }
 }
-const {packet,diagnostics}=encode(keys,fit,pin,labels);
+const {packet,diagnostics}=encode(pairedKeys,fit,pin,labels);
 log({type:'fit',ms:tick()-begin,labels,diagnostics,hex:packet.toString('hex')});
 assert.deepEqual(await digest(),base);
 const edited=await move(packet,1,'decision');
