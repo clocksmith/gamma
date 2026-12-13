@@ -1,16 +1,14 @@
 # Self-Transform v1: author handoff
 
-**Status:** independently preprint-ready for author preview; not submitted. This is the first submission candidate. The review is pinned to source `3afa5ebb5b496b2eac9010c0745fcb1733b23238` and the two hashes below. The independently reviewed update names the two fixed proposer snapshots on page one. The previous edition remains at `3239791b201eba40a626b5dd42051022c6efabee`.
+**Status:** December 12 reader revision for author preview; not submitted. Source revision `395ff497ce763ad333d0dc071d8a58cfb2c37677` in the isolated reader-fixes workspace. Verified by clean rebuild and replay. Independent editorial reviews on earlier versions do not apply to these exact bytes.
 
-- [Upload archive](arxiv-submission.tar.gz): 65 files, 4,793,581 bytes. SHA-256: `58ac25fc028a42153186b8ccd81813df703751c0429691360b15372fcc775043`.
-- [Expected PDF](main.pdf): 13 pages, two figures, six tables. SHA-256: `fc278ad52ae17f8ad34dc5e1153f01e190a7ce2ab95bc3526d30aa0d3d1dbe16`. The opening checkpoint forks and exact update replay are part of this edition.
-
-Independent delta-review SHA-256 `419f37a8a863c6a28580e9623de08e9a593c9af7ba5d652168adc9404cd7d31c`.
+- [Upload archive](arxiv-submission.tar.gz): 4,798,120 bytes. SHA-256: `78f8558d1bd84349f9c1941a20084c4176f79da09db57f4dd16f046c4aea3f36`.
+- [Expected PDF](main.pdf): 13 pages. SHA-256: `fe80653ee71975fa7b8032df1caf00badf7a024faa8dee43f13955f90378d6f9`. Figure 2 and Table 4 distinguish two fixed proposer snapshots.
 
 ## Author preview
 
 Title: *How Much of a Self-Modifying Optimizer's Gain Is Continued Training?*
-Author: Anthony Robledo. Primary: `cs.LG`; optional cross-list: `cs.AI`. Use the title and abstract from the reviewed manuscript. Sign in, confirm category eligibility or endorsement, choose the license, and upload the archive. Check arXiv's own compiled preview for figure placement, table widths, page breaks and resolved citations. The author decides whether to submit. [arXiv preview guide](https://info.arxiv.org/help/submit/index.html#verify-and-correct-your-submission).
+Author: Anthony Robledo. Primary: `cs.LG`; optional cross-list: `cs.AI`. Use the title and abstract from this manuscript. Sign in, confirm category eligibility or endorsement, choose the license, and upload the archive. Check arXiv's own compiled preview for figure placement, table widths, page breaks and resolved citations. The author decides whether to submit. [arXiv preview guide](https://info.arxiv.org/help/submit/index.html#verify-and-correct-your-submission).
 
 ## Claim boundary
 
