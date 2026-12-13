@@ -1,6 +1,6 @@
 # Self-Transform working revision
 
-[Read the 30-page draft](working.pdf) · [Claim and scope](CLAIM.md) · [Number trace](claims.md) · [Original release](../../../docs/papers/self-transform-matched-state/README.md)
+[Read the 31-page draft](working.pdf) · [Claim and scope](CLAIM.md) · [Number trace](claims.md) · [Original release](../../../docs/papers/self-transform-matched-state/README.md)
 
 **Draft, for independent review.** One argument connects the optimizer
 forks and weight programs. Give the control access to progress already
@@ -45,7 +45,9 @@ model inference and reconstructing a specialist from scratch.
 
 Page 24 [tests recurrent adapters](../inkling_warp_v10/README.md) and bounds how many opposite decisions one threshold can recover. The two new studies are development screens. The confirmation set remains sealed.
 
-Page 25 [tests four narrative policies](../inkling_warp_v11/README.md).
+Page 25 [replays twelve adapter fits](../inkling_warp_v11/revisit/README.md). Continuing to 25 updates changed 44 of 64 answers and left accuracy unchanged. An [independent decomposition](../inkling_warp_v11/attribution/README.md) measures how much of the fall in fitting loss was attainable by changing a cutoff.
+
+Page 26 [tests four narrative policies](../inkling_warp_v11/README.md).
 The comparison separates the underlying facts, their combination and
 the threshold used to report a decision. The model receives the rule in
 English. In [reports with two subjects](../inkling_warp_v11/binding/README.md),
@@ -53,9 +55,9 @@ marking which person or object the question addressed helped a text classifier.
 The same intervention left the total number of pairs Inkling solved unchanged.
 Neither development panel qualified. Both independent sets remain sealed.
 
-Page 26 [bounds every classifier of the binary factual answers](../inkling_warp_v11/ceilings/README.md). Scores retaining confidence order more pairs than that bound on order, with the same model calls. The ranking gain alone gives no increase in exact decisions.
+Page 27 [bounds every classifier of the binary factual answers](../inkling_warp_v11/ceilings/README.md). Scores retaining confidence order more pairs than that bound on order, with the same model calls. The ranking gain alone gives no increase in exact decisions.
 
-Page 27 [tests whether a merged adapter needs recovery bits](../inkling_warp_v11/native/README.md). A restricted starting alphabet permits an inverse with no such bits. For the same nine matrices an alternative needs just 19 to 25 bytes of recovery information. Both still need the adapter.
+Page 28 [tests whether a merged adapter needs recovery bits](../inkling_warp_v11/native/README.md). A restricted starting alphabet permits an inverse with no such bits. For the same nine matrices an alternative needs just 19 to 25 bytes of recovery information. Both still need the adapter.
 
 [Research assignment for the next experiment](RESEARCH_PROMPT.md)
 

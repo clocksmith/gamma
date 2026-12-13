@@ -46,3 +46,8 @@ content, representation and restoration checks.
   alphabet. The guarantee depends on that alphabet, a bounded shift and
   use of the identical factors. An ordinary merge with a small stream of
   ambiguity indices also recovers every original word.
+* The [extended optimizer comparison](../inkling_warp_v11/revisit/README.md)
+  repeated the earlier three-step adapters exactly. No recipe qualified
+  on all three tables. The [loss split](../inkling_warp_v11/attribution/)
+  distinguishes effects of a common cutoff from changes in separation.
+  It describes the scores and gives no causal allocation of the updates.

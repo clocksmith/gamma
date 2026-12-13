@@ -1,0 +1,70 @@
+\subsection{What did further adapter training change?}
+
+The weak three-step fits left a concrete objection. A comparison
+against an undertrained adapter could credit our method with a gain
+that ordinary training could supply. We returned to the three priority
+tables, reproduced the original factor bytes after three steps and
+continued to 25. We crossed two changes. A new schedule replaced
+the constant Adam rate of 0.0005 with cosine decay from 0.005 and
+an $L_2$ penalty of 0.001. A second initialization replaced the
+zero initial change with the best rank-four approximation to the
+negative loss gradient at each site, rescaled to one percent of the
+matrix norm. We charged an extra full derivative and the singular
+value decompositions (SVDs) to each such fit.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+& \multicolumn{2}{c}{Fitting loss} & \multicolumn{5}{c}{Known validation cases} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-8}
+Method & Start & End & Right & Ordered & Complete & Fixed & Lost \\
+\midrule
+@extendedRows@
+\bottomrule
+\end{tabular}
+\end{center}
+
+Loss averages the three tables equally. Validation counts cover
+64 decisions in 32 pairs, including the combined policy. Fixed and
+lost compare to the three-step adapters. Continued training changed
+@extendedFlip@ answers while leaving both the total correct and
+the number ordered unchanged. It raised complete pairs from two to
+five while losing both initial successes on the combined policy.
+We saved all twelve fits before scoring any on these known cases.
+The single six-thread CPU run took @extendedClock@ minutes.
+
+The SVD start pointed downhill at each site yet raised loss on all
+three tables. The derivative is local. It gives no such guarantee for
+a simultaneous finite change. Only @extendedFit@ of twelve fits met
+our requirement of loss below 0.35 and four correctly ordered training
+pairs. Ordinary continuation ordered all four on each task. On Appeal,
+it still completed none at the decision threshold.
+
+\paragraph{Partitioning the loss.}
+For a positive and negative score $p,n$, let $d=(p-n)/2$ and
+$c=(p+n)/2$. With a common offset $b$ and $s(x)=\log(1+\exp x)$,
+the pair contributes
+\[
+  \tfrac12\{s(-d-c-b)+s(-d+c+b)\}.
+\]
+Convexity and symmetry give the private optimum $b=-c$, with value
+$s(-d)$. Let $D$ average those private minima and $H$ be the minimum
+mean loss with one common offset per table. For the observed loss $L$,
+\[
+ L=D+(H-D)+(L-H).
+\]
+The three nonnegative terms measure within-pair gaps, the additional
+cost of sharing an offset and the cost removable by that offset.
+The first two cannot change when all scores on a table shift equally.
+
+The decrease in $L-H$ accounts for @earlyCommon@\% of the original
+three-step fall in loss. Fitting only an offset to the initial scores
+already gives @startCal@, below @earlyLoss@ after three updates. At
+step 25 that share falls to @laterCommon@\%. $D$ also falls from
+@withinStart@ to @withinEnd@. The
+\href{https://github.com/clocksmith/gamma/tree/b32471f1ca4bd3a7143550cacd328107b8a401bd/projects/self_transform/inkling_warp_v11/attribution}{independent calculation}
+describes which scores changed. It cannot identify how individual
+gradients produced the changes.
+
+\clearpage

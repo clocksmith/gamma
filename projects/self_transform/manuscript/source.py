@@ -296,6 +296,10 @@ from native_numbers import native_values
 native = native_values()
 assert not values.keys() & native.keys()
 values.update(native)
+from optimization_numbers import extended_values
+extended = extended_values()
+assert not values.keys() & extended.keys()
+values.update(extended)
 
 
 def fill(s):
@@ -375,6 +379,7 @@ full = (
     + fill(Path("audit.tex").read_text())
     + fill(Path("factors.tex").read_text())
     + fill(Path("recurrent.tex").read_text())
+    + fill(Path("optimization.tex").read_text())
     + fill(Path("narrative.tex").read_text())
     + fill(Path("signature.tex").read_text())
     + fill(Path("native.tex").read_text())
