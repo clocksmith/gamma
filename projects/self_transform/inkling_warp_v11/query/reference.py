@@ -14,9 +14,15 @@ def array(directory):
     info=json.loads(buf)
     meta=info['tensors']['model.layers.23.self_attn.q_proj.linear.weight']
     assert meta['shape']==[3072,2304] and meta['dtype']=='BF16'
-    with open(directory/info['shards'][meta['shard']]['filename'],'rb') as fp:
-        fp.seek(meta['offset'])
-        b=fp.read(meta['size'])
+    b=bytearray()
+    for segment in meta.get('spans',[meta]):
+        index=segment['shardIndex'] if 'shardIndex' in segment else segment['shard']
+        with open(directory/info['shards'][index]['filename'],'rb') as fp:
+            fp.seek(segment['offset'])
+            block=fp.read(segment['size'])
+            assert len(block)==segment['size']
+            b.extend(block)
+    assert len(b)==meta['size']==3072*2304*2
     return (np.frombuffer(b,'<u2').astype('<u4')<<16).view('<f4').reshape(3072,2304)
 
 def make(w):

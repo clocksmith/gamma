@@ -1,0 +1,19 @@
+qr.py: OK
+test_query.py: OK
+pin.sh: OK
+PLAN.md: OK
+PLAN.sha256: OK
+reference.py: OK
+check_query.py: OK
+[run-contract] run_name=iw11-query-words pairs_input_spec=query-only resume_from=none resume_stage=none decode=none eval_dataset_paths=none device=cpu schedule=mixed_from_start runtime_mode=cpu sweep_mode=after_train
+Traceback (most recent call last):
+  File "/home/x/deco-scratch/iw11-query-pin/reference.py", line 59, in <module>
+    print(json.dumps(main(Path(os.environ['MODEL'])),indent=2))
+                     ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/x/deco-scratch/iw11-query-pin/reference.py", line 47, in main
+    q,s,result=make(array(directory))
+                    ~~~~~^^^^^^^^^^^
+  File "/home/x/deco-scratch/iw11-query-pin/reference.py", line 17, in array
+    with open(directory/info['shards'][meta['shard']]['filename'],'rb') as fp:
+                                       ~~~~^^^^^^^^^
+KeyError: 'shard'
