@@ -20,3 +20,27 @@ is an integration revision. It has no independent publication verdict.
 
 The tests use a common model and fixed prompt contract. No new method
 claim relies on an advantage over an adapter with an unmatched budget.
+
+The [v5 verifier](../inkling_warp_v5/verify.sh) recounts both IQ03 sets
+from the task inputs and checks the first-two-number formatter. It also
+checks the original decision inputs, complete-pair scores, arithmetic,
+reverse collision, installation and inverse digests in alias.json and the
+separately authored composition cases against the locked GPU outputs.
+A correct pair requires an exact refusal and an exact quoted payload.
+The six pairs are the units, even when two model calls produced one reply.
+
+The scope of the model's actions is defined in DISPATCH.md and CHOICE.md.
+The mechanical check in dispatch_score.py reads each emitted instruction,
+checks any emitted SW05 packet against its four argument IDs, and tests the
+hashes of all touched rows. Non-execution is distinct from reversing an edit.
+The cache comparison uses raw strings and recorded hits in cached_score.py.
+In the original logs the capability check used a raw-handle property and
+skipped the cache. Only the separate scoped-session replay measures reuse.
+
+The mixed development stream in STREAM.md tests six predefined actions.
+stream_score.py checks the maximum conditional log probability, both
+embedded token mappings, installed projection digest, each removal and
+every complete response. The primary new paired cases were separate.
+The same fixed formatter applied to single-call controls after scoring
+is explicitly exploratory. direct_cost.py measures a twelve-request
+batch of the deterministic reference after inference has finished.

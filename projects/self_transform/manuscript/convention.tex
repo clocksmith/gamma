@@ -1,0 +1,173 @@
+\clearpage
+\subsection{When a weight program is equivalent to rewriting the input}
+
+Suppose a source tag decides whether to publish a record. In one local
+convention, \texttt{birch} means approved and \texttt{cedar} means denied.
+The numbers are identical within each pair. A model that refuses everything
+gets half the records right and never gets both members of a pair right.
+We ask how much of the improvement comes from communicating this dictionary.
+
+\paragraph{Changing the site of the edit.}
+Four demonstrations from two pairs defined the convention. On six other
+development pairs we first checked that the demonstrations sufficed.
+We then fitted a direction at each of the same two attention projections.
+We subtracted the paired keys at the answer position, removed their common
+component and balanced the retained coordinates against the mean key.
+The directions separated the four supports by sign. The edited model still
+refused every development record.
+
+A different program exchanged the input embedding rows for each tag and
+its corresponding word. The four rows were restored in @swapundo@ ms,
+including hash checks, in one measured reversal. The program carried
+four token IDs, a version, a model fingerprint and a checksum. The
+embedding exchanges use no arithmetic on the stored half-precision bits.
+
+\begin{center}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Method & Correct records & Complete pairs & False refusals \\
+\midrule
+@policyrows@
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{A complete pair.}
+At offset 17 and length 3, the input with \texttt{birch} required YES
+and the one with \texttt{cedar} required NO. The swap gave the model
+the vector for \texttt{approved} in the first record and for
+\texttt{denied} in the second. A direct replacement in the input gave
+the same two answers. This held for every development pair.
+
+\paragraph{Why the rewrite matters.}
+Let $E$ be the input embedding table, $P$ the permutation of token IDs
+and $E'_i=E_{P(i)}$. For every prompt $x$, $E'(x)=E(P(x))$.
+With the same subsequent operations and a separate output head, the
+first-step logits agree. Greedy continuations agree by induction while
+generated tokens are fixed points of $P$. A rewrite confined to the source
+field agrees only when no other input token is affected. This distinction
+has a cost. On one probe already tagged \texttt{approved}, the weight
+swap turned YES into NO. A field-specific rewrite leaves that input alone.
+Both edited and unedited models retained all eight arithmetic answers.
+
+\clearpage
+\subsection{Can two programs work together on new pairs?}
+On six new pairs we asked for NO when the record was ineligible and a
+quoted range otherwise. No training example combined these requirements.
+We locked the answers before opening the key. The 52-byte permutation
+and 500-byte coupled edit occupied different sites. Removing the former
+left the same projection hashes as installing the latter alone. Both
+inverses recovered the starting state and a repeated answer.
+
+\begin{center}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Procedure & Correct records & Complete pairs & Model calls \\
+\midrule
+@jointrows@
+\bottomrule
+\end{tabular}
+\end{center}
+
+The joint model withheld all six ineligible answers and gave six
+well-formed strings. Three endpoints were wrong. For 8192 bytes starting
+at 2451024, it ended at 2459207 instead of 2459215. In the staged test,
+the model decided eligibility before a separate request for a range.
+The joint model, staged edits and staged rewrite plus formatter passed
+exactly the same records. Policy examples demonstrated only the decision.
+The historical LoRA had separate training. In an exploratory check,
+reformatting the one-call rewrite or LoRA outputs also matched the
+same nine records. The prompted model said YES on all eligible
+requests, leaving no numbers to reformat. The direct rule read the tag
+mapping from the examples and calculated the end. These controls limit
+the claim to the feasibility of combining the behaviors.
+
+\paragraph{What does it cost to switch?}
+On this run we measured @switchon@ ms to install both programs and
+@switchoff@ ms to reverse them, summing verified moves. A resident
+@adapterbytes@-byte adapter took @adapteron@ ms to activate and
+@adapteroff@ ms to detach without those hash checks. Neither includes
+historical training. The extra integer buffers alone exceed the size
+of this adapter. The packet sizes cannot establish a memory win.
+
+\begin{center}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Procedure & Calls & Prompt tokens & Generation (s) \\
+\midrule
+@timings@
+\bottomrule
+\end{tabular}
+\end{center}
+
+These times include prompt processing. Each request in the demonstration
+arm processed all examples. The staged formatter reused the text replies.
+In a separate replay the cache reused 205 tokens on each of the next
+eleven calls. All twelve replies matched. This took @cachedseconds@ s
+with @cachemb@ MB of reported cache allocation. Response lengths
+differ between arms, so these times do not isolate decode speed.
+
+\clearpage
+\subsection{Who chooses the weight program?}
+\paragraph{Free text.}
+We gave the same model two written policies in opposite directions,
+interleaving them with two arithmetic blocks. The only valid commands
+were two tag names in approved-first order or \texttt{KEEP}.
+For example, when only gold could publish, the requested
+program was \texttt{gold silver}. Inkling wrote
+\texttt{approved source: gold} and \texttt{rejected source: silver}
+on separate lines. It also added labels under the opposite policy. Only one arithmetic block got \texttt{KEEP}.
+The decoder rejected all three invalid responses. No exchange ran.
+The model scored 3/8 on decisions, as did the base. A parser for
+the fixed policy grammar and an input rewrite scored 8/8.
+
+\paragraph{Constrained choice.}
+On a separate stream, the model scored three one-token actions from each
+written instruction. Two actions assigned opposite meanings to
+\texttt{green} and \texttt{blue}. The third preserved the base model.
+It chose green, no change, blue, no change, all correct. The two
+permutations reversed exactly. The edits raised policy accuracy from
+@routebase@/8 to @routeedit@/8 and preserved all four arithmetic
+responses. Substituting the chosen words in the input and reading the
+policy with a fixed parser each scored @routetext@/8. The twelve
+candidate evaluations cost @routecost@ seconds. The harness supplied
+the action vocabulary and restored the model between blocks. This
+demonstrates selection from a fixed menu.
+
+\paragraph{Selecting a combination.}
+We then asked Inkling to choose among no edit, the serializer, either
+policy and both possible policy--serializer pairs. Before each block,
+it scored six one-token instructions on its starting weights. We used
+the highest log probability. The downstream request specified the
+response type and omitted the mapping between source names and permission.
+
+\begin{center}
+\small
+\begin{tabular}{llrrrr}
+\toprule
+Request & Selection & Base & Weights & Text & Fixed \\
+\midrule
+@mixedrows@
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each cell counts complete responses out of two. Text used the same
+selection to rewrite tags and format ranges. Fixed read the grammar
+directly. The selector chose @chosen@ of five actions correctly. Its
+@nchoice@ evaluations took @choicecost@ s before @editedcost@ s of
+generation with the selected weights. The fixed text procedure spent
+@fixedcost@ s generating answers. These are single observations on a
+development stream. The selector did not learn from prior blocks.
+
+Both requested combinations produced the correct quoted range and
+refusal. The selector unnecessarily added formatting on the first
+block and skipped it when only formatting was required. The last two
+answers returned objects instead of strings. The weight and text
+paths produced identical replies. Every block restored its starting
+weights, but the six-action controller failed its prespecified test.
+The \href{https://github.com/clocksmith/gamma/tree/d3d2ffb46e5023812253d55b07ceca69175843cd/projects/self_transform/inkling_warp_v5}{paired cases, commands and state checks}
+are archived with a second offline verifier.

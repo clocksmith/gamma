@@ -1,6 +1,6 @@
 # Self-Transform working revision
 
-[Read the 15-page draft](working.pdf) · [Claim and scope](CLAIM.md) · [Number trace](claims.md) · [Original release](../../../docs/papers/self-transform-matched-state/README.md)
+[Read the 18-page draft](working.pdf) · [Claim and scope](CLAIM.md) · [Number trace](claims.md) · [Original release](../../../docs/papers/self-transform-matched-state/README.md)
 
 **Draft, for independent review.** One argument connects the optimizer
 forks and weight programs. Give the control access to progress already
@@ -11,23 +11,26 @@ part of the improvement we can credit to the proposed mechanism.
 
 The paper's new evidence is in section 6. It separates the initial
 half-precision study, integer rollback checks, regression replay, new
-range cases, and a development test of decision and format composition.
-The 500-byte program has a real implementation result. Neither an
-advantage over the strongest alternative nor learning to edit better
-is established.
+range cases, decision controls and a [new paired composition test](../inkling_warp_v5/README.md).
+On the mixed stream, Inkling chose three of five actions correctly and
+answered eight of ten requests. A text rewrite driven by the same choices
+matched every response. A fixed grammar reader and formatter answered
+all ten. The study establishes reversible switching on this checkpoint.
+It does not establish an advantage over the strongest alternative or
+learning to edit better.
 
 ## Build and verify
 
 From this folder in a full checkout, run `bash verify.sh` with Python 3.10+,
 Node 22, Poppler and Tectonic with its TeX resources already cached.
-It checks both frozen v1 files, the v3 and v4 logs, counterfactual
+It checks both frozen v1 files, the v3, v4 and v5 logs, counterfactual
 corruption tests, paired results, generated numbers, page count, references
 and rendered text. For the original comparator replay, see
 [verify-reference.sh](../inkling_warp_v3/verify-reference.sh). Remeasuring
 GPU timing requires the pinned hardware runtime.
 
-The source of this revision is source.py with abstract.tex, inkling.tex
-and conclusion.tex. It derives the unchanged optimizer sections and figures
+The source of this revision is source.py with abstract.tex, inkling.tex,
+convention.tex and conclusion.tex. It derives the unchanged optimizer sections and figures
 from the frozen archive. The rendered source and PDF go into build/.
 No release files are replaced. Do not upload this working copy. The source
 archive and preview in the release slot remain the v1 snapshot.
@@ -40,6 +43,7 @@ archive and preview in the release slot remain the v1 snapshot.
 | Reproducible comparisons and limits | [New code and receipts](../inkling_warp_v4/README.md) |
 | Independent blind range author and scorer | [Frozen inputs and rule](../inkling_warp_v4/SEAL.md) |
 | Independent manuscript review | Open |
-| Comparable economics including cached demonstrations and tuned adapters | Open |
-| Model-generated programs and matched strategy evolution | Untested |
+| Matched end-to-end economics | Open. The adapter had different preparation and supervision. |
+| Written policy to edit | [Compiler and constrained controller](../inkling_warp_v5/DISPATCH.md) |
+| Matched strategy evolution | Untested |
 | Author sign-off and submission | Open |

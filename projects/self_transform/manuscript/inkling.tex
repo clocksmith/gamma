@@ -2,12 +2,10 @@
 \section{Does a weight edit change the decision?}
 \label{sec:inkling}
 
-A checkpoint fork lets us hold past learning fixed. On handwriting we
-then varied the proposer while the classifier and its step sizes kept
-training. With Inkling 2 Mini we hold the model fixed at the start of each
-request and vary the program applied to its weights. An external compiler
-chooses the program. This isolates the effect of the edit. Whether the
-model could choose a better one is a separate attribution question.
+On handwriting we varied the proposer while both branches kept learning.
+Here an external compiler edits Inkling 2 Mini from a common checkpoint.
+We isolate what the edit changes before asking whether the model can
+learn to choose it.
 
 \paragraph{A correction we can inspect.}
 A client requests a byte range as a JSON string. On one record, the base
@@ -35,26 +33,37 @@ restored the starting integer codes, row scales and derived half-precision
 serving views. Quantization had changed the original loaded weights.
 Of @gap@ exact corrections, @fixes@ already contained the right endpoints.
 
+\begin{center}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Known sample & Base & Reformat base & IQ03 & Bytes & Full undo \\
+\midrule
+Strict & @start0@/24 & @formatted0@/24 & @end0@/24 & @length0@ & @seconds0@ s \\
+Tensor & @start1@/24 & @formatted1@/24 & @end1@/24 & @length1@ & @seconds1@ s \\
+\bottomrule
+\end{tabular}
+\end{center}
+An independent recount used the recorded texts and original inputs.
+Both arms retained the same eight arithmetic answers. Formatting the first
+two digit runs left one additional error per sample. On strict item 14
+the edit changed the final byte from 53683515 to 53683615. On tensor
+item 24 it changed 23975375 to 23985375. These two corrections on known
+inputs do not establish arithmetic transfer.
+
 \paragraph{Why was reversal slow?}
-The program stored the prompts needed to regenerate its input directions.
-At the output projections of attention layers 22 and 23, we can capture both keys before
-editing. During reversal we must restore the earlier layer before
-reconstructing the later key. A timed replay spent @prefill@ of @total@
-seconds on the eight support evaluations. Making the write itself
-instantaneous would leave nearly all of this time in place.
+The packet regenerates keys from prompts. Both sites can be read together
+before editing, but undo must first restore layer 22 to recover the clean
+layer 23 key at the attention output projection. Eight support evaluations took @prefill@ of @total@ seconds.
 
 \paragraph{A different representation.}
-We average the four entry keys separately at each site and keep the @selected@
-largest components in magnitude. A component uses twelve address bits,
-one sign bit and three magnitude bits. The decoder normalizes the resulting
-sparse key and constructs an output direction from two readout rows, the
-final normalization gain and a local convolution coefficient. These
-directions approximate the downstream effect. They require no training
-example during application or reversal. The program includes its layer
-addresses, operator, gain, token IDs, model fingerprint and checksum.
-To judge whether the program actually saves space we must compare recipes
-as well as expanded weights. For example, the earlier seeded adapter
-occupies 2.22 MB when expanded, but a 32-byte recipe regenerates it.
+We store the @selected@ largest components of each site's mean entry
+key from four examples (12 address, one sign and three magnitude bits).
+The decoder normalizes this sparse vector and estimates the output
+direction from two readout rows, the final normalization gain and a local
+convolution coefficient. The packet includes sites, operator, gain, token
+IDs, model fingerprint and checksum. It needs no prompt replay.
+Compare recipes too. A 32-byte seed recipe regenerates the 2.22 MB adapter.
 
 \clearpage
 \subsection{Expressivity, selection and cost}

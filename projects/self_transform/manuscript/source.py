@@ -99,6 +99,20 @@ values = dict(
         )
     ),
 )
+v5 = Path("../inkling_warp_v5")
+counts = readjson(v5 / "iq03.json")
+formatter = readjson(v5 / "format.json")
+for i, name in enumerate(("strict-range-string", "tensor-byte-range")):
+    t = v3["tasks"][name]
+    raw = counts[name]["target"]
+    assert raw["IQ03"] == t["metrics"]["edit"]["exact"] == formatter[name]["correct"]["edit"]
+    assert raw["base"] == t["metrics"]["base"]["exact"] == formatter[name]["correct"]["base"]
+    assert raw["losses"] == 0 and not formatter[name]["format_only"]
+    assert counts[name]["arithmetic"]["IQ03"] == counts[name]["arithmetic"]["base"] == 8
+    for key, number in dict(start=raw["base"], end=raw["IQ03"],
+                            formatted=formatter[name]["correct"]["format"],
+                            length=t["packet_bytes"], seconds=f"{t['undo_ms']/1000:.2f}").items():
+        values[key+str(i)] = number
 assert values["correct"] == v3["total_exact"]["trajectory"]
 assert values["base"] == v3["total_exact"]["native"]
 res = readjson(v4 / "fresh/score.json")
@@ -148,6 +162,114 @@ values["historical"] = round(statistics.median(inv["transitions_ms"][1:4:2]) / 1
 values["count"] = len(stream(v4 / "fresh/predictions.jsonl")) // 3
 values["rankcost"] = len(json.loads((v4 / "packets.json").read_text())[1]["hex"]) // 2
 assert values["rankcost"] == values["packet"]
+
+
+alias = readjson(v5 / "alias.json")
+policies = alias["score"]["arms"]
+values["swapundo"] = f"{alias['verified_ms'][1]:.2f}"
+values["policyrows"] = "\n".join(
+    f"{label} & {policies[k]['correct']}/12 & {policies[k]['both_correct_pairs']}/6 & "
+    + str(policies[k]['wrong_no']) + r" \\"
+    for label, k in [
+        ("Unedited", "base"),
+        ("Four demonstrations", "examples"),
+        ("Paired attention edit (500 B)", "contrast"),
+        ("Embedding exchange (52 B)", "swap"),
+        ("Rewrite source field", "rewrite"),
+        ("Lookup from examples", "lookup"),
+    ]
+)
+assert alias["matched_rewrite"] == 12 and alias["allows_composition"]
+assert policies["base"]["wrong_no"] == policies["contrast"]["wrong_no"] == 6
+assert alias["collision"]["2-birch"] == dict(original="YES", swapped="NO")
+
+
+joint = readjson(v5 / "combo.json")
+j = joint["arms"]
+ids = joint["correct_ids"]
+assert ids["both"] == ids["joint"] == ids["formatted"]
+assert joint["development_gates"] == {"joint": True, "both": True}
+assert j["joint"]["refusal_misses"] == j["joint"]["malformed"] == 0
+assert j["joint"]["wrong_payloads"] == 3
+values["jointrows"] = "\n".join(
+    f"{label} & {j[key]['correct']}/12 & {j[key]['both_correct_pairs']}/6 & "
+    + str(joint["costs"].get(key if key != "formatted" else "text", {}).get("requests", 0))
+    + r" \\"
+    for label, key in [
+        ("Base", "base"),
+        ("Policy demonstrations", "prompted"),
+        ("Source rewrite", "rewrite"),
+        ("Rewrite with range LoRA", "lora"),
+        ("Both programs", "joint"),
+        ("Staged programs", "both"),
+        ("Staged rewrite", "text"),
+        ("Staged rewrite and formatter", "formatted"),
+        ("Direct rule", "lookup"),
+    ]
+)
+
+
+sw = joint['switches']
+assert [x['type'] for x in sw[1:5]] == ['swap','move','swap','move']
+values['switchon'] = f"{sum(x['verifiedMs'] for x in sw[1:3]):.2f}"
+values['switchoff'] = f"{sum(x['verifiedMs'] for x in sw[3:5]):.2f}"
+values['adapterbytes'] = f"{sw[-3]['bytes']:,}"
+values['adapteron'] = f"{sw[-2]['ms']:.2f}"
+values['adapteroff'] = f"{sw[-1]['ms']:.2f}"
+
+
+post = readjson(v5 / "postprocess.json")
+assert all(post[a]["same_as_joint"] and post[a]["after"]==9 for a in ("lora","rewrite"))
+free = readjson(v5 / "dispatch.json")
+assert not free["gate"] and not free["verified_ms"]
+assert free["arms"]["weights"]["correct"] == free["arms"]["base"]["correct"] == 3
+assert free["arms"]["fixed"]["correct"] == 8
+assert [a == b for a,b in zip(free["commands"],free["expected"])] == [False, True, False, False]
+
+
+route = readjson(v5 / 'choice.json')
+assert route['gate'] and len(route['verified_ms']) == 4
+assert route['arms']['fixed']['correct'] == route['arms']['text']['correct']
+values.update(routebase=route['arms']['base']['correct'],
+              routeedit=route['arms']['weights']['correct'],
+              routetext=route['arms']['text']['correct'],
+              routecost=f"{sum(route['inference_ms'])/1000:.2f}")
+
+
+values["timings"] = "\n".join(
+    f"{label} & {cost['requests']} & {cost['tokens']} & {cost['generate_ms']/1000:.2f}" + r" \\"
+    for label,key in [
+        ("Base","base"), ("Rewrite","rewrite"), ("Policy demonstrations","prompted"),
+        ("Rewrite and LoRA","lora"), ("Both programs","joint"),
+        ("Staged programs","both"), ("Staged rewrite","text")]
+    for cost in [joint['costs'][key]]
+)
+
+
+cache = readjson(v5 / "cached.json")
+assert cache["eligible"] and cache["reuse"] == [0]+[205]*11
+values["cachedseconds"] = f"{cache['total_ms']/1000:.2f}"
+values["cachemb"] = f"{cache['allocated']/1e6:.1f}"
+
+
+mixed = readjson(v5 / "stream.json")
+assert mixed["actions"]=="EEAFA" and mixed["outputs"]["weights"]==mixed["outputs"]["text"]
+assert mixed["correct"]==dict(base=6,weights=8,text=8,fixed=10) and not mixed["gate"]
+pretty = {"A":"Leave alone", "B":"Range", "C":"Green", "D":"Blue",
+          "E":"Green and range", "F":"Blue and range"}
+tasks = ["Green, decision", "Green, range", "Arithmetic", "Blue, range", "Range only"]
+assert mixed["expected_actions"] == "CEAFB"
+scores = mixed["correct_by_record"]
+values["mixedrows"] = "\n".join(
+    f"{tasks[i]} & {pretty[action]} & " +
+    " & ".join(str(sum(scores[k][2*i:2*i+2])) for k in ("base","weights","text","fixed")) + r" \\"
+    for i,action in enumerate(mixed["actions"])
+)
+values["chosen"] = sum(a==b for a,b in zip(mixed["actions"],mixed["expected_actions"]))
+values["choicecost"] = f"{mixed['selected_ms']/1000:.2f}"
+values["nchoice"] = mixed['charged_scoring_calls']
+values["editedcost"] = f"{mixed['generation_ms']['weights']/1000:.2f}"
+values["fixedcost"] = f"{mixed['generation_ms']['fixed']/1000:.2f}"
 
 
 def fill(s):
@@ -217,6 +339,7 @@ full = (
     + fill(Path("abstract.tex").read_text())
     + body
     + fill(Path("inkling.tex").read_text())
+    + fill(Path("convention.tex").read_text())
     + related
     + fill(Path("conclusion.tex").read_text())
     + "\n"

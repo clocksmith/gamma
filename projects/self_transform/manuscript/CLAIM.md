@@ -21,3 +21,8 @@ content, representation and restoration checks.
   [W-ISA](https://github.com/eax/w-isa). No first-edit or first-router claim.
 * Open for independent review, author approval and any submission. Do not
   attribute model-directed self-improvement to an externally fitted edit.
+* The [new pairs](../inkling_warp_v5/COMBINATION.md) test behavioral
+  composition. The staged text formatter ties the programs. The
+  [free-text compiler](../inkling_warp_v5/DISPATCH.md) is scored strictly.
+  Choosing among [three actions](../inkling_warp_v5/CHOICE.md) is a
+  separate controller test. Neither controller updates its own strategy.
