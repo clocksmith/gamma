@@ -20,7 +20,17 @@ actual = {}
 partial = {}
 for filename in sys.argv[1:]:
     rows = records(filename)
-    assert rows[0]["source"] == hashfile("controls.mjs")
+    # The common header hardcodes run.mjs. Require the independent live pin.
+    assert rows[0]["source"] == hashfile("run.mjs")
+    pin = Path(filename).with_suffix(".pin").read_text().splitlines()
+    for name in ("run.mjs", "controls.mjs"):
+        assert hashfile(name) + "  " + name in pin
+    assert pin[-1].split()[1:] == ["node", "controls.mjs", filename, "prompt"]
+    for line in Path("controls.sha256").read_text().splitlines():
+        digest, path = line.split()
+        assert path + ": OK" in pin
+        if Path(path).is_file():
+            assert hashfile(path) == digest
     assert rows[0]["pin"] == records("d1.jsonl")[0]["pin"]
     for row in rows:
         if row["type"] != "off":
