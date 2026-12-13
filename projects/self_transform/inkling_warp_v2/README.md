@@ -1,5 +1,46 @@
 # Frozen Inkling 2 Mini edits improved byte-range formatting on fresh records
 
+## Abstract
+
+Can one pretrained language model choose or compose compact edits to its own
+weights at inference time, improve on the task at hand, and then restore its
+starting weights bit for bit? We call that reversible self-transformation.
+Selecting an existing edit and constructing a new one are distinct tests.
+Learning to improve the editing strategy is a separate question.
+
+We test two parts of that goal separately. Externally selected FP16 edits
+raised exact answers from 9/48 to 30/48 on fresh records under the same
+byte-range instruction. The trained LoRA reference scored 25/48 with an
+unmatched training budget. Nineteen of 21 corrections were formatting fixes.
+That run restored saved FP16 buffers. In a separate test, 505- and 479-byte
+programs reversed overlapping edits exactly on quantized integer weights,
+with about 27 seconds per standalone undo and no measured memory advantage.
+We have not shown the quality gain and exact inversion in the same
+implementation, or demonstrated model-led selection or composition.
+
+## Prior work and the next test
+
+[Transformer-Squared](https://arxiv.org/abs/2501.06252) selects and mixes
+trained changes to the singular components of model weights at inference time.
+[LoraHub](https://arxiv.org/abs/2307.13269) composes existing LoRA adapters
+for unseen tasks from a few examples. Neither runtime specialization nor
+composition is our novelty claim. The question is whether tiny weight
+programs with exact undo deliver a better quality-cost tradeoff.
+
+Test one reversible implementation on distinct held-out skills. Compare
+model-led selection with fixed routing, cached few-shot prompting, and
+resident adapters under matched examples and explicit resource limits.
+Measure quality and retention alongside construction, resident memory,
+context and cache costs, switching, and undo. Verify the restored weight
+bytes. Report selection of existing edits separately from construction and
+composition. A win does not require a selector that learns to improve itself.
+
+This study is separate from the
+[matched-state optimizer paper](../../../docs/papers/self-transform-matched-state/README.md),
+which tests changes to a training rule against matched continued training.
+
+## Results
+
 Two frozen trajectory edits passed the [original decision rule](../inkling_warp_v1/confirm_gate.md)
 on fresh, separately authored records. Their combined exact count rose from
 9/48 for unedited Inkling to 30/48. The reference LoRAs scored 25/48.
