@@ -116,3 +116,37 @@ The six warmup positions cover both convolutions. The first three leave the
 sequence after the attention convolution. Only the final target positions
 reach the readout. CPU precision and packed expert kernels differ from
 Doppler GPU, so compare slopes to the same CPU implementation.
+
+## Independent comparison
+
+The GPU trajectory screen used [the frozen method](TRAJECTORY.md).
+The live provider guard discarded one overlapping request after 45
+completed generations. The resumed process verified the original runner
+and matrix fingerprints, reconstructed both selected programs from their
+packets and skipped all previously recorded responses. No loss or
+parameter was reselected.
+
+The conditional confirmation uses the precommitted [decision rule](confirm_gate.md).
+Cases and scorer came from separate authors. Only prompts go to Jupiter.
+A fresh process loads each packet at the chosen scale from the deployment
+file, regenerates support directions, and checks the resulting matrix hashes.
+The LoRA role activates the original resident reference for the same task.
+No test answer is used in construction.
+
+```sh
+shasum -a 256 -c CONFIRM.sha256
+shasum -a 256 -c DEPLOY.sha256
+python3 -B tail_audit.py first/tail.jsonl | cmp first/tail-summary.json -
+(cd fresh && shasum -a 256 -c CASES.sha256 && python3 -B -m unittest -q test_score)
+(cd fresh && python3 -B check.py | cmp predictions.jsonl -)
+(cd fresh && python3 -B score.py cases.json predictions.jsonl | cmp score.json -)
+```
+
+For a new inference replay in the same scratch environment, after
+trajectory.py, run confirmation.py. Put the two deployed choices and
+prompts.jsonl in a fresh subdirectory named fresh. Use launch_fresh.sh
+with DEPLOY.sha256 and WALK.sha256 present and no previous responses.
+If the guard stops on provider use, wait for it to be idle and resume
+the identical script. After completion, export the saved rows with
+fresh/check.py and score separately. The independent scorer exits 0 for
+a pass, 1 for a valid failed gate and 2 for malformed inputs.
