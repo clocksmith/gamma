@@ -1,0 +1,8 @@
+set -euo pipefail
+export CUDA_VISIBLE_DEVICES='' ROCR_VISIBLE_DEVICES='' HIP_VISIBLE_DEVICES=''
+export OMP_NUM_THREADS=6 MKL_NUM_THREADS=6 OPENBLAS_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false
+echo "[run-contract] run_name=iw10 pairs_input_spec=train.json resume_from=none resume_stage=none decode=binary eval_dataset_paths=validation.json device=cpu schedule=mixed_from_start runtime_mode=packed-cpu sweep_mode=after_train"
+sha256sum -c LOCK.sha256
+python3 -B build.py
+test ! -e predictions.jsonl
+nice -n 10 timeout 95m python3 -B run.py > events.jsonl
