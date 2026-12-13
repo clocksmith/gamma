@@ -33,8 +33,9 @@ source += '''
     for seed in [None] + list(range(1789368711,1789368775)):
         keys = k if seed is None else t.randn(k.shape, generator=t.Generator().manual_seed(seed))
         d=F.normalize(u).T @ F.normalize(keys)
-        d/=d.norm()
-        assert abs(d.norm().item()-1)<1e-5
+        d/=d.double().norm()
+        unit=d.double().norm().item()
+        assert abs(unit-1)<1e-5
 
         def slope(expected):
             with ad.dual_level():
@@ -54,7 +55,7 @@ source += '''
         cache,y=held,labels[1]
         q_slope=slope(unseen)
         q_loss,_,r,_=execute(W+step*d)
-        report('direction', seed=seed, train_slope=train_slope, grid=grid, step=step,
+        report('direction', seed=seed, norm=unit, train_slope=train_slope, grid=grid, step=step,
                query_slope=q_slope, query_loss=q_loss.mean().item(),
                changed=(routes.sort(-1).values!=r.sort(-1).values).any(-1).sum().item(),
                per_row=[l.mean().item() for l in q_loss.split([r[-1] for r in held])])

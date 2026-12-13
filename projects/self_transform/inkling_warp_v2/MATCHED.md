@@ -13,3 +13,11 @@ Report the anchored rank, signed and absolute slopes and selected query NLL
 against all 64 draws. One dataset and one direction family. Seeds do not
 replicate tasks. No claim about open generation from this diagnostic.
 Allow CPU work during GPU inference if memory guards hold. No speed claims.
+
+The initial c5ceb2d6a diagnostic halted on its unit-length assertion before
+the first random direction completed. A 2304 by 3072 FP32 Gaussian tensor
+normalised with PyTorch's FP32 norm measured 1.00002432 by the same norm
+and 1.00020257 in FP64. Use FP64 accumulation for the Frobenius norm and
+the unchanged 1e-5 check for every arm, keeping FP32 directions and tail.
+Restart from scratch. The partial CPU record in interrupted is excluded.
+No change to seeds, data, search, the GPU comparison or any threshold.
