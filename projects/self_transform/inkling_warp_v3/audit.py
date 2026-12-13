@@ -103,6 +103,13 @@ def quality(task, answers):
 
 def audit(log):
     assert log[-1]["type"] == "done"
+    assert all(
+        r["pin"] == "ddc09c8c476cdecd9959c531842907f43f02a7c7db65f2e2fe6f3b522bcead17"
+        and r["engine"] == "0.2.10"
+        for r in log
+        if r["type"] == "open"
+    )
+    assert all(r["vendor"] == "amd" for r in log if r["type"] == "loaded")
     assert log[-1]["end"] == [r["start"] for r in log if r["type"] == "open"][-1]
     assert all(
         r["source"] == hashlib.sha256(Path("qualify.mjs").read_bytes()).hexdigest()
@@ -110,6 +117,16 @@ def audit(log):
         if r["type"] == "open"
     )
     setups = [r for r in log if r["type"] == "setup"]
+    assert all(
+        (r["sites"], r["profile"], r["sessionCap"], r["slidingWindow"])
+        == ([22, 23], 8192, 512, 1024)
+        for r in setups
+    )
+    assert all(
+        (r["codeBytes"], r["scaleBytes"], r["factorBytes"], r["keyBytes"])
+        == (28311552, 18432, 344064, 73728)
+        for r in setups
+    )
     base = setups[0]["base"]
     assert all(
         s["base"] == base and s["original"] == setups[0]["original"] for s in setups
@@ -185,6 +202,23 @@ def audit(log):
             apply_ms=round(on["ms"], 2),
             undo_ms=round(off["ms"], 2),
             resident_median=resident,
+            cold_off_verified_moves_ms=round(
+                sum(
+                    r["verifiedMs"]
+                    for r in trial
+                    if r["type"] == "move" and r["path"] == "cold-off"
+                ),
+                2,
+            ),
+            cold_off_outside_moves_ms=round(
+                off["ms"]
+                - sum(
+                    r["verifiedMs"]
+                    for r in trial
+                    if r["type"] == "move" and r["path"] == "cold-off"
+                ),
+                2,
+            ),
             undo_pass=0 < off["ms"] < 3000,
         )
     totals = {
@@ -208,7 +242,7 @@ def audit(log):
         proceed=all(gates.values()),
         scored_answers=len(answers_all),
         generation_ms=round(sum(r["ms"] for r in answers_all), 2),
-        support_passes=sum(r.get("passes", 0) for r in log),
+        completed_stage_support_passes=sum(r.get("passes", 0) for r in log),
         prompt_tokens=sum(r["promptTokens"] for r in answers_all),
         replayed_digests=len([r for r in log if r["type"] == "move"]),
         loads=len(setups),

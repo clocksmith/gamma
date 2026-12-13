@@ -28,6 +28,12 @@ both numbers in 19 of the 21 corrections. A separate integer replay restored
 overlapping edits exactly on the quantized representation. Each undo took
 about 27 seconds for a single edit. No evolving proposer was tested.
 
+[IQ03 on Jupiter](inkling_warp_v3/README.md) reproduced all 48 archived
+edit outputs and reversed exactly on the same quantized representation.
+It scored 30/48 versus 9/48 on the known range records. Packet-only undo
+took 25.52 and 25.33 seconds, missing the three-second gate. The faster
+resident switch kept 344,064 bytes of factors. No new holdout was opened.
+
 ## Sequential adaptation
 
 [Shift audit](shift_audit_v1/README.md) compares an endpoint bound with exact replay on recorded streams. It includes the failed rolling-window speed test and the separate MovieLens accuracy result. Run `./replay.sh check` from that directory.

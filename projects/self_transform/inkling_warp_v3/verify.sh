@@ -7,5 +7,6 @@ bash pin.sh | cmp - RUN.sha256
 node --check qualify.mjs
 node test.mjs
 node check-packets.mjs
+python3 -B check-log.py
 python3 -B audit.py | cmp - summary.json
 python3 -B -m unittest -q test_audit
