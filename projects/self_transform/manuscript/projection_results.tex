@@ -1,0 +1,64 @@
+\subsection{Do the edits change which cases the model gets right?}
+\label{sec:projection-results}
+
+The preceding study had little room for improvement. For this
+development experiment, we required base errors in at least six of
+eight pairs and at least four correct decisions. Return eligibility
+(14/16) and detecting conflicting refund reports (11/16) failed the
+first condition. We kept those results and tried a third task.
+All three screens were constructed by the experimenter. We did not
+open an independent evaluation set.
+
+\paragraph{A deadline crossed by one day.}
+A reply is late after more than two weekdays, excluding the filing day.
+For a request filed on Wednesday, March 19, 2025, a Sunday reply
+is on time and a Monday reply is late. The model answered NO to both.
+The constant rank displacement changed only the Sunday answer
+to YES. It then got both cases wrong. Each pair differed in the reply
+date. Correct pairs require both answers.
+
+\begin{center}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Method & Decisions /16 & Pairs /8 & Retained /4\\
+\midrule
+@projectionRows@
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Scores moved farther than decisions.}
+The largest absolute change in the YES minus NO margin was @maxMove@
+for the selected nonlinear edit. It changed no decisions. Translation
+fixed two and broke one. Across all eight weight trials the median
+verified undo took @verifiedProjection@ ms, including a 14.16 MB
+readback. These measurements concern one internal matrix.
+
+\paragraph{Could a different threshold rescue the edit?}
+To get both answers right with one threshold, the late reply must
+have a strictly higher YES margin than its on-time counterpart.
+The base ordered @orderedBase@ of eight pairs this way, proportional
+coupling @orderedLinear@ and nonlinear coupling only @orderedNonlinear@.
+No common shift of the nonlinear scores can fix the ordering of the
+other five pairs.
+
+\paragraph{What else suffices?}
+The subsequent controls used the same fitting cases. The resident
+adapter fitted one input direction from paired examples. The
+activation alternatives moved gated inputs, so equal relative movement
+has a different meaning from equal weight movement. Retrieval added
+four examples to the prompt. A separate @projectionBytes@-byte classifier
+stored signs of a direction estimated on final hidden vectors. It got
+@sharedCorrect@ decisions right but lost two unrelated answers. It
+requires access to hidden features. A calendar routine solved all cases
+without a model. This experiment separates the ability to reverse
+weights from the ability to learn a decision rule. The nonlinear
+comparison did not qualify for testing autonomous selection.
+
+A separate one-token generation replay matched all retrieval answers.
+With @cacheHits@ cache hits in sixteen requests, generation took
+@cachedSeconds@ s compared with @coldSeconds@ s for fresh prefills on
+this stream. The \href{https://github.com/clocksmith/gamma/tree/1d23e238c8687d6b879688912ffabeced0c5d4cf/projects/self_transform/inkling_warp_v7}{records and independent recount}
+distinguish generation from forced choice.
+\clearpage

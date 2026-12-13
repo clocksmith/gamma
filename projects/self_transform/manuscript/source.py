@@ -274,6 +274,8 @@ values["fixedcost"] = f"{mixed['generation_ms']['fixed']/1000:.2f}"
 
 from fork_numbers import fork_values
 values.update(fork_values())
+from projection_numbers import projection_values
+values.update(projection_values())
 
 
 def fill(s):
@@ -346,6 +348,8 @@ full = (
     + fill(Path("convention.tex").read_text())
     + fill(Path("decision.tex").read_text())
     + fill(Path("decision_results.tex").read_text())
+    + fill(Path("coupled.tex").read_text())
+    + fill(Path("projection_results.tex").read_text())
     + related
     + fill(Path("conclusion.tex").read_text())
     + "\n"

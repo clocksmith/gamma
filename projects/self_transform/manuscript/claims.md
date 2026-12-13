@@ -64,3 +64,36 @@ after unsealing uses the labels and cannot be credited to any selector.
 The [distance check](../inkling_warp_v6/BOUND.md) asks about a separate
 mask for each individual query. Neither analysis uses the test set to fit
 or choose a new strategy.
+
+## Internal coupled projection
+
+The [operator](../inkling_warp_v7/OPERATOR.md) uses the ordered finite
+binary16 grid. The starting projection digest equals the archived
+layer-23 digest from the earlier development tests. The inverse restores
+both signs of zero. No guarantee is made for paths leaving the grid.
+The [development screens](../inkling_warp_v7/DEVELOP.md) came from the
+builder. Enrollment was conditional on mistakes in at least six pairs.
+
+The [primary device log](../inkling_warp_v7/e1.jsonl) contains every
+installed digest, the CPU prediction of that digest and every restored
+digest. run.sha256 and replay_packets.mjs bind the site and discrete
+coefficients. report.py derives both polarity choices and all decision
+counts from native logits. The support criterion was independent of
+the 16 evaluation labels. The controls are separate exploratory
+diagnostics. The alternative runner's first record names the wrong
+entry-point hash. control_score.py requires a separate runtime pin and
+launch-time strict validation evidence, documented in REPLAY.md.
+The decision gate failed. The take-away concerns the measured ability
+of one projection to influence a score without improving a decision.
+
+The ordering diagnostic needs no refit. Subtract the NO score from the
+YES score for each answer in a pair. If the margin on the late item
+is no higher, a common threshold cannot put the late item alone above
+it. The oriented counts in decision-check.json bound the number of
+complete pairs. The [independent scorer](../inkling_warp_v7/v7judge.py)
+recomputed the primary development verdict from the same logs.
+
+[Prefix replay](../inkling_warp_v7/CACHE.md) compares the raw generated
+tokens under two cache policies and the binary forced choices from the
+earlier retrieval trial. Elapsed totals sum timed generation calls
+only. The timed API calls exclude shared preparation and model loading.

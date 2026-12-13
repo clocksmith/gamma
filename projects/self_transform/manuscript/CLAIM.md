@@ -31,3 +31,8 @@ content, representation and restoration checks.
   The base already got every post-fork decision right. The result rules
   out the proposed gain on this stream and cannot identify whether a
   better selector would help on harder tasks.
+* The [binary16 projection study](../inkling_warp_v7/README.md) moved
+  beyond final readout exchanges. The nonlinear program passed its
+  inverse test and failed its decision test. This experiment permits
+  no claim about autonomous selection, a nonlinear advantage, or a
+  predictive rule on unseen tasks.

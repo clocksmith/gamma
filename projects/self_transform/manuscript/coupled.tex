@@ -1,0 +1,62 @@
+\subsection{What if the edit changes an internal projection?}
+\label{sec:coupled}
+
+A signed readout can change a binary decision without changing how
+the model represents the question. We moved the intervention upstream
+to the matrix that maps gated attention into layer 23. We asked
+whether making one weight's change depend nonlinearly on its neighbor
+helps when the total movement is held fixed.
+
+\paragraph{Reversing the actual weights.}
+The earlier integer programs restored a quantized starting point.
+Here we use a different coordinate system. Assign consecutive integer
+ranks to all finite binary16 values, ordering negative zero immediately
+before positive zero. The ranks range from $-31744$ through $31743$.
+For ranks $x,y$ of two weights in the same row, apply
+\[
+   x'=x+F(y),\qquad y'=y+G(x').
+\]
+The inverse first subtracts $G(x')$ from $y'$ and then subtracts $F(y)$
+from $x'$. Each increment is an integer determined by the other
+coordinate. Refuse an edit before writing anything if any intermediate
+rank would leave the finite interval. This gives an injection on accepted
+inputs with an exact inverse on its image. The proof does not assume
+that floating-point addition is reversible. Coupling and integer maps
+have precedents in \href{https://arxiv.org/abs/1605.08803}{Real NVP}
+and \href{https://arxiv.org/abs/1905.07376}{integer discrete flows}.
+
+\paragraph{One format, four transformations.}
+We compared a constant displacement, two proportional shears, a
+three-shear approximation to rotation and two nonlinear shears. The
+last use a shared 256-entry table for sine and one minus cosine. The
+proportional and rotation controls refer to the rank grid. Decoded
+floating-point spacings depend on the exponent. Consequently even
+the proportional control can move real weights nonlinearly.
+
+Four pairs of labeled questions supplied the input to the projection.
+We normalized each input and summed the vectors with signs from
+the labels. Of 1,536 adjacent pairs of columns, we took the 32 with
+the largest two-coordinate norms in this contrast. Row signs came
+from the difference between the frozen YES and NO output weights.
+Those signs are a hypothesis about a useful direction through the
+rest of the network. No gradient through the downstream computation
+was used. Each method chose between two polarities by binary loss
+on the same eight fitting examples.
+
+\paragraph{What was matched.}
+Each 304-byte program addresses $32\times2\times2304=147{,}456$
+weights. We calibrated displacement on the decoded values to half the
+norm of those weights, within 0.005 in relative units. Each installed
+matrix had to match a separate CPU computation. Each inverse had to
+restore the original projection digest and the scores of an unrelated
+probe after reset. Preparation and verification used full-matrix
+readbacks. The inverse itself used the packet, decoder and unchanged
+readout, without a backup of the starting projection.
+
+\paragraph{What the packet omits.}
+The shared codec, shader and dispatch sources occupy 5,149 bytes.
+The 512-byte lookup table expands to 1,024 bytes on the device.
+Row signs, dispatch parameters and a status flag need 9,488 more
+bytes. Temporary readbacks and the runtime are additional costs.
+Program size alone cannot tell us the peak memory requirement.
+\clearpage
