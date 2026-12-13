@@ -31,16 +31,16 @@ GAMMA = Path(__file__).resolve().parents[3]
 LIT = GAMMA / "projects/algorithm_solver/literals"
 sys.path.insert(0, str(LIT / "sixbit-peel-v1"))
 
-# 20 multi-file npm packages strictly disjoint from v1, v2, v3.1, and the aborted
-# initial v3.2 pool (which yielded only 3/4 packages before exit).
+# 20 large multi-file npm packages strictly disjoint from v1, v2, v3.1, and prior
+# aborted v3.2 pool drafts (which exited before writing any questions).
 POOL_V3_2 = [
-    "lodash-es", "rxjs", "fp-ts", "immutable",
-    "markdown-it", "liquidjs", "undici", "d3-array",
-    "d3-scale", "d3-shape", "d3-geo", "d3-time",
-    "esprima", "recast", "chalk", "yargs",
-    "commander", "winston", "got", "axios",
+    "mathjs", "underscore", "async", "highlight.js",
+    "katex", "moment", "webpack", "eslint",
+    "sinon", "mocha", "leaflet", "prismjs",
+    "terser", "chart.js", "gl-matrix", "chroma-js",
+    "simple-statistics", "escodegen", "chai", "bluebird",
 ]
-SEED_TEXT = "sixbit-v3.2-git-frozen-prospective-v2-2026-12-13:" + ",".join(POOL_V3_2)
+SEED_TEXT = "sixbit-v3.2-git-frozen-prospective-v3-2026-12-13:" + ",".join(POOL_V3_2)
 EXTS = (".ts", ".js", ".mjs", ".cjs")
 SKIP_DIRS = {"node_modules", "vendor", "test", "tests", "__tests__"}
 TARGET_PACKAGES = 4

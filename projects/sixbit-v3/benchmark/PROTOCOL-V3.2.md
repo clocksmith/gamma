@@ -6,9 +6,9 @@ all Lean 4 checker sources under `lean_checker/` (with `AXIOMS-VERIFIED.txt`), a
 to git **BEFORE** any package in `POOL_V3_2` is fetched from npm.
 
 ## 1. Fresh Disjoint Package Pool & Corpus Selection
-- **Pool (20 multi-file npm packages, 100% disjoint from v1, v2, v3.1, and the aborted initial v3.2 pool that exited after yielding only 3/4 packages):**
-  `lodash-es, rxjs, fp-ts, immutable, markdown-it, liquidjs, undici, d3-array, d3-scale, d3-shape, d3-geo, d3-time, esprima, recast, chalk, yargs, commander, winston, got, axios`.
-- **Deterministic order:** SHA-256 of `"sixbit-v3.2-git-frozen-prospective-v2-2026-12-13:" + ",".join(POOL_V3_2) + ":" + pkg`.
+- **Pool (20 large multi-file npm packages, 100% disjoint from v1, v2, v3.1, and prior aborted pool drafts that exited before writing any questions):**
+  `mathjs, underscore, async, highlight.js, katex, moment, webpack, eslint, sinon, mocha, leaflet, prismjs, terser, chart.js, gl-matrix, chroma-js, simple-statistics, escodegen, chai, bluebird`.
+- **Deterministic order:** SHA-256 of `"sixbit-v3.2-git-frozen-prospective-v3-2026-12-13:" + ",".join(POOL_V3_2) + ":" + pkg`.
 - **Selection:** Take the first 4 packages yielding at least 2 disjoint rank-inconclusive groups using the exact v3.1 structural filter (`3–6` files, `2–14 KB`, `nullity >= 3`, `max_block_len >= 120`, sliding windows ordered by SHA-256 of joined file hashes, zero SHA-256 overlap with all prior corpora).
 - **Questions:** `4 packages x 2 groups x 2 rules (W2_cap160, W2_uncapped) x 3 budgets (rank, rank+1, rank+2) = 48` unseen rank-inconclusive questions.
 - **Direct on-disk raw-file verification:** Every extracted npm file is persisted verbatim to `<raw_dir>/<group>/file_<i>.src` with pinned SHA-256; `check_sixbit_v3_lean.py` passes those on-disk paths directly to `sixbit-lean-check --raw` (`"no"`) and `--yes-raw` (`"yes"`) without extracting source texts from JSON.
