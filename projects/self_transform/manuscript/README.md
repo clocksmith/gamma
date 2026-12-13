@@ -1,6 +1,6 @@
 # Self-Transform working revision
 
-[Read the 28-page draft](working.pdf) · [Claim and scope](CLAIM.md) · [Number trace](claims.md) · [Original release](../../../docs/papers/self-transform-matched-state/README.md)
+[Read the 29-page draft](working.pdf) · [Claim and scope](CLAIM.md) · [Number trace](claims.md) · [Original release](../../../docs/papers/self-transform-matched-state/README.md)
 
 **Draft, for independent review.** One argument connects the optimizer
 forks and weight programs. Give the control access to progress already
@@ -50,6 +50,8 @@ The comparison separates the underlying facts, their combination and
 the threshold used to report a decision. The model receives the rule in
 English. The independent confirmation files remain sealed.
 
+Page 26 [bounds every classifier of the binary factual answers](../inkling_warp_v11/ceilings/README.md). Scores retaining confidence order more pairs than that bound on order, with the same model calls. The ranking gain alone gives no increase in exact decisions.
+
 [Research assignment for the next experiment](RESEARCH_PROMPT.md)
 
 ## Build and verify
@@ -63,7 +65,7 @@ and rendered text. For the original comparator replay, see
 GPU timing requires the pinned hardware runtime.
 
 The source of this revision is source.py with abstract.tex, inkling.tex,
-convention.tex, decision.tex, decision_results.tex, fork_numbers.py, coupled.tex, projection_results.tex, projection_numbers.py, lattice.tex, lattice_results.tex, lattice_numbers.py, audit_numbers.py, audit.tex, factors.tex, recurrent_numbers.py, recurrent.tex, narrative.tex, narrative_numbers.py and conclusion.tex. It derives the unchanged optimizer sections and figures
+convention.tex, decision.tex, decision_results.tex, fork_numbers.py, coupled.tex, projection_results.tex, projection_numbers.py, lattice.tex, lattice_results.tex, lattice_numbers.py, audit_numbers.py, audit.tex, factors.tex, recurrent_numbers.py, recurrent.tex, narrative.tex, narrative_numbers.py, signature.tex, signature_numbers.py and conclusion.tex. It derives the unchanged optimizer sections and figures
 from the frozen archive. The rendered source and PDF go into build/.
 No release files are replaced. Do not upload this working copy. The source
 archive and preview in the release slot remain the v1 snapshot.

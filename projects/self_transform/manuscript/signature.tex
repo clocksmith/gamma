@@ -1,0 +1,69 @@
+\subsection{Can a better decision rule repair the extracted facts?}
+
+The two policies with room for improvement posed different problems.
+In the exactly-two study, the model answered every question about
+injury and interruption correctly, but missed some records and
+physical damage. In the amendment study, the model often misread
+which proposals took effect. How much could we recover by changing
+only the function of these factual answers?
+
+\paragraph{An interface bound.}
+Call the vector of binary factual answers a signature. Draw a directed
+edge from the negative signature to the positive one in each pair,
+retaining repeated edges. A loop can never be ordered strictly.
+For any real score on signatures, correctly ordered edges point
+forward in a ranking, breaking ties arbitrarily. Conversely, assigning
+each vertex its rank realizes all forward edges. The maximum number
+ordered, $O$, is therefore the maximum forward edge count. Removing
+the last vertex gives a recurrence over subsets of vertices.
+
+A complete pair must cross from a signature classified negative to
+one classified positive. Every such directed cut is attainable by a
+binary score. Thus the maximum number of complete pairs $C$ is the
+largest directed cut. With $P$ pairs and $L$ loops we have
+$C\le O\le P-L$. We computed both maxima using at most 16 signatures
+per policy. A separate check enumerated subsets of pairs to exclude
+larger acyclic sets or larger sets consistent with a binary labeling.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+ & \multicolumn{4}{c}{Binary factual answers} & \multicolumn{2}{c}{Factual margins} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-7}
+Policy & Loops & $O$ & $C$ & Written rule & Ordered & Ceiling \\
+\midrule
+@signatureRows@
+\bottomrule
+\end{tabular}
+\end{center}
+
+On the same 64 development pairs, @signatureLoops@ were indistinguishable
+after the factual answers became bits. Cycles cost a further
+@signatureCycle@ orderings. Requiring a binary decision cost
+@signatureCut@ more pairs. Even knowing the answers, changing the
+written rule could add at most @signatureGap@ complete pairs,
+from @narrativeFactsPairs@ to @signatureMax@. On
+amendments, @signatureAmendLoops@ of 16 had identical answers to
+all four factual questions.
+
+\paragraph{Keeping the margins.}
+For each possible assignment of facts, sum the YES-minus-NO margins
+on facts assigned true. Subtract the best sum for assignments giving
+a negative policy decision from the best sum giving a positive one.
+With no ties, thresholding this difference at zero gives the written
+rule on the binary answers. Yet this fixed score ordered
+@signatureSoft@ pairs, exceeding the maximum @signatureOrder@ for
+\emph{any} score on the bits. This gain required no additional model
+calls. The hindsight cutoffs in the last column would complete
+@signatureOracle@ pairs in total.
+
+The \href{https://github.com/clocksmith/gamma/tree/fd276883e7f8f2c561a00b1791c4f150ea23c149/projects/self_transform/inkling_warp_v11/ceilings}{exact bounds}
+are retrospective. They apply to these extracted facts and labels.
+They cannot rule out better extraction, new questions or a change to
+the model's internal representations. They also change the comparison
+an internal edit must face. If one method receives the factual margins
+and another receives only yes or no, an apparent advantage could come
+entirely from the information each was allowed to keep.
+
+\clearpage

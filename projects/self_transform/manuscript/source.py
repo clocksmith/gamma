@@ -288,6 +288,10 @@ from narrative_numbers import narrative_values
 narrative = narrative_values()
 assert not values.keys() & narrative.keys()
 values.update(narrative)
+from signature_numbers import signature_values
+signatures = signature_values()
+assert not values.keys() & signatures.keys()
+values.update(signatures)
 
 
 def fill(s):
@@ -368,6 +372,7 @@ full = (
     + fill(Path("factors.tex").read_text())
     + fill(Path("recurrent.tex").read_text())
     + fill(Path("narrative.tex").read_text())
+    + fill(Path("signature.tex").read_text())
     + related
     + fill(Path("conclusion.tex").read_text())
     + "\n"

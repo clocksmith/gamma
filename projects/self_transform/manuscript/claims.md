@@ -156,3 +156,14 @@ asks multiple questions about each report and applies each rule externally.
 The [independent recount](../inkling_warp_v11/facts/verdict.json) checks the
 intermediate predictions as well as the answers. Neither this control nor
 the adapter rescore opens the sealed evaluation.
+
+## What binary answers preserve (page 26)
+
+The [signature analysis](../inkling_warp_v11/ceilings/README.md) is retrospective.
+For fixed factual answers, each policy supplies a graph on the signatures.
+The maximum directed cut bounds complete pairs for any rule on those bits.
+The maximum number of forward edges bounds orderings. A separate subset checker
+verifies those maxima. The score on margins was already part of the initial
+factual-control scorer. It uses more of the model output and requires no new
+factual questions. The four separately chosen hindsight thresholds do require
+the development labels and cannot establish a practical gain.
