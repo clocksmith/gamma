@@ -17,6 +17,12 @@ def compare(file):
     left=[r for r in ref if r.get('arm')=='prompted']
     right=[r for r in trace if r.get('arm')=='prompted']
     assert len(left)==len(right)==12
+    first=load('k1.jsonl')
+    assert first[0]['source']==trace[0]['source']
+    assert not any(r['type']=='done' for r in first)
+    initial=[r for r in first if r['type']=='answer']
+    assert len(initial)==10
+    assert all((a['id'],a['text'])==(b['id'],b['text']) for a,b in zip(initial,right))
     assert [(x['id'],x['promptTokens']) for x in left]==[(x['id'],x['promptTokens']) for x in right]
     diff=[a['id'] for a,b in zip(left,right) if a['text']!=b['text']]
     reused=[x['cache']['reusedTokens'] for x in right]
