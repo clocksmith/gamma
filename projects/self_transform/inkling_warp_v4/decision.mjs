@@ -252,7 +252,7 @@ const {compile}=await import('./decision-codec.mjs');
 const {fit,dev:queries}=JSON.parse(read('decision.json'));
 const prior=process.env.PREV?read(process.env.PREV).toString().split('\n').filter(Boolean).map(JSON.parse):[];
 for(const r of prior)if(r.type==='open')assert.equal(r.source,hash(read('decision.mjs')));
-const startFit=tick(),labels={},keys=[[],[]];
+const startFit=tick(),labels={},contrasts=[[],[]];
 for(const item of fit){
   const messages=item.decision;
   const n=session.advanced.tokenizePrompt(messages,{useChatTemplate:true}).length;
@@ -263,10 +263,10 @@ for(const item of fit){
   for(const l of layers){
     assert(coverage[l][n-1]);
     const v=normalized(new Float32Array(await snapshot(keyBuffers[l])).slice(0,W));
-    keys[l-22].push(item.label==='NO'?v:v.map(x=>-x));
+    contrasts[l-22].push(item.label==='NO'?v:v.map(x=>-x));
   }
 }
-const {packet:A,stats}=compile(keys,pin,1,labels.NO,labels.YES);
+const {packet:A,stats}=compile(contrasts,pin,1,labels.NO,labels.YES);
 const B=read('lift.bin');
 const hex=A.toString('hex');
 for(const r of prior)if(r.type==='fit')assert.equal(r.hex,hex);

@@ -2,11 +2,11 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 const digest=x=>createHash('sha256').update(x).digest().subarray(0,16);
 const unit=x=>{const n=Math.sqrt(x.reduce((a,b)=>a+b*b,0));assert(n>0);return x.map(v=>v/n)};
-export function compile(arrays,pin,kind,yes,no){
+export function compile(arrays,pin,kind,targetId,competitorId){
   const body=Buffer.alloc(36+2*112*2);
   body.write('LP04');body[4]=kind;body[5]=22;body[6]=23;body[7]=112;
   Buffer.from(pin,'hex').copy(body,8,0,16);
-  body.writeFloatLE(.125,24);body.writeUInt32LE(yes,28);body.writeUInt32LE(no,32);
+  body.writeFloatLE(.125,24);body.writeUInt32LE(targetId,28);body.writeUInt32LE(competitorId,32);
   const stats=[];
   for(const [l,terms] of arrays.entries()){
     const key=unit(Float64Array.from({length:3072},(_,i)=>terms.reduce((a,k)=>a+k[i],0)));
