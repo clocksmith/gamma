@@ -154,12 +154,14 @@ def extract_groups_from_tarball(raw: bytes, prior: set[str]) -> list[dict]:
                 tot_bytes = sum(len(c[1]) for c in chunk)
                 if not (3_000 <= tot_bytes <= 25_000):
                     continue
+                if not used_hashes.isdisjoint(c[3] for c in chunk):
+                    continue
                 if len(set(progs)) != len(progs):
                     continue
-                rs = rank_summary(progs)
-                if rs["nullity"] < 4:
+                r, alpha, nul = rank_summary(progs)
+                if nul < 4:
                     continue
-                if rs["rank"] + 3 > rs["alphabet"]:
+                if r + 3 > alpha:
                     continue
                 mbl = forced_blocks_max_len(progs)
                 if mbl < 80:
@@ -171,9 +173,9 @@ def extract_groups_from_tarball(raw: bytes, prior: set[str]) -> list[dict]:
                     "programs": progs,
                     "file_hashes": [c[3] for c in chunk],
                     "total_bytes": tot_bytes,
-                    "rank": rs["rank"],
-                    "alphabet": rs["alphabet"],
-                    "nullity": rs["nullity"],
+                    "rank": r,
+                    "alphabet": alpha,
+                    "nullity": nul,
                     "max_block_len": mbl,
                 })
                 used_hashes.update(c[3] for c in chunk)
