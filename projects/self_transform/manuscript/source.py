@@ -292,6 +292,10 @@ from signature_numbers import signature_values
 signatures = signature_values()
 assert not values.keys() & signatures.keys()
 values.update(signatures)
+from extent_numbers import extent_values
+extent = extent_values()
+assert not values.keys() & extent.keys()
+values.update(extent)
 from native_numbers import native_values
 native = native_values()
 assert not values.keys() & native.keys()
@@ -382,6 +386,7 @@ full = (
     + fill(Path("optimization.tex").read_text())
     + fill(Path("narrative.tex").read_text())
     + fill(Path("signature.tex").read_text())
+    + fill(Path("extent.tex").read_text())
     + fill(Path("native.tex").read_text())
     + related
     + fill(Path("conclusion.tex").read_text())

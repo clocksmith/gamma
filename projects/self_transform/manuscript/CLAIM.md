@@ -51,3 +51,8 @@ content, representation and restoration checks.
   on all three tables. The [loss split](../inkling_warp_v11/attribution/)
   distinguishes effects of a common cutoff from changes in separation.
   It describes the scores and gives no causal allocation of the updates.
+* A [one-matrix bound](../inkling_warp_v11/extent/) holds for every sign
+  program in one 448-byte family on the clean quantized projection.
+  It bounds approximation of a weight change. It does not constrain
+  different sites, task performance, or what a trained adapter can
+  achieve without copying this change.

@@ -1,0 +1,64 @@
+\subsection{A change that rank four cannot reproduce}
+
+Could a small reversible edit change weights in a way that a low-rank
+adapter cannot closely approximate? We can answer this question for
+one Inkling matrix, uniformly over every choice of the program bits.
+The distinction between a matrix and a decision matters here.
+
+\paragraph{The edit.}
+Use the layer 23 attention output on the integer row grid. Each row's
+peak absolute weight spans 16,384 code units. Take the difference
+between the YES and NO readout rows, normalize it to root mean square
+16, and round to integers. Write $u$ for a row's resulting step. Each
+pair of adjacent columns gets two signs $a,b$ shared across rows.
+With $s(z)=1$ for $|z|<4096$ and $-1$ otherwise, set
+\[
+ x'=x+a u\,s(y),\qquad y'=y+b u\,s(x').
+\]
+Undo the second addition first. Each step has magnitude at most 768,
+so any single program fits from this base. The 3,072 signs use 384
+bytes, plus 64 for identification and checking. Readout rows and
+scales are shared. A translation uses $s=1$ and a control uses fixed
+random signs per entry. All three move the same @extentActive@ rows
+by identical absolute amounts, @extentNorm@\% of the original matrix
+in Frobenius norm.
+
+\paragraph{A bound for all $2^{3072}$ programs.}
+Keep the first column in every pair and remove the learned signs.
+This leaves $B=\operatorname{diag}(d)M$ with $d$ the row steps in
+weight units and $M$ a fixed table of $n=1536$ signs per row.
+Neither restriction nor column sign reversal increases an approximation
+error or the rank of a competing edit. On active rows, multiply each
+row of $M$ by its first entry. Subtract its first column from each
+other column and divide these differences by $-2$. The binary matrix
+has unchanged real rank. A nonzero minor modulo two certifies rank
+at least @extentRank@ for the paired change.
+
+For error, center the columns with $P=I-\mathbf1\mathbf1^\top/n$.
+Put $H=nBPB^\top$ and $T=2n\sum_i d_i^2$, the full change's squared
+norm. The leading $r$ eigenvalues of $H$ sum to at most
+$\sqrt{r\,\mathrm{tr}(H^2)}$ by Cauchy--Schwarz. Projection cannot
+amplify residuals, so any rank-$r$ approximation to the full change
+has squared relative error at least
+$(\mathrm{tr}(H)-\sqrt{r\,\mathrm{tr}(H^2)})/(nT)$.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Change & Rank floor & Real & FP32 views & Integer merge \\
+\midrule
+@extentRows@
+\bottomrule
+\end{tabular}
+\end{center}
+
+The last three columns bound rank-four error from below (\%).
+The \href{https://github.com/clocksmith/gamma/tree/add11531d753b7dc201f814f7479110e9dd98eea/projects/self_transform/inkling_warp_v11/extent}{integer checks}
+allow separately for rounding both endpoints to FP32 and rounding
+a competing update once on the same row grid. Even rank 64 must miss
+at least @extent64@\% of the paired change in real arithmetic.
+Random signs also force a large error. A different change could still
+produce identical scores on every task input.
+
+\clearpage

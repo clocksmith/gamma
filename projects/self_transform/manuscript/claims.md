@@ -195,3 +195,10 @@ series of fitting losses. Fixes and losses are relative to the exact
 three-step adapter on the same 64 known records. The adjustment is one
 intercept for each training table. None of the 216 independent cases
 from either narrative panel contributes to these counts.
+
+The [uniform approximation calculation](../inkling_warp_v11/extent/)
+uses the same layer 23 base hash as the development comparison.
+`extent_numbers.py` checks the bounds against two calculations of the
+integer moments. All displayed error percentages round down. The
+ordinary manuscript build checks the arithmetic without reading weights.
+Rebuilding the moments requires the separately pinned Inkling shards.
