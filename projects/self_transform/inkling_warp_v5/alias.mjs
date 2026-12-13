@@ -254,9 +254,13 @@ const E=globalThis.inputWeights;
 log({type:'embeddings',kind:E?.kind,dtype:E?.dtype,layout:E?.layout,shape:E?.shape,
   size:E?.buffer?.size??E?.size,sections:E?.sections?.map(x=>[x.rowStart,x.rowCount,x.buffer.size])});
 assert(E&&(!E.layout||E.layout==='row'));
-const sections=E.sections??[{buffer:E.buffer??E,rowStart:0,rowCount:201024}];
-const stride=sections[0].buffer.size/sections[0].rowCount;
-assert([H*2,H*4].includes(stride));
+assert.equal(E.dtype,'f16');assert.equal(E.layout,'row');assert.deepEqual([...E.shape],[201024,H]);
+const stride=H*2;
+assert(E.buffer.size>=stride*201024 && (E.buffer.usage&GPUBufferUsage.STORAGE));
+const mod=dev.createShaderModule({code:read('rows.wgsl').toString()});
+const errs=(await mod.getCompilationInfo()).messages.filter(x=>x.type==='error');
+assert.equal(errs.length,0,JSON.stringify(errs));
+const pipe=await dev.createComputePipelineAsync({layout:'auto',compute:{module:mod,entryPoint:'rows'}});
 const tokens=new Map([['birch',45210],['cedar',45504],['approved',86675],['denied',109065]]);
 const tag=m=>JSON.parse(m[1].content).source;
 const mapping=new Map();
@@ -286,33 +290,27 @@ for(const q of [...fit,...queries]){
   assert.equal(t.filter(v=>ids.includes(v)).length,1);
   assert.deepEqual(t.map(v=>ids.includes(v)?ids[ids.indexOf(v)^1]:v),u);
 }
-function locate(id){
-  const s=sections.find(s=>id>=s.rowStart&&id<s.rowStart+s.rowCount);assert(s);
-  assert(s.buffer.size===s.rowCount*stride);
-  assert((s.buffer.usage&GPUBufferUsage.COPY_SRC)&&(s.buffer.usage&GPUBufferUsage.COPY_DST));
-  return [s.buffer,(id-s.rowStart)*stride];
+async function dispatchRows(p,exchange){
+  const list=decode(p);
+  const cmd=op.storage(new Uint32Array([...list,Number(exchange)]));
+  const view=dev.createBuffer({size:exchange?4:4*stride,usage:GPUBufferUsage.COPY_SRC|GPUBufferUsage.STORAGE});
+  const bind=dev.createBindGroup({layout:pipe.getBindGroupLayout(0),
+    entries:[{binding:0,resource:{buffer:E.buffer,size:stride*201024}},
+             {binding:1,resource:{buffer:cmd}},{binding:2,resource:{buffer:view}}]});
+  const enc=dev.createCommandEncoder();const pass=enc.beginComputePass();
+  pass.setPipeline(pipe);pass.setBindGroup(0,bind);pass.dispatchWorkgroups(18);pass.end();
+  dev.queue.submit([enc.finish()]);await dev.queue.onSubmittedWorkDone();cmd.destroy();
+  if(exchange){view.destroy();return}
+  const data=await snapshot(view);view.destroy();
+  const stamps=ids.map((_,i)=>hash(new Uint8Array(data,i*stride,stride)));
+  new Uint8Array(data).fill(0);return stamps;
 }
-async function hashes(){
-  const tmp=dev.createBuffer({size:4*stride,usage:GPUBufferUsage.COPY_DST|GPUBufferUsage.MAP_READ});
-  const enc=dev.createCommandEncoder();
-  ids.forEach((id,i)=>enc.copyBufferToBuffer(...locate(id),tmp,i*stride,stride));
-  dev.queue.submit([enc.finish()]);await tmp.mapAsync(GPUMapMode.READ);
-  const data=tmp.getMappedRange();
-  const a=ids.map((_,i)=>hash(new Uint8Array(data,i*stride,stride)));
-  tmp.unmap();tmp.destroy();return a;
-}
+async function hashes(){return dispatchRows(packet,false)}
 const before=await hashes();assert.equal(new Set(before).size,4);
 log({type:'dictionary',hex:packet.toString('hex'),stride,before,prepareMs:tick()-started});
 async function apply(p,undo){
-  guard();const t=tick(),list=decode(p);
-  const tmp=dev.createBuffer({size:2*stride,usage:GPUBufferUsage.COPY_SRC|GPUBufferUsage.COPY_DST});
-  const enc=dev.createCommandEncoder();
-  for(const j of (undo?[2,0]:[0,2])){
-    const a=locate(list[j]),b=locate(list[j+1]);
-    enc.copyBufferToBuffer(...a,tmp,0,stride);enc.copyBufferToBuffer(...b,tmp,stride,stride);
-    enc.copyBufferToBuffer(tmp,0,...b,stride);enc.copyBufferToBuffer(tmp,stride,...a,stride);
-  }
-  dev.queue.submit([enc.finish()]);await dev.queue.onSubmittedWorkDone();tmp.destroy();
+  guard();const t=tick();
+  await dispatchRows(p,true);
   const ms=tick()-t,after=await hashes();
   assert.deepEqual(after,undo?before:before.map((_,i)=>before[i^1]));
   log({type:'swap',undo,ms,verifiedMs:tick()-t,after});guard();
