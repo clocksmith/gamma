@@ -65,3 +65,16 @@ the command of the running study process in a separate .pin file.
 The supplemental scorer requires this file. The open record alone
 cannot identify the supplemental entry point. Stage run.mjs alongside
 controls.mjs on a device replay.
+
+### Context reuse
+
+The last diagnostic uses the same private generation-context hook
+as v5, pinned in cache-run.sha256. Run bash cache-build.sh in a
+scratch copy, check those hashes and stage the file and all listed
+dependencies. Run bash cache-run.sh prompt OUTPUT.jsonl once on an
+idle host with the guard active. Use python3 cache_score.py OUTPUT.jsonl
+with the archived alt2.jsonl present. Each context is restricted to
+a verified prompt prefix. The same single user message contains
+examples and the question. Each new set of demonstrations opens a
+fresh context. Do not equate the API's allocatedBytes with total GPU
+memory. The comparison excludes loading, hook setup and request resets.

@@ -52,3 +52,9 @@ a four-byte error flag. The model and Doppler runtime are prerequisites.
 Support vectors, CPU calibration, diagnostic buffers, GPU staging and
 per-query work are outside the packet. There is no standby weight
 backup for restoration.
+
+The three shared sources curve.mjs, lift.wgsl and gpu.mjs total 5,149
+bytes on disk. This excludes the harness, fit procedure and native
+runtime. The time table charges CPU movement calibration and full
+digest verification separately from the support inference. The
+matrix readback alone exceeds the size of all three sources.
