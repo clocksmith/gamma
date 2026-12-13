@@ -17,3 +17,9 @@
    executed on the device. The label-free bound was pushed in
    [82637c04f](https://github.com/clocksmith/gamma/commit/82637c04fa75ecb756daa624bae33d42c69ae6dc).
    Neither observation changed the frozen primary analysis.
+5. The [complete prediction receipt](https://github.com/clocksmith/gamma/commit/a58532057e9026dcb9a11b790880567395ab75f2)
+   binds all eight arms and the external readout. The scorer agent checked
+   both manifests and executed its unmodified scorer against the author's
+   sealed key. The builder's replay was byte-identical. Score SHA-256
+   `4f9a32d0597f3c0401226374e26e087a375f91552c02c35d499091452b523c9e`.
+   No reserve or replacement cases. This stream is now closed.
