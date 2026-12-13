@@ -1,0 +1,22 @@
+# Numeric trace
+
+The v1 source archive and PDF remain frozen in Gamma's
+[release slot](../../../docs/papers/self-transform-matched-state). The draft
+builder reads that archive without editing it. All inherited exhibits,
+confidence intervals and citations retain their v1 scope. For the original
+verification run the archive's anc/verify_all.py per the release. The draft
+is an integration revision. It has no independent publication verdict.
+
+| New or repeated claim | Input | Cross-check |
+| --- | --- | --- |
+| Stopping, matched identity and frozen proposer | v1 anc/digits and anc/digits_three_arm independent-score.json | source.py recomputes medians from paired per_seed_nll and checks the reported values. |
+| Historical FP16, integer and prompting results | inkling_warp_v2 inverse-summary.json, diagnose-summary.json and fresh answers | inkling_warp_v3/verify-reference.sh, then verify.sh in v3 |
+| Replay answers, endpoint fixes and backup size | inkling_warp_v3/summary.json, v2 FP16 weight dimensions | v3 audit.py with v1 scorer and v2 raw answers |
+| Time waiting for support scoring | inkling_warp_v4/profile2.jsonl | Verify timestamps and the final profile record against the sum of measured components. |
+| Movement, token losses, stack order | inkling_warp_v4/dev.jsonl | Recalculate four-support averages and compare every intermediate hash in audit.py. Hardware replay required for fresh movement measurements. |
+| Fresh exact, retention, fixed and lost answers | inkling_warp_v4/fresh/score.json and summary.json | Rebuild blind prompts and score raw predictions with the independent score.py. Compare to audit.py. |
+| Switch time and process RSS | inkling_warp_v4/fresh/blind1.jsonl | Check verifiedMs and command timing against timestamps. A new timing requires device replay. |
+| Decision and selection | inkling_warp_v4/decision-summary.json | Recompute from the recorded labels and complete responses using decision_audit.py. |
+
+The tests use a common model and fixed prompt contract. No new method
+claim relies on an advantage over an adapter with an unmatched budget.

@@ -1,0 +1,206 @@
+\clearpage
+\section{Does a weight edit change the decision?}
+\label{sec:inkling}
+
+A checkpoint fork lets us hold past learning fixed. On handwriting we
+then varied the proposer while the classifier and its step sizes kept
+training. With Inkling 2 Mini we hold the model fixed at the start of each
+request and vary the program applied to its weights. An external compiler
+chooses the program. This isolates the effect of the edit. Whether the
+model could choose a better one is a separate attribution question.
+
+\paragraph{A correction we can inspect.}
+A client requests a byte range as a JSON string. On one record, the base
+model returned \verb|{"start":20285888,"end":20580799}|. The edited
+model returned \verb|"bytes=20285888-20580799"|. Only the latter satisfies
+the contract. Both give the same endpoints. We therefore score both the
+complete parsed response and the presence of the correct two numbers in
+order. A deterministic formatter tests how much of this work requires an
+intervention inside the network.
+
+\paragraph{Which evidence belongs together?}
+Two fixed edits fitted on four examples each raised exact responses from
+@base@ to @correct@ on @N@ previously unseen records under one instruction.
+Previously trained adapters scored @lora@, with a different fitting budget.
+The edits used half-precision weights and restored @saved@ MB from saved
+buffers. On a separate prompt diagnostic, four examples in context scored
+@examples@ out of 16 against @foil@ for the edit. The demonstration prompts
+were evaluated in full. We did not measure prefix-cache reuse.
+
+An independent engineering check used @iq0@- and @iq1@-byte programs on
+quantized weights. It verified restoration at about @historical@ seconds per undo.
+Only a subsequent GPU replay combined both tests. Each edited and unedited
+text matched its earlier counterpart on the same @N@ records. The replay
+restored the starting integer codes, row scales and derived half-precision
+serving views. Quantization had changed the original loaded weights.
+Of @gap@ exact corrections, @fixes@ already contained the right endpoints.
+
+\paragraph{Why was reversal slow?}
+The program stored the prompts needed to regenerate its input directions.
+At the output projections of attention layers 22 and 23, we can capture both keys before
+editing. During reversal we must restore the earlier layer before
+reconstructing the later key. A timed replay spent @prefill@ of @total@
+seconds on the eight support evaluations. Making the write itself
+instantaneous would leave nearly all of this time in place.
+
+\paragraph{A different representation.}
+We average the four entry keys separately at each site and keep the @selected@
+largest components in magnitude. A component uses twelve address bits,
+one sign bit and three magnitude bits. The decoder normalizes the resulting
+sparse key and constructs an output direction from two readout rows, the
+final normalization gain and a local convolution coefficient. These
+directions approximate the downstream effect. They require no training
+example during application or reversal. The program includes its layer
+addresses, operator, gain, token IDs, model fingerprint and checksum.
+To judge whether the program actually saves space we must compare recipes
+as well as expanded weights. For example, the earlier seeded adapter
+occupies 2.22 MB when expanded, but a 32-byte recipe regenerates it.
+
+\clearpage
+\subsection{Expressivity, selection and cost}
+
+\paragraph{One-to-one on the deployed representation.}
+Let $(a,b)$ denote two adjacent signed integer weights. Let $d_a,d_b$
+be the rounded outer-product offsets in row units. Write
+$g(d,x)=d+\operatorname{trunc}(dx/(4(2048+|x|)))$.
+The coupled operator implements
+\[
+ a'=a+g(d_a,b),\qquad b'=b+g(d_b,a').
+\]
+Subtract the second increment using $a'$ to recover $b$, then subtract
+the first increment using $b$ to recover $a$. We reject out-of-range
+results before committing. The map is injective on accepted inputs.
+Only the two integer buffers are authoritative. A fresh half-precision
+view is rendered after each operation. The program needs no saved base
+weights. It still incurs @saved@ MB of extra device storage in this runtime.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lrr}
+\toprule
+Change to paired weights & Realized $\|\Delta W\|_F$ & Mean token loss\\
+\midrule
+Unedited & 0 & @raw@\\
+@rows@
+\bottomrule
+\end{tabular}
+\caption{Four fitting sequences, equal weight per sequence. All operators
+use the same sparse directions. The realized distances differ. Support
+loss measures fit on the compiler's inputs. It does not measure accuracy
+on new requests.}
+\end{table}
+
+A strictly increasing bijection of a finite ordered alphabet fixes
+every element by induction. To change a scalar code reversibly we instead
+exchanged adjacent intervals. This moved the same distance as a
+translation while reversing the sign of some individual updates.
+The rotation used three rounded shears with a fixed angle for each pair.
+All four maps restored the original integer state and its serving view.
+Only translation and coupled lifting substantially reduced support loss.
+Their near tie gives no evidence that the nonlinearity helped.
+
+Composition tests a second consequence of the representation.
+Applying the coupled map and rotation in opposite orders produced
+different matrices. Undoing in reverse order recovered the intermediate
+and original states. To remove the earlier program we cleared both and
+replayed the survivor. We tested matrix equality. This does not establish
+that two behaviors can coexist.
+
+\paragraph{Other ways to edit a model.}
+\href{https://arxiv.org/abs/2202.05262}{ROME} uses rank-one changes for
+factual associations. \href{https://arxiv.org/abs/2307.13269}{LoraHub}
+combines pretrained adapters. \href{https://arxiv.org/abs/2501.06252}{Transformer-Squared}
+selects or mixes learned singular-value changes. For a fixed singular basis
+$U,V$, each permitted change is a sum of $u_i v_i^\top$.
+By orthogonality this cannot produce $u_i v_j^\top$ for $i\ne j$ on that
+matrix. This observation does not rank the methods by downstream quality.
+\href{https://arxiv.org/abs/1905.07376}{Integer Discrete Flows} use
+invertible discrete transformations for lossless coding.
+\href{https://github.com/eax/w-isa}{W-ISA} materializes reversible
+weight programs with snapshots. Our question concerns what task behavior
+survives when only a compact program is retained for reversal.
+
+\subsection{A prospective test against output formatting}
+
+We locked the coupled operator, its exact program and the comparison rule
+before supplying @unseen@ new synthetic records. Separate agents wrote the
+cases and scorer under the same machine account. Each request kept the
+original instruction. The formatter took the first two runs of digits
+in the unedited text, then supplied the prefix, separator and quotes.
+It did no calculation. A second control computed the inclusive end from
+the supplied offset and stored length. This task admits a complete
+solution in ordinary code.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lrr}
+\toprule
+Procedure & Exact response & Both endpoints in order\\
+\midrule
+Quantized base & @init@/@unseen@ & @labels@/@unseen@\\
+Coupled weight edit & @learned@/@unseen@ & @labels@/@unseen@\\
+Base followed by formatter & @fmt@/@unseen@ & @labels@/@unseen@\\
+Direct rule on input & @rule@/@unseen@ & @rule@/@unseen@\\
+\bottomrule
+\end{tabular}
+\caption{The weight edit and formatter fixed exactly the same @fixed@
+records. The direct rule has access to structured inputs and requires no
+model. It measures the usefulness of deploying a model for this contract.}
+\end{table}
+
+Relative to the base, the edit made @fixed@ exact corrections and lost
+none (one-sided paired sign test $p=@p@$). There were no discordant
+exact outcomes against the formatter. Both retained all @retained@
+arithmetic controls. This small test cannot exclude other regressions.
+The apparent gain disappears when the comparison allows ordinary formatting.
+
+On one AMD WebGPU run, installing the program took @on@ ms and undo took
+@off@ ms, including device readback and SHA-256 checks. We discarded the
+temporary factors before generation. Both arms used @tokens@ prompt tokens
+including controls. Generating the complete set took @basegen@ seconds
+for base and @gen@ seconds with the edit. Output lengths vary. This fixed
+order with a single timing per case cannot identify decode throughput.
+The new packet omits support replay at switch time. It still requires
+fitting on demonstrations and a runtime with the same checkpoint. No
+comparison with the historical adapter matches fitting cost.
+
+\subsection{Can a separate decision control serialization?}
+
+To separate eligibility from formatting we composed two independently
+fitted programs in a development test. A request was eligible only when
+both offset and stored length were top-level integers. A second program
+used four labeled examples, contrasting the average keys for NO and YES at the
+first answer position. Its output direction contrasted those label tokens.
+No fitting example combined the decision with the output format.
+
+Consider \verb|{"meta":{"offset":20},"storedBytes":30}|. The correct
+decision is NO because the offset is nested. The base and decision edit
+both said YES. Four examples in the prompt changed this response to NO.
+The edit and base each classified @eligible@ of @ndev@ requests correctly,
+against @prompted@ for the examples. With only one error available, the
+prespecified improvement of two decisions was impossible. The test is
+inconclusive about the size of a possible improvement on harder records.
+
+On the combined request, an ineligible record required NO and an eligible
+one required the quoted range. The unedited and jointly edited models both
+scored @together@/@ndev@. They returned the same answers on every item.
+Removing the classifier recovered the serializer exactly. Reinstalling
+the pair reproduced the joint weight state. The bits composed reliably
+while the behaviors failed to combine.
+
+Using the base model's decision to gate serialization gave
+@modelled@/@ndev@. A fixed predicate identified all eligible records
+and the corresponding pipeline scored @predicate@/@ndev@. We computed
+these two scores from recorded component outputs. A fixed mapping from
+labels to actions is a limited test of dispatch. It leaves construction
+of an edit by the model and improvement of its selection strategy untested.
+
+\paragraph{Accounting and replication.}
+The shared codec, kernel and switching sources total @codec@ bytes,
+excluding the runtime and checkpoint. Temporary device factors occupy
+@temp@ bytes and row scales occupy @scale@ bytes. The @packet@-byte count
+describes one program alone. The second program took @pass4@ seconds to
+fit on the development inputs. We measured neither a peak device-memory
+advantage nor a matched comparison to a cached prompt or resident adapter.
+The \href{https://github.com/clocksmith/gamma/tree/8d031194499eb11b61c00c4d2362bea853204da7/projects/self_transform/inkling_warp_v4}{pinned code, scoring contract and receipts}
+include the complete responses. Run \texttt{bash verify.sh} there to check them offline. Timing requires hardware replay.

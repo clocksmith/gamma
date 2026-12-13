@@ -3,6 +3,10 @@
 The Node studies and Python neural-proposer studies live here as sibling
 versions. Each version owns its operator, tests and protocol.
 
+[Current working manuscript](manuscript/README.md) connects the optimizer
+forks to the weight-edit studies. Its [v1 snapshot](../../docs/papers/self-transform-matched-state/README.md)
+remains unchanged.
+
 ## Reversible Inkling specialization
 
 [Qwen checkpoint anchors](anchor_lifting_v2/README.md) fixed both earlier
@@ -33,6 +37,12 @@ edit outputs and reversed exactly on the same quantized representation.
 It scored 30/48 versus 9/48 on the known range records. Packet-only undo
 took 25.52 and 25.33 seconds, missing the three-second gate. The faster
 resident switch kept 344,064 bytes of factors. No new holdout was opened.
+
+[Bounded integer coupling](inkling_warp_v4/README.md) fit a 500-byte program
+that improved 3/16 to 11/16 on independent records. A formatter fixed
+the same eight responses. Undo recovered the quantized state in 56.3 ms.
+On a separate missing-field development test, the edit and base scored
+7/8 while four examples scored 8/8.
 
 ## Sequential adaptation
 

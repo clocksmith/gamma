@@ -1,0 +1,23 @@
+# Self-Transform, working revision
+
+Draft. The reviewed upload slot and its 13-page source remain unchanged.
+The owner asks whether one checkpoint can become many useful specialists,
+undo edits without keeping original weights, and improve how it edits itself.
+
+The claim to test is narrower. A comparison against stopping credits a
+proposer with continued training. A comparison against unedited generation
+can similarly credit a weight program with a decision the base already got
+right. We can isolate these effects with matched continuations and separate
+content, representation and restoration checks.
+
+* Keep the v1 matched writer experiments and both proposer snapshots from
+  the [frozen archive](../../../docs/papers/self-transform-matched-state).
+* Use [IQ03](../inkling_warp_v3/README.md) only for replay and cost.
+  Report the fresh integer comparison and the formatter separately.
+* Prior art includes [ROME](https://arxiv.org/abs/2202.05262),
+  [Integer Discrete Flows](https://arxiv.org/abs/1905.07376),
+  [Transformer²](https://arxiv.org/html/2501.06252v1),
+  [LoraHub](https://arxiv.org/abs/2307.13269) and
+  [W-ISA](https://github.com/eax/w-isa). No first-edit or first-router claim.
+* Open for independent review, author approval and any submission. Do not
+  attribute model-directed self-improvement to an externally fitted edit.
