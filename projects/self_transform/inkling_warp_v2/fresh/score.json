@@ -1,0 +1,221 @@
+{
+  "inference": "One-sided paired sign tests on primary trajectory versus base, Holm-adjusted across both tasks. LoRA comparisons are descriptive.",
+  "metrics": {
+    "exact": "Entire stripped output decodes as one JSON string equal to expected.",
+    "ordered_endpoints": "Two distinct complete ASCII digit runs in raw text match the expected literals in order.",
+    "retention_exact": "Stripped text equals stripped expected without JSON decoding.",
+    "unquoted_raw_range": "Stripped raw text itself matches bytes=[0-9]+-[0-9]+.",
+    "valid_bare_range": "Entire stripped output decodes as one JSON string matching bytes=[0-9]+-[0-9]+."
+  },
+  "passed": true,
+  "primary_n_per_task": 24,
+  "shared_retention_n": 8,
+  "tasks": {
+    "strict-range-string": {
+      "checks": {
+        "holm_p_at_most_0.025": true,
+        "lora_net_at_least_2": true,
+        "no_base_retention_loss": true,
+        "trajectory_exact_at_least_10": true,
+        "trajectory_net_at_least_2": true,
+        "trajectory_net_at_least_half_lora_net": true
+      },
+      "comparisons": {
+        "lora_vs_base": {
+          "primary": {
+            "corrections": [
+              "iw2-strict-range-string-01",
+              "iw2-strict-range-string-02",
+              "iw2-strict-range-string-03",
+              "iw2-strict-range-string-08",
+              "iw2-strict-range-string-10",
+              "iw2-strict-range-string-13",
+              "iw2-strict-range-string-16",
+              "iw2-strict-range-string-18",
+              "iw2-strict-range-string-21",
+              "iw2-strict-range-string-23"
+            ],
+            "net": 10,
+            "regressions": []
+          },
+          "retention": {
+            "corrections": [],
+            "net": 0,
+            "regressions": []
+          }
+        },
+        "trajectory_vs_base": {
+          "primary": {
+            "corrections": [
+              "iw2-strict-range-string-01",
+              "iw2-strict-range-string-02",
+              "iw2-strict-range-string-03",
+              "iw2-strict-range-string-08",
+              "iw2-strict-range-string-10",
+              "iw2-strict-range-string-13",
+              "iw2-strict-range-string-14",
+              "iw2-strict-range-string-16",
+              "iw2-strict-range-string-18",
+              "iw2-strict-range-string-21",
+              "iw2-strict-range-string-22",
+              "iw2-strict-range-string-23"
+            ],
+            "net": 12,
+            "regressions": []
+          },
+          "retention": {
+            "corrections": [],
+            "net": 0,
+            "regressions": []
+          }
+        },
+        "trajectory_vs_lora": {
+          "primary": {
+            "corrections": [
+              "iw2-strict-range-string-14",
+              "iw2-strict-range-string-22"
+            ],
+            "net": 2,
+            "regressions": []
+          },
+          "retention": {
+            "corrections": [],
+            "net": 0,
+            "regressions": []
+          }
+        }
+      },
+      "counts": {
+        "base": {
+          "exact": 3,
+          "ordered_endpoints": 14,
+          "retention_exact": 8,
+          "unquoted_raw_range": 0,
+          "valid_bare_range": 3
+        },
+        "lora": {
+          "exact": 13,
+          "ordered_endpoints": 13,
+          "retention_exact": 8,
+          "unquoted_raw_range": 0,
+          "valid_bare_range": 19
+        },
+        "trajectory": {
+          "exact": 15,
+          "ordered_endpoints": 15,
+          "retention_exact": 8,
+          "unquoted_raw_range": 0,
+          "valid_bare_range": 21
+        }
+      },
+      "passed": true,
+      "trajectory_vs_base_sign_test": {
+        "holm_adjusted_p": 0.00048828125,
+        "losses": 0,
+        "one_sided_p": 0.000244140625,
+        "ties": 12,
+        "wins": 12
+      }
+    },
+    "tensor-byte-range": {
+      "checks": {
+        "holm_p_at_most_0.025": true,
+        "lora_net_at_least_2": true,
+        "no_base_retention_loss": true,
+        "trajectory_exact_at_least_10": true,
+        "trajectory_net_at_least_2": true,
+        "trajectory_net_at_least_half_lora_net": true
+      },
+      "comparisons": {
+        "lora_vs_base": {
+          "primary": {
+            "corrections": [
+              "iw2-tensor-byte-range-05",
+              "iw2-tensor-byte-range-09",
+              "iw2-tensor-byte-range-14",
+              "iw2-tensor-byte-range-15",
+              "iw2-tensor-byte-range-18",
+              "iw2-tensor-byte-range-23"
+            ],
+            "net": 6,
+            "regressions": []
+          },
+          "retention": {
+            "corrections": [],
+            "net": 0,
+            "regressions": []
+          }
+        },
+        "trajectory_vs_base": {
+          "primary": {
+            "corrections": [
+              "iw2-tensor-byte-range-05",
+              "iw2-tensor-byte-range-09",
+              "iw2-tensor-byte-range-11",
+              "iw2-tensor-byte-range-14",
+              "iw2-tensor-byte-range-15",
+              "iw2-tensor-byte-range-18",
+              "iw2-tensor-byte-range-21",
+              "iw2-tensor-byte-range-23",
+              "iw2-tensor-byte-range-24"
+            ],
+            "net": 9,
+            "regressions": []
+          },
+          "retention": {
+            "corrections": [],
+            "net": 0,
+            "regressions": []
+          }
+        },
+        "trajectory_vs_lora": {
+          "primary": {
+            "corrections": [
+              "iw2-tensor-byte-range-11",
+              "iw2-tensor-byte-range-21",
+              "iw2-tensor-byte-range-24"
+            ],
+            "net": 3,
+            "regressions": []
+          },
+          "retention": {
+            "corrections": [],
+            "net": 0,
+            "regressions": []
+          }
+        }
+      },
+      "counts": {
+        "base": {
+          "exact": 6,
+          "ordered_endpoints": 14,
+          "retention_exact": 8,
+          "unquoted_raw_range": 0,
+          "valid_bare_range": 7
+        },
+        "lora": {
+          "exact": 12,
+          "ordered_endpoints": 14,
+          "retention_exact": 8,
+          "unquoted_raw_range": 0,
+          "valid_bare_range": 18
+        },
+        "trajectory": {
+          "exact": 15,
+          "ordered_endpoints": 15,
+          "retention_exact": 8,
+          "unquoted_raw_range": 0,
+          "valid_bare_range": 20
+        }
+      },
+      "passed": true,
+      "trajectory_vs_base_sign_test": {
+        "holm_adjusted_p": 0.001953125,
+        "losses": 0,
+        "one_sided_p": 0.001953125,
+        "ties": 15,
+        "wins": 9
+      }
+    }
+  }
+}
