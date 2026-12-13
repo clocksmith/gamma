@@ -5,8 +5,11 @@ versions. Each version owns its operator, tests and protocol.
 
 ## Reversible Inkling specialization
 
-[Parked pending a compact, task-aligned direction](inkling_activation_ridge_v1/README.md).
-A GPU window alone cannot reopen the study.
+[Qwen checkpoint anchors](anchor_lifting_v2/README.md) fixed both earlier
+synthetic counterexamples and restored overlapping edits exactly on CPU.
+They scored 1/16 and 0/16 on fresh generation, behind four demonstrations
+at 7/16 and 4/16. The base was at floor. The study closed before a proposer
+fork and [Inkling remains parked](inkling_activation_ridge_v1/README.md).
 
 ## Sequential adaptation
 
