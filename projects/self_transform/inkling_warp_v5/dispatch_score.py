@@ -13,9 +13,9 @@ def events(name):
     return [json.loads(line) for line in Path(name).read_text().splitlines()]
 
 
-def evaluate(file):
+def evaluate(file, constrained=False):
     trace=events(file)
-    assert trace[0]['source']==sha('dispatch.mjs')
+    assert trace[0]['source']==sha('choose.mjs' if constrained else 'dispatch.mjs')
     assert trace[0]['start']==trace[-1]['end'] and trace[-1]['type']=='done'
     ref=events('c2.jsonl')
     assert trace[2]['base']==ref[2]['base']
@@ -28,6 +28,16 @@ def evaluate(file):
     assert len(set(dict(vocab).values()))==4
     commands=[b+' '+a,'KEEP',a+' '+b,'KEEP']
     decisions=['NO','YES','NO','YES'],['100','126'],['YES','NO','YES','NO'],['65','88']
+    if constrained:
+        commands=[a+' '+b,'KEEP',b+' '+a,'KEEP']
+        decisions=['YES','NO']*2,['79','105'],['NO','YES']*2,['64','104']
+        for i in range(4):
+            row=replies[f'{i}/compile']
+            options=row['candidates']
+            assert [c['target'] for c in options]==list('ABC')
+            assert all(float('-inf')<c['logp']<=0 for c in options)
+            idx=max(range(3),key=lambda k:options[k]['logp'])
+            assert row['text']==[a+' '+b,b+' '+a,'KEEP'][idx]
     def answer(key):
         return replies[key]['text'].strip()
     emitted=[answer(f'{i}/compile') for i in range(4)]
@@ -65,4 +75,4 @@ def evaluate(file):
 
 
 if __name__=='__main__':
-    print(json.dumps(evaluate(sys.argv[1]),indent=2))
+    print(json.dumps(evaluate(sys.argv[1],'--choice' in sys.argv),indent=2))
