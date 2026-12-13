@@ -28,3 +28,12 @@ conflict resolution, not a threshold on time. The manual-review label
 requires disagreement between store and bank. An explicit status flips
 in each pair. Keep exactly the same qualifications and retention tests.
 b1 was interrupted before completion by provider activity. Only b2 counts.
+
+## Third development task
+
+The source conflict screen missed with five pairs. Test a time-dependent
+review decision instead. Ignore weekends and compare the filing and
+reply dates against a two-weekday service promise. Use the unchanged
+headroom, movement and behavioral gates. Include an exact calendar
+rule as a practical ceiling. A win over unedited inference on this
+screen cannot displace deterministic calculation.
