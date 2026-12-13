@@ -14,3 +14,4 @@ Path('cases.json').write_text(json.dumps([dict(id=r['id'],pair=r['pair'],expecte
 src=(base/'decision.mjs').read_text()
 src=src[:src.index('const {compile}=')].replace("read('decision.mjs')","read('qualify.mjs')")
 Path('qualify.mjs').write_text(src+Path("qualify.inc").read_text())
+Path('edit.mjs').write_text(src.replace("read('qualify.mjs')","read('edit.mjs')")+Path('edit.inc').read_text())
