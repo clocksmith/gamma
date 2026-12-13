@@ -1,0 +1,90 @@
+{
+  "item": "missing-5-1",
+  "adapter_sha": "c1edc4e1017e5bdd3b5cafa80260e6b281c711fe28ac0699f2719985ec71969f",
+  "metadata": {
+    "base_model.model.model.layers.23.self_attn.o_proj.lora_A.weight": {
+      "dtype": "F32",
+      "shape": [
+        1,
+        3072
+      ],
+      "data_offsets": [
+        0,
+        12288
+      ]
+    },
+    "base_model.model.model.layers.23.self_attn.o_proj.lora_B.weight": {
+      "dtype": "F32",
+      "shape": [
+        2304,
+        1
+      ],
+      "data_offsets": [
+        12288,
+        21504
+      ]
+    }
+  },
+  "native": {
+    "fp": -1.7993030548095703,
+    "q": -1.7991313934326172,
+    "translation": -0.018205642700195312,
+    "rotation": -0.03915214538574219,
+    "sine": -0.057033538818359375,
+    "sineOnly": -0.031711578369140625,
+    "lora": 1.6248397827148438,
+    "retrieve": 0.09340286254882812
+  },
+  "cpu": {
+    "q": -1.8001174926757812,
+    "retrieve": 0.133819580078125,
+    "constant": 3.3228607177734375,
+    "linear_activation": 1.6231937408447266,
+    "merged": 1.6231956481933594,
+    "selected": -0.44919586181640625,
+    "remainder": 0.2886486053466797,
+    "selected_equal_norm": -0.02039337158203125,
+    "translation": -0.019781112670898438,
+    "rotation": -0.04106903076171875,
+    "sine": -0.05855560302734375,
+    "sineOnly": -0.033649444580078125
+  },
+  "relative": {
+    "merged vs linear_activation": {
+      "projection": 6.032097417119076e-07,
+      "residual": 1.2625052647763368e-07,
+      "feature": 2.783642401027464e-07
+    },
+    "translation vs selected_equal_norm": {
+      "projection": 2.0547857275232673e-05,
+      "residual": 4.12393819715362e-06,
+      "feature": 1.4178008314047474e-05
+    },
+    "sine vs translation": {
+      "projection": 0.002275096485391259,
+      "residual": 0.0004438685136847198,
+      "feature": 0.0016670477343723178
+    },
+    "sine vs rotation": {
+      "projection": 0.0013236115919426084,
+      "residual": 0.00024907878832891583,
+      "feature": 0.0010050704004243016
+    },
+    "sineOnly vs translation": {
+      "projection": 0.0013168383156880736,
+      "residual": 0.00024736073100939393,
+      "feature": 0.0009088715887628496
+    },
+    "linear_activation vs q": {
+      "projection": 0.06048182025551796,
+      "residual": 0.010053099133074284,
+      "feature": 0.03140893206000328
+    }
+  },
+  "captured": 0.5742153525352478,
+  "last_dot": {
+    "full": 1.0182819366455078,
+    "selected": 0.38613027334213257,
+    "remainder": 0.63215172290802
+  }
+}

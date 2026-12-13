@@ -1,0 +1,52 @@
+// Inputs are little-endian storage words. Tree nodes are SHA-256 byte strings.
+@group(0) @binding(0) var<storage,read> data:array<u32>;
+@group(0) @binding(1) var<storage,read> scales:array<u32>;
+@group(0) @binding(2) var<storage,read_write> outbuf:array<u32>;
+@group(0) @binding(3) var<uniform> count:u32;
+const iv=array<u32,8>(INIT);
+const k=array<u32,64>(CONSTANTS);
+fn rot(x:u32,n:u32)->u32{return (x>>n)|(x<<(32u-n));}
+fn swap(x:u32)->u32{return ((x&255u)<<24u)|((x&65280u)<<8u)|((x>>8u)&65280u)|(x>>24u);}
+@compute @workgroup_size(64)
+fn hash(@builtin(global_invocation_id) id:vec3u){
+ let leaf=count==0u;
+ let start=id.x*640u;
+ let total=arrayLength(&data)+arrayLength(&scales);
+ if(leaf && start>=total){return;}
+ if(!leaf && id.x*2u>=count){return;}
+ let n=select(16u,min(640u,total-start),leaf);
+ let blocks=(n+17u)/16u;
+ var state=iv;
+ for(var blk=0u;blk<blocks;blk++){
+  var w:array<u32,16>;
+  for(var t=0u;t<16u;t++){
+    let off=16u*blk+t;
+    var m=0u;
+    if(off<n){
+      if(leaf){
+        if(start+off<arrayLength(&data)){m=swap(data[start+off]);}
+        else{m=swap(scales[start+off-arrayLength(&data)]);}
+      }else{
+        m=swap(data[8u*min(count-1u,2u*id.x+off/8u)+off%8u]);
+      }
+    }else if(off==n){m=0x80000000u;}
+    else if(off==16u*blocks-1u){m=32u*n;}
+    w[t]=m;
+  }
+  var a=state[0];var b=state[1];var c=state[2];var d=state[3];
+  var e=state[4];var f=state[5];var g=state[6];var h=state[7];
+  for(var t=0u;t<64u;t++){
+    let i=t&15u;
+    if(t>=16u){
+      let x=w[(i+1u)&15u];let y=w[(i+14u)&15u];
+      w[i]+=(rot(x,7u)^rot(x,18u)^(x>>3u))+w[(i+9u)&15u]+(rot(y,17u)^rot(y,19u)^(y>>10u));
+    }
+    let p=h+(rot(e,6u)^rot(e,11u)^rot(e,25u))+((e&f)^((~e)&g))+k[t]+w[i];
+    let q=(rot(a,2u)^rot(a,13u)^rot(a,22u))+((a&b)^(a&c)^(b&c));
+    h=g;g=f;f=e;e=d+p;d=c;c=b;b=a;a=p+q;
+  }
+  state[0]+=a;state[1]+=b;state[2]+=c;state[3]+=d;
+  state[4]+=e;state[5]+=f;state[6]+=g;state[7]+=h;
+ }
+ for(var j=0u;j<8u;j++){outbuf[8u*id.x+j]=swap(state[j]);}
+}
