@@ -45,7 +45,19 @@ after the factual answers became bits. Cycles cost a further
 written rule could add at most @signatureGap@ complete pairs,
 from @narrativeFactsPairs@ to @signatureMax@. On
 amendments, @signatureAmendLoops@ of 16 had identical answers to
-all four factual questions.
+all four factual questions. In every one of those pairs, both reports
+produced four NO answers. At the dock, replacing ``was never
+approved'' with ``went into force'' moved the second amendment's
+margin from $@dockNO@$ to $@dockYES@$. Both became NO. The four
+remaining edges were
+\[
+\mathrm{0001}\to\mathrm{0000},\qquad
+\mathrm{1000}\to\mathrm{0000},\qquad
+\mathrm{0100}\leftrightarrow\mathrm{0000}.
+\]
+The opposite arrows cannot both be correct. Labeling only
+$\mathrm{0000}$ positive completes three, proving the bound for
+this example. That label violates the written rule.
 
 \paragraph{Keeping the margins.}
 For each possible assignment of facts, sum the YES-minus-NO margins
@@ -61,9 +73,8 @@ calls. The hindsight cutoffs in the last column would complete
 The \href{https://github.com/clocksmith/gamma/tree/fd276883e7f8f2c561a00b1791c4f150ea23c149/projects/self_transform/inkling_warp_v11/ceilings}{exact bounds}
 are retrospective. They apply to these extracted facts and labels.
 They cannot rule out better extraction, new questions or a change to
-the model's internal representations. They also change the comparison
-an internal edit must face. If one method receives the factual margins
-and another receives only yes or no, an apparent advantage could come
-entirely from the information each was allowed to keep.
+the model's internal representations. A fair control for a weight
+edit should get the same margins, since it can lose information by
+receiving only yes or no.
 
 \clearpage
