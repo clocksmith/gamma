@@ -16,3 +16,4 @@ src=src[:src.index('const {compile}=')].replace("read('decision.mjs')","read('qu
 Path('qualify.mjs').write_text(src+Path("qualify.inc").read_text())
 Path('edit.mjs').write_text(src.replace("read('qualify.mjs')","read('edit.mjs')")+Path('edit.inc').read_text())
 Path('alias.mjs').write_text(src.replace("read('qualify.mjs')","read('alias.mjs')")+Path("swap.inc").read_text()+Path("alias.inc").read_text())
+Path('combine.mjs').write_text(src.replace("read('qualify.mjs')","read('combine.mjs')")+Path("swap.inc").read_text()+Path("combine.inc").read_text())
