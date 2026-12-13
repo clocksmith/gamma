@@ -31,16 +31,16 @@ GAMMA = Path(__file__).resolve().parents[3]
 LIT = GAMMA / "projects/algorithm_solver/literals"
 sys.path.insert(0, str(LIT / "sixbit-peel-v1"))
 
-# 16 npm packages strictly disjoint from v1, v2, and v3.1 (zod, ajv, acorn, marked,
-# luxon, dayjs, yaml, postcss, handlebars, nunjucks, cheerio, semver, immer, fastify,
-# kysely, remeda).
+# 20 multi-file npm packages strictly disjoint from v1, v2, v3.1, and the aborted
+# initial v3.2 pool (which yielded only 3/4 packages before exit).
 POOL_V3_2 = [
-    "valibot", "superstruct", "es-toolkit", "radash",
-    "colord", "picomatch", "minimatch", "fast-glob",
-    "chokidar", "date-fns", "ramda", "rambda",
-    "yup", "joi", "arktype", "effect",
+    "lodash-es", "rxjs", "fp-ts", "immutable",
+    "markdown-it", "liquidjs", "undici", "d3-array",
+    "d3-scale", "d3-shape", "d3-geo", "d3-time",
+    "esprima", "recast", "chalk", "yargs",
+    "commander", "winston", "got", "axios",
 ]
-SEED_TEXT = "sixbit-v3.2-git-frozen-prospective-2026-12-13:" + ",".join(POOL_V3_2)
+SEED_TEXT = "sixbit-v3.2-git-frozen-prospective-v2-2026-12-13:" + ",".join(POOL_V3_2)
 EXTS = (".ts", ".js", ".mjs", ".cjs")
 SKIP_DIRS = {"node_modules", "vendor", "test", "tests", "__tests__"}
 TARGET_PACKAGES = 4
@@ -138,35 +138,28 @@ def extract_groups_from_tarball(raw: bytes, prior: set[str]) -> list[dict]:
             dkey = "/".join(parts[:-1]) or "."
             by_dir.setdefault(dkey, []).append((name, data, text, fh))
 
-    groups: list[dict] = []
-    used_hashes: set[str] = set()
+    cands: list[dict] = []
+    seen: set[frozenset[str]] = set()
     for dkey in sorted(by_dir.keys()):
-        files = [f for f in by_dir[dkey] if f[3] not in used_hashes]
-        files.sort(key=lambda x: (len(x[2]), x[0]))
-        idx = 0
-        while idx + 3 <= len(files) and len(groups) < GROUPS_PER_PKG:
-            matched = False
-            for k in (5, 4, 3):
-                if idx + k > len(files):
-                    continue
-                chunk = files[idx : idx + k]
+        files = sorted(by_dir[dkey], key=lambda x: x[0])
+        for k in (4, 5, 6, 3):
+            for i in range(len(files) - k + 1):
+                chunk = files[i : i + k]
                 progs = [c[2] for c in chunk]
-                tot_bytes = sum(len(c[1]) for c in chunk)
-                if not (3_000 <= tot_bytes <= 25_000):
-                    continue
-                if not used_hashes.isdisjoint(c[3] for c in chunk):
-                    continue
                 if len(set(progs)) != len(progs):
                     continue
-                r, alpha, nul = rank_summary(progs)
-                if nul < 4:
+                tot_bytes = sum(len(c[1]) for c in chunk)
+                fset = frozenset(c[3] for c in chunk)
+                if not (2_000 <= tot_bytes <= 14_000) or fset in seen:
                     continue
-                if r + 3 > alpha:
+                seen.add(fset)
+                r, alpha, nul = rank_summary(progs)
+                if nul < 3:
                     continue
                 mbl = forced_blocks_max_len(progs)
-                if mbl < 80:
+                if mbl < 120:
                     continue
-                groups.append({
+                cands.append({
                     "dir": dkey,
                     "names": [c[0] for c in chunk],
                     "raw_bytes_list": [c[1] for c in chunk],
@@ -177,13 +170,15 @@ def extract_groups_from_tarball(raw: bytes, prior: set[str]) -> list[dict]:
                     "alphabet": alpha,
                     "nullity": nul,
                     "max_block_len": mbl,
+                    "order_key": hashlib.sha256("".join(c[3] for c in chunk).encode()).hexdigest(),
                 })
-                used_hashes.update(c[3] for c in chunk)
-                idx += k
-                matched = True
-                break
-            if not matched:
-                idx += 1
+    cands.sort(key=lambda c: c["order_key"])
+    groups: list[dict] = []
+    used_hashes: set[str] = set()
+    for c in cands:
+        if used_hashes.isdisjoint(c["file_hashes"]):
+            groups.append(c)
+            used_hashes.update(c["file_hashes"])
         if len(groups) >= GROUPS_PER_PKG:
             break
     return groups
