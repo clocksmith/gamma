@@ -36,3 +36,8 @@ content, representation and restoration checks.
   inverse test and failed its decision test. This experiment permits
   no claim about autonomous selection, a nonlinear advantage, or a
   predictive rule on unseen tasks.
+* [CL01](../inkling_warp_v8/README.md) supports exact recovery of one
+  quantized projection across 100 scheduled transitions. Its fitted
+  sine program corrected one decision that plain translation also
+  corrected. No distinct nonlinear advantage, autonomous routing,
+  sealed quality win or strict 20 ms bound was established.

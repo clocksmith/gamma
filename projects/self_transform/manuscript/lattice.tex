@@ -1,0 +1,63 @@
+\subsection{Does separating rotation, translation and curvature help?}
+\label{sec:cl01}
+
+The preceding comparison changed the ranks of half-precision values.
+Equal rank increments can represent very different distances in weight
+space. The edit also discarded row magnitudes. We changed both features
+for a new experiment, then compared the components of the new edit
+on the same representation. A difference between experiments cannot
+be assigned to either change alone.
+
+\paragraph{A linear grid inside the last projection.}
+We divided each row by a fixed scale equal to its largest absolute
+entry divided by 16,384 and rounded to signed 16-bit integers. The
+projection kernel reads those integers directly. It sums the products
+and multiplies by the row scale. The codes occupy the weight buffer
+previously used for the half-precision matrix. We can recover the
+initial codes and scales exactly. This conversion does not recover
+the original floating-point values. We measured both baselines because
+the new kernel also changes the order of summation.
+
+\paragraph{A rotation with one free angle.}
+Pair two columns and denote their integer entries in one row by
+$x,y$. Let $a$ be a half-angle tangent multiplied by a normalized
+row coefficient. Derive $b=2a/(1+a^2)$ from that effective tangent.
+In real arithmetic the following three shears rotate by
+$2\arctan(a)$:
+\[
+   x_1=x-ay,\qquad y_1=y+bx_1,\qquad x_2=x_1-ay_1.
+\]
+Independent scaling of $a$ and $b$ would generally lose this property.
+On the grid we round each increment before adding it. The integer
+map approximates the rotation. It need not preserve the radius exactly.
+
+\paragraph{A separate nonlinear term.}
+Before translation we optionally add a rounded multiple of a sine
+of $x_2$ to $y_1$. The sine has 256 bins and a period of 16,384 code
+units. Its amplitude is independent of the rotation coefficient.
+Since the shear leaves $x_2$ unchanged, the inverse can recompute
+the increment. We subtract the translation, reverse the sine shear
+and unwind the three rotation steps. We check all intermediate bounds
+before writing.
+
+\paragraph{How we chose the directions.}
+For each task we averaged normalized differences of projection
+inputs for four pairs of opposite labels and removed the direction
+of the mean input. We used the 44 adjacent pairs with largest
+contrasts. Each row received a signed amplitude derived from the
+frozen YES minus NO readout and its row scale. The same factor served
+all four tasks. We matched the decoded displacement to 8\% of the
+norm of the selected weights. All four edit families and a dense
+rank-one adapter tried two polarities each, using the lower binary
+loss on the same eight fitting messages. The adapter used the full
+contrast instead of the selected columns.
+
+\paragraph{A separate derivative check.}
+After selection, we replayed the last seven positions of each fitting
+prompt on the CPU. For each of sixteen positive displacements, the
+directional derivative of binary loss agreed with a centered
+difference to within 0.0005. No expert set changed at those small
+steps. For each family the full positive displacement changed three
+expert sets on the deadline task. A reliable local slope need not
+describe a full edit.
+\clearpage

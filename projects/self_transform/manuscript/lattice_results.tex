@@ -1,0 +1,60 @@
+\subsection{Four specialist tasks on one resident model}
+\label{sec:resident}
+
+We supplied the correct task to each method. The questions asked
+whether a JSON record satisfied a schema, a refund needed review,
+a reply missed a weekday deadline or a question lacked necessary
+information. Each required one binary decision. A schema judgment
+does not test open-ended serialization. Before testing, we required
+20--60\% accuracy on each fitting set to proceed to independent
+confirmation. The original model scored 8, 8, 4 and 6 out of eight.
+Only deadlines qualified. We kept the independent questions sealed.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Method & Schema & Review & Late & Missing & Pairs & Retained\\
+\midrule
+@clRows@
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each task column counts correct development decisions out of eight.
+The pairs column counts complete contrasts out of sixteen. Retention repeats
+the same four unrelated questions under each specialist. Retrieval
+added four fitting examples by word overlap. Exact rules solved all
+24 structured schema, review and deadline decisions. We did not
+implement a general solver for missing information.
+
+\paragraph{What the sine term contributed.}
+All four weight edits recognized that the byte size of an array
+cannot be computed from the number of rows without a row length.
+Only the adapter also recognized that a square image needs a side
+length to determine its pixel count. The sine term produced no
+correction missed by both translation and rotation. Even choosing
+with knowledge of the correct answer among the four fitted edits
+and no edit could yield only @clCeiling@/32. This retrospective
+bound excludes new fits and compositions.
+
+\paragraph{What it took to switch.}
+Each program used 500 bytes. Four programs shared a @clRowBytes@-byte
+row vector, the same number of scale bytes and a 512-byte sine table.
+Regenerating the row vector took @clRowTime@ ms on the second attempt
+and reproduced its digest. The experiment also cached @clWorkspace@ MB
+of layer inputs to accelerate repeated scoring. Full passes reproduced
+both scores on all @clParity@ selected checks.
+
+We alternated the schema edit, the review edit, schema and deadline
+together, the missing-information edit and the starting state. All
+100 transitions matched the CPU predictions, including the 200
+intermediate operations. The stack test measured restoration, not
+joint skill. With full readback and hashing after every operation,
+the median transition took @clStep@ ms. In a separate attempt we combined each transition's
+operations before writing. The median was @clFused@ ms, the maximum
+@clMax@ ms and @clUnder@ of 100 met the strict 20 ms limit.
+The two sessions used different numbers of host activity checks.
+The strict maximum failed in both.
+The \href{https://github.com/clocksmith/gamma/tree/a906353948ddab53090d94069442e2ed4a4bae91/projects/self_transform/inkling_warp_v8}{records} include each transition and a separate decision recount.
+\clearpage

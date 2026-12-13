@@ -276,6 +276,8 @@ from fork_numbers import fork_values
 values.update(fork_values())
 from projection_numbers import projection_values
 values.update(projection_values())
+from lattice_numbers import lattice_values
+values.update(lattice_values())
 
 
 def fill(s):
@@ -350,6 +352,8 @@ full = (
     + fill(Path("decision_results.tex").read_text())
     + fill(Path("coupled.tex").read_text())
     + fill(Path("projection_results.tex").read_text())
+    + fill(Path("lattice.tex").read_text())
+    + fill(Path("lattice_results.tex").read_text())
     + related
     + fill(Path("conclusion.tex").read_text())
     + "\n"

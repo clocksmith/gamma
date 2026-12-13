@@ -97,3 +97,14 @@ recomputed the primary development verdict from the same logs.
 tokens under two cache policies and the binary forced choices from the
 earlier retrieval trial. Elapsed totals sum timed generation calls
 only. The timed API calls exclude shared preparation and model loading.
+
+## CL01 development comparison
+
+Pages 20 and 21 draw on [v8](../inkling_warp_v8/README.md). The
+predeclared headroom screen stopped the sealed comparison. The
+development scorer verifies sign selection and answers. The oracle
+calculation bounds even per-record choices among the fitted single
+programs. The independent derivative calculation was retrospective.
+The two timing studies used distinct processes and different numbers
+of service checks. Both had to restore all SHA-256 digests and meet
+the maximum, including the slowest request.
