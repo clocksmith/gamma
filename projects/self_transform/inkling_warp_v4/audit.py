@@ -31,7 +31,7 @@ def evaluate():
     p = verify("profile2.jsonl", "profile")
     a, b = subset(p, "profile")
     x, y, z = subset(p, "move")
-    assert x["hashes"] == json.load(open("reference.json"))["expected"]
+    assert x["hashes"] == json.loads(Path("reference.json").read_text())["expected"]
     assert y["hashes"] == [base[0], x["hashes"][1]] and z["hashes"] == base
     assert y["factors"] + z["factors"] == x["factors"][::-1]
     assert [a["passes"], b["passes"]] == [4, 8]
@@ -61,7 +61,7 @@ def evaluate():
     assert subset(dev, "probe")[0]["text"] == subset(dev, "reset")[0]["text"]
     assert hashed(A) == Path("lift.sha").read_text().strip()
     assert (
-        Path("lift.bin").read_bytes().hex() == json.load(open("packets.json"))[1]["hex"]
+        Path("lift.bin").read_bytes().hex() == json.loads(Path("packets.json").read_text())[1]["hex"]
     )
     fitloss = subset(dev, "nll")
     assert fitloss[2]["mean"] < fitloss[0]["mean"] and seq[3]["verifiedMs"] < 3000
@@ -93,14 +93,14 @@ def blind(A):
         len(answers) == 48 and answers[0]["text"] == subset(final, "reset")[0]["text"]
     )
     assert subset(final, "move")[-1]["hashes"] == base
-    cases = json.load(open("fresh/cases.json"))
+    cases = json.loads(Path("fresh/cases.json").read_text())
     assert [{k: v for k, v in c.items() if k != "expected"} for c in cases] == stream(
         "blind-input.jsonl"
     )
     d = {r["id"]: r for r in cases}
     for r in answers:
         assert r["id"] in d
-    score = json.load(open("fresh/score.json"))["arms"]
+    score = json.loads(Path("fresh/score.json").read_text())["arms"]
     ids = {}
     for arm in score:
         pred = [r for r in stream("fresh/predictions.jsonl") if r["arm"] == arm]

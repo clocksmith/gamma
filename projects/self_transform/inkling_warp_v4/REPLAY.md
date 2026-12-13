@@ -74,3 +74,16 @@ access, controls and scoring-session helpers. The runtime, decoder code,
 checkpoint and driver must already be available. Packet-only timings
 exclude historical development, example collection, inference for fitting
 and model load.
+
+For the decision diagnostic also copy run-decision.sh, run.sh and the
+files listed in decision.sha256. Recreate the prompts using make_cases.py
+and the runner using decision.py. The first generated candidate at
+947aa4a12 had a duplicate JS binding and failed static parsing. The
+pre-dispatch fix and new manifest are pinned at 52cfd2a5f. There was one
+complete decision run. The decision runner reads no blind inputs.
+Its stage-specific compile time includes all four support evaluations.
+
+The recorded blind start and finish span one uninterrupted run. The
+complete profile is profile2.jsonl and the only interrupted record is
+profile1.jsonl. Cloud spend was zero. Hardware timings and RAM were
+measured inside a separate scratch process with an idle-provider guard.

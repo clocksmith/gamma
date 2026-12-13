@@ -17,3 +17,5 @@ cp fresh/generate.py "$tmp"
 python3 -B "$tmp/generate.py" >/dev/null
 cmp "$tmp/cases.json" fresh/cases.json
 cmp "$tmp/prompts.jsonl" blind-input.jsonl
+python3 -B -m unittest -q test_audit
+python3 -B decision_audit.py decision-run*.jsonl | cmp - decision-summary.json
