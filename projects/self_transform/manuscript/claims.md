@@ -143,3 +143,16 @@ use different inputs. Their offset is fitted on support scores alone. Neither
 the compressed token test nor small recurrent unit test is a full checkpoint
 specialist. The [blind hashes](../inkling_warp_v10/cp01/SEALED.sha256) record
 the separate author files, which were never supplied to either runner.
+
+## Ordering and reading the facts (pages 24–25)
+
+The [saved-state audit](../inkling_warp_v11/archive/summary.json) scores the
+three v10 adapters after their last update on their own eight fitting records.
+The later [enrollment](../inkling_warp_v11/verdict.json) uses 64 new
+development pairs and four policies. Its [indicator bounds](../inkling_warp_v11/geometry/README.md)
+describe additive scores supplied with perfect facts. They do not constrain
+the model's logits. The [factual reader](../inkling_warp_v11/facts/PLAN.md)
+asks multiple questions about each report and applies each rule externally.
+The [independent recount](../inkling_warp_v11/facts/verdict.json) checks the
+intermediate predictions as well as the answers. Neither this control nor
+the adapter rescore opens the sealed evaluation.

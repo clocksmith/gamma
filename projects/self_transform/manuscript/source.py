@@ -284,6 +284,10 @@ from recurrent_numbers import recurrent_values
 new_values = recurrent_values()
 assert not values.keys() & new_values.keys()
 values.update(new_values)
+from narrative_numbers import narrative_values
+narrative = narrative_values()
+assert not values.keys() & narrative.keys()
+values.update(narrative)
 
 
 def fill(s):
@@ -363,6 +367,7 @@ full = (
     + fill(Path("audit.tex").read_text())
     + fill(Path("factors.tex").read_text())
     + fill(Path("recurrent.tex").read_text())
+    + fill(Path("narrative.tex").read_text())
     + related
     + fill(Path("conclusion.tex").read_text())
     + "\n"
