@@ -17,3 +17,8 @@ if Path('device.js').exists():
     for k in ('dev','blind'):
         if Path(k+'.js').exists():
             Path(k+'.mjs').write_text(s.replace('dev.mjs',k+'.mjs')+Path(k+'.js').read_text()+'\n}finally{await session?.close();await gpu.close()}\n')
+if Path('blind.js').exists():
+    path=Path('blind.mjs')
+    b=path.read_text()
+    b=b[:b.index('const support=')]+b[b.index('const preflight='):]
+    path.write_text(b)
