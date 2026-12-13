@@ -108,3 +108,25 @@ programs. The independent derivative calculation was retrospective.
 The two timing studies used distinct processes and different numbers
 of service checks. Both had to restore all SHA-256 digests and meet
 the maximum, including the slowest request.
+
+## Which columns supplied the evidence?
+
+Pages 22–23 use the [adapter reconstruction](../inkling_warp_v9/audit.json),
+[paired screen](../inkling_warp_v9/screen.json) and
+[exploratory calibration](../inkling_warp_v9/calibration.json).
+The projection restriction and complementary directions use one CPU
+prompt after reading its archived label. They diagnose the earlier
+difference. V8 missing-5-1 also had a correct retrieval answer.
+
+The [timing study](../inkling_warp_v9/switch/README.md) used one
+sparse projection in isolation. Device and CPU computed the same
+framed tree. The initial and final full byte digests are separate
+checks. The prior 100-switch runs on page 21 remain as measured.
+
+The [dictionary test](../inkling_warp_v9/basis/README.md) uses only
+v8 fitting inputs. The output vector is a local derivative conditioned
+on an input direction. The product formula is exact for the two
+selected spans and does not bound another search. The
+[four-way screen](../inkling_warp_v9/quads/PLAN.md) uses new
+developer cases, with a separate external scorer. No author-sealed
+confirmatory questions were used.

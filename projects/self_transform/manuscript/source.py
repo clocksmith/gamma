@@ -278,6 +278,8 @@ from projection_numbers import projection_values
 values.update(projection_values())
 from lattice_numbers import lattice_values
 values.update(lattice_values())
+from audit_numbers import audit_values
+values.update(audit_values())
 
 
 def fill(s):
@@ -354,6 +356,8 @@ full = (
     + fill(Path("projection_results.tex").read_text())
     + fill(Path("lattice.tex").read_text())
     + fill(Path("lattice_results.tex").read_text())
+    + fill(Path("audit.tex").read_text())
+    + fill(Path("factors.tex").read_text())
     + related
     + fill(Path("conclusion.tex").read_text())
     + "\n"

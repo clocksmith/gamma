@@ -1,0 +1,70 @@
+\subsection{Can the checkpoint supply the omitted coordinates?}
+
+The square-image result motivates a different representation.
+Instead of listing a few coordinates of an edit, name a few vectors
+from the existing model and reconstruct both full-width factors.
+A dense vector can touch every channel and nevertheless point in
+the wrong direction. We measured the reconstruction before writing
+a decoder.
+
+\paragraph{What must be reconstructed?}
+For a rank-one change $u d^\top$ to the attention output
+projection, an input $k$ receives an additional $u(d^\top k)$.
+We fixed a unit input direction $d$ from the fitting contrasts.
+We chose the output direction by differentiating the binary loss
+with respect to $u$ at zero and normalizing the negative gradient.
+At layer 17 we formed $d$ from the sum of the three normalized
+pass directions. The derivative includes all three uses of the
+projection. At layer 23 we used the archived direction.
+These CPU derivatives hold locally while expert selection stays fixed.
+
+\paragraph{An optimistic test.}
+We let orthogonal matching pursuit choose 24 vectors per factor
+and refit their real coefficients by least squares. To reconstruct
+the input we applied the query, value and output-gate projections
+to token embeddings or to hidden states after layer 5.
+For the output we used either the readout rows or those hidden
+states. We retained the best tested dictionary for each factor.
+The table reports percentages of squared norm retained on fitting
+data, before encoding coefficients or charging for hidden states.
+
+\begin{center}
+\small
+\begin{tabular}{llrrr}
+\toprule
+Layer & Task & Input & Output & Matrix \\
+\midrule
+@energyRows@
+\bottomrule
+\end{tabular}
+\end{center}
+
+For orthogonal projections $P$ and $Q$ onto the two selected spans,
+the least-squares approximation is $(Pu)(Qd)^\top$.
+For unit factors its squared Frobenius norm is the product
+$\|Pu\|^2\|Qd\|^2$. The best input dictionary used value projections
+in every row. The best output dictionary used readout rows.
+No factor reached our 85\% threshold. We retired this construction.
+The result concerns greedy selection from these dictionaries.
+It gives neither a general lower bound on program size nor a
+prediction of answer quality.
+
+\paragraph{A separate check on decisions.}
+We trained both factors of a rank-one adapter at layer 23 with
+twelve Adam steps on 64 geometry and motion questions. We reserved
+64 inventory and accounting questions for validation. Each group
+asked for a quantity given its value, two facts implying it,
+incomplete evidence, or an irrelevant number in the same unit.
+For each insufficient prompt we checked two possible answers.
+A complete group requires four correct binary decisions.
+
+On CPU we varied the final attention output projection between
+half precision and the integer lattice. The rest of the computation
+was shared. Both baselines scored @quadBase@/64, leaving at most
+12.5 percentage points for a required 20-point gain. The trained
+adapter scored @quadTrained@/64. It fixed one judgment and broke three.
+All three methods completed @quadGroups@/16 groups. We stopped before
+training at recurrent sites or opening the 24 independent test groups.
+The \href{https://github.com/clocksmith/gamma/tree/3ac0dd1bd408d223c4ee1a423e675823628f7e2c/projects/self_transform/inkling_warp_v9}{code and records} include every changed answer.
+
+\clearpage

@@ -1,0 +1,59 @@
+\subsection{What did the compact edit leave out?}
+\label{sec:project-audit}
+
+We examined the one missing-information question that separated
+the rank-one adapter from the four weight programs. A square image
+has equally long sides. Without its dimensions we cannot count
+its pixels. Both retrieval and the adapter answered correctly.
+We reproduced the archived SHA-256 digest of the adapter. Its only two
+factors belonged to the output projection at layer 23, after the
+three recurrent passes. The adapter and the programs used the same
+eight fitting examples, closed-form direction and two-sign loss test.
+
+\paragraph{Restrict the adapter itself.}
+On CPU we held the output factor fixed and varied which entries of
+the input factor could contribute. Positive logit differences favor
+the correct answer, YES.
+
+\begin{center}
+\small
+\begin{tabular}{lr}
+\toprule
+Input factor & YES minus NO \\
+\midrule
+Full width (3,072 entries) & $@fullMargin@$ \\
+Selected 88 entries, restored to full norm & $@narrowMargin@$ \\
+Remaining entries alone, without rescaling & $@restMargin@$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The selected entries carried @channelEnergy@\% of the squared norm.
+On this question the omitted entries alone supplied enough evidence
+to change the answer. Executing the full rank-one update on activations
+also recovered it. Adding the rotation and sine terms to translation
+changed the final feature by @relativeChange@\% in relative Euclidean norm.
+This example isolates the effect of restricting the direction.
+It cannot establish a general advantage for dense edits.
+
+\paragraph{A threshold control.}
+On twelve new development pairs, Inkling had to decide whether the
+available evidence settled approval or rejection. It answered NO
+on 23 of 24 inputs. All four programs and a later two-shear variant
+repeated its 13 correct and 11 incorrect decisions.
+Retrieving examples raised accuracy to 15/24. We then fitted one
+logit offset per method on the eight supports. This exploratory
+calibration yielded 15/24 on the base and 16/24 on both translation
+and the two-shear edit. These development results supply no evidence of a specific
+benefit from nonlinearity. All original errors went in one
+direction, so the independent screen stayed closed.
+
+\paragraph{A separate switching measurement.}
+On one warmed, isolated projection we checked a tree of SHA-256
+digests against CPU references. Each switch returned 36 bytes.
+The median, 99th percentile and maximum over 100 switches were
+@swMedian@, @swP99@ and @swMax@ ms. All matched, including removal
+beneath two later programs. These timings exclude inference,
+program construction and reference generation. They apply to the
+original sparse programs with a shared row vector.
+\clearpage
