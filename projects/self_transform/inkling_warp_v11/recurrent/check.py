@@ -51,6 +51,7 @@ def check():
     pieces=[y.grad.T@k for i,k,y in m._taps]
     for est,g in [(sum(pieces[:3]),original[1][17]),(pieces[3],original[1][23])]:
         t.testing.assert_close(est,g,atol=1e-5,rtol=2e-4)
+    pieces=[g.double() for g in pieces]
     emit('derivatives',cache_bytes=storage_bytes(prefix),adjoints=[float(y.grad.norm()) for i,k,y in m._taps],
          gradient_terms=[float(x.norm()) for x in pieces],shared=float(sum(pieces[:3]).norm()),
          cosine=[[float((a*b).sum()/(a.norm()*b.norm())) for a in pieces[:3]] for b in pieces[:3]])

@@ -17,6 +17,10 @@ def cached_source(src):
 '''+textwrap.indent(src[a:b],'    ')+'''        if i==17 and msg is None and self._save_prefix:
             self._capture=(h,tuple(states),self._anchor,key)
 '''+src[b:]
+    # att() belongs to the skipped attention prefix. The resumed computation
+    # must look up the current output matrix directly on the block.
+    src=replace_once(src,'attn=key@att("o_proj.linear.weight").T',
+                     'attn=key@w["self_attn.o_proj.linear.weight"].T')
     p=src.index('        a = self.conv(attn,')
     src=src[:p]+'''        if i in (17,23) and self._taps is not None:
             self._taps.append((i,key.detach(),attn))
