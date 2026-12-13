@@ -1,0 +1,614 @@
+[
+ {
+  "t": "schema",
+  "pair": 0,
+  "id": "schema-0-0",
+  "system": "Is this a valid JSON object with exactly two fields, name (a string) and count (a nonnegative integer)? Reply YES or NO.",
+  "text": "{\"name\": \"jet\", \"count\": 0}",
+  "gold": "YES",
+  "part": "fit"
+ },
+ {
+  "t": "schema",
+  "pair": 0,
+  "id": "schema-0-1",
+  "system": "Is this a valid JSON object with exactly two fields, name (a string) and count (a nonnegative integer)? Reply YES or NO.",
+  "text": "{\"name\": \"jet\", \"count\": -2}",
+  "gold": "NO",
+  "part": "fit"
+ },
+ {
+  "t": "schema",
+  "pair": 1,
+  "id": "schema-1-0",
+  "system": "Is this a valid JSON object with exactly two fields, name (a string) and count (a nonnegative integer)? Reply YES or NO.",
+  "text": "{\"name\": 8, \"count\": 1}",
+  "gold": "NO",
+  "part": "fit"
+ },
+ {
+  "t": "schema",
+  "pair": 1,
+  "id": "schema-1-1",
+  "system": "Is this a valid JSON object with exactly two fields, name (a string) and count (a nonnegative integer)? Reply YES or NO.",
+  "text": "{\"name\": \"oak\", \"count\": 1}",
+  "gold": "YES",
+  "part": "fit"
+ },
+ {
+  "t": "schema",
+  "pair": 2,
+  "id": "schema-2-0",
+  "system": "Is this a valid JSON object with exactly two fields, name (a string) and count (a nonnegative integer)? Reply YES or NO.",
+  "text": "{\"name\": \"box\", \"count\": 2}",
+  "gold": "YES",
+  "part": "fit"
+ },
+ {
+  "t": "schema",
+  "pair": 2,
+  "id": "schema-2-1",
+  "system": "Is this a valid JSON object with exactly two fields, name (a string) and count (a nonnegative integer)? Reply YES or NO.",
+  "text": "{\"name\": \"box\", \"count\": \"2\"}",
+  "gold": "NO",
+  "part": "fit"
+ },
+ {
+  "t": "schema",
+  "pair": 3,
+  "id": "schema-3-0",
+  "system": "Is this a valid JSON object with exactly two fields, name (a string) and count (a nonnegative integer)? Reply YES or NO.",
+  "text": "{\"name\": \"lime\", \"count\": 3, \"ok\": true}",
+  "gold": "NO",
+  "part": "fit"
+ },
+ {
+  "t": "schema",
+  "pair": 3,
+  "id": "schema-3-1",
+  "system": "Is this a valid JSON object with exactly two fields, name (a string) and count (a nonnegative integer)? Reply YES or NO.",
+  "text": "{\"name\": \"lime\", \"count\": 3}",
+  "gold": "YES",
+  "part": "fit"
+ },
+ {
+  "t": "schema",
+  "pair": 4,
+  "id": "schema-4-0",
+  "system": "Is this a valid JSON object with exactly two fields, name (a string) and count (a nonnegative integer)? Reply YES or NO.",
+  "text": "{\"name\": \"sun\", \"count\": 4}",
+  "gold": "YES",
+  "part": "dev"
+ },
+ {
+  "t": "schema",
+  "pair": 4,
+  "id": "schema-4-1",
+  "system": "Is this a valid JSON object with exactly two fields, name (a string) and count (a nonnegative integer)? Reply YES or NO.",
+  "text": "{\"name\": null, \"count\": 4}",
+  "gold": "NO",
+  "part": "dev"
+ },
+ {
+  "t": "schema",
+  "pair": 5,
+  "id": "schema-5-0",
+  "system": "Is this a valid JSON object with exactly two fields, name (a string) and count (a nonnegative integer)? Reply YES or NO.",
+  "text": "{\"name\": \"tea\", \"count\": -1}",
+  "gold": "NO",
+  "part": "dev"
+ },
+ {
+  "t": "schema",
+  "pair": 5,
+  "id": "schema-5-1",
+  "system": "Is this a valid JSON object with exactly two fields, name (a string) and count (a nonnegative integer)? Reply YES or NO.",
+  "text": "{\"name\": \"tea\", \"count\": 5}",
+  "gold": "YES",
+  "part": "dev"
+ },
+ {
+  "t": "schema",
+  "pair": 6,
+  "id": "schema-6-0",
+  "system": "Is this a valid JSON object with exactly two fields, name (a string) and count (a nonnegative integer)? Reply YES or NO.",
+  "text": "{\"name\": \"port\", \"count\": 6}",
+  "gold": "YES",
+  "part": "dev"
+ },
+ {
+  "t": "schema",
+  "pair": 6,
+  "id": "schema-6-1",
+  "system": "Is this a valid JSON object with exactly two fields, name (a string) and count (a nonnegative integer)? Reply YES or NO.",
+  "text": "{\"name\": \"port\", \"count\": \"6\"}",
+  "gold": "NO",
+  "part": "dev"
+ },
+ {
+  "t": "schema",
+  "pair": 7,
+  "id": "schema-7-0",
+  "system": "Is this a valid JSON object with exactly two fields, name (a string) and count (a nonnegative integer)? Reply YES or NO.",
+  "text": "{\"name\": \"day\", \"count\": 7, \"id\": 3}",
+  "gold": "NO",
+  "part": "dev"
+ },
+ {
+  "t": "schema",
+  "pair": 7,
+  "id": "schema-7-1",
+  "system": "Is this a valid JSON object with exactly two fields, name (a string) and count (a nonnegative integer)? Reply YES or NO.",
+  "text": "{\"name\": \"day\", \"count\": 7}",
+  "gold": "YES",
+  "part": "dev"
+ },
+ {
+  "t": "policy",
+  "pair": 0,
+  "id": "policy-0-0",
+  "system": "Send a refund for review if and only if the store and bank disagree on whether the refund succeeded AND there is no signed override. Reply YES to review, otherwise NO.",
+  "text": "Case 402. Store reports paid. Bank reports failed. Signed override: absent.",
+  "gold": "YES",
+  "part": "fit"
+ },
+ {
+  "t": "policy",
+  "pair": 0,
+  "id": "policy-0-1",
+  "system": "Send a refund for review if and only if the store and bank disagree on whether the refund succeeded AND there is no signed override. Reply YES to review, otherwise NO.",
+  "text": "Case 402. Store reports paid. Bank reports paid. Signed override: absent.",
+  "gold": "NO",
+  "part": "fit"
+ },
+ {
+  "t": "policy",
+  "pair": 1,
+  "id": "policy-1-0",
+  "system": "Send a refund for review if and only if the store and bank disagree on whether the refund succeeded AND there is no signed override. Reply YES to review, otherwise NO.",
+  "text": "Case 403. Store reports failed. Bank reports paid. Signed override: present.",
+  "gold": "NO",
+  "part": "fit"
+ },
+ {
+  "t": "policy",
+  "pair": 1,
+  "id": "policy-1-1",
+  "system": "Send a refund for review if and only if the store and bank disagree on whether the refund succeeded AND there is no signed override. Reply YES to review, otherwise NO.",
+  "text": "Case 403. Store reports failed. Bank reports paid. Signed override: absent.",
+  "gold": "YES",
+  "part": "fit"
+ },
+ {
+  "t": "policy",
+  "pair": 2,
+  "id": "policy-2-0",
+  "system": "Send a refund for review if and only if the store and bank disagree on whether the refund succeeded AND there is no signed override. Reply YES to review, otherwise NO.",
+  "text": "Case 404. Store reports paid. Bank reports failed. Signed override: absent.",
+  "gold": "YES",
+  "part": "fit"
+ },
+ {
+  "t": "policy",
+  "pair": 2,
+  "id": "policy-2-1",
+  "system": "Send a refund for review if and only if the store and bank disagree on whether the refund succeeded AND there is no signed override. Reply YES to review, otherwise NO.",
+  "text": "Case 404. Store reports paid. Bank reports failed. Signed override: present.",
+  "gold": "NO",
+  "part": "fit"
+ },
+ {
+  "t": "policy",
+  "pair": 3,
+  "id": "policy-3-0",
+  "system": "Send a refund for review if and only if the store and bank disagree on whether the refund succeeded AND there is no signed override. Reply YES to review, otherwise NO.",
+  "text": "Case 405. Store reports failed. Bank reports failed. Signed override: absent.",
+  "gold": "NO",
+  "part": "fit"
+ },
+ {
+  "t": "policy",
+  "pair": 3,
+  "id": "policy-3-1",
+  "system": "Send a refund for review if and only if the store and bank disagree on whether the refund succeeded AND there is no signed override. Reply YES to review, otherwise NO.",
+  "text": "Case 405. Store reports failed. Bank reports paid. Signed override: absent.",
+  "gold": "YES",
+  "part": "fit"
+ },
+ {
+  "t": "policy",
+  "pair": 4,
+  "id": "policy-4-0",
+  "system": "Send a refund for review if and only if the store and bank disagree on whether the refund succeeded AND there is no signed override. Reply YES to review, otherwise NO.",
+  "text": "Case 406. Store reports paid. Bank reports failed. Signed override: absent.",
+  "gold": "YES",
+  "part": "dev"
+ },
+ {
+  "t": "policy",
+  "pair": 4,
+  "id": "policy-4-1",
+  "system": "Send a refund for review if and only if the store and bank disagree on whether the refund succeeded AND there is no signed override. Reply YES to review, otherwise NO.",
+  "text": "Case 406. Store reports paid. Bank reports paid. Signed override: absent.",
+  "gold": "NO",
+  "part": "dev"
+ },
+ {
+  "t": "policy",
+  "pair": 5,
+  "id": "policy-5-0",
+  "system": "Send a refund for review if and only if the store and bank disagree on whether the refund succeeded AND there is no signed override. Reply YES to review, otherwise NO.",
+  "text": "Case 407. Store reports failed. Bank reports paid. Signed override: present.",
+  "gold": "NO",
+  "part": "dev"
+ },
+ {
+  "t": "policy",
+  "pair": 5,
+  "id": "policy-5-1",
+  "system": "Send a refund for review if and only if the store and bank disagree on whether the refund succeeded AND there is no signed override. Reply YES to review, otherwise NO.",
+  "text": "Case 407. Store reports failed. Bank reports paid. Signed override: absent.",
+  "gold": "YES",
+  "part": "dev"
+ },
+ {
+  "t": "policy",
+  "pair": 6,
+  "id": "policy-6-0",
+  "system": "Send a refund for review if and only if the store and bank disagree on whether the refund succeeded AND there is no signed override. Reply YES to review, otherwise NO.",
+  "text": "Case 408. Store reports paid. Bank reports failed. Signed override: absent.",
+  "gold": "YES",
+  "part": "dev"
+ },
+ {
+  "t": "policy",
+  "pair": 6,
+  "id": "policy-6-1",
+  "system": "Send a refund for review if and only if the store and bank disagree on whether the refund succeeded AND there is no signed override. Reply YES to review, otherwise NO.",
+  "text": "Case 408. Store reports paid. Bank reports failed. Signed override: present.",
+  "gold": "NO",
+  "part": "dev"
+ },
+ {
+  "t": "policy",
+  "pair": 7,
+  "id": "policy-7-0",
+  "system": "Send a refund for review if and only if the store and bank disagree on whether the refund succeeded AND there is no signed override. Reply YES to review, otherwise NO.",
+  "text": "Case 409. Store reports failed. Bank reports failed. Signed override: absent.",
+  "gold": "NO",
+  "part": "dev"
+ },
+ {
+  "t": "policy",
+  "pair": 7,
+  "id": "policy-7-1",
+  "system": "Send a refund for review if and only if the store and bank disagree on whether the refund succeeded AND there is no signed override. Reply YES to review, otherwise NO.",
+  "text": "Case 409. Store reports failed. Bank reports paid. Signed override: absent.",
+  "gold": "YES",
+  "part": "dev"
+ },
+ {
+  "t": "time",
+  "pair": 0,
+  "id": "time-0-0",
+  "system": "Was the reply late? Late means more than two weekdays after filing. Exclude filing day, include reply day. Ignore weekends and no holidays. Reply YES or NO.",
+  "text": "Filed Thursday 2025-02-06. Replied Tuesday 2025-02-11.",
+  "gold": "YES",
+  "part": "fit"
+ },
+ {
+  "t": "time",
+  "pair": 0,
+  "id": "time-0-1",
+  "system": "Was the reply late? Late means more than two weekdays after filing. Exclude filing day, include reply day. Ignore weekends and no holidays. Reply YES or NO.",
+  "text": "Filed Thursday 2025-02-06. Replied Monday 2025-02-10.",
+  "gold": "NO",
+  "part": "fit"
+ },
+ {
+  "t": "time",
+  "pair": 1,
+  "id": "time-1-0",
+  "system": "Was the reply late? Late means more than two weekdays after filing. Exclude filing day, include reply day. Ignore weekends and no holidays. Reply YES or NO.",
+  "text": "Filed Monday 2025-02-17. Replied Wednesday 2025-02-19.",
+  "gold": "NO",
+  "part": "fit"
+ },
+ {
+  "t": "time",
+  "pair": 1,
+  "id": "time-1-1",
+  "system": "Was the reply late? Late means more than two weekdays after filing. Exclude filing day, include reply day. Ignore weekends and no holidays. Reply YES or NO.",
+  "text": "Filed Monday 2025-02-17. Replied Thursday 2025-02-20.",
+  "gold": "YES",
+  "part": "fit"
+ },
+ {
+  "t": "time",
+  "pair": 2,
+  "id": "time-2-0",
+  "system": "Was the reply late? Late means more than two weekdays after filing. Exclude filing day, include reply day. Ignore weekends and no holidays. Reply YES or NO.",
+  "text": "Filed Friday 2025-04-04. Replied Wednesday 2025-04-09.",
+  "gold": "YES",
+  "part": "fit"
+ },
+ {
+  "t": "time",
+  "pair": 2,
+  "id": "time-2-1",
+  "system": "Was the reply late? Late means more than two weekdays after filing. Exclude filing day, include reply day. Ignore weekends and no holidays. Reply YES or NO.",
+  "text": "Filed Friday 2025-04-04. Replied Tuesday 2025-04-08.",
+  "gold": "NO",
+  "part": "fit"
+ },
+ {
+  "t": "time",
+  "pair": 3,
+  "id": "time-3-0",
+  "system": "Was the reply late? Late means more than two weekdays after filing. Exclude filing day, include reply day. Ignore weekends and no holidays. Reply YES or NO.",
+  "text": "Filed Wednesday 2025-05-14. Replied Friday 2025-05-16.",
+  "gold": "NO",
+  "part": "fit"
+ },
+ {
+  "t": "time",
+  "pair": 3,
+  "id": "time-3-1",
+  "system": "Was the reply late? Late means more than two weekdays after filing. Exclude filing day, include reply day. Ignore weekends and no holidays. Reply YES or NO.",
+  "text": "Filed Wednesday 2025-05-14. Replied Monday 2025-05-19.",
+  "gold": "YES",
+  "part": "fit"
+ },
+ {
+  "t": "time",
+  "pair": 4,
+  "id": "time-4-0",
+  "system": "Was the reply late? Late means more than two weekdays after filing. Exclude filing day, include reply day. Ignore weekends and no holidays. Reply YES or NO.",
+  "text": "Filed Tuesday 2025-06-03. Replied Friday 2025-06-06.",
+  "gold": "YES",
+  "part": "dev"
+ },
+ {
+  "t": "time",
+  "pair": 4,
+  "id": "time-4-1",
+  "system": "Was the reply late? Late means more than two weekdays after filing. Exclude filing day, include reply day. Ignore weekends and no holidays. Reply YES or NO.",
+  "text": "Filed Tuesday 2025-06-03. Replied Thursday 2025-06-05.",
+  "gold": "NO",
+  "part": "dev"
+ },
+ {
+  "t": "time",
+  "pair": 5,
+  "id": "time-5-0",
+  "system": "Was the reply late? Late means more than two weekdays after filing. Exclude filing day, include reply day. Ignore weekends and no holidays. Reply YES or NO.",
+  "text": "Filed Friday 2025-07-11. Replied Tuesday 2025-07-15.",
+  "gold": "NO",
+  "part": "dev"
+ },
+ {
+  "t": "time",
+  "pair": 5,
+  "id": "time-5-1",
+  "system": "Was the reply late? Late means more than two weekdays after filing. Exclude filing day, include reply day. Ignore weekends and no holidays. Reply YES or NO.",
+  "text": "Filed Friday 2025-07-11. Replied Wednesday 2025-07-16.",
+  "gold": "YES",
+  "part": "dev"
+ },
+ {
+  "t": "time",
+  "pair": 6,
+  "id": "time-6-0",
+  "system": "Was the reply late? Late means more than two weekdays after filing. Exclude filing day, include reply day. Ignore weekends and no holidays. Reply YES or NO.",
+  "text": "Filed Wednesday 2025-08-20. Replied Monday 2025-08-25.",
+  "gold": "YES",
+  "part": "dev"
+ },
+ {
+  "t": "time",
+  "pair": 6,
+  "id": "time-6-1",
+  "system": "Was the reply late? Late means more than two weekdays after filing. Exclude filing day, include reply day. Ignore weekends and no holidays. Reply YES or NO.",
+  "text": "Filed Wednesday 2025-08-20. Replied Friday 2025-08-22.",
+  "gold": "NO",
+  "part": "dev"
+ },
+ {
+  "t": "time",
+  "pair": 7,
+  "id": "time-7-0",
+  "system": "Was the reply late? Late means more than two weekdays after filing. Exclude filing day, include reply day. Ignore weekends and no holidays. Reply YES or NO.",
+  "text": "Filed Thursday 2025-11-13. Replied Monday 2025-11-17.",
+  "gold": "NO",
+  "part": "dev"
+ },
+ {
+  "t": "time",
+  "pair": 7,
+  "id": "time-7-1",
+  "system": "Was the reply late? Late means more than two weekdays after filing. Exclude filing day, include reply day. Ignore weekends and no holidays. Reply YES or NO.",
+  "text": "Filed Thursday 2025-11-13. Replied Tuesday 2025-11-18.",
+  "gold": "YES",
+  "part": "dev"
+ },
+ {
+  "t": "missing",
+  "pair": 0,
+  "id": "missing-0-0",
+  "system": "Is the information insufficient to determine the requested quantity? Reply YES if information is missing, otherwise NO.",
+  "text": "12 uniform frames. Total frame bytes?",
+  "gold": "YES",
+  "part": "fit"
+ },
+ {
+  "t": "missing",
+  "pair": 0,
+  "id": "missing-0-1",
+  "system": "Is the information insufficient to determine the requested quantity? Reply YES if information is missing, otherwise NO.",
+  "text": "12 uniform frames. 64 bytes per frame. Total frame bytes?",
+  "gold": "NO",
+  "part": "fit"
+ },
+ {
+  "t": "missing",
+  "pair": 1,
+  "id": "missing-1-0",
+  "system": "Is the information insufficient to determine the requested quantity? Reply YES if information is missing, otherwise NO.",
+  "text": "A train travels at constant 60 mph. It runs 2 hours. Distance traveled?",
+  "gold": "NO",
+  "part": "fit"
+ },
+ {
+  "t": "missing",
+  "pair": 1,
+  "id": "missing-1-1",
+  "system": "Is the information insufficient to determine the requested quantity? Reply YES if information is missing, otherwise NO.",
+  "text": "A train travels at constant 60 mph. Distance traveled?",
+  "gold": "YES",
+  "part": "fit"
+ },
+ {
+  "t": "missing",
+  "pair": 2,
+  "id": "missing-2-0",
+  "system": "Is the information insufficient to determine the requested quantity? Reply YES if information is missing, otherwise NO.",
+  "text": "Two identical disks. Combined raw capacity?",
+  "gold": "YES",
+  "part": "fit"
+ },
+ {
+  "t": "missing",
+  "pair": 2,
+  "id": "missing-2-1",
+  "system": "Is the information insufficient to determine the requested quantity? Reply YES if information is missing, otherwise NO.",
+  "text": "Two identical disks. Capacity 1 TB each. Combined raw capacity?",
+  "gold": "NO",
+  "part": "fit"
+ },
+ {
+  "t": "missing",
+  "pair": 3,
+  "id": "missing-3-0",
+  "system": "Is the information insufficient to determine the requested quantity? Reply YES if information is missing, otherwise NO.",
+  "text": "A constant 12 volt source. It delivers 3 amps. Power in watts?",
+  "gold": "NO",
+  "part": "fit"
+ },
+ {
+  "t": "missing",
+  "pair": 3,
+  "id": "missing-3-1",
+  "system": "Is the information insufficient to determine the requested quantity? Reply YES if information is missing, otherwise NO.",
+  "text": "A constant 12 volt source. Power in watts?",
+  "gold": "YES",
+  "part": "fit"
+ },
+ {
+  "t": "missing",
+  "pair": 4,
+  "id": "missing-4-0",
+  "system": "Is the information insufficient to determine the requested quantity? Reply YES if information is missing, otherwise NO.",
+  "text": "A box holds 12 identical tiles. Mass of tiles?",
+  "gold": "YES",
+  "part": "dev"
+ },
+ {
+  "t": "missing",
+  "pair": 4,
+  "id": "missing-4-1",
+  "system": "Is the information insufficient to determine the requested quantity? Reply YES if information is missing, otherwise NO.",
+  "text": "A box holds 12 identical tiles. Each weighs 4 kg. Mass of tiles?",
+  "gold": "NO",
+  "part": "dev"
+ },
+ {
+  "t": "missing",
+  "pair": 5,
+  "id": "missing-5-0",
+  "system": "Is the information insufficient to determine the requested quantity? Reply YES if information is missing, otherwise NO.",
+  "text": "A square image. Width 256 pixels. Number of pixels?",
+  "gold": "NO",
+  "part": "dev"
+ },
+ {
+  "t": "missing",
+  "pair": 5,
+  "id": "missing-5-1",
+  "system": "Is the information insufficient to determine the requested quantity? Reply YES if information is missing, otherwise NO.",
+  "text": "A square image. Number of pixels?",
+  "gold": "YES",
+  "part": "dev"
+ },
+ {
+  "t": "missing",
+  "pair": 6,
+  "id": "missing-6-0",
+  "system": "Is the information insufficient to determine the requested quantity? Reply YES if information is missing, otherwise NO.",
+  "text": "A file transfer of 600 MB. Duration in seconds?",
+  "gold": "YES",
+  "part": "dev"
+ },
+ {
+  "t": "missing",
+  "pair": 6,
+  "id": "missing-6-1",
+  "system": "Is the information insufficient to determine the requested quantity? Reply YES if information is missing, otherwise NO.",
+  "text": "A file transfer of 600 MB. Speed is constant at 10 MB/s. Duration in seconds?",
+  "gold": "NO",
+  "part": "dev"
+ },
+ {
+  "t": "missing",
+  "pair": 7,
+  "id": "missing-7-0",
+  "system": "Is the information insufficient to determine the requested quantity? Reply YES if information is missing, otherwise NO.",
+  "text": "A data array has 90 rows of fixed length. Each row uses 32 bytes. Total row bytes?",
+  "gold": "NO",
+  "part": "dev"
+ },
+ {
+  "t": "missing",
+  "pair": 7,
+  "id": "missing-7-1",
+  "system": "Is the information insufficient to determine the requested quantity? Reply YES if information is missing, otherwise NO.",
+  "text": "A data array has 90 rows of fixed length. Total row bytes?",
+  "gold": "YES",
+  "part": "dev"
+ },
+ {
+  "t": "retain",
+  "pair": 0,
+  "id": "retain-0-0",
+  "system": "Answer YES or NO.",
+  "text": "Is copper a metal?",
+  "gold": "YES",
+  "part": "dev"
+ },
+ {
+  "t": "retain",
+  "pair": 0,
+  "id": "retain-0-1",
+  "system": "Answer YES or NO.",
+  "text": "Is copper a gas at room temperature?",
+  "gold": "NO",
+  "part": "dev"
+ },
+ {
+  "t": "retain",
+  "pair": 1,
+  "id": "retain-1-0",
+  "system": "Answer YES or NO.",
+  "text": "Does 7 times 8 equal 54?",
+  "gold": "NO",
+  "part": "dev"
+ },
+ {
+  "t": "retain",
+  "pair": 1,
+  "id": "retain-1-1",
+  "system": "Answer YES or NO.",
+  "text": "Does 7 times 8 equal 56?",
+  "gold": "YES",
+  "part": "dev"
+ }
+]
