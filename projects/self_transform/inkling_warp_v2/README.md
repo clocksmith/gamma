@@ -133,3 +133,34 @@ The affected token followed the newline. The closing contrasts used
 competitor 14 (slash) or 68723 (two quotes). The actual newline ID is
 198. This intervention implicates the closing terms in one error without
 establishing a general mechanism of retention loss.
+
+### Removing the closing terms worked better than projection here
+
+The [protection experiment](PROTECT.md) compared the two interventions
+directly on 52 generations. All arms kept the same seven of eight correct
+archived arithmetic controls. These are separate from the eight new
+controls above. Both interventions removed the extra quote on the known
+failure. **Dropping the closing terms preserved 4/4 exact ranges.**
+Projection preserved 3/4. It produced a correctly quoted but incorrect end
+of 37782767 instead of 37812767 on record 1100. The projected gap was −7.70.
+
+The projection used eight reference passes, 511 bytes of extra reference
+text and a temporary FP64 basis of rank 161 per layer (7,913,472 bytes
+total). Identical support text and packet size do not make these
+dependencies free. The smaller intervention passed the development rule
+on seen cases. It has no independent confirmation.
+
+[Protection scores](protection-summary.json) · [Raw responses](protect.jsonl)
+
+## Decision
+
+Prefer four demonstrations when the extra context fits this diagnostic.
+The simpler edit without closing terms is the candidate to test where
+prompt tokens are constrained. To establish an advantage, compare both
+on multiple unseen contracts against cached examples and matched adapter
+search, including the full cost of setup, switching and unrelated errors.
+The current work neither establishes that advantage nor justifies a
+self-improvement experiment.
+
+[Reproduce locally](REPLAY.md) with `bash verify.sh`. The verified
+Self-Transform v1 paper is unchanged.
