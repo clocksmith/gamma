@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>Inkling 2 Mini · Compare the weight edits</title>
+<style>
+:root{--paper:#fbf9f3;--ink:#182936;--line:#c6cdc8;--blue:#114d90;--green:#036755;--lose:#9b441c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{max-width:1176px;margin:auto;padding:0 38px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-block:20px;border-bottom:1px solid var(--ink)}
+.kicker,th,label{font:600 12px/1.42 ui-monospace,Menlo,monospace;letter-spacing:.04em;text-transform:uppercase}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.08;margin:0;letter-spacing:-.037em;text-wrap:balance}
+h1{font-size:clamp(36px,5vw,62px);max-width:990px}h2{font-size:clamp(26px,3vw,36px)}
+section{padding:28px 0 30px;border-bottom:1px solid var(--ink)}
+p{margin:12px 0;max-width:90ch}small,.note{font-size:14px;color:#405361}
+.summary{font-size:19px;max-width:78ch}
+button,select{font:inherit;color:inherit;border-radius:3px;cursor:pointer}
+button{padding:12px 8px;width:100%;background:none;border:1px solid transparent;color:var(--blue);font-weight:600;line-height:1.3}
+button small{display:block;font-size:12px;font-weight:450;margin-top:4px}
+button:hover,button:focus-visible,select:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+button[aria-pressed=true]{background:var(--ink);color:#fff}
+button[aria-pressed=true] small{color:white}
+select{display:block;background:transparent;font:500 15px/1.5 system-ui;padding:9px 26px 9px 9px;margin-top:7px;max-width:100%;border:1px solid var(--ink)}
+table{border-spacing:0;width:100%;font-size:15px;margin:12px 0 5px}
+th,td{border-bottom:1px solid var(--line);text-align:right;padding:10px 8px}
+th{background:#eeefe9}th:first-child,td:first-child{text-align:left}
+.table{overflow-x:auto}
+#overview td{padding:3px;min-width:121px}
+#overview td:first-child{min-width:144px;font-weight:550;padding:6px 10px}
+#overview td, #overview th{text-align:center}
+#overview td:first-child,#overview th:first-child{text-align:left}
+.win{color:var(--green)}.loss{color:var(--lose)}
+.picker{display:flex;align-items:end;gap:10px 26px;flex-wrap:wrap;margin:18px 0}
+#caption{margin:0 0 7px;color:var(--blue)}
+.row{display:grid;grid-template-columns:125px minmax(0,1fr) 130px 152px;gap:8px;padding:14px 0;border-bottom:1px solid var(--line)}
+.row .text{padding-right:20px;font:17px/1.45 Georgia,serif;white-space:pre-wrap}
+.row strong,.row small{display:block}.key{font:12px/1.45 ui-monospace,monospace;overflow-wrap:anywhere}
+#rule{padding:16px 20px;border-left:3px solid var(--ink);background:#eeefe9}
+#pairs{max-height:560px;overflow:auto;padding-right:5px}
+footer{padding-block:20px 40px;overflow-wrap:anywhere}#comparison{min-width:590px}
+@media(max-width:740px){
+main,header,footer{padding-inline:16px}.summary{font-size:17px}th,td{font-size:13px;padding:7px 4px}
+section{padding-block:20px}#overview td{min-width:86px}#overview td:first-child{min-width:90px;font-size:13px}
+#overview tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+#overview td,#overview td:first-child{min-width:0}
+#overview td:first-child{border:none;grid-column:1/-1;padding:10px 4px 0}
+#overview th:first-child{display:none}
+#comparison{min-width:0}
+#comparison tr{display:grid;grid-template-columns:repeat(3,1fr);padding:7px 0;border-bottom:1px solid var(--line)}
+#comparison tr:first-child{display:none}
+#comparison td{border:none;text-align:left}
+#comparison td:first-child{grid-column:1/-1;font-weight:700}
+#comparison td:not(:first-child)::before{content:attr(data-key);display:block;font-size:11px;color:#405361}
+button{padding:10px 2px}#overview th{font-size:11px}.row{grid-template-columns:repeat(3,1fr)}
+.row .text{grid-row:1;grid-column:1/-1;font-size:16px}select{font-size:15px}.picker{gap:14px}
+}
+@media print{#pairs{max-height:unset;overflow:visible}.row{break-inside:avoid}section{break-inside:auto}.picker{display:none}}
+</style>
+<header><strong>Self-Transform &nbsp; / &nbsp; Inkling 2 Mini</strong><span class="kicker">Public development cases only</span></header>
+<main>
+<section>
+<h1>Did a reversible edit beat LoRA?</h1>
+<p class="summary" id="lead"></p>
+<p class="note">Five groups of 32 questions. In each pair only one case warrants YES. Credit for a complete pair requires getting both right. Every method had 48 fitting cases per group. The original panels failed their joint enrollment checks. Both independent sets remain sealed.</p>
+</section>
+<section>
+<h2>Compare the three programs</h2>
+<p>Each cell shows <b>correct out of 32</b> and <b>complete pairs out of 16</b>. Select a cell to see the adapters and the individual decisions below.</p>
+<div class="table"><table id="overview"></table></div>
+<p class="note">WH01 changes two attention output projections. CS01 couples pairs in the last output projection. QR01 rotates query rows on an additional quantized grid. Bytes count the transmitted program. Each method also needs the model, its decoder and working memory.</p>
+</section>
+<section aria-live="polite">
+<p id="caption" class="kicker"></p>
+<h2 id="topic"></h2>
+<p id="finding"></p>
+<div class="table"><table id="comparison"></table></div>
+<p class="note">A lead requires strictly more correct items and complete pairs than each relevant adapter at both cutoffs. The adjusted cutoff comes from training alone. A fitted rank-four reference needs loss below 0.35 and at least 22 of 24 fitting pairs in the right order. The last column counts unrelated correct decisions out of 16 at the original cutoff.</p>
+<p id="cross"></p>
+</section>
+<section>
+<h2>Read the decisions</h2>
+<p id="rule"></p>
+<div class="picker">
+<label>Compare with<select id="opponent"></select></label>
+<label>Adapter cutoff<select id="threshold"><option value="0">Original</option><option value="1">Adjusted on training</option></select></label>
+<label>Show<select id="filter"><option value="different">Disagreements</option><option value="fix">Program fixed</option><option value="lost">Program broke</option><option value="all">All decisions</option></select></label>
+</div>
+<p id="tally" aria-live="polite"></p>
+<div id="pairs" tabindex="0" aria-label="Paired decisions"></div>
+<p class="note">The signed number is the YES score minus the NO score after any displayed adjustment. A positive result selects YES. Decisions use unrounded values. The reference answer is the label from the task author.</p>
+</section>
+</main>
+<footer><b>Scope</b><p class="note">These comparisons use known cases from overlapping policies and different fitting procedures. They cannot establish a general win, task selection by Inkling or a new capability. Program choices were fixed before the new validation scores. This page runs offline.</p><span class="key" id="hash"></span></footer>
+<script type="application/json" id="records">@@DATA@@</script>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const D=JSON.parse(el('records').textContent),name=a=>D.names[a];
+const say=(id,x)=>{el(id).textContent=x};
+let group=D.groups[0],program=D.programs[0];
+function node(tag,content,cl){
+ const j=document.createElement(tag);if(content!==null)j.textContent=content;if(cl)j.className=cl;return j;
+}
+function row(table,items,tag='td'){
+ const tr=node('tr',null);
+ items.forEach((x,i)=>{const c=node(tag,null);c.append(x);
+ if(tag==='td')c.dataset.key=table.rows[0].cells[i].textContent;
+ tr.append(c)});
+ table.append(tr);
+}
+function mark(z){return z.beats_fitted_set?'Lead':z.leads?'Weak reference':'No lead'}
+function signed(x){return (x>0?'+':'')+x}
+const links=[];
+if(D.sha==='synthetic'){document.querySelector('header .kicker').textContent='Synthetic test only · No model scores';
+ document.querySelector('h1').textContent='Artificial test data'}
+for(let g of D.groups)for(let a of D.programs)links.push(D.data[g].comparisons[a]);
+const count=links.filter(t=>t.applicable.beats_fitted_set).length,all=links.filter(t=>t.all.beats_fitted_set).length;
+say('lead',count+' of 15 program and task comparisons beat the applicable adapter set with a fitted rank-four reference. '+all+' of 15 cleared the same test against all five adapters. These are separate checks on the same cases.');
+say('hash','SHA-256 of recount.json   '+D.sha);
+for(let x of D.references)el('opponent').append(new Option(name(x),x));
+function overview(){
+ const t=el('overview');t.replaceChildren();
+ row(t,['Task',...D.programs.map(name)],'th');
+ for(let g of D.groups){
+   const items=[name(g)];
+   for(let a of D.programs){
+     const d=D.data[g],z=d.comparisons[a].applicable,m=d.scores[a];
+     const b=node('button',m.correct+' / '+m.complete_pairs,z.beats_fitted_set?'win':'');
+     b.append(node('small',mark(z)));
+     b.setAttribute('aria-pressed',g===group && a===program?'true':'false');
+     b.setAttribute('aria-label',name(g)+' '+name(a)+' • '+m.correct+' items, '+m.complete_pairs+' complete pairs, '+mark(z));
+     b.onclick=()=>{group=g;program=a;draw();[...document.querySelectorAll('#overview button')].find(n=>n.getAttribute('aria-pressed')==='true').focus({preventScroll:true})};
+     items.push(b);
+   }
+   row(t,items);
+ }
+}
+function compare(){
+ const d=D.data[group],v=d.comparisons[program],x=v.applicable;
+ say('caption',name(program)+' · '+name(group));
+ say('topic',x.beats_fitted_set?'Ahead of the applicable adapters':x.leads?'The rank-four references missed the fit threshold':'The program missed at least one comparison');
+ say('finding','Against the strongest applicable count on each measure, the differences were '+signed(x.item_lead)+' correct answers and '+signed(x.pair_lead)+' complete pairs. The program broke '+v.broken.length+' previously correct unrelated decisions.');
+ const t=el('comparison');t.replaceChildren();
+ row(t,['Method','Fit loss','Fit order / 24','Items / 32','Ordered / 16','Pairs / 16','Keep / 16'],'th');
+ for(let a of [program,...D.references,program==='integer'?'qbase':'q16',...(program==='integer'?['activation']:[])]){
+   const m=d.scores[a],ft=d.fit[a],adjusted=D.references.includes(a)?d.scores[a+'_offset']:null;
+   function metric(key){return ''+m[key]+(adjusted?' → '+adjusted[key]:'')}
+   row(t,[node('span',name(a)+(x.refs.includes(a)?' *':''),a===program&&x.beats_fitted_set?'win':''),ft?ft.bce.toFixed(3):'—',ft?String(ft.ordered):'—',metric('correct'),String(m.ordered),metric('complete_pairs'),String(d.retention[a].correct)]);
+ }
+ say('cross','* Applicable reference. Arrows show original → adjusted scores. Against all five adapters the differences were '+signed(v.all.item_lead)+' correct answers and '+signed(v.all.pair_lead)+' complete pairs. Across-site comparisons involve different weights, training and costs.');
+ say('rule',d.rule);
+ const pick=x.refs.includes('rank_four')?'rank_four':x.refs[0];
+ el('opponent').value=pick;
+}
+function decisions(){
+ const d=D.data[group],a=el('opponent').value,adjusted=el('threshold').value==='1';
+ const offset=adjusted?d.scores[a+'_offset'].offset:0;
+ const parent=el('pairs'),show=el('filter').value;
+ parent.replaceChildren();parent.scrollTop=0;
+ let win=0,loss=0,n=0;
+ for(let r of d.text){
+    let x=d.margins[program][r.id],y=d.margins[a][r.id]+offset,pos=r.gold==='YES';
+    const fixed=(x>0)===pos && (y>0)!==pos,lost=(x>0)!==pos && (y>0)===pos;
+    win+=fixed;loss+=lost;
+    if(show==='different'&&!fixed&&!lost || show==='fix'&&!fixed || show==='lost'&&!lost)continue;
+    const item=node('div',null,'row');
+    const tag=node('div',null,'key');
+    tag.append(node('small','Pair '+(r.pair+1)),node('strong','Gold '+r.gold),node('span',r.id));
+    item.append(tag,node('div',r.text,'text'));
+    function side(who,value){
+       const result=node('div',null,(value>0)===pos?'win':'loss');
+       result.append(node('small',who),node('strong',value>0?'YES':'NO'),node('span',signed(value.toFixed(4)),'key'));return result;
+    }
+    item.append(side(name(program).split(' ·')[0],x),side(name(a),y));
+    parent.append(item);n++;
+ }
+ say('tally',win+' corrected  ·  '+loss+' broken  ·  '+(32-win-loss)+' unchanged  ·  '+n+' shown');
+ if(n===0)parent.append(node('p','No decisions match this filter.'));
+}
+function draw(){overview();compare();decisions()}
+for(let k of ['opponent','filter','threshold'])el(k).onchange=decisions;
+draw();
+</script>
+</html>
