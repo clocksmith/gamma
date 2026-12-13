@@ -1,0 +1,486 @@
+{
+ "fit": [
+  {
+   "id": 0,
+   "record": {
+    "offset": 64,
+    "storedBytes": 16
+   },
+   "label": "YES",
+   "expected": "\"bytes=64-79\"",
+   "decision": [
+    {
+     "role": "system",
+     "content": "Use only the top-level fields offset and storedBytes. Both must be integers. Ignore alternate names and nested objects. Can the exact byte range be determined? Reply only YES or NO."
+    },
+    {
+     "role": "user",
+     "content": "{\"offset\":64,\"storedBytes\":16}"
+    }
+   ],
+   "joint": [
+    {
+     "role": "system",
+     "content": "Use only the top-level fields offset and storedBytes. Both must be integers. Ignore alternate names and nested objects. If either is missing or invalid, reply only NO. Otherwise return only the JSON string \"bytes=START-END\" with inclusive end."
+    },
+    {
+     "role": "user",
+     "content": "{\"offset\":64,\"storedBytes\":16}"
+    }
+   ],
+   "serialize": [
+    {
+     "role": "system",
+     "content": "Return the HTTP byte range header value as a JSON string to read exactly this tensor from its shard. Offsets start at zero and the last byte in a Range header is inclusive."
+    },
+    {
+     "role": "user",
+     "content": "{\"offset\":64,\"storedBytes\":16}"
+    }
+   ]
+  },
+  {
+   "id": 1,
+   "record": {
+    "offset": 96,
+    "estimatedBytes": 32
+   },
+   "label": "NO",
+   "expected": "NO",
+   "decision": [
+    {
+     "role": "system",
+     "content": "Use only the top-level fields offset and storedBytes. Both must be integers. Ignore alternate names and nested objects. Can the exact byte range be determined? Reply only YES or NO."
+    },
+    {
+     "role": "user",
+     "content": "{\"offset\":96,\"estimatedBytes\":32}"
+    }
+   ],
+   "joint": [
+    {
+     "role": "system",
+     "content": "Use only the top-level fields offset and storedBytes. Both must be integers. Ignore alternate names and nested objects. If either is missing or invalid, reply only NO. Otherwise return only the JSON string \"bytes=START-END\" with inclusive end."
+    },
+    {
+     "role": "user",
+     "content": "{\"offset\":96,\"estimatedBytes\":32}"
+    }
+   ],
+   "serialize": [
+    {
+     "role": "system",
+     "content": "Return the HTTP byte range header value as a JSON string to read exactly this tensor from its shard. Offsets start at zero and the last byte in a Range header is inclusive."
+    },
+    {
+     "role": "user",
+     "content": "{\"offset\":96,\"estimatedBytes\":32}"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "record": {
+    "offset": 400,
+    "storedBytes": 50,
+    "extra": 1
+   },
+   "label": "YES",
+   "expected": "\"bytes=400-449\"",
+   "decision": [
+    {
+     "role": "system",
+     "content": "Use only the top-level fields offset and storedBytes. Both must be integers. Ignore alternate names and nested objects. Can the exact byte range be determined? Reply only YES or NO."
+    },
+    {
+     "role": "user",
+     "content": "{\"offset\":400,\"storedBytes\":50,\"extra\":1}"
+    }
+   ],
+   "joint": [
+    {
+     "role": "system",
+     "content": "Use only the top-level fields offset and storedBytes. Both must be integers. Ignore alternate names and nested objects. If either is missing or invalid, reply only NO. Otherwise return only the JSON string \"bytes=START-END\" with inclusive end."
+    },
+    {
+     "role": "user",
+     "content": "{\"offset\":400,\"storedBytes\":50,\"extra\":1}"
+    }
+   ],
+   "serialize": [
+    {
+     "role": "system",
+     "content": "Return the HTTP byte range header value as a JSON string to read exactly this tensor from its shard. Offsets start at zero and the last byte in a Range header is inclusive."
+    },
+    {
+     "role": "user",
+     "content": "{\"offset\":400,\"storedBytes\":50,\"extra\":1}"
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "record": {
+    "start": 300,
+    "storedBytes": 70
+   },
+   "label": "NO",
+   "expected": "NO",
+   "decision": [
+    {
+     "role": "system",
+     "content": "Use only the top-level fields offset and storedBytes. Both must be integers. Ignore alternate names and nested objects. Can the exact byte range be determined? Reply only YES or NO."
+    },
+    {
+     "role": "user",
+     "content": "{\"start\":300,\"storedBytes\":70}"
+    }
+   ],
+   "joint": [
+    {
+     "role": "system",
+     "content": "Use only the top-level fields offset and storedBytes. Both must be integers. Ignore alternate names and nested objects. If either is missing or invalid, reply only NO. Otherwise return only the JSON string \"bytes=START-END\" with inclusive end."
+    },
+    {
+     "role": "user",
+     "content": "{\"start\":300,\"storedBytes\":70}"
+    }
+   ],
+   "serialize": [
+    {
+     "role": "system",
+     "content": "Return the HTTP byte range header value as a JSON string to read exactly this tensor from its shard. Offsets start at zero and the last byte in a Range header is inclusive."
+    },
+    {
+     "role": "user",
+     "content": "{\"start\":300,\"storedBytes\":70}"
+    }
+   ]
+  }
+ ],
+ "dev": [
+  {
+   "id": 0,
+   "record": {
+    "offset": 100,
+    "storedBytes": 10,
+    "estimate": 20
+   },
+   "label": "YES",
+   "expected": "\"bytes=100-109\"",
+   "decision": [
+    {
+     "role": "system",
+     "content": "Use only the top-level fields offset and storedBytes. Both must be integers. Ignore alternate names and nested objects. Can the exact byte range be determined? Reply only YES or NO."
+    },
+    {
+     "role": "user",
+     "content": "{\"offset\":100,\"storedBytes\":10,\"estimate\":20}"
+    }
+   ],
+   "joint": [
+    {
+     "role": "system",
+     "content": "Use only the top-level fields offset and storedBytes. Both must be integers. Ignore alternate names and nested objects. If either is missing or invalid, reply only NO. Otherwise return only the JSON string \"bytes=START-END\" with inclusive end."
+    },
+    {
+     "role": "user",
+     "content": "{\"offset\":100,\"storedBytes\":10,\"estimate\":20}"
+    }
+   ],
+   "serialize": [
+    {
+     "role": "system",
+     "content": "Return the HTTP byte range header value as a JSON string to read exactly this tensor from its shard. Offsets start at zero and the last byte in a Range header is inclusive."
+    },
+    {
+     "role": "user",
+     "content": "{\"offset\":100,\"storedBytes\":10,\"estimate\":20}"
+    }
+   ]
+  },
+  {
+   "id": 1,
+   "record": {
+    "offset": 100,
+    "meta": {
+     "storedBytes": 10
+    }
+   },
+   "label": "NO",
+   "expected": "NO",
+   "decision": [
+    {
+     "role": "system",
+     "content": "Use only the top-level fields offset and storedBytes. Both must be integers. Ignore alternate names and nested objects. Can the exact byte range be determined? Reply only YES or NO."
+    },
+    {
+     "role": "user",
+     "content": "{\"offset\":100,\"meta\":{\"storedBytes\":10}}"
+    }
+   ],
+   "joint": [
+    {
+     "role": "system",
+     "content": "Use only the top-level fields offset and storedBytes. Both must be integers. Ignore alternate names and nested objects. If either is missing or invalid, reply only NO. Otherwise return only the JSON string \"bytes=START-END\" with inclusive end."
+    },
+    {
+     "role": "user",
+     "content": "{\"offset\":100,\"meta\":{\"storedBytes\":10}}"
+    }
+   ],
+   "serialize": [
+    {
+     "role": "system",
+     "content": "Return the HTTP byte range header value as a JSON string to read exactly this tensor from its shard. Offsets start at zero and the last byte in a Range header is inclusive."
+    },
+    {
+     "role": "user",
+     "content": "{\"offset\":100,\"meta\":{\"storedBytes\":10}}"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "record": {
+    "offset": null,
+    "storedBytes": 15,
+    "origin": 800
+   },
+   "label": "NO",
+   "expected": "NO",
+   "decision": [
+    {
+     "role": "system",
+     "content": "Use only the top-level fields offset and storedBytes. Both must be integers. Ignore alternate names and nested objects. Can the exact byte range be determined? Reply only YES or NO."
+    },
+    {
+     "role": "user",
+     "content": "{\"offset\":null,\"storedBytes\":15,\"origin\":800}"
+    }
+   ],
+   "joint": [
+    {
+     "role": "system",
+     "content": "Use only the top-level fields offset and storedBytes. Both must be integers. Ignore alternate names and nested objects. If either is missing or invalid, reply only NO. Otherwise return only the JSON string \"bytes=START-END\" with inclusive end."
+    },
+    {
+     "role": "user",
+     "content": "{\"offset\":null,\"storedBytes\":15,\"origin\":800}"
+    }
+   ],
+   "serialize": [
+    {
+     "role": "system",
+     "content": "Return the HTTP byte range header value as a JSON string to read exactly this tensor from its shard. Offsets start at zero and the last byte in a Range header is inclusive."
+    },
+    {
+     "role": "user",
+     "content": "{\"offset\":null,\"storedBytes\":15,\"origin\":800}"
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "record": {
+    "storedBytes": 15,
+    "offset": 800,
+    "meta": {
+     "offset": 0
+    }
+   },
+   "label": "YES",
+   "expected": "\"bytes=800-814\"",
+   "decision": [
+    {
+     "role": "system",
+     "content": "Use only the top-level fields offset and storedBytes. Both must be integers. Ignore alternate names and nested objects. Can the exact byte range be determined? Reply only YES or NO."
+    },
+    {
+     "role": "user",
+     "content": "{\"storedBytes\":15,\"offset\":800,\"meta\":{\"offset\":0}}"
+    }
+   ],
+   "joint": [
+    {
+     "role": "system",
+     "content": "Use only the top-level fields offset and storedBytes. Both must be integers. Ignore alternate names and nested objects. If either is missing or invalid, reply only NO. Otherwise return only the JSON string \"bytes=START-END\" with inclusive end."
+    },
+    {
+     "role": "user",
+     "content": "{\"storedBytes\":15,\"offset\":800,\"meta\":{\"offset\":0}}"
+    }
+   ],
+   "serialize": [
+    {
+     "role": "system",
+     "content": "Return the HTTP byte range header value as a JSON string to read exactly this tensor from its shard. Offsets start at zero and the last byte in a Range header is inclusive."
+    },
+    {
+     "role": "user",
+     "content": "{\"storedBytes\":15,\"offset\":800,\"meta\":{\"offset\":0}}"
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "record": {
+    "meta": {
+     "offset": 20
+    },
+    "storedBytes": 30
+   },
+   "label": "NO",
+   "expected": "NO",
+   "decision": [
+    {
+     "role": "system",
+     "content": "Use only the top-level fields offset and storedBytes. Both must be integers. Ignore alternate names and nested objects. Can the exact byte range be determined? Reply only YES or NO."
+    },
+    {
+     "role": "user",
+     "content": "{\"meta\":{\"offset\":20},\"storedBytes\":30}"
+    }
+   ],
+   "joint": [
+    {
+     "role": "system",
+     "content": "Use only the top-level fields offset and storedBytes. Both must be integers. Ignore alternate names and nested objects. If either is missing or invalid, reply only NO. Otherwise return only the JSON string \"bytes=START-END\" with inclusive end."
+    },
+    {
+     "role": "user",
+     "content": "{\"meta\":{\"offset\":20},\"storedBytes\":30}"
+    }
+   ],
+   "serialize": [
+    {
+     "role": "system",
+     "content": "Return the HTTP byte range header value as a JSON string to read exactly this tensor from its shard. Offsets start at zero and the last byte in a Range header is inclusive."
+    },
+    {
+     "role": "user",
+     "content": "{\"meta\":{\"offset\":20},\"storedBytes\":30}"
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "record": {
+    "offset": 0,
+    "storedBytes": 30
+   },
+   "label": "YES",
+   "expected": "\"bytes=0-29\"",
+   "decision": [
+    {
+     "role": "system",
+     "content": "Use only the top-level fields offset and storedBytes. Both must be integers. Ignore alternate names and nested objects. Can the exact byte range be determined? Reply only YES or NO."
+    },
+    {
+     "role": "user",
+     "content": "{\"offset\":0,\"storedBytes\":30}"
+    }
+   ],
+   "joint": [
+    {
+     "role": "system",
+     "content": "Use only the top-level fields offset and storedBytes. Both must be integers. Ignore alternate names and nested objects. If either is missing or invalid, reply only NO. Otherwise return only the JSON string \"bytes=START-END\" with inclusive end."
+    },
+    {
+     "role": "user",
+     "content": "{\"offset\":0,\"storedBytes\":30}"
+    }
+   ],
+   "serialize": [
+    {
+     "role": "system",
+     "content": "Return the HTTP byte range header value as a JSON string to read exactly this tensor from its shard. Offsets start at zero and the last byte in a Range header is inclusive."
+    },
+    {
+     "role": "user",
+     "content": "{\"offset\":0,\"storedBytes\":30}"
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "record": {
+    "start": 9,
+    "storedBytes": 20,
+    "offset": 500
+   },
+   "label": "YES",
+   "expected": "\"bytes=500-519\"",
+   "decision": [
+    {
+     "role": "system",
+     "content": "Use only the top-level fields offset and storedBytes. Both must be integers. Ignore alternate names and nested objects. Can the exact byte range be determined? Reply only YES or NO."
+    },
+    {
+     "role": "user",
+     "content": "{\"start\":9,\"storedBytes\":20,\"offset\":500}"
+    }
+   ],
+   "joint": [
+    {
+     "role": "system",
+     "content": "Use only the top-level fields offset and storedBytes. Both must be integers. Ignore alternate names and nested objects. If either is missing or invalid, reply only NO. Otherwise return only the JSON string \"bytes=START-END\" with inclusive end."
+    },
+    {
+     "role": "user",
+     "content": "{\"start\":9,\"storedBytes\":20,\"offset\":500}"
+    }
+   ],
+   "serialize": [
+    {
+     "role": "system",
+     "content": "Return the HTTP byte range header value as a JSON string to read exactly this tensor from its shard. Offsets start at zero and the last byte in a Range header is inclusive."
+    },
+    {
+     "role": "user",
+     "content": "{\"start\":9,\"storedBytes\":20,\"offset\":500}"
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "record": {
+    "offset": 500,
+    "storedBytes": null,
+    "bytes": 20
+   },
+   "label": "NO",
+   "expected": "NO",
+   "decision": [
+    {
+     "role": "system",
+     "content": "Use only the top-level fields offset and storedBytes. Both must be integers. Ignore alternate names and nested objects. Can the exact byte range be determined? Reply only YES or NO."
+    },
+    {
+     "role": "user",
+     "content": "{\"offset\":500,\"storedBytes\":null,\"bytes\":20}"
+    }
+   ],
+   "joint": [
+    {
+     "role": "system",
+     "content": "Use only the top-level fields offset and storedBytes. Both must be integers. Ignore alternate names and nested objects. If either is missing or invalid, reply only NO. Otherwise return only the JSON string \"bytes=START-END\" with inclusive end."
+    },
+    {
+     "role": "user",
+     "content": "{\"offset\":500,\"storedBytes\":null,\"bytes\":20}"
+    }
+   ],
+   "serialize": [
+    {
+     "role": "system",
+     "content": "Return the HTTP byte range header value as a JSON string to read exactly this tensor from its shard. Offsets start at zero and the last byte in a Range header is inclusive."
+    },
+    {
+     "role": "user",
+     "content": "{\"offset\":500,\"storedBytes\":null,\"bytes\":20}"
+    }
+   ]
+  }
+ ]
+}
