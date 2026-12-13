@@ -7,7 +7,7 @@ case "$1" in
  diagnose) run=diagnose.mjs; manifest=DIAG.sha256;;
  *) exit 2;;
 esac
-test ! -e "$2"
+if [ "$1" = inverse ]; then test ! -e "$2"; fi
 sha256sum -c WALK.sha256
 sha256sum -c "$manifest"
 counter() { grep -h '^drm-engine-gfx' /proc/"$WATCH_GPU_PID"/fdinfo/* | sort -u; }
