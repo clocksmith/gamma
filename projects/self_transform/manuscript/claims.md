@@ -130,3 +130,16 @@ selected spans and does not bound another search. The
 [four-way screen](../inkling_warp_v9/quads/PLAN.md) uses new
 developer cases, with a separate external scorer. No author-sealed
 confirmatory questions were used.
+
+## Recurrent sites and decision thresholds (page 24)
+
+[Training trace](../inkling_warp_v10/mapped.jsonl), [predictions](../inkling_warp_v10/predictions.jsonl),
+[recount](../inkling_warp_v10/verdict.json) and [threshold bounds](../inkling_warp_v10/ordering.json)
+are one CPU development study. The threshold calculation is post hoc and uses
+validation labels only to bound the number of simultaneous corrections. No
+decision is scored with a threshold selected on those labels. The representation
+and bias controls in the [second screen](../inkling_warp_v10/cp01/TABLES.md)
+use different inputs. Their offset is fitted on support scores alone. Neither
+the compressed token test nor small recurrent unit test is a full checkpoint
+specialist. The [blind hashes](../inkling_warp_v10/cp01/SEALED.sha256) record
+the separate author files, which were never supplied to either runner.

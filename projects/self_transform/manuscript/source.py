@@ -280,6 +280,10 @@ from lattice_numbers import lattice_values
 values.update(lattice_values())
 from audit_numbers import audit_values
 values.update(audit_values())
+from recurrent_numbers import recurrent_values
+new_values = recurrent_values()
+assert not values.keys() & new_values.keys()
+values.update(new_values)
 
 
 def fill(s):
@@ -358,6 +362,7 @@ full = (
     + fill(Path("lattice_results.tex").read_text())
     + fill(Path("audit.tex").read_text())
     + fill(Path("factors.tex").read_text())
+    + fill(Path("recurrent.tex").read_text())
     + related
     + fill(Path("conclusion.tex").read_text())
     + "\n"

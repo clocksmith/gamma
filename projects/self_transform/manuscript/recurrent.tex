@@ -1,0 +1,71 @@
+\subsection{Do recurrent adapters separate opposite decisions?}
+
+A change in a decision can reflect a shift in confidence shared by
+all inputs. To distinguish that shift from sensitivity to evidence,
+we changed one flag in each of 32 pairs of cases so that the correct
+decision reversed. We used three priority tables with eleven exceptions
+each. A fourth stream required approval from both of the first two
+tables. Each stream contributed eight development pairs.
+
+We trained a separate rank-four adapter for each table on eight other
+cases with three full-batch Adam steps. We updated both factors at the
+attention output projections of layers 11, 17 and 23. The first two
+share weights over three passes. Their gradients sum the contributions
+of all uses, which can reinforce or cancel. For joint decisions we
+added the two separately fitted updates.
+
+The base answered yes to every case, scoring @recurBase@/64.
+Fitting loss fell on each table. The adapters corrected two joint
+decisions and broke one single-table answer, scoring @recurTrained@/64.
+Four and eight demonstrations per active table scored @recurFour@
+and @recurEight@ respectively. Direct execution of the rules got all
+64. These fixed short fits do not measure the best achievable adapter.
+
+\paragraph{How far can recalibration go?}
+Let $n$ and $y$ be the yes-minus-no scores on the negative and positive
+members of a pair. Predict yes above a threshold $t$. Both predictions
+are correct precisely when $n\leq t<y$. Thus $n<y$ tests whether a
+pair can be separated. The greatest number of overlapping intervals
+gives a sharper bound for a threshold shared by all pairs in a stream.
+
+The adapters raised the number of correctly ordered pairs from
+@recurOrderedBase@ to @orderedTrained@. At zero threshold, complete pairs rose
+from zero to two. Even allowing each stream its own best threshold
+after seeing all labels, both systems could complete at most
+@cutoffLimit@ of 32. This retrospective bound also applies to strictly
+increasing score transformations followed by a cutoff.
+
+\paragraph{A separate check on task choice.}
+We screened four more tasks on CPU, with 16 fitting pairs and
+16 validation pairs per task. We changed the precision of the
+projections at layers 17 and 23. Offset fits one intercept to the
+integer model's fitting scores. The first four columns count correct
+answers out of 32. The last counts complete integer-model pairs out of 16.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Task & Half & Integer & Offset & Keyword & Pairs \\
+\midrule
+@secondScreenRows@
+\bottomrule
+\end{tabular}
+\end{center}
+
+The offset raised accuracy from @rawSecond@ to @shiftSecond@ out of 128
+and complete pairs from @rawPairs@ to @shiftPairs@ out of 64.
+How much supervision did this require? For fixed margins $m_i$
+and labels $y_i$ the fitted intercept $b$ satisfies
+$\sum_i\sigma(m_i+b)=\sum_i y_i$. Only the number of positives
+matters. Reversing every fitting label leaves that count at 16.
+We reproduced the offsets using the known balance and the fitting
+scores alone. This control still costs 32 support evaluations per task.
+
+We required 10--17 correct with four or more errors of each kind
+at both precisions, less than 60\% for the keyword control and at
+most five points gained by the offset. The panel failed before
+training. Direct rules solved all four templates. The
+\href{https://github.com/clocksmith/gamma/tree/7d5c9d38a87f1f6773d9fd5dd79a0cb8d1720d10/projects/self_transform/inkling_warp_v10}{records}
+cover development only. All 216 independent cases stayed sealed.
+\clearpage
