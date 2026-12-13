@@ -20,3 +20,11 @@ Use 32 disjoint pairs across 2304 rows. Match actual movement on the
 same columns and code length. Require disagreements on six development
 pairs before considering a future independent comparison. Never use this
 screen to claim a new method beats existing tools. No paid hardware.
+
+## Second development task
+
+The first task failed at 14/16. Retire returns before fitting. Now test
+conflict resolution, not a threshold on time. The manual-review label
+requires disagreement between store and bank. An explicit status flips
+in each pair. Keep exactly the same qualifications and retention tests.
+b1 was interrupted before completion by provider activity. Only b2 counts.

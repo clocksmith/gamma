@@ -3,4 +3,4 @@ cat ../inkling_warp_v6/{header.inc,run.inc} setup.inc edit.inc ../inkling_warp_v
 node --check run.mjs
 grep -E '  (chat-models|node_modules)' ../inkling_warp_v6/run.sha256 >run.sha256
 cat ../inkling_warp_v6/runtime-extra.sha256 >>run.sha256
-shasum -a 256 run.sh run.mjs cases.json >>run.sha256
+shasum -a 256 run.sh run.mjs conflict.json >>run.sha256

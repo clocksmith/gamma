@@ -7,7 +7,7 @@
  const before=await digest();
  assert.equal(before,'51e490207c57a547e6e3c4e10857bf19cfc0ac8a200900f00ce7c5de9e92bdd8');
  log({type:'projection',size:weight.size,before,layout:w.layout,shape:[H,W],dtype:w.dtype});
- const cases=JSON.parse(read('cases.json'));
+ const cases=JSON.parse(read('conflict.json'));
  const messages=r=>[{role:'system',content:r.system},{role:'user',content:r.text}];
  const key=device.createBuffer({size:W*4,usage:GPUBufferUsage.COPY_DST|GPUBufferUsage.COPY_SRC});
  let finish=0;
