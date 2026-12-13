@@ -26,3 +26,8 @@ content, representation and restoration checks.
   [free-text compiler](../inkling_warp_v5/DISPATCH.md) is scored strictly.
   Choosing among [three actions](../inkling_warp_v5/CHOICE.md) is a
   separate controller test. Neither controller updates its own strategy.
+* The [matched fork](../inkling_warp_v6/README.md) tests a controller that
+  updates its prior over readout exchanges. Both arms continue fitting.
+  The base already got every post-fork decision right. The result rules
+  out the proposed gain on this stream and cannot identify whether a
+  better selector would help on harder tasks.

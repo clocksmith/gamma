@@ -1,6 +1,6 @@
 # Self-Transform working revision
 
-[Read the 18-page draft](working.pdf) · [Claim and scope](CLAIM.md) · [Number trace](claims.md) · [Original release](../../../docs/papers/self-transform-matched-state/README.md)
+[Read the 20-page draft](working.pdf) · [Claim and scope](CLAIM.md) · [Number trace](claims.md) · [Original release](../../../docs/papers/self-transform-matched-state/README.md)
 
 **Draft, for independent review.** One argument connects the optimizer
 forks and weight programs. Give the control access to progress already
@@ -19,18 +19,25 @@ all ten. The study establishes reversible switching on this checkpoint.
 It does not establish an advantage over the strongest alternative or
 learning to edit better.
 
+A [prospective decision fork](../inkling_warp_v6/README.md) follows on
+pages 16–17. Both editors retrain their choices at every shift. Only one
+updates its strategy. The frozen editor and base each scored 47/48,
+including 40/40 after the fork. Evolving scored 46/48. Different masks
+in seven blocks yielded only one changed answer. A label-free calculation
+bounded the entire fitted menu to two possible changes before scoring.
+
 ## Build and verify
 
 From this folder in a full checkout, run `bash verify.sh` with Python 3.10+,
-Node 22, Poppler and Tectonic with its TeX resources already cached.
-It checks both frozen v1 files, the v3, v4 and v5 logs, counterfactual
+NumPy, Node 22, Poppler and Tectonic with its TeX resources already cached.
+It checks both frozen v1 files, the v3 through v6 logs, counterfactual
 corruption tests, paired results, generated numbers, page count, references
 and rendered text. For the original comparator replay, see
 [verify-reference.sh](../inkling_warp_v3/verify-reference.sh). Remeasuring
 GPU timing requires the pinned hardware runtime.
 
 The source of this revision is source.py with abstract.tex, inkling.tex,
-convention.tex and conclusion.tex. It derives the unchanged optimizer sections and figures
+convention.tex, decision.tex, decision_results.tex, fork_numbers.py and conclusion.tex. It derives the unchanged optimizer sections and figures
 from the frozen archive. The rendered source and PDF go into build/.
 No release files are replaced. Do not upload this working copy. The source
 archive and preview in the release slot remain the v1 snapshot.
@@ -45,5 +52,5 @@ archive and preview in the release slot remain the v1 snapshot.
 | Independent manuscript review | Open |
 | Matched end-to-end economics | Open. The adapter had different preparation and supervision. |
 | Written policy to edit | [Compiler and constrained controller](../inkling_warp_v5/DISPATCH.md) |
-| Matched strategy evolution | Untested |
+| Matched strategy evolution | [Inkling decision fork](../inkling_warp_v6/README.md) with both arms refitting and a frozen comparison policy |
 | Author sign-off and submission | Open |

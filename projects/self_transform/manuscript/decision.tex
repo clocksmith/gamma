@@ -1,0 +1,56 @@
+\clearpage
+\subsection{Does updating the editor help when both editors refit?}
+\label{sec:editfork}
+
+We reused the comparison from handwriting. Both branches can adapt to the
+current task. Only one keeps changing how it chooses an adaptation.
+Here the choice is made by an external controller using Inkling's
+features. It is separate from the model's six-way selection above.
+
+\paragraph{Messages and decisions.}
+Twelve blocks alternated between deciding whether a customer requests
+money back and whether a customer asks about delivery. Each had two
+labeled contrast pairs and two unseen pairs. A pair contains one positive
+and one negative message. Each message was scored separately by the
+larger of the YES and NO logits. Either answer has valid syntax. A
+correct pair requires both decisions. A separate agent prepared
+the messages. Another supplied the scorer. Predictions were committed
+before opening the evaluation labels.
+
+\paragraph{A reversible decision edit.}
+Write $h$ for the final hidden vector and $w_Y,w_N$ for two output
+rows, separate from the input embeddings. For a set $S$ of coordinates,
+exchange the corresponding half-precision weights between the two rows.
+The raw margin becomes
+\[
+ m_S=\sum_{j=1}^{2304} (1-2\,{\bf 1}_{j\in S})\,h_j(w_{Yj}-w_{Nj}).
+\]
+Applying the same mask twice restores the original bits. The packet
+contains 288 mask bytes and 44 bytes for the version, model identifier,
+row indices and checksum. Unlike the earlier integer projection edits,
+these exchanges restore the deployed half-precision rows without
+requantization. Only these rows are checked. Weight permutation has
+\href{https://arxiv.org/abs/2407.01033}{prior theoretical work}.
+The equation also gives a competing implementation. A caller
+with the hidden state and row difference can compute $m_S$ without
+installing an edit. Floating-point reductions may differ near ties.
+
+\paragraph{Matched fork.}
+Each block tested leaving the rows untouched and eight greedy fits.
+An edit reduces squared error to a signed target margin using up to
+8, 32, 64 or 128 exchanges. Each choice can fit the current examples
+or also use earlier examples from the same policy. Both branches select
+by two-fold validation on current support pairs, adding a running
+average of previous validation losses. Both then refit the selected
+strategy. After two common blocks, the frozen branch computes and
+discards each proposed update to this average. The evolving branch
+keeps it, weighting the latest losses by 0.35. Both receive identical
+feedback. Neither sees evaluation labels.
+
+\paragraph{Controls.}
+We repeated the choice with scalar offsets to the binary margin.
+Two regularized rank-one readout adapters fit the current examples or
+accumulated same-policy examples. They used the frozen hidden vectors,
+an intercept and four regularization choices. We also scored the same
+instructions with all four current demonstrations in context. These
+controls share examples but incur different costs.

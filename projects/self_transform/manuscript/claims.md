@@ -44,3 +44,22 @@ every complete response. The primary new paired cases were separate.
 The same fixed formatter applied to single-call controls after scoring
 is explicitly exploratory. direct_cost.py measures a twelve-request
 batch of the deterministic reference after inference has finished.
+
+## The decision fork
+
+The [v6 protocol](../inkling_warp_v6/PROTOCOL.md) was committed before the
+independent agent's prompts entered the experiment. The hidden readout
+vectors and two alternating policy fits are sufficient for an offline refit.
+The evaluation labels were withheld until all 384 predictions were frozen.
+The independent scorer operates on labels and decisions, separately from
+the controller. The loader compares every switched answer with the native
+GPU result. The timing report for nonempty writes excludes identity masks.
+Every program is 332 bytes, including the model pin and digest.
+
+The [menu analysis](../inkling_warp_v6/MENU.md) was added after fitting,
+before labels. The signed-sum calculation covers all nine candidates.
+Only the two selected arms were replayed on the device. The ceiling
+after unsealing uses the labels and cannot be credited to any selector.
+The [distance check](../inkling_warp_v6/BOUND.md) asks about a separate
+mask for each individual query. Neither analysis uses the test set to fit
+or choose a new strategy.

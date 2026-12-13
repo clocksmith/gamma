@@ -272,6 +272,10 @@ values["editedcost"] = f"{mixed['generation_ms']['weights']/1000:.2f}"
 values["fixedcost"] = f"{mixed['generation_ms']['fixed']/1000:.2f}"
 
 
+from fork_numbers import fork_values
+values.update(fork_values())
+
+
 def fill(s):
     for k, v in values.items():
         s = s.replace("@" + k + "@", str(v))
@@ -333,13 +337,15 @@ assert (
 assert decision["base"]["correct"] == decision["classifier"]["correct"]
 assert decision["stack-joint"]["correct"] == decision["base-joint"]["correct"]
 assert metrics["vs_formatter"] == {"fixed": [], "lost": []}
-tail = tail.replace(r"\footnotesize", r"\fontsize{8.5}{9.5}\selectfont")
+tail = tail.replace(r"\footnotesize", r"\fontsize{8.5}{9.0}\selectfont")
 full = (
     start
     + fill(Path("abstract.tex").read_text())
     + body
     + fill(Path("inkling.tex").read_text())
     + fill(Path("convention.tex").read_text())
+    + fill(Path("decision.tex").read_text())
+    + fill(Path("decision_results.tex").read_text())
     + related
     + fill(Path("conclusion.tex").read_text())
     + "\n"

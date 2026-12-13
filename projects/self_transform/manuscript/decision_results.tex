@@ -1,0 +1,69 @@
+\clearpage
+\subsection{Different programs can leave the same decisions intact}
+
+\begin{center}
+\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+Method & Refund & Delivery & Total & Pairs & After fork & Fixed & Lost\\
+\midrule
+@forkrows@
+\bottomrule
+\end{tabular}
+\end{center}
+Refund and delivery each have 24 messages. The Pairs column counts how often
+both messages were correct across 24 pairs. The last three columns give correct decisions
+on the final 40 messages, then corrections and regressions relative to
+instruction only across all 48.
+
+\paragraph{What a different selector could change.}
+After the fork, the base model scored 40/40. Both editors therefore
+had no room to improve accuracy. The two branches chose different masks
+in @changes@ blocks but disagreed on one message. A customer asked a
+driver to use a ramp. The frozen editor answered NO. The evolving editor
+mistook the request for a delivery inquiry. We asked whether
+any choice among the same nine fits could have done substantially
+better. This secondary analysis came after fitting and before opening
+the evaluation labels. We computed predictions for the entire menu
+from the saved features. The signed-sum calculation matched @externaleq@
+of 96 native decisions across the two installed arms.
+
+Let $d_b$ be the largest number of decisions in block $b$ on which
+any candidate disagrees with the frozen branch. Choosing a different
+candidate cannot add more than $d_b$ correct answers. If $r$ blocks
+have $d_b>0$, at least a fraction $2^{-r}$ of block sign flips preserve
+the observed gain. This gives a lower bound on the inclusive one-sided
+tail probability, irrespective of the labels.
+
+Here $\sum_b d_b=@menucap@$ and $r=@menublocks@$. The raw one-sided $p$-value
+could not fall below @menup@. Our
+\href{https://github.com/clocksmith/gamma/blob/84a5657ff764d4c0b16e12a0daa5c9723224ba53/projects/self_transform/inkling_warp_v6/PROTOCOL.md}{frozen test}
+required three additional correct answers and a Holm-adjusted probability
+below 0.025 against each of seven controls. Even a selector given the
+labels could score at most @oracleblock@/48 with one fit per block.
+These bounds concern the recorded candidate margins. Unexecuted masks
+were evaluated algebraically. Reusing history makes the sign-flip tests
+diagnostic on this single stream.
+
+\paragraph{Where the errors went.}
+All eight arms missed the same message before the fork. The customer
+already knew the delivery window and asked to add chocolates to flowers.
+Every candidate also answered YES in the external replay. Adding four
+demonstrations introduced 16 more false positives. Beating that prompt
+alone would obscure the simpler instruction's advantage.
+
+\paragraph{Changing one answer versus learning a rule.}
+On each message separately, reversing the largest contributions favoring
+the winning label first could flip the raw margin with at most @reach_max@
+swaps. For any fixed number of exchanges, this choice removes the most margin. This
+calculation uses the individual query. It gives no way to learn a
+single mask from four different messages.
+
+\paragraph{Cost.}
+Of 24 installs, @writes@ changed bytes. Verified installation and reversal
+for those edits took medians of @ontime@ and @offtime@ ms. These timings
+include reading and hashing both rows. They exclude preparing examples,
+fitting and inference. No backup enters reversal. The external control
+needs access to features and a 9,216-byte row difference. The \href{https://github.com/clocksmith/gamma/tree/a38568459a6bbda7eb07a053f37965032b5a2a1b/projects/self_transform/inkling_warp_v6}{predictions, controls and replay}
+cover two recurring policies on one stream.
+\clearpage
