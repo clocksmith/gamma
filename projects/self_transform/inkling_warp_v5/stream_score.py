@@ -33,6 +33,7 @@ def summary(path):
         assert i==row['idx']==trace[end]['idx']
         opts=row['options']
         assert ''.join(r['target'] for r in opts)=='ABCDEF'
+        assert all(float('-inf') < r['logp'] <= 0 for r in opts)
         action=max(opts,key=lambda r:r['logp'])['target']
         assert action==row['choice']
         selection+=row['ms']
@@ -45,6 +46,7 @@ def summary(path):
         if moves:
             assert hashlib.sha256(json.dumps(moves[0]['hashes'],separators=(',',':')).encode()).hexdigest()==active
             assert moves[1]['hashes']==base
+            assert [x['sign'] for x in moves]==[1,-1]
         swaps=get('swap')
         assert len(swaps)==(2 if action in 'CDEF' else 0)
         if swaps:
@@ -59,6 +61,9 @@ def summary(path):
                 assert seen.setdefault(token,h)==h
             assert swaps[0]['after']==[d['before'][j^1] for j in range(4)]
             assert swaps[1]['after']==d['before']
+            assert [x['undo'] for x in swaps]==[False,True]
+            if moves:
+                assert swaps[0]['at']<=moves[0]['at']<=swaps[1]['at']<=moves[1]['at']
         replies={r['name']:r for r in get('reply')}
         assert len(replies)==len(get('reply'))==8
         for k in arms:
