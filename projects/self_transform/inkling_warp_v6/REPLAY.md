@@ -35,3 +35,18 @@ Every stage resets request state. The four-shot arm measures independent
 fresh prefills. No claim about prefix-cache speed follows. The 24 GiB
 limit is a configuration, not a measured peak. GPU times include waiting
 for completion. Fitting and other host work are reported separately.
+
+### Runtime pin detail
+
+The first four-example process yielded during loading to live provider
+activity. It produced no scored prompts. Preserve its single open record
+as interrupted.jsonl. The completed replacement starts from item one.
+The original run.sha256 contains one line with a single space before
+the logits path. GNU sha256sum skipped that line. We checked the live
+module separately against the frozen hook hash and recorded it with the
+native GPU host in runtime-extra.sha256. Use
+`sha256sum -c --strict runtime-extra.sha256` before launching a repeat.
+This is a retrospective module check for the first run, not proof of
+continuous software identity. The decoder did not read the test key
+during GPU inference. Only the four current support labels
+enter the example prompt.

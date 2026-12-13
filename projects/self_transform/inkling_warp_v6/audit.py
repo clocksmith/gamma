@@ -114,6 +114,23 @@ report = dict(
     choices={a: [r[a]["j"] for r in trace.values()] for a in ["fixed", "evolving"]},
     nonidentity=sum(r["install"]["sha"] != root for r in checks),
     different_decisions=changed("fixed", "evolving"),
+    by_action={
+        kind: {
+            stage: {
+                metric: timing(
+                    [
+                        r[stage][metric]
+                        for r in checks
+                        if (r["install"]["sha"] != root) == active
+                    ]
+                )
+                for metric in ("verifiedMs", "dispatchMs")
+            }
+            for stage in ("install", "revert")
+        }
+        for kind, active in [("exchange", True), ("identity", False)]
+        if any((r["install"]["sha"] != root) == active for r in checks)
+    },
     timings={
         k: timing([r[k]["verifiedMs"] for r in checks]) for k in ["install", "revert"]
     },
