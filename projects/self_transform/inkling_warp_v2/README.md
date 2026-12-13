@@ -4,7 +4,7 @@
 
 Can one pretrained language model choose or compose compact edits to its own
 weights at inference time, improve on the task at hand, and then restore its
-starting weights bit for bit? We call that reversible self-transformation.
+starting weights bit for bit? We test steps toward reversible self-adaptation.
 Selecting an existing edit and constructing a new one are distinct tests.
 Learning to improve the editing strategy is a separate question.
 
@@ -18,7 +18,19 @@ with about 27 seconds per standalone undo and no measured memory advantage.
 We have not shown the quality gain and exact inversion in the same
 implementation, or demonstrated model-led selection or composition.
 
-## Prior work and the next test
+## Terms and prior work
+
+- **Reversible specialization:** an external procedure applies a task-specific
+  edit that can be undone. We observed specialization on one task family and
+  exact inversion on quantized weights in separate tests.
+- **Self-adaptation:** the model itself chooses a weight program for the task.
+  Selecting an existing program, composing programs, and constructing a new
+  one should be scored separately.
+- **Self-modification:** in the
+  [matched-state optimizer paper](../../../docs/papers/self-transform-matched-state/README.md),
+  the rule updates the model and the proposer updates the rule; in the
+  self-modifying arm the rule helps update itself. That paper tests whether
+  this helps beyond matched continued training.
 
 [Transformer-Squared](https://arxiv.org/abs/2501.06252) selects and mixes
 trained changes to the singular components of model weights at inference time.
@@ -27,6 +39,25 @@ for unseen tasks from a few examples. Neither runtime specialization nor
 composition is our novelty claim. The question is whether tiny weight
 programs with exact undo deliver a better quality-cost tradeoff.
 
+## The next test
+
+The proposed difference from Transformer-Squared is no task-specific
+gradient training, a complete per-specialist program of at most 512 bytes,
+and exact restoration of the starting weight representation. That is a
+joint target, not an achieved result. Constructing a program from examples
+can still be task-specific fitting; count that work and any shared state.
+The 505- and 479-byte packets so far restored the integer representation,
+not the original FP16 checkpoint.
+
+Under the [Deco novelty ladder](https://github.com/clocksmith/ouroboros/blob/main/docs/plans/portfolio-milestones.md#novelty-ladder),
+Rung 3 requires a distinct method that improves an important tradeoff against
+the strongest relevant baseline under matched constraints. Who selects the
+edit identifies the method, not the rung. Rung 3 remains open: four-shot
+prompting scored 16/16 versus 12/16 for the edit in the separate prompt
+diagnostic, and the LoRA training budgets were not matched. Rung 4 requires
+a new capability under comparable constraints or a principle shown to hold
+beyond this case.
+
 Test one reversible implementation on distinct held-out skills. Compare
 model-led selection with fixed routing, cached few-shot prompting, and
 resident adapters under matched examples and explicit resource limits.
@@ -34,10 +65,6 @@ Measure quality and retention alongside construction, resident memory,
 context and cache costs, switching, and undo. Verify the restored weight
 bytes. Report selection of existing edits separately from construction and
 composition. A win does not require a selector that learns to improve itself.
-
-This study is separate from the
-[matched-state optimizer paper](../../../docs/papers/self-transform-matched-state/README.md),
-which tests changes to a training rule against matched continued training.
 
 ## Results
 
