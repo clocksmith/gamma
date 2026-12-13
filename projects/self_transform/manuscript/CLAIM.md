@@ -41,3 +41,8 @@ content, representation and restoration checks.
   sine program corrected one decision that plain translation also
   corrected. No distinct nonlinear advantage, autonomous routing,
   sealed quality win or strict 20 ms bound was established.
+* [Reversible half-precision merges](../inkling_warp_v11/native/README.md)
+  recover nine FP16 projections whose starting words belong to a smaller
+  alphabet. The guarantee depends on that alphabet, a bounded shift and
+  use of the identical factors. An ordinary merge with a small stream of
+  ambiguity indices also recovers every original word.

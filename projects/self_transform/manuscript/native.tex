@@ -1,0 +1,70 @@
+\subsection{What must a reversible merge remember?}
+
+The decision studies also let us test which part of an apparent
+storage gain comes from the choice of baseline. Undo on a row of
+integers recovers a quantized starting state. Can we recover the
+original deployed half-precision projection, using the adapter and
+the edited weights alone?
+
+\paragraph{An unused set of codes.}
+Each of three Inkling projections came from BF16 weights converted
+to binary16. This restricts the starting alphabet to
+@nativeAlphabet@ finite words, counting the two zeros separately.
+There are 63,488 finite words available for the result.
+A strictly increasing map on the entire ordered alphabet would have
+to be the identity. A map from the smaller alphabet can move entries
+while preserving their order. The guarantee starts \emph{after}
+conversion to binary16.
+
+For a positive binary16 displacement $d$, let $i=0,1,\ldots$ index
+the eligible magnitudes $x_i$ starting at zero. Write $r(z)$ for
+the ordinal of the nearest binary16 number to $z$, with $+0$ at
+zero and $-0$ at $-1$. Our initial output ordinals for positive
+and negative source words were
+\[
+ P_i=\max\{r(d+x_i),r(d)+i\},\qquad
+ N_i=\min\{r(d-x_i),r(d)-1-i\}.
+\]
+The reservations separate the two signs but left @nativeTies@
+adjacent collisions. We kept $P_0$ and replaced $P_i$ for $i>0$
+by $\max\{P_i, P_{i-1}+1\}$ using the \emph{original} predecessor.
+Zero displacement keeps the source word. Negative displacements
+reflect both signs. For all @nativePairs@ combinations with
+$|d|\le 1/4$, exhaustive checking established strict order and
+exact inversion. The inverse checks that its candidate produces the
+observed word. That check alone cannot authenticate the adapter.
+
+\paragraph{Nine merges.}
+We took the three original three-step adapters and separately applied
+each one at layers 11, 17 and 23. Each shift is the sum of four factor
+products rounded once to binary16. The comparator adds the unrounded
+sum and rounds the result. The first two columns give worst relative
+Frobenius error in the intended displacement (\%) over the three
+tasks. Counts total the differences after ordinary subtraction and
+after snapping that result to the nearest eligible source. The last
+column gives the range of recovery bits for the ordinary merge.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Layer & Ordinary & Injection & Subtraction & Snapped & Bits \\
+\midrule
+@nativeRows@
+\bottomrule
+\end{tabular}
+\end{center}
+
+The injection restored all nine hashes without recovery bits. Of
+@nativeApplications@ entries, @nativeDiffer@ differed from the ordinary
+merge. Snapping reduced @nativeTotal@ errors to @nativeSnap@. A stronger
+alternative enumerates the $k$ possible sources of each ordinary sum
+and stores $\lceil\log_2 k\rceil$ bits for the true source. It too
+restored all nine hashes, spending only @nativeMin@--@nativeMax@ bytes
+per matrix including an eight-byte length. Both need the same 86,016
+bytes of adapter factors per site. The
+\href{https://github.com/clocksmith/gamma/tree/00e50d9893a0ae7a0925cd72ae4d1117296fc408/projects/self_transform/inkling_warp_v11/native}{matrix experiment}
+establishes a small saving here. It measured neither inference speed
+nor decisions.
+
+\clearpage

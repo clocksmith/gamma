@@ -292,6 +292,10 @@ from signature_numbers import signature_values
 signatures = signature_values()
 assert not values.keys() & signatures.keys()
 values.update(signatures)
+from native_numbers import native_values
+native = native_values()
+assert not values.keys() & native.keys()
+values.update(native)
 
 
 def fill(s):
@@ -373,6 +377,7 @@ full = (
     + fill(Path("recurrent.tex").read_text())
     + fill(Path("narrative.tex").read_text())
     + fill(Path("signature.tex").read_text())
+    + fill(Path("native.tex").read_text())
     + related
     + fill(Path("conclusion.tex").read_text())
     + "\n"

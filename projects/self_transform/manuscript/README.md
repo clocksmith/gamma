@@ -1,6 +1,6 @@
 # Self-Transform working revision
 
-[Read the 29-page draft](working.pdf) · [Claim and scope](CLAIM.md) · [Number trace](claims.md) · [Original release](../../../docs/papers/self-transform-matched-state/README.md)
+[Read the 30-page draft](working.pdf) · [Claim and scope](CLAIM.md) · [Number trace](claims.md) · [Original release](../../../docs/papers/self-transform-matched-state/README.md)
 
 **Draft, for independent review.** One argument connects the optimizer
 forks and weight programs. Give the control access to progress already
@@ -54,6 +54,8 @@ The same intervention left the total number of pairs Inkling solved unchanged.
 Neither development panel qualified. Both independent sets remain sealed.
 
 Page 26 [bounds every classifier of the binary factual answers](../inkling_warp_v11/ceilings/README.md). Scores retaining confidence order more pairs than that bound on order, with the same model calls. The ranking gain alone gives no increase in exact decisions.
+
+Page 27 [tests whether a merged adapter needs recovery bits](../inkling_warp_v11/native/README.md). A restricted starting alphabet permits an inverse with no such bits. For the same nine matrices an alternative needs just 19 to 25 bytes of recovery information. Both still need the adapter.
 
 [Research assignment for the next experiment](RESEARCH_PROMPT.md)
 

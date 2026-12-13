@@ -176,3 +176,13 @@ verifies those maxima. The score on margins was already part of the initial
 factual-control scorer. It uses more of the model output and requires no new
 factual questions. The four separately chosen hindsight thresholds do require
 the development labels and cannot establish a practical gain.
+
+### Restoring the original binary16 projection
+
+[native_numbers.py](native_numbers.py) checks the exhaustive enumeration
+and two calculations of the installed and recovered hashes against the
+[raw comparison](../inkling_warp_v11/native/RECEIPT.sha256). The relative
+error is the norm of the difference between realized and requested
+displacements divided by the norm of the requested displacement.
+The three tasks use the original three-step adapters. Each merge starts
+from its own unedited projection. No inference was scored in this check.
