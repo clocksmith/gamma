@@ -62,3 +62,27 @@ and enough disagreements among fitted alternatives. A decision near a
 policy boundary that depends on two facts in the message is more useful
 than another request to recognize a familiar intention. Use fresh cases
 and a new freeze. Do not change the current test or tune on its labels.
+
+## A development check for the next run
+
+The original protocol did not check headroom on separate development
+messages. That was a design mistake. After scoring, we wrote
+[preflight.py](preflight.py) and replayed it using only the 48 support
+decisions. The unedited model already got 45 right. The three errors
+occurred in three blocks. Even a perfect replacement could not pass
+the sign-flip criterion on those support blocks.
+
+For a future run, collect a separate development stream first. Pipe
+one JSON object per example with block, id, gold and answer into
+`python3 preflight.py`. On the same 48-item design, require at least
+three possible corrections and six blocks with errors before paying
+for a full comparison. Each block with no errors has a nonpositive
+gain against base. Holding the signs of the other r blocks fixed and
+flipping any subset of nonpositive gains cannot reduce the total.
+The inclusive p-value is therefore at least 2 to the power minus r.
+With three such blocks its floor is 0.125. Passing this screen is only
+a necessary condition on that development sample. It does not guarantee
+power or predict the test labels. Never discard evaluation cases.
+
+The [support replay](preflight.json) is retrospective and outside the
+frozen primary study. The original scorer, criteria and verdict stand.

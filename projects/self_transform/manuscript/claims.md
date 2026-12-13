@@ -51,6 +51,7 @@ The [v6 protocol](../inkling_warp_v6/PROTOCOL.md) was committed before the
 independent agent's prompts entered the experiment. The hidden readout
 vectors and two alternating policy fits are sufficient for an offline refit.
 The evaluation labels were withheld until all 384 predictions were frozen.
+After scoring, a separate development screen rejected the original support sample at 45/48 correct. This retrospective check changes no evaluation record.
 The independent scorer operates on labels and decisions, separately from
 the controller. The loader compares every switched answer with the native
 GPU result. The timing report for nonempty writes excludes identity masks.

@@ -40,3 +40,5 @@ with tempfile.TemporaryDirectory() as folder:
         assert (p/name).read_bytes()==Path(name).read_bytes()
 print('Verified support-only refit, packet bytes, score, predictions and logged state checks')
 PY
+python3 -m unittest -q test_preflight
+python3 support_only.py | python3 preflight.py | cmp - preflight.json
