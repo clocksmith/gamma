@@ -130,6 +130,10 @@ def lattice():
 
 def diagnostic():
     raw=rows('diagnose.jsonl')
+    fragment=b''.join(Path('diagnose.jsonl').read_bytes().splitlines(keepends=True)[:66])
+    assert hashlib.sha256(fragment).hexdigest()=='eba1522a368f33c58ef9e9d57a010fc3b899b3cd6365328ea0a3d6f9abe9d03b'
+    assert raw[66]['type']=='open'
+    assert sum(r['type']=='answer' for r in raw[:66])==53
     assert raw[-1]['type']=='done'
     assert all(r['source']==sha('diagnose.mjs') for r in raw if r['type']=='open')
     records=json.loads(Path('diagnostic.json').read_text())['records']
@@ -151,6 +155,7 @@ def diagnostic():
             res=[k for k,m in metrics.items() if m[field]]
             totals[role][field]=dict(ids=sorted(res),by_system_input={s:sum(k[2:]==s for k in res)
                 for s in ['00','01','10','11']},by_carry=[sum(k[1]==c for k in res) for c in '01'])
+        totals[role]['generate_ms']=round(sum(r['ms'] for r in data),3)
         totals[role]['prompt_tokens']=sum(r['promptTokens'] for r in data)
     for r in raw:
         if r['type']=='leak':

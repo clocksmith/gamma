@@ -21,6 +21,13 @@ records and instructions all methods, including LoRA, scored 0/24 on both
 exact JSON contracts. The same study measures the cost and local accuracy
 of a layer-23 directional derivative.
 
+[Inkling with the original instruction](inkling_warp_v2/README.md) scored
+15/24 on both new metadata samples, versus 3/24 and 6/24 for base and
+13/24 and 12/24 for the trained LoRAs. The unedited model already wrote
+both numbers in 19 of the 21 corrections. A separate integer replay restored
+overlapping edits exactly on the quantized representation. Each undo took
+about 27 seconds for a single edit. No evolving proposer was tested.
+
 ## Sequential adaptation
 
 [Shift audit](shift_audit_v1/README.md) compares an endpoint bound with exact replay on recorded streams. It includes the failed rolling-window speed test and the separate MovieLens accuracy result. Run `./replay.sh check` from that directory.

@@ -1,4 +1,4 @@
-# Inkling 2 Mini learned the output format on new records under the same instruction
+# Frozen Inkling 2 Mini edits improved byte-range formatting on fresh records
 
 Two frozen trajectory edits passed the [original decision rule](../inkling_warp_v1/confirm_gate.md)
 on fresh, separately authored records. Their combined exact count rose from
@@ -88,8 +88,48 @@ their direction and matrix hashes in the completed run.
   original FP16 backup. Temporary storage includes 12,582,912 GPU bytes
   for keys, a 28,311,552 byte FP32 direction per layer, key readbacks
   and 14,155,776 byte FP16 uploads and readbacks. Peak process RSS was
-  956,264 KiB, not a measure of incremental device memory. This prototype
+  956,264 KiB. This includes other allocations and cannot isolate device memory. This prototype
   shows reproducible inversion on a fixed lattice. It offers no measured
   memory or switching advantage over resident LoRA.
 
 [Recomputed inverse summary](inverse-summary.json) · [Packets](packets.json)
+
+## What changed when we rewrote the request?
+
+[Paired diagnostic](DIAG.md) · [Full responses](diagnose.jsonl) · [Checks](diagnose-summary.json)
+
+Four underlying records with a single tensor size were each presented four
+ways. Compare columns within rows. Every cell has just four answers. The
+strict IT01 packet, original LoRA and demonstrations stayed fixed.
+
+| System and input | Base | LoRA | Trajectory | Four examples |
+|---|---:|---:|---:|---:|
+| Original, JSON | 0 | 2 | 4 | 4 |
+| Original, prose | 0 | 0 | 3 | 4 |
+| Rewritten, JSON | 0 | 0 | 4 | 4 |
+| Rewritten, prose | 0 | 0 | 1 | 4 |
+| Exact answers out of 16 | 0 | 2 | 12 | 16 |
+| Total prompt tokens | 1,808 | 1,808 | 1,808 | 7,536 |
+| Total generation seconds | 79.24 | 86.51 | 71.30 | 212.13 |
+
+The system rewrite alone did not eliminate the edit's wins here. The
+combined change was hardest. Raw base output contained both endpoints in
+14/16 cases yet never satisfied the JSON contract. The edit scored 7/8
+on offsets without the selected decimal boundary and 5/8 with it. Different
+digits could explain the difference. The new probes cannot identify a
+single cause of the older 0/24 result. Four demonstrations were strongest
+on this small diagnostic. They were passed every time without prefix
+caching. Generation times include prefill and exclude setup, fitting and
+reconstruction. They cannot establish an end-to-end speed advantage.
+
+### Why did the quote appear?
+
+On the previously observed division prompt, the base generated `36\n`
+and the strict edit appended a quote. Given that exact prefix, the
+quote-minus-end-message logit gap was −7.78 for base, −6.40 for LoRA
+and +2.74 for the edit. Dropping only the closing terms at the original
+multipliers reversed it to −2.97 and restored the original answer.
+The affected token followed the newline. The closing contrasts used
+competitor 14 (slash) or 68723 (two quotes). The actual newline ID is
+198. This intervention implicates the closing terms in one error without
+establishing a general mechanism of retention loss.
