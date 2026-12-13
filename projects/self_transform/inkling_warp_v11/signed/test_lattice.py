@@ -24,6 +24,7 @@ class Arithmetic(TestCase):
         self.addCleanup(L.design.cache_clear)
         ctx.enter_context(patch.multiple(L,H=13,W=15,N=512,PART=4))
         self.m=SimpleNamespace(layers={s:{WEIGHT:t.randn(L.H,L.W)} for s in SITES})
+        self.m.d={f'model.layers.{s}.'+WEIGHT:self.m.layers[s][WEIGHT] for s in SITES}
         roots=[]
         for s in SITES:
             f=self.m.layers[s][WEIGHT].half().float()
@@ -121,6 +122,11 @@ class Arithmetic(TestCase):
         self.assertEqual(saved,self.state.roots())
         self.assertEqual(live,[L.sha(self.m.layers[i][WEIGHT]) for i in SITES])
         self.assertFalse(self.state.active)
+    def test_model_dict(self):
+        for s in SITES:
+            self.assertIs(self.m.d[f'model.layers.{s}.'+WEIGHT], self.m.layers[s][WEIGHT])
+        self.m.d['model.layers.17.'+WEIGHT]=self.m.layers[17][WEIGHT].clone()
+        with self.assertRaises(ValueError):L.State(self.m)
     def test_reject_bad_inputs(self):
         old=self.state.roots()
         packet=self.packet(512)

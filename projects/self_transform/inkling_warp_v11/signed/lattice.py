@@ -155,12 +155,18 @@ class State:
         self.active=set()
         self.m=m
         for i,s in enumerate(SITES):
-            w=m.layers[s][WEIGHT].half().float()
+            source=m.layers[s][WEIGHT]
+            key=f'model.layers.{s}.'+WEIGHT
+            if hasattr(m,'d'):
+                need(m.d[key] is source,'unexpected duplicate model view')
+            w=source.half().float()
             scale=w.abs().amax(1,keepdim=True)/16384
             q=(w/scale+.5).floor().to(t.int16).contiguous()
             need(sha(q,scale)==Q16[i],'wrong base')
             self.q[s],self.scale[s]=q,scale
             m.layers[s][WEIGHT]=q.float()*scale
+            if hasattr(m,'d'):m.d[key]=m.layers[s][WEIGHT]
+            del source,w
         # The float compute view follows the live codes. Neither stores a clean base.
     def roots(self):
         return tuple(sha(self.q[s],self.scale[s]) for s in SITES)
