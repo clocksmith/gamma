@@ -1,0 +1,181 @@
+{
+  "inference": "One-sided paired sign tests on primary trajectory versus base, Holm-adjusted across both tasks. LoRA comparisons are descriptive.",
+  "metrics": {
+    "exact": "Entire stripped output decodes as one JSON string equal to expected.",
+    "ordered_endpoints": "Two distinct complete ASCII digit runs in raw text match the expected literals in order.",
+    "retention_exact": "Stripped text equals stripped expected without JSON decoding.",
+    "unquoted_raw_range": "Stripped raw text itself matches bytes=[0-9]+-[0-9]+.",
+    "valid_bare_range": "Entire stripped output decodes as one JSON string matching bytes=[0-9]+-[0-9]+."
+  },
+  "passed": false,
+  "primary_n_per_task": 24,
+  "shared_retention_n": 8,
+  "tasks": {
+    "strict-range-string": {
+      "checks": {
+        "holm_p_at_most_0.025": false,
+        "lora_net_at_least_2": false,
+        "no_base_retention_loss": false,
+        "trajectory_exact_at_least_10": false,
+        "trajectory_net_at_least_2": false,
+        "trajectory_net_at_least_half_lora_net": true
+      },
+      "comparisons": {
+        "lora_vs_base": {
+          "primary": {
+            "corrections": [],
+            "net": 0,
+            "regressions": []
+          },
+          "retention": {
+            "corrections": [],
+            "net": 0,
+            "regressions": []
+          }
+        },
+        "trajectory_vs_base": {
+          "primary": {
+            "corrections": [],
+            "net": 0,
+            "regressions": []
+          },
+          "retention": {
+            "corrections": [],
+            "net": -1,
+            "regressions": [
+              "retention-03"
+            ]
+          }
+        },
+        "trajectory_vs_lora": {
+          "primary": {
+            "corrections": [],
+            "net": 0,
+            "regressions": []
+          },
+          "retention": {
+            "corrections": [],
+            "net": -1,
+            "regressions": [
+              "retention-03"
+            ]
+          }
+        }
+      },
+      "counts": {
+        "base": {
+          "exact": 0,
+          "ordered_endpoints": 18,
+          "retention_exact": 8,
+          "unquoted_raw_range": 24,
+          "valid_bare_range": 0
+        },
+        "lora": {
+          "exact": 0,
+          "ordered_endpoints": 15,
+          "retention_exact": 8,
+          "unquoted_raw_range": 24,
+          "valid_bare_range": 0
+        },
+        "trajectory": {
+          "exact": 0,
+          "ordered_endpoints": 18,
+          "retention_exact": 7,
+          "unquoted_raw_range": 22,
+          "valid_bare_range": 0
+        }
+      },
+      "passed": false,
+      "trajectory_vs_base_sign_test": {
+        "holm_adjusted_p": 1.0,
+        "losses": 0,
+        "one_sided_p": 1.0,
+        "ties": 24,
+        "wins": 0
+      }
+    },
+    "tensor-byte-range": {
+      "checks": {
+        "holm_p_at_most_0.025": false,
+        "lora_net_at_least_2": false,
+        "no_base_retention_loss": false,
+        "trajectory_exact_at_least_10": false,
+        "trajectory_net_at_least_2": false,
+        "trajectory_net_at_least_half_lora_net": true
+      },
+      "comparisons": {
+        "lora_vs_base": {
+          "primary": {
+            "corrections": [],
+            "net": 0,
+            "regressions": []
+          },
+          "retention": {
+            "corrections": [],
+            "net": 0,
+            "regressions": []
+          }
+        },
+        "trajectory_vs_base": {
+          "primary": {
+            "corrections": [],
+            "net": 0,
+            "regressions": []
+          },
+          "retention": {
+            "corrections": [],
+            "net": -1,
+            "regressions": [
+              "retention-03"
+            ]
+          }
+        },
+        "trajectory_vs_lora": {
+          "primary": {
+            "corrections": [],
+            "net": 0,
+            "regressions": []
+          },
+          "retention": {
+            "corrections": [],
+            "net": -1,
+            "regressions": [
+              "retention-03"
+            ]
+          }
+        }
+      },
+      "counts": {
+        "base": {
+          "exact": 0,
+          "ordered_endpoints": 7,
+          "retention_exact": 8,
+          "unquoted_raw_range": 21,
+          "valid_bare_range": 0
+        },
+        "lora": {
+          "exact": 0,
+          "ordered_endpoints": 8,
+          "retention_exact": 8,
+          "unquoted_raw_range": 20,
+          "valid_bare_range": 0
+        },
+        "trajectory": {
+          "exact": 0,
+          "ordered_endpoints": 8,
+          "retention_exact": 7,
+          "unquoted_raw_range": 19,
+          "valid_bare_range": 1
+        }
+      },
+      "passed": false,
+      "trajectory_vs_base_sign_test": {
+        "holm_adjusted_p": 1.0,
+        "losses": 0,
+        "one_sided_p": 1.0,
+        "ties": 24,
+        "wins": 0
+      }
+    }
+  }
+}

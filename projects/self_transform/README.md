@@ -9,7 +9,17 @@ versions. Each version owns its operator, tests and protocol.
 synthetic counterexamples and restored overlapping edits exactly on CPU.
 They scored 1/16 and 0/16 on fresh generation, behind four demonstrations
 at 7/16 and 4/16. The base was at floor. The study closed before a proposer
-fork and [Inkling remains parked](inkling_activation_ridge_v1/README.md).
+fork and preserved the [early ridge result](inkling_activation_ridge_v1/README.md).
+
+[Qwen trajectory anchors](trajectory_v3/README.md) improved range formatting
+from 3/12 to 7/12 against trained LoRA at 12/12. The second task was at
+ceiling. Development closed before opening the sealed inputs.
+
+[Inkling 2 Mini on Jupiter](inkling_warp_v1/README.md) reached 18/24
+and 17/24 on two archived range tasks with trajectory edits. On fresh
+records and instructions all methods, including LoRA, scored 0/24 on both
+exact JSON contracts. The same study measures the cost and local accuracy
+of a layer-23 directional derivative.
 
 ## Sequential adaptation
 

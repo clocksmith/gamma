@@ -150,3 +150,21 @@ If the guard stops on provider use, wait for it to be idle and resume
 the identical script. After completion, export the saved rows with
 fresh/check.py and score separately. The independent scorer exits 0 for
 a pass, 1 for a valid failed gate and 2 for malformed inputs.
+
+The confirmation was interrupted by live provider activity after 130
+completed responses. After a fresh idle check the same hashed runner
+completed the remaining 62. The incomplete request was excluded. No
+answers were inspected between attempts. Trajectory reconstruction used
+the original support packets. All deployment assertions passed. The
+answer key was copied into the receipt only after the completed raw log
+verified and exported 192 unique rows.
+
+The fresh score is a valid failed gate, exit code 1. To check this
+without relying on a pipeline exit status, use the following from fresh.
+
+```sh
+tmp=$(mktemp)
+scorer_status=0
+python3 -B score.py cases.json predictions.jsonl > "$tmp" || scorer_status=$?
+test "$scorer_status" -eq 1 && cmp "$tmp" score.json
+```

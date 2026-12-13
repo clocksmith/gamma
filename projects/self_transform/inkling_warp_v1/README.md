@@ -5,6 +5,43 @@ generation. Both tasks ask for inclusive HTTP byte ranges. They share a
 contract, so they cannot establish two independent skills. No changes to
 the published checkpoint, live service, or Self-Transform manuscript.
 
+## Fresh confirmation failed
+
+The selected trajectory programs achieved 18/24 and 17/24 on archived
+questions. When an independent author changed the wording and records,
+**none of the three methods returned a fully correct JSON string on any
+of the 48 primary questions**. The trained positive control also failed.
+Stop at this result. No new family, tuning on these questions, or
+self-adapting proposer comparison. No Rung 3 or Rung 4 claim.
+
+| Frozen method | Exact JSON out of 24, metadata / prose | Ordered endpoints out of 24, metadata / prose | Retention out of 8, metadata / prose |
+|---|---:|---:|---:|
+| Unedited | 0 / 0 | 18 / 7 | 8 / 8 |
+| Trained LoRA | 0 / 0 | 15 / 8 | 8 / 8 |
+| Trajectory | 0 / 0 | 18 / 8 | 7 / 7 |
+
+For metadata item 01 all three emitted `bytes=278144-343679` instead of
+`"bytes=278144-343679"`. The range is correct. The consumer rejects it.
+The ordered-endpoint diagnostic only asks whether both digit runs occur
+in order. It does not replace the frozen score. On the prose questions
+16 of the trajectory outputs also lacked the correct ordered endpoints.
+On the shared arithmetic prompt asking for 432 divided by 12, both
+trajectory packets returned 36 followed by a newline and a quotation
+mark. Both controls returned the required answer.
+
+The base received a slimmed-down instruction explicitly naming the JSON
+string and the endpoint equation, as did both competitors. The metadata
+and prose records were synthetic and the same eight unrelated questions
+were shared between task evaluations. Changes in wording and data are
+confounded. The experiment shows failure to transfer under this joint
+change. It cannot isolate the effect of any single prompt feature. With
+zero discordant exact wins the adjusted sign-test p was 1 for both tasks.
+This is a floor, not evidence of equivalence.
+
+[Pre-run rule](confirm_gate.md) · [Artifact freeze](https://github.com/clocksmith/gamma/commit/c96ad900348e79b23f43fe3fa40290be7392ba26)
+· [192 responses](fresh/responses.jsonl) · [Independent score](fresh/score.json)
+· [Case generator](fresh/generate.py) · [Scorer](fresh/score.py)
+
 ## Replay of previously scored cases
 
 The two-layer trajectory edit recovered the adapter's exact-answer gain
