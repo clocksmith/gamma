@@ -11,6 +11,7 @@ shasum -a 256 -c SNAPSHOT.sha256
 (cd ../inkling_warp_v10 && bash verify.sh)
 (cd ../inkling_warp_v11 && bash verify.sh)
 (cd ../inkling_warp_v11/ceilings && bash verify.sh)
+(cd ../inkling_warp_v11/binding && bash verify.sh)
 bash render.sh
 shasum -a 256 -c SNAPSHOT.sha256
 pdftotext -layout working.pdf - | cmp - build/main.txt

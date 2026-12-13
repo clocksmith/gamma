@@ -27,7 +27,20 @@ def narrative_values():
         return sum(r['arms'][arm][key] for r in enrollment['tasks'].values())
     def fact(key):
         return sum(r[key] for r in facts['tasks'].values())
-    return dict(actualLoss=', '.join(losses[:-1])+' and '+losses[-1],narrativeRows='\n'.join(rows),
+    subjects=read('binding/verdict')
+    accounts=read('binding/account')['tasks']
+    tags=read('binding/focus/results')
+    assert subjects['blind_locked'] and not subjects['eligible_to_train']
+    assert tags['blind_locked'] and not tags['role_test_passed']
+    def complete(a):
+        return sum(q[a]['complete_pairs'] for q in accounts.values())
+    raw=complete('q16')
+    assert raw==sum(q['focused']['complete_pairs'] for q in tags['tasks'].values())
+    permission=subjects['tasks']['S3']['arms']['icl8']
+    assert permission['complete_pairs']>10 and permission['correct']>26
+    return dict(subjectPairs=raw,subjectRole=complete('role_contrast'),
+                subjectText=complete('contrast'),subjectPermission=permission['correct'],
+                actualLoss=', '.join(losses[:-1])+' and '+losses[-1],narrativeRows='\n'.join(rows),
                 exactFacts=facts['tasks']['S2']['hard']['complete_pairs'],
                 amendFacts=facts['tasks']['S4']['all_facts_correct'],
                 amendCorrect=facts['tasks']['S4']['hard']['correct'],

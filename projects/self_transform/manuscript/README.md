@@ -48,7 +48,10 @@ Page 24 [tests recurrent adapters](../inkling_warp_v10/README.md) and bounds how
 Page 25 [tests four narrative policies](../inkling_warp_v11/README.md).
 The comparison separates the underlying facts, their combination and
 the threshold used to report a decision. The model receives the rule in
-English. The independent confirmation files remain sealed.
+English. In [reports with two subjects](../inkling_warp_v11/binding/README.md),
+marking which person or object the question addressed helped a text classifier.
+The same intervention left the total number of pairs Inkling solved unchanged.
+Neither development panel qualified. Both independent sets remain sealed.
 
 Page 26 [bounds every classifier of the binary factual answers](../inkling_warp_v11/ceilings/README.md). Scores retaining confidence order more pairs than that bound on order, with the same model calls. The ranking gain alone gives no increase in exact decisions.
 

@@ -1,7 +1,6 @@
 \subsection{Does a nonmonotone policy require a new decision rule?}
 
-To distinguish reading a fact from combining several facts, we
-wrote four policies in English. An audit requires a disagreement
+We wrote four policies in English. An audit requires a disagreement
 between two assessments. A second policy requires exactly two
 of four adverse outcomes. A third grants permission with verified
 credentials, withdraws it on a freeze and restores it on a dual
@@ -19,8 +18,8 @@ $V-F+D>1/2$, where the three indicators denote verification,
 freeze and dual endorsement. The answer alternates with the tier
 even though this score is linear in the facts.
 
-The first numeric column below gives the maximum number of complete
-pairs for any affine score on the supplied indicators. An integer
+The first numeric column bounds complete pairs for any affine score
+on these indicators. An integer
 witness attains each maximum. To exclude larger subsets we write
 each required sign as a strict linear inequality, absorbing the
 intercept into the score. Ties on negative cases can be removed
@@ -54,16 +53,24 @@ pairs right. Decomposition gave @narrativeFacts@ answers and
 a wrong intermediate fact. A correct final answer alone does not
 establish that a model recovered the relevant evidence.
 
-The factual control gained at least three pairs on @narrativePlus@ policies,
-meeting its development criterion. For exactly two it recovered
-@exactFacts@ pairs, ahead of both prompts. On amendments only @amendFacts@
-of @amendCorrect@ correct decisions had all four event indicators right. Eight examples gave more complete
-pairs overall (@narrativeEight@/64). For an edit to be tested we required all
-four policies to have at most ten pairs ordered, at most nine reachable
-by a single increasing threshold and at most ten completed by either
-prompt. Disagreement and permission failed this screen. We stopped
-before fitting a new adapter. We published the
-\href{https://github.com/clocksmith/gamma/tree/355a14854d28b3da89f099034a2d17e50cd3c438/projects/self_transform/inkling_warp_v11}{development records}
-and kept all 216 independent cases sealed.
+Decomposition gained at least three pairs on @narrativePlus@ policies.
+On exactly two it recovered @exactFacts@ pairs, ahead of both prompts.
+On amendments only @amendFacts@ of @amendCorrect@ correct decisions had all
+four facts right. Eight examples completed @narrativeEight@/64 overall.
+Before fitting an edit, we required at most ten pairs ordered,
+nine reachable by an increasing cutoff and ten completed by either
+prompt on each policy. Disagreement and permission failed this
+\href{https://github.com/clocksmith/gamma/tree/355a14854d28b3da89f099034a2d17e50cd3c438/projects/self_transform/inkling_warp_v11}{development screen}.
+
+\paragraph{Which subject?}
+A \href{https://github.com/clocksmith/gamma/tree/a1ad34440d045c1937887459298b45e369c86da7/projects/self_transform/inkling_warp_v11/binding}{second panel}
+asked two questions about the same report, changing only the subject.
+Tagging the two names as TARGET and OTHER raised a paired text
+classifier from @subjectText@ to @subjectRole@ complete pairs out of 64.
+It had 48 labeled examples per policy. Inkling without examples
+completed @subjectPairs@ with or without tags. Permission again failed the
+screen. Eight examples gave @subjectPermission@/32 correct answers.
+Neither panel advanced to training. Both independent sets of
+216 cases remained sealed.
 
 \clearpage

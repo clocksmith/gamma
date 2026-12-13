@@ -157,6 +157,15 @@ The [independent recount](../inkling_warp_v11/facts/verdict.json) checks the
 intermediate predictions as well as the answers. Neither this control nor
 the adapter rescore opens the sealed evaluation.
 
+The [second development panel](../inkling_warp_v11/binding/PLAN.md) kept
+all four policies while changing which subject each question referred to.
+The [role comparison](../inkling_warp_v11/binding/focus/TABLES.md) provides
+both model results and the contrast classifier, which has 48 fitting labels
+and pair membership per task. The name inventory is known. Its budget differs
+from the unprompted model. The tag change corrected and broke three model
+decisions each. Permission alone precluded testing the proposed gain. The
+two independent panels have separate file commitments.
+
 ## What binary answers preserve (page 26)
 
 The [signature analysis](../inkling_warp_v11/ceilings/README.md) is retrospective.
