@@ -59,3 +59,37 @@ teacher forcing on layer 23, separate from the two-layer GPU comparison.
 The original CPU trial stopped at a norm assertion. The [restarted run](CPU.sha256)
 used double-precision norm accumulation in every arm. During these checks
 CPU and GPU shared a host. Timings are descriptive only.
+
+## Can the edit undo itself?
+
+Yes, on the row-scaled integer representation, with significant cost.
+The [IQ02 test](INVERSE.md) used the 505 and 479 byte packets on actual
+Inkling attention output weights in layers 22 and 23. Each packet adds
+31 bytes to IT01 to bind the choices that depend on later logits.
+Recomputing each layer's input from its unchanged or restored prefix
+allowed integer subtraction without retaining the original matrices for
+undo. The two packets changed 10,884,630 and 10,802,369 entries respectively.
+The [20 writes and eight transitions](inverse.jsonl) verified every
+round trip. All 19 writes from a prior interrupted attempt reproduced
+their direction and matrix hashes in the completed run.
+
+* Removing A from AB required clearing both in ascending layer order and
+  replaying B in descending order. The result matched B alone. That took
+  79.76 seconds. Standalone apply took 26.20–26.79 seconds and undo
+  26.44–26.93 seconds, including verification. The experiment used 80
+  support passes across all transitions.
+* Initial quantization changed **both** FP16 buffer hashes. All four
+  decoded baseline answers survived quantization and all four replayed
+  exactly after reset. The active programs gave four quoted ranges,
+  two with correct endpoints. These four archived checks do not transfer
+  the 30/48 result to the integer representation.
+* The working integer matrices took 28,311,552 host bytes plus 18,432
+  bytes for scales alongside the device views. This already exceeds the
+  original FP16 backup. Temporary storage includes 12,582,912 GPU bytes
+  for keys, a 28,311,552 byte FP32 direction per layer, key readbacks
+  and 14,155,776 byte FP16 uploads and readbacks. Peak process RSS was
+  956,264 KiB, not a measure of incremental device memory. This prototype
+  shows reproducible inversion on a fixed lattice. It offers no measured
+  memory or switching advantage over resident LoRA.
+
+[Recomputed inverse summary](inverse-summary.json) · [Packets](packets.json)

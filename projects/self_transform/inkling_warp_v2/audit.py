@@ -24,6 +24,11 @@ def export():
     import tempfile
     from validate import verify
     verify()
+    raw=Path('fresh/responses.jsonl').read_bytes().splitlines(keepends=True)
+    segment=b''.join(raw[:113])
+    assert hashlib.sha256(segment).hexdigest()==Path('checkpoint.sha256').read_text().split()[0]
+    assert sum(json.loads(r)['type']=='answer' for r in raw[:113])==108
+    assert json.loads(raw[113])['type']=='open'
     check=load('check')
     root=Path.cwd()
     with tempfile.TemporaryDirectory() as d:
@@ -76,7 +81,12 @@ def lattice():
     pairs=[([0],1),([0],-1),([1],1),([1],-1),([0,1],1),([0,1],-1),([1],1),([1],-1)]
     trans=[r for r in raw if r['type']=='transition']
     assert [(r['ids'],r['sign']) for r in trans]==pairs
-    steps=iter([r for r in raw if r['type']=='step'])
+    all_steps=[r for r in raw if r['type']=='step']
+    partial=[r for r in rows('interrupted/inverse.jsonl') if r['type']=='step']
+    assert len(partial)==19
+    for a,b in zip(partial,all_steps):
+        assert a['direction']==b['direction'] and a['hashes']==b['hashes']
+    steps=iter(all_steps)
     seen={}
     directions={}
     state=base
@@ -110,7 +120,10 @@ def lattice():
         out[label]=[r['text'] for r in rr]
     assert out['reset']==out['lattice']
     assert meta['equal']==[a==b for a,b in zip(out['native'],out['lattice'])]
-    return dict(native_parity=sum(meta['equal']),reset_parity=4,packet_bytes=meta['packetBytes'],
+    assert all(x['gpu']!=y for x,y in zip(base,meta['original']))
+    expected={x['id']:x['expected'] for group in json.loads((V/'first/targets.json').read_text()).values() for x in group}
+    correct=sum(load('score').primary(t,expected[p['id']])['exact'] for p,t in zip(probes,out['active0']+out['active1']))
+    return dict(active_correct=correct, native_parity=sum(meta['equal']),reset_parity=4,packet_bytes=meta['packetBytes'],
                 integer_bytes=meta['weights'],scales_bytes=meta['scales'],support_passes=raw[-2]['scores'],
                 peak_RSS_KiB=raw[-2]['peakRSSKiB'],steps=20,
                 transitions_ms=[round(r['ms'],2) for r in trans],answers=out)
