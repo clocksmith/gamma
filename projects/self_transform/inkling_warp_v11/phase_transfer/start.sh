@@ -8,6 +8,7 @@ sha256sum -c LOCK.sha256
 sha256sum -c PT.sha256
 sha256sum -c HEAD.sha256
 sha256sum -c PANEL.sha256
+python3 -B -c "import json; q=json.load(open('agreement.json')); assert q['allow_second_source'] and q['new_logger']==json.load(open('eligibility.json'))['arm']"
 python3 -B eligible.py calibration-score.json|cmp - eligibility.json
 python3 -B draw.py home.csv|cmp - PANEL.json
 source prepare.sh

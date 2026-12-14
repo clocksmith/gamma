@@ -14,7 +14,7 @@ from shell import need
 from turns import ARMS,sha
 from actor import rows_hash
 from bench import loaded,write
-import deploy_turns as pt
+import deploy_labeled as pt
 import timing
 import comparisons as baselines
 

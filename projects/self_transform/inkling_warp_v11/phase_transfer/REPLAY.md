@@ -1,0 +1,5 @@
+# Which final record is required?
+
+The [development log](../phase_head/LOGGER.md) ended with the name of the last alternative written to a file. The original development scorer rejected that field. This transfer test requires the second development execution to pass the original scorer, match the first byte for byte for every fitted classifier, classification and recorded feature digest, and preserve the qualification decision. The [comparison program](../phase_head/compare_logger.py) and the corrected logger digest were frozen before that second execution.
+
+Use that same corrected logger on this separate source, taking its output name directly from the earlier selection, even if the new selection recommends a different family. The timing code only calls the unchanged low-level methods. The transfer scorer already demands agreement between the selected arm, program, replay and final name. Keep that scorer unchanged. Changing a log label during an assessment, after scoring or to fit a result is prohibited. Hash the agreement report into the transfer lock. The old deployments are preserved.
