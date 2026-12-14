@@ -1,0 +1,3 @@
+# Follow-up after viewing initial costs
+
+The initial sweep sampled three block sizes. Before interpreting any size-constrained advantage, also test the same untrained and trained zstd codec at 128, 384, 512, 640, 768, 896, 1536, 2048 and 8192 raw bytes. Include a direct raw range control using the same 13-byte header and 14+name-byte directory records with raw offset in the final field, no chunk index. The primary tables remain unchanged. This is a descriptive check on the same workload. No additional vocabulary search. Examine pair cost by total decoded block count at 256 bytes, counting the final partial block as one.
