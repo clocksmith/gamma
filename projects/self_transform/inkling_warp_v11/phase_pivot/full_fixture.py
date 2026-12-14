@@ -22,14 +22,14 @@ def main():
     def draw(h,w):
         return (t.randn((h,w),generator=g)*.001).bfloat16()
     x=draw(2304,3072).float()*15.
-    raw=m.sha(x.bfloat16())
+    raw=m.sha(x.bfloat16().view(t.uint16))
     m.cx.PINS.clear()
     m.cx.PINS[site]=raw
     s=x.abs().amax(1,keepdim=True)/16384.
     q=(x/s+.5).floor().short()
     del x
     root=m.sha(q,s)
-    ab=(draw(16,3072),draw(2304,16))
+    ab=(draw(16,3072).float(),draw(2304,16).float())
     a,b=ab
     update=b.double()@a.double()
     key=m.key(site)
