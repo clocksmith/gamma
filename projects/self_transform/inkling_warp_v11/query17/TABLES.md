@@ -7,7 +7,7 @@ New fits use a query projection in layer 17 and a final output projection in lay
 | solo-S2 | 20 | run |
 | binding-S2 | 11 | run |
 | solo-S4 | 20 | eligible, untested |
-| binding-S4 | – | pending control |
+| binding-S4 | 15 | eligible, untested |
 | binding-S1 | – | pending control |
 
 Cells below show **correct decisions / ordered pairs / pairs with both decisions correct**. Training denominators are 48 / 24 / 24. Assessment denominators are 32 / 16 / 16. Unrelated decisions are binary. A change to a previously incorrect answer is distinguished from the loss of a previously correct answer. Results are development measurements.
