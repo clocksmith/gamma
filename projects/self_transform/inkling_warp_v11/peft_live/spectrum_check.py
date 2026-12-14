@@ -9,7 +9,7 @@ def load(path):
     return json.loads(path.read_text())
 
 def measure(root=Path('.'),test_live=False):
-    catalog=root.parent/'peft_check'
+    catalog=root.resolve().parent/'peft_check'
     pins=load(catalog/'pins.json')
     headers=load(catalog/'results.json')['rows']
     items=[]
