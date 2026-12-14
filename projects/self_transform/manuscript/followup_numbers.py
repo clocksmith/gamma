@@ -123,3 +123,32 @@ def recovery_check():
                 inverseSpare=f"{d['fp16']['minimum_spare']:,}",
                 inverseFlips=f"{max(s['flips'] for s in d['fp16']['states'].values()):,}",
                 inverseHashes=t['sites_verified'],inverseScalar=f"{t['ms']['wall_ns']['median']:.3f}")
+
+
+def history_check():
+    d=get('stack_drift/measured.json')
+    v=get('stack_drift/audit.json')
+    path=get('narrow_merge/schedule.json')
+    assert d['order']==path and len(path)==100 and path.count('')==10 and not d['synthetic']
+    pulls=[k for k in range(1,100) if path[k]=='CV' and path[k-1]=='HCV']
+    assert len(pulls)==6 and d['spot']==v['position_checks']==9*3072*12*100
+    assert v['validations']==192 and len(v['controls'])==12
+    for key,a in v['controls'].items():
+        seq=[x['trajectories'][key]['records'] for x in d['sites'].values()]
+        steps=[sum(z[0] for z in r) for r in zip(*seq,strict=True)]
+        assert a['final']==steps[-1] and a['hits']==steps.count(0)
+        assert a['exports'][-1]==sum(q[-1][1] for q in seq)
+        assert a['returns']==[n for n,s in zip(steps,path,strict=True) if s=='']
+        assert a['peel']==[steps[j] for j in pulls]
+        if key!='fp32-repair':assert a['hits']<100 and a['clean']==a['peel'].count(0)==0
+    c=v['controls']
+    assert c['fp32-snap']['returns']==[5]*10 and c['fp32-repair']['hits']==100
+    ops=['difference','replace','snap']
+    lines=[]
+    for tag in ('bf16','fp16','fp32'):
+        lines.append(tag.upper()+' & '+' & '.join(f"{c[tag+'-'+k]['final']:,}" for k in ops)+r' \\')
+    def triple(values):return '{}, {} and {}'.format(*values)
+    final=[c['fp32-'+k]['exports'][-1] for k in ops]
+    all_idle=[c['fp32-'+k+'-idle']['final'] for k in ops[:2]]+[c['fp32-snap']['final']]
+    return dict(historyRows='\n'.join(lines),historyExport=triple(final),historyEvery=triple(all_idle),
+        historyImages=c['fp32-repair']['hits'],historyTargets=v['validations'],historyWords=f"{d['spot']:,}")

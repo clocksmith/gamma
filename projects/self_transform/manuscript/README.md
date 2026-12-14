@@ -160,6 +160,8 @@ Page 83 compares [two policy fits](../inkling_warp_v12/workflows/README.md) with
 
 Pages 85–86 give the [inverse cost](../inkling_warp_v12/recovery_cost/README.md) conditional on the exact ordinary outputs and independent BF16 inputs. The [two-byte implementation](../inkling_warp_v12/narrow_merge/README.md) restored the original BF16 words after FP16 delivery. The separate index requires only 3,427–10,250 bytes in these states. This comparator matters more for memory attribution than a full backup.
 
+Page 87 covers [accumulated drift](../inkling_warp_v12/stack_drift/README.md) on the same 100 changes. Counting differences after projection to the original precision sharply reduces the remaining error.
+
 [Research assignment for the next experiment](RESEARCH_PROMPT.md)
 
 ## Build and verify

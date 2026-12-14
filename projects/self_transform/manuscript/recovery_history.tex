@@ -1,0 +1,71 @@
+\clearpage
+\subsection{When subtraction comes close}
+
+How much error survives an entire sequence of switches? A
+single installation can exaggerate or hide this cost. Some
+differences cancel. Others persist even when the displacement
+responsible has long since been removed.
+
+\paragraph{A two-source collision.}
+Take BF16 inputs $1/2$ and $1/2+2^{-8}$ and add $1/2$.
+The first result is $1$. The second is halfway between
+$1$ and $1+2^{-7}$, so rounding to nearest with ties to
+even also gives $1$. Subtracting $1/2$ cannot distinguish
+these two inputs. The exponent change alone does not imply
+a loss. The next input $1/2+2^{-7}$ crosses the same
+boundary and returns exactly.
+
+\paragraph{Repeated changes.}
+
+We replayed the same 100 changes with the same factors.
+Each trajectory starts from the original three projections
+only once. On six occasions the first of three programs was
+removed while keeping the other two. Every tenth change
+returned to the empty set. A separate evaluator computed the
+clean destination for each set. The update had access only to
+the current words and the fixed factors. In particular, the
+empty set did not trigger a reload.
+
+\paragraph{Three ordinary rules.}
+Let $d_S$ be the FP32 displacement of set $S$ and $w$ a
+current weight. To move from $S$ to $T$, the difference
+rule computes $(w-d_{S\setminus T})+d_{T\setminus S}$.
+Replacement computes $(w-d_S)+d_T$. The third rule rounds
+the inferred source $w-d_S$ to BF16 before adding $d_T$.
+Each indicated arithmetic operation rounds to FP32.
+In the two-byte arrays, the result is rounded again to
+the specified active type, or to BF16 on return. In
+four-byte storage the result stays in FP32.
+
+\begin{center}\small
+\begin{tabular}{lrrr}
+\toprule
+Active type & Difference & Replacement & With BF16 prior \\
+\midrule
+@historyRows@
+\bottomrule
+\end{tabular}
+\end{center}
+
+The entries count incorrect words on the last return, out of
+21,233,664. The first two rows compare BF16 bytes and the last
+compares FP32 bytes. A final BF16 export of the last row leaves
+@historyExport@ wrong words, respectively. Actually making that
+conversion on \emph{each} return leaves @historyEvery@.
+With the prior applied on every switch, the final FP32 count
+was already reached after ten changes.
+
+\paragraph{Recovery versus fidelity.}
+Each ordinary rule missed every removal of the oldest program.
+The FP32 local repair reproduced all @historyImages@ of its own
+direct images and returned every bit. This is the same amount
+of live storage as BF16 with a full backup. Its advantage over
+ordinary subtraction concerns reversibility under a declared
+arithmetic rule. Neither the number of errors nor the distance
+to the direct image determines which model answers correctly.
+
+The \href{https://github.com/clocksmith/gamma/tree/88bc8bc15/projects/self_transform/inkling_warp_v12/stack_drift}{trajectory check}
+compared @historyTargets@ direct hashes with the earlier tests.
+An independent array implementation checked nine complete rows
+through all twelve trajectories, or @historyWords@ individual
+word comparisons.
