@@ -70,7 +70,7 @@ def process(pin,info):
     for site,pair in sorted(by_name.items()):
         a,b=(load_tensor(body,pair[side]) for side in 'AB')
         s=spectrum(a,b,gain)
-        need(len(s)==cfg['r'] and np.isfinite(s).all(),'invalid spectrum')
+        need(len(s)==min(cfg['r'],a.shape[1],b.shape[0]) and np.isfinite(s).all(),'invalid spectrum')
         values[site]=s.tolist()
     return dict(result,status='audited',file_sha=sha,file_bytes=len(buf),singular=values)
 
@@ -83,10 +83,15 @@ def test():
         x=np.linalg.svd((b@a)*2.,compute_uv=False)
         np.testing.assert_allclose(x[:k],spectrum(a,b,2.),rtol=1e-10,atol=1e-11)
         np.testing.assert_allclose(x[k:],0.,atol=1e-11)
+    a=rng.normal(size=(32,93))
+    b=rng.normal(size=(24,32))
+    small=spectrum(a,b,2.)
+    need(len(small)==24,'rectangular sink spectrum')
+    np.testing.assert_allclose(small,np.linalg.svd(2.*b@a,compute_uv=False),rtol=1e-10,atol=1e-11)
     b=np.array([0,0x3f80,0xc000,0x3e80],dtype='<u2')
     got=load_tensor(memoryview(b).cast('B'),dict(dtype='BF16',shape=[2,2],data_offsets=[0,8]))
     np.testing.assert_array_equal(got,[[0.,1.],[-2.,.25]])
-    print('Three spectra and a BF16 conversion verified.')
+    print('Four spectra and a BF16 conversion verified.')
 
 def main():
     if sys.argv[1:]==['--test']:
