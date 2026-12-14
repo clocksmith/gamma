@@ -122,6 +122,10 @@ Page 58 proves a [response optimum for reversible quarter turns](../inkling_warp
 
 Page 59 [tests all 14 groups](../inkling_warp_v11/phase_groups/README.md) and [all 15 nonempty adapter combinations](../inkling_warp_v11/phase_many/README.md). The library fits but one state misses the predeclared movement target.
 
+### G. A local advantage over a trained adapter
+
+Pages 60–61 give the [comparison with five trained adapters](../inkling_warp_v11/head_to_head/primary/TABLES.md) and the [audit of every cutoff](../inkling_warp_v11/phase_margin/README.md). The 448-byte rotation improves order on one-person amendments. Its only win over a fitted adapter at the same site comes on two-person amendments, where a single shift can explain every edited choice.
+
 [Research assignment for the next experiment](RESEARCH_PROMPT.md)
 
 ## Build and verify

@@ -1,0 +1,58 @@
+\subsection{Can a compact edit beat an adapter at the same site?}
+
+We revisited five development groups left by the two policy screens
+in Appendix~\ref{app:policies}. Two asks whether exactly two conditions
+hold. Parity asks whether an odd number of amendments took effect.
+Disagreement compares two findings. In a bound group the report
+covers two people and the question names one. Each fit uses 48
+training examples. Each row below gives correct answers out of
+32 and complete pairs out of 16. We keep the rows separate.
+
+\paragraph{Three ways of spending about 500 bytes.}
+At the attention output of layers 17 and 23, a 512-byte program
+fits 112 signed Walsh coefficients per matrix. At the layer 23
+output alone, a 448-byte program fits one sign per column. Two
+integer shears reverse the direction of each displacement when
+its partner crosses a prescribed magnitude. At the layer 23
+query, another 448-byte program chooses whether to turn each of
+1,536 adjacent row pairs left, right or neither. This comparison
+asks what the programs can achieve after fitting from data.
+Quantizing a trained adapter answers a different question.
+
+\begin{center}\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+& Query & Walsh & Shears & Query & Query & LoRA\\
+Group & base & & & turn & LoRA & adjusted\\
+\midrule
+@changeRows@
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{The strongest local comparison.}
+The turn and the rank-four query adapter both start with an extra
+pair-scaled integer projection. The 86,016-byte adapter targets the
+same query. The last column calibrates its training predictions
+to a mean YES probability of one half. A local win requires
+strictly more correct answers and complete pairs than both columns.
+We required two such wins on the three bound groups without losing
+base performance or a previously correct unrelated answer. The
+turn lost no such answer, but won only once. Against all five
+adapters, including the two recurrent fits and two other terminal
+fits, it led by one item on that group and tied on complete pairs.
+No program won both comparisons against the full set on any group.
+
+\paragraph{Fitting matters.}
+Each query method had 25 full updates and target scores of $\pm2$.
+The adapter matched every fitting label in each group. Its loss near
+$\log(1+\exp(-2))$ reflects the target. The discrete turn minimized
+a local squared error by sweeping one instruction at a time. Its
+final training cross-entropy ranged from @changeLossLo@ to
+@changeLossHi@. None of the three compact methods met the joint
+training criterion of loss below 0.35 and 22 of 24 ordered pairs.
+The \href{https://github.com/clocksmith/gamma/tree/daf4afeca/projects/self_transform/inkling_warp_v11/head_to_head/primary}{case ledger}
+keeps underfitting visible. Even a local win cannot isolate the
+effect of representation from the optimization used to find it.
+\clearpage

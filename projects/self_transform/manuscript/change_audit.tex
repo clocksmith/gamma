@@ -1,0 +1,56 @@
+\subsection{Was the win a change in ordering?}
+
+A common shift of the two scores can put them on opposite sides of
+the decision threshold. It cannot change their order. We audited
+every attainable threshold on the original query scores, including
+the two constant decisions. This exercise permits hindsight. It
+assigns no deployable procedure access to evaluation labels. In a
+second test we count the smallest number of individual predictions
+that would differ from the turn for \emph{any} single threshold,
+regardless of their correctness.
+
+\begin{center}\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+& \multicolumn{2}{c}{Ordered /16} & Gained/ & Best & Min.\ & Common\\
+Group & Base & Turn & lost & counts & diff. & \%\\
+\midrule
+@changeOrders@
+\bottomrule
+\end{tabular}
+\end{center}
+
+The best counts give separate maxima for individual questions and
+complete pairs. They need not be attained together. If the score
+changes on pair $i$ are $a_i,b_i$, write $u_i=(a_i+b_i)/2$ and
+$v_i=(a_i-b_i)/2$. The last column is $100\sum_i u_i^2 /
+\sum_i(u_i^2+v_i^2)$. A shared movement within one pair can differ
+across pairs. We specified the
+\href{https://github.com/clocksmith/gamma/tree/4a7db2588/projects/self_transform/inkling_warp_v11/phase_margin}{diagnostic}
+after four of the five results.
+
+\paragraph{The win over query LoRA.}
+On two-person amendments, moving just one cutoff on the base can
+reproduce every edited choice. Selecting a cutoff by training
+accuracy alone gives only 13 correct. Adding the mean change in
+training scores caused by the turn gives 20 correct and all five
+of its complete pairs. This cheaper application still requires
+access to a fitted edit. The six pairs with the right ordering
+are exactly the same before and after the weight change.
+
+\paragraph{The change a cutoff cannot explain.}
+On one-person amendments, the turn corrected the order on pairs
+6, 10 and 11 with no reversal. It exceeded both cutoff ceilings,
+yet the query adapter did better. A small fraction of differential
+movement can change decisions near a boundary.
+
+\paragraph{Activation control.}
+A positive turn uses three shears with coefficients
+$-1/16,32/257,-1/16$. Without rounding they implement a rotation
+with cosine $255/257$. Applying that ideal rotation directly to
+each unedited query before normalization reproduced every validation
+and retention decision of the weight program. Integer reversal
+restored the starting grid. These two checks distinguish numerical
+recovery from the cause of a better decision.
+\clearpage

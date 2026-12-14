@@ -315,8 +315,9 @@ from motion_numbers import motion_values
 from parity_numbers import parity_values
 from experiment_numbers import experiment_values
 from many_numbers import many_values
+from change_numbers import changes
 from joint_numbers import joint_values,duel_values
-for module in (readout_values, rank_values, public_values, binding_values, response_values, constraint_values, finite_values, plane_values, native_phase_values, gauge_values, joint_values, duel_values, resident_values, motion_values, parity_values, experiment_values, many_values):
+for module in (readout_values, rank_values, public_values, binding_values, response_values, constraint_values, finite_values, plane_values, native_phase_values, gauge_values, joint_values, duel_values, resident_values, motion_values, parity_values, experiment_values, many_values, changes):
     results = module()
     assert not values.keys() & results.keys()
     values.update(results)
@@ -426,6 +427,7 @@ supplement = (
                "response", "constraint", "finite", "plane", "sphere")
     + appendix("library", "What can the changed weights store?", "native_phase",
                "gauge", "joint", "library", "rate", "parity", "experiment", "many")
+    + appendix("changes", "A local advantage over a trained adapter", "changes", "change_audit")
 )
 (work / "main.tex").write_text(main + supplement + "\n\\end{document}\n")
 Path("numbers.json").write_text(json.dumps(values, indent=2) + "\n")

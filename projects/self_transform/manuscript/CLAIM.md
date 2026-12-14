@@ -139,3 +139,5 @@ content, representation and restoration checks.
 * [Quarter turns](../inkling_warp_v11/phase_shell/README.md) maximize sums of the largest worst-direction responses for four commands in a recoverable pair. Actual training loss is outside this bound. The hundredfold gates failed.
 
 The [comparison across all groups of order 16](../inkling_warp_v11/phase_groups/PROOF.md) leaves the sharp minima unchanged. The [four-adapter check](../inkling_warp_v11/phase_many/README.md) measures capacity and expected change counts across sixteen shifts. It misses the required saving in one state.
+
+* One [448-byte query rotation](../inkling_warp_v11/query/PRIMARY.md) beat a rank-four adapter on two-person amendments. The [threshold audit](../inkling_warp_v11/phase_margin/README.md) explains why this local advantage and the ordering improvements on a different group do not establish superiority. No group showed more correct items and complete pairs than the strongest combination of adapter counts.
