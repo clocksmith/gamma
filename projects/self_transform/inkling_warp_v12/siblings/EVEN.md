@@ -1,0 +1,5 @@
+# A sharper bound for the six even columns
+
+The fixed parity check found complete rank 2048 at 17 and 23 for both combined maps, and rank 2042 modulo two at 11. This follow-up uses that observation. It has no role in selecting programs.
+
+The six missing pivots at 11 line up with band 9 in group 4, coordinates 48 to 53, with coefficients 0, −1, 0, 12, 6. Its second coordinate only gets the translation. On rows where the two words are eligible, all six second columns have the same displacement 24 times the signed row magnitude. The eligibility mask can distinguish them. Determine the exact rank of those six using the row patterns at their actual positions. Every possible rank over the rationals is bounded by 2042 plus this rank. A simple lower witness takes the distinct nonzero columns and divides each of the six even columns by 8, a nonsingular rational scaling, before reduction modulo 2. If it falls short use an odd modulus or report both bounds. Inspect both mappings and retain the result regardless of which has larger rank. This calculation uses an offline copy, with the live program restored and checked separately.
