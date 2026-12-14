@@ -1,0 +1,55 @@
+\subsection{What changes when the edit goes inside the model?}
+
+A different final classifier can use evidence the model already has.
+To change the evidence itself, we intervened before the final hidden
+state. We pose three questions. Can a fitted edit reorder two answers?
+Can we reproduce a trained adapter? What does installing it save?
+
+\paragraph{Which person qualifies?}
+Each report described two people. Exactly one satisfied two of four
+conditions. The model saw the same report twice, followed by a question
+naming one of the two people. A correct ordering gives the qualifying
+person the higher YES margin. A complete pair also places the margins
+on opposite sides of zero. Adding an intercept can change only the
+second count. We trained low-rank adapters with 43,008 coefficients
+at layers 17 and 23, changing which projection they targeted at
+layer 17. All three visits to that layer shared the edit.
+
+\begin{center}\small
+\begin{tabular}{lrrr}
+\toprule
+Layer 17 choice or control & Correct /32 & Ordered /16 & Complete /16\\
+\midrule
+@bindRows@
+\bottomrule
+\end{tabular}
+\end{center}
+
+Changing attention locations alone did not guarantee a better
+ordering. Only the difference in how the two names respond to the
+edit can separate them. In the split fit @bindCommon@\% of the
+squared score change was common to both names in a report.
+These are development comparisons. Neither policy panel qualified
+for confirmation (Appendices~\ref{app:internal} and~\ref{app:policies}).
+
+\paragraph{Approximating an adapter.}
+We also took @pubCount@ released Inkling adapters, covering
+@pubSites@ factor pairs. Both integer implementations restored every
+target without a weight backup. On sixteen neutral questions the
+unmerged models agreed with base on every first token. Agreement with
+the adapters here cannot establish that the edits preserved their
+specialties. On the weights themselves, fitting a complex turn of a
+whole row brought error within @turnExcess@\% of a lower bound when
+each row had to keep its exact length. With that restriction lifted,
+adding the fitted direction was more accurate throughout.
+
+\paragraph{Cost of a resident switch.}
+We served 100 requests with the same three fitted adapters and
+changed state before each request. Median switch times for a separate
+floating branch, a byte branch and an in-place integer edit were
+@midFloat@, @midByte@ and @midPlace@ ms. Only the last includes a full
+hash on each switch. All decisions agreed. Even with equal verification
+the merge missed the required 5\% time saving. This comparison covers
+single decisions on a CPU. Appendices~\ref{app:readout}--\ref{app:library}
+separate the costs of a new score, a changed matrix and its inverse.
+\clearpage

@@ -100,7 +100,7 @@ only. The timed API calls exclude shared preparation and model loading.
 
 ## CL01 development comparison
 
-Pages 20 and 21 draw on [v8](../inkling_warp_v8/README.md). The
+Sections B.3 and B.4 draw on [v8](../inkling_warp_v8/README.md). The
 predeclared headroom screen stopped the sealed comparison. The
 development scorer verifies sign selection and answers. The oracle
 calculation bounds even per-record choices among the fitted single
@@ -111,7 +111,7 @@ the maximum, including the slowest request.
 
 ## Which columns supplied the evidence?
 
-Pages 22–23 use the [adapter reconstruction](../inkling_warp_v9/audit.json),
+Sections B.5–B.6 use the [adapter reconstruction](../inkling_warp_v9/audit.json),
 [paired screen](../inkling_warp_v9/screen.json) and
 [exploratory calibration](../inkling_warp_v9/calibration.json).
 The projection restriction and complementary directions use one CPU
@@ -121,7 +121,7 @@ difference. V8 missing-5-1 also had a correct retrieval answer.
 The [timing study](../inkling_warp_v9/switch/README.md) used one
 sparse projection in isolation. Device and CPU computed the same
 framed tree. The initial and final full byte digests are separate
-checks. The prior 100-switch runs on page 21 remain as measured.
+checks. The prior 100-switch runs on section B.4 remain as measured.
 
 The [dictionary test](../inkling_warp_v9/basis/README.md) uses only
 v8 fitting inputs. The output vector is a local derivative conditioned
@@ -131,7 +131,7 @@ selected spans and does not bound another search. The
 developer cases, with a separate external scorer. No author-sealed
 confirmatory questions were used.
 
-## Recurrent sites and decision thresholds (page 24)
+## Recurrent sites and decision thresholds (section C.1)
 
 [Training trace](../inkling_warp_v10/mapped.jsonl), [predictions](../inkling_warp_v10/predictions.jsonl),
 [recount](../inkling_warp_v10/verdict.json) and [threshold bounds](../inkling_warp_v10/ordering.json)
@@ -144,7 +144,7 @@ the compressed token test nor small recurrent unit test is a full checkpoint
 specialist. The [blind hashes](../inkling_warp_v10/cp01/SEALED.sha256) record
 the separate author files, which were never supplied to either runner.
 
-## Ordering and reading the facts (pages 24–25)
+## Ordering and reading the facts (sections C.1–C.3)
 
 The [saved-state audit](../inkling_warp_v11/archive/summary.json) scores the
 three v10 adapters after their last update on their own eight fitting records.
@@ -166,7 +166,7 @@ from the unprompted model. The tag change corrected and broke three model
 decisions each. Permission alone precluded testing the proposed gain. The
 two independent panels have separate file commitments.
 
-## What binary answers preserve (page 26)
+## What binary answers preserve (section C.4)
 
 The [signature analysis](../inkling_warp_v11/ceilings/README.md) is retrospective.
 For fixed factual answers, each policy supplies a graph on the signatures.
@@ -354,3 +354,7 @@ The [finite block audit](../inkling_warp_v11/phase_rate/PROOF.md) counts moves, 
 [experiment_numbers.py](experiment_numbers.py) traces the movement ranges to the [corrected allocation checks](../inkling_warp_v11/phase_bank/grade_sizes.py) and all 70 transitions. The grader keeps the earlier 52,441,255-byte and current 49,893,544-byte streams separate. The finite optima and competing profile totals are independently recounted in [phase_four](../inkling_warp_v11/phase_four/REPLAY.md). [phase_prices](../inkling_warp_v11/phase_prices/README.md) allows choices based on actual starts. [phase_shell](../inkling_warp_v11/phase_shell/REPLAY.md) checks all finite orbits and records the row-state histogram without retaining the weights.
 
 [many_numbers.py](many_numbers.py) connects the [complete multiplication tables](../inkling_warp_v11/phase_groups/REPLAY.md) to the [four public numerical programs](../inkling_warp_v11/phase_fourth/README.md). All 15 shift averages use exact counts of the occupied cell patterns. The [follow-up source read](../inkling_warp_v11/phase_many/zero.json) independently accounted for 12 changed signs of zero at nine projections. The original rejected comparison remains available.
+
+## Guide to the main comparisons
+
+Section 6.4 reuses the paired table, selector and decision fork checked for Appendix A. Section 6.8 takes the binding comparison from C.6 and the three raw medians from the individual [resident timing records](../inkling_warp_v11/resident/receipts/trace.jsonl) used in E.1. E.2 and E.9 cover the complete public adapters and the length constraint. Their starting states, measured quantities and denominators differ.

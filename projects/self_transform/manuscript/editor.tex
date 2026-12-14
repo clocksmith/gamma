@@ -1,0 +1,56 @@
+\clearpage
+\subsection{Can the model combine edits and learn to choose them?}
+
+A model that learns to write a byte range might still answer a request
+it should have refused. We separated those skills. In one local policy
+the source name \texttt{birch} means approved, and \texttt{cedar}
+means denied. An exchange of input embedding rows makes the model
+read each source as its meaning. A second program changes how it
+writes ranges. Neither was fitted on the combined instruction.
+
+\paragraph{A pair is one test of the policy.}
+Two requests have identical numbers and different source names.
+An answer must be NO for one and the exact quoted range for the other.
+We locked the predictions on six new pairs before reading the key.
+The joint edit withheld every denied answer and produced six strings.
+Three had the wrong endpoints. The following results separate complete
+pairs from individual records.
+
+\begin{center}\small
+\begin{tabular}{lrrr}
+\toprule
+Procedure & Correct records & Complete pairs & Calls \\
+\midrule
+@jointrows@
+\bottomrule
+\end{tabular}
+\end{center}
+
+Removing the 52-byte exchange left the same projection hashes as
+installing the 500-byte serializer alone. Inverting both recovered
+the starting state. Staging the decision and then formatting the base
+model's numbers solved exactly the same records. In a subsequent
+check, formatting after a single call with rewritten source names
+also matched the joint edit. A rule reading the examples and doing
+the arithmetic solved every case without a model.
+
+\paragraph{Who chose the edits?}
+In a separate stream Inkling could select either policy, either policy
+with the serializer, just the serializer or no change. It chose
+@chosen@ of five actions correctly and answered eight of ten requests.
+Applying the same choices to text reproduced every reply. A fixed
+grammar reader chose correctly throughout. The controller spent
+@choicecost@ seconds scoring alternatives before generation.
+
+\paragraph{Does experience help?}
+We then repeated the logic of the handwriting fork. Over twelve
+blocks of refund and delivery requests, both external controllers
+refitted exchanges of weights between the YES and NO rows. After two
+common blocks only one retained updates to its strategy. The masks differed in @changes@ blocks. One answer changed. The evolving editor
+mistook a request to use a ramp for a delivery inquiry. It scored
+46/48 against 47/48 for both the frozen editor and the instruction
+alone. All 40 answers after the fork were already correct at base.
+Before opening labels, the entire menu could change at most
+@menucap@ answers relative to the frozen branch. This test had little
+ability to distinguish good strategies (Appendix~\ref{app:choices}).
+\clearpage

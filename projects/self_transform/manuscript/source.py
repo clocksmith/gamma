@@ -392,52 +392,40 @@ assert decision["base"]["correct"] == decision["classifier"]["correct"]
 assert decision["stack-joint"]["correct"] == decision["base-joint"]["correct"]
 assert metrics["vs_formatter"] == {"fixed": [], "lost": []}
 tail = tail.replace(r"\footnotesize", r"\fontsize{8.5}{9.0}\selectfont")
-full = (
+
+def pages(*parts):
+    return "\n".join(fill(Path(part + ".tex").read_text()) for part in parts)
+
+
+def appendix(key, title, *parts):
+    # Retain the page breaks within each study, but put the first
+    # subsection on the same page as its enclosing title.
+    after = pages(*parts).lstrip().removeprefix(r"\clearpage").lstrip()
+    return "\n\\clearpage\n\\section{" + title + "}\\label{app:" + key + "}\n" + after
+
+
+main = (
     start
-    + fill(Path("abstract.tex").read_text())
+    + pages("abstract")
     + body
-    + fill(Path("inkling.tex").read_text())
-    + fill(Path("convention.tex").read_text())
-    + fill(Path("decision.tex").read_text())
-    + fill(Path("decision_results.tex").read_text())
-    + fill(Path("coupled.tex").read_text())
-    + fill(Path("projection_results.tex").read_text())
-    + fill(Path("lattice.tex").read_text())
-    + fill(Path("lattice_results.tex").read_text())
-    + fill(Path("audit.tex").read_text())
-    + fill(Path("factors.tex").read_text())
-    + fill(Path("recurrent.tex").read_text())
-    + fill(Path("optimization.tex").read_text())
-    + fill(Path("narrative.tex").read_text())
-    + fill(Path("signature.tex").read_text())
-    + fill(Path("extent.tex").read_text())
-    + fill(Path("fold.tex").read_text())
-    + fill(Path("readout.tex").read_text())
-    + fill(Path("readout_results.tex").read_text())
-    + fill(Path("decision_rank.tex").read_text())
-    + fill(Path("slots.tex").read_text())
-    + fill(Path("native.tex").read_text())
-    + fill(Path("public.tex").read_text())
-    + fill(Path("response.tex").read_text())
-    + fill(Path("constraint.tex").read_text())
-    + fill(Path("finite.tex").read_text())
-    + fill(Path("plane.tex").read_text())
-    + fill(Path("native_phase.tex").read_text())
-    + fill(Path("gauge.tex").read_text())
-    + fill(Path("joint.tex").read_text())
-    + fill(Path("adapter_limits.tex").read_text())
-    + fill(Path("binding.tex").read_text())
-    + fill(Path("resident.tex").read_text())
-    + fill(Path("sphere.tex").read_text())
-    + fill(Path("library.tex").read_text())
-    + fill(Path("rate.tex").read_text())
-    + fill(Path("parity.tex").read_text())
-    + fill(Path("experiment.tex").read_text())
-    + fill(Path("many.tex").read_text())
+    + pages("inkling", "editor", "fold", "readout", "readout_results", "sites")
     + related
-    + fill(Path("conclusion.tex").read_text())
+    + pages("conclusion")
     + "\n"
-    + tail
+    + tail[:tail.index(r"\end{document}")]
 )
-(work / "main.tex").write_text(full)
+supplement = (
+    r"\clearpage\appendix"
+    + appendix("choices", "Composition and choice", "convention", "decision", "decision_results")
+    + appendix("internal", "Interventions inside the model", "coupled",
+               "projection_results", "lattice", "lattice_results", "audit", "factors")
+    + appendix("policies", "Evidence and policy decisions", "recurrent", "optimization",
+               "narrative", "signature", "adapter_limits", "binding")
+    + appendix("readout", "Rank, packing and recovery", "extent", "decision_rank", "slots", "native")
+    + appendix("real", "Fitting and serving trained adapters", "resident", "public",
+               "response", "constraint", "finite", "plane", "sphere")
+    + appendix("library", "What can the changed weights store?", "native_phase",
+               "gauge", "joint", "library", "rate", "parity", "experiment", "many")
+)
+(work / "main.tex").write_text(main + supplement + "\n\\end{document}\n")
 Path("numbers.json").write_text(json.dumps(values, indent=2) + "\n")

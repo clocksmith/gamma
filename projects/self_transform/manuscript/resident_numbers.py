@@ -12,6 +12,7 @@ def resident_values():
     assert not v['stream_pass'] and not v['latency_pass']
     same=lambda x:len(set(x))==1
     arms=[]
+    medians=[]
     signs=[]
     audited=[]
     nbytes={e['bytes'] for e in pins['packets'].values()}
@@ -27,6 +28,7 @@ def resident_values():
         assert median(times)==s['timer']['charged_ns']['median']
         total=s['total']['end_to_end']['total']
         audited.append((total+sum(r['switch_ns']-r['charged_ns'] for r in calls))/1e9)
+        medians.append(f'{median(times)/1e6:.3f}')
         arms.append(f"{label} & {factors:,} & {median(times)/1e6:.3f} & {max(times)/1e6:.3f} & {total/1e9:.3f} "+r"\\")
     assert signs[0]==signs[1]==signs[2]
     assert sum(r['origin']=='ABC' and r['dest']=='BC' for r in calls)==10
@@ -36,6 +38,7 @@ def resident_values():
     assert half['backup_bytes']==2*2*3072*2304
     parts=[median([r[k+'_ns'] for r in calls])/1e6 for k in ('pre','write','audit')]
     assert max(audited)-min(audited)<.01*min(audited)
-    return dict(residentAudited=', '.join(f'{t:.3f}' for t in audited),residentRows='\n'.join(arms),residentFast=str(sum(t<20000000 for t in times)),
+    return dict(midFloat=medians[0],midByte=medians[1],midPlace=medians[2],
+                residentAudited=', '.join(f'{t:.3f}' for t in audited),residentRows='\n'.join(arms),residentFast=str(sum(t<20000000 for t in times)),
                 residentHalf=f'{drift[0]:,}',residentParts=', '.join(f'{t:.2f}' for t in parts),
                 residentMath=f"{v['statistics']['float']['total']['branch']['total']/1e6:.1f}")
