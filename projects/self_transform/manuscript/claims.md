@@ -262,3 +262,15 @@ comparison allows seven controls per release, then weights each publisher
 equally after averaging the log ratios of its releases. The direct
 full-precision merge has a different storage budget and is displayed
 separately.
+
+## Expressivity versus fitting
+
+[constraint_numbers.py](constraint_numbers.py) recounts both comparisons.
+The exact rank calculation uses the same [aggregates](../inkling_warp_v11/response_rank/measured/)
+for the original support grid and a [separate extra direction](../inkling_warp_v11/response_rank/confirm_extra.json).
+The latter certifies a rank-33 witness on Blender after the first
+calculation gave an interval of 33 to 34. No decision at rank 32 changed.
+The [radial bound](../inkling_warp_v11/radius/BOUND.md) concerns a different
+target, the direct integer merge. For every release we pool only the
+thirteen projection sites absent from the earlier response experiment.
+Total inverse counts include all twenty sites.

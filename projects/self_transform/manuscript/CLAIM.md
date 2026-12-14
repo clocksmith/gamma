@@ -91,3 +91,8 @@ content, representation and restoration checks.
   procedure. Three paired functions received the same search as three
   ordinary transformations. The selected turn missed the comparison.
   The experiment holds inputs fixed at each projection.
+* [The rank argument](../inkling_warp_v11/response_rank/README.md)
+  grants a continuous competitor access even to the evaluation inputs.
+  It cannot exclude the same ranks after rounding. The
+  [phase limit](../inkling_warp_v11/radius/README.md) concerns
+  reorientation of fixed pairs. It allows unlimited angle information.

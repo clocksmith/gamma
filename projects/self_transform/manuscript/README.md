@@ -1,6 +1,6 @@
 # Self-Transform working revision
 
-[Read the 41-page draft](working.pdf) · [Claim and scope](CLAIM.md) · [Number trace](claims.md) · [Original release](../../../docs/papers/self-transform-matched-state/README.md)
+[Read the 42-page draft](working.pdf) · [Claim and scope](CLAIM.md) · [Number trace](claims.md) · [Original release](../../../docs/papers/self-transform-matched-state/README.md)
 
 **Draft, for independent review.** One argument connects the optimizer
 forks and weight programs. Give the control access to progress already
@@ -73,7 +73,9 @@ Pages 35–36 compare [nine complete public adapters](../inkling_warp_v11/peft_l
 
 Page 37 asks which edits preserve [the response to the actual inputs](../inkling_warp_v11/phase_response/README.md). Calibration narrowed the gap at equal packet size. The selected nonlinear turn beat four-bit rank eight on all nine releases, but the simpler calibrated control won seven comparisons against that turn.
 
-Page 38 [moves the edit to the attention query](../inkling_warp_v11/query17/README.md) and [divides the same parameter budget across both recurrent sites](../inkling_warp_v11/split17/README.md). The split fit changed which locations received attention but left the number of correctly ordered pairs unchanged. A separate local test rejects new saturation as the explanation for the initial disruption.
+Page 38 [calculates the required real rank](../inkling_warp_v11/response_rank/README.md) and [bounds what pure rotation misses](../inkling_warp_v11/radius/README.md). Both calculations distinguish exact real arithmetic from the deployed integer operation.
+
+Page 39 [moves the edit to the attention query](../inkling_warp_v11/query17/README.md) and [divides the same parameter budget across both recurrent sites](../inkling_warp_v11/split17/README.md). The split fit changed which locations received attention but left the number of correctly ordered pairs unchanged. A separate local test rejects new saturation as the explanation for the initial disruption.
 
 [Research assignment for the next experiment](RESEARCH_PROMPT.md)
 

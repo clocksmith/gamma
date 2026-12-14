@@ -1,0 +1,55 @@
+\subsection{When can a better fitting procedure help?}
+
+A failed fit can reflect a poor search or a change outside the family.
+We examined both possibilities using the actual public adapter matrices.
+
+\paragraph{Allow any low-rank approximation.}
+For each release, give an oracle the same four targets $T$ and even
+the shifted inputs $X$ used for scoring on page~37. Ask it to attain
+the selected program's two errors simultaneously. It may move rank
+among the four layers. A component at four bits costs at least
+$(2304+3072)/2=2688$ bytes for two dense factors at these dimensions.
+Thus 87,040 bytes buy at most 32 such components. We grant each
+coefficient arbitrary precision for the following lower bound.
+
+For any candidate $D$, project $T$ onto the column space of $D$
+with orthogonal projector $P$. Replacing $D$ by $PT$ cannot increase
+either error. The residual $(I-P)T$ is orthogonal to $PT-D$, including
+after right multiplication of both by $X^\top$. For pooled squared
+error limits $a,b$ and $0\leq p\leq1$, form one matrix per site,
+\[
+ H=p\,TT^\top/a+(1-p)\,TX^\top XT^\top/b .
+\]
+A solution of total rank $k$ requires that the sum of all eigenvalues
+of the four matrices, less the largest $k$ in their union, be at most
+one. This follows by maximizing $\sum\operatorname{tr}(PH)$.
+For feasibility we checked both errors on an explicit choice of
+subspaces. The \href{https://github.com/clocksmith/gamma/tree/1391bf7b9eefbd40a4af3092d49271531f78ec42/projects/self_transform/inkling_warp_v11/response_rank}{integer check}
+bounds residuals of the numerical eigenvectors. An extra direction
+closed the one unresolved interval after the original calculation.
+
+Minimum ranks, in release order, were @rankList@.
+In @rankSeparate@ of nine cases even the real oracle needed more than 32.
+So did @rankControl@ controls. Weight error alone gave every one of
+these exclusions. Allowing the competitor to round each entry of
+the product onto the row grid can increase rank. Enlarging the
+error limits by an upper bound on rounding movement left all
+nine comparisons unresolved.
+
+\paragraph{Allow any rotation on the same pairs.}
+Let $z$ be a pair of starting codes and $w$ its target after merging
+the public factors. Even an independent phase at every pair leaves
+\[
+ \min_\theta |e^{i\theta}z-w|=\big||z|-|w|\big|.
+\]
+Pooling squared distances with the actual row scales over thirteen
+additional layers per release gave @freeRange@\% relative norm
+error. The four-bit approximation beat this limit on @freePhase@
+releases. Integer shears can change length. Allowing a conservative
+$25/8$ codes of drift per pair for one step with a rounded Q14 sine
+left @limitedPhase@ exclusions. Four such steps left @fourPhase@.
+The \href{https://github.com/clocksmith/gamma/tree/598c282c015a1b340d53a14dd158ad7a3869da1f/projects/self_transform/inkling_warp_v11/radius}{matrix comparison}
+verified @progChecks@ inverses across all twenty projections.
+This limit leaves open translations, other pairings and changes
+of radius.
+\clearpage
