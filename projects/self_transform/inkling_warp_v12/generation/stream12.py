@@ -146,6 +146,9 @@ class Run:
         start=NOW()
         z=self.full([r[2] for r in frozen],hooks)
         s=ps.summary(z,None)
+        # measure.forward pins a list of per-64-row digests. These 16 rows form one block.
+        s['raw_sha']=s['sha']
+        s['sha']=pin([s['raw_sha']])
         s['seconds']=NOW()-start
         return s
 
