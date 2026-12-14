@@ -1,0 +1,15 @@
+# Can we fit these integer transformations directly?
+
+## Fitting rule to check before a real fit
+
+Differentiate a task loss through the original forward pass, with the integer program actually installed in the ordinary floating-point buffers. Treat each edited matrix as a single leaf. At layer 11 or 17 its gradient sums contributions from all three occurrences. Layer 23 contributes once. Keep the packed expert path and registered transpose and condition on the active top-eight set at each call. This is the derivative within the current routing region. It need not extrapolate over a change of experts.
+
+After loss backpropagation unwind the installed program and verify the base hash. Then recompute the small in-register edits on tiles of the restored weights. Use each true site gradient as a cotangent. The derivative with respect to the continuous parameters is an estimator. In the forward direction use signed-byte coefficients, nearest rounded shears and the actual lookup-table waveform, preserving every deployed word. In the backward direction use an identity tangent for rounding, the unrounded rational sine coefficient and the continuous sinusoid's local derivative at each function argument. Skip the same off-grid pairs in both paths. The fresh backward tile never acts as a backup. Report gradient and intermediate memory separately.
+
+Compare the independent automatic differentiation implementation to the C program on generated FP32 grids. Require matching images and coverage, including all axes, modes, matched planes and tiled orientation. Check the derivative of the continuous relaxation of all five functions against central finite differences. Move a shared coefficient, which should accumulate contributions from all rows and planes mapped to it. A discrepancy above 0.00001 times the larger of one and the absolute derivative retires the implementation until investigated. This test concerns the smooth reference. There is no claim about a true nonzero derivative of the discrete code.
+
+Before serving as a trainer, also check the shared-weight gradient against the sum of three explicit tap products at the two recurrent sites and the single product at the terminal site on a fitting batch. Require relative norm error below 0.0001. Log all seven tap counts, the norms of the gradient and individual products, and training and inference costs.
+
+## Controls
+
+Use a translation-only version, the fitted turn, the two harmonic shears alone, both terms together and an ordinary linear three-shear transformation with the same free coefficients. Apply the same search allowance to every compared family. Include the unchanged model, an unchanged teacher, a matched-size gradient-trained LoRA and separate output calibration or decision controls as appropriate for the selected task. Report task logits, paired decisions and collateral changes. Eligibility, real-data splits, training budgets and decision tests must be frozen separately. A single favorable teacher score on the calibration panel cannot certify the compact program.
