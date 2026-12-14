@@ -1,0 +1,7 @@
+# One pair, forward and back
+
+Open [pair.html](pair.html) locally. It needs no server, model files or network connection. Move through the six forward and six inverse steps. Switch off either kind of shear, change the starting pair or try an out-of-range input. For the live pair used by the [C replay](../generation/REPLAY.md), enter x = −58112 and y = 50432. The combined setting gives (−59334, 47919) before undo. These coordinates count units of 2⁻²³.
+
+The editor is written in C, with [WGSL](../hybrid/gqa12.wgsl) for WebGPU and Python for training. The page uses JavaScript to display the same scalar arithmetic. It reads its constants at build time from the [trained sibling program](../generation/functions-run/sibling.bin) and the fixed sine table. It includes the corresponding C source and displays FP32 bits. The page records the path for illustration. The in-place editor needs only the current weights, the program and shared decoder to invert an accepted instruction.
+
+Run `bash verify.sh` to check the source and regenerate the exact page bytes. With Python Playwright and local Chrome installed, `WITH_BROWSER=1 bash verify.sh` also compares the JavaScript forward and inverse trajectories to the [Python reference](../generation/pair_trace.py) on 255 pairs. It checks all four settings, two viewport sizes, an overflow and a fractional input. The browser is offline throughout. No inference or timing claim follows from this check.

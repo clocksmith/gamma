@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One reversible pair · Self-Transform</title>
+<style>
+:root{--bg:#f6f5f1;--line:#d5d8d4;--ink:#192c38;--muted:#55616a;--teal:#006957;--blue:#204ebe;--white:#fff;--warning:#a13617}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif}
+main{max-width:1070px;margin:auto;padding:30px 28px 64px}
+header,footer,.between{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{font-size:13px;font-weight:650;color:var(--teal);border-bottom:1px solid var(--line);padding-bottom:12px}
+header span:last-child{color:var(--muted);font-weight:450}
+h1{font:normal clamp(34px,5vw,56px)/1.1 Georgia,serif;letter-spacing:-.036em;margin:32px 0 12px}
+h2{font:600 18px system-ui;margin:0}
+p{margin:8px 0;color:var(--muted)}
+p.intro{max-width:800px;font-size:17px;margin:12px 0 26px}
+p.small,.small,footer{font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
+.panel,details{background:white;padding:20px;border:1px solid var(--line);border-radius:14px;min-width:0}
+button,input,label,.mono,code,pre,td:nth-child(n+2){font:inherit;font-variant-numeric:tabular-nums}
+.mono,code,pre,td:nth-child(n+2){font-family:ui-monospace,'SF Mono',Consolas,monospace}
+button,summary,input{cursor:pointer}
+button,input[type=number]{border-radius:7px;padding:9px 13px;background:white;color:var(--ink);border:1px solid #bdc6c9;font-size:14px}
+button{font-weight:550}
+button:hover{background:#edf2f8}
+button[aria-pressed=true],button.primary{background:var(--ink);color:white;border-color:var(--ink)}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+input[type=number]{cursor:text;width:100%;font-size:16px;margin-top:4px}
+.inputs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+label{font-size:13px;color:var(--muted)}
+legend{font-size:13px;padding:0;margin-bottom:8px}
+fieldset{border:0;padding:0;margin:18px 0 10px}
+.buttons{display:flex;flex-wrap:wrap;gap:6px}
+svg{display:block;width:100%;margin:10px auto 0;max-height:315px;overflow:visible}
+svg text{fill:var(--muted);font-size:12px}
+svg path,svg circle{vector-effect:non-scaling-stroke}
+.status{border-radius:8px;background:#e2f4ef;color:var(--teal);font-size:14px;padding:10px 12px;font-weight:600;margin-top:12px}
+.status.fail{background:#fff0e8;color:var(--warning)}
+table{border-collapse:collapse;width:100%;margin:12px 0}
+th,td{padding:8px;border-bottom:1px solid #e2e5e3;font-size:13px}
+td:nth-child(n+2),th:nth-child(n+2){text-align:right;font-size:13px}
+th{text-align:left;font-weight:500;color:var(--muted)}
+td:first-child{font-size:14px}
+tr.active td{color:var(--blue);background:#edf3ff;font-weight:bold}
+.left{display:flex;flex-direction:column}
+#explain{min-height:65px;padding-top:10px}
+#strip{width:100%;accent-color:var(--blue);margin:12px 0}
+.kicker{font-size:12px;color:var(--blue);letter-spacing:.045em;font-weight:700}
+pre{background:#142733;color:#e0f4fa;padding:16px;border-radius:9px;font-size:13px;line-height:1.65;overflow:auto}
+details{margin:14px 0}
+summary{font-weight:650}
+section.note{border-top:1px solid var(--line);padding:18px 0 4px;margin-top:24px}
+footer{margin-top:24px;color:var(--muted)}
+footer code{overflow-wrap:anywhere;font-size:12px}
+a{color:var(--blue);text-underline-offset:3px}
+@media(max-width:780px){main{padding:18px 12px 44px}.grid{grid-template-columns:minmax(0,1fr)}.panel,details{padding:14px}th,td{padding:7px 4px}td:nth-child(n+2){font-size:12px}h1{margin:22px 0 8px}p.intro{font-size:15px}.buttons button{flex:1}button{padding:8px 10px}}
+</style>
+</head>
+<body>
+<main>
+<header><span>SELF-TRANSFORM &nbsp; / &nbsp; INKLING 2 MINI</span><span>Layer 17 &nbsp; · &nbsp; Row 0 &nbsp; · &nbsp; Columns 0 and 128</span></header>
+<h1>One pair, forward and back</h1>
+<p class="intro">Try the instruction Inkling used to write eight Hemlock functions. The coefficients come from the learned program. The two starting coordinates are examples you can change. Each grid unit is 2<sup>−23</sup>.</p>
+<div class="grid">
+<section class="panel left">
+<div class="between"><h2>Weight pair</h2><button id="reset">Reset example</button></div>
+<div class="inputs"><label>Real coordinate x<input type="number" id="x0" step="1" min="-16777215" max="16777215" required></label>
+<label>Imaginary coordinate y<input type="number" id="y0" step="1" min="-16777215" max="16777215" required></label></div>
+<fieldset><legend>Keep the shift and choose which terms to add</legend>
+<div class="buttons" id="modes"><button data-type="3">Turn + waves</button><button data-type="1">Turn</button><button data-type="2">Waves</button><button data-type="0">Shift only</button></div>
+</fieldset>
+<svg id="plane" role="img" viewBox="0 0 400 286" aria-label="Stepwise change of two weight coordinates"></svg>
+<p class="small">The chart magnifies the change from the starting pair. All positions are calculated on the integer grid.</p>
+<div class="status" id="check" role="status"></div>
+</section>
+<section class="panel">
+<div class="between"><h2 id="phase">Apply</h2><span class="kicker" id="step"></span></div>
+<input id="strip" type="range" min="0" max="12" step="1" aria-label="Move through the calculation">
+<div class="between"><button id="prev">Previous</button><button id="next" class="primary">Next step</button><button id="undo">Undo all</button></div>
+<table aria-label="Intermediate coordinates"><thead><tr><th>Operation</th><th>x</th><th>y</th></tr></thead><tbody id="rows"></tbody></table>
+<p id="explain" aria-live="polite"></p>
+<div class="small" id="bits"></div>
+</section>
+</div>
+<section class="note">
+<h2>Why the inverse is exact</h2>
+<p>Each shear changes one number using the other. Reversing the order recreates the same integer increments, even after rounding. The inverse reads the edited coordinates and the six coefficients. The chart keeps intermediate values only to show the path. The actual runtime rejects a change outside the allowed range before writing any site.</p>
+<p>The first three steps approximate a rotation using a rounded half-angle tangent. The two sine terms use a shared table. The map acts on paired weights. The projection still computes a linear function of its input.</p>
+</section>
+<details open><summary>Read the fitted instruction</summary><pre id="source"></pre>
+<p class="small">The two shifts are products of row factor 180 and the two signed offsets −15 and −16. The second angle coefficient is calculated from the first. The wave function uses a 1,024-entry sine table, with a period of 1,048,576 grid units.</p></details>
+<details><summary>Read the C kernel used for each pair</summary><pre>@@C_SOURCE@@</pre></details>
+<section class="note">
+<h2>What the comparison showed</h2>
+<p>On eight development requests, the 4,092-byte program, three independently fitted real shears, a two-bit adapter of the same size, and four examples all produced the same 281 tokens. Dropping either the turn or both waves at fixed settings cost one function. These observations give no evidence of a decisive advantage over the other methods.</p>
+<p><a href="https://github.com/clocksmith/gamma/tree/36755846396316e38c6b379892b000e33e13dfde/projects/self_transform/inkling_warp_v12/generation">See the complete comparison and replay instructions</a></p>
+</section>
+<footer><span>GS12 program SHA-256</span><code>@@CHECKSUM@@</code></footer>
+</main>
+<script>
+'use strict';
+const FIT=@@PARAMETERS@@,LUT=@@TABLE@@,DEMO=@@EXAMPLE@@;
+const $=id=>document.getElementById(id);
+const near=n=>Math.sign(n)*Math.floor((Math.abs(n)+8192)/16384);
+const wave=(v,strength)=>near(LUT[((v+512)>>10)&1023]*256*strength);
+function instruction(mode){
+  const [alpha,beta,g,h,dx,dy]=FIT;
+  return [mode&1?alpha:0,mode&1?beta:0,mode&2?g:0,mode&2?h:0,dx,dy];
+}
+function transform(input,mode,undo){
+  const [a,b,p,q,dx,dy]=instruction(mode);
+  let [x,y]=input;
+  const states=[[x,y]], mark=()=>states.push([x,y]);
+  if(!undo){
+    x-=near(a*y);mark();
+    y+=near(b*x);mark();
+    x-=near(a*y);mark();
+    x+=wave(y,p);mark();
+    y+=wave(x,q);mark();
+    x+=dx;y+=dy;mark();
+  } else {
+    x-=dx;y-=dy;mark();
+    y-=wave(x,q);mark();
+    x-=wave(y,p);mark();
+    x+=near(a*y);mark();
+    y-=near(b*x);mark();
+    x+=near(a*y);mark();
+  }
+  return states;
+}
+const labels=['Start','Turn x','Turn y','Turn x','Wave x','Wave y','Shift both'];
+const back=['Edited','Undo shift','Undo wave y','Undo wave x','Undo turn x','Undo turn y','Undo turn x'];
+const fmt=v=>Number(v).toLocaleString('en-US');
+const pair=q=>'('+q.map(fmt).join(', ')+')';
+function bits(n){
+  const z=new DataView(new ArrayBuffer(4));
+  z.setFloat32(0,n/8388608);
+  return z.getUint32(0).toString(16).padStart(8,'0');
+}
+function hex(q){return q.map(bits).join(' · ')}
+function graph(seq,j){
+  const origin=seq[0];
+  const dx=seq.map(a=>a[0]-origin[0]),dy=seq.map(a=>a[1]-origin[1]);
+  const left=Math.min(...dx),right=Math.max(...dx),low=Math.min(...dy),high=Math.max(...dy);
+  const sc=Math.min(294/Math.max(1,right-left),190/Math.max(1,high-low));
+  const X=x=>200+(x-(right+left)/2)*sc,Y=y=>133-(y-(high+low)/2)*sc;
+  const pos=i=>[X(dx[i]),Y(dy[i])];
+  const pt=i=>pos(i).join(',');
+  let result='<rect width="400" height="286" rx="8" fill="#f6f8f7"/>';
+  const unit=Math.max(1,Math.pow(10,Math.floor(Math.log10(100/sc))));
+  const step=[1,2,5,10].map(x=>x*unit).find(x=>x*sc>=43)||unit;
+  for(let a=Math.ceil(-(X(0)-10)/sc/step);X(a*step)<=390;a++){
+    const v=X(a*step);
+    result+='<path d="M'+v+',16 V244" stroke="'+(a?'#dce4e2':'#aec3bd')+'"/>';
+  }
+  for(let a=Math.ceil((Y(0)-244)/sc/step);Y(a*step)>=16;a++){
+    const v=Y(a*step);
+    result+='<path d="M10,'+v+' H390" stroke="'+(a?'#dce4e2':'#aec3bd')+'"/>';
+  }
+  for(let i=1;i<seq.length;i++){
+    result+='<path d="M'+pt(i-1)+' L'+pt(i)+'" fill="none" stroke="'+(i<=j?'#204ebe':'#a9b7c3')+'" stroke-linecap="round" stroke-width="2.8"'+(i>j?' stroke-dasharray="5 5"':'')+'/>';
+  }
+  for(let i=0;i<seq.length;i++){
+    const [x,y]=pos(i);
+    result+='<circle cx="'+x+'" cy="'+y+'" r="3.5" fill="white" stroke="#204ebe" stroke-width="1.6"/>';
+  }
+  const [a,b]=pos(j);
+  result+='<circle cx="'+a+'" cy="'+b+'" r="7.4" fill="#006957" stroke="white" stroke-width="2"/>';
+  const n=pos(0),m=pos(6);
+  result+='<text x="'+n[0]+'" y="'+(n[1]-14)+'" text-anchor="middle">Start</text>';
+  result+='<text x="'+m[0]+'" y="'+(m[1]+20)+'" text-anchor="middle">Edited</text>';
+  result+='<text x="15" y="270">Δx '+fmt(dx[j])+'   ·   Δy '+fmt(dy[j])+'</text><text x="385" y="270" text-anchor="end">'+fmt(step)+' units / grid</text>';
+  $('plane').innerHTML=result;
+}
+let mode=3;
+const valid=n=>Number.isInteger(n)&&!Object.is(n,-0)&&Math.abs(n)<16777216;
+function paint(){
+  const start=[$('x0').valueAsNumber,$('y0').valueAsNumber],cursor=+$('strip').value;
+  document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.type===mode)));
+  const [a,b,p,q,u,v]=instruction(mode);
+  $('source').textContent=[
+    '// Integer coordinates in units of 2^-23',
+    'a = '+a+', b = '+b+', p = '+p+', q = '+q,
+    'dx = '+u+', dy = '+v,
+    '',
+    'x -= nearest(a * y)   // divide by 16384 and round',
+    'y += nearest(b * x)',
+    'x -= nearest(a * y)',
+    'x += wave(y, p)',
+    'y += wave(x, q)',
+    'x += dx',
+    'y += dy'
+  ].join('\n');
+  const f=start.every(valid)?transform(start,mode,false):null;
+  const changed=f&&f[6].every(valid);
+  $('strip').disabled=!changed;
+  $('prev').disabled=!changed||cursor===0;
+  $('next').disabled=$('undo').disabled=!changed||cursor===12;
+  if(!changed){
+    $('plane').replaceChildren();
+    $('check').className='status fail';
+    $('check').textContent=f?'Rejected before writing. The edited pair exceeds the grid.':'Choose two integers strictly inside ±16,777,216.';
+    $('rows').replaceChildren();
+    $('phase').textContent='Input check';
+    $('step').textContent='';
+    $('bits').textContent='';
+    $('explain').textContent='The model keeps its previous weights on a failed preflight.';
+    return;
+  }
+  const reverse=transform(f[6],mode,true);
+  const identical=reverse.every(([x,y],k)=>x===f[6-k][0]&&y===f[6-k][1]);
+  const backMode=cursor>6,idx=backMode?cursor-6:cursor;
+  $('phase').textContent=backMode?'Undo':'Apply';
+  $('step').textContent='Step '+cursor+' of 12';
+  const names=backMode?back:labels;
+  let data=backMode?reverse:f;
+  $('rows').innerHTML=data.map(([x,y],i)=>'<tr class="'+(idx===i?'active':'')+'"><td>'+names[i]+'</td><td>'+fmt(x)+'</td><td>'+fmt(y)+'</td></tr>').join('');
+  const q0=data[Math.max(0,idx-1)],q1=data[idx];
+  $('explain').textContent=cursor===0?'Start at '+pair(q1)+'. Each turn uses three rounded shears.':cursor===12?'Back at '+pair(q1)+'. The inverse used the edited pair and the instruction alone.':names[idx]+' changes the pair by '+pair(q1.map((v,n)=>v-q0[n]))+'. '+(idx!==6&&!(backMode&&idx===1)?'The other coordinate stays fixed.':'');
+  $('bits').textContent='FP32 at this step · '+hex(q1);
+  $('check').className='status'+(identical?'':' fail');
+  $('check').textContent=identical?'Exact round trip · '+hex(start):'Inverse mismatch';
+  graph(f,backMode?6-idx:idx);
+}
+function reset(){
+  mode=3;
+  [$('x0').value,$('y0').value]=DEMO;
+  $('strip').value=6;
+  paint();
+}
+for(const id of ['strip','x0','y0'])$(id).addEventListener('input',paint);
+$('reset').onclick=reset;
+$('prev').onclick=()=>{$('strip').stepDown();paint()};
+$('next').onclick=()=>{$('strip').stepUp();paint()};
+$('undo').onclick=()=>{$('strip').value=12;paint()};
+$('modes').onclick=e=>{if(e.target.dataset.type!==undefined){mode=+e.target.dataset.type;$('strip').value=6;paint()}};
+reset();
+</script>
+</body></html>
