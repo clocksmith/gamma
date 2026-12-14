@@ -12,9 +12,12 @@ src="$STUDY/inkling_warp_v11/phase_head"
 mkdir native-check && cd native-check
 bash "$src/stage.sh"
 python3 -B source.py corpus
-bash pt/start.sh
+cp "$src"/{REPEAT.sha256,LOGGER.md,DERIVED.sha256,repeat.sh} .
+bash repeat.sh
 cmp runs/predictions.jsonl "$src/runs/predictions.jsonl"
 for f in runs/*.bin;do cmp "$f" "$src/$f";done
 ~~~
 
 Compare all accuracy counts, feature and weight hashes and recovered programs. The timings, memory and traces containing them will differ. Every native program has 64 rows with 288 bytes per row plus a 64-byte header. The 64 common token IDs, alphabetic intent mapping, numerical lookup tables and training scratch do not disappear when timing. The external comparison uses the same released readout task and has no rollback requirement. Native and decoded weight copies have identical scores on the same features. Removing tiny values from Triple is a distinct sparse comparison. All serve and replay checks compare numerical observables on the archived development requests. This study cannot attribute held-out task gains to post-training self-modification.
+
+The original driver logs the last prediction-loop name in the final arm field. [The corrected replay](LOGGER.md) changes only this log assignment. To observe the original failure, use another empty directory and run `bash pt/start.sh` instead of `bash repeat.sh`. It finishes inference then stops with the recorded scoring error. The original failure record replaces the local working directory with a dot. Both output trees and the code for both scorers are provided. The agreement check permits differing clock and high-water fields and verifies hashes of their respective files separately.
