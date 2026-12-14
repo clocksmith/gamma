@@ -1,0 +1,65 @@
+\subsection{What rank actually fits all these decisions?}
+
+Rank 63 was necessary to approximate a prescribed map. We now
+ask how much rank it takes to get just the winners right on the
+512 fitting requests. A trained rank-eight adapter got them all.
+Even this overstates what is needed for interpolation.
+
+\paragraph{Upper bound.}
+Write $H$ for the $512\times2304$ matrix of recorded FP32 hidden
+states and $W$ for the original 64 rows. Treat all represented
+numbers as exact dyadic rationals. The first 512 columns of $H$
+have determinant @rkDet@ modulo the prime $65{,}521$. Powers of two
+are invertible in this field. A saved modular inverse certifies that
+the minor is nonsingular over the reals.
+
+Give each class a distinct integer $b_j=j-32$ and put $a_i=b_{y_i}$
+for any assignment of winners $y_i$. Choose a matrix $V$ with two
+columns such that $(HV)_i=(2a_i,-1)$. Give $U$ rows
+$(b_j,b_j^2)$. The rank-two change $cUV^\top$ to $W$ adds
+\[
+    c(2a_i b_j-b_j^2)=c\{a_i^2-(a_i-b_j)^2\}
+\]
+to score $j$ for input $i$. Taking $c$ positive and greater than
+every original score gap gives the desired class a strict win, even
+after any common strictly increasing real function. For related
+geometry of attainable classes see
+\href{https://aclanthology.org/2022.acl-long.465/}{Grivas et al.}
+
+\paragraph{Lower bound for this assignment.}
+Take three inputs with distinct targets. On each input suppose the
+other two targets both had strictly higher original scores. A rank-one
+change $uv^\top$ adds $(H_i v)u$ to all scores on input $i$. Its
+target must be a strict maximum of the three entries of $u$ if
+$H_i v>0$, or a strict minimum if $H_i v<0$. A zero scalar cannot
+help. All three entries cannot be strict extremes. We found
+@rkTriples@ disjoint triples and checked the inequalities with exact
+integer dot products. Thus rank one can fit at most @rkBound@ of
+512. The minimum real rank here is two.
+
+\paragraph{Does the construction survive the output cap?}
+We solved on all columns in double precision and set $c=@rkConst@$
+by a fixed rule from the original score range. The third component
+subtracts $c a_i^2$ from every class. This leaves all real score gaps
+unchanged. Both storage types use FP32 products.
+The cap is $30\tanh(z/30)$ and ties go to the lowest index.
+
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+Factor storage & Bytes & Correct before cap & After cap & Top ties after cap\\
+\midrule
+FP32 rank 2 & @rksingle2bytes@ & @rksingle2raw@ & @rksingle2cap@ & @rksingle2capties@\\
+FP32 rank 3 & @rksingle3bytes@ & @rksingle3raw@ & @rksingle3cap@ & @rksingle3capties@\\
+FP16 rank 2 & @rkhalf2bytes@ & @rkhalf2raw@ & @rkhalf2cap@ & @rkhalf2capties@\\
+FP16 rank 3 & @rkhalf3bytes@ & @rkhalf3raw@ & @rkhalf3cap@ & @rkhalf3capties@\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A tie need not lose the target. The rank-two FP32 construction
+lost @rksingle2lost@ targets to ties. This tests one representation at
+one scale. All 512 labels entered the solve. No prediction of
+performance on a new request follows.
+
+\clearpage

@@ -1,0 +1,64 @@
+\subsection{Do more directions buy more decisions?}
+
+The rank bound concerns a matrix. A much simpler map could get
+the largest score right. To test this distinction we gave Inkling a
+classification task with 64 possible answers. We could change the
+relative scores for all answers while keeping the rest of the model
+and every request fixed.
+
+\paragraph{Requests.}
+We took 64 in-scope intents from
+\href{https://aclanthology.org/D19-1131/}{Larson et al.'s CLINC150}.
+Each maps to one arbitrary token. The highest scoring of these
+tokens decides the destination. Each class contributes eight training
+requests, another four for selecting settings and 16 for assessment
+from the public validation split. The selected requests have distinct
+normalized texts. The original test split was excluded. Exposure in
+pretraining is unknown. Plain Inkling lacks the assignment, so its
+score of @readbase@/1,024 measures the cost of this convention.
+
+\paragraph{What can change?}
+Let $H$ contain the final hidden states of the fitting requests.
+None of the competitors alters these states. The first edit changes
+only the signs of 147,456 BF16 weights. The second uses the previous
+section's reversible coding of the very same words. Both cost
+18,496 bytes including the header and checksum. During use the
+second requires integer decoding at those rows. Both fitted
+representations can also be evaluated outside the model.
+
+\paragraph{Choosing signs.}
+Fit class directions by ridge regression on centered inputs and
+class indicators. Given one direction $d$, one original row $w$
+and the mean input $u$, choose signs $s$ to increase
+$\sum_j w_jd_js_j$ while keeping $\sum_j w_ju_js_j$ close to zero.
+This limits a common response that can swamp the class contrast.
+In the continuous relaxation each sign lies in $[-1,1]$. With the
+second sum set to zero, an optimal vertex has at most one free
+coordinate. We round it and allow one corrective flip per row when the
+mean shrinks at a cost of at most 0.1\% of the unconstrained
+alignment. We call this edit BF01. The comparison includes tying signs to fit smaller
+packets and removing the mean constraint. Binary weight masks have
+precedent in \href{https://arxiv.org/abs/1805.11119}{Mancini et al.}
+
+\paragraph{Choosing eight-dimensional vectors.}
+For the second edit, FQ01, fit uncentered inputs to centered class
+indicators by ridge regression. Normalize the fitted rows together
+to unit root mean square entry. Use a block version of
+\href{https://arxiv.org/abs/2210.17323}{GPTQ} error feedback to
+choose eight-coordinate vectors from the same 241 choices as before.
+The residual carried by the original words enters the optimization.
+Make two further sweeps minimizing the penalized error over one
+block at a time. A separate external classifier follows this procedure
+with no original words to preserve. This last comparison isolates
+what we pay for keeping the information needed to undo an edit.
+
+\paragraph{Evaluation.}
+Both processes recomputed the hidden states. All @readPin@ batch
+digests agreed. After fitting and selecting on training-source inputs,
+each process installed its program and repeated the assessment
+through the full model. We verified scores against the cached
+calculation and tested unrestricted next-token retention on 16
+unrelated prompts. This is a supervised readout experiment.
+It gives no evidence that the model learned to extract new facts.
+
+\clearpage

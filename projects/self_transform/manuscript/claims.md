@@ -208,3 +208,20 @@ against an independent read of the 64 BF16 rows and a rational
 verification of eigenvalue enclosures. The basic norm test preceded the
 experiment. The Gram verification was added after observing its result.
 This is a score approximation metric before the logit cap.
+
+[readout_numbers.py](readout_numbers.py) recomputes decisions for all
+27 methods from the [sign](../inkling_warp_v11/bithead/RECEIPT.sha256)
+and [lattice](../inkling_warp_v11/route/RECEIPT.sha256) records. The
+independent scorer checks the joint 16-test correction. The 64
+development intents supply the units, with the same assignments and
+same 16 assessment examples for each method.
+
+[decision_rank_numbers.py](decision_rank_numbers.py) joins the
+[exact witness](../inkling_warp_v11/decision_rank/RECEIPT.sha256)
+to [finite arithmetic](../inkling_warp_v11/finite_rank/RECEIPT.sha256)
+on the fitting states. Checkpoint-free verification can confirm
+independence of the input rows and the consequences of each supplied
+score triple. Recomputing those scores requires the same checkpoint.
+The [storage experiment](../inkling_warp_v11/lanes/RECEIPT.sha256)
+compares readout coefficients only. Its costs do not measure a change
+to a pair of recurrent selectors.

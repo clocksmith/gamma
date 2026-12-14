@@ -300,6 +300,12 @@ from fold_numbers import fold_values
 fold = fold_values()
 assert not values.keys() & fold.keys()
 values.update(fold)
+from readout_numbers import readout_values
+from decision_rank_numbers import values as rank_values
+for module in (readout_values, rank_values):
+    results = module()
+    assert not values.keys() & results.keys()
+    values.update(results)
 from native_numbers import native_values
 native = native_values()
 assert not values.keys() & native.keys()
@@ -348,8 +354,8 @@ body = body.replace(
 method of changing itself adds, we must identify that work and give a
 control access to it. An optimizer can keep training after the checkpoint.
 A formatter can read numbers the language model has already generated.
-Both controls leave the proposed mechanism out while preserving a simpler
-way to improve the observed result.
+A classifier can read the same hidden state as the language model. These
+controls isolate what the proposed mechanism contributes.
 
 \input{fork-exhibit.tex}""",
 )
@@ -392,6 +398,10 @@ full = (
     + fill(Path("signature.tex").read_text())
     + fill(Path("extent.tex").read_text())
     + fill(Path("fold.tex").read_text())
+    + fill(Path("readout.tex").read_text())
+    + fill(Path("readout_results.tex").read_text())
+    + fill(Path("decision_rank.tex").read_text())
+    + fill(Path("slots.tex").read_text())
     + fill(Path("native.tex").read_text())
     + related
     + fill(Path("conclusion.tex").read_text())

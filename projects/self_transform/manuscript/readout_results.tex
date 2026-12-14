@@ -1,0 +1,77 @@
+\subsection{A direct comparison with trained adapters}
+
+Each family had four chances to choose settings using the same
+256 selection examples. We compared a rank-constrained regression
+solution, 150 AdamW updates from a conventional initialization and
+150 from the regression solution. We also tested packed versions
+of the last method. All adapters act on the same output rows and
+use the same labels. The optimizers and fitting times differ.
+
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+Correct requests out of 1,024 & Rank 4 & 8 & 16 & 64\\
+\midrule
+Reduced-rank regression & @readrr4@ & @readrr8@ & @readrr16@ & @readrr64@\\
+LoRA with AdamW & @readadam4@ & @readadam8@ & @readadam16@ & @readadam64@\\
+LoRA from regression & @readwarm4@ & @readwarm8@ & @readwarm16@ & @readwarm64@\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\begin{tabular}{lrlr}
+\toprule
+Other transforms & Correct & Other controls & Correct\\
+\midrule
+BF01, 512 bytes & @readtied512@ & LoRA, rank 4 in FP16 & @readhalf4@\\
+BF01, 2,048 bytes & @readtied2048@ & LoRA, rank 8 in 8 bits & @readbyte8@\\
+BF01, 18,496 bytes & @readBF01@ & LoRA, rank 15 in 4 bits & @readfour15@\\
+Unbalanced signs & @readuncentered_sign@ & External binary classifier & @readbinary@\\
+FQ01, 18,496 bytes & @readFQ01@ & External $E_8$ classifier & @readE8@\\
+Reuse external codes & @readFQ_raw@ & Unrestricted ridge & @readridge@\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Fixed tests.}
+For each full program we required five percentage points over
+every rank-four and rank-eight reference in both tables. A second
+requirement was a one-sided sign test across 64 intents with Holm
+correction over all 16 comparisons at 0.025, dropping tied intents.
+The table reports the least gain and largest adjusted $p$ separately.
+The remaining comparisons are descriptive. The rank-15 alternative
+costs 17,944 bytes, less than either full edit.
+
+\begin{center}\small
+\begin{tabular}{lrrrrr}
+\toprule
+Edit & Least gain (pp) & Largest $p$ & Accuracy test & Changed probes & Retention\\
+\midrule
+BF01 & $@readBF01Low@$ & $@readBF01Tail@$ & @readBF01Pass@ & @readBF01Ch@ & @readBF01Keep@\\
+FQ01 & $@readFQ01Low@$ & $@readFQ01Tail@$ & @readFQ01Pass@ & @readFQ01Ch@ & @readFQ01Keep@\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Costs.}
+Fitting and selection took @readFitBF@ and @readFitFQ@ seconds, compared
+with @readFitWarm8@ for rank eight from regression. The fresh assessment
+passes took @readBFs@ and @readFQs@ seconds in packed CPU batches.
+Across 100 transitions per program, verified switch times in ms
+(median, 90th percentile, maximum) were
+$(@readBF01Min@,@readBF01P90@,@readBF01High@)$ and
+$(@readFQ01Min@,@readFQ01P90@,@readFQ01High@)$. The checks covered
+294,912 bytes per transition. A separate hash verified restoration
+of the entire head. This timing excludes recurrent projection changes.
+The replay used a temporary 589,824-byte FP32 scoring view.
+
+\paragraph{Interpretation.}
+Compared with rank eight from regression, FQ01 corrected
+@readLoGot@ requests and broke @readLoLost@. Against the external
+$E_8$ classifier, it corrected @readExtGot@ and broke @readExtLost@.
+Applying the fitted FQ01 codes externally to the clean rows also
+reproduced its exact scores. This separates the choice of classifier
+from writing to the model. All results concern one development
+assignment of destinations.
+
+\clearpage

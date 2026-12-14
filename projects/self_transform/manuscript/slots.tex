@@ -1,0 +1,64 @@
+\subsection{Removing a program after discarding its file}
+
+Both output edits need their packets for the ordinary inverse.
+Could the active weights themselves retain the information for
+removal? This experiment changes the storage convention. It asks
+whether one can store, read and remove the same three fitted
+readouts without a second weight array or any resident packet.
+
+\paragraph{Where to put the bits.}
+All 147,456 original BF16 words in the selected rows have the same
+three bits at positions 14, 13 and 12, namely $011$. The test rejects
+a checkpoint that fails this requirement. This leaves 13 arbitrary
+bits, including the sign. We can use the three constant bits to store
+three independent strings of 18,432 bytes each. Assign one bit
+position to each of the sign edit, the lattice edit and the external
+binary classifier. Each file also has a 64-byte envelope.
+
+Installing a file applies XOR with its body at that bit position.
+Removing it resets just this position to its original constant. The
+reset is a left inverse on the admitted inputs. Applying it to an
+arbitrary BF16 array would lose information. The other two positions
+are unaffected. Restoring the three constants during decoding gives
+the clean row. A decoder can also extract the active programs. The
+tagged words must never be used directly as floating-point weights.
+
+\paragraph{Controls.}
+An alternative packs eight original words into 13 bytes and stores
+three ordinary bytes alongside them. It has exactly the same capacity.
+Another keeps the three files separately, an extra 55,488 resident
+bytes with all active. It changes no weights, so we charge it no weight
+hash. Every option needs the program files for initial installation.
+The in-place variants require a layout tag, an active mask and a
+decoder. The audit also holds eight state digests per layout,
+three file digests and the row indices. The lattice needs a shared
+@foldBook@-byte table. Decoding a full FP32 view takes 589,824 bytes.
+
+\begin{center}\small
+\begin{tabular}{lrrrrr}
+\toprule
+One CPU thread, ms & Install & Remove & $ABC\to BC$ & Median & Maximum\\
+\midrule
+Three bit positions & @laneInsideInstallMed@ & @laneInsideRemoveMed@ & @laneInsidePeelMed@ & @laneInsideAllMed@ & @laneInsideAllMax@\\
+Packed bytes & @lanePackInstallMed@ & @lanePackRemoveMed@ & @lanePackPeelMed@ & @lanePackAllMed@ & @lanePackAllMax@\\
+External files & @laneOutsideInstallMed@ & @laneOutsideRemoveMed@ & @laneOutsidePeelMed@ & @laneOutsideAllMed@ & @laneOutsideAllMax@\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first three timing columns are medians for subsets of the
+100 changes per method. Both physical layouts checked the incoming
+and outgoing bytes of all affected rows. Every readout agreed
+coefficient for coefficient with a separate calculation, including
+after removing $A$ from $ABC$ ten times. Final restoration checked
+all 921,867,264 bytes of the head. Each method used cached files
+for loading. Each in-place removal used no file at all.
+
+\paragraph{What survives the comparison?}
+Bit placement changes the work of decoding and switching. Simple
+packing matches the capacity exactly. All three readouts map the
+same requests to the same alphabet. The experiment selects one
+at a time. It neither measures full-model throughput nor shows
+that independent skills can solve a new problem together.
+
+\clearpage

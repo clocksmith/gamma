@@ -61,3 +61,16 @@ content, representation and restoration checks.
   transformation has 4.99% error and exact original-byte restoration.
   The tolerance requires rank 63 at this site. Any simpler method that
   implements the rule directly can bypass this rank restriction.
+* On [64-way routing](../inkling_warp_v11/route/), the
+  [sign edit](../inkling_warp_v11/bithead/) fits one bit per coefficient.
+  Eight trained or regression-based low-rank corrections lost to it.
+  An external binary classifier of identical serialized size did better.
+  The second reversible edit tied a classifier with the same 18,496-byte
+  budget and surpassed rank eight by 16.21 percentage points. Those
+  comparisons use the same frozen hidden representations.
+  Development data supply no independent confirmation.
+* The [fitting-rank result](../inkling_warp_v11/decision_rank/) holds
+  under real arithmetic at the specified head. The [finite test](../inkling_warp_v11/finite_rank/)
+  concerns one explicit construction. The [simultaneous readouts](../inkling_warp_v11/lanes/)
+  use tagged words with separate decoding. They share a task and are
+  selected externally.
