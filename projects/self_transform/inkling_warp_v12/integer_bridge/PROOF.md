@@ -1,0 +1,19 @@
+# Invariant on a dyadic grid
+
+Let h = 2ᵉ, −30 ≤ e ≤ −8. Sources are the 32,514 BF16 words of magnitude at most one, including both signed zeros. The distinction is a word distinction throughout. All supported h have exact FP32 reciprocals. Dividing a nonzero source of this alphabet by h scales it up by a power of two without losing a bit or exceeding FP32 range. Round to the nearest integer, ties to even.
+
+## The carrier set is its own directory
+
+Write u = |x|/h. Normal BF16 has eight significand bits. On [128,256) the possible values of u are integers. The last below 256 is 255. On [256,512) spacing is two, and every doubling can only double the spacing. These values are far above the subnormal region for every allowed h. Thus if the rounded magnitude is at least 256 the unrounded magnitude is already an even integer. Attach a bit b by changing its magnitude from u to u + b, keeping the sign. No encoded magnitude in this class can fall below 256 and every noncarrier remains below 256. Clearing the low bit exactly recovers its center and hence x. The ordinary largest allowed center, 24,576, leaves room for that extra bit.
+
+For a noncarrier above 128 the predecessor and successor are distinct integer centers and x = qh as well. At 128 the source 127.5 h also rounds to 128 h, so include that boundary in the table. For each magnitude 0 to 128, the nonnegative BF16 words rounding to it form an interval of codes, by monotonicity of scaling and rounding. For negative q reflect the interval. For q = 0 combine both intervals, preserving both signs. Enumerate in increasing magnitude, positives before negatives at zero. If n sources are possible, an index of width ceil(log₂ n) bits suffices. Unused field values are invalid. Concatenate fields in column order, least significant bit first. Embed them in the first eligible carriers in the same order. Reject if too few carriers exist. Use only zeros in the remaining carriers. The decoder recovers both the set of carriers and the same field lengths from the encoded word magnitudes. Thus every bit needed to invert the row is present and has an unambiguous position. This is injectivity on the accepted domain. For example a full row of tiny words with no carriers can be rejected.
+
+## Edits commute on accepted states
+
+Write c for the encoded start and let dᵢ be an independently rounded integer displacement in grid units for specialist i and this coordinate. For a subset S the state is c + ∑_{i∈S} dᵢ. Its minimum and maximum over arbitrary subsets are obtained by taking exactly the negative or exactly the positive terms. Check both bounds before the first write. Each move from S to T subtracts the terms for S minus T and adds the terms for T minus S. Use a wide signed accumulator and downcast after the sum. Removing any chosen members first and adding any new ones also passes through valid subsets. The signed 16-bit state therefore depends only on T. Nothing inspects active code parity. Only after removing all the displacements does the decoder read the carriers.
+
+This proof assumes a fixed row scale and deterministic displacement computation for the life of the registry. It does not assert that a re-fit, reordered floating reduction, matrix reload or mismatched packet is harmless. The direct arithmetic applies to a new set only after preflight. Verification digests never enter the inverse.
+
+## Error
+
+Before edits, |ch − x| is at most h. The noncarriers pay at most h/2, and an occupied carrier can move from its exactly representable value by h. With k active programs the distance to x plus the sum of their individual FP32 displacements, added as real numbers, is at most (1 + k/2)h. This is independent of switch count. The difference to the separately measured FP32 reference also includes rounding of the combined sum and its addition to x. None of these bounds controls nonlinear decisions downstream.
