@@ -1,0 +1,59 @@
+\clearpage
+\subsection{Training reversible output rows}
+
+The first output experiment showed that an external classifier could
+reproduce the decisions of an edited readout. Could the active rows
+themselves carry the classifier, preserve their original bytes and
+still work in the model's ordinary BF16 arithmetic?
+
+We assigned 22 bits of the original state to each pair of words. Two
+more bits select a quarter turn from the construction in
+Appendix~\ref{app:library}. The matched sign control keeps the two
+magnitudes in place. A second scheme, Triple, couples four pairs. It
+selects three prominent coordinates from 32 possible placements and
+chooses their signs. The remaining coordinates carry information in
+small BF16 values. The eight command bits address eight weights. The
+installed classifier uses no external numerical payload for recovery.
+The decoder, row binding and temporary storage still have costs.
+
+We used the same frozen hidden vectors for 512 fitting and 256 selection
+requests as in the earlier routing experiment. For each of four ridge
+penalties we corrected quantization errors with the inverse Hessian.
+We then fitted the discrete commands directly in two sweeps. Each
+replacement minimizes the squared response loss for its block with
+other commands fixed. This is training of the output weights. The
+earlier layers have no trainable parameters in this comparison.
+
+Triple won selection, 247 to 246. Its score was lower than that of
+pair rotations on the 1,024 known development requests. Gains and losses
+are the decisions corrected and broken by switching to Triple from each
+row. The adapter results come from the earlier matched features.
+
+\begin{center}\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{lrrrr}
+\toprule
+Representation & Bytes & Correct & Gains & Losses\\
+\midrule
+@headComparison@
+\bottomrule
+\end{tabular}
+\end{center}
+
+The native classifier exceeded both listed low-rank fits. The external
+axis choices at the same byte count answered more requests correctly
+and scored faster on cached features. A separate copy of the decoded
+classifier gave identical scores. Dropping Triple's tiny coordinates
+changed no decision. A signed permutation implements the same
+transformation as the rotations. The observations locate the effect
+in the choice of codewords.
+
+All hundred changes passed, with exact recovery of the original
+BF16 weights and each trained program. The first run took 15.77 ms
+median and 17.43 ms maximum per one-way change. The sixteen unrestricted
+first tokens stayed unchanged. The original judge rejected a final
+record bearing the name of the last alternative. We retained that
+failure and reran from scratch with only the logging assignment
+corrected. The original judge then passed. All seven serialized
+programs, 7,168 decisions and 46 batch digests agreed. Repetition tests
+reproduction on these requests. It provides no new examples.

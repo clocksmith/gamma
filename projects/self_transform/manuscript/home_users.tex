@@ -1,0 +1,49 @@
+\clearpage
+\subsection{A readout comparison on new users}
+
+We kept Triple as selected above. In a separate test on the
+\href{https://arxiv.org/abs/1903.05566}{home-assistant corpus of Liu et al.},
+the 56 destinations each contributed 16 assessment requests. We split
+contributors between fitting (448 requests), selection (224) and
+assessment (896 from 215 people). Training saw no assessment labels.
+Each classifier had four settings. The projected rows and all choices
+were fixed before extracting assessment features.
+
+\begin{center}\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{lrrrr}
+\toprule
+Representation & Bytes & Correct & Gains & Losses\\
+\midrule
+@homeRows@
+\bottomrule
+\end{tabular}
+\end{center}
+
+Gains and losses refer to switching from each row to Triple. Against
+the best adapter within 16,192 bytes, 92 contributors gained correct
+answers, 106 tied and 17 lost. The one-sided sign test gave
+$@homePower@$ after Holm correction across seven comparisons. All three
+in-budget low-rank comparisons passed the five-point and adjusted
+probability requirements. The unrestricted FP32 reference also fell
+short of Triple.
+
+Two other tests failed. The best separate classifier answered five
+more requests correctly. Resampling contributors 20,000 times and
+taking the smallest difference against the in-budget external methods
+on each draw gave a lower 2.5 percentile of $@homeTail@$ points, below
+the specified $-2$. Two other native encodings each answered two
+more correctly. The experiment supports a distinction between low-rank
+corrections and other codes. It does not establish that complex
+multiplication produced the gain.
+
+\paragraph{Charging for changes.}
+All hundred changes passed with exact recovery and no changed
+unrestricted probes. Triple read cached features in @homeNative@
+microseconds per choice, versus @homeInside@ for decoding $E_8$ inside
+the same storage. Triple was faster in all thirteen rounds.
+Charging installation and recovery reversed that ordering at 896
+requests, @homeTotal@ versus @homeOther@ ms. Already resident external
+$E_8$ took @homeOutside@ ms. These medians exclude the backbone, which
+took over 420 seconds in each of two assessment passes. The repeated
+pass with the trained weights reproduced the decisions.

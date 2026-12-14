@@ -1,0 +1,59 @@
+\clearpage
+\subsection{Keeping the full library in every active state}
+
+We extended the recovery test to four public attention adapters.
+Can a coupled rotation carry the programs in the projections while
+moving fewer weights away from the ordinary merge? We counted changed
+binary16 words. We also measured how far each resulting number was
+from the requested sum before rounding. The two objectives can disagree.
+
+The 144 projections contain 644,087,808 words. In each of the fifteen
+nonempty combinations the weights encode all 71,500,900 compressed
+adapter bytes, including inactive programs. Each strip pays for a
+header and the information needed to reverse rounding. At an unedited
+boundary the library lives separately. The active boundary has no
+numerical backup. Switching temporarily decodes the programs. A separate
+process reconstructed every starting array and all four programs.
+
+Each method ran twenty changes, including removal of the earliest
+program from the four-way combination and two returns to base. All
+sixty passed. The table gives the extrema across the fifteen active
+sets and median seconds per change with verification on one CPU thread.
+
+\begin{center}\small
+\begin{tabular}{lrrr}
+\toprule
+Method & Fewest moves & Most moves & Seconds\\
+\midrule
+@fleetMove@
+\bottomrule
+\end{tabular}
+\end{center}
+
+Conditional quarter turns saved @fleetMin@ to @fleetMax@ changes
+over the best independent product for each shape and state, selected
+by averaging over label shifts. Parity moved still more words.
+All changes stayed within one adjacent step and preserved the BF16
+cast. Only fourteen sets reached the specified million-word saving.
+Two sets, the first and third programs alone, increased squared error
+to the unrounded target compared with the product. Lower movement
+gave no clear advantage in measured time. No language decisions enter
+this comparison.
+
+\paragraph{How much was left to learn?}
+Fix the allocation, the four-word groups and the demand averaged
+over sixteen label shifts. For each possible output class $C$, let
+$w(C)$ sum the fewest required changes over the observed starts.
+Assign integer prices $p_v$ to the outputs such that
+$\sum_{v\in C}p_v\leq 10^6w(C)$ for every legal class. Summing these
+verified inequalities over any partition gives a lower bound.
+A second bound uses the uniform optimum on the common part of the
+start frequencies and the sixteen nearest destinations elsewhere.
+
+On the first program alone, the learned rule saved @fleetFit@
+changes on average. No four-word rule in this class can save more
+than @fleetLimit@. This leaves at most @fleetGap@ further changes to
+save. The 86-byte function learned there also beat the fixed turns on
+all fourteen other sets. Those sets share the original weights and
+programs. The bound concerns shifted demand. It does not constrain
+the choice of different groups or optimization for a particular file.

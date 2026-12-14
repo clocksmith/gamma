@@ -1,0 +1,59 @@
+\clearpage
+\subsection{Where complex multiplication helps and where information is lost}
+
+\paragraph{A change of coordinates.}
+A turn between two components of a low-rank product preserves the
+product if the inverse acts on the other factor. It can change the
+error after rounding. We tested the learned choice against random
+angles, continued fitting without a turn and seven additional controls.
+Each site used 21,760 bytes. Across the nine public releases on layers
+8, 14 and 20, the learned angles gave the smallest aggregate error on
+three, random angles on four and continued fitting on two. No publisher
+group cleared a one percent reduction against the strongest alternative
+for each release. All @pivotUndo@ reversals restored the quantized
+state. These are additive installations after choosing coordinates.
+
+\paragraph{A test which requires coupling.}
+Suppose two normalized updates $A,B$ must share both outside factors.
+Write their approximations as $X P Y,X Q Y$ with width 16. First
+consider the two fitted $16\times16$ matrices $P,Q$ after rounding to
+a common grid. Could one change of coordinates make them independent
+scalar operations? If $P=L D R$ and $Q=L E R$ with real diagonal
+$D,E$ and invertible $P$, then
+\[
+   QP^{-1}=L E D^{-1} L^{-1}.
+\]
+Its eigenvalues must all be real. We tested every unordered pair of
+the nine releases at layers 11, 17 and 23. Exact polynomial root
+counts found nonreal roots of $\det(Q-tP)$ in all @pencilCount@ cases.
+The nonreal conjugate pairs admit real two-coordinate blocks for
+complex multiplication. Fitting those blocks met the accuracy tolerance
+on all rounded cores. With one extra real axis an exact representation
+also exists. The obstruction depends on width.
+
+To see why, write $\lambda_i$ for the distinct roots and pick 16
+distinct real numbers $t_j$ away from the roots. Add a rank-one
+matrix $uv^\top$ to the diagonal with entries $t_j$, choosing
+\[
+ u_jv_j=-\frac{\prod_i(t_j-\lambda_i)}{\prod_{i\ne j}(t_j-t_i)}.
+\]
+The characteristic polynomial has the desired value at every $t_j$
+by expansion in the added column direction. Both polynomials are
+monic of degree 16 and therefore agree everywhere. The new matrix
+is real and similar over the reals to $QP^{-1}$. The added dyad costs
+one shared axis. This special case of \href{https://arxiv.org/abs/0808.1167}
+{two-slice tensor rank} separates algebraic feasibility from numerical
+conditioning. The direct real implementation met tolerance in only
+four cases.
+
+\paragraph{An error before the turn.}
+Even free dense cores cannot replace a missing outside direction.
+The concatenation $[XPY\;XQY]$ has rank at most 16. Its squared error
+is bounded below by the energy after singular value 16 of $[A\;B]$.
+Vertical stacking gives another bound. Comparing to separate programs
+and an allocation of independent directions, none of the 36 pairs
+could reach the required one percent reduction against both controls.
+This test concerns real products before entrywise rounding. A gain in
+the ability to express two small matrices can coexist with failure to
+approximate either specialist well enough. No answers were scored in
+these two experiments.

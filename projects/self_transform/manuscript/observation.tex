@@ -1,0 +1,69 @@
+\clearpage
+\subsection{What the decoder can observe}
+
+The preceding bound holds the group size fixed. We tested two ways
+to change that assumption. Both experiments here use generated inputs.
+They isolate the role of the numerical alphabet before measuring any
+effect on actual requests.
+
+\paragraph{Changing fewer words.}
+Suppose a reader sees only one bit per position. Under independent
+uniform demand for 572,007,200 bits, even a reader given the starting
+bits must on average change more than 196,865,817 of 644,087,808
+positions. A change is a binary indicator. Its entropy, summed over
+positions, must cover the request entropy. Concavity bounds this sum
+by $N h_2(m/N)$ for expected movement $m$ over $N$ positions.
+The comparison uses an integer certificate for this lower bound.
+
+A reader that sees which neighbor was used has more information.
+We trained sequences of coefficients for a path carrying 128 bits
+through 142 positions. At each step the writer keeps the least costly
+path to each state. All methods had 96 fitting trials on the same 128
+training sequences. Here we show projections to the library volume
+from two further sets of 2,048 sequences, for sixteen decoder states.
+Both include a conservative charge for headers.
+
+\begin{center}\small
+\begin{tabular}{lrr}
+\toprule
+Observation & Centered starts & Broad starts\\
+\midrule
+@phasePossible@
+\bottomrule
+\end{tabular}
+\end{center}
+
+The rotations project below the binary bound. The multilevel control
+does too and wins on centered inputs. Additional coupling increases
+movement in both columns. Projection alone cannot establish the cost
+of embedding any one adapter.
+
+\paragraph{Preserving designated positions.}
+Alternatively, leave a specified set of weights untouched. For each
+remaining position with three nominal phases, create an edge $uv$.
+Set its phase to $b_{uv}g_u\overline{g_v}$, with factors among the
+cube roots of unity. Put ones on a spanning tree and messages on the
+other edges. Cycle products cancel the vertex factors. If an endpoint
+prevents one of the three choices, mark the edge. Delete vertices of
+marked degree at most two until no marked edges remain. On success,
+assigning phases in reverse order excludes at most two choices per
+vertex. This guarantees recovery for every message. It is also a
+linear construction over residues modulo three. The use of a decoder
+without the restrictions is related to \href{https://arxiv.org/abs/1505.03281}{partially stuck cells}
+and \href{https://arxiv.org/abs/1502.00189}{rewriting by message passing}.
+
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+Restricted & Graph & Two inputs & Three inputs & Better per block\\
+\midrule
+@protectRows@
+\bottomrule
+\end{tabular}
+\end{center}
+
+Entries give guaranteed bits per position, with four indicators per
+604 positions. Each method picked one of 32 seeds on shared fitting
+blocks. The last column grants cost-free choice between the two
+systematic controls per block. That allowance beats the graph at
+one restriction in seven. The graph wins on the two harder profiles.

@@ -130,6 +130,12 @@ Pages 60–61 give the [comparison with five trained adapters](../inkling_warp_v
 
 Pages 62–63 separate the [retry test](../inkling_warp_v11/loop_decision/README.md) from the [full-model recovery check](../inkling_warp_v11/native_live/README.md). The published AntiLoop adapter missed the immediate-action gate. Two numerical encoders reproduced those first decisions and restored the adapter and starting weights. Neither earned credit for a useful behavior.
 
+Pages 64–65 cover [combined adapter recovery](../inkling_warp_v11/phase_fleet/README.md), a [limit on movement](../inkling_warp_v11/phase_fit/README.md) and two generated restrictions on the decoder.
+
+Pages 66–67 test [training the output rows](../inkling_warp_v11/phase_head/README.md) and [transfer to 215 new users](../inkling_warp_v11/phase_transfer/README.md). The chosen readout got 707/896, versus 585 for the strongest in-budget LoRA and 712 for a separate classifier. Two native controls got 709.
+
+Page 68 separates [choosing coordinates before rounding](../inkling_warp_v11/phase_pivot/README.md) from [coupling directions across two tasks](../inkling_warp_v11/phase_pencil/README.md). Exact fits of the small transformations coexist with a loss in the larger projection.
+
 [Research assignment for the next experiment](RESEARCH_PROMPT.md)
 
 ## Build and verify
@@ -143,7 +149,7 @@ and rendered text. For the original comparator replay, see
 GPU timing requires the pinned hardware runtime.
 
 The source of this revision is source.py with abstract.tex, inkling.tex, editor.tex, sites.tex,
-convention.tex, decision.tex, decision_results.tex, fork_numbers.py, coupled.tex, projection_results.tex, projection_numbers.py, lattice.tex, lattice_results.tex, lattice_numbers.py, audit_numbers.py, audit.tex, factors.tex, recurrent_numbers.py, recurrent.tex, narrative.tex, narrative_numbers.py, signature.tex, signature_numbers.py, optimization.tex, optimization_numbers.py, extent.tex, extent_numbers.py, fold.tex, fold_numbers.py, readout.tex, readout_results.tex, readout_numbers.py, decision_rank.tex, decision_rank_numbers.py, slots.tex, native.tex, native_numbers.py, public.tex, public_numbers.py, response.tex, response_numbers.py, constraint.tex, constraint_numbers.py, finite.tex, finite_numbers.py, plane.tex, plane_numbers.py, native_phase.tex, native_phase_numbers.py, gauge.tex, gauge_numbers.py, joint.tex, joint_numbers.py, adapter_limits.tex, binding.tex, binding_numbers.py, resident.tex, resident_numbers.py, sphere.tex, library.tex, rate.tex, motion_numbers.py, parity.tex, parity_numbers.py, experiment.tex, experiment_numbers.py, many.tex, many_numbers.py and conclusion.tex. It derives the unchanged optimizer sections and figures
+convention.tex, decision.tex, decision_results.tex, fork_numbers.py, coupled.tex, projection_results.tex, projection_numbers.py, lattice.tex, lattice_results.tex, lattice_numbers.py, audit_numbers.py, audit.tex, factors.tex, recurrent_numbers.py, recurrent.tex, narrative.tex, narrative_numbers.py, signature.tex, signature_numbers.py, optimization.tex, optimization_numbers.py, extent.tex, extent_numbers.py, fold.tex, fold_numbers.py, readout.tex, readout_results.tex, readout_numbers.py, decision_rank.tex, decision_rank_numbers.py, slots.tex, native.tex, native_numbers.py, public.tex, public_numbers.py, response.tex, response_numbers.py, constraint.tex, constraint_numbers.py, finite.tex, finite_numbers.py, plane.tex, plane_numbers.py, native_phase.tex, native_phase_numbers.py, gauge.tex, gauge_numbers.py, joint.tex, joint_numbers.py, adapter_limits.tex, binding.tex, binding_numbers.py, resident.tex, resident_numbers.py, sphere.tex, library.tex, rate.tex, motion_numbers.py, parity.tex, parity_numbers.py, experiment.tex, experiment_numbers.py, many.tex, many_numbers.py, phase_numbers.py, fleet.tex, observation.tex, trained_rows.tex, home_users.tex, shared_directions.tex and conclusion.tex. It derives the unchanged optimizer sections and figures
 from the frozen archive. The rendered source and PDF go into build/.
 No release files are replaced. Do not upload this working copy. The source
 archive and preview in the release slot remain the v1 snapshot.
