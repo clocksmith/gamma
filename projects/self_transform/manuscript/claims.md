@@ -335,3 +335,11 @@ with the [separately verified upper bounds](../inkling_warp_v11/frontier/verifie
 The declared offset uses only fitting scores and the known class balance.
 The bound has access to all validation labels and both score vectors.
 It is a finite statement about those margins, with no claim of transfer.
+
+[resident_numbers.py](resident_numbers.py) pairs the [300 CPU calls](../inkling_warp_v11/resident/receipts/trace.jsonl)
+by request and checks all 100 installed states against independently
+constructed hashes. The [protocol](../inkling_warp_v11/resident/PLAN.md)
+charges the audit only to the writer. The alternative accounting also
+charges both read-only branches for their actual verification work.
+The [half-precision replay](../inkling_warp_v11/resident/receipts/half.json)
+has no language-model accuracy measurement.

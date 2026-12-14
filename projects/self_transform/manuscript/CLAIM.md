@@ -120,3 +120,7 @@ content, representation and restoration checks.
   prespecified fit test in all ten settings. [Exact bounds](../inkling_warp_v11/frontier/README.md)
   exclude monotone recombination of these scores as a way to match
   two stronger controls on particular groups.
+* [Resident switching](../inkling_warp_v11/resident/README.md) preserves
+  every decision and returns both integer arrays exactly. All methods
+  lose five unrelated decisions under the three-way stack. No 5% speed
+  advantage appeared on the CPU stream.

@@ -42,6 +42,7 @@ shasum -a 256 -c SNAPSHOT.sha256
 (cd ../inkling_warp_v11/native_joint && bash verify.sh)
 (cd ../inkling_warp_v11/duel && bash verify.sh)
 (cd ../inkling_warp_v11/frontier && bash verify.sh)
+(cd ../inkling_warp_v11/resident && bash verify.sh)
 bash render.sh
 shasum -a 256 -c SNAPSHOT.sha256
 pdftotext -layout working.pdf - | cmp - build/main.txt
@@ -50,6 +51,6 @@ python3 - <<'PY'
 from pathlib import Path
 pages = Path('build/main.txt').read_text().split('\f')
 counts=[len([line for line in page.splitlines() if line.strip()]) for page in pages if page.strip()]
-assert len(counts)==48 and min(counts)>30
+assert len(counts)==49 and min(counts)>30
 print('Rendered lines per page',counts)
 PY

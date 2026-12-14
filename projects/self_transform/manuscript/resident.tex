@@ -1,0 +1,63 @@
+\subsection{What did a live switch save?}
+
+The same learned edit can run alongside the original weights or
+change them in place. We held its assignment fixed to isolate that
+choice. We took the three two-person fits initialized by singular
+vectors at step 25, including unsuccessful fits. The task was to
+retain their decisions through a change in representation.
+A separate question was whether merging saved time.
+
+\paragraph{One resident model.}
+We ran a \href{https://github.com/clocksmith/gamma/tree/32d4ef27f1a613462d04d8afe9c0c4c5d3473246/projects/self_transform/inkling_warp_v11/resident}{fixed development stream}
+on six CPU threads. Each method served ten blocks of ten requests,
+changing state before every request. Each call read a new prompt
+through all 48 layer applications and compared two answer logits.
+The method order varied by block. The two output projections at
+layers 17 and 23 occupied 28,311,552 bytes plus 18,432 bytes of
+scales. All methods used a common 96-row conversion buffer of
+1,179,648 bytes. We retained all three programs. The in-place path
+kept no backup of either projection.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+ & Bytes per & \multicolumn{2}{c}{Switch (ms)} & Stream\\
+Method & adapter & Median & Max. & (s)\\
+\midrule
+@residentRows@
+\bottomrule
+\end{tabular}
+\end{center}
+
+Both branches joined active rank-four factors for inference.
+The byte branch expanded the same signed integer factors that the
+in-place path used. Every merged field was rounded independently,
+so removal required subtracting just that field. All 100 pairs of
+hashes matched separate references, including ten removals of the
+first adapter with the other two still active. The initial score
+repeated exactly at the end.
+
+\paragraph{What the comparison charges.}
+We counted dispatch, prompt preparation and inference. We excluded
+loading the three programs at the start of each block. Only the
+writer paid for the full hash check. Median preflight, write and
+verification times were @residentParts@ ms, respectively.
+@residentFast@ of 100 changes finished below 20 ms.
+Charging every method for verification gives @residentAudited@
+seconds in table order. Neither accounting reaches the required
+5\% saving. The extra floating branch products took @residentMath@
+ms over the entire stream. Eliminating that work alone could not
+supply the proposed gain.
+
+\paragraph{Numerical agreement and quality.}
+Every decision agreed across implementations. All three answered
+40 of 80 task questions correctly. With all three edits active,
+only five of the ten unrelated questions answered correctly at
+base remained correct. In a separate matrix replay ordinary
+half-precision subtraction left @residentHalf@ different words
+at every return to base. Rebuilding from a saved copy restored
+all states. The backup-free result covers the quantized starting
+arrays. We found neither a quality gain from the merge nor evidence
+about latency during long generation.
+\clearpage
