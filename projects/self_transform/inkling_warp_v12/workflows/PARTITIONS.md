@@ -1,0 +1,7 @@
+# Does any correct rule survive inside an incomplete answer?
+
+Registered during the second LoRA fit, before scoring any teacher on the unseen descriptions. This is an explanatory breakdown of the existing development data. The [primary gates](PLAN.md) remain unchanged. Do not use the diagnostic for training or selecting a packet.
+
+For every valid terminated function, identify its behavior on each input partition **without reading the right answer for that item**. Use signatures on the same finite domain as the primary scorer. A complete-input rule can be maximum, minimum, absolute difference, addition, or something else. A one-missing rule can suppress, copy the known observation, request review, substitute zero, or do something else. On two missing inputs check whether the function always returns −9. Make these assignments for both the raw and the translated trees. Then compare with the actual requested behavior.
+
+For a separate external composition control, use the two solo LoRAs' answers to the identical joint question. When both return legal terminated functions, use the answer of A only if both inputs are present. Otherwise use B. This is a fixed programmatic branch, not learned. Also report selecting between **the same** two emitted functions in the opposite order as a negative control. The combined result must pass all 81 inputs. Charge both generations, keep it distinct from a single generated function, and do not count this diagnostic as a reversal or a new weight result.
