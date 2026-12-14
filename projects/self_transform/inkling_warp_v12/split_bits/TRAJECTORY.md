@@ -1,0 +1,5 @@
+# Check more than the first token
+
+Additional descriptive observation fixed after seeing the counts in [matrices.jsonl](matrices.jsonl), before seeing any precision-study logits. In particular, Q changes zero words at S=9. The [primary gate](PLAN.md) stays fixed. It uses request-level logits and free generation.
+
+The same first token can be easy on all eight requests. On each program's target trajectory, run the entire 48-step model at every next-token context, including termination if emitted. Use the identical causal trie for every numerical variant, never branch on a predicted token from the variant. Contrast reference, original skip, all five splits and the original checkpoint. Report errors over the full capped vocabulary and the number of changed token decisions, plus the reference path's own greedy choices that differ when evaluated by full prefill instead of incremental decoding. This is an additional robustness check. Generated answers still come from the separate incremental evaluation. No alternate parameter setting, selection, significance test or additional promotion gate follows.
