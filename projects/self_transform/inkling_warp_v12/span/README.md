@@ -1,0 +1,15 @@
+# How well can the fixed bands imitate Hemlock?
+
+**The three GS12 sibling projections can explain at most 12.41%, 13.78% and 12.67% of the public teacher's squared weight change**, with the ceilings rounded upward to hundredths of a point. The layers are 11, 17 and 23. This gives the packet much more freedom than it has at deployment. Each active row of every band gets a free offset in each coordinate. The actual model uses fixed shared row factors and quantized offset parameters. On the nearest integer targets all 576 sibling bands keep the shift-only optimum even after searching all three signed-byte coefficients. A simple two-bit rank-one approximation of the same three factor products explains 54.08%, 47.83% and 64.87% of the floating changes.
+
+The [other layouts](TABLES.md) leave the same bottleneck. With adjacent pairs on layer 23 the two waves and turn can improve two bands, adding 0.000151 percentage points overall. With the independently trained three-site [rank-four adapter](../generation/PLAN.md), the largest improvement over free shifts across any tested layer or layout is 0.00454 points rounded up.
+
+The constraint is **which coordinates share an instruction**. A high-rank change can still miss the direction of a low-rank target. This result rules out reproducing most of these particular weight changes with one such step. Many matrices can give good answers. Task fitting and free generation test that separate question.
+
+## Verification
+
+The [plan](PLAN.md) specifies the optimistic relaxation and the [proof](PROOF.md) derives the search. The two factor products use the three exact submatrices referenced in the public teacher and generation receipts. We ran the search on CPU. Every reported best triple was checked independently against the actual weights using a pairwise variance identity. Of 34 tiny literal comparisons, two exhaust all 16,777,216 signed-byte triples, including one planted nonzero solution. The other 32 cover partial rows, exclusions, ties and all four geometries on smaller coefficient ranges.
+
+Run `bash verify.sh` with Python 3.11+, NumPy and a C11 compiler with signed 128-bit integers. This checks hashes, exhaustive small cases, and the 24 archived summaries. In `span.jsonl`, each band is ordered as in `span.CODE`. Losses include only eligible positions, scaled by 60. The aggregate also charges full squared error on unchanged coordinates. The last two fields count first-wave and second-wave candidates evaluated exactly after pruning.
+
+For a full replay, set absolute paths `MODEL` and `LANG_FILES` to the pinned Inkling model and the local adapter directory described in [languages](../languages/README.md). Supply the measured rank-four packet at `../generation/functions-run/rank4.bin`. Run `bash verify.sh --repeat`. That recomputes the three-site target grids, every optimum, and the compressed references. Private model and teacher files stay outside the repository. The geometric work uses transient working arrays and makes no runtime or backup-memory claim.
