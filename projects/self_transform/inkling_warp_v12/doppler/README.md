@@ -1,0 +1,19 @@
+# A WebGPU implementation of all five paired maps on Doppler weight buffers
+
+**All 21 changes matched the C reference at every word.** The clean fixture covered eleven distinct states on three generated 16 by 3,072 matrices. The program started with A, AB, ABC, BC, C and the base. It later exercised five simultaneous packets. For each request the device computed a separate Merkle SHA-256 digest per site, and a test-only readback independently checked the 589,824 actual bytes against the C images. The clean sequence compared 12,386,304 bytes. No saved image was passed to the inverse.
+
+A last-site overflow returned status 1. A nonfinite value returned status 2. Neither test changed a single byte at any site. We also supplied a wrong destination digest. The runner rejected the session after the write and would no longer expose it for inference. This failure requires discarding that session. It does not imply crash recovery. Host tests cover repeated sites, ambiguous storage, alternate layouts, packet mutation and input validation.
+
+The device was **Mesa llvmpipe under software Vulkan**. The test used the pinned Doppler WeightBuffer constructor. It did not load an Inkling model, generate language or run on a physical GPU. No hardware latency estimate follows. The numerical implementation accepts contiguous, uniquely represented, row-major FP32 arrays. The production entry point checks the full 2,304 by 3,072 geometry, and the generated fixture uses a separate entry point with a fixed height of 16. The earlier [CPU calculation](../packed_cpu/README.md) uses a different tree definition.
+
+## What the kernel does
+
+Each invocation owns an eight-word orbit under the three possible pairing masks. One dispatch per affected site preflights the complete operation sequence on the live words. The three commits follow all preflights in the same command buffer with an intact common rejection flag. One queue submission therefore contains multiple passes. The control path requires a quiescent model, invalidated prompt state and exclusive ownership for its entire lifetime. The operator cannot prove these conditions on behalf of the caller. The numerical reference checks fixed bindings at each transition.
+
+The method splits integer products to avoid depending on native 64-bit device arithmetic. The phase coefficients come from the exact fixed-point rational expression. A 1,024-sample table defines the harmonic lift. A common state prefix stays in place. The driver unrolls the old suffix backwards and replays the new one. It sends explicit per-operation, per-layer row values and pair coefficients, including on removal.
+
+The partial root computation hashes each 2,560-byte chunk of a site's deployed bytes followed by its shape and site suffix. A reduction duplicates a missing right child and hashes concatenated pairs. The generated C image is independently hashed with the same framing. A linear SHA-256 of the matrix is a different commitment. The input and output trees also differ from the chunk size used by the native CPU benchmark.
+
+**Cost.** The driver reads 100 bytes per change, including a status word and three 32-byte roots. The independent benchmark separately reads entire matrices. For the small fixture the component reserved 429,740 device bytes beyond the weights, uploaded at most 239,724 command bytes and retained a 96-byte expected digest per registered state plus packet identities. The host also holds packets, expanded commands, parameter tables and test data. The cost of registering new states is outside this clock. Full matrices require larger tree buffers. No claim of zero total workspace follows from zero numerical backup.
+
+[Predeclared test](PLAN.md) · [Device code](pair12.wgsl) · [Driver](device12.mjs) · [All requests](events.jsonl) · [Offline judge](audit_device.py) · [Run and correction](REPLAY.md)

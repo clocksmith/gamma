@@ -1,5 +1,6 @@
 #!/bin/bash
 set -euo pipefail
+shopt -s dotglob
 : "$DOPPLER_DIR" "$WEBGPU_DIR"
 export VK_DRIVER_FILES=/usr/share/vulkan/icd.d/lvp_icd.json
 export VK_ICD_FILENAMES="$VK_DRIVER_FILES"

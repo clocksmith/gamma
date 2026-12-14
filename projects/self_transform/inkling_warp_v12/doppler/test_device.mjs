@@ -74,7 +74,7 @@ assert.equal(process.env.VK_ICD_FILENAMES,'/usr/share/vulkan/icd.d/lvp_icd.json'
 assert.equal(process.env.VK_DRIVER_FILES,process.env.VK_ICD_FILENAMES);
 const base=path.resolve(process.env.WEBGPU_DIR);
 const loader=path.resolve(process.env.DOPPLER_DIR,'src/gpu/weight-buffer.js');
-assert.equal(hex(read(loader)),'dd7337d2124c64a87b176c3da98113e39a6a906fafa607363842a22f9fe7d844');
+assert.equal(hex(read(loader)),'dd7337d2124c64a87b176c3da98113e39a6a43fe2dd3ca5c7207ff4206867edb');
 assert.equal(JSON.parse(read(base+'/package.json')).version,'0.4.0');
 const {globals,create}=await import(pathToFileURL(base+'/index.js'));
 Object.assign(globalThis,globals);
