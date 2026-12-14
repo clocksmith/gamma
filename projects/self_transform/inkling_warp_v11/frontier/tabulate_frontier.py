@@ -20,5 +20,5 @@ def show(verified,raw):
             assert top[a]['ordered']==v[a]['ordered']
             assert all(top[a][k]<=top['both'][k] for k in METRICS)
         print('|',g,'|',' | '.join([cell(v[a]) for a in SOURCES[:2]]+[cell(top[a]) for a in SOURCES]),'|')
-    print('\nWhere both adapters score a negative example at least as high as its paired positive, every jointly nondecreasing combiner must also tie or reverse that pair. Other obstructions can arise from comparisons across different pairs. The verified maxima account for both. They give no bound for another layer, another optimizer, nonmonotone functions, or a model retrained on new evidence.\n')
+    print('\nWhere both adapters score a negative example at least as high as its paired positive, every jointly nondecreasing combiner must also tie or reverse that pair. Other obstructions can arise from comparisons across different pairs. The verified maxima account for both. They give no bound for another layer, another optimizer, nonmonotone functions, or a model retrained on new evidence.')
 if __name__=='__main__':show(decode(Path('verified.json').read_text()),decode(Path('../duel/verdict.json').read_text()))
