@@ -56,3 +56,8 @@ content, representation and restoration checks.
   It bounds approximation of a weight change. It does not constrain
   different sites, task performance, or what a trained adapter can
   achieve without copying this change.
+* For [one prescribed output map](../inkling_warp_v11/fold/) the best
+  rank-eight correction has 96.29% relative error. An in-place word
+  transformation has 4.99% error and exact original-byte restoration.
+  The tolerance requires rank 63 at this site. Any simpler method that
+  implements the rule directly can bypass this rank restriction.

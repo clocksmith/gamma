@@ -296,6 +296,10 @@ from extent_numbers import extent_values
 extent = extent_values()
 assert not values.keys() & extent.keys()
 values.update(extent)
+from fold_numbers import fold_values
+fold = fold_values()
+assert not values.keys() & fold.keys()
+values.update(fold)
 from native_numbers import native_values
 native = native_values()
 assert not values.keys() & native.keys()
@@ -387,6 +391,7 @@ full = (
     + fill(Path("narrative.tex").read_text())
     + fill(Path("signature.tex").read_text())
     + fill(Path("extent.tex").read_text())
+    + fill(Path("fold.tex").read_text())
     + fill(Path("native.tex").read_text())
     + related
     + fill(Path("conclusion.tex").read_text())

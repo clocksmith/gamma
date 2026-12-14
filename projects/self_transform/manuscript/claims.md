@@ -202,3 +202,9 @@ uses the same layer 23 base hash as the development comparison.
 integer moments. All displayed error percentages round down. The
 ordinary manuscript build checks the arithmetic without reading weights.
 Rebuilding the moments requires the separately pinned Inkling shards.
+
+[fold_numbers.py](fold_numbers.py) checks the [constructed map](../inkling_warp_v11/fold/RECEIPT.sha256)
+against an independent read of the 64 BF16 rows and a rational
+verification of eigenvalue enclosures. The basic norm test preceded the
+experiment. The Gram verification was added after observing its result.
+This is a score approximation metric before the logit cap.

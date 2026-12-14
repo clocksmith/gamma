@@ -1,0 +1,75 @@
+\subsection{An output map that needs rank 63}
+
+A large change to a matrix need not matter to a score. We therefore
+asked a more specific question. Can a reversible change realize
+relative scores that a low-rank adapter at the same site cannot?
+We specified a linear map before reading the selected weights.
+The construction makes its demands explicit and gives an exact
+test. No training examples or test answers enter this comparison.
+
+\paragraph{Target.}
+Take 64 output rows of Inkling, each of width 2,304, as $W_0$.
+Repeat the order-64 Sylvester matrix horizontally 36 times to obtain
+$C$. Set $T=C/16$ and $P=I-\mathbf1\mathbf1^\top/64$. Measure
+$\|P(W-T)\|_F/\|PT\|_F$. Subtracting the common output component
+makes this a relative error on pairwise score differences, before
+the model's output cap, over signed coordinate inputs.
+The rows of $C$ are orthogonal and $\|PT\|_F^2=567$.
+
+\paragraph{Where the original information goes.}
+For a BF16 word with sign bit $s$ and remaining bits $m$, interpret
+$2m+s-30720$ modulo $2^{16}$ as a signed integer $z$. Moving one
+bit and subtracting a constant permutes all 65,536 words. The
+observed range was from $@foldMin@$ to $@foldMax@$. Add $8192C$ entrywise
+and read the active words as signed integers scaled by $2^{-17}$.
+The resulting map is $T+2^{-17}Z$. Its small residual carries the
+original information. Subtracting the shift and reversing the
+permutation recovered the original BF16 bytes. This requires a
+different readout interpretation while active. All writes were
+checked before committing. There was no clean weight buffer.
+
+Each program byte selects one zero vector or one of the 240
+doubled $E_8$ roots in eight coordinates. Every block of $C$ is
+available. Including the header, this uses @foldPacket@ bytes and
+a shared @foldBook@-byte table. \href{https://arxiv.org/abs/2402.04396}{QuIP\#}
+also uses lattice codebooks for quantizing language models.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+& Base & Rank 4 & Rank 8 & Rank 15 & Rank 62 & Reversible \\
+\midrule
+Relative error (\%) & @foldBase@ & @foldRank4@ & @foldRank8@ & @foldRank15@ & @foldRank62@ & @foldError@ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Optimal low-rank comparison.}
+Put $M=P(T-W_0)$. The least squared error of a real rank-$r$
+correction is the sum of eigenvalues of $MM^\top$ after the first
+$r$, divided by 567. The truncated solution is itself centered.
+An \href{https://github.com/clocksmith/gamma/tree/330c52754a735f8278fb77277cb93f168cb52b26/projects/self_transform/inkling_warp_v11/fold}{independent reader}
+reconstructed every Gram entry. A subsequent integer check bounded
+each eigenvalue within $10^{-9}$.
+
+\paragraph{Checking the numerical witness.}
+Let $G=MM^\top$. Round the candidate eigenvectors $U$ and the
+nonnegative diagonal $L$ to multiples of $2^{-42}$. For each sorted
+eigenvalue the absolute discrepancy from its entry in $L$ is at most
+\[
+ \|G-ULU^\top\|_F+\max_i L_{ii}\,\|U^\top U-I\|_F.
+\]
+Indeed $ULU^\top$ and $\sqrt L U^\top U\sqrt L$ have the same
+spectrum. Compare the first matrix to $G$ and the second to $L$,
+bounding each eigenvalue shift by the spectral norm of the difference.
+Replacing spectral norms by Frobenius norms gives the stated bound.
+Both squared residuals can be checked exactly on integers, even if
+the rounded columns are no longer orthogonal.
+
+Rank 63 suffices exactly and no lower rank reaches the measured
+error. The target is deliberately
+regular. A direct rule can generate it exactly. Choosing the right
+class on actual requests might require far fewer directions.
+
+\clearpage
