@@ -104,3 +104,7 @@ content, representation and restoration checks.
 * [Changing the plane](../inkling_warp_v11/phase_plane/README.md) escapes
   the fixed-pair limit. Adding the same field reproduces the desired
   change more closely. The advantage of the turn concerns row lengths.
+* [The native inverse](../inkling_warp_v11/native_phase/README.md)
+  stores the missing rounding information in active words. The count is
+  optimal on the free positions. The comparison about the number of
+  changes missed its twofold target. All factors remain available.

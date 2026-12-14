@@ -295,3 +295,14 @@ changes in row lengths use downward bounds for addition and upward
 bounds for rotation before display rounding. The full direction supplies
 the actual rounded LoRA displacement. The compact controls use the same
 field fit, with an additional storage allowance for the wider one.
+
+## Recovery from binary16 words
+
+[native_phase_numbers.py](native_phase_numbers.py) verifies the matrix
+hashes, source multiplicities and cost comparisons against the
+[per-row certificates](../inkling_warp_v11/native_phase/measured).
+The separate verifier in that study checks the polynomial counts.
+The external sizes sum the bit streams padded once per matrix.
+Install and undo require preflight, writing, and verification. The
+worst-case word count concerns all starts with the same rounded result.
+The empirical count concerns the particular measured starts.

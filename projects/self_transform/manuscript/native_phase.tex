@@ -1,0 +1,58 @@
+\subsection{Where can a merged adapter keep its inverse?}
+
+Ordinary rounding loses information. At the output projections
+of layers 17 and 23, subtraction after merging nine published
+and four locally trained adapters missed @npMiss@ of the original
+binary16 words. The starts were checkpoint values converted from
+BF16, with only 8,704 possible finite words including both zeros.
+Keep all factors, accumulate products in rank order in binary64
+and round the sum once to binary16.
+
+\paragraph{What must survive.}
+For a fixed row of ordinary sums, let $m_i$ count the eligible
+origins of word $i$. There are $K=\prod_i m_i$ possible starts.
+A fixed-length external index costs $\lceil\log_2 K\rceil$ bits.
+Could the active words carry this index while keeping every upper
+15 bits and the entire histogram of each row?
+
+Group words by their upper bits. A position is free if the two
+possible low bits together admit only one origin. Its ordinary
+word can then be reconstructed after either observation.
+If bin $b$ has $\ell_b,h_b$ free positions of each kind,
+the number of assignments using $t$ exchanges is
+\[
+ [X^t]\prod_b\sum_j {\ell_b\choose j}{h_b\choose j}X^j .
+\]
+We select $j$ of each kind. Their pairing does not affect the
+result. Enumerate assignments by increasing cost and use the
+first $K$. This minimizes worst-case exchanges on free positions.
+Allowing all positions gives a lower bound which agreed on
+@npSharp@ of @npTotal@ ambiguous rows.
+A quarter turn about a corner of the bin exchanges the two
+values exactly. A swap gives the same operation.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+& & External & \multicolumn{3}{c}{Words changed from ordinary merge}\\
+Source & Matrices & bytes & Binary & Fixed pairs & All pairs\\
+\midrule
+@npRows@
+\bottomrule
+\end{tabular}
+\end{center}
+
+Binary assigns one fixed pair per index bit. Ranking subsets
+of those pairs closed most of the gap. The planned twofold
+reduction against binary failed on the public matrices.
+All 26 starts returned exactly with no separate index using
+all pairs. The largest increase in merge error norm was
+@npMax@\%. The external index preserved ordinary rounding
+and took @npExt@ ms per public matrix to undo versus @npSwap@ ms
+for all pairs (CPU medians). These \href{https://github.com/clocksmith/gamma/tree/3c1a0f1f6bd4719b2d73805409f2d31debbc4aad/projects/self_transform/inkling_warp_v11/native_phase}{measurements}
+concern the cost of recovery within a fixed histogram.
+The use of \href{https://arxiv.org/abs/1410.2659}{permutations
+to preserve histograms} has precedents. We have no evidence
+that preserving these statistics helps answers.
+\clearpage
