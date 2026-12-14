@@ -1,0 +1,20 @@
+# Self-Transform on a resident Inkling 2 Mini
+
+Part of the [one working manuscript](../manuscript/README.md). The [frozen optimizer release](../../../docs/papers/self-transform-matched-state/README.md) is a separate historical snapshot of the same research. The question common to both experiments is what the new mechanism adds when a simpler method gets the same chance to improve.
+
+## Results by question
+
+| Question | Evidence | Scope |
+|---|---|---|
+| Is there a teacher worth imitating? | [Code likelihood](teachers/README.md), [whole turns](turns/README.md), [native languages](languages/README.md) | The full public Hemlock adapter gave 16/16 correct native functions. An external translator recovered 15 from the original model. |
+| Can the reversible program reach the teacher? | [All methods](generation/TABLES.md), [examples and implementation](generation/EXAMPLES.md), [one changed token](punctuation/README.md) | On eight other development requests, 4,092 bytes suffice for 8/8. The two-bit LoRA at that size, ordinary shears, rank four, full teacher, four examples and translator also reach 8/8. |
+| What can the discrete language represent? | [C instructions](lifts/README.md), [real example](example/README.md), [gradients](learn/README.md), [rank](siblings/README.md), [trained rank](generation/README.md) | Turns and bounded sine lifts can give high-rank changes. The frozen ablations and independent fits distinguish reliance on a term from superiority of a family. |
+| Do separately fitted skills work together? | [Banking](service/README.md), [executable policies](workflows/README.md) | Neither original banking instructor qualified. One of the two policy teachers qualified. The pair got 1/16 while four examples per policy got 14/16. |
+| Can the model switch and restore? | [CPU projection experiment](gqa_cpu/README.md), [resident hybrid](hybrid/README.md) | Exact inverse on the installed FP32 buffers. The vectorized CPU projection comparison and software WebGPU runs have different clocks. No physical GPU timing is implied. |
+| How many weights have to be skipped? | [Physical domain](response/DOMAIN.md), [remainder encoding](residues/README.md), [adversarial results](stress/README.md), [range guarantee](range/BOUND.md), [adaptive widths](carry/README.md), [band selection](bands/MECHANISM.md) | All addressed BF16 expansions can move while preserving exact return under the stated coefficient, representation and stack bounds. Weight fidelity, output fidelity and task utility are separate outcomes. |
+
+Only the installed model's incoming values, fixed packets and recorded runtime metadata are available to an inverse. The evaluation code often computes independent numerical reference arrays offline. Tests that verify hashes, derive expected values or evaluate counterfactuals must not be mistaken for deployment overhead or evidence of a faster deployment.
+
+## Reading the evidence
+
+Read the local protocol and scorer next to each result. Different workloads have different training budgets, admission rules, execution paths and evidence of retention. Development data are for diagnosis. No superiority or independent self-improvement claim follows by combining favorable measurements from different runs. See [the governing comparison](MISSION.md).
