@@ -62,7 +62,7 @@ def replay(record,reference):
             need(0<=separate-b<=2)
             summary[state]=dict(optimal_bits=b,optimal_B=(b+7)//8,per_site_bits=separate,
                 packed_bits=e,packed_framed_B=stored,excess_bits=e-b,ratio=round(e/b,6),
-                upper_bytes=round(100*stored/(2304*3072*6),6))
+                percent_of_weight_bytes=round(100*stored/(2304*3072*6),6))
     return result
 
 if __name__=='__main__':
