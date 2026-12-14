@@ -133,7 +133,7 @@ def main():
     require(sys.argv[1:]==['--public-factors'],'explicit public factors')
     from run import root,model,initialize
     content,docs,tok=source('data',root/'tokenizer.json')
-    require(content==json.loads(Path('panel12.json').read_bytes()),'inputs changed')
+    require(pin(content)==pin(json.loads(Path('panel12.json').read_bytes())),'inputs changed')
     batches=[keep(tok),*pack(paths(docs))]
     records=roster()
     inputs=json.loads((root/'manifest.json').read_bytes())['tensors']
