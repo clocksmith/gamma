@@ -1,0 +1,221 @@
+\subsection{A stronger binary control changes the winner}
+
+We returned to the actual model. Compressing the three sets of
+numerical factors to 49,893,544 bytes made room for previously
+infeasible binary alternatives. We kept the same payloads, physical
+pairs, source weights and two paths through seven nonempty sets of
+active adapters. Every strip of 64 rows also paid for its 133-byte
+header and its index of possible starts. All seven decoders carried
+the full library, including the inactive programs. All @trialCount@
+transitions passed. For each decoder, removing A from ABC gave the
+same arrays as installing BC directly. Both paths returned to the
+original binary16 hashes.
+
+\paragraph{Separating movement from fidelity.}
+Fix a subset of active adapters. Let $W$ be its unrounded merge,
+$Y$ the ordinary binary16 result and $Z$ the encoded result. Count
+the entries where $Z$ differs from $Y$. Also compute
+$D=\|Z-Y\|_F^2$ and $E=\|Z-W\|_F^2$. A change to a larger weight can
+cost more in both measures than several changes to small weights.
+We compared the six-pair phase code to each alternative separately.
+
+\begin{center}\small
+\begin{tabular}{lrrr}
+\hline
+Alternative & Changes saved (\%) & $D$ ratio & $E$ ratio\\
+\hline
+Pair XOR & $@xorTestN@$ & $@xorTestD@$ & $@xorTestE@$\\
+Parity shear & $@shearTestN@$ & $@shearTestD@$ & $@shearTestE@$\\
+Linear, six pairs & $@linearTestN@$ & $@linearTestD@$ & $@linearTestE@$\\
+\hline
+Direct low bits & $@directTestN@$ & $@directTestD@$ & $@directTestE@$\\
+Linear, both axes & $@freeTestN@$ & $@freeTestD@$ & $@freeTestE@$\\
+\hline
+\end{tabular}
+\end{center}
+Each range covers the seven subsets. Positive savings and ratios
+below one favor the six-pair phase code. The last two alternatives
+allow both axes of a pair to move. Every word can move at most one
+step. With that freedom the best linear code changes fewer words on
+every subset, and direct low bits give smaller errors. Under the
+one-axis rule the six-pair phase code passes both specified tests,
+saving at least 3\% of changes without increasing $D$. The smaller
+phase code on three pairs fails its movement comparison.
+
+\paragraph{A case where the goals disagree.}
+With all three adapters active the system carried 50,568,074
+bytes including the inverse. The following counts show how often
+both words moved in a pair. The last row wins on changes, while
+direct placement wins on both physical errors.
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+Decoder & Words changed & Both moved & $D$ & $E$\\
+\midrule
+@trialStack@
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Computation.}
+The reference used one local CPU worker. The six-pair phase decoder
+used @trialTable@ table bytes and took @trialTime@ seconds per verified
+transition at the median. The process peaked at @trialRSS@ GB including
+temporary storage. A
+\href{https://github.com/clocksmith/gamma/tree/c3c57e0e66ad736f0134d61bf663169a9461a324/projects/self_transform/inkling_warp_v11/phase_bank}{grading correction}
+checks each compressor against its own byte count.
+These costs concern verified storage. They cannot predict a change
+in decisions or the speed of answering a request.
+\clearpage
+
+\subsection{What can four nearby weights carry?}
+
+Remove the restriction on moving both axes. Group two pairs
+together. Let $t$ of the four intervals admit three positions,
+the rest two. Each axis may move at most one step. From a corner
+exactly 16 destinations are reachable, so no fixed code can
+guarantee more than four bits. We seek the least expected number
+of changed words at this rate. The requested label is uniform.
+For the start, assume independent uniform indices (U), or make each
+middle position twice as probable as an endpoint (M).
+
+\paragraph{A finite proof covering arbitrary joint functions.}
+All destinations available at a corner must have different labels.
+For each destination, ignore the binary axes. Its middle indices
+are wildcards and its other indices fix a corner coordinate.
+Thus the destinations of one label partition the $t$-dimensional
+Boolean cube into subcubes. Conversely, if all labels partition
+it, interior starts work too. Each can reach every destination
+available at some corner.
+
+Let $p_j$ count the destinations of a label having $j$ middle
+indices. Then $\sum_j 2^j p_j=2^t$. For each such profile $p$,
+enumerate the partitions and take the smallest cost of reaching
+one of its members, summed over starts. Use weight one under U
+and $2^j$ for a start with $j$ middle indices under M. Choose
+16 profiles at minimum total cost with column sums
+$\binom{t}{j}2^{4-j}$. Dropping the disjointness of the labels
+gives a lower bound. For both objectives simultaneously, an
+\href{https://github.com/clocksmith/gamma/tree/8a99f507e302f4e8566c191a6c47a62051009054/projects/self_transform/inkling_warp_v11/phase_four}{explicit joint decoder}
+attains the bound in each row.
+
+\begin{center}\small
+\begin{tabular}{rrrrrrr}
+\hline
+$t$ & Classes & U divisor & U group & U joint & M group & M joint\\
+\hline
+@fourAxesTable@
+\hline
+\end{tabular}
+\end{center}
+Divide U by the indicated count and M by $16\cdot2^{4+t}$.
+Group costs allow an arbitrary function of each coordinate
+followed by addition in any abelian group of order 16. We also
+tried the ordered product $(a,b)(c,d)=(a+c,b+(-1)^a d)$ modulo
+four. The best costs were the same. With three or four ternary
+axes, conditioning on the other coordinates helps. Two quarter
+turns selected jointly from an 86-byte table implement the three
+decoders. Direct lookup is equivalent.
+
+\paragraph{A pointwise check.}
+Start at the middle of all four ternary intervals. Exactly one
+destination costs zero and eight cost one. At least seven of the
+sixteen requested labels must cost two or more. Thus any decoder
+costs at least $8+2\cdot7=22$ movements in total. The joint table
+attains 22. Even the best of the tested group rules needs 23.
+
+This is the only start of that shape with a strict advantage
+against an alternative that can choose a new decoder after
+observing the start. We accounted for every permutation of
+coordinates and reversal of endpoints. The choice is made before
+the label is known, and the receiver learns it without charge.
+
+At the other 80 starts the joint table ties at 33 and loses at 47. The result depends on which information
+is available to both encoder and decoder. The real inverse of the
+rounded update still needs space in the payload.
+\clearpage
+
+\subsection{When is a complex turn the best possible choice?}
+
+Encoding near a fixed merge penalizes motion. Learning a new
+readout asks a different question. Suppose two BF16 output
+weights must preserve an original state $s$ and a command with
+four possible values. Only the resulting weights remain. All
+outputs across states and commands must therefore be distinct.
+Let $V_s$ contain the four output vectors. We measure the response
+to the least favorable unit direction,
+\[
+ d_s=\min_{\|g\|=1}\max_{v\in V_s} g^\top v.
+\]
+A compiler can choose a command after seeing a gradient direction.
+This criterion measures how far the weights can point along it.
+It does not measure improvement over the starting model.
+
+\paragraph{Optimal response.}
+Use the same magnitude cap in both coordinates and count both
+signs of zero. Multiplication by $i$ partitions all legal bit pairs
+into orbits of four. Order their radii $r_1\ge r_2\ge\cdots$.
+For every $j$, the sum of the largest $j$ values of $d_s$ is at
+most $\sum_{a=1}^j r_a/\sqrt{2}$. Assign one orbit per state in
+this order. Four quarter turns attain equality for every $j$.
+
+To see why, suppose $d_s>0$. A vector of length $a\ge d_s$
+covers directions within angle $\arccos(d_s/a)$. These half angles
+must sum to at least $\pi$. With $m$ contributing vectors, $m$ is
+three or four. Concavity in $a$ gives
+$\sum_{v\in V_s}\|v\|\ge m d_s/\cos(\pi/m)\ge4\sqrt{2}\,d_s$.
+Now the $4j$ distinct outputs cannot exceed the total length in
+the largest $j$ orbits. This covers even nonlinear joint encoders.
+An exchange and two signs can implement the same quarter turn.
+
+\begin{center}
+\begingroup\setlength{\unitlength}{0.87pt}
+\begin{picture}(360,99)
+\put(6,53){\color{black!38}\line(1,0){100}}
+\put(56,11){\color{black!38}\line(0,1){84}}
+\put(20,41){\color{blue!50!black}\line(1,0){72}}
+\put(20,65){\color{blue!50!black}\line(1,0){72}}
+\put(20,41){\color{blue!50!black}\line(0,1){24}}
+\put(92,41){\color{blue!50!black}\line(0,1){24}}
+\multiput(20,41)(0,24){2}{\makebox(0,0){\small$\bullet$}}
+\multiput(92,41)(0,24){2}{\makebox(0,0){\small$\bullet$}}
+\put(56,53){\line(0,1){12}}
+\put(56,0){\makebox(0,0){\small Signs}}
+\put(128,53){\color{black!38}\line(1,0){100}}
+\put(178,11){\color{black!38}\line(0,1){84}}
+\put(142,41){\color{blue!50!black}\rotatebox{63.43495}{\rule{46.6891pt}{0.45pt}}}
+\put(166,89){\color{blue!50!black}\rotatebox{-26.56505}{\rule{46.6891pt}{0.45pt}}}
+\put(190,17){\color{blue!50!black}\rotatebox{63.43495}{\rule{46.6891pt}{0.45pt}}}
+\put(142,41){\color{blue!50!black}\rotatebox{-26.56505}{\rule{46.6891pt}{0.45pt}}}
+\put(142,41){\makebox(0,0){\small$\bullet$}}\put(166,89){\makebox(0,0){\small$\bullet$}}
+\put(214,65){\makebox(0,0){\small$\bullet$}}\put(190,17){\makebox(0,0){\small$\bullet$}}
+\put(178,53){\rotatebox{63.43495}{\rule{23.3445pt}{0.45pt}}}
+\put(178,0){\makebox(0,0){\small Quarter turns}}
+\put(248,54){\makebox(0,0)[l]{\parbox{113pt}{\small In units of $1/1024$ at $(3,1)$, signs give a minimum response of 1. Quarter turns give $\sqrt{5}$. Black segments mark distances to the nearest edge.}}}
+\end{picture}\endgroup
+\end{center}
+
+\paragraph{The reference distribution matters.}
+We capped each magnitude below $1/256$ and measured responses in
+units of the cap. A sign-only code may assign arbitrary fixed
+magnitudes to a state. Its best guarantee there is the smaller
+magnitude. For uniform states the best assignment therefore takes
+the top square of magnitude pairs.
+\begin{center}\small
+\begin{tabular}{rrrr}
+\hline
+State bits per pair & Turns & Optimal signs & Ratio\\
+\hline
+@turnShellTable@
+\hline
+\end{tabular}
+\end{center}
+The 64 Inkling rows fit at 22 state bits per pair. Each row needed
+at most @turnShellTop@ of 6,912 reserved exponent bits. Only
+@turnShellPoints@ states occurred. Giving signs an ideal assignment
+by observed frequency reduced the advantage to @turnShellRatio@ times.
+With both codes assigned ideally it was @turnShellFree@ times.
+Both proposed hundredfold gains failed, as a pretrial
+\href{https://github.com/clocksmith/gamma/tree/a902280cd7544f1fad993ca7995b761a625bd399/projects/self_transform/inkling_warp_v11/phase_shell}{bound}
+already implied. A trained comparison is a separate test.
+\clearpage

@@ -134,3 +134,6 @@ content, representation and restoration checks.
   applies to uniform codes under one-axis moves. Allowing both
   axes to move changes which code wins.
 * For six pairs, the [parity lower bound](../inkling_warp_v11/phase_nonlinear/PROOF.md) covers every parity function, allowing unequal classes. The strict separation is in expectation under a specified distribution with one change per pair.
+* In [seven physical trials](../inkling_warp_v11/phase_bank/README.md), all binary and phase codes retained all three public adapters. Six-pair phases meet the movement target only under the one-axis restriction. A grading correction checks both compressors against their own lengths.
+* The [four-coordinate bound](../inkling_warp_v11/phase_four/README.md) covers all fixed decoders under two distributions. The gap to independent contributions is strict on three or four ternary axes. [Free reassignment](../inkling_warp_v11/phase_prices/README.md) can reverse the result at many starts.
+* [Quarter turns](../inkling_warp_v11/phase_shell/README.md) maximize sums of the largest worst-direction responses for four commands in a recoverable pair. Actual training loss is outside this bound. The hundredfold gates failed.
