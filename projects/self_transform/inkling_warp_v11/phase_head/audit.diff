@@ -1,0 +1,16 @@
+--- audit_head_turns.py	2026-12-14 05:40:44
++++ audit_final.py	2026-12-14 09:01:44
+@@ -133,7 +133,12 @@
+            and wit['payload']==pin((runs/(name+'.bin')).read_bytes()[64:]),'external cross-check')
+         ck(sum(x!=y for x,y in zip(original['tokens'],rec['retention']['tokens'],strict=True))
+            ==rec['base_changes'],'retention')
+-    ck(final['main']==best and final['logits']==measured[best]['sha'],'end-to-end replay')
++    # deploy_turns.py writes the last prediction-loop name to final.main.
++    # Demand the erroneous value at that exact field, then identify the arm
++    # from both live transitions and the unique full score digest.
++    ck(final['main']==NAMES[-1],'prediction-loop tail')
++    ck(final['apply']['family']==best==final['rollback']['family'],'deployment family')
++    ck([x for x in NAMES if final['logits']==measured[x]['sha']]==[best],'end-to-end replay')
+     transition(final['apply'],best,True)
+     transition(final['rollback'],best,False)
+     trail=read(runs/'transitions.json')

@@ -1,0 +1,19 @@
+1
+----------------------------------------------------------------------
+Ran 4 tests in 0.123s
+
+OK
+Two synthetic fits and both independent inverses passed.
+Traceback (most recent call last):
+  File "./audit_head_turns.py", line 194, in <module>
+    print(json.dumps(judge(*(Path(s) for s in sys.argv[1:])),sort_keys=True,indent=1,allow_nan=False))
+                     ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./audit_head_turns.py", line 157, in judge
+    meta,measured=audit(here,first,second,ids)
+                  ~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "./audit_head_turns.py", line 136, in audit
+    ck(final['main']==best and final['logits']==measured[best]['sha'],'end-to-end replay')
+    ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./audit_head_turns.py", line 17, in ck
+    raise ValueError(reason)
+ValueError: end-to-end replay
