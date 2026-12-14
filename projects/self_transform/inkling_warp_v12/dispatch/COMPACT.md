@@ -1,0 +1,3 @@
+# Descriptive compact external check
+
+This check follows the 108/128 unrestricted lexical veto. It cannot rescue the task or alter the decision. Count each lowercased ASCII word once per request in the fit split. For each word, store the nonzero counts by desk and the word itself. Include the output alphabet, line break, termination ID, header and integrity digest. Use no learned term list, stop list, tokenizer, or embedding. The frozen decoder gives desk j evidence log(1 + count_j) times the squared log of 513/(1+sum of counts). Sum across distinct input words and break ties by lowest position. Use this one fit. Measure both requests and complete outputs. Verify a second implementation directly from the training texts. No new data or model call.
