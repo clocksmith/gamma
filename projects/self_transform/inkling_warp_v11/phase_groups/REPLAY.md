@@ -1,0 +1,10 @@
+# Checking the full finite comparison
+
+The default `bash verify.sh` requires only Python 3 and the checkout. It verifies the digests and, from each saved label witness, recomputes the minimum number of changes for each starting point and each of the 16 messages. It reproduces the comparisons on both mathematical distributions and the 15 exposed adapter states. It does not enumerate omitted alternatives. See the [argument for coverage](PROOF.md) and [four-coordinate lower bound](../phase_four/PROOF.md).
+
+For the full search run `REGENERATE=1 bash verify.sh` with NumPy, Python 3.13 and a C++17 compiler, in a checkout where the parent folder is writable. It creates a new scratch folder beside this one and compares all generated files byte for byte. No checkpoint or network access is needed. It uses one CPU thread for each calculation. The complete run uses these steps.
+
+1. Generate all index-two extensions from smaller groups and record a path into the catalogue for every law. Regenerate the first six tables with the original numbering and identify them among the extensions. Check the isomorphisms. Use the complete catalogue for the rest of the comparison.
+2. Generate the table-driven main function for the earlier C++ search. Compare the complete counts and objective optima with a Python search over the partitions of binary corners. Check that the first six results reproduce the earlier measurements.
+3. In the latter search compute all cost vectors over starting positions, including permutations and axis reversals. Retain one witness per distinct vector. The three files all2.bin through all4.bin have records of size 2n+1 where n is respectively 36, 54 and 81. Read n unsigned cost bytes, a group index and n destination label bytes. Start with binary axes in the lower radices. The first axis changes fastest.
+4. Recompute every entry from the label witnesses in check_prices.py. Its physical option reads the histograms produced in [the placement audit](../phase_many/REPLAY.md). Those counts are the only model inputs to this comparison.
