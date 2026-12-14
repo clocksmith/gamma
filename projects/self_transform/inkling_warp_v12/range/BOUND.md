@@ -18,8 +18,8 @@ The original question concerned one tiny source next to an observed maximum, wit
 
 Let X be an upper bound on all |n|/G and Y one on the same quantity for just the nonzero-carry members. The triangular rotation in real arithmetic before integer rounding has matrix
 
-    [ 1−ab   −(a+c−abc) ]
-    [   b        1−bc   ]
+    [ 1−bc   −(a+c−abc) ]
+    [   b        1−ab   ]
 
 where the first and last shears subtract a and c times the other coordinate, and the middle shear adds b times the first. Here a, b, c denote shear coefficients only. In a phase instruction a=c, |a|≤1/8 and b is the fixed-point approximation to 2a/(1+a²). The [independent audit](audit_range.py) checks every legal magnitude. The diagonal entries have absolute value at most 1, and the two off-diagonal entries at most 1/4. For three independent real shears, each coefficient has magnitude at most 1/8. Use the weaker bounds D = 65/64 and C = 129/512, respectively, for **both** families. They cover shifts and waves without a turn too.
 
@@ -45,3 +45,9 @@ from X₀ = 19/32 and Y₀ = 1/512. The largest unmodified inputs are coarse. Un
 Consequently the guard accepts the entire chain at one bit. The normal branch has the strict cap 2 even when X passes 1. With three bits the first bound 0.217500 is below 1/4. The independent code checks the inequalities as exact rational comparisons.
 
 Each accepted inverse reverses the integer additions in order, conditioning on an unchanged partner at each addition. Undoing C, B and A returns to the starting state. Reapplying B and C then follows a shorter direct chain satisfying the same bound. No magnitude estimate for five **forward** programs follows. This argument requires the same fixed representation throughout, disjoint pairs within one step, at most one wave per coordinate, the declared coefficient limits, and exclusive writes at the program boundaries. Near ±2, or with a longer stack, preflight remains necessary. The bound says nothing about the fidelity of the resulting weight change or the quality of an answer.
+
+## Derivation check
+
+Write R(t) for the upper shear with off-diagonal −t and L(t) for the lower one with off-diagonal t. Acting on a column vector the order is R(c)L(b)R(a). Hence the last upper shear sets the top-left term to 1−bc, while the preceding lower shear has already set the bottom-right term to 1−ab. An earlier display interchanged these diagonal terms. The symmetrical bound on both magnitudes, the code, the execution order and the measured results are unchanged. The [rational product check](product.py) verifies unequal turns as well as equal ones on an illustrative finite set. The uniform inequalities above use the coefficient bounds, not that sample.
+
+The original pre-run [carry lock](https://github.com/clocksmith/gamma/blob/bdecdcea95105ea83b833160cf71786a06445a84/projects/self_transform/inkling_warp_v12/carry/LOCK.sha256) and [band lock](https://github.com/clocksmith/gamma/blob/4a9080fe9b94bf2882fccd859ed262bd45a67122/projects/self_transform/inkling_warp_v12/bands/LOCK.sha256) also identified this prose file. Their current digests follow this correction. The numerical inputs, runtime programs, scoring functions, original matrices and control results have not changed.
