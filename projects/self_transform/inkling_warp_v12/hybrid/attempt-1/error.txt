@@ -1,0 +1,49 @@
+[run-contract] run_name=iw12-gqa-software pairs_input_spec=shape-pins.json resume_from=none resume_stage=none decode=greedy eval_dataset_paths=generated device=cpu schedule=mixed_from_start runtime_mode=cpu sweep_mode=after_train
+Warning: maxDynamicUniformBuffersPerPipelineLayout artificially reduced from 500000 to 16 to fit dynamic offset allocation limit.
+Warning: maxDynamicStorageBuffersPerPipelineLayout artificially reduced from 500000 to 16 to fit dynamic offset allocation limit.
+[808.4ms][KernelSelect] matmul variant=f32 reason=default
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
+-   1,
+    2304
+  ]
+
+    at project (file://./worker.mjs:145:12)
+    at async file://./worker.mjs:207:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [ 2304 ],
+  expected: [ 1, 2304 ],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.22.1
+Traceback (most recent call last):
+  File "./gate_shape.py", line 80, in <module>
+    if __name__=='__main__':test()
+                            ~~~~^^
+  File "./gate_shape.py", line 70, in test
+    y=v.read(k,x,serve)
+  File "./pipe_gqa.py", line 134, in read
+    note,data=self.send('matmul',(x,),site=k,rows=len(x),adapters=list(adapters))
+              ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./pipe_gqa.py", line 90, in send
+    out,data=self._receive(name)
+             ~~~~~~~~~~~~~^^^^^^
+  File "./pipe_gqa.py", line 78, in _receive
+    n,=struct.unpack('<I',self._read(4))
+                          ~~~~~~~~~~^^^
+  File "./pipe_gqa.py", line 64, in _read
+    require(c>0,'Doppler pipe closed')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./program12.py", line 25, in require
+    if not condition:raise ValueError(why)
+                     ^^^^^^^^^^^^^^^^^^^^^
+ValueError: Doppler pipe closed
