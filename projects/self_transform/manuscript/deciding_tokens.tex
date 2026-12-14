@@ -1,0 +1,59 @@
+\subsection{How many tokens require the request?}
+
+The Hemlock comparison raised a question about negative results.
+Could the learning objective reward a program that ignores the
+request? We studied two policies. Cedar chooses a count when two
+measurements are present. Vale handles missing readings. For
+instance, with one value missing a rule might return the available
+value or suppress it. We supplied 16 training examples for each.
+A correct function had to pass every prescribed input.
+
+The \href{https://github.com/clocksmith/gamma/tree/ba4d34a3dadfd68762d406c7b9ca82bc2cf9cddc/projects/self_transform/inkling_warp_v12/workflows}{rank-four adapters}
+got eight of eight Cedar requests and three of eight Vale
+requests right. Summing both updates succeeded on one of 16
+joint requests. Four examples per policy got 14. We examined
+the five Vale failures. All five chose an incorrect behavior
+when exactly one reading was missing.
+
+\paragraph{An exact control that sees no request.}
+At training time the model receives the correct past answer
+tokens. Place the terminated training answers in a prefix tree.
+At each node let a predictor use the observed proportions of
+successors. Their product along a path telescopes to the
+empirical frequency $p(y)$ of its answer. This minimizes cross
+entropy among predictors with this information. On $N$ examples
+the minimum summed loss is $N H(p)$. With four equally common
+answers the Vale loss per token is $16\log(4)/808 =
+@blindTrieNLL@$ nats. Only 24 positions admit multiple successors.
+This predictor gets 796 of 808 positions correct. Even its
+optimal whole-answer choice can solve just four training cases.
+
+\begin{center}\small
+\begin{tabular}{lrrrrr}
+\toprule
+Fit & Forks & Other & Ordered & Fork loss & All loss\\
+ & of 24 & of 784 & of 96 & & \\
+\midrule
+@decisionCheckRows@
+\bottomrule
+\end{tabular}
+\end{center}
+The \href{https://github.com/clocksmith/gamma/tree/fe65afb80bca145e71f7c6fa5e7d33e2544bd902/projects/self_transform/inkling_warp_v12/decisions}{second fit}
+gave half the weight to the original objective and a quarter
+each to selecting the right child and ordering answers for
+contrasting requests. For reports $i,j$ whose correct answers
+first diverge at tokens $a,b$, let $d_i=z_i(a)-z_i(b)$ be
+the next-token score difference given that common prefix.
+We penalized $\log(1+\exp(d_j-d_i))$. Any fixed preference
+for token $a$ cancels. When the answers coincided we used
+the child selection term again. We kept the training order
+identical across the two fits and used
+24 updates per fit.
+
+The 96 comparisons reuse the same 16
+training examples. More pairs were ordered correctly, but
+68 other predictions were lost. On the same eight development
+requests the new adapter still handled the one-missing branch
+correctly three times. It lost both other branches every time,
+leaving zero correct functions. This joint intervention cannot
+identify which extra term caused the failures.

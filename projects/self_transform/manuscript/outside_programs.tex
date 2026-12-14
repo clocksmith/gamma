@@ -1,0 +1,67 @@
+\clearpage
+\subsection{Can an external classifier generate the answer?}
+
+Repeated generation makes a single readout comparison incomplete.
+A classifier can instead predict the decisions and let a separate
+renderer supply the text. We tested this alternative before
+asking how much rank the task demands.
+
+\paragraph{Two requests in one job.}
+We combined pairs of requests from 32 CLINC150 intents and
+asked for two distinct action codes in order. No unordered
+intent pair occurred in both fitting and development. Given
+the boundary between requests, a word and character classifier
+rendered both codes correctly in 108 of 128 jobs. A subsequent
+9,054-byte word dictionary achieved 107. Either result exceeded
+our cutoff of 64. We stopped this
+\href{https://github.com/clocksmith/gamma/tree/0a7f7869df09938b35e82c5df34fde43ba59ad41/projects/self_transform/inkling_warp_v12/dispatch}{comparison}
+without training a weight edit.
+
+\paragraph{Calls with arguments.}
+We selected 32 operations from the English training portion of
+\href{https://arxiv.org/abs/2204.08582}{MASSIVE 1.1, FitzGerald et al.}
+Every request needed its original intent and at least one field.
+The output had to name each field and copy its value in order.
+We allowed whitespace around delimiters and required termination
+within 48 tokens. For example, an illustrative weather request
+for Lima tomorrow could require
+\begin{center}\small
+\texttt{weather\_query|place\_name=lima|date=tomorrow}
+\end{center}
+A correct action with the wrong city, an omitted date or
+reversed fields fails. The scorer also checked the normalized
+text independently of the parser.
+
+Each operation supplied eight fitting and four
+development cases. All answers were distinct. On 101 of the 128
+development requests, at least one argument value was absent from
+training outputs. This split tests a derived task on public data.
+Pretraining overlap is unknown.
+
+\begin{center}\small
+\begin{tabular}{llrrrrr}
+\toprule
+Action & Fields & Action & Fields & Free & One & Typed\\
+input & input & correct & correct & & &\\
+\midrule
+@outsideSlots@
+\bottomrule
+\end{tabular}
+\end{center}
+The classifier used lexical features or frozen Inkling states.
+A separate sequence tagger chose the spans. The last three
+columns count fully correct calls with optional spans, a required
+span, or a required span of a type observed with the predicted
+action. The two component counts use the middle rule. We added
+the constraints after observing the first lexical result and
+counted all twelve procedures against the same cutoff.
+The best \href{https://github.com/clocksmith/gamma/tree/68b2237ecf9b5757ab7ed8a8cc39f56423663831/projects/self_transform/inkling_warp_v12/slot_calls}{outside procedure}
+solved 38. This result leaves room for another method.
+It gives no lower bound on rank.
+
+A tagger restricted to the field names seen in training could
+not recover three of the 128 outputs at all. The remaining
+errors cannot all be explained by this vocabulary limit.
+The external controls could exceed the specialist byte budget.
+They test whether an alternative can already solve the task,
+independently of its cost.

@@ -70,10 +70,11 @@ shasum -a 256 -c SNAPSHOT.sha256
 (cd ../inkling_warp_v11/phase_pivot && bash verify.sh)
 (cd ../inkling_warp_v11/phase_pencil && bash verify.sh)
 (cd ../inkling_warp_v11/phase_transfer && bash verify.sh)
-for p in teachers turns lifts learn packed_cpu doppler service languages siblings span cells generation gqa_cpu hybrid punctuation residues example stress range carry micro; do
+for p in teachers turns lifts learn packed_cpu doppler service languages siblings span cells generation gqa_cpu hybrid punctuation residues example stress range carry micro precision residue_cpu workflows decisions dispatch; do
   (cd ../inkling_warp_v12/"$p" && bash verify.sh)
 done
 (cd ../inkling_warp_v12/response && bash verify_domain.sh)
+(cd ../inkling_warp_v12/slot_calls && shasum -a 256 -c OUTSIDE.sha256 >/dev/null && bash verify.sh --outside)
 bash render.sh
 shasum -a 256 -c SNAPSHOT.sha256
 pdftotext -layout working.pdf - | cmp - build/main.txt
@@ -82,6 +83,6 @@ python3 - <<'PY'
 from pathlib import Path
 pages = Path('build/main.txt').read_text().split('\f')
 counts=[len([line for line in page.splitlines() if line.strip()]) for page in pages if page.strip()]
-assert len(counts)==81 and min(counts)>30
+assert len(counts)==84 and min(counts)>30
 print('Rendered lines per page',counts)
 PY

@@ -1,0 +1,65 @@
+\clearpage
+\subsection{Which errors reach the output?}
+
+The assignment of small weights to unused positions on the grid
+made it possible to include 6,926 pairs that the original program
+had skipped. Only one of their 13,852 entries received a zero
+change. We also tried the repair on the two-bit adapter. That
+method had skipped 10,444 individual weights. Neither repair
+changed the edit on the originally eligible entries.
+
+For each program we specified the intended change before
+measuring error. For the paired edit we evaluated the integer
+map at the nearest $2^{-23}$ centers and added its displacement to
+the original weights. For the adapter we used its unrounded outer
+product. Applying both targets in double precision to the
+\emph{same} original hidden vectors isolates the local numerical
+error of each implementation. To measure propagation through the
+model, we rounded each target matrix once to single precision
+and let the inputs to later layers change.
+
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+&\multicolumn{2}{c}{Product error $\times 10^6$}&
+ \multicolumn{2}{c}{Logit error}\\
+& Skip & Carry & Skip & Carry\\
+\midrule
+@projectionRepairs@
+\bottomrule
+\end{tabular}
+\end{center}
+The root mean square uses 7,047,936 product entries or 1,600,464
+logits at the start of eight answers. Columns compare each
+implementation with its own target. For the paired edit the
+reduction in logit error exceeded four orders of magnitude. Yet
+both the skip and carry implementations already agreed with
+their targets on all 281 generated tokens. Both programs kept
+the 15 correct factual decisions. In this
+\href{https://github.com/clocksmith/gamma/tree/c3ef134ed9cdaf0443a3a3515871077059254deb/projects/self_transform/inkling_warp_v12/precision}{precision study}
+we held extra matrices for measuring error and released them
+before the live calls. No inverse read one.
+
+\paragraph{A separate switch clock.}
+The \href{https://github.com/clocksmith/gamma/tree/e85988c1ab7476ed9ea9b9d37f2ddfc8bebb6a35/projects/self_transform/inkling_warp_v12/residue_cpu}{six-thread CPU test}
+used these three projections, 84,934,656 bytes in total.
+Registering 17 states cost @registeredCost@ seconds. Under exclusive access,
+100 transitions including a check of the destination took
+@verifiedOne@ ms at the median and at most @verifiedMax@ ms. Removing the first
+of three operations cost @verifiedPeel@ ms at the median. With an additional
+source check, one transition exceeded 20 ms, reaching @verifiedBoth@ ms.
+The two-bit adapter was faster at the median on both installation
+and undo. Both streams returned the original byte digest. This
+experiment timed no language generation.
+
+\paragraph{What the clock includes.}
+The timed path looked up the two ordered lists of programs,
+undid the suffix that differed, applied the new suffix and
+checked the resulting hash tree against a registered value.
+This assumes that nobody else writes to these weights. A
+previously unregistered combination requires another check.
+The tree and a hash of the contiguous bytes use different
+definitions. Hashing the entire byte sequence again at the
+end of each stream took about 68 ms outside these intervals.
+The registration and validation costs matter when a specialist
+is used just once.

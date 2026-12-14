@@ -150,6 +150,14 @@ Page 76 distinguishes the [optimized array clock](../inkling_warp_v12/gqa_cpu/RE
 
 Pages 77–78 follow a [single punctuation decision](../inkling_warp_v12/punctuation/README.md) back to the fitted operations. The [interactive pair](../inkling_warp_v12/example/README.md) shows one instruction in both directions. The [coverage result](../inkling_warp_v12/residues/README.md) measures how a change of representation reduces the error when applying either a fitted turn or a LoRA.
 
+Pages 79–81 give the [collision](../inkling_warp_v12/stress/README.md), [three-change bound](../inkling_warp_v12/range/BOUND.md) and [alternative representations](../inkling_warp_v12/carry/README.md), followed by the [492-byte experiment](../inkling_warp_v12/micro/README.md). Decreasing the error in the weights and recovering a sequence of decisions are different tests.
+
+Page 82 checks [what reaches the logits](../inkling_warp_v12/precision/README.md). Recovering small weights improved numerical fidelity but left every generated ID unchanged. A separate [100-switch test on real CPU matrices](../inkling_warp_v12/residue_cpu/README.md) measured the price of checking both ends of the transition.
+
+### K. Which decisions require a specialist?
+
+Page 83 compares [two policy fits](../inkling_warp_v12/workflows/README.md) with a predictor that can see only the preceding answer tokens. A [changed objective](../inkling_warp_v12/decisions/README.md) improved training pair order while losing whole programs. Page 84 gives an outside classifier its own generator on [two-code jobs](../inkling_warp_v12/dispatch/README.md) and [typed calls](../inkling_warp_v12/slot_calls/README.md).
+
 [Research assignment for the next experiment](RESEARCH_PROMPT.md)
 
 ## Build and verify
@@ -183,5 +191,3 @@ archive and preview in the release slot remain the v1 snapshot.
 | Written policy to edit | [Compiler and constrained controller](../inkling_warp_v5/DISPATCH.md) |
 | Matched strategy evolution | [Inkling decision fork](../inkling_warp_v6/README.md) with both arms refitting and a frozen comparison policy |
 | Author sign-off and submission | Open |
-
-Pages 79–81 give the [collision](../inkling_warp_v12/stress/README.md), [three-change bound](../inkling_warp_v12/range/BOUND.md) and [alternative representations](../inkling_warp_v12/carry/README.md), followed by the [492-byte experiment](../inkling_warp_v12/micro/README.md). Decreasing the error in the weights and recovering a sequence of decisions are different tests.
