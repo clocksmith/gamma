@@ -79,3 +79,47 @@ def outside_check():
             rows.append(f"{x.title()} & {y.title()} & {arms[1]['action']} & {arms[1]['arguments']} & "+
                         ' & '.join(str(z['exact']) for z in arms)+r' \\')
     return dict(outsideSlots='\n'.join(rows))
+
+
+def recovery_check():
+    f=get('float_merge/summary.json')
+    d=get('narrow_merge/summary.json')
+    v=get('recovery_cost/cost.json')
+    x=get('narrow_merge/direct.json')
+    assert f['restored']==2304*3072*3*15 and f['raw']==4714604 and f['snap']==22
+    assert f['largest_recovery_B']==27 and min(r['recovery_B'] for r in f['rows'])==0
+    lines=[r'FP32 & 22 & --- & 0--27 \\']
+    ratios=[]
+    for mode in ('bf16','fp16'):
+        ns=d[mode]
+        states=ns['states']
+        assert len(states)==15 and set(states)==set(v[mode])
+        assert ns['source_fail']==sum(st['source_fail'] for st in states.values())
+        assert all(s['conversion']==(5248 if mode=='fp16' else 0) for s in states.values())
+        framed=[]
+        optimal=[]
+        counts=get('recovery_cost/sizes.json')
+        for state,rec in v[mode].items():
+            product=1
+            for key in ('11','17','23'):
+                obs=counts['sites'][key][state][mode]
+                assert obs['output']==x['sites'][key][state][mode]['ordinary']
+                product*=math.prod(int(m)**n for m,n in obs['multiplicities'].items())
+            minimum=(product-1).bit_length()
+            assert rec['optimal_bits']==minimum and rec['optimal_B']==(minimum+7)//8
+            assert rec['packed_framed_B']==states[state]['side_B']
+            assert rec['packed_bits']==states[state]['idx_bits']>=minimum
+            ratios.append(rec['packed_bits']/minimum-1)
+            framed.append(rec['packed_framed_B'])
+            optimal.append(rec['optimal_B'])
+        lines.append(f"{mode.upper()} & {ns['source_fail']:,} & {min(optimal):,}--{max(optimal):,} & "
+                     f"{min(framed):,}--{max(framed):,}"+r' \\')
+    assert d['bf16']['accepted']==0 and d['fp16']['accepted']==15 and max(ratios)<.0119
+    t=d['motion']
+    assert t['sites_verified']==300 and t['peel']==6 and t['full_returns']==10 and t['root']
+    assert t['work']==67216 and t['ms']['wall_ns']['under20']==0
+    return dict(inverseCostRows='\n'.join(lines),inverseNaive=f"{f['raw']:,}",inverseUses=f"{f['restored']:,}",
+                inversePremium=f"{math.ceil(max(ratios)*10000)/100:.2f}",inverseConversion='5,248',
+                inverseSpare=f"{d['fp16']['minimum_spare']:,}",
+                inverseFlips=f"{max(s['flips'] for s in d['fp16']['states'].values()):,}",
+                inverseHashes=t['sites_verified'],inverseScalar=f"{t['ms']['wall_ns']['median']:.3f}")

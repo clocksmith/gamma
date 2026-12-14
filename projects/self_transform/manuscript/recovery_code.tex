@@ -1,0 +1,63 @@
+\clearpage
+\subsection{A two-byte array that restores the original BF16 words}
+
+The previous control returns the conventional merged values. We
+now let the encoder change a low bit at some positions to avoid
+the auxiliary stream. At rest, each projection is the original
+BF16 array. While active, the same addresses hold FP16 values.
+Converting these weights to FP16 and back even without an edit
+already loses @inverseConversion@ original words. A successful
+round trip must also recover those. This differs from restoring
+a previously quantized starting state.
+
+\paragraph{Which outputs can carry a bit?}
+For each coordinate, group the two possible outputs that differ
+only in their last bit. Consider the union of their preimages
+over the entire source alphabet at the known displacement.
+If the union contains exactly one word, either last bit identifies
+the same original source. These positions can carry information
+for other positions. A precedent for using weights this way is
+\href{https://ieeexplore.ieee.org/abstract/document/11249165}{quantization index modulation in compressed networks}.
+
+\paragraph{Row encoder and proof.}
+Leave every other output unchanged. In column order, write the
+index of each such source within its preimage using
+$\lceil\log_2 n_i\rceil$ bits. Store these bits in the first
+available carriers in the same row. Refuse the program before
+writing if any row lacks room. Changing the last bit leaves the
+two-word group intact, so the decoder sees exactly the same
+carriers. The remaining outputs still specify their own field
+widths. Reading those fields restores the original sources, and
+each carrier recovers its unique source. This proves injectivity
+on the accepted rows. Recovery information lives inside the
+weights. A row consisting entirely of colliding locations, with
+no carriers, defeats this code. The row test is a sufficient
+condition for our construction.
+
+For an accepted set $S$ write $F_S$ for the encoder and $D_S$ for
+its inverse. To move to set $T$, perform $F_T D_S$ by rows.
+Since $D_T F_T$ cancels, reaching $T$ by any accepted sequence
+agrees with installing it directly. The factors, reduction
+order and arithmetic must be fixed. This construction makes
+no claim about commuting floating-point additions.
+
+\paragraph{What happened on Inkling.}
+The \href{https://github.com/clocksmith/gamma/tree/8515dab47/projects/self_transform/inkling_warp_v12/narrow_merge}{two-byte test}
+rejected every set with BF16 active and accepted all 15 with
+FP16 active. The tightest FP16 row had @inverseSpare@ spare bits.
+At most @inverseFlips@ outputs changed one low bit in any set.
+The working array occupied 42,467,328 bytes. Factors took
+1,032,192 bytes and scratch space 67,216 more. The reference
+implementation checked all @inverseHashes@ destination hashes in
+100 transitions, with six removals of the first of three programs
+and ten exact returns. Its median of @inverseScalar@ ms on one
+Apple CPU core missed the 20 ms target. This experiment
+measured neither model accuracy nor the cost of serving a query.
+
+\paragraph{The actual saving.}
+The FP16 array saved a full copy compared with keeping the
+source weights. Against the packed inverse, the largest saving
+in recovery storage was only 10,250 bytes. Workspace alone can
+outweigh this difference. A separate decoded matrix retained by
+an inference engine would use up the advantage over a full
+BF16 copy. An unmerged adapter already needs no such copy.

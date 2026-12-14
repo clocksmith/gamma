@@ -1,0 +1,64 @@
+\subsection{How much of the original must be saved?}
+
+A resident model can keep a clean copy of every weight it edits.
+Comparing against this design alone can greatly overstate the value
+of an inverse. As with the optimizer in Section~5, the control
+should have access to the information it already has. Here that
+includes the merged weights, the update and the precision of the
+original checkpoint.
+
+\paragraph{Three projections and four adapters.}
+We used all 15 nonempty combinations of four rank-four fits at
+the attention outputs of layers 11, 17 and 23. Some fits failed on
+their tasks. We used them to test arithmetic. The three original
+matrices hold 21,233,664 BF16 values. Promoting them to FP32
+costs exactly as much as holding two BF16 copies. We sum
+the displacements in fixed FP32 order. At zero displacement we
+convert directly, preserving the sign of zero. The table counts
+word applications, with repetitions of the same starting words.
+
+\begin{center}\small
+\begin{tabular}{lrrr}
+\toprule
+Active & Missed sources & Minimum bytes & Packed bytes \\
+\midrule
+@inverseCostRows@
+\bottomrule
+\end{tabular}
+\end{center}
+Misses count subtracting the same displacement from the active
+value in FP32, then rounding to BF16. In FP32, simply subtracting
+without that last rounding missed @inverseNaive@ of @inverseUses@
+expanded originals. A
+\href{https://github.com/clocksmith/gamma/tree/b44d10abb/projects/self_transform/inkling_warp_v12/float_merge}{local repair}
+changed the 22 failed sums to otherwise unused FP32 values and
+reversed them exactly. This still costs four bytes per weight.
+
+\paragraph{A conditional minimum.}
+Fix the conventional output and the displacement at each position.
+Let $n_i$ count the possible original BF16 words with magnitude at
+most one, distinguishing both zeros. Allow any combination of
+those words and no other information about the originals.
+The minimum auxiliary field length for this output is
+\[
+   \left\lceil\log_2\prod_i n_i\right\rceil .
+\]
+A field of $b$ bits must distinguish all $\prod_i n_i$ inputs, so $2^b$ must reach this product.
+Numbering the choices in mixed radix suffices. The decoder can
+reconstruct each radix from the active value and displacement.
+The bound excludes source correlations, access to a checkpoint
+elsewhere and using a checksum to identify the input.
+
+\href{https://github.com/clocksmith/gamma/tree/f5a0d3bb1/projects/self_transform/inkling_warp_v12/recovery_cost}{Independent counting}
+matched the rounded outputs and field widths on 90 two-byte matrices.
+Rounding the field length up at each coordinate cost at most
+@inversePremium@\% above the minimum in bits. The last column
+also charges byte padding and an eight-byte length per nonempty
+matrix stream. The minimum rounds once to whole bytes.
+We did not calculate the minimum for FP32.
+
+For a field of $k$ bits with at least two choices, the smallest
+number of choices is $2^{k-1}+1$. For $k=1,2,3,4$ the ratio
+$\log_2(2^{k-1}+1)/k$ is smallest at $k=3$. For $k\geq 5$ it
+exceeds $4/5$. Thus the separate fields always cost at most
+$3/\log_2 5$ times the minimum before framing.

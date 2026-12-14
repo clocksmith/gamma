@@ -158,6 +158,8 @@ Page 82 checks [what reaches the logits](../inkling_warp_v12/precision/README.md
 
 Page 83 compares [two policy fits](../inkling_warp_v12/workflows/README.md) with a predictor that can see only the preceding answer tokens. A [changed objective](../inkling_warp_v12/decisions/README.md) improved training pair order while losing whole programs. Page 84 gives an outside classifier its own generator on [two-code jobs](../inkling_warp_v12/dispatch/README.md) and [typed calls](../inkling_warp_v12/slot_calls/README.md).
 
+Pages 85–86 give the [inverse cost](../inkling_warp_v12/recovery_cost/README.md) conditional on the exact ordinary outputs and independent BF16 inputs. The [two-byte implementation](../inkling_warp_v12/narrow_merge/README.md) restored the original BF16 words after FP16 delivery. The separate index requires only 3,427–10,250 bytes in these states. This comparator matters more for memory attribution than a full backup.
+
 [Research assignment for the next experiment](RESEARCH_PROMPT.md)
 
 ## Build and verify
