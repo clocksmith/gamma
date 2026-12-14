@@ -1,0 +1,190 @@
+/* One word holds the coarse center and any nonzero remainder throughout.
+ * This is the checked reference, scalar and single-writer. */
+#define lift residue_unused_lift
+#include "pair.c"
+#undef lift
+enum { BASIC=0, FINE=1, ORDER=2, NEAR=3, SCALE=128, HIGH=1<<30, T=0x3400, M=T-128 };
+
+typedef struct {int32_t n,r;} Cell;
+
+static inline uint32_t bits(float x){uint32_t u;memcpy(&u,&x,4);return u;}
+static inline float real(uint32_t u){float x;memcpy(&x,&u,4);return x;}
+static inline int signmag(int n,int negative){return negative ? -n:n;}
+
+/* floor(bfloat(b) * 2^30) for absolute BF16 bits b < T. */
+static int floorpart(int b){
+    int shift=104-(b>>7);
+    return shift>=8 ? 0 : (128+(b&127))>>shift;
+}
+
+/* j-th positive fine code that is not already a BF16 point. */
+static int slot(int j){
+    int p=8;
+    while(p<13 && j>(1<<(p+1))-128*(p-5))p++;
+    int base=(1<<p)-128*(p-6);
+    int t=j-base;
+    return (1<<p)+t+(t-1)/((1<<(p-7))-1);
+}
+
+/* Zero is never a slot. */
+static int slot_index(int k){
+    if(k<=256 || k>slot(M+1))return 0;
+    int p=8;
+    while(k>=(1<<(p+1)))p++;
+    int d=1<<(p-7);
+    if(k%d==0)return 0;
+    return k-128*(p-7)-(k/d);
+}
+
+static int magnitude(int j){
+    int lo=1,hi=T-1;
+    while(lo<hi){
+        int mid=(lo+hi)/2;
+        if(mid-floorpart(mid)<j)lo=mid+1;else hi=mid;
+    }
+    return lo;
+}
+
+/* A nonzero output is the BF16 word reserved for this signed fine code. */
+static inline uint32_t reserved(int k,int mode){
+    int j=slot_index(abs(k));
+    if(!j)return 0;
+    if(k<0 && j==1)return 0x80000000u;
+    j-=k<0;
+    if(j>M)return 0;
+    int rank=mode==ORDER?j:M+1-j;
+    return ((uint32_t)magnitude(rank)<<16)|(k<0?0x80000000u:0);
+}
+
+static int center(float x,int mode,Cell *c){
+    c->n=c->r=0;
+    uint32_t u=bits(x);
+    int coarse=read_code(x,&c->n);
+    if(coarse!=0 || mode==BASIC)return coarse;
+    int neg=(int)(u>>31),b=(int)((u&0x7fffffffu)>>16);
+    /* No nonzero FP32 subnormal is on this grid. Decide by bits as FTZ
+       and DAZ settings may remove it before any scalar multiplication. */
+    if((u&0x7fffffffu)>=0x3c800000u)return mode==FINE?0:-1;
+    int k=0;
+    if((u&0x7fffffffu)>=0x30800000u){
+        float fine=x*HIGH;
+        k=(int)fine;
+        if((float)k!=fine)k=0;
+    }
+    if(k!=0){
+        if(mode>=ORDER && reserved(k,mode)!=0)return -1;
+    } else {
+        if(mode==FINE)return 0;
+        if((u&65535u) || b>=T)return -1;
+        int rank=b-floorpart(b);
+        int j=b==0?1:neg+(mode==ORDER?rank:M+1-rank);
+        k=signmag(slot(j),neg);
+    }
+    /* Floor division of (k+64)/128, including negative ties. */
+    c->n=k>=-64?(k+64)/SCALE:-((63-k)/SCALE);
+    c->r=k-SCALE*c->n;
+    return 1;
+}
+
+static inline int representable(Cell c){
+    if(c.n<=-LIMIT || c.n>=LIMIT)return 0;
+    if(!c.r)return 1;
+    return abs(c.n*SCALE+c.r)<LIMIT;
+}
+
+static float render(Cell c,int mode){
+    if(c.r==0)return (float)c.n*(1.0f/GRID);
+    int k=c.n*SCALE+c.r;
+    if(mode>=ORDER){
+        uint32_t b=reserved(k,mode);
+        if(b)return real(b);
+    }
+    return (float)k*(1.0f/HIGH);
+}
+
+/* Scalar probes test signed zero, overflow, unsupported inputs and ties. */
+int scalar_in(uint32_t u,int style,int32_t *a,int32_t *b){
+    if(style<0 || style>3)return -2;
+    Cell c={0,0};
+    int ok=center(real(u),style,&c);
+    *a=c.n;*b=c.r;
+    return ok;
+}
+
+int scalar_out(int n,int r,int style,uint32_t *u){
+    Cell c={n,r};
+    if(style<0||style>3||r< -64||r>63||!representable(c))return -1;
+    *u=bits(render(c,style));
+    return 0;
+}
+
+static inline int combine(Cell *x,Cell *y,int row,int col,const Instruction *op){
+    int r=op->factors[row]*(1<<op->shift);
+    if(!one(&x->n,&y->n,op->factors+H+5*col,r,op))return 0;
+    return representable(*x)&&representable(*y);
+}
+
+/* Counts: invalid addresses, out-of-range actions, skipped requested words,
+   writes that would change a word, addressed words (including repeats). */
+int residue_gs(float *w,int h,int style,int n,const Instruction *ops,int commit,int64_t *v){
+    if(!w||!ops||!v||h<=0||h>H||style<0||style>3||n<1||n>MAX_OPS||(commit!=0&&commit!=1))return -1;
+    for(int j=0;j<n;j++)if(ops[j].mode<0||ops[j].mode>REAL||ops[j].axis<0||ops[j].axis>1||
+        (ops[j].sign!=1&&ops[j].sign!=-1)||ops[j].shift<0||ops[j].shift>5||!ops[j].factors)return -2;
+    memset(v,0,5*sizeof(*v));
+    for(int row=0;row<h;row++)for(int group=0;group<8;group+=2)for(int d=0;d<128;d++){
+        float *z=w+row*W+group*384+d;
+        const int idx[4]={0,128,384,512};
+        Cell q[4];
+        int flag[4];
+        for(int j=0;j<4;j++){
+            flag[j]=center(z[idx[j]],style,q+j);
+            v[0]+=flag[j]<0;
+        }
+        for(int j=0;j<n;j++){
+            for(int r=0;r<2;r++){
+                int a=2*r,b=2*(r^ops[j].axis)+1;
+                v[4]+=2;
+                if(flag[a]<1||flag[b]<1){v[2]+=2;continue;}
+                if(!combine(q+a,q+b,row,128*(group+r)+d,ops+j)){
+                    v[1]++;flag[a]=flag[b]=0;
+                }
+            }
+        }
+        for(int j=0;j<4;j++)if(flag[j]>0){
+            float value=render(q[j],style);
+            v[3]+=bits(value)!=bits(z[idx[j]]);
+            if(commit)z[idx[j]]=value;
+        }
+    }
+    return 0;
+}
+
+int residue_inc(float *w,int h,int style,int count,const uint8_t *row,const int16_t *table16,
+                int paired,int sign,int commit,int64_t *v){
+    if(!w||!row||!table16||!v||h<=0||h>H||style<0||style>3||count<1||count>255||
+        (paired!=0&&paired!=1)||(sign!=1&&sign!=-1)||(commit!=0&&commit!=1))return -1;
+    for(int r=0;r<h;r++)if(row[r]>=count)return -2;
+    memset(v,0,5*sizeof(*v));
+    for(int r=0;r<h;r++)for(int g=0;g<W;g+=384)for(int d=0;d<128;d++){
+        Cell q[3];
+        int flag[3];
+        const int size=paired?2:3;
+        const int16_t *inc=table16+(int)row[r]*W+g+d;
+        float *z=w+r*W+g+d;
+        for(int j=0;j<size;j++){
+            flag[j]=center(z[128*j],style,q+j);
+            v[0]+=flag[j]<0;
+        }
+        if(paired&&(flag[0]<1||flag[1]<1))flag[0]=flag[1]=0;
+        for(int j=0;j<size;j++){
+            v[4]++;
+            if(flag[j]<1){v[2]++;continue;}
+            q[j].n+=sign*inc[128*j];
+            if(!representable(q[j])){v[1]++;continue;}
+            float value=render(q[j],style);
+            v[3]+=bits(value)!=bits(z[128*j]);
+            if(commit)z[128*j]=value;
+        }
+    }
+    return 0;
+}
