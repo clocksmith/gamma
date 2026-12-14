@@ -1,0 +1,71 @@
+\subsection{When does a turn approximate a trained edit?}
+
+Rotating adjacent pairs performed poorly. That leaves open what
+happens when a row can choose its own plane. We kept the original
+trained factors and changed the constraint on the result. Separating
+direction and magnitude is familiar from
+\href{https://arxiv.org/abs/2402.09353}{DoRA}. Orthogonal adaptation
+includes \href{https://arxiv.org/abs/2306.07280}{OFT} and
+\href{https://arxiv.org/abs/2311.06243}{BOFT}. Here we ask for both
+an \emph{exact integer length} and a recoverable starting row.
+
+\paragraph{A bound even without an inverse.}
+In units of one fixed row scale let $q$ be the starting integer
+row, $R=\|q\|$ and $v=q+d$ the target from the published factors.
+In the plane of $q$ and $d$ the best real turn points along $v$.
+The new point $Rv/\|v\|$ generally leaves the grid.
+For $t>0$ take $k$ nearest to $v/t$ on the integer grid. Every
+integer $y$ of length $R$ satisfies
+\[
+ \|y-v\|^2\ \geq\ \|k-v\|^2+(t-1)(\|k\|^2-R^2).
+\]
+Indeed $k$ minimizes the right side as a function of its vector
+argument. At $y$ that expression equals the left side.
+We took $t$ near $\|v\|/R$ and bounded rounding error with
+\href{https://github.com/clocksmith/gamma/tree/67b0128fd18f109c80a5955237def59a9f120bed/projects/self_transform/inkling_warp_v11/phase_sphere}{integer certificates}.
+
+\paragraph{Returning from the grid.}
+We reserved large coordinates for the radial correction because
+the BF16 source gave them more widely spaced possible starts.
+We solved for a common correction, rounded and repaired squared
+length with unit moves. Recovery inferred the correction from
+the surviving length and snapped to the source grid. A preflight
+rejected any change that would fail this inverse. The finite point
+can leave the original plane.
+
+For example, after rounding, replacing $y_j$ by $y_j+\epsilon$
+with $\epsilon\in\{-1,1\}$ changes the squared length by
+$1+2\epsilon y_j$. We used distinct coordinates to approach
+the deficit, then searched for a pair of such changes with the
+exact remaining sum. Direct repair applied the same procedure
+to the nearest integers to $Rv/\|v\|$. The signed control could
+reorder and negate any entries in the row for free.
+
+\begin{center}
+\small
+Relative error in percent of the trained change, range over nine adapters\\[3pt]
+\begin{tabular}{rrrrr}
+\toprule
+Layer & Addition & Signed permutation & Direct repair & Reversible turn\\
+\midrule
+@turnRows@
+\bottomrule
+\end{tabular}
+\end{center}
+All 41,472 lengths and both starting grids survived exactly over
+@turnMoved@ changed entries. Each error norm was within
+@turnExcess@\% of the constrained optimum. Preserving each adjacent
+pair separately forces over 70\% error. Direct repair had slightly
+less error throughout but failed our inverse on @turnFail@ entries.
+Addition won throughout with the length constraint lifted.
+Median install and undo times per matrix were @turnInstall@ and
+@turnUndo@ seconds. This test used existing factors and measured
+no task outcome.
+
+\paragraph{Composition check.}
+We changed two projections through A, AB, ABC, BC, C and the
+empty state. Each step recovered the start in a tile and applied
+the sum of the requested fields. Both BC results matched direct
+installation byte for byte. This does not require successive turns
+to commute.
+\clearpage

@@ -124,3 +124,12 @@ content, representation and restoration checks.
   every decision and returns both integer arrays exactly. All methods
   lose five unrelated decisions under the three-way stack. No 5% speed
   advantage appeared on the CPU stream.
+* [The row turn](../inkling_warp_v11/phase_sphere/README.md) nearly
+  minimizes error at fixed integer length. Simple addition wins on
+  these matrices with no length restriction. There is no behavioral
+  claim.
+* [Three retained adapters](../inkling_warp_v11/native_library/README.md)
+  demonstrate inactive storage and exact recovery. The
+  [movement advantage](../inkling_warp_v11/phase_rate/README.md)
+  applies to uniform codes under one-axis moves. Allowing both
+  axes to move changes which code wins.

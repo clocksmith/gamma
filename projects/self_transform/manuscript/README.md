@@ -1,6 +1,6 @@
 # Self-Transform working revision
 
-[Read the 49-page draft](working.pdf) · [Claim and scope](CLAIM.md) · [Number trace](claims.md) · [Original release](../../../docs/papers/self-transform-matched-state/README.md)
+[Read the 52-page draft](working.pdf) · [Claim and scope](CLAIM.md) · [Number trace](claims.md) · [Original release](../../../docs/papers/self-transform-matched-state/README.md)
 
 **Draft, for independent review.** One argument connects the optimizer
 forks and weight programs. Give the control access to progress already
@@ -91,6 +91,13 @@ Page 45 [moves the edit to the attention query](../inkling_warp_v11/query17/READ
 
 Page 46 [charges the same three fitted adapters for switching and inference](../inkling_warp_v11/resident/README.md) in one resident model. All 100 decisions agree. The in-place merge restores both integer projections and misses the 5% time goal under both verification policies.
 
+Page 47 [fits the direction of nine real adapters while preserving every integer row length](../inkling_warp_v11/phase_sphere/README.md). The error exceeds the unrestricted alternative but comes within 0.216% of a lower bound under that constraint.
+
+Page 48 [retains three public adapters in the deployed weights](../inkling_warp_v11/native_library/README.md), including the inactive ones. [Coding factor fields](../inkling_warp_v11/factor_entropy/README.md) removes the apparent capacity barrier for a parity competitor.
+
+Page 49 [compares one-byte block codes](../inkling_warp_v11/phase_rate/README.md) under the same movement restriction, then lets the binary alternative [move both coordinates](../inkling_warp_v11/phase_bank/RELAX_RESULT.md). That single change reverses the ranking.
+
+
 [Research assignment for the next experiment](RESEARCH_PROMPT.md)
 
 ## Build and verify
@@ -104,7 +111,7 @@ and rendered text. For the original comparator replay, see
 GPU timing requires the pinned hardware runtime.
 
 The source of this revision is source.py with abstract.tex, inkling.tex,
-convention.tex, decision.tex, decision_results.tex, fork_numbers.py, coupled.tex, projection_results.tex, projection_numbers.py, lattice.tex, lattice_results.tex, lattice_numbers.py, audit_numbers.py, audit.tex, factors.tex, recurrent_numbers.py, recurrent.tex, narrative.tex, narrative_numbers.py, signature.tex, signature_numbers.py, optimization.tex, optimization_numbers.py, extent.tex, extent_numbers.py, fold.tex, fold_numbers.py, readout.tex, readout_results.tex, readout_numbers.py, decision_rank.tex, decision_rank_numbers.py, slots.tex, native.tex, native_numbers.py, public.tex, public_numbers.py, response.tex, response_numbers.py, constraint.tex, constraint_numbers.py, finite.tex, finite_numbers.py, plane.tex, plane_numbers.py, native_phase.tex, native_phase_numbers.py, gauge.tex, gauge_numbers.py, joint.tex, joint_numbers.py, adapter_limits.tex, binding.tex, binding_numbers.py, resident.tex, resident_numbers.py and conclusion.tex. It derives the unchanged optimizer sections and figures
+convention.tex, decision.tex, decision_results.tex, fork_numbers.py, coupled.tex, projection_results.tex, projection_numbers.py, lattice.tex, lattice_results.tex, lattice_numbers.py, audit_numbers.py, audit.tex, factors.tex, recurrent_numbers.py, recurrent.tex, narrative.tex, narrative_numbers.py, signature.tex, signature_numbers.py, optimization.tex, optimization_numbers.py, extent.tex, extent_numbers.py, fold.tex, fold_numbers.py, readout.tex, readout_results.tex, readout_numbers.py, decision_rank.tex, decision_rank_numbers.py, slots.tex, native.tex, native_numbers.py, public.tex, public_numbers.py, response.tex, response_numbers.py, constraint.tex, constraint_numbers.py, finite.tex, finite_numbers.py, plane.tex, plane_numbers.py, native_phase.tex, native_phase_numbers.py, gauge.tex, gauge_numbers.py, joint.tex, joint_numbers.py, adapter_limits.tex, binding.tex, binding_numbers.py, resident.tex, resident_numbers.py, sphere.tex, library.tex, rate.tex, motion_numbers.py and conclusion.tex. It derives the unchanged optimizer sections and figures
 from the frozen archive. The rendered source and PDF go into build/.
 No release files are replaced. Do not upload this working copy. The source
 archive and preview in the release slot remain the v1 snapshot.

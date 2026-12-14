@@ -1,0 +1,58 @@
+\subsection{What does the choice of symbols buy?}
+
+We can compare movement without a model or a particular message.
+Consider a uniform byte in six pairs. Keep the restriction of one
+changed scalar per pair. A binary observer sees twelve parities.
+A phase observer sees six trits. Both must decode the requested
+byte from the final state alone, for every start.
+
+\paragraph{Phase construction.}
+Partition six trits into triples by adding the same digit to all
+positions modulo three. There are 243 triples. For thirteen distinct
+four-digit suffixes, take the two triples represented by $00$ and
+$01$ followed by that suffix. Match each member of the first to
+the second with its shift increased by one. All six positions
+differ within each resulting pair. We obtain 39 pairs and 217
+triples, one class per message. Use the closest member.
+Counting over all 729 starting words and 256 messages gives
+$14687/5184$ movements on average. Even the worst starting
+word requires only $@bankWorst@/256$ averaged over messages.
+
+\paragraph{Best linear parity decoder.}
+A full-rank binary map has a four-dimensional kernel. For a given
+start, each pair forbids the opposite two-bit value. A coordinate
+map on the kernel must have rank two. Otherwise forbidding its
+most common value leaves at most eight candidates. Covering five
+remaining pairs requires at least ten by a
+\href{https://github.com/clocksmith/gamma/blob/88483d370fab2a61f0cd71c84e109b3985b7d16c/projects/self_transform/inkling_warp_v11/phase_capacity/PROOF.md}{four-column matching argument}.
+It takes at least seven words to survive arbitrary exclusions in
+four columns. Forbidding a most frequent letter in the fifth can
+remove at least one quarter.
+
+Each coordinate kernel is thus one of 35 planes in four binary
+dimensions. We \href{https://github.com/clocksmith/gamma/tree/9c6c8938e6c7dc1c22b209f59a48dd19ed72c948/projects/self_transform/inkling_warp_v11/phase_rate}{checked all 3,838,380 multisets}
+up to basis changes. Of 437 representatives, 30 permit every
+message. Each has $3^6$ choices of the local bit maps up to axis
+exchange. Counting all allowed moves in each coset gives a best
+average of $761/256$ for any start. Relabeling by an affine
+offset leaves the cost unchanged.
+
+\paragraph{A smaller comparison with no linearity assumption.}
+For three pairs and four bits, a parity class needs at least four
+representatives. Three could be excluded one per column. Each of
+16 classes thus has four, with distinct entries in each column.
+Fix one column in order. Enumerating the $24^2$ permutations of
+the other two gives a minimum of $13/8$ moves. For trits, eleven
+disjoint pairs of words at distance three and five singletons
+attain $233/144$. This saves $1/144$ under uniform starts and
+messages. The advantage describes what the decoder observes.
+
+\paragraph{Scope.}
+On six pairs the phase construction saves @bankRatio@\% for uniform starts
+and bytes against this class. The counting bound for nonlinear
+parity maps is only $11/4$. If both axes may change, a
+\href{https://github.com/clocksmith/gamma/tree/b47ef2148664abd50dfad1135887d840665deedb/projects/self_transform/inkling_warp_v11/phase_bank}{linear code}
+already reaches $@bankLoose@/256$, beating the average phase
+cost. A smaller movement count implies neither a closer fit to
+the adapter nor better answers.
+\clearpage

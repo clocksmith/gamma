@@ -1,0 +1,60 @@
+\subsection{Does a library fit inside the active weights?}
+
+One consequence of exact recovery is that even an \emph{inactive}
+adapter can be retained in the active representation. We tested
+three public adapters together, with @bankRaw@ bytes of
+numerical factors in total. The same @bankHalf@ half-precision
+weights had to represent seven choices of active adapters.
+The application could release the external factors in every
+nonempty state. A return to the empty state had to export all
+of them again.
+
+\paragraph{A constraint on each pair.}
+For each weight we found short consecutive intervals of binary16
+values sharing a BF16 cast, with a fixed sign and exponent. We
+paired a two- or three-value interval with a three-value one.
+Allow a single step on at most one of the two axes.
+Write $x,y$ for indices starting at zero. With $\omega$ a
+primitive cube root of unity, let
+\[
+ z=\omega^{y-1},\qquad
+ z'=\begin{cases}z& x\ \text{even},\\
+ \overline z& x\ \text{odd}.\end{cases}
+\]
+Each phase can be reached from every starting point. Equivalently
+the digit is $1+(-1)^x(y-1)$. A corner has only three legal
+destinations including itself, so this is optimal for one pair.
+This is a small instance of
+\href{https://github.com/clocksmith/gamma/blob/1ed804e7816bc0be6700cac7af1b965071864ac2/projects/self_transform/inkling_warp_v11/native_library/CAPACITY.md}{domatic partitioning}.
+A table does the same job. The numerical values used in inference
+remain real.
+
+\paragraph{Changing the active set.}
+We extracted the payload and an index disambiguating possible
+starting weights. In each strip we recovered the original, formed
+the requested merge, and placed the new payload. We checked all
+strips before writing. All seven states recovered all factors and
+the original half words. Removing A from ABC reproduced BC
+installed directly and took @bankPeel@ seconds on one CPU
+thread. Relative to independent low bits on both axes, the phase
+code changed @bankSave@\% fewer words, yet caused \emph{more}
+squared displacement from ordinary rounding in all seven states.
+
+\paragraph{A misleading capacity comparison.}
+A pair alone can carry one bit by parity. Three pairs together
+can carry four. For the observed two-bit words $a,b,c$, read the
+two checks $a\oplus c$ and $b\oplus c$. For any required checks,
+each coordinate rules out only one choice for $c$. At least one
+of the four choices remains. At that rate even perfect allocation allows
+@bankCap@ bytes, below our @bankOld@ compressed bytes before
+framing. Coding the factor fields separately reduced the entire
+framed stream to @bankSmall@ bytes. Compression removed that
+objection to a binary alternative. Active storage excludes
+temporary arrays and the shared reader.
+
+This accounting includes two rank-16 releases with FP32 factors
+and one rank-32 release with BF16 factors. The decoder also reads
+a 133-byte header in each of 3,936 strips. All decoding runs under
+exclusive access. These checks establish reproducible state
+transitions, without testing interruption recovery or generation.
+\clearpage

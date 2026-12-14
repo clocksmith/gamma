@@ -311,8 +311,9 @@ from plane_numbers import plane_values
 from native_phase_numbers import native_phase_values
 from gauge_numbers import gauge_values
 from resident_numbers import resident_values
+from motion_numbers import motion_values
 from joint_numbers import joint_values,duel_values
-for module in (readout_values, rank_values, public_values, binding_values, response_values, constraint_values, finite_values, plane_values, native_phase_values, gauge_values, joint_values, duel_values, resident_values):
+for module in (readout_values, rank_values, public_values, binding_values, response_values, constraint_values, finite_values, plane_values, native_phase_values, gauge_values, joint_values, duel_values, resident_values, motion_values):
     results = module()
     assert not values.keys() & results.keys()
     values.update(results)
@@ -424,6 +425,9 @@ full = (
     + fill(Path("adapter_limits.tex").read_text())
     + fill(Path("binding.tex").read_text())
     + fill(Path("resident.tex").read_text())
+    + fill(Path("sphere.tex").read_text())
+    + fill(Path("library.tex").read_text())
+    + fill(Path("rate.tex").read_text())
     + related
     + fill(Path("conclusion.tex").read_text())
     + "\n"

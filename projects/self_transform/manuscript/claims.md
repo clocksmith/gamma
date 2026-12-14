@@ -343,3 +343,9 @@ charges the audit only to the writer. The alternative accounting also
 charges both read-only branches for their actual verification work.
 The [half-precision replay](../inkling_warp_v11/resident/receipts/half.json)
 has no language-model accuracy measurement.
+
+## Finite constraints and physical movement
+
+[motion_numbers.py](motion_numbers.py) checks the two-site [integer length receipts](../inkling_warp_v11/phase_sphere/verdict.json), the [three-adapter state chain](../inkling_warp_v11/native_library/verdict.json), the [capacity bound](../inkling_warp_v11/phase_capacity/PROOF.md) and the [shorter frame lengths](../inkling_warp_v11/factor_entropy/verdict.json). The 0.216% statement rounds the greatest certified excess upward. The denominator is a lower bound, including a conservative rounding allowance. A direct repair can have lower error and the same length. Its inversion failures refer to the tested inverse only.
+
+The [finite block audit](../inkling_warp_v11/phase_rate/PROOF.md) counts moves, independent of prompt quality. The [unrestricted scalar audit](../inkling_warp_v11/phase_bank/RELAX_RESULT.md) enumerates systematic generators up to column ordering. Both count uniform payloads. Observed adapter streams need not have that distribution.
