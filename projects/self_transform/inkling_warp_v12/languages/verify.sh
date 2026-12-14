@@ -3,6 +3,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 shasum -a 256 -c RECEIPT.sha256
 bash lock.sh|cmp - LOCK.sha256
+python3 -B replay.py --check
 export PYTHONPATH=../turns
 python3 -B test_semantics.py
 python3 -B test_translate.py

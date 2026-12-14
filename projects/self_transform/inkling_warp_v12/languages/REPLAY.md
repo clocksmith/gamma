@@ -11,7 +11,7 @@ bash "$d/service/stage.sh"
 bash "$d/languages/stage.sh"
 cp "$d"/languages/{translate.py,assess.py,semantics.py,judge_languages.py,language_tables.py} .
 export LANG_FILES="$HOME/deco-scratch/iw12-language/tensors"
-bash languages/start.sh --run > lang.log 2>&1
+python3 -B "$d/languages/replay.py" --rerun > lang.log 2>&1
 python3 -B assess.py --score languages-run "$MODEL/tokenizer.json" yang-development.jsonl
 python3 -B translate.py --score languages-run "$MODEL/tokenizer.json"
 python3 -B judge_languages.py languages-run . >language-qualification.json
@@ -19,3 +19,5 @@ python3 -B language_tables.py language-qualification.json
 ~~~
 
 The first two scoring commands read only the local token files, emit short aggregate counts and write per-case digests and decisions. Keep the files ending in .private out of the public bundle. To audit exact replication, compare each prefix digest, output ID digest, gate and post-detachment digest with the published summary. A change of numerical backend may change the continuations. Compare timings only on the same hardware. The public development rows can have been seen during adapter training or pretraining. They are not blind evidence. Only the 16 arithmetic prompts were authored for this diagnostic.
+
+The original run wrote [exit.json](languages-run/exit.json) and then [exited 1](exit-error.txt) when serializing a duplicate peak-memory field in its last log line. We retain its exact launch code, log and locks. The rerun wrapper changes only that event logger in the scratch directory, binds the new file hash, runs the original launch checks and restores both scratch files when the process returns. The receipt test exercises the corrected logger on the real exit record. We did not rerun the full model to obtain a zero exit status.
