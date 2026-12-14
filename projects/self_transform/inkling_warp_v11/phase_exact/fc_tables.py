@@ -39,4 +39,13 @@ def main():
             *[pct((old['arms'][k]['exact']/e)**.5) for k in ('four8','phase_turn')],
             f"{sum(z['visits'])/3538944:.1f}",f"{z['solve_s']:.2f}")
     table(['Release / layer','Exact','With quarter turns','Four-bit','Adaptive phase','Visits per pair','Search s'],map(item,rows))
+    # Extra descriptive count, after the predeclared release-level test.
+    wins={k:[] for k in ('four8','phase_turn')}
+    for z in rows:
+        s,j=z['site'],z['index']
+        old=read(OLD/'measured'/str(s)/f'{j:02d}.json')
+        for k in wins:
+            if old['arms'][k]['exact']>z['arms']['wide']['score']:
+                wins[k].append(f"{j} / {s}")
+    print(f"Descriptive check after the test. The wider angle map wins against four-bit rank eight in {len(wins['four8'])} of {len(rows)} projections. Against adaptive phase it wins in {len(wins['phase_turn'])} ({', '.join(wins['phase_turn'])}).")
 if __name__=='__main__':main()
