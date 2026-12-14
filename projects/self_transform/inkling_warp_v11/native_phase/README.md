@@ -1,0 +1,18 @@
+# Reversing a native half-precision merge within the last bit
+
+A row of Inkling 2 Mini weights can hold its own undo information while preserving the entire histogram of a normally rounded LoRA merge. The closest comparison is putting the missing information in an external index. It was faster and matched ordinary rounding exactly. The internal approach answers a more specific question about where the discarded bits can go.
+
+[Plan](PLAN.md) · [Counting argument](PROOF.md) · [Measurements](TABLES.md) · [Verification](REPLAY.md) · [Scope of a local inverse](LOCALITY.md)
+
+## What changed
+
+The initial matrix is the actual BF16 checkpoint projection **after** conversion to binary16. It occupies 14,155,776 bytes. This test used the two output projections at layers 17 and 23 for nine published LoRAs and four adapters fitted in this study. All factors were retained at their input precision. Numerical tests use known sites and no held-out answers. Ordinary subtraction failed to return 2,674,449 of 184,025,088 initial words. Snapping to the nearest possible start still missed 87,701.
+
+For a fixed ordinary output row the number of possible input rows is the product of the preimage counts of its entries. We encoded the choice among them using quarter turns on pairs of already rounded words. Each turn is just a swap. The benefit under test is in choosing which pairs carry the information. No trigonometric advantage can be inferred. A separate count of assignments bounds the number of words that any whole-class inverse must disturb under the stated bit and histogram constraints.
+
+* All six methods completed 26/26 reversals each. The unrestricted pairing arm restored the starting FP16 bytes from the working matrix and factors, with no recovery stream or starting weights. All higher bits and every ordinary row histogram survived installation. The largest increase in error norm over ordinary rounding was 0.598%. The result does not restore the pre-conversion BF16 bytes.
+* On **25,298 of 25,326** ambiguous rows, the worst-case number of exchanges equals a lower bound that even permits changes on ambiguous cells. On each remaining row the bounds differ by one. This is a minimax result for the full class, not a minimum for the actual checkpoint member in isolation.
+* The stricter empirical comparison **failed**. On the eight local matrices we changed 59,934 words versus 201,956 with direct binary coding and 63,094 with combinatorially selected fixed pairs. On the eighteen public matrices the counts were 16,208 versus 30,300 and 16,358. The reduction against direct binary coding fell short of twofold there. Direct binary coding also caused a smaller physical perturbation in both groups. Low bits have different values at different exponents.
+* Packing the index outside the array cost 3,785 bytes in total on the published matrices and 25,498 on the local ones. Median verified undo per public matrix took 717 ms with this index versus 1,066 ms using unrestricted pairings. Source code for decoding spans native.py, choices.py, cells.c and the shared promoted.h (18,527 bytes as text, including other methods). The runtime additionally needs a compiled library, Python and NumPy. [Tables](TABLES.md) separate factors, storage, timing and workspace. This implementation provides no fast-switch or answer-quality result.
+
+The proof and implementation were pinned before measuring the matrices. The [locality bound](LOCALITY.md) is retrospective. All material belongs to the [Self-Transform manuscript](../../manuscript/README.md). The other experiments' selection rules and sealed cases are unchanged.
