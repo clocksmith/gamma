@@ -1,0 +1,30 @@
+fail-import
+prompts.json: OK
+run.py: OK
+build.py: OK
+map.py: OK
+/usr/bin/python3 2.11.0+cu130 5.6.2 False 0 DEVICE=cpu
+Traceback (most recent call last):
+  File "<stdin>", line 4, in <module>
+  File "./run_functions.py", line 10, in <module>
+    import learn_seq as session
+  File "./learn_seq.py", line 8, in <module>
+    import group_fit as fit
+  File "./group_fit.py", line 9, in <module>
+    from gqa import paired
+ImportError: dynamic module does not define module export function (PyInit_gqa)
+fail-envelope
+
+OK
+Mon Dec 14 05:20:10 PM UTC 2026
+Traceback (most recent call last):
+  File "./run_functions.py", line 90, in <module>
+    if __name__=='__main__':run()
+                            ~~~^^
+  File "./run_functions.py", line 44, in run
+    need(original['sha']==ref['original'],'ordinary replay')
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./read_cases.py", line 12, in need
+    if not x:raise ValueError(why)
+             ^^^^^^^^^^^^^^^^^^^^^
+ValueError: ordinary replay
