@@ -306,3 +306,8 @@ The external sizes sum the bit streams padded once per matrix.
 Install and undo require preflight, writing, and verification. The
 worst-case word count concerns all starts with the same rounded result.
 The empirical count concerns the particular measured starts.
+
+The same script recomputes [physical perturbations](../inkling_warp_v11/native_energy/TABLES.md)
+from exact integer sums on 16 query matrices, 18 public output matrices
+and eight local output matrices. The percentages are reductions of
+pooled squared error relative to ordinary merging within each group.

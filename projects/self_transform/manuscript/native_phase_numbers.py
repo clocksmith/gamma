@@ -42,6 +42,25 @@ def native_phase_values():
                            for q in sites.values() if q['cohort']=='public'))
     misses=sum(q['stats']['failed_subtraction'] for q in sites.values())
     assert max(relative)<1.01
-    return dict(npRows='\n'.join(rows),npTotal=f'{total:,}',npSharp=f'{sharper:,}',
+    r=Path('../inkling_warp_v11/native_energy')
+    g=json.loads((r/'verdict.json').read_text())
+    assert g['tests']==dict(flexibility=False,objective=True,returned=True,sharp=False)
+    gain=[]
+    for name,count in [('query',16),('public',18),('trained',8)]:
+        q=g['groups'][name]
+        assert q['sites']==count
+        items=[json.loads((r/'measured'/(t+'.json')).read_text()) for t in g['sites']]
+        items=[v for v in items if v['cohort']==name]
+        assert len(items)==count
+        def energy(k):
+            assert all(v['arms'][k]['undo']['sha']==v['initial'] for v in items)
+            c=sum(v['arms'][k]['cost'] for v in items)
+            assert c==q['methods'][k]['square']
+            return c
+        e=energy('exchange')
+        assert e*2<=energy('phase') and e*10<=energy('straight')*9
+        gain.append(100*(1-e/energy('disjoint')))
+    assert max(gain)<10
+    return dict(neMin=f'{min(gain):.1f}',neMax=f'{max(gain):.1f}',npRows='\n'.join(rows),npTotal=f'{total:,}',npSharp=f'{sharper:,}',
               npMax=f'{100*(max(relative)-1):.3f}',npMiss=f'{misses:,}',
               npSwap=f"{timing('phase'):,}",npExt=f"{timing('external'):,}")

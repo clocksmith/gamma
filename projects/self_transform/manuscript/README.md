@@ -79,7 +79,7 @@ Page 39 gives the [optimal finite angle per weight pair](../inkling_warp_v11/pha
 
 Page 40 [turns whole rows in a different plane](../inkling_warp_v11/phase_plane/README.md). This beat the earlier fixed-pair limit on all nine releases and reduced row-length changes. Adding the same direction reproduced the desired weights more closely.
 
-Page 41 [counts the possible starts of each rounded merge](../inkling_warp_v11/native_phase/README.md). The weights can carry an inverse under a fixed histogram. A small separate index was faster.
+Page 41 [counts the possible starts of each rounded merge](../inkling_warp_v11/native_phase/README.md). The weights can carry an inverse under a fixed histogram. A small separate index was faster. [Scoring the actual perturbation](../inkling_warp_v11/native_energy/README.md) explained most of the next improvement.
 
 Page 42 [moves the edit to the attention query](../inkling_warp_v11/query17/README.md) and [divides the same parameter budget across both recurrent sites](../inkling_warp_v11/split17/README.md). The split fit changed which locations received attention but left the number of correctly ordered pairs unchanged. A separate local test rejects new saturation as the explanation for the initial disruption.
 

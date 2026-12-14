@@ -37,6 +37,7 @@ shasum -a 256 -c SNAPSHOT.sha256
 (cd ../inkling_warp_v11/phase_path && bash verify.sh)
 (cd ../inkling_warp_v11/phase_plane && bash verify.sh)
 (cd ../inkling_warp_v11/native_phase && bash verify.sh)
+(cd ../inkling_warp_v11/native_energy && bash verify.sh)
 bash render.sh
 shasum -a 256 -c SNAPSHOT.sha256
 pdftotext -layout working.pdf - | cmp - build/main.txt
