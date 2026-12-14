@@ -1,0 +1,5 @@
+# Do the existing weights admit the fixed grid?
+
+Before applying any real transformation, inspect the eligible pairs on the exact three BF16 projection tensors converted losslessly to single precision as in the model. For each of the three candidate geometries count eligible pairs and the fractions of coordinates and squared energy excluded. Detect whether tiny or extreme values dominate exclusions. Report positive and negative zeros separately. Report pair exclusions separately for every head. Numeric coverage can bound the rows eligible for the operation. It does not identify the important channels for a task.
+
+Use the provisioned shard bytes, verified against the pinned manifest with BLAKE3. Work in bounded slices from the four relevant shards or load them locally. Never store a backup to be used by a live inverse. Require manual review of usefulness before a rank claim if any pairing excludes over 10% of initial energy. Use no data, labels or adapters. This check cannot change the training or evaluation plan.
