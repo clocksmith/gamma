@@ -302,7 +302,8 @@ assert not values.keys() & fold.keys()
 values.update(fold)
 from readout_numbers import readout_values
 from decision_rank_numbers import values as rank_values
-for module in (readout_values, rank_values):
+from public_numbers import public_values
+for module in (readout_values, rank_values, public_values):
     results = module()
     assert not values.keys() & results.keys()
     values.update(results)
@@ -403,6 +404,7 @@ full = (
     + fill(Path("decision_rank.tex").read_text())
     + fill(Path("slots.tex").read_text())
     + fill(Path("native.tex").read_text())
+    + fill(Path("public.tex").read_text())
     + related
     + fill(Path("conclusion.tex").read_text())
     + "\n"

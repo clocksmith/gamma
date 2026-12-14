@@ -226,3 +226,16 @@ score triple. Recomputing those scores requires the same checkpoint.
 The [storage experiment](../inkling_warp_v11/lanes/RECEIPT.sha256)
 compares readout coefficients only. Its costs do not measure a change
 to a pair of recurrent selectors.
+
+## Public adapters and two realizations of a rotation
+
+The builder uses [public_numbers.py](public_numbers.py) to compare the
+[start and end digests, projection identities and case outputs](../inkling_warp_v11/peft_live/receipts/),
+rescore [three-token responses](../inkling_warp_v11/complex_turn/observed/)
+from the structured event annotations, and reconstruct every column mean
+from measured sums of squares. The [gradient fit](../inkling_warp_v11/complex_lora/verdict.json)
+and [finite code fit](../inkling_warp_v11/complex_budget/verdict.json)
+use identical projection targets on 17 and 23. Only the second fit
+addresses layer 11. This is transfer within known public adapters.
+The cost results cover distinct protocols. Short switching times for
+individual sites do not extend to entire public adapters.

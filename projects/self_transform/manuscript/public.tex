@@ -1,0 +1,127 @@
+\subsection{What does an exact inverse tell us about the forward pass?}
+
+A faulty specialization can still have a perfect inverse. To measure
+the two separately, we took eleven public Inkling 2 Mini adapters and
+required complete coverage of every target on the same checkpoint.
+Two changed experts and were excluded before loading. We evaluated
+the remaining @pubCount@ sequentially on one CPU model, including the three
+uses of each repeated layer. Their @pubSites@ pairs of low-rank factors
+addressed @pubUnion@ distinct attention projections.
+
+\paragraph{Two realizations of the same update.}
+For each site we rounded a published change onto the row grid and
+added it to the live integer matrix. Separately, we reduced both
+factors to signed bytes, using one fixed-point multiplier per rank
+component, then rounded the accumulated product once. Each operation
+checked every target before writing. Subtraction regenerated the
+same integers from the factors. All @pubInverse@ inverses restored the
+codes and scales without a backup. Repeating the full base forward
+also reproduced the logit digest. This guarantee starts after conversion
+to the row grid. It differs from the preceding half-precision result.
+
+\paragraph{An insensitive comparison.}
+Both realizations matched the unmerged adapter's first token in all
+@pubChecks@ comparisons. The largest absolute change in a logit reached
+@pubMax@ under direct merging. Crucially, the base model itself matched
+every first token. All answered @pubCorrect@ of the same sixteen binary
+questions correctly. These repeated questions test retention.
+They supply no evidence that a specialized skill survived compression.
+
+\paragraph{A case where the outputs do change.}
+For the \href{https://huggingface.co/Chris0105/Inkling-2-Mini-AntiLoop-LoRA/tree/a530cd43104fd80b6759d48cd582a4430c3810ee}{AntiLoop adapter}
+we asked which bay should receive a parcel, when to retry and when
+to ask for clarification. We replaced the output updates of layers
+17 and 23, retaining the remaining 118. We measured two-word content,
+exact termination at token three, and required clarifications.
+The last column counts three-token matches to the full adapter.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Arm & Content /16 & Exact /16 & Asked /4 & Matched /16\\
+\midrule
+@pubRows@
+\bottomrule
+\end{tabular}
+\end{center}
+
+The adapter lost two stops to a newline. It corrected one bay but
+recommended another retry on a case requiring clarification. Removing
+the learned rotation preserved even those errors. Computing the same
+change at each read reproduced the in-place logit hashes. The adapter
+failed the prerequisite of improving on the base, so this
+\href{https://github.com/clocksmith/gamma/tree/f7462a28a926df12f423a94e98e6716a5bd340a3/projects/self_transform/inkling_warp_v11/complex_turn}{development task}
+cannot demonstrate an advantage from editing the weights.
+
+Across the \href{https://github.com/clocksmith/gamma/tree/187dbd6c2bb84866c1e85a7065fff1ad115d4fa8/projects/self_transform/inkling_warp_v11/peft_live}{nine complete adapters},
+byte programs cost @pubSmall@--@pubBig@ MB each. Codes occupied @pubCodes@ GB and
+shared scales @pubScales@ MB. Median verified installation and reversal were
+@pubInstall@ and @pubUndo@ seconds on six CPU threads, one observation per
+adapter. Earlier single-matrix timings cannot be extrapolated to this case.
+\clearpage
+
+\subsection{Does the rotation belong in the code or in the weights?}
+
+We can ask a more sensitive question with a known target $T$, the
+published change to one projection. How closely can a fixed number of
+bytes reproduce $T$? This measures error on the change itself, even
+when the model gives the same answer. It does not measure task success.
+
+\paragraph{Fitting the functions.}
+For each adapter we first fitted a translation, paired rotations and
+nonlinear shears on the output matrices of layers 17 and 23. Each
+program occupied 21,760 bytes. We differentiated through a smooth
+surrogate for rounding for 96 steps. A three-shear rotation selected at
+17 had mean relative Frobenius error @pubFirst@\% at 23. Even
+the \href{https://github.com/clocksmith/gamma/tree/eb732426f7396724150d583239f56b031ef55b77/projects/self_transform/inkling_warp_v11/complex_lora}{initial four-bit factors}
+beat the fitted translation in all 18 comparisons.
+
+We next optimized the discrete codes directly. We allocated bits among
+singular components and alternated the two factors, retaining each
+change only when it reduced the joint squared error. Mixed precision
+after singular decomposition has precedent in
+\href{https://arxiv.org/abs/2510.26690}{LoRAQuant}.
+The paired codes represent adjacent real coefficients by points on
+concentric circles or by a radial map with a phase twist. Compare
+\href{https://proceedings.mlr.press/v300/han26c.html}{PolarQuant}
+for polar representations. All packets had the same size. The widest
+alphabet added 5,440 shared bytes over the ordinary vector codes.
+
+\begin{center}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Mean error in the change & Layer 17 & Layer 23 & Layer 11\\
+\midrule
+@pubMatrixRows@
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Where rounding enters.}
+Let $D$ be the decoded real change after undoing the fitted head
+angles. The field implementation adds its coordinatewise nearest grid
+point $P$. The live implementation rotates the integer weight pairs
+by reversible lifts, adds the rounded change in the rotated basis and
+undoes the lifts. Write $L$ for its realized change in the original
+coordinates. On accepted inputs,
+\[
+ \|L-T\|_F^2-\|P-T\|_F^2 =
+ \underbrace{\|L-D\|_F^2-\|P-D\|_F^2}_{\geq 0}
+ +2\langle D-T,L-P\rangle_F .
+\]
+Thus live lifting can help here only if its rounding difference
+offsets enough of the fitting error. This argument is specific to
+weight error. With correlated inputs the nearest grid point need
+not minimize the change in the model's response.
+
+Live lifting increased error on all @pubWorse@ matrices, although all
+@pubReversals@ programs reversed exactly. Layer 11 was reserved for
+\href{https://github.com/clocksmith/gamma/tree/65ab88e977b10bec498b77523ae71186d8ebcacd/projects/self_transform/inkling_warp_v11/complex_budget}{transfer across sites}
+on the same nine adapters. The selected phase codes reduced error
+on all nine. Only @pubPass@ of seven publisher groups reached the
+required one percent relative gain against the best control per
+matrix. The improvement was in coding the field. Executing the
+rotation on the resident weights cost accuracy on this measure.
+\clearpage

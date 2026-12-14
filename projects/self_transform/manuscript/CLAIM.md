@@ -74,3 +74,11 @@ content, representation and restoration checks.
   concerns one explicit construction. The [simultaneous readouts](../inkling_warp_v11/lanes/)
   use tagged words with separate decoding. They share a task and are
   selected externally.
+
+* [Real public factor pairs](../inkling_warp_v11/peft_live/README.md)
+  test complete execution and return to the integer representation.
+  Sixteen repeated questions do not establish domain competence.
+  [Replacing two updates](../inkling_warp_v11/complex_turn/README.md)
+  also reproduced erroneous continuations. [Rotation](../inkling_warp_v11/complex_budget/README.md)
+  can improve coding without benefiting from the rotation of live weights.
+  The effect missed the required margin.
