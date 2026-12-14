@@ -250,3 +250,15 @@ unsplit fits. The [local interventions](../inkling_warp_v11/split17/records/loca
 measure distribution changes for the initial query step on fitting
 items. Full forward decisions on development reports are a separate
 measurement.
+
+## Fit to input responses
+
+[response_numbers.py](response_numbers.py) reconstructs the choice on
+the earlier layers from the [fitting data](../inkling_warp_v11/phase_response/measured/fit/).
+It verifies the packet, integer application and inverse digests
+against the [transfer records](../inkling_warp_v11/phase_response/measured/transfer/)
+and recomputes the pooled weight and response errors. The equal-size
+comparison allows seven controls per release, then weights each publisher
+equally after averaging the log ratios of its releases. The direct
+full-precision merge has a different storage budget and is displayed
+separately.

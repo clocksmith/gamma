@@ -86,3 +86,8 @@ content, representation and restoration checks.
   did not teach which person qualified. None of the query heads
   newly reached the cap at initialization. The split fit missed
   its training criterion, so the result concerns that recipe.
+* [Calibrating a change](../inkling_warp_v11/phase_response/README.md)
+  preserved internal responses better than an earlier weight-only
+  procedure. Three paired functions received the same search as three
+  ordinary transformations. The selected turn missed the comparison.
+  The experiment holds inputs fixed at each projection.

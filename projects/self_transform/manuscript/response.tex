@@ -1,0 +1,53 @@
+\subsection{Which part of the edit changes the internal response?}
+
+The matrix closest in weight norm need not be closest on the inputs
+Inkling actually sees. We recorded the gated input at each visit to
+seven attention output projections during unmerged execution of each
+public adapter. Write $T$ for its intended change, $D$ for the decoded
+change and $X$ for a matrix of observed inputs, one per row. We fitted
+programs on sixteen neutral questions with objective
+\[
+ \|D-T\|_F^2+\frac{\|T\|_F^2}{\|TX^\top\|_F^2}
+                  \|(D-T)X^\top\|_F^2 .
+\]
+At $D=0$ the two terms have equal weight. Fitting alternated discrete
+updates of the two factors. Evaluation used the actual deployed
+integers. We held each projection's inputs fixed, so errors here
+do not propagate through the remaining model.
+
+\paragraph{A second use for the same bytes.}
+Each of six maps used one byte per head and component to select among
+16 shapes and 16 gains. A control spent those bytes on the coefficients
+instead. Each program took 21,760 bytes per site. We also measured
+a larger direct merge of the original factors. All adaptive fits could
+use the same scalar, vector and polar alphabets.
+
+\begin{center}
+\small
+\begin{tabular}{lrrr}
+\toprule
+ & \multicolumn{2}{c}{Response error (\%)} & Weight\\
+Method & Fitting & Parcel & error (\%)\\
+\midrule
+@respRows@
+\bottomrule
+\end{tabular}
+\end{center}
+
+The \href{https://github.com/clocksmith/gamma/tree/65d17c0a70d5d51038379412a4076ccd7cddd1f6/projects/self_transform/inkling_warp_v11/phase_response}{comparison}
+changed to sixteen parcel prompts. The table gives geometric means
+over nine releases after pooling squared errors and reference energies
+at layers 5, 12, 15 and 21. Both recurrent sites contributed three
+visits each. All @respAll@ inverse checks restored the integer grids.
+
+Of the three paired maps, calibration at layers 11, 17 and 23
+selected a turn that varies with squared radius. It used nonidentity
+shapes in @respShape@ of @respBlocks@ blocks and beat
+four-bit rank eight on @respAll4@ releases. The control spending the same
+bytes on coefficient precision beat that turn on @respNoMap@. Against
+each release's best eligible control, the turn won in @respGroups@ of
+seven publisher groups and had @respExcess@\% higher error on geometric
+average. The experiment supports fitting to relevant inputs. It leaves
+no demonstrated advantage for the nonlinear turn or for end-to-end
+answers.
+\clearpage
