@@ -91,7 +91,7 @@ def present(verdict,ledger):
     print('The conversion run evaluated each source adapter immediately before its own conversion in the same process. Read includes verification of the factor file. The conversion is charged in addition to fitting, writing the file and installing it. Raw execution times are a single ordered observation per group.\n')
     table(['Group','Source adapter','Read ms','Conversion ms','Source s','Merged s'],
           [(g,d['arm'],diagnostic(d['read_s']*1000),diagnostic(d['encode_s']*1000),diagnostic(d['dev_s']),diagnostic(e['dev_s'])) for g in GROUPS for name in INT8 for e in [observations[g,512]['tests'][name]] for d in [e['conversion']]])
-    print('Each replay checks exact validation and retention logits and both starting lattice hashes. A separate 12-transition stack checks six distinct states including out-of-order removal, finishing with the original hashes and margins. This measures restoration only. The two sites use 28,311,552 bytes of codes, 18,432 bytes of scales and 56,623,104 bytes of float computation views. The procedure writes no additional clean backup of the two weight matrices.\n')
+    print('Each replay checks exact validation and retention logits and both starting lattice hashes. A separate 12-transition stack checks six distinct states including out-of-order removal, finishing with the original hashes and margins. This measures restoration only. The two sites use 28,311,552 bytes of codes, 18,432 bytes of scales and 56,623,104 bytes of float computation views. The procedure writes no additional clean backup of the two weight matrices.')
 
 if __name__=='__main__':
     present(load('verdict.json'),load('ledger.json'))

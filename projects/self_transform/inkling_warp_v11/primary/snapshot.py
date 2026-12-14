@@ -31,6 +31,8 @@ def scores(task,base):
                 (p/path.name).symlink_to(path)
             (p/'primary').mkdir()
             with cd(p):ledger=collect(duel,p)
+            # The stack records a tuple of digest lists. JSON serializes this pair as a list.
+            ledger['stack']['start']=list(ledger['stack']['start'])
             same(ledger,read(first/'ledger.json'))
             for f in ('predictions.jsonl','retention.jsonl'):
                 assert (p/'primary'/f).read_bytes()==(first/f).read_bytes()
