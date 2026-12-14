@@ -321,3 +321,17 @@ The [bound](../inkling_warp_v11/native_gauge/PROOF.md) assumes that a
 fixed invertible linear change and its inverse transpose can be used
 on every possible finite vector. Dyadic rescaling of specific factors
 does not meet that premise.
+
+## Joint recovery and limits of calibration
+
+[joint_numbers.py](joint_numbers.py) sums losses, times and storage
+over [120 separate installations per code](../inkling_warp_v11/native_joint/measured).
+It checks exported factors against their release digests alongside the
+pre-merge word, ordinary merge and BF16 cast hashes. Error ratios use
+pooled sums of squared error divided before taking the square root.
+
+The same script joins the [two recurrent fits](../inkling_warp_v11/duel/TABLES.md)
+with the [separately verified upper bounds](../inkling_warp_v11/frontier/verified.json).
+The declared offset uses only fitting scores and the known class balance.
+The bound has access to all validation labels and both score vectors.
+It is a finite statement about those margins, with no claim of transfer.

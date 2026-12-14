@@ -1,0 +1,56 @@
+\subsection{When would better calibration rescue the adapter?}
+
+We returned to the two earlier panels where some individual
+tasks resisted both demonstrations and calibration. Neither
+panel qualified as a whole. We used all five eligible groups
+for a \href{https://github.com/clocksmith/gamma/tree/4cfd840b60fd85ae47c08248eff6b1a4ea2703f0/projects/self_transform/inkling_warp_v11/duel}{development comparison}
+and kept both test sets closed. The target was an ordering
+that would support two different answers to a pair of related
+questions.
+
+Each rank-four adapter edited both attention outputs at layers 17
+and 23. The three visits to layer 17 shared weights and contributed
+to a single gradient. Both recipes received 25 full-data Adam
+updates on 48 records. One started at zero output with a fixed
+learning rate. The other used a rank-four singular value
+approximation to the initial gradient, a one percent step in
+relative norm, a decaying learning rate and weight decay.
+The schedules confound any effect of initialization alone.
+None of the ten endpoints fit even the training set to our
+criterion of loss below 0.35 and 22 of 24 ordered pairs.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Complete pairs of 16 & Base & Plain & SVD & Adjusted & Limit & Other\\
+\midrule
+@dvRows@
+\bottomrule
+\end{tabular}
+\end{center}
+
+Adjusted adds an offset to the gradient-start score, estimated
+using the fitting scores and the known class balance. On
+single-subject amendments the adapter raised correct orderings
+from @dvQ@ to @dvOrder@. Adjusting its cutoff gave eight complete
+pairs against @dvIcl@ for eight examples. An oracle cutoff could
+reach @dvCeil@. The last column uses separate questions about
+each fact followed by the prescribed rule on one-person cases,
+and a text classifier with the two roles marked on two-person cases.
+
+\paragraph{A limit with access to every answer.}
+Give a hypothetical classifier both LoRA scores and allow
+any coordinatewise nondecreasing decision. Write $p_i,n_i$
+for the two score vectors of the positive and negative examples
+of pair $i$. Draw an edge $i\to j$ whenever $p_i\le n_j$ in
+both coordinates, including loops. A set of complete pairs can
+contain no such edge. Conversely, predict positive exactly
+above the selected positive vectors, including equality.
+Every selected pair is then complete. An
+\href{https://github.com/clocksmith/gamma/tree/cdb1ee191b9927e040c8c177ad038837a2a8d4e7/projects/self_transform/inkling_warp_v11/frontier}{exhaustive check}
+of the $2^{16}$ subsets gives the Limit column.
+Two other ways to read the evidence exceed this bound on one
+group each. Here even ideal monotone calibration of these
+two score vectors cannot duplicate the better decisions.
+\clearpage

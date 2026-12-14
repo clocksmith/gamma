@@ -112,3 +112,11 @@ content, representation and restoration checks.
   can restore all 120 ordinarily merged projections while the complete
   adapter remains resident. Unsigned permutations suffice. Exact recovery
   covers the compiled factors and the starting binary16 model arrays.
+* [Joint recovery](../inkling_warp_v11/native_joint/README.md) includes
+  every original adapter byte while allowing one low bit of eligible
+  binary16 weights to change. Four methods passed. The stronger binary
+  code caused the smallest disturbance in all five families.
+* [Adapter training](../inkling_warp_v11/duel/README.md) failed the
+  prespecified fit test in all ten settings. [Exact bounds](../inkling_warp_v11/frontier/README.md)
+  exclude monotone recombination of these scores as a way to match
+  two stronger controls on particular groups.

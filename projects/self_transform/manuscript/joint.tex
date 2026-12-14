@@ -1,0 +1,60 @@
+\subsection{Can the installed model return the adapter as well?}
+
+Keeping the adapter cost more than keeping the corrections.
+We therefore changed the question. Can an application discard
+the adapter, run an ordinary half-precision projection, then
+recover both the starting array and the published adapter in
+its original order? We allowed a change to the lowest bit of
+an active binary16 weight only if the cast to BF16 stayed
+identical to that of the ordinary merge. This preserves a
+coarser numerical representation. Inference using the binary16
+words can still give different answers.
+
+\paragraph{Price of a writable bit.}
+A decoder can identify eligible words from their upper bits.
+In each strip the encoder counts the possible starting values
+consistent with each retained group of words and the known
+LoRA increment. A mixed-radix index records which starts
+actually occurred. This index, the adapter and the framing all
+go in eligible positions. Decoding the factors first gives the
+increments needed to read the index. A separate process receives
+only the active array and the common format.
+
+Direct placement chooses the smallest physical steps.
+To reduce disturbance we also used
+\href{https://researchconnect.suny.edu/en/publications/minimizing-additive-distortion-in-steganography-using-syndrome-tr/}{syndrome trellises}.
+One version pairs equally spaced coordinates. Their two low
+bits locate a corner of a square. Quarter turns around its
+center move among the four corners. Dynamic programming chooses
+a sequence of corners yielding the required message at minimum
+squared cost for that trellis. Each code received 96 candidate
+coefficient sets on generated patterns before measurement.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Code and states & Cost / direct & Worst ratio & Install (s) & Export (s)\\
+\midrule
+@jnTable@
+\bottomrule
+\end{tabular}
+\end{center}
+
+The \href{https://github.com/clocksmith/gamma/tree/0820fd9102dcf57ee19552a1845517e01782eacb/projects/self_transform/inkling_warp_v11/native_joint}{test}
+covers all 120 AntiLoop projections, one at a time. Cost is
+squared distance from ordinary rounding, reported as a range
+over five projection families. Worst ratio is the largest
+family error norm relative to ordinary rounding error, both
+measured against the unrounded sum. Export includes verified
+restoration. Times sum single-thread CPU runs.
+
+All four codes returned all @jnWords@ starting words and
+@jnBody@ factor bytes exactly. Inside the array they occupied
+@jnZip@ compressed factor bytes, @jnIndex@ index bytes and
+@jnFrame@ framing bytes. Quarter turns reduced cost compared
+with direct placement and both 16-state codes improved on
+direct placement. The larger binary trellis gave the lowest
+disturbance in every family. Keeping the factors separately
+avoids this perturbation entirely.
+\clearpage

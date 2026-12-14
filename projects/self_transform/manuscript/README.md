@@ -1,6 +1,6 @@
 # Self-Transform working revision
 
-[Read the 46-page draft](working.pdf) · [Claim and scope](CLAIM.md) · [Number trace](claims.md) · [Original release](../../../docs/papers/self-transform-matched-state/README.md)
+[Read the 48-page draft](working.pdf) · [Claim and scope](CLAIM.md) · [Number trace](claims.md) · [Original release](../../../docs/papers/self-transform-matched-state/README.md)
 
 **Draft, for independent review.** One argument connects the optimizer
 forks and weight programs. Give the control access to progress already
@@ -83,7 +83,11 @@ Page 41 [counts the possible starts of each rounded merge](../inkling_warp_v11/n
 
 Page 42 [stores the rounding correction in the rank factors](../inkling_warp_v11/native_gauge/README.md). Keeping the adapter resident was the major cost. Reordering alone carried the entire correction.
 
-Page 43 [moves the edit to the attention query](../inkling_warp_v11/query17/README.md) and [divides the same parameter budget across both recurrent sites](../inkling_warp_v11/split17/README.md). The split fit changed which locations received attention but left the number of correctly ordered pairs unchanged. A separate local test rejects new saturation as the explanation for the initial disruption.
+Page 43 [recovers a whole published adapter as well as the starting words](../inkling_warp_v11/native_joint/README.md) from the active projection arrays. All four encoders did this. A stronger binary code disturbed the weights less than quarter turns.
+
+Page 44 [trains two adapters on five eligible groups](../inkling_warp_v11/duel/README.md) and [calculates exactly what their scores can recover by monotone calibration](../inkling_warp_v11/frontier/README.md). Even an oracle combining both scores cannot match the best other decision count on two groups.
+
+Page 45 [moves the edit to the attention query](../inkling_warp_v11/query17/README.md) and [divides the same parameter budget across both recurrent sites](../inkling_warp_v11/split17/README.md). The split fit changed which locations received attention but left the number of correctly ordered pairs unchanged. A separate local test rejects new saturation as the explanation for the initial disruption.
 
 [Research assignment for the next experiment](RESEARCH_PROMPT.md)
 
@@ -98,7 +102,7 @@ and rendered text. For the original comparator replay, see
 GPU timing requires the pinned hardware runtime.
 
 The source of this revision is source.py with abstract.tex, inkling.tex,
-convention.tex, decision.tex, decision_results.tex, fork_numbers.py, coupled.tex, projection_results.tex, projection_numbers.py, lattice.tex, lattice_results.tex, lattice_numbers.py, audit_numbers.py, audit.tex, factors.tex, recurrent_numbers.py, recurrent.tex, narrative.tex, narrative_numbers.py, signature.tex, signature_numbers.py, optimization.tex, optimization_numbers.py, extent.tex, extent_numbers.py, fold.tex, fold_numbers.py, readout.tex, readout_results.tex, readout_numbers.py, decision_rank.tex, decision_rank_numbers.py, slots.tex, native.tex, native_numbers.py, public.tex, public_numbers.py, response.tex, response_numbers.py, constraint.tex, constraint_numbers.py, finite.tex, finite_numbers.py, plane.tex, plane_numbers.py, native_phase.tex, native_phase_numbers.py, gauge.tex, gauge_numbers.py, binding.tex, binding_numbers.py and conclusion.tex. It derives the unchanged optimizer sections and figures
+convention.tex, decision.tex, decision_results.tex, fork_numbers.py, coupled.tex, projection_results.tex, projection_numbers.py, lattice.tex, lattice_results.tex, lattice_numbers.py, audit_numbers.py, audit.tex, factors.tex, recurrent_numbers.py, recurrent.tex, narrative.tex, narrative_numbers.py, signature.tex, signature_numbers.py, optimization.tex, optimization_numbers.py, extent.tex, extent_numbers.py, fold.tex, fold_numbers.py, readout.tex, readout_results.tex, readout_numbers.py, decision_rank.tex, decision_rank_numbers.py, slots.tex, native.tex, native_numbers.py, public.tex, public_numbers.py, response.tex, response_numbers.py, constraint.tex, constraint_numbers.py, finite.tex, finite_numbers.py, plane.tex, plane_numbers.py, native_phase.tex, native_phase_numbers.py, gauge.tex, gauge_numbers.py, joint.tex, joint_numbers.py, adapter_limits.tex, binding.tex, binding_numbers.py and conclusion.tex. It derives the unchanged optimizer sections and figures
 from the frozen archive. The rendered source and PDF go into build/.
 No release files are replaced. Do not upload this working copy. The source
 archive and preview in the release slot remain the v1 snapshot.
