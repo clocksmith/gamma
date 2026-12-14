@@ -1,0 +1,57 @@
+[run-contract] run_name=iw11-phase-fit pairs_input_spec=LOCK.sha256 resume_from=none resume_stage=none decode=greedy eval_dataset_paths=../phase_many/observed device=cpu schedule=mixed_from_start runtime_mode=cpu sweep_mode=after_train
+..0 2 original gap 0 reduction 0 s 0.063
+0 2 linear gap 0 reduction 96 s 0.062
+.
+----------------------------------------------------------------------
+Ran 3 tests in 0.128s
+
+OK
+1 2 restricted gap 331 reduction 3227359 s 0.136
+2 2 restricted gap 1395 reduction 1299041 s 0.127
+3 2 linear gap 0 reduction 1300680 s 0.061
+4 2 linear gap 0 reduction 1621426 s 0.061
+5 2 linear gap 0 reduction 1436626 s 0.061
+6 2 restricted gap 859 reduction 647439 s 0.128
+7 2 linear gap 0 reduction 647881 s 0.061
+8 2 restricted gap 3 reduction 1124012 s 0.127
+9 2 restricted gap 1545 reduction 1125529 s 0.133
+10 2 restricted gap 1271 reduction 1102345 s 0.127
+11 2 restricted gap 1213 reduction 1103204 s 0.13
+12 2 linear gap 0 reduction 494769 s 0.061
+13 2 linear gap 0 reduction 502255 s 0.061
+14 2 linear gap 0 reduction 483181 s 0.061
+15 2 linear gap 0 reduction 483628 s 0.06
+1 3 symmetry gap 0 reduction 102 s 8.072
+2 3 symmetry gap 0 reduction 138 s 8.003
+3 3 symmetry gap 0 reduction 106 s 7.995
+4 3 symmetry gap 0 reduction 169 s 7.986
+5 3 symmetry gap 3 reduction 103 s 10.876
+6 3 symmetry gap 4 reduction 24 s 11.066
+7 3 symmetry gap 0 reduction 124 s 7.954
+8 3 symmetry gap 0 reduction 99 s 7.965
+9 3 symmetry gap 0 reduction 131 s 7.994
+10 3 symmetry gap 0 reduction 146 s 8.086
+11 3 symmetry gap 0 reduction 278 s 8.009
+12 3 symmetry gap 3 reduction 95 s 11.227
+13 3 symmetry gap 0 reduction 82 s 8.151
+14 3 symmetry gap 0 reduction 67 s 8.296
+15 3 symmetry gap 0 reduction 59 s 8.175
+Traceback (most recent call last):
+  File "./choose.py", line 161, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "./choose.py", line 149, in main
+    values=cells.solve(np.array(h[s:s+LOOKUP[k]],'i8'),m)
+  File "./choose.py", line 86, in solve
+    result=opt.linprog(price,A_eq=self.a,b_eq=ones,bounds=(0,None),method='highs-ds',
+                      options=dict(presolve=True,time_limit=30.,**OPTIONS))
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/scipy/optimize/_linprog.py", line 660, in linprog
+    sol = _linprog_highs(lp, solver=highs_solvers[meth],
+                         **solver_options)
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/scipy/optimize/_linprog_highs.py", line 355, in _linprog_highs
+    res = _highs_wrapper(c, A.indptr, A.indices, A.data, lhs, rhs,
+                         lb, ub, integrality.astype(np.uint8), options)
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/scipy/optimize/_highspy/_highs_wrapper.py", line 269, in _highs_wrapper
+    marg_bnds[0, ii] = solution.col_dual[ii]
+    ~~~~~~~~~^^^^^^^
+KeyboardInterrupt
