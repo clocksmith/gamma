@@ -239,3 +239,14 @@ use identical projection targets on 17 and 23. Only the second fit
 addresses layer 11. This is transfer within known public adapters.
 The cost results cover distinct protocols. Short switching times for
 individual sites do not extend to entire public adapters.
+
+## Changing attention and distinguishing two people
+
+[binding_numbers.py](binding_numbers.py) uses the [manifest](../inkling_warp_v11/duel/manifest.json)
+to pair decisions, recomputes the [joint and unedited outcomes](../inkling_warp_v11/split17/records/eval.jsonl)
+and partitions squared movement exactly using rational numbers. The
+[query comparison](../inkling_warp_v11/query17/README.md) supplies the
+unsplit fits. The [local interventions](../inkling_warp_v11/split17/records/local.jsonl)
+measure distribution changes for the initial query step on fitting
+items. Full forward decisions on development reports are a separate
+measurement.

@@ -1,6 +1,6 @@
 # Self-Transform working revision
 
-[Read the 39-page draft](working.pdf) · [Claim and scope](CLAIM.md) · [Number trace](claims.md) · [Original release](../../../docs/papers/self-transform-matched-state/README.md)
+[Read the 40-page draft](working.pdf) · [Claim and scope](CLAIM.md) · [Number trace](claims.md) · [Original release](../../../docs/papers/self-transform-matched-state/README.md)
 
 **Draft, for independent review.** One argument connects the optimizer
 forks and weight programs. Give the control access to progress already
@@ -70,6 +70,8 @@ Page 33 [examines three simultaneous readouts](../inkling_warp_v11/lanes/README.
 Page 34 [tests whether a merged adapter needs recovery bits](../inkling_warp_v11/native/README.md). A restricted starting alphabet permits an inverse with no such bits. For the same nine matrices an alternative needs just 19 to 25 bytes of recovery information. Both still need the adapter.
 
 Pages 35–36 compare [nine complete public adapters](../inkling_warp_v11/peft_live/README.md), [two-site substitutions in generation](../inkling_warp_v11/complex_turn/README.md) and [separate realizations of a learned rotation](../inkling_warp_v11/complex_budget/README.md). All 18 full merges unwound exactly. The base tied the unmerged models on the sixteen neutral questions. The phase codes improved matrix approximation slightly on the transfer layer. Rotating the live weights worsened it on every tested matrix.
+
+Page 37 [moves the edit to the attention query](../inkling_warp_v11/query17/README.md) and [divides the same parameter budget across both recurrent sites](../inkling_warp_v11/split17/README.md). The split fit changed which locations received attention but left the number of correctly ordered pairs unchanged. A separate local test rejects new saturation as the explanation for the initial disruption.
 
 [Research assignment for the next experiment](RESEARCH_PROMPT.md)
 

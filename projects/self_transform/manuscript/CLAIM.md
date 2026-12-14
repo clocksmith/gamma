@@ -82,3 +82,7 @@ content, representation and restoration checks.
   also reproduced erroneous continuations. [Rotation](../inkling_warp_v11/complex_budget/README.md)
   can improve coding without benefiting from the rotation of live weights.
   The effect missed the required margin.
+* [Moving attention](../inkling_warp_v11/split17/README.md) alone
+  did not teach which person qualified. None of the query heads
+  newly reached the cap at initialization. The split fit missed
+  its training criterion, so the result concerns that recipe.

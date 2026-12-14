@@ -1,0 +1,56 @@
+\subsection{Can a query change which person the answer is about?}
+
+A report described two people. For each person Inkling had to decide
+whether exactly two of four conditions held. Each pair shared all
+the evidence. Only the name in the final question changed. One person
+qualified and the other did not. The comparison asks whether editing
+the query, which affects attention before the output projection,
+helps separate their answers.
+
+\paragraph{A fixed parameter count.}
+We kept four components at the last attention output. At layer 17
+we put four at the output, four at the query, or two at each,
+using the same parameters on all three visits. Each fit used 43,008
+coefficients, an initial step along the leading gradient modes and
+25 updates on 48 decisions. We divided the squared relative initial
+movement equally between the two recurrent sites in the split.
+These are unmerged fits on development data.
+
+\begin{center}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Layer 17 choice or control & Correct /32 & Ordered /16 & Complete /16\\
+\midrule
+@bindRows@
+\bottomrule
+\end{tabular}
+\end{center}
+
+A pair is ordered if the qualifying subject scores higher.
+Completion also requires opposite decisions at the fixed cutoff.
+The \href{https://github.com/clocksmith/gamma/tree/d57aa838b5f87dc0d452c4bc7b33a8e1b7f51719/projects/self_transform/inkling_warp_v11/split17}{split fit}
+ordered just @bindFit@ of 24 training pairs, below the required 22.
+On development cases it fixed @bindUp@ decisions and broke @bindDown@.
+An inexpensive control marked the queried name and the other name
+before fitting a text classifier.
+
+\paragraph{Movement shared by the two subjects.}
+If $a,b$ are the changes in the two margins of a pair, then
+\[
+ a^2+b^2 = 2\big((a+b)/2\big)^2+2\big((a-b)/2\big)^2.
+\]
+The first term accounted for @bindCommon@\% of the split fit's squared
+movement across the pairs. Only the second can change their ordering.
+The movement common to both names can vary from report to report.
+
+\paragraph{Was the query step too large for the norm cap?}
+We replayed the query-only initializer at each unedited visit, fixing
+inputs, keys, biases, mask and sink. Of 1,152 head observations per
+visit, 480 were already capped. None entered or left the capped region.
+Nevertheless, the location receiving the most attention changed in
+@bindLow@--@bindHigh@\% of observations across visits. Median total
+variation distances including the sink were @bindVariation@ in visit
+order. This rules out newly capped heads as the explanation for that
+initial disruption. It leaves the cause of the poor fit unresolved.
+\clearpage
