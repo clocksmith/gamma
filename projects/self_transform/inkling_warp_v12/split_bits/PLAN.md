@@ -1,0 +1,22 @@
+# Is coarsening the *center* itself safe or useful?
+
+This is an additional numerical study on the same two deployed programs. It follows the [range trial](../range/README.md). The earlier [propagation protocol](../precision/PLAN.md) isolates the error from coarsening only the final displacement. A functioning inverse must actually use the coarser coordinate and preserve its fraction across every step. This protocol tests that stricter alternative. We have seen the weight errors from [the shorter remainders](../range/verdict.json), and have not observed logits from the propagation experiment. Do not change those tests.
+
+## Conventions
+
+Keep original FP32 storage and the same code for a small word across **three 24-bit splits**. Start with the one-bit encoding from the range test (including its swap permutation), constrain all intermediate program boundaries to |k| < 2²⁴ for k in units of 2⁻²⁴. Change only the division between center and remainder. Treat the halves of a complex pair identically. Test (S,F) = (23,1), (16,8) and (9,15). A center m = floor((k+2^(F−1))/2^F) represents m·2⁻ˢ. The remainder k−2^F m, including the negative half tie, never enters the function. Apply all three integer shears on m at their given dimensionless coefficients. Use the original sine table at the center in old units, and round the original wave and shift contributions onto the new grid. Reverse those same rounded operations. On adapter Q round the actual unrounded product once in the new grid. The three programs share exactly the same coefficients and raw model. No fit, wrap or silent saturation.
+
+For an extra comparison include the previously run seven-bit and three-bit carries with the unchanged center at S=23. This separates changing the fine alphabet from changing the share devoted to center increments. Evaluate both fitted programs. Compare to two independent saved controls for each arm, the original skip rule and the unskipped FP32 target. No claim about a speed advantage is possible.
+
+## Mandatory numerical checks
+
+Use every eligible BF16 input of magnitude below one including signed zero and both orientations, signs and actual peak magnitudes as partners, compare against the integer reference and independently reconstruct the inverse from the FP32 words. Include exact half ties, crossings, rejected overflows with unchanged input and ABC to BC and return on the registered moderate stress instructions. Refuse to launch a model on any disagreement. First check the three streamed projections against a separate matrix implementation. Compare every S=23 state to the existing digests, and require exact recovery of all source bytes for each installation. Log how many S=9 coordinates change at all. A near identity may look harmless even when it erases the intended behavior.
+
+## Test of propagation
+
+Use the same seven real projection inputs and full greedy request contexts as the first propagation study. Recheck startup state and reference targets. Compare actual installed FP32 matrix products against the same FP64 projection target. Score all 200,058 logits for the eight known requests, the same first-argument cue and sixteen factual probes. Require terminal token ID agreement and score the full generated function on all applicable arguments in the eight requests using both checkers. Report the original-model and old-grid references too. Record each inverse and the final 822-tensor checksum and factual logits. No new holdout, no novel method or speed verdict. The extra experiment tests the following claims separately.
+
+1. Coarsening costs more than recovering skipped pairs saves at a given split if **both** projection RMS error and next-logit RMS error exceed the original skip rule on **both** programs. Compare S=16 and S=9 independently. Report all ties and changes on old eligible addresses. Differences between coarsening the final displacement and coarsening every lift matter.
+2. For one-bit and three-bit carries on S=23, report whether the earlier strict movement-error improvements over skipping extend to the full model. This requires smaller projection and next-logit RMS errors, with no increase in generated token disagreements, on both programs. Agreement is with the fp32 target for the same program. Report how often lower numerical error leaves the same behavior.
+
+Archive receipts, costs and independent replay. Count all alternative matrices as diagnostic workspace and destroy them before the live edit. No copy may feed the inverse.
