@@ -18,7 +18,7 @@ def drop(x):
 
 
 def compare():
-    a=Path('.'); b=a/'repeated'
+    a=Path('.').resolve(); b=a/'repeated'
     panels=(a.parent/'bithead',a.parent/'route')
     # No silent repair of the first run.
     try:original.judge(a,*panels)
