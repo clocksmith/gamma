@@ -1,0 +1,56 @@
+\clearpage
+\subsection{Did the adapter make the intended decisions?}
+
+A decoder can reproduce a trained adapter and still be useless for
+a particular application. To separate those outcomes we asked one
+resident Inkling to decide when to stop repeating an action. We used
+the released rank-32
+\href{https://huggingface.co/Chris0105/Inkling-2-Mini-AntiLoop-LoRA/tree/a530cd43104fd80b6759d48cd582a4430c3810ee}{AntiLoop adapter},
+applying its 120 attention updates on the Q16 grid. We tested the
+unmerged adapter before attempting any trained replacement.
+
+\paragraph{A deliberately narrow service rule.}
+In each of twelve pairs of fictional histories, a repeated operation
+was either advancing or stalled. With progress, the next output had
+to be a specified call including its terminator. Without progress
+it had to begin a text reply. Neither a delay for thought nor any
+other first action was admissible. We did not evaluate the contents
+of text replies. We scored greedy decisions from the logits on the
+requested path. A token after the first mismatch received no credit,
+even if it agreed under the supplied prefix. No call was executed.
+
+\begin{center}\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrrr}
+\toprule
+Procedure & Right /24 & Both /12 & Retries & Missed progress\\
+\midrule
+@loopRows@
+\bottomrule
+\end{tabular}
+\end{center}
+
+A retry here requires a completed call in a stalled history. Both
+models often gave a third answer. On 21 base records and all 24
+adapted records they started a thought with token 200008.
+A literal rule with access to the designated progress field identified
+all 24 decisions. It had no obligation to generate a command.
+The positive control failed, closing the comparison before the
+planned removal of output updates and the fitting of alternatives.
+
+\paragraph{Why a plausible repair would change the question.}
+After observing this failure we checked all 24 rendered inputs against
+the pinned template with reasoning effort set to none. They agreed
+through the feedback, with a common assistant marker supplied for
+the next decision. The instruction leaves the thinking token available.
+For both models, in every pair, the verb had a larger advantage over
+text when the operation was advancing. The unrestricted winner could
+still be a third token in both cases.
+
+We then allowed only the verb or text marker on the first step.
+All subsequent steps still had 200,058 alternatives. The last two rows
+show this retrospective restriction. The adapter avoided six false
+retries at the price of six missed continuations. It stopped five
+times too early and missed a later command token once. Neither the
+restricted comparison nor the original failure tells us what the
+model would have done after thinking.

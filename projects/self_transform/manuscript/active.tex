@@ -1,0 +1,63 @@
+\clearpage
+\subsection{An active array as the only copy}
+
+The failed positive control leaves a separate systems question.
+Can the numerical representation in Appendix~\ref{app:library}
+run a complete model and recover the adapter as well as its
+starting weights? We kept one Inkling resident on a six-thread
+CPU and followed the same 24 histories and sixteen factual probes
+through all 48 block applications. The model read the 120 targeted
+matrices a total of 240 times per forward pass.
+
+The ordinary merge keeps the original BF16 adapter and 430 bytes
+identifying the starting values lost to rounding. Two alternative
+encoders discard the external copy. Both represent all 34,996,224
+adapter bytes and their own recovery data within the active projections.
+The binary control uses 64 states. The rotations use 16. We selected
+the binary control for its lowest total squared disturbance among
+the earlier qualifying alternatives. The following times in seconds
+include checks before and after each write.
+
+\begin{center}\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrrr}
+\toprule
+Merge & Install & Recover & Retained bytes & Words changed\\
+\midrule
+@liveCompute@
+\bottomrule
+\end{tabular}
+\end{center}
+
+Changes count binary16 words that differ from the ordinary merge.
+Retained bytes count separate numerical recovery data. Each fitted
+decoder also uses 32 shared coefficient bytes, code and shape
+information. A temporary float view of a single matrix can require
+28,311,552 bytes. The recovery process can read only the installed
+values and common schema. It exports the adapter, checks every site
+and restores all starting binary16 bytes. This leaves intact
+the precision loss incurred when converting the checkpoint from
+BF16. Summing process peaks, including shared memory twice, gives
+@livePeak@ GiB. The complete sequence took @liveWall@ minutes.
+
+\begin{center}\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+& \multicolumn{2}{c}{Correct} & \multicolumn{4}{c}{Differences from ordinary merge}\\
+Model & Act /24 & Facts /16 & First & Late & Top & Binary\\
+\midrule
+@liveAnswers@
+\bottomrule
+\end{tabular}
+\end{center}
+
+First counts initial token differences. Late counts differing
+winners after the first failed prefix. The binary16 base got two actions right. The earlier Q16 base got three.
+Top and Binary compare factual winners over the entire vocabulary
+and over the two answer tokens. The largest absolute differences
+in capped factual logits were @livebinary64@ for the binary control
+and @livephase16@ for the turns. Both reconstructions passed every
+byte check. The final starting model reproduced its initial logits
+on all sixteen probes and the first pair of histories. Both codes
+preserved the same immediate decisions, including the failures.

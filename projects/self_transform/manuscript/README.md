@@ -126,6 +126,10 @@ Page 59 [tests all 14 groups](../inkling_warp_v11/phase_groups/README.md) and [a
 
 Pages 60–61 give the [comparison with five trained adapters](../inkling_warp_v11/head_to_head/primary/TABLES.md) and the [audit of every cutoff](../inkling_warp_v11/phase_margin/README.md). The 448-byte rotation improves order on one-person amendments. Its only win over a fitted adapter at the same site comes on two-person amendments, where a single shift can explain every edited choice.
 
+### H. What does an exact recovery preserve?
+
+Pages 62–63 separate the [retry test](../inkling_warp_v11/loop_decision/README.md) from the [full-model recovery check](../inkling_warp_v11/native_live/README.md). The published AntiLoop adapter missed the immediate-action gate. Two numerical encoders reproduced those first decisions and restored the adapter and starting weights. Neither earned credit for a useful behavior.
+
 [Research assignment for the next experiment](RESEARCH_PROMPT.md)
 
 ## Build and verify
