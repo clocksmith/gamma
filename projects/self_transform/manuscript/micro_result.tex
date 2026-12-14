@@ -1,0 +1,53 @@
+\clearpage
+\subsection{When all 492-byte fits missed the opening token}
+
+The 4,092-byte program exceeded our original 512-byte target.
+We asked whether much broader sharing across rows and channels
+could retain its behavior. We kept the eight training requests,
+the other eight development requests and the termination and
+execution tests fixed. Each of 13 independent fits received a
+common initial gradient and 24 updates through the recurrent model.
+No method generated a development answer until all fitting ended.
+
+A 492-byte packet covers three sites. Its header and digest take
+48 bytes and three instruction headers another 12. Each projection
+gets 144 bytes. In the sibling method 24 signed coefficients serve
+blocks of 96 rows. Three bands per group each receive a turn, two
+wave coefficients and two shifts. The wider shift uses the inactive
+bytes to double both the row and band counts. The three adapter
+comparisons code rank-one factors by grouped signs, sparse
+coordinates or a seeded basis. We used the original skip rule
+throughout, so the expanded-domain results do not change this test.
+
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+Fit & Training hits & Loss & Starts with \texttt{def} & Same as base\\
+\midrule
+@gsMicroRows@
+\bottomrule
+\end{tabular}
+\end{center}
+Hits count correct next tokens at 280 positions supplied with
+the correct past tokens. Loss is in nats per token. The last two
+columns count development requests out of eight. Same requires
+identity of the entire generated sequence. The
+\href{https://github.com/clocksmith/gamma/tree/f09ce1a5469f697e2046aeae26423ad51af989b2/projects/self_transform/inkling_warp_v12/micro}{full records}
+also give the individual phase, wave, neighboring-head, adjacent
+and cross-group fits and three fixed-coefficient removals.
+
+\paragraph{Every answer terminated. None parsed.}
+A later check of the opening token located an error before Inkling
+had emitted even the name of the function. It began each answer
+with \texttt{def} or a parenthesis. The grammar requires
+\texttt{fn}. A translator recovered all eight answers in every
+condition, including base. Supplying the first token could still
+leave errors later in the function. We cannot determine that effect
+from this audit.
+
+The sibling fit changed @gsMicroChanged@ weights and undid them
+exactly. Even so, its eight output sequences agreed with those of
+the block adapter and of each component removal. Reversibility
+and a large number of changed words were insufficient. The result
+concerns the tested sharing rules and training procedure. It does
+not establish a lower bound on the size of a successful program.

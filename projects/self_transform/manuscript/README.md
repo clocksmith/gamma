@@ -183,3 +183,5 @@ archive and preview in the release slot remain the v1 snapshot.
 | Written policy to edit | [Compiler and constrained controller](../inkling_warp_v5/DISPATCH.md) |
 | Matched strategy evolution | [Inkling decision fork](../inkling_warp_v6/README.md) with both arms refitting and a frozen comparison policy |
 | Author sign-off and submission | Open |
+
+Pages 79–81 give the [collision](../inkling_warp_v12/stress/README.md), [three-change bound](../inkling_warp_v12/range/BOUND.md) and [alternative representations](../inkling_warp_v12/carry/README.md), followed by the [492-byte experiment](../inkling_warp_v12/micro/README.md). Decreasing the error in the weights and recovering a sequence of decisions are different tests.

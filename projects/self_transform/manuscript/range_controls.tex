@@ -1,0 +1,59 @@
+\clearpage
+\subsection{Which part of the representation lowered error?}
+
+The seven-bit code was accurate on fitted movements and too narrow
+for large turns. We tested whether one word can indicate its own
+precision. On a grid centered at $n/2^{23}$ write the active word as
+$k/2^{23+b}$ with $k=2^b n+r$. Keep on-grid inputs in a class of
+their own. For the other classes use
+\[
+  b=1:\ 2\nmid k,\qquad b=3:\ 4\nmid k,\qquad b=7:\ 16\nmid k .
+\]
+The coarsest grid containing the value identifies its class. Adding
+an integer to the center does not change that class. Reassign
+exceptional inputs to otherwise unused ticks within their class.
+The classes have disjoint images. Upon reversal each word identifies
+the precision at which to recover its center and the original BF16
+spelling, including negative zero. The runtime distinguishes an
+active stack from a complete return.
+
+For three registered programs we checked every ordering of every
+nonempty subset, with no repetition. A failing word moves to a
+shorter precision. The preceding bound guarantees termination. We
+used the three fitted programs, a second menu with one extreme shift
+and a third with three large movements. These are numerical stress
+cases, not three independently learned skills. The
+\href{https://github.com/clocksmith/gamma/tree/16503f51042d9ea412e84cd3ff0824fd556f3c19/projects/self_transform/inkling_warp_v12/carry}{live check}
+matched every expected state over 138 transitions, including 18
+removals of the first program from a triple. It needed all 12,276
+bytes of the library even to install a single program.
+
+\begin{center}\small
+\begin{tabular}{lrrrrr}
+\toprule
+Menu & Shortened & Initial control & Variable & Direct & Bands\\
+\midrule
+@gsTagTest@
+\bottomrule
+\end{tabular}
+\end{center}
+
+Shortened counts words. The four error columns give the norm of
+the deviation divided by the norm of the intended movement, in parts
+per million, pooling all 15 orders before division. Each menu has a
+different denominator. The initial control takes the best feasible
+constant width among the three reversed assignments and a direct
+one-bit variant. Variable precision won this comparison.
+
+\paragraph{A stronger control.}
+We also changed how we displayed the active word. What if every
+width shows the numerical tick while active and decodes exceptions
+only on return? This later comparison gave the direct column.
+Seven bits now beat variable precision on the fitted menu. Letting
+width vary across 288 closed bands also beat the word-by-word rule
+in all three menus. Both axis choices keep each four-coordinate
+group within a band. A two-bit directory costs 72 bytes.
+Choosing the widest feasible class per band matched the minimum
+pooled error in these examples. This
+\href{https://github.com/clocksmith/gamma/tree/0f209e38592a241fc12b068d3957ded5eceee674/projects/self_transform/inkling_warp_v12/bands}{replay}
+gives no general optimality guarantee.

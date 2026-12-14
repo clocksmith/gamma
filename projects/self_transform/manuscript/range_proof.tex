@@ -1,0 +1,57 @@
+\clearpage
+\subsection{A counterexample and a sufficient range for three edits}
+
+The positive inputs $0$ and $2^{-30}$ are distinct BF16 values. Add
+$1/64$ to each and round to the nearest FP32 value, breaking ties to
+even. Both now have bits \texttt{3c800000}. A real inverse cannot
+distinguish them. For normal magnitudes in $[2^{E-1},2^E)$ the
+spacing is $2^{E-24}$. Storing every tick of a grid with step
+$2^{-S-b}$ there requires $E+S+b\leq24$. With $S=23$ the seven-bit
+carry admits magnitudes below $1/64$. A zero remainder needs less
+precision.
+
+There are @gsTiny@ nonzero BF16 values of magnitude below $2^{-23}$,
+plus two signed zeros. Placing them at one center would need at
+least 15 bits of identity. Our two assignments distribute them over
+223 centers instead. We paired each with both signs of each of the
+three measured maxima at both positions. Of 638,976 trials with a
+maximizing single instruction, the guard refused @gsWorst@. Only
+positive zero survived in each setting. By contrast, every moderate
+three-step test returned the original pair, including changes of sign.
+
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\toprule
+Carry bits & Cap & Reassigned & Tiny, largest step & All, large stack\\
+\midrule
+@gsGuard@
+\bottomrule
+\end{tabular}
+\end{center}
+The \href{https://github.com/clocksmith/gamma/tree/e466dafd1d435b9e720800bd919efe7e96b2c549/projects/self_transform/inkling_warp_v12/range}{width comparison}
+uses only reverse assignment. The last two columns count exact returns
+out of 319,488 and 393,216 settings. The latter includes BF16 values
+near two, outside the observed weight range.
+
+\paragraph{Sufficient bound.}
+Let $X$ bound all absolute centers in weight units and $Y$ those
+carrying a nonzero remainder. Start at $X=19/32$, the observed
+maximum, and $Y=1/512$, by enumeration. With upper, lower and upper
+shears of coefficients $-a,b,-c$, the unrounded matrix is
+\[
+\begin{pmatrix}1-bc&-a-c+abc\\ b&1-ab\end{pmatrix}.
+\]
+For independent coefficients bounded by $1/8$, the diagonal and
+cross terms have magnitude at most $D=65/64$ and $C=129/512$.
+The same bounds cover all 256 phase codes by direct calculation.
+Propagating three rounding errors costs fewer than two grid units.
+Each coordinate receives at most one wave and one shift, adding at
+most $128\cdot256+127\cdot32\cdot128$ more. Thus for
+$h=552962/2^{23}$ even changing partners permits
+\[
+ X'=(D+C)X+h,\qquad Y'=DY+CX+h .
+\]
+After three steps $X<1.465$ and $Y<0.845$. One carried bit suffices,
+including the half tick. Removing the first edit retraces the same
+valid states and applies the two remaining edits afresh. This gives
+no bound for five successive forward changes.
