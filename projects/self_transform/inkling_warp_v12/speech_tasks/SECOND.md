@@ -1,0 +1,11 @@
+# First panel blocked by a known factual loss
+
+The first [plan](PLAN.md) specified a fixed rank-four Hemlock specialist. I checked 8/8 functions when proposing it and missed the loss in its previously published [factual column](../generation/TABLES.md). The [recount](history.json) of the original logits identified a new error on the twelfth fact, both when restricted to YES/NO and with unrestricted greedy decoding. The base was correct on 15/16 and that adapter on 14/16. This was knowable in advance. The original four-job lineup fails even if every later job is perfect. There have been no fits on pronunciation or tagging and no development generations from the rank sweep at the time of this correction.
+
+## Separate second development panel
+
+Keep the negative first panel on record. Use the already measured **two-bit rank-one** Hemlock adapter for an explicitly second development question. The choice is informed by the eight development functions. It solved all eight and kept all original factual winners. It has 4,092 serialized bytes. Its factors expand to 64,512 FP32 bytes. The previous paired edit attained the same scores and remains an independent reference, with a separate implementation and cost. Use the adapter file pinned in history.json. No refitting or re-ranking the candidates. The active merger may pad the rank-one pair to four and must charge all the padded slots. Check that there is no change to the unmerged factors or their outer product. If padding changes the order of model reductions, report any differences and measure the original rank-one baseline directly.
+
+Keep everything else unchanged, including the exact rank-four call adapter at update 96, both new language jobs, the rank comparison taking precedence, factual probes, eligibility conditions, and separate scores for the two panels. Run those two new jobs even on a failure elsewhere in the panel to learn which individual deployments remain possible. An ineligible panel must never be called a four-skill demonstration. A systems diagnostic on failed specialists cannot establish useful switching. No fresh confirmation is authorized by this record alone.
+
+Recheck with `PYTHONPATH=../slot_calls python3 -B history.py | cmp - history.json`. The arrays use zero-based indices. The published probes are for development. They do not estimate broad retention.
