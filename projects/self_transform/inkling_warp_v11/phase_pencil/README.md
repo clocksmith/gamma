@@ -1,0 +1,11 @@
+# Complex pairs helped represent both tasks inside the chosen space. The space was too small.
+
+Across the nine pinned public Inkling 2 Mini attention adapters, we fitted every pair on layers 11, 17 and 23. There were 36 pairs of releases and 108 pairs of projections. We kept the same sixteen outside directions for the two tasks at each site, allowed different full transformations between them, and rounded the resulting 16 by 16 targets on a common grid.
+
+**Every one of the 108 fitted pairs requires coupling** if we want exact representation inside that space with only sixteen shared real axes. The determinant polynomial in each case has nonreal roots. A separate calculation checks the root counts using integer arithmetic. Coupled rotations matched all 108 rounded pairs within the registered tolerance. The direct numerical construction with a diagonal plus a real rank-one term reached that tolerance on four. Its other failures can arise from ill-conditioning. The proof gives an exact real construction for all 108 with that extra term. Seventeen independent real axes also suffice.
+
+**None of the 36 pairs had room for the specified 1% reduction against both controls.** We gave the joint method any real coefficients and free dense transformations, even beyond what we can serialize. Keeping both tasks inside the same 16-dimensional spaces still cost too much relative to splitting directions between tasks and using two separately fitted programs. The bound uses concatenated singular values and concerns errors before final lattice rounding. The additional real axis and unrestricted dense cores need their own budget. No behavioral or speed measurement follows.
+
+This separates two questions. Complex multiplication can recover a pair of small transformations which independent gains cannot express at the chosen width. That exact result does not recover information already lost by sharing the outer directions. The comparison here concerns these fixed rounded arrays. One public release is only a numerical fixture. No prompts were scored, no weights installed, and no autonomous selection occurred.
+
+[All 36 pairs](TABLES.md) · [Mathematics and constraints](PROOF.md) · [Decision before execution](PLAN.md) · [Independent verification](REPLAY.md) · [Numerical sources](../peft_check/USE.md)
