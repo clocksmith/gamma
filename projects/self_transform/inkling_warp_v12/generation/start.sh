@@ -9,8 +9,8 @@ PYTHON_BIN=$(command -v python3)
 export LANG_FILES=$HOME/deco-scratch/iw12-language/tensors
 export GEN_TOKENIZER=$MODEL/tokenizer.json ACTUAL_PATHS=1
 gcc -O3 -std=c11 -march=native -fopenmp -shared -fPIC -Wall -Wextra -Werror routed.c -o routed.so
-gcc -O3 -std=c11 -march=native -fopenmp -shared -fPIC -Wall -Wextra -Werror gqa_pair.c -o gqa.so
-export ROUTED=$PWD/routed.so LIFT=$PWD/gqa.so
+gcc -O3 -std=c11 -march=native -fopenmp -shared -fPIC -Wall -Wextra -Werror gqa_pair.c -o libgqa12.so
+export ROUTED=$PWD/routed.so LIFT=$PWD/libgqa12.so
 "$PYTHON_BIN" -B - <<'PY'
 import torch,transformers,sys
 print(sys.executable,torch.__version__,transformers.__version__,torch.cuda.is_available(),torch.cuda.device_count(),'DEVICE=cpu')
