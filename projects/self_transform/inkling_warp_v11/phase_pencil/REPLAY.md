@@ -1,0 +1,15 @@
+# Reproduction
+
+Run **bash verify.sh** here with Python 3.11 or newer. It checks the software and reference identities, reconstructs independent-rank benchmarks, and compares the count of nonreal roots of every saved determinant polynomial with its integer Bezoutian. The same comparison in the solver uses a Sturm chain. Set WITH_TENSORS=1 to add generated tests using NumPy and SciPy, including pivoting, repeated roots, a real coupled construction, invalid evidence and rectangular factors with different ranks.
+
+## Numerical fit
+
+On a clean scratch copy retain this directory's source, its siblings and reference outputs. Omit results/, verdict.json and TABLES.md here. With Python, NumPy, SciPy and CPU PyTorch run **bash run.sh**. This explicitly streams the nine pinned public numerical files and never executes repository code obtained from a model publisher. No checkpoint weights, activation states, credentials or evaluation data are required. No trained factors are saved. The directory stores numerical summaries, determinant coefficients of small learned cores, outcome flags, timings, checksums and scope. Time and RSS are measurements on the original machine.
+
+The singular values and source identities are checked against [prior numerical receipts](../peft_live/SPECTRA.md). The model in this fit is the pair of published changes. There are 36 pairs by three sites. Each of the 108 observations carries the two optimization histories, the best continuous projection energy, both individual errors, the quantization cost on the core, determinant coefficients with lowest power first and checks on reconstruction. The independent interpolation uses different evaluation points on the same integer matrices before the process discards them. Verifying saved polynomial roots does **not** reconstruct these matrices or certify their relation to the public weights. Rerun the acquisition and those in-memory checks to establish that part.
+
+The fitted coordinates depend on QR and symmetric eigenvector choices. A different math library can give different signs or bases, particularly at repeated or clustered eigenvalues. A determinant sign can change under an orientation reversal. Quantization of different real bases can alter the rounded targets. The certificate belongs to a particular numerical pair. Compare spectra, errors, rotation counts and exact polynomial replay for identical numerical conventions separately.
+
+## Costs and scope
+
+At the proposed four-bit rate a common 2,304 by 16 and 16 by 3,072 pair of outside factors costs 43,008 bytes, leaving 512 bytes for the small functions, scales and framing. This is a budget for a possible future program. The fit includes no serializer or deployment test. The comparison to the earlier free-path solver uses the two independent 21,760-byte programs including framing and all scales. They depend on the 5,376-byte path table and ordinary shared alphabet, outside the specialist total. See [its accounting](../phase_path/REPLAY.md). No distribution, correctness of task decisions or inference speed follows from these geometry checks.
