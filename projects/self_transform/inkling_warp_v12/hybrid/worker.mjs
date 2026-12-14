@@ -142,7 +142,9 @@ async function project(id,M,labels,raw){
       assert(out.buffer!==prior.buffer);
       releaseBuffer(prior.buffer);
     }
-    assert.deepEqual(Array.from(out.shape),[M,height]);
+    // Doppler applies its residual add over M*N. This is a flat tensor
+    // in that path. The plain matrix product keeps the row dimension.
+    assert.deepEqual(Array.from(out.shape),labels.length?[M*height]:[M,height]);
     assert.equal(out.dtype,'f32');
     const b=await readDevice(out.buffer,0,4*M*height);
     return b;
