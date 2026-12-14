@@ -1,0 +1,58 @@
+\subsection{Can the rank of the change explain the answer?}
+
+We next taught the model to write complete functions in
+\href{https://hemlang.dev}{Hemlock}. A program had to terminate
+within 96 tokens, parse in a restricted arithmetic grammar, and
+return the right value on all 324 pairs of integers between $-5$
+and 12. We interpreted the resulting trees without running generated
+code. On a first screen the
+\href{https://huggingface.co/hemlang/Hemlock-Inkling2-Mini-LoRA}{full public adapter}
+passed 16 of 16 and base passed none. After seeing the first eight
+outputs, we wrote a translator from other languages. It recovered 15
+solutions. The public model supplied an example of the desired
+behavior. It supplied no training targets for the subsequent fits.
+
+One request asks for $b-1$ when $a$ is no smaller than $b$
+and $a+5$ otherwise. The edited model wrote
+\begin{quote}\small
+\begin{verbatim}
+fn beacon(a, b) {
+    if (a >= b) { return b - 1; }
+    return a + 5;
+}
+\end{verbatim}
+\end{quote}
+Thus the answer jumps from seven at $(2,3)$ to two at $(3,3)$.
+The original model made the same choice in Scheme. This distinction
+matters when an external consumer accepts only one syntax.
+
+\paragraph{An intervention before the next prediction.}
+For each group of three query heads sharing a value head, we paired
+corresponding columns of the first two heads in the attention output
+projection. We fitted a discrete turn, two sine lifts and a shift to
+next-token loss on eight other functions. Each update included three
+uses of layer 11, three of 17 and one of 23. A new group of eight
+requests served as a development comparison. We measured complete
+greedy outputs, including the effect of feeding each generated token
+back through the changed model. The same resident process installed
+each paired program and restored the original projection words
+without retaining a clean copy.
+
+\paragraph{Same answers from different matrices.}
+The fitted 4,092-byte instruction changed @gsCount@ weights. At each
+projection the displacement had rank 2,048. A rank-four approximation
+would discard @gsEnergyLow@--@gsEnergyHigh@\% of its squared Frobenius
+norm. Yet an independently trained two-bit rank-one adapter of exactly
+the same size generated the same @gsTokens@ tokens, as did four
+demonstrations. All eight functions passed. An ordinary translator
+also recovered all eight from base. Removing either the turn or the
+waves reduced the score to seven. Fitting independent linear shears
+instead gave eight.
+
+The same distinction arose when we compared a frozen learned proposer
+with a changing one. Deleting a component tells us whether a particular
+fit uses it. Letting the alternative learn tests whether it needs it.
+Here two fits agreed on an entire generated trajectory despite a
+large separation in the matrices they could represent.
+Appendix~\ref{app:language} gives the checks and their limits.
+\clearpage

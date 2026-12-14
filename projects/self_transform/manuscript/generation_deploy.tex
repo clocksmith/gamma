@@ -1,0 +1,59 @@
+\clearpage
+\subsection{Three different clocks for the same program}
+
+\paragraph{During training and generation.}
+With Inkling resident, installing the learned sibling edit for
+generation took @gsInstall@ ms. Its inverse took @gsUndo@ ms.
+These clocks cover reading the active parameters, a preflight sweep,
+the change and flat verification before and after writing. The same
+process rechecked all 822 tensors at closing and reproduced the
+original full-vocabulary score vectors on all 16 factual prompts.
+
+\paragraph{A faster array implementation.}
+We used the same three FP32 matrices and fitted files in a separate
+six-thread process. Four coordinates suffice to cover the two
+different pairings within two groups. The CPU holds these words
+in registers for several successive instructions. To remove the
+first program from $ABC$, it undoes $C,B,A$ and then reapplies
+$B,C$. This costs five instructions per location. In this experiment
+$A,B,C$ were the two pairings and the real shears, all for the
+same programming task. Direct registration of the 15 destinations
+took @gsInit@ seconds before timing.
+
+\begin{center}\small
+\begin{tabular}{lrrrrr}
+\toprule
+Verified arrays & Median & Peel & p99 & Max & Below 20 ms /100\\
+\midrule
+@gsSwitch@
+\bottomrule
+\end{tabular}
+\end{center}
+
+Times are in milliseconds. Peel is the median for removing the
+first of three. Every change matched the independent CPU hash tree
+on all 84,934,656 bytes. The cheaper path requires exclusive ownership.
+The second run rechecked the source too. It missed the wall-time
+criterion once. These were changes to the projections alone.
+
+\paragraph{Do the changed buffers participate in generation?}
+We transferred the three projections to Doppler on software Vulkan
+and released the original host tensors. All other operations stayed
+on CPU. Every one of the @gsProducts@ projection calls read the
+same device buffers that the reversals changed. All @gsOutTokens@
+generated tokens across five methods agreed with the CPU runs.
+The greatest absolute difference on the two factual scores was
+@gsError@. Repeated states, including $BC$ reached by removing
+$A$, gave identical next-token scores within this device run.
+A final byte check matched startup. This hybrid took @gsSession@
+seconds overall with @gsTraffic@ GiB of traffic. It supplies no
+physical GPU timing or evidence of combining separate skills.
+
+The 17 \href{https://github.com/clocksmith/gamma/tree/d68728a064a69203e972e0eaa3c9633e643d6b34/projects/self_transform/inkling_warp_v12/hybrid}{completed changes} on the local software path took @gsMedian@ ms
+median and @gsLongest@ ms maximum including the pipe. A status word and
+three device roots account for just 100 bytes of each result. The
+controller had to send input activations and receive new activations
+on every affected projection call. It also kept decoded LoRA factors
+for both reference methods and 19,353,600 bytes for staging and
+readback. The low cost of a digest says little about the cost of
+returning a generated function.

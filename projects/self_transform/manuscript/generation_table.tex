@@ -1,0 +1,45 @@
+\subsection{Scoring a generated function}
+
+We used eight new development requests to test the original model,
+a syntax cue, the first four fitting examples in context, the complete
+public teacher and ten alternatives. Seven fits started independently
+on the same checkpoint. Each received one full gradient on eight
+examples followed by three passes of eight AdamW updates. We used
+the full 200,058-way objective with the end token, restoring original
+weights before each parameter update. Rounding and the lookup table
+use the deployed forward values and a continuous surrogate derivative.
+The remaining three rows remove parts of the completed within-group
+fit without refitting. A separate evaluator recomputes each accepted
+arithmetic tree.
+
+\begin{center}\footnotesize
+\begin{tabular}{lrrrrrr}
+\toprule
+Method & Fit loss & Parses & Native & Converted & Facts & Seconds\\
+\midrule
+@gsHemRows@
+\bottomrule
+\end{tabular}
+\end{center}
+
+Loss is the mean negative log probability over 280 target tokens.
+Native and converted are counts of correct functions out of eight.
+Converted permits the translator written for the earlier screen.
+The 16 factual probes are reused. The seconds include prefill and
+decoding using a prefix tree, in one fixed order on six CPU threads.
+For the within-group program fitting cost @gsFit@ seconds including
+the full initial gradient. Peak process memory was @gsPeak@ GiB
+across methods. One passage through each arm cannot resolve a
+small difference in inference time.
+
+For example, the model was asked for the product of two inputs
+when the first is strictly smaller and otherwise for the first
+plus four. With either part removed it began the parameter list
+with \texttt{(a:} and supplied a typed function in another
+language. With both active it used \texttt{(a,} and passed.
+A restricted translator recovered the requested rule from the
+alternative. The change of punctuation altered the grade without
+showing that the arithmetic was learned. The
+\href{https://github.com/clocksmith/gamma/tree/36755846396316e38c6b379892b000e33e13dfde/projects/self_transform/inkling_warp_v12/generation}{recorded outputs}
+include expressions and hashes. Checking the original parse directly
+requires fresh generation.

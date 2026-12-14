@@ -1,0 +1,61 @@
+\clearpage
+\subsection{Where the available rank goes}
+
+Each of eight groups shares one value tensor across three query heads.
+For each coordinate $j<128$ in group $g$ the paired input columns
+of $W$ have indices $384g+j$ and $384g+128+j$. We left the third
+head untouched. The control takes the second column from group $g$
+with its low bit toggled. This preserves the set of columns. At
+each site the packet uses 288 bytes of row signs, 96 magnitudes,
+960 bytes for 192 sets of five coefficients and four bytes for the
+instruction. The header and integrity check use another 48 bytes
+in total. Each paired update stays on the exact grid described in
+Appendix~\ref{app:specialization}.
+
+The unchanged 1,024 columns give the rank upper bound 2,048.
+The integer displacement modulo two has rank 2,048 at each
+site. Each corresponding nonsingular minor has odd determinant,
+so its real rank attains the bound. The separate two-bit adapter
+fits one sign and one amplitude bit per input and output coordinate
+and two half-precision scales per site. It uses the same 4,092
+bytes after framing. Storing its decoded factors costs 64,512 bytes.
+
+\paragraph{How much of a teacher can one such step express?}
+For each band and row we relaxed both translation components to
+arbitrary real values. With $m$ eligible pairs, let $d_j$ be the
+remaining target error in one component after a turn and the two
+waves. Minimizing over a common shift leaves squared error
+$\sum_j d_j^2-(\sum_j d_j)^2/m$ for $m>0$. For $m=0$ no weight
+can move. The counts run from one through six, so multiplying by
+60 permits exact integer comparison. The
+\href{https://github.com/clocksmith/gamma/tree/f1bb94b3f85895c20bf278bffbf94febb3b0ec85/projects/self_transform/inkling_warp_v12/span}{finite search}
+bounds the remaining choices of three signed bytes. It accounts for
+rounding of the target separately.
+
+\begin{center}\footnotesize
+\begin{tabular}{lrrrrr}
+\toprule
+Target & Fixed ceiling & Shift & Combined & Wider shift & Two-bit\\
+\midrule
+@gsLayout@
+\bottomrule
+\end{tabular}
+\end{center}
+
+Entries give percent of squared target displacement explained across
+all three projections. Only the first column is a bound. We then
+\href{https://github.com/clocksmith/gamma/tree/1e31e758c3c2c92160e6c5d9025539f8339a5fc3/projects/self_transform/inkling_warp_v12/cells}{learned the groups}
+at the same byte cost. Moving the grouping mattered far more
+than adding curves. These are fits to weights. The generation study
+optimized output loss directly and did not approximate the teacher.
+
+\paragraph{A limit on the interpretation.}
+The ceiling applies to one step with the original bands and the
+specific teacher displacement on these sites. It even allows the
+shift to vary by row within a band. The learned assignments instead
+group together weights with similar desired changes, spending some
+of the packet on their labels. A second step or a new pairing changes
+the feasible set. None of these bounds constrains the number of
+answers that a different displacement could correct. Indeed the
+fit to function tokens matched the uncompressed reference here while
+the fit to its matrices left a large residual.
