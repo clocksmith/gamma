@@ -30,7 +30,8 @@ def present(verdict,ledger):
     study=verdict['groups']
     assert set(study)==set(GROUPS)
     observations={(r['group'],r['size']):r for r in ledger['costs']}
-    assert len(observations)==len(ledger['costs'])==15
+    assert len(observations)==len(ledger['costs'])==len(GROUPS)*len(WALSH)
+    assert set(observations)=={(g,int(w[5:])) for g in GROUPS for w in WALSH}
     print('# Independently learned integer changes and reversible adapter deployment\n')
     print('These are public development cases. The raw decision is YES for a strictly positive margin. S1 checks disagreement, S2 exactly two findings, S4 parity of effective amendments. Solo concerns one subject. Binding requires identifying a specified subject. Each contrast contains two opposite decisions. A complete contrast needs both answers right. Ordering requires a strictly higher margin on the positive case.\n')
     print('## Did each method learn the fitting pairs?\n')
