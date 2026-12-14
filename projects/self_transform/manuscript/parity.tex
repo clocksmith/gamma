@@ -1,0 +1,52 @@
+\subsection{Can a nonlinear parity decoder close the gap?}
+
+Keep the six-pair, one-axis rule. Let each first index be uniform
+on $\{0,1\}$ and the second take $0,1,2$ with probabilities
+$1/4,1/2,1/4$, independently. All twelve parities are uniform.
+For a uniform byte \emph{every} decoder of the twelve final
+parities requires at least $@parBound@/256$ changes in expectation,
+even if its encoder sees the whole start. The phase construction
+uses $@parCost@$ on these same starts.
+
+\paragraph{Counting missed starts.}
+One message has a class $S$ of $m$ final parity words. Let $B_j(v)$
+include starts within $j$ flips of $v$, at most one per pair.
+For $j=0,1,2,3$ the sizes $V_j$ are $1,13,73,233$. Write
+\[
+ D=\sum_{j=0}^3 \left(m V_j-\left|\bigcup_{v\in S}B_j(v)\right|\right).
+\]
+Each missed radius costs a move. Summing over starts costs at least
+$4\cdot4096-320m+D$. We claim $D\ge36m-224$. For $m\le6$ use
+$D\ge0$. For $m\ge20$ use $D\ge233m-4096$. Otherwise remove one
+word of any pair within Hamming distance four. This reduces $D$
+by at least 36, the minimum summed intersection at those distances.
+
+\paragraph{Separated words.}
+Join two of the $r$ survivors at distance five or six. Append one
+parity bit and map bits to signs. Edge dot products are one,
+all others at most $-3$. The squared length of the vector sum
+therefore gives $13(r\bmod 2)\le16r-3r^2+8e$ for $e$ edges.
+Only radius-three balls overlap. Their pair intersections have
+sizes $20,12,8$ for zero, one or more than one double-bit
+difference within a pair. Write their sum as $8e+X$.
+
+A common start of three balls is unique. The three error sets
+are disjoint in bits, so this start is their majority word.
+They contain at most nine errors, hence at most four double-bit
+differences across the three edges. Their intersections sum to
+at least 32. For $T$ such triples, $8T\le(r-2)X$ since an
+edge occurs at most $r-2$ times. Also $6T\le(2e)^{3/2}$ by
+bounding the trace of the cubed adjacency matrix by the cube
+of its Frobenius norm. Inclusion-exclusion gives $D\ge8e+X-T$
+on the survivors. The
+\href{https://github.com/clocksmith/gamma/blob/7dba3e5dfae6f6cd4bdeb7597230994f96bea340/projects/self_transform/inkling_warp_v11/phase_nonlinear/PROOF.md}{finite check}
+over these inequalities for $7\le r\le19$ gives $D\ge36r-224$.
+
+\paragraph{Size of the separation.}
+Sum over 256 classes of total size 4096, allowing unequal classes.
+The bound follows. Enumerating the six phase symbols with the
+induced middle probability $1/2$ saves at least $@parGap@$ moves
+per byte, or @parSaving@\%. This narrow guarantee concerns one
+distribution. It permits neither an arbitrary-start claim for the
+fixed code nor a prediction about real adapter bytes.
+\clearpage

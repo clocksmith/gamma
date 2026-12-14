@@ -133,3 +133,4 @@ content, representation and restoration checks.
   [movement advantage](../inkling_warp_v11/phase_rate/README.md)
   applies to uniform codes under one-axis moves. Allowing both
   axes to move changes which code wins.
+* For six pairs, the [parity lower bound](../inkling_warp_v11/phase_nonlinear/PROOF.md) covers every parity function, allowing unequal classes. The strict separation is in expectation under a specified distribution with one change per pair.

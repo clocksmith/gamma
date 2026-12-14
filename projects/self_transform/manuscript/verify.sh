@@ -48,6 +48,7 @@ shasum -a 256 -c SNAPSHOT.sha256
 (cd ../inkling_warp_v11/factor_entropy && bash verify.sh)
 (cd ../inkling_warp_v11/phase_sphere && bash verify.sh)
 (cd ../inkling_warp_v11/phase_rate && bash verify.sh)
+(cd ../inkling_warp_v11/phase_nonlinear && bash verify.sh)
 (cd ../inkling_warp_v11/phase_bank && shasum -a 256 -c RELAX.sha256)
 bash render.sh
 shasum -a 256 -c SNAPSHOT.sha256
@@ -57,6 +58,6 @@ python3 - <<'PY'
 from pathlib import Path
 pages = Path('build/main.txt').read_text().split('\f')
 counts=[len([line for line in page.splitlines() if line.strip()]) for page in pages if page.strip()]
-assert len(counts)==52 and min(counts)>30
+assert len(counts)==53 and min(counts)>30
 print('Rendered lines per page',counts)
 PY
