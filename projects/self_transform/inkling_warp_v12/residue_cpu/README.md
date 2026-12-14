@@ -1,0 +1,13 @@
+# Preserving small weights through 100 CPU switches
+
+All **100 of 100** registered transitions on the three real Inkling projections took under 20 ms including the destination check. Median time was **7.985 ms** and the slowest was **17.719 ms**. Removing the first of three programs while keeping the other two took 13.066 ms at the median. With a separate source check on every request, 99 of 100 met the goal and the maximum was 20.968 ms. Each stream returned to the original flat SHA-256. No saved source matrix supplied any inverse.
+
+[Protocol](PLAN.md) · [Time, workspace and setup](TABLES.md) · [Raw clock](amd.json) · [Second check](judge_race.py)
+
+The 84,934,656 bytes are the original FP32 words of three Inkling attention output projections. The [earlier comparison](../gqa_cpu/README.md) passed over off-grid pairs. This implementation carries the small remainders through the full program on the [bounded domain](../stress/README.md). It uses six CPU threads and 512-bit vector lanes. No generation or full-model inference was timed. The moves are between registered states of the arithmetic experiment. They do not establish a four-skill product result.
+
+**Preparation matters.** Visiting and verifying the 17 registered states, including undo, took 17.34 seconds. The primary path assumes exclusive ownership. It reads an ordered packet key, reverses the old suffix, applies the new suffix and compares the resulting hash tree against the registered target. It refuses a new combination until checked. Only the second path detects another writer before applying the next edit. A mismatch stops the session. The extra end-of-stream flat byte checks cost about 68 ms each. The checked tree digest and the flat SHA-256 have different definitions.
+
+The two-bit adapter had a lower standalone median than the paired operation for both installation and undo. This is evidence that the additional precision can coexist with millisecond transitions. It gives no speed advantage to the complex function.
+
+Run `bash verify.sh` to re-evaluate the two machine checks, digest commitments, sequence and timing tables, or `WITH_TENSORS=1 bash verify.sh` for the local scalar replay. For a fresh timed run, set STUDY to projects/self_transform and MODEL to the pinned Inkling source, prepare an empty Linux directory and run `bash "$STUDY/inkling_warp_v12/residue_cpu/stage.sh"` followed by `bash start.sh --time`. Use the same CPU resources, GCC with OpenMP, OpenSSL development files, NumPy and the numerical stack in the neighboring generation experiment. The wall-clock observations are specific to this run.
