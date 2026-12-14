@@ -1,0 +1,9 @@
+# Two LoRAs missed their targets on banking requests
+
+The [protocol](PLAN.md) fixes an English prompt and two disjoint sets of 64 fitting requests from Banking77. A card payment or top-up goes to one desk, a cash withdrawal or transfer to another. A second decision separates pending transactions from failed ones. Each LoRA learned one decision. A single letter gives both answers. The [training protocol](TRAIN.md) requires each rank-four teacher to reach 48 of the 64 development requests, improve by at least 12 and lose at most one factual answer.
+
+**Neither qualified.** The first rose from 29 to 35 correct. The second rose from 22 to 45. Fitting scores of 48 and 53 leave room for both better fitting and better transfer. Neither cost a previously correct factual answer. With both active the model chose C on 62 requests and D on two, getting 18 right. Taking each bit from its own call got 24 right. Combining the changes internally lost 18 joint answers that those two separate calls solved and recovered 12. The smaller signed-byte pair also reached 18. The written rule alone got 55. Simple keyword checks got 50.
+
+The [tables](TABLES.md) separate unconstrained and restricted choices, fitting and development, memory and total times. The [packet and prediction checks](REPLAY.md) reproduce those counts. Both opening and closing logits matched bitwise on the 16 probes. These unmerged adapters never wrote to the base weights. No compact arm earned admission, so the registered three-way pairing experiment did not run on this objective. The reserved assessment stayed closed.
+
+A [second protocol](../contrast/PLAN.md) was written before the trained development answers were available. It examines interference between the two letter scores and the effect of training each specialist to supply a separate contribution. Any second result belongs to the same development data.
