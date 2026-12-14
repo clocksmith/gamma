@@ -148,6 +148,8 @@ Page 18 and pages 74–75 ask how much rank was needed for the [generated functi
 
 Page 76 distinguishes the [optimized array clock](../inkling_warp_v12/gqa_cpu/README.md) from serving inside one full model, including a [hybrid Doppler deployment](../inkling_warp_v12/hybrid/README.md). The CPU switch test cleared its primary criterion and missed the stricter one. The deployment uses software Vulkan.
 
+Pages 77–78 follow a [single punctuation decision](../inkling_warp_v12/punctuation/README.md) back to the fitted operations. The [interactive pair](../inkling_warp_v12/example/README.md) shows one instruction in both directions. The [coverage result](../inkling_warp_v12/residues/README.md) measures how a change of representation reduces the error when applying either a fitted turn or a LoRA.
+
 [Research assignment for the next experiment](RESEARCH_PROMPT.md)
 
 ## Build and verify

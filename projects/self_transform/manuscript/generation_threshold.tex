@@ -1,0 +1,63 @@
+\clearpage
+\subsection{Did a turn and two waves have to interact?}
+
+In the function named \texttt{paddle}, removing either the turn or
+the two sine shears cost a complete answer. Both failures began
+immediately after \texttt{fn paddle(a}. The next token was a colon,
+as in a typed argument, instead of a comma. A threshold crossing
+can have exactly this pattern even when two independent contributions
+add. We tested that explanation on the same development requests.
+
+\paragraph{Reading one learned instruction.}
+Use $x+iy$ for the integer coordinates of a pair. Let $N(t)$
+round $t/16384$ to the nearest integer with half ties away from zero.
+For the first band of row zero at layer 17, the fitted forward
+operation reduces to these statements in C.
+\begin{quote}\small
+\begin{verbatim}
+x -= N(-64LL * y);
+y += N(-128LL * x);
+x -= N(-64LL * y);
+x += wave(y, 14);
+y += wave(x, 1);
+x -= 2700;
+y -= 2880;
+\end{verbatim}
+\end{quote}
+For the fixed 1,024-entry integer sine table $S_k$, the wave of
+$t$ with gain $g$ is $N(256 g S_k)$ at
+$k=\lfloor(t+512)/1024\rfloor\bmod1024$. On the first pair
+of this row the input $(-58112,50432)$ becomes $(-59334,47919)$
+in units of $2^{-23}$. Products in the
+\href{https://github.com/clocksmith/gamma/blob/36755846396316e38c6b379892b000e33e13dfde/projects/self_transform/inkling_warp_v12/lifts/pair.c}{implementation}
+use widened arithmetic. The inverse visits the same lines from the
+bottom up, exchanging addition and subtraction. Every conditioned
+increment sees its original argument. We never invert a rounded sine.
+
+\paragraph{Separating contributions.}
+Let $S$ denote the two shifts alone, $R$ the shifts with the turn,
+$H$ the shifts with the waves, and $C$ the combined program. For each
+intervention $X$, let $W_X$ denote the resulting weights and $z_X$
+the vector of all next-token scores given the same prefix.
+Compare $C$ with the prediction $L=z_R+z_H-z_S$, and with a fresh
+forward $P$ at $W_R+W_H-W_S$. Finally, $U$ rescales the shifts of
+$S$ to match the size of the change in $C$ separately at each site.
+
+\begin{center}\small
+\begin{tabular}{rrrrrrr}
+\toprule
+$S$ & $R$ & $H$ & $L$ & $P$ & $C$ & $U$\\
+\midrule
+@gsMargins@\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Entries give comma minus colon. Adding scores alone predicts the
+comma. The downstream response beyond score addition changes the
+margin by $@gsDown@$. Moving from added weight changes to
+composition contributes $@gsJoin@$. On all eight prefixes
+$L,P,U$ and $C$ agreed on the winner among all 200,058 tokens.
+The \href{https://github.com/clocksmith/gamma/tree/9dc5ee0c00450c4b9a2eef814fe76a83366f825c/projects/self_transform/inkling_warp_v12/punctuation}{intervention}
+was retrospective. $P$ and $U$ used extra temporary matrices here.
+A common next token alone does not imply common continuations.

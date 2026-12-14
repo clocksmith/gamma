@@ -1,0 +1,59 @@
+\clearpage
+\subsection{Keeping both members of a weight pair}
+
+The integer lifts reverse exactly where applied. But the earlier
+decoder skipped a pair if one word missed the grid. Of 21,233,664
+Inkling weights in the three projections, 10,444 were off the
+grid. In the sibling edit this disabled 13,852 requested addresses,
+including partners. What happens if every source word can take part?
+
+\paragraph{Encoding.}
+The starting words are BF16 values in $(-2,2)$ expanded into FP32.
+Set $F=2^{30}$. Represent a word by a center $n$ and a remainder $r$,
+where $|n|<2^{24}$, $-64\le r<64$, and $k=128n+r$. When $r\ne0$,
+also require $|k|<2^{24}$. The number $k/F$ is exactly representable.
+Keep the remainder unchanged when editing the center. Recover $n$
+as $\lfloor(k+64)/128\rfloor$. Reject any change that would violate
+the bounds at a specialist boundary. This restriction on magnitude
+buys exact storage even when $r\ne0$.
+
+Some very small BF16 words and negative zero still lack codes.
+Preserve all existing assignments. Pair each exceptional word with
+an unused FP32 spelling of a fine code of the same sign. Exchange
+the two bit patterns on entry and exit. Thus the stored image of a
+reserved code is the original exceptional word. The same exchange
+reverses itself, with no table of altered positions. This also
+excludes those spare FP32 spellings as raw inputs. All 32,768
+in-range BF16 words were recovered in an exhaustive scalar check.
+
+\paragraph{A sharp bound with fixed ordinary codes.}
+In units of $1/F$, the 13,184 exceptional positive magnitudes
+end at $127.5$. Add negative zero to the negative list. The
+13,185th available negative code has magnitude 14,174. Hence some
+assignment must move at least $14{,}174-127.5$ fine ticks. Assigning
+magnitudes in increasing order attains this bound. Consecutive
+exceptional magnitudes differ by at most one tick, since removing
+an integer combines at most two half-tick gaps. Consecutive free
+integer slots differ by at least one. Thus the worst case occurs
+at the end of the negative list. This is a minimax result for
+encoding only. Giving the smallest slots to the largest exceptions,
+after reserving negative zero first, raises that bound by under 1\%.
+
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+Program & Original & Fine grid & Increasing & Reversed\\
+\midrule
+@gsEncoding@
+\bottomrule
+\end{tabular}
+\end{center}
+
+The \href{https://github.com/clocksmith/gamma/tree/48453dc9acb1eb5e888346cbe4177b9b36f07886/projects/self_transform/inkling_warp_v12/residues}{matrix replay}
+measured error as a percentage of the norm of the intended change.
+The turn targets its discrete action on every requested pair.
+The adapter targets its unrounded outer product. The last two
+columns skipped zero addresses. Both restored startup after removing
+the first of three edits and then clearing the stack. Exact recovery
+permits an imperfect approximation in use. These numbers measure
+that approximation, with no new behavioral claim.

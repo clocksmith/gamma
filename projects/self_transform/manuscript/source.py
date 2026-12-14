@@ -319,9 +319,10 @@ from change_numbers import changes
 from phase_numbers import phase_values
 from contrast_numbers import values12,paired_execution
 from language_numbers import edited_programs,sharing_limits,hybrid_run
+from implementation_numbers import local_experiment,source_domain
 from live_numbers import live_values
 from joint_numbers import joint_values,duel_values
-for module in (readout_values, rank_values, public_values, binding_values, response_values, constraint_values, finite_values, plane_values, native_phase_values, gauge_values, joint_values, duel_values, resident_values, motion_values, parity_values, experiment_values, many_values, changes, live_values, phase_values, values12, paired_execution, edited_programs, sharing_limits, hybrid_run):
+for module in (readout_values, rank_values, public_values, binding_values, response_values, constraint_values, finite_values, plane_values, native_phase_values, gauge_values, joint_values, duel_values, resident_values, motion_values, parity_values, experiment_values, many_values, changes, live_values, phase_values, values12, paired_execution, edited_programs, sharing_limits, hybrid_run, local_experiment, source_domain):
     results = module()
     assert not values.keys() & results.keys()
     values.update(results)
@@ -434,7 +435,7 @@ supplement = (
     + appendix("changes", "A local advantage over a trained adapter", "changes", "change_audit")
     + appendix("serving", "What does an exact recovery preserve?", "retry", "active", "fleet", "observation", "trained_rows", "home_users", "shared_directions")
     + appendix("specialization", "Which changes alter the answer?", "teachers", "whole_turn", "resident_pairs", "checked_pairs")
-    + appendix("language", "Generating programs with a reversible edit", "generation_table", "generation_rank", "generation_deploy")
+    + appendix("language", "Generating programs with a reversible edit", "generation_table", "generation_rank", "generation_deploy", "generation_threshold", "generation_domain")
 )
 (work / "main.tex").write_text(main + supplement + "\n\\end{document}\n")
 Path("numbers.json").write_text(json.dumps(values, indent=2) + "\n")
