@@ -63,6 +63,25 @@ class Results(unittest.TestCase):
             path=root/'query/runs/solo-S2/results.jsonl'
             lines(path,list(h.rows(path))[1:])
             with self.assertRaises(ValueError):h.summary(root)
+    def test_label_free_panel(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            fixture(root)
+            path=root/'duel/panels.json'
+            source=h.read(path)
+            first=h.summary(root)
+            for p in source.values():
+                p['val']=[{'id':v['id']} for v in reversed(p['val'])]
+            dump(path,source)
+            self.assertEqual(first,h.summary(root))
+            pos=source[h.GROUPS[0]]['val'][0]
+            pos['gold']='X'
+            dump(path,source)
+            with self.assertRaises(ValueError):h.read(path)
+            del pos['gold']
+            pos['id']='unmatched-id'
+            dump(path,source)
+            with self.assertRaises(ValueError):h.read(path)
     def test_zero_and_ties(self):
         a=h.grades([('a','b')],dict(a=0,b=0))
         self.assertEqual(a['right'],['b'])

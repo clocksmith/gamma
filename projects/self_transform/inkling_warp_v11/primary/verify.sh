@@ -16,7 +16,7 @@ for g in solo-S2 binding-S2 solo-S4 binding-S4 binding-S1;do
     if [[ $kind == coupling ]];then
         python3 -B ../coupling/trace_check.py ../coupling/runs "$g" ../duel/panels.json | python3 ../duel/replay_score.py "../coupling/runs/$g.receipt.json"
     elif [[ $kind == query ]];then
-        python3 -B ../query/query_audit.py "$g" ../query/runs ../duel/panels.json | python3 ../duel/replay_score.py "../query/runs/$g.receipt.json"
+        (cd ../query; python3 -B query_audit.py "$g" runs ../duel/panels.json) | python3 ../duel/replay_score.py "../query/runs/$g.receipt.json"
     fi
 done
 python3 -B snapshot.py "$kind" |cmp - "../$kind/PRIMARY.md"

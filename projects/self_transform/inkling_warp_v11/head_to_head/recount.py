@@ -19,7 +19,22 @@ def unique(pairs):
     require(len(out)==len(pairs),'duplicate key')
     return out
 def read(path):
-    return json.loads(path.read_text(),object_pairs_hook=unique)
+    result=json.loads(path.read_text(),object_pairs_hook=unique)
+    if path.name=='panels.json':
+        # Evaluation text was deliberately stripped of its target during fitting.
+        ref=read(path.with_name('manifest.json'))
+        key=unique([((r['group'],r['split'],r['id']),r) for r in ref])
+        require(set(result)==set(GROUPS),'unexpected panel')
+        for g,p in result.items():
+            for split in ('fit','val'):
+                for row in p[split]:
+                    tag=(g,split,row['id'])
+                    require(tag in key,'unmatched manifest id')
+                    source=key.pop(tag)
+                    for col in ('pair','gold'):
+                        require(row.setdefault(col,source[col])==source[col],'disagrees with manifest')
+        require(not key,'unexpected manifest row')
+    return result
 def rows(path):
     for line in path.read_text().splitlines():
         yield json.loads(line,object_pairs_hook=unique)
