@@ -57,6 +57,7 @@
 | **`sixbit-v3-lean`** *(raw UTF-8 Lean 4 e2e)* | **72 / 72** | **40 / 32** | 15 / **21** | 25 / **11** | **12 / 12** | **4 / 4** | 0 | 0.12 / 0.03 GiB | 0 |
 | **`roundingsat-cg`** *(`opt-cg` + VeriPB 3.0.2 — strongest baseline)* | **67 / 72** | 40 / 27 | 15 / 17 | 25 / 10 | 9 / 12 | 1 / 4 | 0 | 12.35 / 5.50 GiB | 0 |
 | `roundingsat` *(`opt` + VeriPB 3.0.2)* | **45 / 72** | 27 / 18 | 9 / 11 | 18 / 7 | 6 / 12 | 0 / 4 | 0 | 25.47 / 7.45 GiB | 0 |
+| `roundingsat-dec` *(`dec`, pure decision `sum x <= K` + VeriPB 3.0.2)* | **27 / 72** | 14 / 13 | 7 / 7 | 7 / 6 | 3 / 12 | 0 / 4 | 0 | 19.58 / 5.18 GiB | 0 |
 | `roundingsat-nolog` *(proof-free control)* | **26 / 72** | 26 / 0 | 9 / 0 | 17 / 0 | 3 / 12 | 0 / 4 | `18` unlogged `"no"` claims (`44/72` total claims) | 27.57 / 0.03 GiB | 0 |
 | `wmaxcdcl-pl` *(AAAI 2026 + VeriPB 2.3.0)* | **22 / 72** | 22 / 0 | 10 / 0 | 12 / 0 | 3 / 12 | 0 / 4 | `2` VeriPB-timeout `"no"` (`3.46 GB`, `7.61 GB`); `0` timeout incumbents `o <= K` | 4.39 / 0.42 GiB | 0 |
 | `cgss` *(`wce` + VeriPB 2.3.0)* | **18 / 72** | 18 / 0 | 8 / 0 | 10 / 0 | 3 / 12 | 0 / 4 | `0` timeout incumbents `o <= K` | 6.31 / 0.03 GiB | 0 |
@@ -67,8 +68,7 @@
 **Exact margin over `roundingsat-cg` (`67/72 -> 72/72`):**
 - All 5 misses by `roundingsat-cg` were `300 s` timeouts on `"no"` questions spanning **3 of the 4 independent npm packages** (`ajv`, `remeda`, `zod`) and **both rules**: `V04.W2_cap160.69` (`1.17 s`), `V04.W2_cap160.70` (`3.75 s`), `V08.W2_cap160.69` (`0.37 s`), `V08.W2_cap160.70` (`1.44 s`), and `V12.W2_uncapped.74` (`0.40 s`), where parenthetical times are `sixbit-v3-lean` total e2e wall times including Lean 4 raw-UTF-8 checking. `roundingsat-cg` used only `1.26–8.09 GiB` RSS on those 5 cases (algorithmic timeouts, not memory pressure).
 - **Proof-free control (`roundingsat-nolog`):** Even with VeriPB proof logging disabled completely, default RoundingSat produced only `26` `"yes"` + `18` unlogged `"no"` claims (`44/72` total, vs `45/72` with logging), proving the gap against `sixbit-v3-lean` (`72/72`) is algorithmic rather than proof-logging overhead.
-- **Independent Lean 4 `--yes-raw` verification (`V3_HOLDOUT`):** `40/40` `sixbit-v3-lean`, `40/40` `roundingsat-cg`, `27/27` `roundingsat`, `26/26` `roundingsat-nolog`, `22/22` `wmaxcdcl-pl`, `18/18` `cgss` = **173/173 `"yes"` witnesses verified in Lean 4 `--yes-raw` (`<= 3 ms` each, `0` failures)**.
-- *(Note: `V3_HOLDOUT` `roundingsat-dec` continues draining in the background at `19/72` — `4` accepted: `3` yes, `1` no — consistent with its `21/48` score on `V3_2_PROSPECTIVE`.)*
+- **Independent Lean 4 `--yes-raw` verification (`V3_HOLDOUT`):** `40/40` `sixbit-v3-lean`, `40/40` `roundingsat-cg`, `27/27` `roundingsat`, `14/14` `roundingsat-dec`, `26/26` `roundingsat-nolog`, `22/22` `wmaxcdcl-pl`, `18/18` `cgss` = **187/187 `"yes"` witnesses verified in Lean 4 `--yes-raw` (`<= 3 ms` each, `0` failures)** (`receipts/v3_holdout_roundingsat_dec.jsonl` added upon `72/72` completion with `0` contradictions and `0` OOMs).
 
 ---
 
