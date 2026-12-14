@@ -212,7 +212,8 @@ This is a score approximation metric before the logit cap.
 [readout_numbers.py](readout_numbers.py) recomputes decisions for all
 27 methods from the [sign](../inkling_warp_v11/bithead/RECEIPT.sha256)
 and [lattice](../inkling_warp_v11/route/RECEIPT.sha256) records. The
-independent scorer checks the joint 16-test correction. The 64
+independent scorer checks the joint 16-test correction. A [retrospective analysis](../inkling_warp_v11/domains/RECEIPT.sha256)
+uses the ten source domains. The 64
 development intents supply the units, with the same assignments and
 same 16 assessment examples for each method.
 

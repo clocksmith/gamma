@@ -62,4 +62,16 @@ def readout_values():
         for field,key in [('corrected','Got'),('broken','Lost')]:
             out['read'+ref+key]=fq[arm][field]
     out['readCore']=costs['warm8']['payload_bytes']
+    coarse=doc(src/'domains/verdict.json')
+    counts=coarse['domain_counts']
+    ctrl=scores['controls']
+    assert sum(coarse['n'].values())==len(tasks) and len(counts)==10
+    assert all(sum(t[a] for t in counts.values())==sum(items)
+               for a,items in responses.items())
+    assert all(t[p]>max(t[k] for k in ctrl) for p in ('FQ01','BF01') for t in counts.values())
+    assert all(coarse['comparisons'][p][k]['adjusted']=='1/64'
+               for p in ('FQ01','BF01') for k in ctrl)
+    assert all(t['FQ01']>=t['warm64'] for k,t in counts.items() if k!='banking')
+    out.update(readBankF=counts['banking']['FQ01'], readBankL=counts['banking']['warm64'],
+               readCoarse=sum(max(t[k] for k in ctrl)for t in counts.values()))
     return out

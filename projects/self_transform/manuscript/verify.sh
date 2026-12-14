@@ -16,6 +16,7 @@ shasum -a 256 -c SNAPSHOT.sha256
 (cd ../inkling_warp_v11/fold && bash verify.sh)
 (cd ../inkling_warp_v11/bithead && bash verify.sh)
 (cd ../inkling_warp_v11/route && bash verify.sh)
+(cd ../inkling_warp_v11/domains && bash verify.sh)
 (cd ../inkling_warp_v11/decision_rank && bash verify.sh)
 (cd ../inkling_warp_v11/finite_rank && bash verify.sh)
 (cd ../inkling_warp_v11/lanes && bash verify.sh)
