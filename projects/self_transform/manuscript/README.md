@@ -1,6 +1,6 @@
 # Self-Transform working revision
 
-[Read the 43-page draft](working.pdf) · [Claim and scope](CLAIM.md) · [Number trace](claims.md) · [Original release](../../../docs/papers/self-transform-matched-state/README.md)
+[Read the 44-page draft](working.pdf) · [Claim and scope](CLAIM.md) · [Number trace](claims.md) · [Original release](../../../docs/papers/self-transform-matched-state/README.md)
 
 **Draft, for independent review.** One argument connects the optimizer
 forks and weight programs. Give the control access to progress already
@@ -77,7 +77,9 @@ Page 38 [calculates the required real rank](../inkling_warp_v11/response_rank/RE
 
 Page 39 gives the [optimal finite angle per weight pair](../inkling_warp_v11/phase_exact/README.md). Rounding helped the turn, but a small rank-eight change still won on each pooled release. [Using angle functions to encode adapter coefficients](../inkling_warp_v11/phase_path/README.md) reduced error by 0.35% against the strongest compact alternatives.
 
-Page 40 [moves the edit to the attention query](../inkling_warp_v11/query17/README.md) and [divides the same parameter budget across both recurrent sites](../inkling_warp_v11/split17/README.md). The split fit changed which locations received attention but left the number of correctly ordered pairs unchanged. A separate local test rejects new saturation as the explanation for the initial disruption.
+Page 40 [turns whole rows in a different plane](../inkling_warp_v11/phase_plane/README.md). This beat the earlier fixed-pair limit on all nine releases and reduced row-length changes. Adding the same direction reproduced the desired weights more closely.
+
+Page 41 [moves the edit to the attention query](../inkling_warp_v11/query17/README.md) and [divides the same parameter budget across both recurrent sites](../inkling_warp_v11/split17/README.md). The split fit changed which locations received attention but left the number of correctly ordered pairs unchanged. A separate local test rejects new saturation as the explanation for the initial disruption.
 
 [Research assignment for the next experiment](RESEARCH_PROMPT.md)
 
@@ -92,7 +94,7 @@ and rendered text. For the original comparator replay, see
 GPU timing requires the pinned hardware runtime.
 
 The source of this revision is source.py with abstract.tex, inkling.tex,
-convention.tex, decision.tex, decision_results.tex, fork_numbers.py, coupled.tex, projection_results.tex, projection_numbers.py, lattice.tex, lattice_results.tex, lattice_numbers.py, audit_numbers.py, audit.tex, factors.tex, recurrent_numbers.py, recurrent.tex, narrative.tex, narrative_numbers.py, signature.tex, signature_numbers.py, optimization.tex, optimization_numbers.py, extent.tex, extent_numbers.py, fold.tex, fold_numbers.py, readout.tex, readout_results.tex, readout_numbers.py, decision_rank.tex, decision_rank_numbers.py, slots.tex, native.tex, native_numbers.py, public.tex, public_numbers.py, response.tex, response_numbers.py, constraint.tex, constraint_numbers.py, finite.tex, finite_numbers.py, binding.tex, binding_numbers.py and conclusion.tex. It derives the unchanged optimizer sections and figures
+convention.tex, decision.tex, decision_results.tex, fork_numbers.py, coupled.tex, projection_results.tex, projection_numbers.py, lattice.tex, lattice_results.tex, lattice_numbers.py, audit_numbers.py, audit.tex, factors.tex, recurrent_numbers.py, recurrent.tex, narrative.tex, narrative_numbers.py, signature.tex, signature_numbers.py, optimization.tex, optimization_numbers.py, extent.tex, extent_numbers.py, fold.tex, fold_numbers.py, readout.tex, readout_results.tex, readout_numbers.py, decision_rank.tex, decision_rank_numbers.py, slots.tex, native.tex, native_numbers.py, public.tex, public_numbers.py, response.tex, response_numbers.py, constraint.tex, constraint_numbers.py, finite.tex, finite_numbers.py, plane.tex, plane_numbers.py, binding.tex, binding_numbers.py and conclusion.tex. It derives the unchanged optimizer sections and figures
 from the frozen archive. The rendered source and PDF go into build/.
 No release files are replaced. Do not upload this working copy. The source
 archive and preview in the release slot remain the v1 snapshot.

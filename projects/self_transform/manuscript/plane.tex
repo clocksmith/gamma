@@ -1,0 +1,54 @@
+\subsection{Changing which weights can rotate together}
+
+Is the obstruction a property of rotation itself?
+On the same thirteen projections we turned each whole row in
+a different plane. One axis $p/4$ picks out the largest weight
+in each of sixteen equal intervals, with $p$ their indicator.
+For integer update $d$ from the same adaptive phase code,
+set $v=d-p(p^\top d)/16$. Use $v/\|v\|$ for the second axis,
+leaving the row alone if $v=0$. Put $m$ equal to the mean
+selected code, rounded to a positive multiple of 128.
+
+\paragraph{Why a turn can approximate addition.}
+In these coordinates $X=p^\top q/4$ and $Y=v^\top q/\|v\|$,
+let $t=\|v\|/(8m)$. The same three shears now subtract $tY$
+from $X$, add $2tX/(1+t^2)$ to $Y$, then repeat the first step.
+When $X$ is close to $4m$ and $t$ is small the middle step
+moves the row approximately by $v$. Each outer step rounds
+a common shift of the selected entries, preserving $v^\top q$.
+The \href{https://github.com/clocksmith/gamma/tree/5ec0cc42fead1b93f0b3d17dc66fe663ff80f4d1/projects/self_transform/inkling_warp_v11/phase_plane}{middle step}
+rounds their increments jointly to sum to zero. The inverse
+can therefore recompute the same increments from the changed row.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+& \multicolumn{3}{c}{Addition} & \multicolumn{2}{c}{Row turn} & Length\\
+Release & Rank eight & Phase & Wider & Phase & Full & ratio\\
+\midrule
+@planeRows@
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first five columns give percent error relative to the
+direct merge. The compact row turn beat the previous pair
+limit and four-bit rank eight on every release. Using fixed
+addresses instead of row maxima did worse than no change.
+Yet adding the same field was closer on all nine. Only
+@planeClose@ were within the prescribed 10\% margin.
+The wider addition spent the pivot allowance on more bits
+per factor (25,792 bytes versus 21,760 plus 39,232 shared
+among nine specialists). It was closer still. Even using the
+full update as direction left a discrepancy.
+
+The last column divides the norm of row-length changes under
+phase addition by that under the compact turn. This advantage
+concerns lengths, with no measured benefit to answers.
+All @planeUndos@ installations reversed exactly on the integer grid.
+Median checked undo for the compact turn took @planeUndoMs@ ms
+on one Mac CPU thread. Order changed the combined bytes at all
+@planeOrder@ sites. Undoing both edits and replaying the survivor
+recovered that survivor in either order.
+\clearpage

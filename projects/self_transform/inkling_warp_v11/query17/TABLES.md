@@ -6,7 +6,7 @@ New fits use a query projection in layer 17 and a final output projection in lay
 |---|---:|---|
 | solo-S2 | 20 | run |
 | binding-S2 | 11 | run |
-| solo-S4 | – | pending control |
+| solo-S4 | 20 | eligible, untested |
 | binding-S4 | – | pending control |
 | binding-S1 | – | pending control |
 

@@ -307,7 +307,8 @@ from binding_numbers import binding_values
 from response_numbers import response_values
 from constraint_numbers import constraint_values
 from finite_numbers import finite_values
-for module in (readout_values, rank_values, public_values, binding_values, response_values, constraint_values, finite_values):
+from plane_numbers import plane_values
+for module in (readout_values, rank_values, public_values, binding_values, response_values, constraint_values, finite_values, plane_values):
     results = module()
     assert not values.keys() & results.keys()
     values.update(results)
@@ -412,6 +413,7 @@ full = (
     + fill(Path("response.tex").read_text())
     + fill(Path("constraint.tex").read_text())
     + fill(Path("finite.tex").read_text())
+    + fill(Path("plane.tex").read_text())
     + fill(Path("binding.tex").read_text())
     + related
     + fill(Path("conclusion.tex").read_text())

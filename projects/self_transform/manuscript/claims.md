@@ -285,3 +285,13 @@ The [training comparison](../inkling_warp_v11/phase_path/PLAN.md) fixes the
 selected function on generated inputs and compares it with the strongest
 of the compact alternatives separately for each real adapter. The three
 related releases count as a single publisher in its geometric ratios.
+
+## A dense plane
+
+[plane_numbers.py](plane_numbers.py) recomputes the errors from the thirteen
+[site records](../inkling_warp_v11/phase_plane/measured/) for each
+release and checks the earlier paired optima or lower bounds. Ratios of
+changes in row lengths use downward bounds for addition and upward
+bounds for rotation before display rounding. The full direction supplies
+the actual rounded LoRA displacement. The compact controls use the same
+field fit, with an additional storage allowance for the wider one.

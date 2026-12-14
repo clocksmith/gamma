@@ -101,3 +101,6 @@ content, representation and restoration checks.
   Changing partners or adding a translation can escape this limit.
   [Learning a turn for coefficient coding](../inkling_warp_v11/phase_path/README.md)
   gives small gains and misses the prescribed transfer margin.
+* [Changing the plane](../inkling_warp_v11/phase_plane/README.md) escapes
+  the fixed-pair limit. Adding the same field reproduces the desired
+  change more closely. The advantage of the turn concerns row lengths.
