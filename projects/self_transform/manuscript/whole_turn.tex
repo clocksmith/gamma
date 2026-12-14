@@ -1,0 +1,61 @@
+\clearpage
+\subsection{Following a whole turn and checking recovery separately}
+
+On the earlier action histories, scoring only the first word did
+not measure which action followed a span of internal tokens.
+For this reason we tried a new sample from the
+\href{https://huggingface.co/Chris0105/Inkling-2-Mini-AntiLoop-LoRA/tree/a530cd43104fd80b6759d48cd582a4430c3810ee}{AntiLoop evaluation fixture}.
+Of 22 histories, 17 presented a stalled interaction and five required
+a specified next action. We generated a complete turn greedily,
+including any internal tokens in the budget of 256 new tokens.
+One prefix alone exceeded the 1,024-token total limit. Both arms
+took a loss on that history without a forward call. No agent action
+ran. The task grades the proposed next turn only.
+
+\begin{center}\small
+\begin{tabular}{lrrrrr}
+\toprule
+Model & Stalls /17 & Progress /5 & Repeats & Generated tokens & Facts /16\\
+\midrule
+@turn12Rows@
+\bottomrule
+\end{tabular}
+\end{center}
+
+The teacher completed the next-file request that base left unfinished.
+It then ran out of tokens on a sort-order oscillation which base
+completed. Neither produced a prohibited repeat. Our requirement of
+three fewer such repeats could not be met. The stall rule accepted a
+different action or a visible explanation of at least 15 characters
+without assessing its truth. The totals are bounded by both this rule
+and the budget. They cannot establish recovery of a workflow.
+
+After observing the first batch we also compared lengths on the
+19 histories both arms passed. AntiLoop gave shorter responses on
+eight, longer responses on seven and the same length on four.
+The median change was zero tokens. Conditioning on success
+excludes both histories on which the models differed in outcome.
+
+We checked each arm's incremental convolution and attention cache
+against full recomputation on four ordinary prompts at four steps.
+The top token agreed in all 32 comparisons. The largest absolute
+logit change was @turn12Err@. After removing the separate low-rank
+branch, the original full-vocabulary logits on 16 questions matched
+bit for bit. No change of a weight needed reversing here.
+
+\paragraph{The distinction for the editor.}
+This null result leaves two different possibilities. An edit may be
+faithful to the teacher on a comparison that neither can improve,
+or it may preserve the scored answer while losing an advantage
+elsewhere. A useful internal test needs an unedited error, an
+independently learned correction and a measurement of what the
+compact transformation adds to a simpler edit. The first two can
+be established without fitting the transformation. The same logic
+motivated the split between the learned and evolving proposer in the
+optimizer study. Keeping a useful capability and changing the rule
+that supplies it are separate interventions.
+
+The \href{https://github.com/clocksmith/gamma/tree/6612824b42cb1271902ba7242731b9be6e281b66/projects/self_transform/inkling_warp_v12/turns}{turn records}
+contain lengths, checksums, action types and equality tests. The
+scorer can reconstruct the decisions from these. Verifying the
+extraction from the full model output requires a fresh generation.

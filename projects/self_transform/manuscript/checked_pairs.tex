@@ -1,0 +1,57 @@
+\clearpage
+\subsection{Which costs can be removed from a switch?}
+
+\paragraph{Coverage on the checkpoint.}
+For the three output projections, we paired adjacent input
+coordinates, coordinates 64 apart within a head, or corresponding
+coordinates in neighboring heads. Inkling uses a relative position
+bias. No rotary operation here singles out the split halves.
+We reconstructed the original BF16 numbers from four verified
+shards and checked the grid test independently using their exponent
+and significand bits. The two membership tests agreed on all
+21,233,664 words. The most restrictive pairing excluded
+@cl12Excluded@\% of coordinates. The largest excluded fraction
+of squared weight magnitude was @cl12Energy@\%. This includes the
+eligible partners of ineligible words. These measurements concern
+coverage, without any learned coefficients.
+
+\paragraph{Generated changes at full dimensions.}
+We generated matrices with signed zeros, excluded words and valid
+grid pairs and applied two 30,012-byte programs. A second decoder
+computed the expected digest of each destination before timing.
+For each four-step cycle we installed the first, added the second,
+removed the first and removed the second. The order of the programs
+alternated across cycles. Every state agreed with the reference.
+On the six-thread host, setting up the five reference digests took
+@cl12Oracle@ seconds. This cost returns when a new combination
+requires registration.
+
+\begin{center}\small
+\begin{tabular}{llrrrrr}
+\toprule
+CPU & Check & Median & Peel & P99 & Max & Below 20 ms /100\\
+\midrule
+@cl12ClockRows@
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first four measurements are in milliseconds. Peel is the
+median for removing the earlier program with the later one
+still active. The single check requires exclusive ownership and
+verifies the outgoing words. The double check also verifies the
+incoming words. Neither met the requirement for every switch.
+The two machines differ both in instruction support and in threads.
+We cannot attribute the difference to either variable alone.
+
+\paragraph{A second implementation.}
+On software Vulkan we applied the same instructions to three
+shorter generated Doppler weight buffers, each with 16 full rows.
+All @cl12Switches@ accepted changes agreed byte for byte with the
+CPU implementation. Preflight rejected an overflow on the last
+site and a separate nonfinite input before any writes. Each
+transition returned a four-byte status and three 32-byte roots.
+A separate test read all the weights to check the comparison.
+The \href{https://github.com/clocksmith/gamma/tree/962bccf76b85237d5b70386fabf68c3a839565a1/projects/self_transform/inkling_warp_v12}{reference programs}
+give no physical GPU time and no evidence here of an improved
+answer. Their clocks do not include language inference.

@@ -1,0 +1,57 @@
+\clearpage
+\subsection{Turning pairs in a resident weight matrix}
+\label{sec:cl12}
+
+We want to know whether a useful correction comes from the displacement
+we learn, or from how the existing weights enter that displacement.
+A complex coordinate here means two real coordinates. Rotation
+couples their increments. The harmonic map uses a sine table and
+triangular updates. Neither the rounded transform nor the harmonic
+map is claimed to be holomorphic.
+
+\paragraph{The numerical domain.}
+Use integers in $(-2^{24},2^{24})$ with spacing $2^{-23}$ in
+weight units. These values have exact binary32 encodings. Include
+positive zero only. Reject nonfinite inputs. If either word of a
+pair lies outside this set, leave the pair unchanged. Otherwise accept
+the instruction only if both final integers remain in the set.
+Consequently the inverse can recover which pairs are eligible without a mask.
+An unchanged eligible pair is treated as eligible on the way back.
+The original binary32 buffer is authoritative. Its size for three
+$2304\times3072$ projections is 84,934,656 bytes, twice the space
+of binary16 storage.
+
+\paragraph{One instruction.}
+For signed-byte parameters $t,g,h,p,q$ per pair and $r$ per row,
+let $a=t/1024$ and $b=2a/(1+a^2)$ rounded to the nearest
+multiple of $2^{-14}$. With $R$ rounding an increment to an integer
+and $S$ a fixed 1,024-entry periodic sine approximation, apply the
+assignments left to right, top to bottom.
+\[
+\begin{array}{lll}
+x\gets x-R(ay) & y\gets y+R(bx) & x\gets x-R(ay)\\
+x\gets x+R(256g S(y)) & y\gets y+R(256h S(x)) &\\
+x\gets x+2^s rp & y\gets y+2^s rq &
+\end{array}
+\]
+The sine has period $2^{20}$ grid units. The step exponent $s$
+is a nonnegative integer at most five. Each assignment changes
+a single coordinate by a deterministic function of the other one
+and the instruction. Subtraction of the same increments in reverse
+order therefore recovers both integers exactly. This argument
+establishes injectivity on accepted states, including mixtures of
+eligible and excluded pairs. Removal of the first of two programs
+requires undoing the second, undoing the first and reapplying
+the second. The order matters even at the same physical layer.
+
+\paragraph{What more can a turn express?}
+Without rounding, exclusions or the other two operations, a fixed
+rotation block $P$ changes two columns $W_J$ by $W_J(P-I)$.
+The determinant of $P-I$ is $4\sin^2(\theta/2)$. With a nonzero
+angle modulo $2\pi$ in every block, the change has the rank of
+$W$ itself. A low-rank factorization cannot represent this change
+exactly at smaller rank. This statement supplies no lower bound on
+the rank needed for a decision. A large change may be irrelevant on
+the input distribution, and rounding itself can increase rank.
+The decisive comparisons use separately fitted shifts, ordinary
+shears and adapters under the same task loss.

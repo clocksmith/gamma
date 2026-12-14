@@ -1,0 +1,59 @@
+\clearpage
+\subsection{What has the reference adapter learned?}
+
+A perfect imitation on an insensitive task could preserve every
+measured answer while losing the behavior we wanted. We therefore
+tested three complete published attention adapters on the same
+checkpoint before attempting to imitate them. Each applied to every
+use of its target matrices, including the three occurrences of each
+repeated layer. We included both full gain and the half gain used in
+the published Hermes deployment. These are our measurements on the
+common CPU model. The publishers used other workloads and, in some
+cases, different base checkpoints.
+
+\paragraph{Predicting a continuation.}
+For 24 programs from
+\href{https://github.com/openai/human-eval}{HumanEval},
+we provided the canonical preceding tokens at every step.
+We averaged the loss and greedy accuracy within each body and then
+over programs. Stops count the number of programs for which the
+top token immediately after the given body ended the message.
+The last two columns concern a separate test.
+
+\begin{center}\small
+\begin{tabular}{lrrrrr}
+\toprule
+Reference & NLL & Greedy \% & Stops /24 & Pairs /20 & Margin \\
+\midrule
+@teacherRows@
+\bottomrule
+\end{tabular}
+\end{center}
+
+Hermes raised likelihood on @moreLikely@ programs. Every method
+matched two complete bodies. Hermes ended the message at the specified
+position @teacherStops@ times, down from @baseStops@. A continuation
+beyond the reference could still be valid. The largest change in
+average token accuracy was @bestChange@ percentage points. We had
+required one full point along with a drop in NLL of 0.05 or more and
+at least 17 favorable likelihood changes. No generated code ran.
+
+After the admission decision we included one additional position
+for the end token. The mean loss advantage for Hermes persisted
+(@hermesStopped@ against @baseStopped@), yet requiring the prescribed
+stop left only @hermesWhole@ complete match for Hermes and
+@baseWhole@ for the original model. The calculation uses the same
+reference paths. It cannot grade other correct ways to solve the tasks.
+
+\paragraph{Choosing between two repairs.}
+For 20 algorithms in
+\href{https://github.com/jkoppel/QuixBugs}{QuixBugs},
+Inkling chose between the original and corrected fragment in both
+orders. The margin averages the correct minus alternative logit.
+AntiLoop widened the margin on @loopMargins@ algorithms and gained
+no complete pairs. Our requirement of four extra pairs was impossible
+given the original performance. Each adapter preserved all fifteen
+initially correct factual choices. We retain the
+\href{https://github.com/clocksmith/gamma/tree/f2ae5f50fb55a855eda738934173ee7701ea5813/projects/self_transform/inkling_warp_v12/teachers}{scores and admission rules}
+as a record of a failed screen. A stronger preference for a known
+answer and a newly correct decision are different outcomes.

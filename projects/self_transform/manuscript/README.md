@@ -136,6 +136,12 @@ Pages 66–67 test [training the output rows](../inkling_warp_v11/phase_head/REA
 
 Page 68 separates [choosing coordinates before rounding](../inkling_warp_v11/phase_pivot/README.md) from [coupling directions across two tasks](../inkling_warp_v11/phase_pencil/README.md). Exact fits of the small transformations coexist with a loss in the larger projection.
 
+### I. Which changes alter the answer?
+
+Pages 69–70 compare [three complete attention adapters](../inkling_warp_v12/teachers/README.md) and [the next turn with AntiLoop](../inkling_warp_v12/turns/README.md). The latter fixed the progress timeout and introduced a new timeout on a stalled case.
+
+Pages 71–72 derive [a reversible map on the original FP32 buffers](../inkling_warp_v12/lifts/README.md) and separate [the real weight coverage](../inkling_warp_v12/response/COVERAGE.md) from [generated CPU timing](../inkling_warp_v12/packed_cpu/README.md) and [software Vulkan replay](../inkling_warp_v12/doppler/README.md).
+
 [Research assignment for the next experiment](RESEARCH_PROMPT.md)
 
 ## Build and verify
