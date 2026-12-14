@@ -14,7 +14,7 @@ Provision the same checkpoint as in [the public replay](../peft_live/REPLAY.md).
     source setup.sh
     bash lock.sh |cmp - LOCK.sha256
     nice -n 10 python3 -B -u run_bank.py --public-factors --out "$OUT"
-    python3 -B grade_bank.py "$OUT" >"$OUT/result.json"
+    python3 -B grade_sizes.py "$OUT" >"$OUT/result.json"
 
 Alternatively replace **only** the run_bank invocation with this pipe. The original run uses the same project.py code at the sending host, where MODEL is set.
 
