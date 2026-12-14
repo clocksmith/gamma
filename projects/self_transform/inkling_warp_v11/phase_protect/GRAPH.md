@@ -1,0 +1,31 @@
+# From three-word blocks to graphs of complex rotations
+
+The [local result](PROOF.md) certifies a maximum for blocks with two missing choices. A strip can have thousands. A fixed partition wastes room when several missing choices cluster in one block. We consider a different construction and identify the larger class of linear codes it belongs to. This text and the following calibration specification precede any generated training or request for physical data on this method.
+
+## Construction
+
+Give each eligible weight an oriented edge uv and an initial symbol b on the unit circle at one of the three cube roots of unity. Free phases g_u at the vertices produce occupied phases
+
+    z_uv = b_uv g_u conjugate(g_v).
+
+A spanning tree per connected component carries b = 1. Every other edge carries a full independent trit. From any observed word, choose the root phase 1 and propagate relative phases on the tree. Multiplying each non-tree phase by the inverse of its inferred relative phase recovers its trit. Equivalently, read the phase product around a fundamental cycle using conjugates on backward edges. If the graph has n edges, v vertices and c components the number of free trits is n − v + c. Verify the identity for all starting phases, including non-identity roots. The code is an ordinary linear quotient over the field of three elements.
+
+Use offsets modulo three within the observable intervals of width three through seven. All three phases are available in the interior. At an endpoint only one phase is excluded. A coordinate of width two can always carry a binary digit, alone and with no coupling. Width one carries none. The assignment of graph positions is independent of the original offset, except for information billed in the local framing.
+
+## A certificate for all commands
+
+Retain only the edges at endpoints. Sort vertices by repeatedly taking one with remaining degree at most two, deleting the incident edges. Count parallel edges separately. If this terminates with no edge, fill the vertices in the reverse order. For any fixed neighbor, each earlier edge has at most one forbidden choice for the vertex now being assigned. Two constraints cannot forbid all three phases. Fill isolated vertices with the identity. A legal representative exists for **every** independent string of trits. Nothing about the actual adapter bytes was assumed. At most two choices need rejection per vertex. This includes cases where neither endpoint's missing value can be predicted. The final decoder uses the chosen graph identifier, never the peeling order or the pattern of exclusions.
+
+Failure to find that ordering is only a failure of the certificate. For example, three parallel edges can share one forbidden difference and admit many solutions. They can also forbid all three differences and admit none. The three-core test treats both cases alike. A different graph, a solution of the residual constraints, or a different code can do better. The condition is related to [group coloring](https://epubs.siam.org/doi/abs/10.1137/19M1300546) and to encoding with defects known at write time in [memory rewriting by message passing](https://arxiv.org/abs/1502.00189). These precedents rule out describing coloring, phase cancellation or peeling alone as a new algorithm.
+
+## Comparators and limits
+
+Choose one reference vertex and fix its phase. Delete its column from the incidence matrix. The remaining construction is a sparse linear generator. A compiler with that same incidence pattern operating on integers modulo three implements exactly the same method. A general sparse ternary generator can use one, two, three or more variables per position. Given an invertible set of pivot observations it also decodes by solving the pivot equations and subtracting the resulting shifts. On a peelable pattern each nonzero coefficient of a variable also rules out at most one choice. We give that alternative its own equally charged procedure. Our certificate cannot establish a separation from the class containing it.
+
+Each vertex choice used in the peeling proof can discharge at most two restrictions, whence at least ceiling(e/2) choices on e endpoint edges for this proof technique. In a connected graph the last deletion covers none, so v−1 ≥ ceiling(e/2) is necessary. This lower bound on the redundancy of **this certificate** is not an information bound for all methods. The stronger physical comparator gets two observations per single-neighbor position and three per double-neighbor position, already knows every starting value and needs neither a recovery index nor any side information. With s and t such positions the entire observable alphabet has size at most 2^s 3^t, even if the decoder reads real numbers. For any fixed allowed part of the array this is an absolute upper bound on the number of independent requests. It is exact if the adaptive mixed radices are supplied to both sides for free.
+
+## Four-state comparison
+
+For a block of n non-singleton weights, record their offsets in powers of i. The relative parities of the phases carry n−1 bits. There are two ways to realize all those relative parities. Assign a binary k-vector to each interior position using only its address. The second command is the sum of the vectors selected by the upper bit of the final phase. On each interior position that must flip parity, the two orientations of a quarter turn select either upper bit. Endpoint flips allow only one direction. Either of the two allowed parity patterns can therefore send all k bits when its flippable columns span the k-dimensional space.
+
+A pattern of available columns suffices for **every** relative parity request if every bipartition of the interior columns has a spanning side. This is equivalent to every two nonzero binary linear forms being simultaneously nonzero on at least one interior column. Indeed otherwise the columns lie in the union of two kernels. Conversely the two nonspanning sides of a bad partition supply two annihilators. With full row rank this is the [intersecting linear code](https://arxiv.org/abs/2406.04034) condition. It is exact for this spanning-side test. A method that uses both partial images at once could have a different criterion. A failed block may instead send n bits of plain parity, paying for the change of mode.
