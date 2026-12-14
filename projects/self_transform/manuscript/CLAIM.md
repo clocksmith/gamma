@@ -96,3 +96,8 @@ content, representation and restoration checks.
   It cannot exclude the same ranks after rounding. The
   [phase limit](../inkling_warp_v11/radius/README.md) concerns
   reorientation of fixed pairs. It allows unlimited angle information.
+* [Finite optimization](../inkling_warp_v11/phase_exact/README.md) resolves
+  the four remaining single-step comparisons at the level of pooled releases.
+  Changing partners or adding a translation can escape this limit.
+  [Learning a turn for coefficient coding](../inkling_warp_v11/phase_path/README.md)
+  gives small gains and misses the prescribed transfer margin.

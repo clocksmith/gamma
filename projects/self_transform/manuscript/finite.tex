@@ -1,0 +1,53 @@
+\subsection{Does the integer turn rescue the fit?}
+
+A rounded turn can change length by a fraction of a grid step even
+when its real version preserves it. On the four unresolved releases
+we let every adjacent pair choose its best turn independently.
+Put $M=16384$, $u=j/M$ for $-M\leq j\leq M$ integer, and round
+$2u/(1+u^2)$ to the same grid. The wider comparison permits
+independent quarter turns before and after this lift.
+
+There is no need to guess which angles to try. For a current integer
+squared error $E>0$, any improvement requires
+\[
+ |(z-w)+iu(z+w)|^2\leq(1+u^2)(\sqrt{E-1}+25/8)^2 .
+\]
+This follows from the rounding bound and the ideal multiplier
+$(1+iu)/(1-iu)$. The \href{https://github.com/clocksmith/gamma/tree/21b4b5bbca45ffa4678ee01b1a3b3e39bc7f7ebf/projects/self_transform/inkling_warp_v11/phase_exact}{search}
+rounds the right-hand bound outward, solves a quadratic inequality
+in integers and examines every remaining candidate until an exact
+match or exhaustion. The loss separates across @finiteCases@ pairs.
+A second implementation recomputed every attained error.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+& \multicolumn{2}{c}{Turn on weights} & \multicolumn{2}{c}{Code the update}\\
+Adapter & Best & Wider & Rank eight & Adaptive phase\\
+\midrule
+@finiteRows@
+\bottomrule
+\end{tabular}
+\end{center}
+
+Relative norm errors in percent use the direct integer merge as target.
+The wider map beat four-bit rank eight at @angleLoss@ of 52 projections
+and adaptive phase at @angleLossPhase@. Pooling by release, rank eight
+won all four comparisons, completing the other five exclusions.
+The wider oracle cost 8,847,424 bytes per projection against 21,760.
+All @finiteMoves@ changes reversed. This result is specific to one
+turn with fixed partners.
+
+\paragraph{Use angles for coding instead.}
+Following \href{https://arxiv.org/abs/2406.11235}{QTIP}, we used the
+preceding four bits to help decode a pair of coefficients. We trained
+seven maps on simulated coefficients, choosing a turn that varies
+with radius among the three paired maps. On the \href{https://github.com/clocksmith/gamma/tree/176c130df43f390fa61f7d4521753198358604f5/projects/self_transform/inkling_warp_v11/phase_path}{27 known matrices}
+at layers 11, 17 and 23 the selected turn improved on the strongest
+compact control on @pathLower@ releases. The geometric reduction across
+publishers was @pathPercent@\%. None reached 1\%.
+Allowing 5,376 shared bytes for independent centers instead of 432
+left the turn @pathExtra@\% above their error. These comparisons use
+unrounded updates as targets. They do not measure answer quality.
+\clearpage

@@ -274,3 +274,14 @@ The [radial bound](../inkling_warp_v11/radius/BOUND.md) concerns a different
 target, the direct integer merge. For every release we pool only the
 thirteen projection sites absent from the earlier response experiment.
 Total inverse counts include all twenty sites.
+
+## Integer optima and learned paths
+
+[finite_numbers.py](finite_numbers.py) checks the exact integer witnesses against the
+direct merges in the [common matrix study](../inkling_warp_v11/radius/README.md).
+Each of the four pooled comparisons remaining after the radius bound covers
+thirteen projections. The layer exception counts are descriptive.
+The [training comparison](../inkling_warp_v11/phase_path/PLAN.md) fixes the
+selected function on generated inputs and compares it with the strongest
+of the compact alternatives separately for each real adapter. The three
+related releases count as a single publisher in its geometric ratios.
