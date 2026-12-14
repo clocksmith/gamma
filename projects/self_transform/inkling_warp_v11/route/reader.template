@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Can a reversible edit beat LoRA? · Self-Transform</title>
+<style>
+:root{--paper:#f6f5f0;--ink:#222d35;--muted:#4c5f68;--rule:#d6dad4;--blue:#21467f;--good:#006952;--bad:#ac341e}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.54 system-ui;font-variant-numeric:tabular-nums}
+main{max-width:1152px;padding:32px 28px 56px;margin:auto}header{border-top:4px solid var(--ink);padding:20px 0 12px}
+h1,h2,.num{font-family:Georgia,serif;font-weight:400;margin:0;line-height:1.14}h1{font-size:clamp(34px,5vw,58px);letter-spacing:-.04em}
+h2{font-size:28px;margin:0 0 10px}p{margin:8px 0 16px;max-width:81ch;color:var(--muted)}
+.eyebrow,legend,.tag{font:600 12px/1.4 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+.eyebrow{display:flex;justify-content:space-between;flex-wrap:wrap;color:var(--blue);margin-bottom:14px}
+.small{font-size:14px}.filters{display:flex;flex-wrap:wrap;gap:18px;align-items:end;margin-bottom:22px}
+fieldset{padding:0;border:0;margin:0;min-width:0}.seg{display:inline-flex}button,select{border:1px solid #7d888e;padding:8px 14px;background:white;border-radius:4px;font:inherit;color:var(--ink);cursor:pointer}
+select{max-width:100%;font-size:15px}label{display:block;max-width:100%}label span,legend{display:block;font-size:14px;margin:0 0 5px;color:var(--muted)}
+button[aria-pressed=true]{background:var(--blue);color:white;border-color:var(--blue)}.seg button{border-radius:0}.seg button+button{border-left:0}
+:focus-visible{outline:3px solid #ba5b0c;outline-offset:3px}.score{background:white;border-top:2px solid var(--blue);padding:20px}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.num{font-size:clamp(27px,3.6vw,42px);margin:5px 0 0;letter-spacing:-.02em}
+.tag{color:var(--muted)}.pos{color:var(--good)}.neg{color:var(--bad)}section{padding-top:32px}
+.tablebox{overflow:auto;max-height:650px;background:white;border-top:1px solid var(--rule)}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:14px;white-space:nowrap}
+th,td{text-align:right;padding:9px 14px;border-bottom:1px solid var(--rule)}
+th:first-child,td:first-child{text-align:left}
+th{position:sticky;top:0;background:#e8ebe8;font-size:13px;z-index:5}
+tbody .primary{background:#e5f2ee}tbody .secondary{background:#e6ecf7}
+.bar{height:9px;min-width:94px;background:#e8eceb}.bar i{height:100%;display:block;background:#82959a}.primary .bar i{background:var(--good)}.secondary .bar i{background:var(--blue)}
+button.link{padding:2px 4px;font-weight:600;background:transparent;text-decoration:underline;text-underline-offset:3px;border:0;text-align:left}
+#detail{border-top:1px solid var(--rule);margin-top:16px;padding-top:12px}
+#detail p{margin:0 0 6px;max-width:100%;font-size:15px}#detail p:last-child{margin:0}
+#classes{display:grid;grid-template-columns:repeat(16,1fr);gap:5px}
+#classes button{padding:8px 0;font:600 14px/1.25 ui-monospace,monospace;border-color:transparent}
+#classes button.pos{background:#d1ebdf}#classes button.neg{background:#f4dace}
+#classes button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:0;color:var(--ink);border-color:white;background:#fff7b1}
+#inspect{margin-top:18px}.foot{border-top:1px solid var(--rule);margin-top:25px;padding-top:14px}
+@media(max-width:720px){main{padding:20px 14px}.score{padding:14px}.nums{grid-template-columns:repeat(2,1fr)}#classes{grid-template-columns:repeat(8,1fr)}.filters{gap:12px}td,th{padding:7px 10px}}
+@media print{.tablebox{max-height:none;overflow:visible}button,select{color:var(--ink)!important}#classes{display:none}}
+</style></head>
+<body><main><header>
+<div class="eyebrow"><span>Self-Transform &nbsp; / &nbsp; Inkling 2 Mini</span><span>Development results &nbsp; · &nbsp; CLINC150</span></div>
+<h1>Can a reversible edit beat LoRA?</h1>
+<p>We compared 27 methods on the same 1,024 requests and 64 destinations. The strongest reversible edit and an equal-size external classifier tied at 994 correct. Both read the same evidence from Inkling.</p></header>
+<div class="filters">
+<fieldset><legend>Reversible edit</legend><div class="seg"><button id="FQ01">FQ01 · lattice</button><button id="BF01">BF01 · signs</button></div></fieldset>
+<label><span>Compare with</span><select id="opponent"></select></label>
+</div>
+<div class="score" aria-live="polite">
+<div class="nums" id="nums"></div><div id="detail"></div>
+</div>
+<section><h2>Accuracy and storage</h2>
+<p class="small">Select a method to compare its individual decisions. Bars run from zero to 100%. Packet bytes exclude decoded tensors, shared assets and temporary memory. Timing covers the final readout on cached inputs, averaged over 1,024 separate calls.</p>
+<div class="filters"><label><span>Order methods by</span><select id="sort"><option value="correct">Most correct</option><option value="byte_count">Fewest stored bytes</option><option value="read_ns">Shortest readout time</option></select></label>
+<label><span>Show methods</span><select id="scope"><option value="all">All 27</option><option value="matched">At most 18,496 bytes</option><option value="primary">Eight named controls and two edits</option></select></label></div>
+<div class="tablebox" role="region" aria-label="Accuracy and storage" tabindex="0"><table><thead><tr><th>Method</th><th>Correct</th><th>Accuracy</th><th>0–100%</th><th>Packet B</th><th>Decoded B</th><th>Readout µs</th><th>Probe changes /16</th></tr></thead><tbody id="scores"></tbody></table></div>
+<p class="small" id="shown"></p>
+</section>
+<section><h2>Where did the answer change?</h2>
+<p class="small">Each cell represents 16 requests from one destination. A plus means the reversible method got more correct. Click a cell to inspect all 16 predictions. The source numbers index the public validation file from zero.</p>
+<div id="classes" aria-label="Change in correct answers by class"></div>
+<div id="inspect"></div>
+<div class="tablebox" role="region" aria-label="Individual predictions" tabindex="0"><table><thead><tr><th>Source row</th><th>Correct destination</th><th id="myLabel"></th><th id="otherLabel"></th><th>Outcome</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+<section class="foot small"><h2>How to read the comparison</h2>
+<p>The 512 fitting requests and 256 selection requests all came from the training source. Evaluation used separate public validation requests. The 64 output codes are arbitrary. Base Inkling has never been taught their assignment. All fitted methods had access to the same labels.</p>
+<p>Each edit must gain at least five percentage points over each of eight fixed low-rank controls. The one-sided class sign tests use a joint Holm correction across 16 comparisons at 0.025. Every other comparison is descriptive. Changes on any of the 16 unrelated unrestricted predictions fail the retention check.</p>
+<p>A full-size classifier and compressed classifiers can use the very same hidden states. In particular, decoding FQ01 externally gives identical scores. Beating a specific rank does not establish an advantage from changing the weights in place. See the accompanying tables for end-to-end calls, the memory ledger and the separate reversal checks.</p>
+</section></main>
+<script type="application/json" id="dataset">@@REPORT@@</script>
+<script>
+'use strict'
+const data=JSON.parse(document.getElementById('dataset').textContent)
+const $=id=>document.getElementById(id)
+const entries=Object.keys(data.summary),controls=data.controls
+const labels={base:'Base Inkling',BF01:'BF01 · signs',FQ01:'FQ01 · lattice',FQ_raw:'FQ01 · uncorrected',E8:'External E8',binary:'Binary classifier',ridge:'Full ridge',nearest:'Nearest neighbor',tfidf:'Text · TF-IDF',four15:'LoRA 15 · 4 bits',byte8:'LoRA 8 · int8',half4:'LoRA 4 · FP16',tied512:'Tied signs · 512 B',tied2048:'Tied signs · 2,048 B',uncentered_sign:'Uncentered signs'}
+const clean=s=>s.replaceAll('_',' ')
+const fmt=x=>x==null?'—':x.toLocaleString('en-US')
+const print=k=>{const m=k.match(/^(adam|warm|rr)(\d+)$/);return labels[k]||(m?('LoRA '+m[2]+' · '+({adam:'AdamW',warm:'warm start',rr:'regression'}[m[1]])):k)}
+const html=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const sign=x=>x>0?'+'+x:x===0?'0':'−'+Math.abs(x)
+const color=x=>x>0?'pos':x<0?'neg':''
+const acc=n=>(100*n/1024).toFixed(2)+'%'
+const score=k=>data.summary[k]
+const pct=k=>acc(score(k).correct)
+const short=k=>fmt(score(k).byte_count)+' B'
+let arm='FQ01',opp='warm8',which=0
+function setOpponent(k){
+ if(k===arm)return
+ opp=k
+ $('opponent').value=k
+ render()
+}
+function select(k){
+ if(k===opp)opp=arm
+ arm=k
+ $('opponent').replaceChildren(...entries.filter(x=>x!==k).map(x=>new Option(print(x),x)))
+ $('opponent').value=opp
+ for(const h of ['BF01','FQ01'])$(h).setAttribute('aria-pressed',String(h===arm))
+ render()
+}
+function summary(){
+ const a=score(arm), b=score(opp), r=data.comparison[arm][opp]
+ const box=(key,val,note,style='')=>'<div><div class="tag">'+key+'</div><div class="num '+style+'">'+val+'</div><small>'+note+'</small></div>'
+ const net=a.correct-b.correct
+ $('nums').innerHTML=box(arm,pct(arm),a.correct+' correct · '+short(arm))+box(print(opp),pct(opp),b.correct+' correct · '+short(opp))+box('Net change',sign(Number(r.accuracy_difference_pp.toFixed(2)))+' pp',r.corrected+' gained · '+r.broken+' lost',color(net))+box('Classes won',r.classes_won+' / 64',r.classes_tied+' tied · '+r.classes_lost+' lost')
+ const p=r.in_holm_family?'Adjusted p = '+r.holm_adjusted_p.toPrecision(3)+'. This comparison '+(r.control_pass?'passed.':'failed.'):'Descriptive comparison, outside the adjusted test family.'
+ $('detail').innerHTML='<p><strong>'+p+'</strong></p><p>'+arm+' '+(data.gates[arm]?'passed':'failed')+' the full eight-control accuracy test and changed '+a.changed+' of 16 unrestricted predictions.</p>'
+}
+function table(){
+ const key=$('sort').value,scope=$('scope').value
+ const shown=entries.filter(k=>scope==='all'||(scope==='matched'?score(k).byte_count<=18496:controls.includes(k)||k==='BF01'||k==='FQ01'))
+ shown.sort((x,y)=>(score(x)[key]-score(y)[key])*(key==='correct'?-1:1)||x.localeCompare(y))
+ $('scores').innerHTML=shown.map(k=>{
+  const v=score(k),label=k===arm?'<strong>'+print(k)+'</strong>':'<button class="link" data-key="'+k+'">'+print(k)+'</button>'
+  return '<tr class="'+(k===arm?'primary':k===opp?'secondary':'')+'"><td>'+label+'</td><td>'+fmt(v.correct)+'</td><td>'+pct(k)+'</td><td><div class="bar"><i style="width:'+pct(k)+'"></i></div></td><td>'+short(k).replace(' B','')+'</td><td>'+fmt(v.extra)+'</td><td>'+(v.read_ns/1024000).toFixed(2)+'</td><td>'+fmt(v.changed)+'</td></tr>'
+ }).join('')
+ for(const b of $('scores').querySelectorAll('button'))b.onclick=()=>{setOpponent(b.dataset.key);$('opponent').focus()}
+ $('shown').textContent=shown.length+' methods shown. '+(shown.includes(opp)?'The comparison is highlighted in blue.':'The selected comparator is outside this filter.')+' A dash means unmeasured or inapplicable.'
+}
+function inspect(i){
+ which=i
+ const buttons=$('classes').querySelectorAll('button')
+ buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
+ const name=k=>html(clean(data.classes[k]))
+ $('inspect').innerHTML='<strong>'+name(i)+'</strong> · '+buttons[i].title.split(' · ')[1]
+ $('myLabel').textContent=arm
+ $('otherLabel').textContent=print(opp)
+ $('rows').innerHTML=data.requests.map(([src,l],idx)=>{
+   if(l!==i)return ''
+   const x=data.pred[arm][idx], y=data.pred[opp][idx], diff=Number(x===l)-Number(y===l)
+   return '<tr><td>'+src+'</td><td>'+name(l)+'</td><td>'+name(x)+'</td><td>'+name(y)+'</td><td class="'+color(diff)+'">'+(diff>0?'Gained':diff<0?'Lost':x===l?'Both correct':'Both wrong')+'</td></tr>'
+ }).join('')
+}
+function render(){
+ summary()
+ table()
+ const pairs=data.classes.map(()=>[0,0])
+ data.requests.forEach(([_,l],i)=>{pairs[l][0]+=Number(data.pred[arm][i]===l);pairs[l][1]+=Number(data.pred[opp][i]===l)})
+ $('classes').replaceChildren(...pairs.map(([x,y],i)=>{
+  const b=document.createElement('button')
+  b.textContent=sign(x-y)
+  b.className=color(x-y)
+  b.title=clean(data.classes[i])+' · '+arm+' '+x+'/16, '+print(opp)+' '+y+'/16'
+  b.setAttribute('aria-label',b.title)
+  b.onclick=()=>inspect(i)
+  return b
+ }))
+ inspect(which)
+}
+for(const k of ['BF01','FQ01'])$(k).onclick=()=>select(k)
+$('opponent').onchange=e=>setOpponent(e.target.value)
+$('sort').onchange=$('scope').onchange=table
+select(arm)
+</script></body></html>
