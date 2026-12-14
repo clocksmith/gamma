@@ -1,0 +1,17 @@
+# Can an actual Inkling layer use the two-byte live array?
+
+This is the arithmetic and integration protocol for the systems path. There is no new paired-program training here. Keep the [rank test](../slot_calls/RANK.md) first and all reserved requests closed. This test alone cannot qualify a panel of specialists or demonstrate a speed advantage.
+
+## Claim and falsifier
+
+A numerical inverse can halve storage against a live BF16 matrix plus a BF16 backup and then lose the saving if the serving kernel creates another matrix. Read the three output projections for layers 11, 17 and 23 directly into a single 42,467,328-byte allocation. Leave their bytes out of every other weight collection. At rest read BF16. In the active states read FP16 directly from the same addresses. Expand only in registers inside the dot product, accumulate in FP32, with no persistent decoded view, cache or reload of those projections. The other 819 tensors and the seven visits to the edited sites must stay intact. No physical GPU.
+
+Fail on a duplicate weight buffer, hidden conversion cache, loss of a visit, hash failure, or unrecovered logit bit on leaving the model alone. Report loading and verification separately. Recompute the original combined hash by expanding the returned bytes in short chunks only for the digest. Charge validation workspace and retained factors including any padding separately. The live code must not use verification metadata to choose a preimage.
+
+## Product checks before live execution
+
+At the actual 2,304 by 3,072 shape, check both active formats against an independent double-precision product for synthetic matrices, signed zeros, subnormals and all three real unedited projections. Compare zero, one, two and three active low-rank factors with a separately accumulated overlay. Include a single input, several simultaneous requests and an irregular final block. Require relative Frobenius error below 0.00001 on every nonzero product in these tests. Reject invalid formats, rank or dimensions before output. No extra persistent product matrix. Reference arrays in the tests are a separate cost and must never be imported as recovery data.
+
+The unmerged implementation must get a fair chance. Apply its two small products inside the same call and compare with a separate optimized library implementation. A pointer change that edits no model weights should not be charged a full write or a verification hash for immutable projections. For a registered merged change require the same complete preflight on the original source, immutable programs, exclusive ownership, a position-sensitive digest of all three destinations and an independent last flat digest. A conventional indexed merge keeps a short separate stream and preserves the requested arithmetic at every coordinate. A change to the two-byte format must beat this control too before attributing a result to in-band recovery.
+
+A causal session protocol will bind each factor packet, the size of the serving batches, workload, baseline implementations and scores before any new serving measurement. The first four-job roster failed [on its original Hemlock factual test](../speech_tasks/SECOND.md). The second is a development attempt. A failed job remains a failed job regardless of exact recovery. At least one previously qualified specialist is needed for an individual full-model integration test. Report those checks separately from a four-skill comparison.
