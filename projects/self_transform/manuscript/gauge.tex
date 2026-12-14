@@ -1,0 +1,66 @@
+\subsection{Can the adapter carry its own rounding correction?}
+
+Keep every rounded weight exactly as in an ordinary merge.
+Instead change the coordinates of the resident LoRA.
+Write its two factors as $B,A$ with inner dimension $r$.
+Rotating columns $j,k$ of $B$ and the corresponding rows
+of $A$ by a quarter turn sends each pair $(x,y)$ to $(-y,x)$.
+The product $BA$ stays the same. The operation changes only
+order and signs, including in BF16. We first orient each input
+row by its first sign bit and sort the oriented rows. When
+these rows are distinct, reading their order and signs
+recovers the transformation. Undo returns this canonical
+adapter. Retaining the publisher's initial ordering would
+be a different requirement.
+
+\paragraph{A capacity bound.}
+There are exactly $r!\,2^{r-1}$ rank transformations generated
+by such turns. A quarter turn implements a transposition with
+one sign change. After any prescribed permutation, two turns
+on each remaining pair of sign mismatches realize every
+orientation-preserving choice.
+This is maximal for fixed, orientation-preserving invertible
+linear maps $G$ for which $G$ and $G^{-\top}$ preserve
+representability of \emph{every} finite factor vector. The
+convex hull of those vectors is a cube. Both maps send the
+cube into itself, so both determinant magnitudes are at most
+one. Their product is one. Volume equality forces a cube
+symmetry, hence a signed permutation by the incident edges
+at a vertex. This counts maps under fixed zero-sign conventions.
+Reciprocal powers of two can work on a restricted exponent range.
+
+\paragraph{What the extra capacity buys.}
+We
+\href{https://github.com/clocksmith/gamma/tree/4e34f5cb61f61c524edb8ed3592b0668ed7a21dc/projects/self_transform/inkling_warp_v11/native_gauge}{tested}
+all 120 attention matrices of AntiLoop, a published rank-32
+adapter. Naive subtraction missed @gsBad@ original words.
+Snapping to eligible starts still missed @gsNear@.
+The entire ambiguity across @gsWord@ weights took @gsBits@ bits.
+In isolation, @gsAlone@ matrices had sufficient quarter-turn
+capacity and @gsLocal@ had sufficient permutation capacity.
+Pooling all 120, even fixed disjoint pairs gave 3,840 bits.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Representation & Extra bytes & Factor pairs changed & Install (s) & Undo (s)\\
+\midrule
+@gsRows@
+\bottomrule
+\end{tabular}
+\end{center}
+All rows use @gsFactors@ resident factor bytes. The times
+include preflight and checked writes on one CPU thread.
+Every active matrix matched the ordinary binary16 result,
+and all starts returned exactly. Summing the products in
+permuted order differed once in binary64
+($3.39\times10^{-21}$). We merge in canonical order.
+Simple reordering saved
+the same @gsBytes@ bytes. The additional sign choices were
+unnecessary. \href{https://arxiv.org/abs/2612.05001}{Factor
+symmetry} and
+\href{https://www.sciencedirect.com/science/article/pii/S0920548926000541}{encoding
+by permutation} have precedents. What matters here is
+how little information was lost under this starting alphabet.
+\clearpage

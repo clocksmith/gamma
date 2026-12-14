@@ -108,3 +108,7 @@ content, representation and restoration checks.
   stores the missing rounding information in active words. The count is
   optimal on the free positions. The comparison about the number of
   changes missed its twofold target. All factors remain available.
+* [Rank-coordinate turns](../inkling_warp_v11/native_gauge/README.md)
+  can restore all 120 ordinarily merged projections while the complete
+  adapter remains resident. Unsigned permutations suffice. Exact recovery
+  covers the compiled factors and the starting binary16 model arrays.

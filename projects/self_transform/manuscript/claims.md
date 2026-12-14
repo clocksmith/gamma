@@ -311,3 +311,13 @@ The same script recomputes [physical perturbations](../inkling_warp_v11/native_e
 from exact integer sums on 16 query matrices, 18 public output matrices
 and eight local output matrices. The percentages are reductions of
 pooled squared error relative to ordinary merging within each group.
+
+## Equivalent rank coordinates
+
+[gauge_numbers.py](gauge_numbers.py) recomputes the full mixed-radix
+bit count, the single-site and pooled capacity tests and wall times
+from the [site and operation digests](../inkling_warp_v11/native_gauge/measured).
+The [bound](../inkling_warp_v11/native_gauge/PROOF.md) assumes that a
+fixed invertible linear change and its inverse transpose can be used
+on every possible finite vector. Dyadic rescaling of specific factors
+does not meet that premise.
