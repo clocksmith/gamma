@@ -1,0 +1,7 @@
+# Additional syntax control
+
+On the first eight **base** functions, none satisfied the frozen Hemlock subset, five began with Python-style def and three with parenthesized define. We saw their leading text and return counts. No adapted function had been generated. Keep the original gate and evaluation unchanged. This diagnostic can explain success and cannot promote a method.
+
+Check whether an external deterministic translator can already recover the requested behavior. Translate one small Python-style or Scheme-style function with two named integer inputs into the bounded arithmetic tree. Allow a single surrounding fence. Only a matching name, the ordered parameters, conditional returns, comparisons and simple arithmetic are admissible. Use no examples, labels, known condition, task-specific literals, fallback answers, or second model calls. Render accepted trees into canonical Hemlock and require the same independent grammar and all 324 comparisons. Preserve correct native Hemlock. Report translated and strict successes, including paired disagreements, for the base and the adapter.
+
+This is a deliberately generous alternative for a new target language. Error on all inputs of one function counts once. Failure to translate may reflect the limited syntax. Only a semantically accepted translation establishes that the original already encoded the desired behavior in the permitted fragment. No program ever goes to a compiler or unrestricted execution environment.
