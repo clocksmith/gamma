@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Offline receipt replay. No device, model, prompts, external services or labels.
+set -euo pipefail
+cd "$(dirname "$0")"
+export PYTHONDONTWRITEBYTECODE=1
+shasum -a 256 -c --quiet ./*.sha256
+python3 -B recount.py | cmp - TABLES.md
+python3 -B gpu/report.py receipts/gpum01 | cmp - GPU-TABLE.md
+python3 -B gpu/twin_report.py receipts/twin01 | cmp - TWIN-TABLE.md
+python3 -B words_report.py | cmp - WORDS-TABLE.md
+python3 -B quadrant_report.py | cmp - QUADRANT-TABLE.md
+python3 -B route_report.py | cmp - ROUTE-TABLE.md
+python3 -B paths_report.py | cmp - PATH-TABLE.md
+python3 -B payback.py | cmp - PAYBACK-TABLE.md
+printf '%s\n' 'ST15 receipt tables match.'

@@ -51,6 +51,14 @@ target updates from the public specialist preserved its 15 successes.
 See the [decision](inkling_warp_v14/DECISION.md)
 and [offline verification](inkling_warp_v14/REPLAY.md).
 
+[ST15](inkling_warp_v15/README.md) isolated the compact program's
+attention changes. They preserved all 15 correct functions, even when
+the model was forced to use the original experts and mixture weights.
+Both forced variants lost a factual answer. The rank-one correction
+added 0.635% to paired WebGPU block time on a fixed trace. The
+[verification script](inkling_warp_v15/verify.sh) checks recorded results
+without running the model.
+
 ## Sequential adaptation
 
 [Shift audit](shift_audit_v1/README.md) compares an endpoint bound with exact replay on recorded streams. It includes the failed rolling-window speed test and the separate MovieLens accuracy result. Run `./replay.sh check` from that directory.

@@ -1,0 +1,30 @@
+# ST15 | What actually changes when Inkling specializes?
+
+**One compact program solved 15 of 16 Hemlock functions with only its attention corrections active.** The same program restricted to its router changes solved none. Four demonstrations already solve all 16. This is a study of how the behavior is implemented and what it costs. Self-Transform remains at **Rung 2**.
+
+## Results from one resident checkpoint
+
+| Question | Finding | Evidence |
+|---|---|---|
+| Which parts of the trained edit suffice? | Q/K/V alone preserved all 15 successes. The public specialist preserved its own 15 successes with those parts removed. | [Masks and CPU timing](HEMLOCK.md) |
+| Do the resulting changes in expert choices carry the coding gains? | Expert membership changed at 63.82% of positions. Forcing both original choices and their weights preserved all 15 correct functions and lost one factual answer. | [Paired intervention](PATH-RESULT.md) |
+| Could merging the rank-one sidecar save 5%? | The correction took about 0.55% of CPU time inside the measured operations. On staged physical WebGPU its paired overhead was 0.635% of GPU block time. Whole-request savings remain unmeasured. | [Inconclusive first run](GPU-RESULT.md) · [Same-submission comparison](TWIN-RESULT.md) |
+| Can small bias changes be combined independently? | Of 3,051 individually safe moves, 1,365 **pairs** conflicted. A compatible selection of 2,167 moves preserved all 15,216 protected ordered expert lists. It changed many other lists and did not reduce measured load imbalance. | [Proof](ROUTES.md) · [Live replay](ROUTE-RESULT.md) |
+| Can adjacent weights supply a dictionary? | A seven-direction basis captured 0.012576% of one successful attention edit's squared movement. | [Quadrant experiment](QUADRANT-RESULT.md) |
+| Can a different order of reading improve sentence tagging? | Reversing the middle pass solved five of 80 complete sentences. Shuffling solved six. | [Reading experiment](WORD-RESULT.md) |
+
+The [mechanism note](GEOMETRY.md) explains the original hypotheses and how to falsify them. The tables above record the subsequent evidence. No reserve contributed to any result.
+
+## What can pay for another fit?
+
+The next cost lever is the number of recurrent visits. [The shortcut protocol](SHORTCUT.md) compares plain exits with tiny predictors for the missing state. At 36 visits the graph drops 12 of 48 blocks. Time still depends on prefill, the number of generated tokens, caching, branch costs and the final vocabulary projection.
+
+There is a large difference between **reusing** an existing program and commissioning **another** fit. The 16 recorded rank-one [update clocks](../inkling_warp_v14/receipts/direct.jsonl) sum to 335.618 seconds, excluding initialization, validation, activation fitting and final checks. The installed attention-only [reference](receipts/masks01.jsonl) spent 112.303 seconds generating 16 answers. If an extra fit cost just those updates and a new method really saved 25% per set, 192 requests at that batch size would cover the extra cost. A 10% total saving would require 320 requests. These numbers are a sensitivity calculation. No two-pass timing follows from a block count.
+
+[Payback scenarios](PAYBACK-TABLE.md) assume a ready baseline and round up to complete sets of 16. For incremental setup C, baseline time T, fractional time saved s and required net saving t, the number of sets N must satisfy N × T × (s − t) ≥ C. With no extra setup and equal quality, a cheaper schedule pays off immediately. For an actual comparison include fitting, validation, setup, switching, verification and restoration on each side using measured times. Rerun `python3 -B payback.py --upfront 0` to see the already-fitted case.
+
+[Prefix reuse](PREFIX.md) asks a different question about bias-only changes in counterfactual replay. A cache must match a fresh run under the new program. For a product that can activate a change only from the next token, simply keep the cache. Neither protocol is a result.
+
+## Recount without a device
+
+Run `bash verify.sh` here with Python 3.10 or newer, shasum and cmp. This verifies the frozen source and result manifests and reproduces the tables from recorded events and scorecards. It needs the referenced sibling studies at the same revision. It does not run the model, measure speed again or open any private inputs. Each study links to its separate live procedure. Independent qualification still needs fresh data, a matched strongest alternative and replay.
