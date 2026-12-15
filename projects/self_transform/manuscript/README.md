@@ -164,6 +164,8 @@ Page 87 covers [accumulated drift](../inkling_warp_v12/stack_drift/README.md) on
 
 Page 88 asks when [a two-byte integer grid](../inkling_warp_v12/integer_bridge/README.md) can give back the original BF16 source. Every intermediate image was checked. The original BF16 return is a separate operation after the ten integer returns.
 
+Page 89 tests [turns and periodic shears](../inkling_warp_v12/integer_complex/README.md) at two bytes per word. Using a spare bit in the [untouched heads](../inkling_warp_v12/inactive_heads/README.md) preserves the same effective weights as a separate 131,396-byte index. Both readers agree on 96 products. The three packets address the same task.
+
 [Research assignment for the next experiment](RESEARCH_PROMPT.md)
 
 ## Build and verify

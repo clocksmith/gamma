@@ -1,0 +1,70 @@
+\clearpage
+\subsection{Can the other heads carry the inverse?}
+
+We applied the three fitted function programs of
+Appendix~\ref{app:language} to the same two-byte allocation.
+They pair heads within a group ($A$), pair across groups ($B$),
+or use independently fitted real shears ($C$). We evaluated the
+periodic table at the physical argument $qh$ and rounded each
+displacement to the row grid. The reverse step still sees its
+unchanged partner. We checked every intermediate for overflow.
+
+\paragraph{Order matters.}
+Changing $AB$ to $BA$ changed @phaseOrder@ integer words when
+the recovery fields occupied the low bits. To take $ABC$ to $BC$,
+we applied $C^{-1},B^{-1},A^{-1},B,C$, in that order.
+All ten removals matched direct installation, as did all 100
+changes in the \href{https://github.com/clocksmith/gamma/tree/849951110/projects/self_transform/inkling_warp_v12/integer_complex}{first replay}.
+On a single Apple CPU thread the median including the tree check
+was @phaseMedian@\,ms. Every move exceeded the 20\,ms target.
+
+\paragraph{A location with no numerical cost.}
+The two pairings use just the first two heads of each triplet.
+Each remaining head still contributes to inference. We can keep
+its original BF16 coefficients. Their magnitudes are at most one,
+so bit 14 is zero. Write the recovery fields of the first two heads
+into these positions and clear the bit before using each coefficient.
+Each 32-row tile offers 32,768 positions. The busiest tile used
+@phaseMost@. Of @phaseBits@ recovery bits, @phaseHidden@ changed
+physical words. Work on \href{https://doi.org/10.1145/3779212.3790250}{ZipServ}
+also exploits BF16 exponent redundancy during matrix multiplication.
+Here the locations follow from the common support of the edits.
+
+\begin{center}\small
+\begin{tabular}{llrr}
+\toprule
+Third head & Index location & Extra index bytes & Error (\%) \\
+\midrule
+Integer & Low bits & 0 & @phaseInside@ \\
+Integer & Separate & @gridStream@ & @phaseIndex@ \\
+BF16 & Separate & @phaseIndexBytes@ & @phaseBoth@ \\
+BF16 & Bit 14 & 0 & @phaseBoth@ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Error is relative to the intended change on the fine grid across
+seven nonempty sets. For the last two rows, every effective weight
+agreed. The largest relative discrepancy from FP64 was
+$@phaseDot@\times10^{-7}$ across 96 products, which were identical
+between the two readers. Both returned every original BF16 word after
+100 changes. The first preflight of the separate index rejected
+partly occupied bytes. We reproduced all seven possible nonzero
+remainders, checked the zero padding and repeated both runs with the
+original reference digests.
+
+\paragraph{How small could a separate index be?}
+Condition on the same integer centers, exponents and passive values.
+All measured row maxima exceed $12{,}288h$. Every ambiguous cell
+is below $129h$, so varying the input within a cell cannot change
+the selected step. With independent admissible choices, an encoder
+must distinguish $\prod_i n_i$ preimages, where $n_i$ counts
+the original words in cell $i$. Even a single fixed field of
+$\lceil \log_2(\prod_i n_i)\rceil$ bits would take @phaseLower@
+whole bytes before framing. The measured index costs 0.31\% of the
+three arrays. The
+\href{https://github.com/clocksmith/gamma/tree/900d7ace5/projects/self_transform/inkling_warp_v12/inactive_heads}{comparison}
+assumes fixed word addresses. A packer could also compress the
+passive values. A dense edit can consume those positions. All three
+programs address one task. Their reversibility alone says nothing
+about how well they solve it.

@@ -193,3 +193,47 @@ def grid_numbers():
                 gridSpare=f"{min(slack):,}",gridBad=bad,gridOrdinary=bounds('grid'),gridInside=bounds('carried'),
                 gridHalf=bounds('half'),gridStream=f"{r['side']['external']+r['side']['offset']:,}",
                 gridReturn=f"{r['inside']['last_commit_ns']/1e6:.2f}")
+
+
+def paired_grid():
+    a=get('integer_complex/numerical.json')
+    p=get('integer_complex/checked-mac.json')
+    b=get('inactive_heads/numerical.json')
+    q=get('inactive_heads/expected.json')
+    run=get('inactive_heads/arm.json')
+    baseline=get('integer_complex/destinations.json')
+    assert baseline['packets']==q['packets']==p['packets']
+    assert all(x['bf16_exit'] and x['verified']==100 and x['peels']==10 for x in a['check']['runs'])
+    assert p['host']=='arm64' and p['team']==1 and p['lanes']==1 and not p['timed']
+    elapsed=sorted(v[1] for v in p['runs'][0]['moves'][1:-1])
+    assert p['runs'][0]['mode']=='inside' and min(elapsed)>20000000
+    proof=b['proof']
+    modes=b['arm']['modes']
+    assert all(k['product_count']==96 and k['peels']==10 and k['visits']==100 for k in modes.values())
+    count=sum(k[0] for k in q['blocks'])
+    assert proof['fields']==count and len(q['blocks'])==216 and proof['largest']==max(k[0] for k in q['blocks'])
+    assert proof['ones']==sum(k[1] for k in q['blocks']) and proof['passive']==216*32768
+    assert proof['conventional']==sum((k[0]+7)//8 for k in q['blocks'])+868
+    assert q['min_bits']==proof['lower_bits'] and q['min_bits']<=count
+    assert b['arm']['equal_products']==96 and a['check']['runs'][1]['bytes']['external']+868==197624
+    m=run['modes']
+    for k,v in m['masked']['products'].items():
+        assert [(n,h) for n,h,_ in v]==[(n,h) for n,h,_ in m['index']['products'][k]]
+    worst=max(v['worst'] for v in modes.values())
+    assert worst<1.e-5
+    for key,(low,high) in proof['ratios'].items():
+        signal=sum(t['states'][key]['energy'] for t in q['sites'].values())
+        err=sum(t['states'][key]['error'] for t in q['sites'].values())
+        assert math.isclose(math.sqrt(err/signal),low)
+        assert math.isclose(a['numerical']['side']['states'][key]['relative'],high)
+        assert low<=high and high<a['numerical']['inside']['states'][key]['relative']
+    def bounds(x):
+        return f'{100*min(x):.3f}--{100*max(x):.3f}'
+    return dict(phaseOrder=f"{a['numerical']['inside']['swap']['AB']:,}",
+                phaseInside=bounds([z['relative'] for z in a['numerical']['inside']['states'].values()]),
+                phaseIndex=bounds([k[1] for k in proof['ratios'].values()]),
+                phaseBoth=bounds([k[0] for k in proof['ratios'].values()]),
+                phaseIndexBytes=f"{proof['conventional']:,}", phaseBits=f'{count:,}',
+                phaseLower=f"{(q['min_bits']+7)//8:,}", phaseMost=f"{proof['largest']:,}",
+                phaseHidden=f"{proof['ones']:,}", phaseDot=f'{worst*1.e7:.3g}',
+                phaseMedian=f'{(elapsed[49]+elapsed[50])/2e6:.2f}')
