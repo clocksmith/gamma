@@ -86,6 +86,12 @@ def pass_one(m,tree,y,roles,overlay,first):
             need(p.grad is None,'unintended write')
 
 
+def same_spectrum(measured,frozen):
+    # The fresh PyTorch summary has integer ranks. JSON object keys are strings.
+    return (set(measured)==set(rf.RANKS) and set(frozen)==set(map(str,rf.RANKS))
+            and all(abs(measured[k]-frozen[str(k)])<1.e-4 for k in rf.RANKS))
+
+
 def analyze(m,rt,model,label,train,layout,role_table,source):
     start=time.perf_counter()
     traces=[]
@@ -128,7 +134,7 @@ def analyze(m,rt,model,label,train,layout,role_table,source):
         for site in rf.SITES:
             original=initial['energy'][str(site)]
             a=parts[site]['energy']['whole']
-            need(all(abs(a['captured'][k]-w)<1.e-4 for k,w in original['captured'].items()),'initial spectrum')
+            need(same_spectrum(a['captured'],original['captured']),'initial spectrum')
         need(sum(x['hits'] for x in traces)==sum(x['hits'] for x in initial['batches']),'original tokens')
     else:
         reference=read(BASE/(label+'-training.json'))['examples']

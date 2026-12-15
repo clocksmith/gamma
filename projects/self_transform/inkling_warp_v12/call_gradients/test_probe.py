@@ -36,6 +36,15 @@ def mock(h,head,y):
 def run():
     t.set_grad_enabled(False)
     t.manual_seed(1022)
+    frozen=json.loads(json.dumps(z.rf.metrics(t.arange(32,0,-1,dtype=t.float64))))['captured']
+    current=z.rf.metrics(t.arange(32,0,-1,dtype=t.float64))['captured']
+    assert z.same_spectrum(current,frozen)
+    for k in z.rf.RANKS:
+        f=dict(frozen)
+        f[str(k)]+=0.00011
+        assert not z.same_spectrum(current,f)
+        del f[str(k)]
+        assert not z.same_spectrum(current,f)
     z.cost.pass_vjp=mock
     w=Toy()
     tree=Tree()
