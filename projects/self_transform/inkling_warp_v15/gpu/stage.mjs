@@ -138,7 +138,9 @@ async function main(){
     list.forEach(q=>q.destroy());
     log('math',{arm,err});
   }
-  if(mode==='probe')return;
+  if(mode==='probe'){
+    await ready();log('complete',memory());device.destroy();return;
+  }
   const qs=device.createQuerySet({type:'timestamp',count:2*N});
   const sink=buffer(N*16,U.QUERY_RESOLVE|U.COPY_SRC);
   let current='base', calls=0, hits=0, marks=0, immediate=0;
@@ -261,10 +263,11 @@ async function main(){
     const pool=getBufferPool();
     pool.clearPool();await pool.settleDeferredDestruction();
   }
-  log('complete',memory());
+  await ready();log('complete',memory());
+  device.destroy();
 }
 
-main().finally(releaseNodeWebGPU).catch(e=>{
+main().finally(async()=>{console.log("release");await releaseNodeWebGPU();console.log("released");}).catch(e=>{
   console.error(e.stack??e);log('error',{message:String(e.message).slice(0,450)});
   process.exitCode=1;
 }).finally(()=>setImmediate(()=>process.exit(process.exitCode??0)));
