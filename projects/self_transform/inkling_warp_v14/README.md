@@ -1,0 +1,35 @@
+# ST14 | A shared weight program on Inkling 2 Mini
+
+**The 15,944-byte wave changed five of 16 generated answers and solved no native Hemlock request.** The full public specialist solved 15, four examples solved all 16 and an external translator recovered nine from the unedited model. The transfer comparison cannot earn Rung 3. The independently authored reserve stays closed.
+
+## What changed in the model
+
+The [frozen comparison](PLAN.md) uses a real Hemlock specialist. Its [reference log](receipts/reference.jsonl) records all 144 attention products, the expert and vocabulary updates, and captured query, key and value responses for 16 fitting and four validation requests. The full teacher has no expert-router update. A total of 72 selected matrices have targets. The same matrix may be called three times on a token. The 24 layers execute 48 times in total.
+
+Each [packet](packets/) takes 14,464 bytes for four shared coefficient pairs, 1,440 bytes for 96 local instructions and 40 bytes for framing and checksum. The router portion reserves 2,792 of those bytes and has zero gain in the activation fit. Initialization, controls and selection are in [the protocol](MECHANISM.md). The first comparison uses one seed. No skill selection happens inside Inkling.
+
+| Development method | Native functions /16 | Including translation /16 | Kept /15 |
+|---|---:|---:|---:|
+| Base | 0 | 9 | 15 |
+| Four examples | 16 | 16 | Same weights |
+| Complete public teacher | 15 | 15 | 15 |
+| Shared wave | 0 | 8 | 15 |
+| Shared clipped linear shear | 0 | 9 | 15 |
+| Shared rank one | 0 | 8 | 15 |
+| Shared two-bit rank four | 0 | 9 | 15 |
+| VeRA | 0 | 9 | 15 |
+| Shared input columns only | 0 | 10 | 15 |
+| Raw rows with 32 fixed input columns | 0 | 9 | 15 |
+| Same fixed columns with rows sorted by norm | 0 | 9 | 15 |
+
+The [full generation log](receipts/contest.jsonl) links each packet to its score and checks the original 96 matrices and baseline logits after removal. The final whole-model digest matches. The [independent scorer](score.py) requires termination and agreement on all 324 input pairs. The translation column tries the existing restricted translator on syntax failures. A second interpreter rechecks all [parsable trees](receipts/trees.json) with `python3 -B trees.py`. This does not repeat parsing from private strings.
+
+## Geometry and cost
+
+On the [teacher response comparison](receipts/fits.jsonl), wave reduced mean normalized squared error by 4.72% relative to no edit. An entrywise shuffle achieved 4.56% and VeRA achieved 5.24%. This does not establish an advantage from using the original pairing. The fitted wave gave 24 distinct response hashes in each family on a common probe. Zero coefficients alone limited rank to at most 2,270 for queries, 1,012 for keys and 1,017 for values. The best four singular directions of the measured probe responses accounted for 13.27% of their energy on average. Neither diversity nor spread proved useful transfer.
+
+[Separate switching measurements](receipts/switches.jsonl) used generated packets with all 96 sites active, including the routers. The C implementation checks the whole bundle before writing. Neither the nonfinite input nor the range failure at site 95 changed the supplied buffer. Across 100 measured transitions, each repeated stack matched its first hash. Ten removals of A under B and C reproduced a direct BC installation. The ten stack states had different hashes. Reversal restored the original FP32 and BF16 word digests. This establishes repeatability and recovery under exclusive access. It does not give crash recovery or an independent calculation of every intermediate state.
+
+The 290,193,408 words cost 580,386,816 bytes as BF16 and 1,160,773,632 bytes in active FP32. No backup supplied recovery. The FP32 expansion costs as much space as a BF16 copy. In one wave application 117,654 of 145,096,704 pairs lay outside the supported grid and were left alone. Across tested switches the median was 927.85 ms before hashing and 1,405.81 ms with readback. The worst verified change took 4,561.17 ms, far beyond 20 ms. VeRA separately used 2,662,440,960 bytes in expanded bases and vectors in this implementation. [Earlier two-byte work](../inkling_warp_v12/integer_bridge/README.md) stored signed integers while active and restored BF16 at exit on three other sites.
+
+[Original synthetic comparison](SCREEN.md) · [teacher coverage check](COVERAGE.md) · [paired repeat protocol](STABILITY.md) · [direct task fit](DIRECT.md) · [vocabulary intervention](VOCABULARY.md)
