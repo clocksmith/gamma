@@ -1,0 +1,9 @@
+# ST14 | Sensitivity of the local partner comparison
+
+The first smooth validation scores were 0.952784 for the original wave and 0.954436 for an entrywise shuffle. This follow-up tests that small difference after the result was observed. It neither selects a packet for generation nor serves as a second holdout.
+
+Repeat the original six primary response fits on the same specialist captures with seeds 1407 through 1411. Vary the common initial factors and minibatch order across repeats. Keep the weights, inputs, shuffles, random matrices and training algorithm fixed. Keep every seed, including the original. The validation rule remains the best of passes 6, 12 and 18. Report paired differences and their signs, with no independence assumption across sites or seeds.
+
+The first comparison used the smooth lifting approximation for all partner probes. This time also evaluate every selected wave and clipped linear shear using identical Q38 gain, Q23 working grid, pair eligibility and integer lookup rules. Quantize Gaussian features to the grid for this diagnostic. Shuffle the odd entries by the same recorded map used in fitting. Invert that map for the second displacement. The actual inputs to the scoring projection remain the unchanged validation activations. Recompute the first seed of the real-weight wave and clipped shear with the deployed C implementation to verify every simulated displacement. VeRA retains its unmerged float products with the quantized stored vectors.
+
+Record both normalized squared error and the fraction of teacher energy in its best four singular directions on each site's validation responses. The latter grants a distinct oracle per site and access to the validation target. It is an upper bound on attainable energy capture for an ideal rank-four response fitted directly on those rows. It cannot predict the result of a shared or quantized LoRA, whose integer implementation also includes rounding and skipped pairs.
