@@ -12,6 +12,7 @@
 | Can small bias changes be combined independently? | Of 3,051 individually safe moves, 1,365 **pairs** conflicted. A compatible selection of 2,167 moves preserved all 15,216 protected ordered expert lists. It changed many other lists and did not reduce measured load imbalance. | [Proof](ROUTES.md) · [Live replay](ROUTE-RESULT.md) |
 | Can adjacent weights supply a dictionary? | A seven-direction basis captured 0.012576% of one successful attention edit's squared movement. | [Quadrant experiment](QUADRANT-RESULT.md) |
 | Can a different order of reading improve sentence tagging? | Reversing the middle pass solved five of 80 complete sentences. Shuffling solved six. | [Reading experiment](WORD-RESULT.md) |
+| Can the earlier two states replace the third word state? | With the original classifier, even ideal per-word mixtures must lose at least 175 of 748 correct validation answers. | [Exact bound and replay](SPAN-RESULT.md) |
 
 The [mechanism note](GEOMETRY.md) explains the original hypotheses and how to falsify them. The tables above record the subsequent evidence. No reserve contributed to any result.
 
