@@ -35,6 +35,20 @@ In the [follow-up](COVERAGE.md), [removing the query, key and value updates](rec
 
 The [mask log](receipts/coverage.jsonl) records full-strength factors with zeroed contributions. The all-zero mask restored base factual logits. Restoring all factors recovered the complete specialist's factual digest after each mask. Detaching the specialist restored the original model and factual digests. Mask sizes count active contributions only. The full specialist remained loaded.
 
+## A different failure on the ST13-C calls
+
+We replayed the [original 32 MASSIVE requests](VOCABULARY.md) using the unedited checkpoint and both saved LoRA fits. Their original prompts reproduced all 96 token streams. All 384 grades agreed with the original exact-string scorer. The two lists contain only the 16 intent names and 19 argument names seen in training. The latter list covers all required names on 31 requests.
+
+| Complete calls /32 | No list | Intents | Arguments | Both |
+|---|---:|---:|---:|---:|
+| Base | 0 | 0 | 0 | 9 |
+| Rank four, two bits | 0 | 1 | 0 | 6 |
+| Rank 32, FP32 | 0 | 1 | 1 | 5 |
+
+Intent names alone gave base 31 correct intents. Argument names alone gave it ten exact argument sequences. Neither solved a complete call. Across all 12 combinations, [19 requests failed every time](receipts/calls.json). More information and extra prompt tokens helped with part of the task. The original zero cannot identify a matrix rank requirement.
+
+The [ten single-site interventions](receipts/vocabulary.jsonl) also narrow an attribution in the [ST13-C verdict](../inkling_warp_v13/st13c/ST13C_STAGE1_VERDICT.md). The layer-23 value update alone lost factual answer 11. Omitting it from the five-site fit recovered 06, lost 00 and still missed 11. No individual site lost 06 alone. These results do not show that the large norm of one update caused both failures. The replay used a 38,928,384-byte copy of the five original matrices and recovered the initial model and probe hashes.
+
 ## Geometry and cost
 
 On the [teacher response comparison](receipts/fits.jsonl), wave reduced mean normalized squared error by 4.72% relative to no edit. An entrywise shuffle achieved 4.56% and VeRA achieved 5.24%. This does not establish an advantage from using the original pairing. The fitted wave gave 24 distinct response hashes in each family on a common probe. Zero coefficients alone limited rank to at most 2,270 for queries, 1,012 for keys and 1,017 for values. The best four singular directions of the measured probe responses accounted for 13.27% of their energy on average. Neither diversity nor spread proved useful transfer.
