@@ -1,0 +1,11 @@
+# Upper bound on time saved by removing a rank-one sidecar
+
+## Development only
+
+Use the pinned ST14 direct shared rank-one coefficients, all 96 sites and the exact same 16 development prompts. The unmerged sidecar computes y += (x g) r^T times a per-site scalar, with two PyTorch operations, a matrix-vector multiply and an in-place rank-one update. Keep the four coefficient pairs in ready FP32 form. The original installed edit rounds contributions to a fixed grid and skips ineligible pairs. The sidecar shares learned parameters with that installation, not its rounding rule. Verify function scores and factual retention separately. Do not assume two answer streams match.
+
+## Timing and controls
+
+Use six CPU threads on one resident model, no fitting, no specialist and no holdout. Generate in the order active, neutral, base, active. Neutral goes through the same operations with the row vectors zeroed. Require it to reproduce the base token and prefill-logit hashes. Cross-check both active passes. Require 48 calls per projection family on every forward and all 15 original factual successes for eligibility. Verify the original weight and logit hashes after every arm. Apply the published ST14 grader on the other host. Compare exact requests to the original 15/16 result.
+
+Measure the wall clock T around both full batches, with prefill, greedy generation, output serialization, all sidecar callbacks and clocks included. Log activation and removal separately. Within T, count synchronous time S from entry to the correction through its return, including the dot product and rank-one accumulation. Sum separately by family, prefill and decode. Give merging free installation, checking and removal. Holding everything else fixed, deleting the corrections and setup/teardown entirely could save (S + setup + teardown) / (T + setup + teardown). Report this conditional calculation on both real runs. If both are below 5%, the sidecar computations alone cannot pay for a 5% speed improvement in this workload. The calculation cannot bound unrelated code changes, cache effects, different outputs, precision changes or a port to another platform. Compare the neutral and base times as a noise check. A positive screen would require a separate matched end-to-end trial. This screen makes no speed claim.
