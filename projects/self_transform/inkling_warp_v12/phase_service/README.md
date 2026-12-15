@@ -1,0 +1,9 @@
+# Full-model test of the two-byte complex maps
+
+The [protocol](PLAN.md) uses eight previously reported Hemlock requests. It cannot authorize any new training or fresh cases. The two menus share a native code path. The first has the fitted sibling, cross-group and real shear packets. The second only exposes the separately fitted shift and two parameter deletions. The exercise of [local ownership](local-roots.json) has no language inputs. Each of 36 visited boundaries matched its independent hash on the Mac. Those boundaries include the original BF16 exits.
+
+## Checks
+
+Run `bash verify.sh` in this folder. The test constructs a disposable fixture using the older FP32 results. It also checks three deliberately invalid histories. Subsequent public results are read directly from the signed-off emission digests and per-function grades. To regenerate numerical targets, use the paths from [the two-byte numerical run](../integer_complex/README.md) plus this folder on PYTHONPATH. Pipe the same three raw BF16 projections from [handoff.py](../response/handoff.py) to `alternatives.py --stream` to regenerate controls.json and separately to `test_ownership.py` with MAP_LIB pointing to the live build of maps.c to reproduce local-roots.json.
+
+The full replay uses the existing private workspace of the original function study. Put the paths pinned by LIVE.sha256 below live-projections with their original relative names. [launch.sh](launch.sh) checks both numerical backends before loading the model. Each installed state owns the same three addresses. For each run retain the stream hashes before running [judge_phase.py](judge_phase.py) on the author's machine with the private output directory and pinned tokenizer. It interprets the restricted grammar on all 324 input pairs. The raw generations stay out of this archive. [audit_phase.py](audit_phase.py) recounts transitions, coverage, factual losses, generation costs and comparisons with the earlier token IDs.
