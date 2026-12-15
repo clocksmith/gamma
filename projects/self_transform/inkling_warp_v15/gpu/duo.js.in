@@ -1,0 +1,72 @@
+  // Inserted inside main in a disposable copy of stage.mjs.
+  const qs=device.createQuerySet({type:'timestamp',count:4*N});
+  const sink=buffer(N*32,U.QUERY_RESOLVE|U.COPY_SRC);
+  const original=readFileSync('../inkling_warp_v15/receipts/'+
+    (N===32?'gpum01':'gpucheck1')+'/stage'+stage+'.jsonl','utf8')
+    .trim().split('\n').map(s=>JSON.parse(s));
+  const expectedLogits=original.find(r=>r.kind==='verify'&&r.arm==='base').logitDigest;
+  const expectedBoundary=original.find(r=>r.event==='boundary'&&r.arm==='base')?.sha;
+  const inputs=[];
+  if(stage>0){
+    const before=readFileSync(resolve(folder,'stage'+(stage-1)+'.jsonl'),'utf8')
+      .trim().split('\n').map(s=>JSON.parse(s));
+    assert.equal(before.at(-1).event,'complete');
+    const text=readFileSync(reportPath(stage-1,'base'));
+    assert.equal(sha(text),before.find(r=>r.event==='boundary').sha);
+    let p=0;
+    ids.forEach((_,i)=>inputs.push(Array.from({length:stage===1?2:4},()=>{
+      const end=p+size(i)*H;
+      const b=upload(text.subarray(p,end));p=end;return b;
+    })));
+    assert.equal(p,text.byteLength);
+  }
+  const snapshots=Array.from({length:2},()=>ids.map((_,i)=>
+    Array.from({length:[2,4,1][stage]},()=>buffer(H*size(i)))));
+  let twin=null, req, phase, lane, active, calls, hits, marks, js, verify;
+  function save(rec,p,n,list){
+    if(!verify)return;
+    const bs=snapshots[lane][index(p,n)];
+    assert.equal(list.length,bs.length);
+    const encoder=rec.getEncoder();
+    list.forEach((b,i)=>encoder.copyBufferToBuffer(b,0,bs[i],0,bs[i].size));
+  }
+  globalThis.study={begin,end,includes,guard,
+    incoming(p,n){return inputs[index(p,n)];},
+    outgoing:save,
+    async duo(ctx,p,n,run){
+      assert(ctx.recorder && !ctx.onAfterLoopSlotKVWrite);
+      if(!twin){
+        assert.equal(index(p,n),0);
+        const kvCache=new ctx.kvCache.constructor(ctx.kvCache._config);
+        const loopSession=new ctx.loopSession.constructor(ctx.loopSession);
+        assert.deepEqual(kvCache.layerSpecs,ctx.kvCache.layerSpecs);
+        twin={kvCache,loopSession};
+        log('twin',{kv:kvCache.memoryUsage,conv:loopSession.memoryBytes,...memory()});
+      }
+      const alt=Object.assign(Object.create(ctx),twin);
+      const first=Number(req.order[index(p,n)]);
+      let primary;
+      for(phase=0;phase<2;phase++){
+        lane=first^phase;
+        active=lane===1&&req.kind!=='noise';
+        const isMain=lane===req.main;
+        const y=await run(isMain?ctx:alt);
+        if(stage===2)save(ctx.recorder,p,n,[y]);
+        if(isMain)primary=y;
+        else ctx.recorder.trackTemporaryBuffer(y);
+      }
+      assert(primary);
+      return primary;
+    },
+    mark(rec,flag,p,n){
+      const id=4*index(p,n)+phase*2+flag;
+      assert.equal(marks++,id);
+      rec.getEncoder().beginComputePass({timestampWrites:{querySet:qs,beginningOfPassWriteIndex:id}}).end();
+    },
+    qkv(rec,layer,n,list){
+      assert(rec&&includes(layer));calls++;
+      const t=performance.now();
+      if(active){dispatch(rec,layer,n,list,'zero');hits++;}
+      js[lane]+=performance.now()-t;
+    }
+  };

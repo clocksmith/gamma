@@ -1,0 +1,55 @@
+  // Inserted inside main below the forced decoder.
+  async function trial(kind,pair,flip){
+    const seed=0xa3c6d1e4; // exactly 16 set bits
+    const shift=(pair*11+stage*7)%32;
+    const order=ids.map((_,i)=>((seed>>>((i+shift)%32))&1)^flip).join('');
+    req={kind,pair,flip,main:pair%2,order};
+    verify=kind==='verify';
+    checkOutput=true;
+    top=[];checks=[];calls=0;hits=0;marks=0;js=[0,0];
+    pipe.reset();
+    if(twin){twin.kvCache.clear();twin.loopSession.reset();}
+    guard();await ready();
+    const w=clocks(), t0=performance.now();
+    const result=await pipe.generateTokenIds('',{inputIds:prompt,useChatTemplate:false,temperature:0,topK:1,topP:1,seed:0,
+      maxTokens:N,repetitionPenalty:1,suppressTokenIds,profile:false,speculation:null});
+    await ready();
+    const wall=performance.now()-t0;
+    const other=clocks().map((q,i)=>Number(q-w[i]));
+    assert.deepEqual(result.tokenIds,ids);
+    assert.equal(top.length,N);
+    assert.equal(calls,2*(end-begin)*N);
+    assert.equal(hits,kind==='noise'?0:calls/2);
+    assert.equal(marks,4*N);
+    assert.equal(json(checks),expectedLogits,'logits');
+    if(stage===2)assert.deepEqual(top,ids,'unmodified replay');
+    const enc=device.createCommandEncoder();
+    enc.resolveQuerySet(qs,0,4*N,sink,0);queue.submit([enc.finish()]);
+    const b=await readback([sink]);
+    const spans=ids.map((_,i)=>[0,1].map(k=>{
+      const j=32*i+16*k;
+      const ns=Number(b.readBigUInt64LE(j+8)-b.readBigUInt64LE(j));
+      assert(ns>0&&ns<wall*1e6);return ns;
+    }));
+    if(verify){
+      const a=await readback(snapshots[0].flat()),y=await readback(snapshots[1].flat());
+      assert(a.equals(y),'divergent paired output');
+      if(stage<2){
+        assert.equal(sha(a),expectedBoundary,'different boundary');
+        writeFileSync(reportPath(stage,'base'),a,{flag:'wx',mode:0o600});
+      }
+      log('boundary',{sha:sha(a),twin:sha(y),bytes:a.length});
+    }
+    log('row',{...req,wall,spans,js,other,top:json(top),logitDigest:json(checks),calls,hits,...memory()});
+    console.log(stage,kind,pair,flip,wall.toFixed(2),other);
+  }
+  try {
+    await trial('verify',0,0);
+    if(mode==='measure'){
+      for(let i=0;i<6;i++)for(const [kind,pair] of [['noise',i],['pair',2*i+(i%2)],['pair',2*i+1-(i%2)]]){
+        await trial(kind,pair,i%2);
+        await trial(kind,pair,1-i%2);
+      }
+    }
+  } finally {
+    twin?.kvCache.destroy();twin?.loopSession.destroy();
