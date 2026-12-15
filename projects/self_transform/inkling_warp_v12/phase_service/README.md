@@ -1,5 +1,13 @@
 # Full-model test of the two-byte complex maps
 
+**The three fidelity tests passed in one resident model.** The sibling turn and waves produced the same 281 tokens as their earlier FP32 run and passed all eight development requests. All 15 originally correct factual decisions survived. Every one of 100 verified changes finished below 20 ms, with a median of 5.54 ms and maximum of 12.83 ms. The ten oldest removals matched the registered BC state. An additional removal with live factual inference matched direct BC on both weight hashes and logits. Exit recovered the BF16 source words, the 822-tensor model digest and the initial fact logits. There was no backup of the three weight matrices.
+
+The [full timing and outcome table](TABLES.md) separates 136.42 ms of registration, 12.84 ms for entry and 11.48 ms for final decoding from ordinary switches. The three matrices occupied 42,467,328 bytes. An active program occupied 4,092 bytes. The owner registered three programs and used additional scratch, scales and digest data. See [the storage ledger](phase-session/probes.json).
+
+**The advantage is limited to feasibility.** Two-bit rank-one LoRA, ordinary real shears and four demonstrations all emitted the same 281 tokens. Translating the base output also solved all eight. The separately fitted shift solved six. Removing the turn or both periodic terms from the sibling fit left seven. Those deletions differ from fitting the simpler method independently. Other CPU work ran on the same host. All requests were already known.
+
+We committed the [twelve emission digests](https://github.com/clocksmith/gamma/commit/36b7eabc0708b1411f8c3e15a8a3dcfdbc3d6461) before offline grading. To check the [product qualification](../two_byte/QUALIFICATION.md) and grading separately, retain the corresponding reader receipts. Run `python3 -B tables.py | cmp - TABLES.md` after verification.
+
 The [protocol](PLAN.md) uses eight previously reported Hemlock requests. It cannot authorize any new training or fresh cases. The two menus share a native code path. The first has the fitted sibling, cross-group and real shear packets. The second only exposes the separately fitted shift and two parameter deletions. The exercise of [local ownership](local-roots.json) has no language inputs. Each of 36 visited boundaries matched its independent hash on the Mac. Those boundaries include the original BF16 exits.
 
 ## Checks
