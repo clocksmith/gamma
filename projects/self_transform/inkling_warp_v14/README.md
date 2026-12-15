@@ -1,6 +1,6 @@
 # ST14 | A shared weight program on Inkling 2 Mini
 
-**The 15,944-byte wave changed five of 16 generated answers and solved no native Hemlock request.** The full public specialist solved 15, four examples solved all 16 and an external translator recovered nine from the unedited model. The transfer comparison cannot earn Rung 3. The independently authored reserve stays closed.
+**The specialist still solved 15 of 16 Hemlock requests after we removed all 72 updates targeted for compression. Those updates alone solved none.** The 15,944-byte wave changed five answers and solved no request in native syntax. Four prompt examples solved all 16. This development comparison cannot earn Rung 3. The independently authored reserve stays closed.
 
 ## What changed in the model
 
@@ -13,6 +13,9 @@ Each [packet](packets/) takes 14,464 bytes for four shared coefficient pairs, 1,
 | Base | 0 | 9 | 15 |
 | Four examples | 16 | 16 | Same weights |
 | Complete public teacher | 15 | 15 | 15 |
+| Teacher with only Q/K/V | 0 | 6 | 15 |
+| Teacher without Q/K/V | 15 | 15 | 15 |
+| Teacher with all attention updates alone | 0 | 0 | 15 |
 | Shared wave | 0 | 8 | 15 |
 | Shared clipped linear shear | 0 | 9 | 15 |
 | Shared rank one | 0 | 8 | 15 |
@@ -23,6 +26,12 @@ Each [packet](packets/) takes 14,464 bytes for four shared coefficient pairs, 1,
 | Same fixed columns with rows sorted by norm | 0 | 9 | 15 |
 
 The [full generation log](receipts/contest.jsonl) links each packet to its score and checks the original 96 matrices and baseline logits after removal. The final whole-model digest matches. The [independent scorer](score.py) requires termination and agreement on all 324 input pairs. The translation column tries the existing restricted translator on syntax failures. A second interpreter rechecks all [parsable trees](receipts/trees.json) with `python3 -B trees.py`. This does not repeat parsing from private strings.
+
+## What the specialist contributes
+
+In the [follow-up](COVERAGE.md), [removing the query, key and value updates](receipts/rest.score.json) preserved every pass and failure. Only the text of the passing `star` response changed. With [those updates alone](receipts/qkv.score.json) the specialist produced no native function that parsed. Keeping [all 144 attention updates](receipts/attention.score.json) still yielded zero. The experts and vocabulary head were present together in both successful configurations. These tests do not distinguish their contributions or rule out other ways to train the attention weights.
+
+The [mask log](receipts/coverage.jsonl) records full-strength factors with zeroed contributions. The all-zero mask restored base factual logits. Restoring all factors recovered the complete specialist's factual digest after each mask. Detaching the specialist restored the original model and factual digests. Mask sizes count active contributions only. The full specialist remained loaded.
 
 ## Geometry and cost
 
