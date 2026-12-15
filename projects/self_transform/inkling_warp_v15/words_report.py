@@ -60,6 +60,9 @@ def run():
         require(sum(r['right'] for r in vals)==s['right'] and sum(r['pass'] for r in vals)==s['exact'],'tallies')
         scores[m]=s
     mirror=scores['mirror']
+    for other in scores.values():
+        require({i:u['words'] for i,u in other['per_id'].items()}==
+                {i:u['words'] for i,u in mirror['per_id'].items()},'unaligned cases')
     successes=lambda s:{k for k,v in s['per_id'].items() if v['pass']}
     print("""# One reversed reading pass | development scorecard
 
@@ -80,6 +83,8 @@ Paired wins count sentences mirror alone got entirely right. Losses count the re
         print(f"| {m} | {tap} | {t['validation'][0]} | {s['exact']} | {s['right']} | {w} | {l} | {w-l:+d} |")
     print(f"\nEight-sentence margin over forward and shuffle — {'pass' if pass1 else 'fail'}.")
     print(f"\nFour-sentence margin over every remaining control — {'pass' if pass2 else 'fail'}.")
+    union=set().union(*(successes(s) for s in scores.values()))
+    print(f"\nAn oracle choosing one complete output per sentence from all nine readers would get {len(union)}/80.")
     print("""
 ## CPU work
 
