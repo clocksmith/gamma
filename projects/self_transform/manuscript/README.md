@@ -162,6 +162,8 @@ Pages 85–86 give the [inverse cost](../inkling_warp_v12/recovery_cost/README.m
 
 Page 87 covers [accumulated drift](../inkling_warp_v12/stack_drift/README.md) on the same 100 changes. Counting differences after projection to the original precision sharply reduces the remaining error.
 
+Page 88 asks when [a two-byte integer grid](../inkling_warp_v12/integer_bridge/README.md) can give back the original BF16 source. Every intermediate image was checked. The original BF16 return is a separate operation after the ten integer returns.
+
 [Research assignment for the next experiment](RESEARCH_PROMPT.md)
 
 ## Build and verify

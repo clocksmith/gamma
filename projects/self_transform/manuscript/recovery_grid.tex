@@ -1,0 +1,72 @@
+\clearpage
+\subsection{Making many changes before recovering the original}
+
+Can we remove one adapter without decoding every original word?
+Integer addition permits this, but a return to a quantized model
+usually loses the source. Here an ordinary integer round trip loses
+@gridLoss@ of the BF16 words. We tested whether the same two bytes
+per weight could support both operations.
+
+\paragraph{Where the bits fit.}
+In each row choose the smallest power of two $h$ with
+$\max_i |w_i|\le 24{,}576h$. Store its exponent, one byte per row.
+Reject exponents outside $[-30,-8]$ and inputs of magnitude over one.
+Round $w_i/h$ to an integer with ties to even. At magnitudes
+of 256 or more every original ratio in the tested domain is
+already an even integer. BF16 has eight significant bits and
+scaling by a power of two preserves them. The last possible
+ratio below 256 is 255. Increasing an even magnitude by one
+therefore leaves the set of carrier positions unchanged.
+
+At smaller magnitudes the integer gives a cell of possible
+originals. If it has $n$ members, encode the original's index
+in $\lceil\log_2 n\rceil$ bits, including both signs at zero.
+For instance, $127.5h$ and $128h$ both give 128. One bit
+distinguishes them. Read the fields in row order and write
+them into carriers in column order. The decoder can reconstruct
+both orders from the magnitudes. This use of spare
+capacity to encode a host's own recovery information follows
+\href{https://hajim.rochester.edu/ece/sites/gsharma/papers/celiklglsb02.pdf}{Celik et al.}
+The first attempt ran out of space in @gridBad@ rows. Pooling
+32 rows per block left at least @gridSpare@ spare positions
+in every block. The @gridBudget@ bits changed @gridCarriers@
+integers by one unit each.
+
+\paragraph{Removal.}
+Let $c$ hold this encoding and $d_j$ the integer displacement
+rounded separately for program $j$. A set $S$ stores
+$c+\sum_{j\in S}d_j$. We checked the sums of all negative
+and all positive terms at each coordinate before writing.
+Removing a member takes one subtraction. Only after removing
+all members do we read the carriers, reconstruct the cell
+indices and recover the original BF16 words.
+
+\paragraph{Error does not accumulate with switches.}
+The encoding moves a coordinate by at most $h$.
+Each of $k$ active adapters contributes at most $h/2$ rounding
+error. The distance to the exact sum of the source and those
+FP32 displacements is bounded by $(1+k/2)h$, regardless of
+earlier activations. For the measured errors we used a direct
+FP32 sum and divided the norm of the discrepancy by the norm
+of the update over all three matrices.
+
+\begin{center}\small
+\begin{tabular}{lr}
+\toprule
+Delivered weights & Error relative to update (\%) \\
+\midrule
+Ordinary FP16 & @gridHalf@ \\
+Integer with separate index & @gridOrdinary@ \\
+Integer with embedded index & @gridInside@ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+These ranges cover all 15 sets. Embedding increased error
+over the separate index in every case and saved @gridStream@
+bytes. All 100 changes matched the independently computed
+integer destinations. The ten empty sets were still integers.
+A final decode on one Apple CPU thread took @gridReturn@\,ms
+and restored all three original hashes. This
+\href{https://github.com/clocksmith/gamma/tree/5e1d6dce5/projects/self_transform/inkling_warp_v12/integer_bridge}{arithmetic test}
+measures neither task accuracy nor a serving advantage.

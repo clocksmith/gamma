@@ -152,3 +152,44 @@ def history_check():
     all_idle=[c['fp32-'+k+'-idle']['final'] for k in ops[:2]]+[c['fp32-snap']['final']]
     return dict(historyRows='\n'.join(lines),historyExport=triple(final),historyEvery=triple(all_idle),
         historyImages=c['fp32-repair']['hits'],historyTargets=v['validations'],historyWords=f"{d['spot']:,}")
+
+
+def grid_numbers():
+    early=get('integer_bridge/refused.json')
+    sites=get('integer_bridge/grouped.json')['sites']
+    audit=get('integer_bridge/audited.json')
+    clock=get('integer_bridge/checked-mac.json')
+    r=clock['modes']
+    assert clock['path']==get('narrow_merge/schedule.json')
+    assert audit['bf16']==['inside','side'] and audit['all_under_five_percent']
+    assert len(audit['relative'])==15 and all(z['moves']==100 for z in r.values())
+    bad=bits=0
+    slack=[]
+    for k,layer in early.items():
+        rows=layer['rows']
+        assert layer['source']==sites[k]['source'] and len(rows)==2304
+        assert layer['bad']==[i for i,(_,n,m) in enumerate(rows) if n>m]
+        bad+=len(layer['bad'])
+        bits+=sum(n for _,n,m in rows)
+        slack.extend(sum(m-n for _,n,m in rows[i:i+32]) for i in range(0,2304,32))
+    assert len(slack)==216 and min(slack)==audit['min_margin']>0
+    assert bits==audit['index_bits'] and bad==12
+    assert r['inside']['external']==r['inside']['offset']==0
+    assert r['inside']['checked']==102 and r['inside']['final_bf16'] and not r['plain']['final_bf16']
+    assert r['side']['final_bf16'] and r['inside']['exponents']==6912
+    assert r['inside']['payload']==2*3*2304*3072
+    assert r['inside']['roots']['-1']==r['plain']['roots']['-1']
+    values=audit['relative']
+    assert all(q['grid']<q['carried']<q['half'] for q in values.values())
+    for key,z in values.items():
+        for kind,val in z.items():
+            error=math.fsum(s['norms'][key][kind] for s in sites.values())
+            d=math.fsum(s['norms'][key]['signal'] for s in sites.values())
+            assert math.isclose(math.sqrt(error/d),val,rel_tol=1e-12)
+    def bounds(key):
+        p=[q[key]*100 for q in values.values()]
+        return f'{min(p):.3f}--{max(p):.3f}'
+    return dict(gridLoss=f"{audit['lost']:,}",gridBudget=f"{bits:,}",gridCarriers=f"{audit['changed']:,}",
+                gridSpare=f"{min(slack):,}",gridBad=bad,gridOrdinary=bounds('grid'),gridInside=bounds('carried'),
+                gridHalf=bounds('half'),gridStream=f"{r['side']['external']+r['side']['offset']:,}",
+                gridReturn=f"{r['inside']['last_commit_ns']/1e6:.2f}")

@@ -320,11 +320,11 @@ from phase_numbers import phase_values
 from contrast_numbers import values12,paired_execution
 from language_numbers import edited_programs,sharing_limits,hybrid_run
 from implementation_numbers import local_experiment,source_domain
-from followup_numbers import completed_precision,decision_check,outside_check,recovery_check,history_check
+from followup_numbers import completed_precision,decision_check,outside_check,recovery_check,history_check,grid_numbers
 from boundary_numbers import precision_intervals,carry_effects,micro_effects
 from live_numbers import live_values
 from joint_numbers import joint_values,duel_values
-for module in (readout_values, rank_values, public_values, binding_values, response_values, constraint_values, finite_values, plane_values, native_phase_values, gauge_values, joint_values, duel_values, resident_values, motion_values, parity_values, experiment_values, many_values, changes, live_values, phase_values, values12, paired_execution, edited_programs, sharing_limits, hybrid_run, local_experiment, source_domain, precision_intervals, carry_effects, micro_effects, completed_precision, decision_check, outside_check, recovery_check, history_check):
+for module in (readout_values, rank_values, public_values, binding_values, response_values, constraint_values, finite_values, plane_values, native_phase_values, gauge_values, joint_values, duel_values, resident_values, motion_values, parity_values, experiment_values, many_values, changes, live_values, phase_values, values12, paired_execution, edited_programs, sharing_limits, hybrid_run, local_experiment, source_domain, precision_intervals, carry_effects, micro_effects, completed_precision, decision_check, outside_check, recovery_check, history_check, grid_numbers):
     results = module()
     assert not values.keys() & results.keys()
     values.update(results)
@@ -439,7 +439,7 @@ supplement = (
     + appendix("specialization", "Which changes alter the answer?", "teachers", "whole_turn", "resident_pairs", "checked_pairs")
     + appendix("language", "Generating programs with a reversible edit", "generation_table", "generation_rank", "generation_deploy", "generation_threshold", "generation_domain", "range_proof", "range_controls", "micro_result", "preserving_words")
     + appendix("behavior", "Which decisions require a specialist?", "deciding_tokens", "outside_programs")
-    + appendix("recovery", "What does exact restoration cost?", "recovery_index", "recovery_code", "recovery_history")
+    + appendix("recovery", "What does exact restoration cost?", "recovery_index", "recovery_code", "recovery_history", "recovery_grid")
 )
 (work / "main.tex").write_text(main + supplement + "\n\\end{document}\n")
 Path("numbers.json").write_text(json.dumps(values, indent=2) + "\n")
