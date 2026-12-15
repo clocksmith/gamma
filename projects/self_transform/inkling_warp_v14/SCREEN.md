@@ -6,3 +6,5 @@ This is a development replication on real BF16 matrices and synthetic features. 
 * Recreate the old post-training quantized rank-four and wave fits. For the identical wave fit score both scale conventions with the pinned Q38 C kernel. Independently check every changed word with the integer reference, forward displacement and exact FP32 and BF16 undo. A successful inverse alone means nothing about update size.
 * Fit rank-one int8, rank-four two-bit, VeRA, clipped linear lifting and sinusoidal lifting with quantization during training. The loss uses continuous shears and quantization with a straight-through gradient, then evaluates C11 rounded integer edits. The comparison is on coefficient budgets, excluding metadata, and tracks drift separately from classification.
 * Real specialist distillation, whole-model switching and generation are separate runs. No prior blind case is used.
+
+The first attempt (4b400a768) stopped on a range rejection at L11 key, seed 10, REAL. Record rejected selections and the independent peak, require an unchanged digest and continue with the other arms. No replacement fit or score for a rejected selection.

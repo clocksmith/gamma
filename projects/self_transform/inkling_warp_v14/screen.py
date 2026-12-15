@@ -58,7 +58,16 @@ def exact(lib, w, pars, mode, bits):
     scale = round(sr * sg * (1 << bits))
     site = base.BHLProgramSite(0, *w.shape, mode, 1, shift, sigma, scale, r, g)
     live = w.clone()
-    _, skipped = site.apply(lib, live, 1)
+    try:
+        _, skipped = site.apply(lib, live, 1)
+    except RuntimeError as err:
+        if 'rc=-2)' not in str(err):
+            raise
+        check(sha(raw(live)) == sha(raw(w)), 'rejection mutated buffer')
+        oracle = reference(w, r, g, mode, scale, shift, sigma)
+        peak = float(np.max(np.abs(oracle)))
+        check(peak >= 2, 'unexplained kernel rejection')
+        return None, dict(rejected='range', gain=scale, peak=peak, unchanged=True)
     oracle = reference(w, r, g, mode, scale, shift, sigma)
     check(sha(raw(live)) == sha(raw(oracle)), 'integer oracle disagreed')
     d = live - w
@@ -136,6 +145,10 @@ def study(lib, name, seed, steps):
             with t.no_grad():
                 if bits is not None:
                     delta, stats = exact(lib, w, pars, 1 if kind == 'wave' else 2, bits)
+                    if delta is None:
+                        emit(event='reject', site=name, seed=seed, arm=method, bits=bits,
+                             val=best, lr=lr, **stats)
+                        continue
                     fn = lambda x: x @ delta.T
                 else:
                     fn = make(*pars, False)
