@@ -31,3 +31,11 @@ The site and token measurements started after grading. They do not reopen this d
 **For the designer.** At the 3,611 base prediction positions, the length cap shortened 413,350/4,159,872 queries (9.94%) and 781,459/1,386,624 distinct key-head observations (56.36%). The cap does not put every vector on a sphere. After rank four, the median number of directions covering 90% of gradient energy across 24 layers was 55.5 for keys, 46 for queries, 30.5 for attention output, 27 for values and 21 for the expert gate. This can guide site choice. It proves neither a minimum adapter rank nor a behavioral advantage. Shared rotations applied to both final query and key vectors preserve their dot product.
 
 The [restart](call_gradients/INTERRUPTION.md) fixed lookup of integer ranks in JSON. The discarded base pass cost an additional 1,091.151 seconds of batch work. All 32 replayed losses and counts matched exactly. Run `bash call_sites/verify.sh` from this directory. The serving study proceeds under its [equal-byte timing amendment](head_service/AMENDMENT.md).
+
+## ST12-01 closeout, 15 December 2026 at 04:42 UTC
+
+**Branch B. Self-Transform remains at Rung 2.** Jupiter is free. The incoming designer owns ST13. Keep all 192 unused requests sealed.
+
+In [one resident process](phase_service/TABLES.md), 100 registered switches passed, including ten ABC to BC removals. Median time was 5.54 ms and maximum 12.83 ms. Registration cost another 136.42 ms. All 21,233,664 original BF16 words returned exactly. The program tied LoRA on eight development functions.
+
+[Matched hashing](head_service/TABLES.md) gave identical outputs. Embedded recovery saved 5% in only 1/8 rounds against the 131,396-byte index, 1/8 against fused LoRA and 0/8 against library LoRA. The [original auditor rejected the wrong reference](head_service/CORRECTION.md). Run `bash head_service/reproduce.sh` to reproduce the failure and corrected recount. Even removing all three projection bodies and every non-generation cost [saves under 0.74%](head_service/SCOPE.md) in either decision window if remaining work stays fixed.

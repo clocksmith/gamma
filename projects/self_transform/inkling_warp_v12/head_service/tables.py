@@ -96,10 +96,11 @@ def report(summary,docs):
     print('\nByte counts are per turn for each of M and I. Generation includes hashing first logits, input IDs and output IDs. '
           'The [amendment](AMENDMENT.md) charges the real index to I and an equal length of live weight views to M. '
           'Python and native hashing can take different times for equal input sizes. '
-          'The [audit](audit.json) reports payloads, workspace, tokens and all costs. '
+          'The [recount](recount.json) uses the [disclosed baseline correction](CORRECTION.md). '
+          'It reports payloads, workspace, tokens and all costs. '
           'The [offline score](head-session/grades.json) uses a restricted interpreter on 324 argument pairs per program.')
 
 
 if __name__=='__main__':
-    s=json.loads((HERE/'audit.json').read_bytes())
+    s=json.loads((HERE/'recount.json').read_bytes())
     report(s,{k:json.loads((HERE/'head-session'/(k+'.json')).read_bytes()) for k in s['correct']})

@@ -75,7 +75,7 @@ if __name__=='__main__':
     if sys.argv[1:]==['--table']:
         show(load(HERE/'scope.json'))
     elif not sys.argv[1:]:
-        audit=load(HERE/'audit.json')
+        audit=load(HERE/'recount.json')
         data={k:load(HERE/'head-session'/(k+'.json')) for k in audit['per_turn']}
         print(json.dumps(report(audit,data),allow_nan=False,indent=1,sort_keys=True))
     else:
