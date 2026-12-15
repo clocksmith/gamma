@@ -1,0 +1,54 @@
+chat-models.json: OK
+node_modules/dopplerx/src/loader/inkling2-loop-loader.js: OK
+node_modules/dopplerx/src/inference/pipelines/text/generator/adapters/target-scoring.js: OK
+node_modules/dopplerx/src/loader/model-executor.js: OK
+node_modules/dopplerx/src/inference/pipelines/text/generator/session/sequence-state.js: OK
+server/native-gpu-host.js: OK
+node_modules/dopplerx/src/inference/pipelines/text/logits/index.js: OK
+node_modules/dopplerx/src/inference/pipelines/text/loop/loop-layer-executor.js: OK
+node_modules/dopplerx/src/inference/pipelines/text/execution/schedule-executor.js: OK
+smoke.sh: OK
+smoke.mjs: OK
+cases.json: OK
+raw1.jsonl: OK
+fit.mjs: OK
+lift.mjs: OK
+device.mjs: OK
+matmul.wgsl: OK
+lift.wgsl: OK
+sin.bin: OK
+[run-contract] run_name=iw8-check pairs_input_spec=smoke.sha256 resume_from=none resume_stage=none decode=greedy eval_dataset_paths=smoke.sha256 device=AMD-WebGPU schedule=mixed_from_start runtime_mode=dopplerx-0.2.10 sweep_mode=live
+Warning: maxDynamicUniformBuffersPerPipelineLayout artificially reduced from 500000 to 16 to fit dynamic offset allocation limit.
+Warning: maxDynamicStorageBuffersPerPipelineLayout artificially reduced from 500000 to 16 to fit dynamic offset allocation limit.
+[GPU] amd rdna-3, f16/subgroups, 4.0GB, submit probe: 0.8ms
+[605.6ms][doppler] Resolving model
+[617.3ms][doppler] Fetching manifest
+[738.1ms][doppler] Loading weights
+[Doppler] Log level set to: WARN
+[Doppler] Log level set to: INFO
+[59122.3ms][doppler] Model ready
+[Doppler] Log level set to: WARN
+[Doppler] Log level set to: INFO
+[59566.3ms][GPU] Device lost: device was destroyed, Reason: destroyed
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: live Reploid provider became active
++ actual - expected
+
++ '309269724874'
+- '308329648877'
+     ^
+
+    at guard (file:///home/x/deco-scratch/iw8-native/smoke.mjs:43:24)
+    at file:///home/x/deco-scratch/iw8-native/smoke.mjs:60:34 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: '309269724874',
+  expected: '308329648877',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.22.1

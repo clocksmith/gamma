@@ -1,0 +1,44 @@
+chat-models.json: OK
+node_modules/dopplerx/src/loader/inkling2-loop-loader.js: OK
+node_modules/dopplerx/src/inference/pipelines/text/generator/adapters/target-scoring.js: OK
+node_modules/dopplerx/src/loader/model-executor.js: OK
+node_modules/dopplerx/src/inference/pipelines/text/generator/session/sequence-state.js: OK
+server/native-gpu-host.js: OK
+node_modules/dopplerx/src/inference/pipelines/text/logits/index.js: OK
+node_modules/dopplerx/src/inference/pipelines/text/loop/loop-layer-executor.js: OK
+node_modules/dopplerx/src/inference/pipelines/text/execution/schedule-executor.js: OK
+smoke.sh: OK
+smoke.mjs: OK
+cases.json: OK
+raw1.jsonl: OK
+fit.mjs: OK
+lift.mjs: OK
+device.mjs: OK
+matmul.wgsl: OK
+lift.wgsl: OK
+sin.bin: OK
+[run-contract] run_name=iw8-check pairs_input_spec=smoke.sha256 resume_from=none resume_stage=none decode=greedy eval_dataset_paths=smoke.sha256 device=AMD-WebGPU schedule=mixed_from_start runtime_mode=dopplerx-0.2.10 sweep_mode=live
+Warning: maxDynamicUniformBuffersPerPipelineLayout artificially reduced from 500000 to 16 to fit dynamic offset allocation limit.
+Warning: maxDynamicStorageBuffersPerPipelineLayout artificially reduced from 500000 to 16 to fit dynamic offset allocation limit.
+[GPU] amd rdna-3, f16/subgroups, 4.0GB, submit probe: 0.5ms
+[539.2ms][doppler] Resolving model
+[551.0ms][doppler] Fetching manifest
+[676.6ms][doppler] Loading weights
+[Doppler] Log level set to: WARN
+[Doppler] Log level set to: INFO
+[70098.4ms][doppler] Model ready
+[Doppler] Log level set to: WARN
+[Doppler] Log level set to: INFO
+[Doppler] Log level set to: WARN
+[Doppler] Log level set to: INFO
+[71682.3ms][GPU] Device lost: device was destroyed, Reason: destroyed
+file:///home/x/deco-scratch/iw8-native/smoke.mjs:152
+   const id=sha(JSON.stringify(messages(r)));
+            ^
+
+ReferenceError: sha is not defined
+    at tap (file:///home/x/deco-scratch/iw8-native/smoke.mjs:152:13)
+    at query (file:///home/x/deco-scratch/iw8-native/smoke.mjs:170:28)
+    at file:///home/x/deco-scratch/iw8-native/smoke.mjs:178:19
+
+Node.js v22.22.1

@@ -6,7 +6,13 @@ shasum -a 256 -c SNAPSHOT.sha256
 (cd ../inkling_warp_v5 && bash verify.sh)
 (cd ../inkling_warp_v6 && bash verify.sh)
 (cd ../inkling_warp_v7 && bash verify.sh)
-(cd ../inkling_warp_v8 && bash verify.sh)
+(cd ../inkling_warp_v8
+ # Preserve the complete original list, including the hashes of local CPython caches.
+ test "$(wc -l < CACHE.sha256)" -eq 14
+ test "$(grep -Ec '^[a-f0-9]{64}  __pycache__/[^/]+\.cpython-313\.pyc$' CACHE.sha256)" -eq 14
+ LC_ALL=C sort -k2,2 RECEIPT.sha256 CACHE.sha256 | shasum -a 256 |
+   grep -q '^b1cd4de7c4729904065f4837ba1ec71fcf057aab61f6ea7a4becb31ef06a0616  -$'
+ bash verify.sh)
 (cd ../inkling_warp_v9 && bash verify.sh)
 (cd ../inkling_warp_v10 && bash verify.sh)
 (cd ../inkling_warp_v11 && bash verify.sh)

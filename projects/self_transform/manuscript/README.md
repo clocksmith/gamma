@@ -182,6 +182,15 @@ and rendered text. For the original comparator replay, see
 [verify-reference.sh](../inkling_warp_v3/verify-reference.sh). Remeasuring
 GPU timing requires the pinned hardware runtime.
 
+The first v8 verification list included 14 local CPython caches and three
+ignored logs. We included the original logs. The verifier now checks the
+87 portable files and recombines their hashes with the 14 [cache hashes](../inkling_warp_v8/CACHE.sha256)
+to reproduce the original 101-entry list byte for byte. Verification needs
+no local caches or sealed prompts. The four [v11 numerical records](../inkling_warp_v11/phase_pencil/results)
+also travel with the source. An earlier checkout could read them only
+from the original working directory. Regrading these records reproduced
+the published counts for all 108 matrix pairs.
+
 [source.py](source.py) lists the article sections and the appendices in order.
 Each TeX source fills its counts from checked inputs. For example, [language_numbers.py](language_numbers.py)
 reads the function and deployment results for Section 6.9 and Appendix J.
