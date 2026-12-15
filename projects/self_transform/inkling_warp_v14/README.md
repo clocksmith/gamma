@@ -2,6 +2,8 @@
 
 **The specialist still solved 15 of 16 Hemlock requests after we removed all 72 updates targeted for compression. Those updates alone solved none.** The 15,944-byte wave changed five answers and solved no request in native syntax. Four prompt examples solved all 16. This development comparison cannot earn Rung 3. The independently authored reserve stays closed.
 
+[Rung 3 decision and proposed pass criteria](DECISION.md)
+
 ## What changed in the model
 
 The [frozen comparison](PLAN.md) uses a real Hemlock specialist. Its [reference log](receipts/reference.jsonl) records all 144 attention products, the expert and vocabulary updates, and captured query, key and value responses for 16 fitting and four validation requests. The full teacher has no expert-router update. A total of 72 selected matrices have targets. The same matrix may be called three times on a token. The 24 layers execute 48 times in total.
