@@ -13,4 +13,4 @@ The first trace and stderr remain separate on Jupiter. Their SHA-256 digests wer
 | Original token code list | `c9344b1e351401903e5f5e4829b7a152a8865dd8b0775295a940f32952729197` |
 | Original site code list | `30d9cdb9fe9b14899e06a721e135ac08d77434b15a38fc37c35bfbcf4b6ca2f9` |
 
-Restart the whole measurement from the beginning. Only the comparison and its test changed, with their dependent checksums. Both study plans, generation scores, fitted weights and thresholds are unchanged. The failed pass is additional computation and supplies no replicate.
+We restarted the whole measurement. Only the comparison and its regression test changed in the worker, with their dependent checksums. Both study plans, generation scores, fitted weights and thresholds are unchanged. The [first trace](first-attempt.jsonl) matches the replay on position counts, hits and loss in every unedited batch. The [public verifier](verify.sh) recounts the additional batch time separately. The failed pass supplies no independent replicate.

@@ -21,3 +21,13 @@ Base scored 0, four retrieved examples 42 and the best outside procedure 38. Ran
 [The generation hashes](https://github.com/clocksmith/gamma/commit/e8fdff2df2497c4d8a3bb6ecc5286d021f1a84ca) were committed before grading. Mars checked all fourteen fitting files, eight private output digests, the closing checkpoint and the [offline scores](slot_calls/audit.json). Training and generation ran in separate processes after a batch-limit repair. No refit occurred. Another workload used Jupiter late in the examples arm. These times describe the run and cannot establish comparative speed.
 
 The site and token measurements started after grading. They do not reopen this decision. The conditional two-byte service comparison follows their numerical checks.
+
+## ST12-01 site receipt, 15 December 2026 at 03:54 UTC
+
+**The 32-operation task remains retired.** [All three frozen states](call_sites/TABLES.md) finished on Jupiter. Mars checked all 488,448 singular values from 360 gradient matrices, cap counts at each of the 48 block calls, and the starting and final checkpoint digest. These are 256 fitting examples. No new fit or reserved case was used.
+
+[Pure delimiters and stop](call_gradients/TABLES.md) contributed 11.6% of the signed projection onto the initial top four directions at the three edited output matrices combined. None of the three exceeded half. Those four directions per site captured 91.2% of total squared gradient norm before fitting and 81.7% after fitting rank four. Only one site fell by at least 15 points. Both predeclared explanations failed. Rank 32 got 27 more action tokens and 27 more field tokens right than rank four with the preceding tokens supplied.
+
+**For the designer.** At the 3,611 base prediction positions, the length cap shortened 413,350/4,159,872 queries (9.94%) and 781,459/1,386,624 distinct key-head observations (56.36%). The cap does not put every vector on a sphere. After rank four, the median number of directions covering 90% of gradient energy across 24 layers was 55.5 for keys, 46 for queries, 30.5 for attention output, 27 for values and 21 for the expert gate. This can guide site choice. It proves neither a minimum adapter rank nor a behavioral advantage. Shared rotations applied to both final query and key vectors preserve their dot product.
+
+The [restart](call_gradients/INTERRUPTION.md) fixed lookup of integer ranks in JSON. The discarded base pass cost an additional 1,091.151 seconds of batch work. All 32 replayed losses and counts matched exactly. Run `bash call_sites/verify.sh` from this directory. The serving study proceeds under its [equal-byte timing amendment](head_service/AMENDMENT.md).
