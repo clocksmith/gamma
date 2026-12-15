@@ -57,11 +57,12 @@ The first lexical procedure was run separately and disclosed before the stronger
 
 ## Six ranks
 
-Only proceed with the original gate and after reproducing the outside check. There is a separate run option with --checks to perform initialization checks without fitting. Use a fresh empty output directory for any genuinely separate experiment. The rank launcher refuses to overwrite slot-ranks.
+Only proceed after reproducing the outside check. The [original training process](INTERRUPTION.md) completed all six fits before its decoder refused the first 16-item batch. The archived evidence has two logs. Use `bash verify.sh` for that evidence. To reproduce the numerical test without the interruption, use the corrected 16-row cache throughout in a fresh directory. This uses the same schedule, step-96 rule and thresholds. The derived cache leaves sequence length unchanged. Verify the working directory before launching a long numerical run.
 
 ~~~sh
 cd "$WORK"
-(cd worker && bash slot_calls/rank.sh --ranks)
+cp "$d"/{RESTART.sha256,FROZEN_FITS.sha256,resume_evaluation.py,restore.sh,replay_complete.sh} worker/slot_calls/
+(cd worker && bash slot_calls/replay_complete.sh)
 python3 -B "$d/judge_calls.py" worker/slot-ranks data/slot-inputs.json data/slot-judge.json "$t" judged
 mkdir slot-ranks
 cp worker/slot-ranks/*.json worker/slot-ranks/*.bin worker/call-log.jsonl judged/*.json slot-ranks/
