@@ -329,6 +329,10 @@ for module in (readout_values, rank_values, public_values, binding_values, respo
     assert not values.keys() & results.keys()
     values.update(results)
 from native_numbers import native_values
+from call_numbers import call_ranks
+calls = call_ranks()
+assert not calls.keys() & values.keys()
+values.update(calls)
 native = native_values()
 assert not values.keys() & native.keys()
 values.update(native)
@@ -438,7 +442,7 @@ supplement = (
     + appendix("serving", "What does an exact recovery preserve?", "retry", "active", "fleet", "observation", "trained_rows", "home_users", "shared_directions")
     + appendix("specialization", "Which changes alter the answer?", "teachers", "whole_turn", "resident_pairs", "checked_pairs")
     + appendix("language", "Generating programs with a reversible edit", "generation_table", "generation_rank", "generation_deploy", "generation_threshold", "generation_domain", "range_proof", "range_controls", "micro_result", "preserving_words")
-    + appendix("behavior", "Which decisions require a specialist?", "deciding_tokens", "outside_programs")
+    + appendix("behavior", "Which decisions require a specialist?", "deciding_tokens", "outside_programs", "call_ranks")
     + appendix("recovery", "What does exact restoration cost?", "recovery_index", "recovery_code", "recovery_history", "recovery_grid", "recovery_pairs")
 )
 (work / "main.tex").write_text(main + supplement + "\n\\end{document}\n")

@@ -75,6 +75,8 @@ for p in teachers turns lifts learn packed_cpu doppler service languages sibling
 done
 (cd ../inkling_warp_v12/response && bash verify_domain.sh)
 (cd ../inkling_warp_v12/slot_calls && shasum -a 256 -c OUTSIDE.sha256 >/dev/null && bash verify.sh --outside)
+(cd ../inkling_warp_v12/slot_calls && bash verify.sh)
+(cd ../inkling_warp_v12/call_parts && shasum -a 256 -c RECEIPT.sha256 >/dev/null && bash verify.sh)
 bash render.sh
 shasum -a 256 -c SNAPSHOT.sha256
 pdftotext -layout working.pdf - | cmp - build/main.txt
@@ -83,6 +85,6 @@ python3 - <<'PY'
 from pathlib import Path
 pages = Path('build/main.txt').read_text().split('\f')
 counts=[len([line for line in page.splitlines() if line.strip()]) for page in pages if page.strip()]
-assert len(counts)==89 and min(counts)>30
+assert len(counts)==90 and min(counts)>30
 print('Rendered lines per page',counts)
 PY

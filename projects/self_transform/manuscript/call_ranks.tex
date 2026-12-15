@@ -1,0 +1,62 @@
+\clearpage
+\subsection{How many more calls did a larger adapter complete?}
+\label{app:callrank}
+
+The generated functions in Appendix~\ref{app:language} gave identical
+answers at quite different matrix ranks. The 32 operations above
+offer more ways to disagree. We asked whether restricting an adapter
+to four directions at each site imposed a large enough penalty to
+justify testing a different representation.
+
+\paragraph{Six fits from the same checkpoint.}
+We fitted unmerged LoRA factors at attention outputs 11, 17 and 23.
+One pass over all 256 fitting requests supplied the initial gradient.
+Each fit began with its own rank truncation, scaled to $0.1\%$ of the
+corresponding matrix norm. We used 96 AdamW updates of eight examples
+each and the same order. The peak learning rate was
+$0.0016(4/r)^{1/4}$ for rank $r$. All six fits were frozen before
+generation. The first batch exceeded a cache limit of 12 requests.
+We raised that limit to 16 and restarted evaluation with all 14
+fitting file digests unchanged. No development answers had been
+returned. Each arm generated all 128 calls greedily. The example
+control retrieved four fitting requests by cosine similarity using
+weighted words and character triples and quadruples.
+
+\begin{center}\small
+\setlength{\tabcolsep}{4.7pt}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Rank or control & Bytes & Fit & Action & Args & Calls & New & Facts\\
+\midrule
+@callRows@
+\bottomrule
+\end{tabular}
+\end{center}
+Bytes count the serialized FP32 adapter. Fit counts correct tokens
+among 3,611 with the correct preceding tokens supplied. Action and
+Args score the operation and the ordered list of typed values
+separately. A complete call requires both. New counts complete calls on the
+101 requests containing a value absent from the fitting answers.
+Facts counts unrestricted next-token successes on 16 unrelated
+prompts, without demonstrations. Constraining the answer to yes or no
+gave the same counts.
+
+\paragraph{Where rank helped.}
+All adapters produced valid syntax on every request. Rank 32 gained
+11 calls and lost two against rank four. Both solved 35 and missed
+80. Five gains came from field names alone. Neither side won a call
+on copied values alone. Against four retrieved examples the larger
+adapter gained 15 and lost 11. The two methods each solved
+@callNovel@ of the 101 requests with a new value. Their aggregate
+difference came from the other 27 requests, where the scores were
+11 and seven. Equal counts do not imply identical answers.
+
+\paragraph{Stopping decision.}
+Rank 32 exceeded the outside procedures, examples and base, with
+@callLargestFit@\% fitting-token accuracy against an $80\%$ minimum.
+Its net gain of @callRankGain@ fell short of the
+\href{https://github.com/clocksmith/gamma/blob/7986109fb7db9e0934265cf590fdf12971e39337/projects/self_transform/inkling_warp_v12/slot_calls/RANK.md}{required 20}.
+Ranks four and 32 lost the same previously correct factual answer.
+We stopped before compact fitting and kept 192 requests sealed.
+The advantage measured here depends on the training procedure.
+It gives no minimum rank for solving the task.
