@@ -13,4 +13,5 @@ python3 -B route_report.py | cmp - ROUTE-TABLE.md
 python3 -B paths_report.py | cmp - PATH-TABLE.md
 python3 -B payback.py | cmp - PAYBACK-TABLE.md
 python3 -B span_report.py | cmp - SPAN-TABLE.md
+python3 -B cells_report.py | cmp - CELLS-TABLE.md
 printf '%s\n' 'ST15 receipt tables match.'
