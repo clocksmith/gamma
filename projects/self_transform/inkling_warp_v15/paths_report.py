@@ -61,6 +61,27 @@ def mediation():
         cost=sum(p['seconds'] for p in pairs)
         print(f'| {arm} | {n:,} | {a:,} | {m:,} | {100*b/(8*n):.3f} | {peak:,} | {cost:.2f} |')
     print('\nThe natural behavior check '+('passed.' if r['natural'][1] else 'failed.'))
+    print('\n## Secondary breakdown of the natural arm by depth\n')
+    print('| Visits | Changed sets | Total | Sets changed | Individual slots replaced |')
+    print('|---|---:|---:|---:|---:|')
+    runs=[p['counts'] for p in e if p['event']=='paired' and p['arm']=='natural']
+    for lo,hi in [(0,6),(6,18),(18,30),(30,42),(42,48),(0,48)]:
+        n,_,m,b=map(sum,zip(*(row for batch in runs for row in batch[lo:hi])))
+        print(f'| {lo+1}–{hi} | {m:,} | {n:,} | {100*m/n:.2f}% | {100*b/(8*n):.2f}% |')
+    print('\n## Forced arms compared with natural generation\n')
+    print('| Arm | Changed texts | Newly correct | Newly wrong | Lost factual probes |')
+    print('|---|---|---|---|---|')
+    items=[read(RAW/f'mediate01_{a}.score.json')['items'] for a in arms]
+    def flag(a,k):
+        return a[k]['pass_native']
+    natural=items[0]
+    for a,cur in zip(arms[1:],items[1:],strict=True):
+        fmt=lambda xs:', '.join(sorted(xs)) or 'none'
+        diff=[k for k in cur if cur[k]['sha_text']!=natural[k]['sha_text']]
+        gain=[k for k in cur if flag(cur,k) and not flag(natural,k)]
+        lost=[k for k in cur if flag(natural,k) and not flag(cur,k)]
+        misses=get('active',a)['lost']
+        print(f'| {a} | {fmt(diff)} | {fmt(gain)} | {fmt(lost)} | {fmt(misses)} |')
 
 
 def short(names):
