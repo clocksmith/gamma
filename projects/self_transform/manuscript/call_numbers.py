@@ -48,3 +48,35 @@ def call_ranks():
                 callRankA=arms['r4']['exact'],callRankB=arms['r32']['exact'],
                 callLargestFit=f"{100*arms['r32']['fit_hits']/3611:.1f}",
                 callNovel=errors['strata']['new']['examples']['exact'])
+
+
+def call_spectra():
+    from statistics import median
+    roles=get('call_gradients/verdict.json')
+    sites=get('call_sites/verdict.json')
+    assert sites['matrices']==360 and sites['singular_values']==488448
+    assert sites['populations']['predictions']==3611
+    r=roles['results']
+    assert not roles['dominant'] and not roles['flattened']
+    assert not roles['sites_dominant'] and len(roles['sites_flattened'])==1
+    assert [r[k]['hits'] for k in ('base','r4','r32')]==[1795,3355,3407]
+    assert all(r['r32']['groups'][name]['hits']-r['r4']['groups'][name]['hits']==27
+               for name in ('action','field'))
+    energy=[]
+    dimensions=[]
+    for k,label in (('base','Base'),('r4','Rank 4'),('r32','Rank 32')):
+        data=sites['states'][k]
+        q,d=(data['caps']['predictions'][head] for head in ('q','k'))
+        assert q['n']==3611*48*24 and d['n']==3611*48*8
+        def dimension(key):
+            rows=[a['d90'] for a in data['matrices'] if a['site']==key]
+            assert len(rows)==24 and min(rows)>0
+            return median(rows)
+        vec=[dimension(s) for s in ('q_proj','k_proj','v_proj','o_proj','mlp.gate')]
+        if k!='base':assert vec[1]>max(vec[:1]+vec[2:])
+        dimensions.append(' & '.join([label,*[f"{x:g}" for x in vec]])+r' \\')
+        energy.append(' & '.join([label,f"{r[k]['loss']:.3f}", f"{r[k]['share']:.3f}",
+                        f"{r[k]['top4']*100:.2f}",f"{100*q['rate']:.2f}", f"{100*d['rate']:.2f}"])+r' \\')
+    return dict(callEnergy='\n'.join(energy),callDims='\n'.join(dimensions),
+                callDrop=f"{100*(r['base']['top4']-r['r4']['top4']):.1f}",
+                callSyntax=f"{100*r['base']['share']:.1f}",callSpectrumCount=f"{sites['singular_values']:,}")

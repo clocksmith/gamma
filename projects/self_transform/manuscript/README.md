@@ -160,15 +160,17 @@ Page 83 compares [two policy fits](../inkling_warp_v12/workflows/README.md) with
 
 Page 85 compares [six LoRA ranks](../inkling_warp_v12/slot_calls/RANKS.md) and [paired errors](../inkling_warp_v12/call_parts/TABLES.md). Rank 32 gained nine complete calls over rank four against a required twenty. Both lost the same factual answer. No compact fit followed.
 
+Page 86 checks whether [punctuation and stopping](../inkling_warp_v12/call_gradients/TABLES.md) explain the gradient concentration. They contributed 11.6% of the leading signed projection at the base. The [24-layer measurement](../inkling_warp_v12/call_sites/TABLES.md) distinguishes the local gradient from the rank needed for correct generation.
+
 ### L. What does exact restoration cost?
 
-Pages 86–87 give the [inverse cost](../inkling_warp_v12/recovery_cost/README.md) conditional on the exact ordinary outputs and independent BF16 inputs. The [two-byte implementation](../inkling_warp_v12/narrow_merge/README.md) restored the original BF16 words after FP16 delivery. The separate index requires only 3,427–10,250 bytes in these states. This comparator matters more for memory attribution than a full backup.
+Pages 87–88 give the [inverse cost](../inkling_warp_v12/recovery_cost/README.md) conditional on the exact ordinary outputs and independent BF16 inputs. The [two-byte implementation](../inkling_warp_v12/narrow_merge/README.md) restored the original BF16 words after FP16 delivery. The separate index requires only 3,427–10,250 bytes in these states. This comparator matters more for memory attribution than a full backup.
 
-Page 88 covers [accumulated drift](../inkling_warp_v12/stack_drift/README.md) on the same 100 changes. Counting differences after projection to the original precision sharply reduces the remaining error.
+Page 89 covers [accumulated drift](../inkling_warp_v12/stack_drift/README.md) on the same 100 changes. Counting differences after projection to the original precision sharply reduces the remaining error.
 
-Page 89 asks when [a two-byte integer grid](../inkling_warp_v12/integer_bridge/README.md) can give back the original BF16 source. Every intermediate image was checked. The original BF16 return is a separate operation after the ten integer returns.
+Page 90 asks when [a two-byte integer grid](../inkling_warp_v12/integer_bridge/README.md) can give back the original BF16 source. Every intermediate image was checked. The original BF16 return is a separate operation after the ten integer returns.
 
-Page 90 tests [turns and periodic shears](../inkling_warp_v12/integer_complex/README.md) at two bytes per word. Using a spare bit in the [untouched heads](../inkling_warp_v12/inactive_heads/README.md) preserves the same effective weights as a separate 131,396-byte index. Both readers agree on 96 products. The three packets address the same task.
+Page 91 tests [turns and periodic shears](../inkling_warp_v12/integer_complex/README.md) at two bytes per word. Using a spare bit in the [untouched heads](../inkling_warp_v12/inactive_heads/README.md) preserves the same effective weights as a separate 131,396-byte index. Both readers agree on 96 products. The three packets address the same task.
 
 [Research assignment for the next experiment](RESEARCH_PROMPT.md)
 

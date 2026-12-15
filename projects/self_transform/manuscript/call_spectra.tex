@@ -1,0 +1,64 @@
+\clearpage
+\subsection{Did a common output format explain the first four directions?}
+\label{app:callgradient}
+
+One explanation for a steep initial spectrum is that every call needs
+the same punctuation and stop token. A small adapter might learn those
+first, leaving many independent changes to learn. We recorded the
+\href{https://github.com/clocksmith/gamma/blob/f50a085e48c1bd938e1ae021d5f8c099f99d08ff/projects/self_transform/inkling_warp_v12/call_gradients/PLAN.md}{tests}
+after seeing the initial spectrum and before scoring development
+generations. We then replayed only the 256 fitting requests at each
+of three fixed states. The replay used each correct preceding token.
+It cannot change the stopping decision in Appendix~\ref{app:callrank}.
+
+\paragraph{A signed contribution.}
+Let $G_i$ be the mean loss gradient at attention output matrix
+$i\in\{11,17,23\}$, summing the contributions from all uses of the
+same weights. Let $S_i$ include only losses on pure delimiters and
+the stop token, still divided by all 3,611 positions. Tokens that
+include content contribute to $G_i-S_i$. Write $P_i$ for the rank-four
+truncation of $G_i$. The syntax column reports
+$\sum_i\langle S_i,P_i\rangle_F/\sum_i\|P_i\|_F^2$.
+The corresponding content contribution completes the sum to one.
+Opposing gradients can give a negative share.
+
+\begin{center}\small
+\begin{tabular}{lrrrrr}
+\toprule
+Fit & Loss & Syntax & Top four (\%) & Q capped (\%) & K capped (\%) \\
+\midrule
+@callEnergy@
+\bottomrule
+\end{tabular}
+\end{center}
+
+Syntax contributed @callSyntax@\% initially and fell short of half
+at all three sites. Top four gives the percentage of total squared
+gradient norm captured by $P_i$ across these sites. It fell by
+@callDrop@ percentage points after fitting rank four. Only one
+site reached a 15-point decrease. We had required this decrease both
+jointly and at two or more sites. Neither prediction passed.
+
+\paragraph{The answer depends on where we measure.}
+For each matrix we counted how many leading directions captured
+90\% of its squared gradient norm. The following medians weight each
+of 24 layers equally. The \href{https://github.com/clocksmith/gamma/blob/f50a085e48c1bd938e1ae021d5f8c099f99d08ff/projects/self_transform/inkling_warp_v12/call_sites/TABLES.md}{record}
+contains all @callSpectrumCount@ singular values.
+
+\begin{center}\small
+\begin{tabular}{lrrrrr}
+\toprule
+Fit & Query & Key & Value & Output & Expert gate \\
+\midrule
+@callDims@
+\bottomrule
+\end{tabular}
+\end{center}
+
+The length limit $2\sqrt{128}$ leaves shorter vectors unchanged.
+The first table counts actual reductions at each prediction position
+over 48 block visits, with 24 query heads and eight distinct key heads.
+The key gradients spread across more directions by the second
+measure. This observation cannot establish a minimum rank for
+generation. The gate derivative holds the selected experts fixed,
+and a gradient describes only local changes at the fitted state.
