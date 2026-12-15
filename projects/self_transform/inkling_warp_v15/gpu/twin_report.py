@@ -95,7 +95,7 @@ def main(path):
     print(f'Frozen decision — {decision}.\n')
     for k,idx in [('noise',ns),('pair',ps)]:
         print(f'All {k} contrasts in percentage points of baseline time were '+
-              ', '.join(f'{cost(k,i,"all")[2]:+.3f}' for i in idx)+'.\n')
+              ', '.join(f'{cost(k,i,"all")[2]:+.3f}' for i in idx)+'.')
 
 
 if __name__=='__main__':
