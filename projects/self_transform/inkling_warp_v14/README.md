@@ -49,6 +49,12 @@ Intent names alone gave base 31 correct intents. Argument names alone gave it te
 
 The [ten single-site interventions](receipts/vocabulary.jsonl) also narrow an attribution in the [ST13-C verdict](../inkling_warp_v13/st13c/ST13C_STAGE1_VERDICT.md). The layer-23 value update alone lost factual answer 11. Omitting it from the five-site fit recovered 06, lost 00 and still missed 11. No individual site lost 06 alone. These results do not show that the large norm of one update caused both failures. The replay used a 38,928,384-byte copy of the five original matrices and recovered the initial model and probe hashes.
 
+## How much came from the original pairing?
+
+Across [five paired starts](receipts/stability.jsonl), the wave reduced normalized response error by **4.68%** on average. Matched Gaussian partners achieved 4.67%, shuffling entries achieved 4.62%, the clipped linear shear reached 4.72% and VeRA reached 5.28%. VeRA beat wave on all five starts. The four validation requests also selected checkpoints. These repeats do not supply new test examples or prove equivalence with random features.
+
+On the first installed wave, giving every measured response its best possible scalar after seeing the validation target would raise the reduction from 4.72% to only 4.92%. This calculation projects the teacher change onto the measured response at each site. It cannot predict a different learned direction.
+
 ## Geometry and cost
 
 On the [teacher response comparison](receipts/fits.jsonl), wave reduced mean normalized squared error by 4.72% relative to no edit. An entrywise shuffle achieved 4.56% and VeRA achieved 5.24%. This does not establish an advantage from using the original pairing. The fitted wave gave 24 distinct response hashes in each family on a common probe. Zero coefficients alone limited rank to at most 2,270 for queries, 1,012 for keys and 1,017 for values. The best four singular directions of the measured probe responses accounted for 13.27% of their energy on average. Neither diversity nor spread proved useful transfer.
