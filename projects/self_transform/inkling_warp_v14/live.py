@@ -12,7 +12,8 @@ import torch as t
 from common import HERE, MANIFEST, NAMES, SHAPES, check, emit, raw, sha
 
 BASE = 'db5164e8ccda3779561ba5ad76cc63f262c00b8a346c5c282b3c816ffe896a3b'
-PROBES = '1d71fc86783e4a2802809948aee26ff880505c4f451467cbce625786b307d'
+PROBES = '1d71fc86783e4a2802809948aee26ff880505c4f451467cbce625623786b307d'
+check(len(BASE) == len(PROBES) == 64, 'truncated digest')
 LIMIT = 96
 SYS = Path(os.environ['IW12_SERVICE']).resolve()
 MODEL = Path(os.environ['MODEL']).resolve()
