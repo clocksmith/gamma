@@ -7,3 +7,7 @@ This admits a comparison of six ordinary LoRA ranks on the same development set.
 [Task and motivation](PLAN.md) · [Outside controls](FROZEN.md) · [Frozen rank test](RANK.md) · [Independent checks](audit_rank.py) · [Reproduction, isolation and limitations](REPLAY.md)
 
 Run `bash verify.sh --outside` to check the first decision. These are development results on a derived subset of [MASSIVE 1.1](https://arxiv.org/abs/2204.08582), by FitzGerald and colleagues, Amazon.com Inc. or affiliates, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The split, call syntax and evaluation are specific to this study. No command is executed.
+
+## Completed comparison
+
+[All eight generation results](RANKS.md) failed to admit compact fitting. Rank 32 improved on rank four by nine calls against a required twenty and lost a factual probe. [The paired breakdown](../call_parts/TABLES.md) separates action, field and value errors. The 192 reserved requests remain unused. [The restart](INTERRUPTION.md) preserved the six final fits.

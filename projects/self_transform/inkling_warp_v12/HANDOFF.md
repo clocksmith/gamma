@@ -11,3 +11,13 @@
 **Outstanding receipts.** Run the [five-matrix measurement](call_sites/PLAN.md) on all 24 layers, including actual query and key cap counts. Spectra shortlist sites. Matched generation decides. If rank fails, [head service](head_service/PLAN.md) remains conditional on verified two-byte replay. Match timed hash bytes in both comparison arms and record that amendment before timing. Compare the full request cost. Leave the frozen release untouched. Append results to this handoff after independent scoring.
 
 Run `bash slot_calls/verify.sh` after scoring to check the decision from published receipts.
+
+## ST12-01 result, 15 December 2026 at 02:38 UTC
+
+**Branch B. Retire slot_calls.** Do not fit ST13 on this task. All 192 reserved requests stay sealed. [Rank 32 solved 46/128 and rank four solved 37/128](slot_calls/RANKS.md). The net gain of nine fell short of twenty. Rank 32 also lost one of the fifteen originally correct factual answers, on both the binary and unrestricted checks. It reached 3,407/3,611 fitting tokens. Its serialized FP32 file was 2,064,432 bytes for all three sites.
+
+Base scored 0, four retrieved examples 42 and the best outside procedure 38. Ranks 1, 2, 4, 8, 16 and 32 scored 26, 30, 37, 37, 45 and 46. Both ranks four and 32 parsed every call. Of [eleven gains and two losses](call_parts/TABLES.md), five gains involved field names alone. Neither side had a values-only win. This test does not establish what rank another task needs.
+
+[The generation hashes](https://github.com/clocksmith/gamma/commit/e8fdff2df2497c4d8a3bb6ecc5286d021f1a84ca) were committed before grading. Mars checked all fourteen fitting files, eight private output digests, the closing checkpoint and the [offline scores](slot_calls/audit.json). Training and generation ran in separate processes after a batch-limit repair. No refit occurred. Another workload used Jupiter late in the examples arm. These times describe the run and cannot establish comparative speed.
+
+The site and token measurements started after grading. They do not reopen this decision. The conditional two-byte service comparison follows their numerical checks.
