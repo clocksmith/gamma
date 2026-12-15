@@ -91,6 +91,8 @@ for p in integer_complex inactive_heads; do
   (cd ../inkling_warp_v12/"$p" && shasum -a 256 -c RECEIPT.sha256 >/dev/null)
 done
 (cd ../inkling_warp_v12/inactive_heads && python3 -B tables_cpu.py | cmp - CPU.md)
+(cd ../inkling_warp_v12/phase_service && shasum -a 256 -c RECEIPT.sha256 >/dev/null &&
+ bash verify.sh && python3 -B tables.py | cmp - TABLES.md)
 bash render.sh
 shasum -a 256 -c SNAPSHOT.sha256
 pdftotext -layout working.pdf - | cmp - build/main.txt
@@ -99,6 +101,6 @@ python3 - <<'PY'
 from pathlib import Path
 pages = Path('build/main.txt').read_text().split('\f')
 counts=[len([line for line in page.splitlines() if line.strip()]) for page in pages if page.strip()]
-assert len(counts)==91 and min(counts)>30
+assert len(counts)==92 and min(counts)>30
 print('Rendered lines per page',counts)
 PY

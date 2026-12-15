@@ -172,6 +172,8 @@ Page 90 asks when [a two-byte integer grid](../inkling_warp_v12/integer_bridge/R
 
 Page 91 tests [turns and periodic shears](../inkling_warp_v12/integer_complex/README.md) at two bytes per word. Using a spare bit in the [untouched heads](../inkling_warp_v12/inactive_heads/README.md) preserves the same effective weights as a separate 131,396-byte index. Both readers agree on 96 products. The three packets address the same task.
 
+Page 92 places [the same two-byte edit inside one resident model](../inkling_warp_v12/phase_service/TABLES.md). All 100 verified changes finished in under 20 ms after registration. The eight development functions, factual probes and exact BF16 return all passed. The tie with unmerged LoRA remained. The [isolated matrix tests](../inkling_warp_v12/inactive_heads/CPU.md) report separate costs for storing recovery data.
+
 [Research assignment for the next experiment](RESEARCH_PROMPT.md)
 
 ## Build and verify

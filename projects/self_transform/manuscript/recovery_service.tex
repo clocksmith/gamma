@@ -1,0 +1,56 @@
+\clearpage
+\subsection{Does the same two-byte process also generate correct functions?}
+\label{app:residentfunctions}
+
+We kept one Inkling instance in memory on six CPU threads of an
+AMD Ryzen AI Max+ 395. We loaded the three BF16 projections directly
+into one 42,467,328-byte array. The seven uses of those projections
+per forward pass read the current weights directly. The edited
+states used the full integer grid with recovery in the low bits.
+We held no clean projection copy. The test used the eight development
+functions from Section~6.9. We \href{https://github.com/clocksmith/gamma/commit/36b7eabc0708b1411f8c3e15a8a3dcfdbc3d6461}{committed the output digests}
+before an offline interpreter checked termination, syntax and all
+324 argument pairs for each function.
+
+\begin{center}\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Method & Pass & Prompt & Output & Cache MB & Seconds \\
+\midrule
+@replayRows@
+\bottomrule
+\end{tabular}
+\end{center}
+
+Prompt and output count tokens per batch. Time includes prefill
+and decoding. We observed each treatment once in fixed order with
+other work running on the host. The
+\href{https://github.com/clocksmith/gamma/blob/61c49957140fc18a8a75eb10072132107e5f5f04/projects/self_transform/inkling_warp_v12/phase_service/TABLES.md}{complete table}
+also includes the idle grid, cross-group turn and separate index.
+Both LoRA implementations, real shears, both pairings, the indexed
+edit and four examples emitted the same @gsTokens@ tokens.
+Translating the base outputs recovered all eight. All 15 originally
+correct factual answers survived in each treatment under both
+binary and unrestricted scoring.
+
+\paragraph{Switching and undo.}
+Of 100 verified changes, all finished in under 20\,ms. Median,
+99th percentile and maximum were @replayMedian@, @replayP99@ and
+@replayMax@\,ms. Ten removals of $A$ from $ABC$ took a median of
+@replayPeel@\,ms. Every destination matched its registered digest.
+A further removal with live inference agreed with direct $BC$ on
+the factual logits. Final reversal restored the original 21,233,664
+BF16 words, the digest over 822 tensors and the original fact logits.
+
+\paragraph{Costs outside a switch.}
+Registering three programs took @replaySetup@\,ms. Entry from BF16
+and final decoding took @replayEnter@ and @replayExit@\,ms.
+The programs occupied 12,276 bytes. Cached coefficients, row scales
+and the shared sine table took 3,456, 6,912 and 4,096 more.
+Digest and registration records used @replayMeta@ bytes.
+Each worker used 200,708 scratch bytes for registration and
+4,276 for serving. The 4,092-byte LoRA expanded to 64,512 bytes.
+These counts exclude code, allocator overhead and the model's other
+tensors. The switch time alone cannot predict the cost of
+answering a request.

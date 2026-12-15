@@ -55,5 +55,13 @@ a fit uses it. Refitting the alternative tests whether it needs it.
 On a separate task with 32 operations, raising LoRA rank from four
 to 32 increased complete calls from @callRankA@ to @callRankB@ of 128.
 Both fits lost the same factual answer relative to base
-(Appendix~\ref{app:callrank}). Appendix~\ref{app:recovery} examines restoration costs.
+(Appendix~\ref{app:callrank}).
+
+\paragraph{Generation and exact reversal in one process.}
+With two bytes per weight in the three projections, the resident
+model emitted the same @gsTokens@ tokens and recovered the original
+BF16 words. The slowest of 100 verified changes between registered
+states took @replayMax@\,ms on six CPU threads
+(Appendix~\ref{app:residentfunctions}). The tie with the small adapter
+survived this change of representation.
 \clearpage
