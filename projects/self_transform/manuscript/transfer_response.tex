@@ -1,0 +1,50 @@
+\clearpage
+\subsection{Did the fitted change point in the right direction?}
+
+A compact edit can produce many different matrices. We wanted
+to know whether those differences reproduce a useful computation.
+For the sine lifts we shared one row vector and one column vector
+per family across 24 layers. A lift changes one of two adjacent weights
+using the other, then exchanges their roles. The gain varies by
+layer. The partner comes from that layer's own weights. We charged
+14,464 bytes for four pairs of vectors, 1,440 for local instructions
+and 40 for framing and a checksum. The teacher has no router update,
+so the fourth pair and its 24 instructions occupied 2,792 unused bytes.
+
+\paragraph{What we fitted.}
+On 16 training and four validation requests we sampled six positions
+per answer on each visit to a block. Each layer saw the input from
+the full specialist. At site $i$ let $T_i$ be the teacher's change
+to the projection output and $R_i$ the change made by the packet on
+the same input. We minimized the mean of
+$e_i=\|R_i-T_i\|_F^2/\|T_i\|_F^2$ over sites. Each family used the best
+validation checkpoint from passes 6, 12 and 18. All eight packets
+were reloaded before measuring the first reduction below.
+
+\paragraph{Can a change in scale fix the response?}
+In a subsequent calculation we let each site take the best real
+multiple of its measured response, even using the validation target.
+With $p_i=\|R_i\|_F^2/\|T_i\|_F^2$, the cosine between the flattened
+responses is $c_i=(1+p_i-e_i)/(2\sqrt{p_i})$. Projecting $T_i$ onto
+$R_i$ reduces squared error relative to zero by $c_i^2$. We averaged
+after computing the ratios at each of 72 sites.
+
+\begin{center}\small
+\begin{tabular}{lrrr}
+\toprule
+Method & Mean cosine & Fitted reduction (\%) & Best rescaling (\%) \\
+\midrule
+@st14Angles@
+\bottomrule
+\end{tabular}
+\end{center}
+
+For the sine lifts even this use of the answers raised the reduction
+only from @st14Before@\% to @st14Oracle@\%. On 64 common probe inputs each projection
+family gave 24 distinct responses. The leading four directions
+carried @st14Probe@\% of their change in squared norm on average.
+Zero coefficients already limited the respective query, key and
+value ranks to @st14Q@, @st14K@ and @st14V@. A wide spread across
+directions gave little information about alignment with this teacher.
+We used the same validation data to choose the checkpoints
+and assess this alignment.

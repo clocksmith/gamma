@@ -10,7 +10,7 @@ code. On a first screen the
 passed 16 of 16 and base passed none. After seeing the first eight
 outputs, we wrote a translator from other languages. It recovered 15
 solutions. The public model supplied an example of the desired
-behavior. It supplied no training targets for the subsequent fits.
+behavior. The first fits used independently written targets.
 
 One request asks for $b-1$ when $a$ is no smaller than $b$
 and $a+5$ otherwise. The edited model wrote
@@ -55,7 +55,10 @@ a fit uses it. Refitting the alternative tests whether it needs it.
 On a separate task with 32 operations, raising LoRA rank from four
 to 32 increased complete calls from @callRankA@ to @callRankB@ of 128.
 Both fits lost the same factual answer relative to base
-(Appendix~\ref{app:callrank}).
+(Appendix~\ref{app:callrank}). On 16 further programming requests,
+a @st14Packet@-byte rank-one edit solved @st14RankOne@. Sine and linear
+lifts each solved @st14Sine@. Four demonstrations solved all @st14Few@
+(Appendix~\ref{app:transfer}).
 
 \paragraph{Generation and exact reversal in one process.}
 With two bytes per weight in the three projections, the resident

@@ -331,7 +331,11 @@ for module in (readout_values, rank_values, public_values, binding_values, respo
 from native_numbers import native_values
 from call_numbers import call_ranks, call_spectra
 from service_numbers import replay, head_costs
-calls = call_ranks() | call_spectra() | replay() | head_costs()
+from transfer_numbers import (transfer_values, response_values as shared_responses,
+                              partner_values, direct_values, switch_values, vocabulary_values)
+calls = (call_ranks() | call_spectra() | replay() | head_costs()
+         | transfer_values() | shared_responses() | partner_values()
+         | direct_values() | switch_values() | vocabulary_values())
 assert not calls.keys() & values.keys()
 values.update(calls)
 native = native_values()
@@ -445,6 +449,8 @@ supplement = (
     + appendix("language", "Generating programs with a reversible edit", "generation_table", "generation_rank", "generation_deploy", "generation_threshold", "generation_domain", "range_proof", "range_controls", "micro_result", "preserving_words")
     + appendix("behavior", "Which decisions require a specialist?", "deciding_tokens", "outside_programs", "call_ranks", "call_spectra")
     + appendix("recovery", "What does exact restoration cost?", "recovery_index", "recovery_code", "recovery_history", "recovery_grid", "recovery_pairs", "recovery_service", "recovery_bursts")
+    + appendix("transfer", "Which changes carry the specialist's behavior?",
+               "transfer", "transfer_response", "transfer_partners", "transfer_task", "transfer_calls")
 )
 (work / "main.tex").write_text(main + supplement + "\n\\end{document}\n")
 Path("numbers.json").write_text(json.dumps(values, indent=2) + "\n")

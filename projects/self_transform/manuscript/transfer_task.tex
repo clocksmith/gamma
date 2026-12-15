@@ -1,0 +1,59 @@
+\clearpage
+\subsection{Can fitting the task change complete answers?}
+
+The rank-one edit solved @st14RankOne@ of 16 requests, including
+@st14Shared@ solved by the public specialist. The edit succeeded
+where the specialist failed on \texttt{studio}. On \texttt{star}
+the specialist passed and the edit got just 22 of 324 pairs right.
+
+We fitted the five response packets to next-token loss on 16
+training functions. We also enabled the 24 routers, so we cannot
+attribute the gain to either change alone. Each forward pass used
+the stored integers. A continuous approximation carried gradients
+through rounding. Only selected experts contributed router gradients.
+Two passes in pairs gave 16 updates. Four validation functions
+selected the step by mean token loss. The last column counts the
+previously correct factual answers retained during each edit.
+
+\begin{center}\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Method & Loss 8 & Loss 16 & Step & Native & With translator & Kept \\
+\midrule
+@st14Direct@
+\bottomrule
+\end{tabular}
+\end{center}
+
+Rank one kept all nine solutions from base with translation and
+added six. The two lifts differed on eight texts but passed the
+same requests. The translator already recovered their one native
+success from base. With translation both lifts lost six solutions
+and gained none. Rank four added one and kept the original nine.
+
+\paragraph{What the saved instructions reproduce.}
+A fresh process answered the same 16 requests using base, sine
+and rank one without loading the public specialist or Hemlock
+training examples. We compared the generated tokens, factual
+logits and restored model with the original runs.
+
+\paragraph{What it cost to reverse the edit.}
+We tested switching separately, using generated instructions on the
+same 96 matrices. There were @st14Words@ words. The original BF16
+representation occupied @st14BF@ bytes. The active FP32 equivalent
+used @st14FP@ bytes. Although the inverse needed no backup, the
+increase paid for exactly one extra BF16 copy. In one application
+@st14Skip@ pairs were outside the supported grid and stayed unchanged.
+A range error and a nonfinite value at the last matrix each stopped
+the entire installation before any write.
+
+\paragraph{Changing the first of three edits.}
+Removing $A$ from $ABC$ required undoing all three edits and applying
+$B$ and $C$ again. All ten such changes recovered the hash from a
+direct $BC$ installation. Across 100 measured changes the median on
+six CPU threads was @st14Raw@\,ms. Including full readback it was
+@st14Read@\,ms, with a maximum of @st14Max@\,ms. The original FP32 and
+BF16 hashes returned at exit. The test assumes an exclusive writer.
+It measures the cost of changing weights separately from decoding.
+The three-projection timings in Appendix~\ref{app:recovery} used
+different operations, storage and verification.

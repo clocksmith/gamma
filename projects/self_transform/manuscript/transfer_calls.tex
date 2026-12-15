@@ -1,0 +1,47 @@
+\clearpage
+\subsection{Does the model know which operation to name?}
+
+On a separate four-task development set of 128 requests,
+a two-bit rank-four LoRA solved @st14Calls4@ and a floating-point
+rank-32 LoRA solved @st14Calls32@. Twenty-three successes were common,
+four occurred only at rank four and 15 only at rank 32.
+An oracle allowed to pick one complete answer from the base model,
+four examples and three LoRAs could solve only @st14Union@.
+
+\paragraph{Separating an operation from its arguments.}
+All five methods missed every complete call in a 32-request subset.
+We repeated these requests with the original model and two saved
+fits. We listed either the 16 intent names, the 19 argument names,
+both lists or neither. All names came from the 64 training calls.
+The argument list covered every required name in 31 of 32 requests.
+It gave no mapping from an intent to its arguments. Adding a list
+also lengthened the prompt. The 96 original generations matched
+the archived tokens in all three conditions without a list.
+
+\begin{center}\small
+\begin{tabular}{llrrrr}
+\toprule
+Model & List & Intent & Values & Arguments & Complete \\
+\midrule
+@st14Calls@
+\bottomrule
+\end{tabular}
+\end{center}
+
+Values must appear in order. Arguments require their names and
+values in order. A complete call also requires the correct intent.
+Supplying just the intents gave the base model @st14Intents@ correct
+names and no complete call. Supplying just the argument list gave
+@st14Suffix@ correct argument sequences and no complete call.
+Together the lists produced @st14Joint@ complete calls.
+Across all 12 combinations @st14Unsolved@ requests never received a
+correct answer. Omitted names explain part of the original failure.
+The test cannot identify a minimum required rank.
+
+\paragraph{Which factual answer did the last value update change?}
+The full rank-32 adapter lost factual probes 06 and 11. On its own,
+the layer-23 value update lost 11. Leaving it out recovered 06 but
+lost 00 and still lost 11. Thus the update was sufficient to lose
+11 but unnecessary for that failure in the full fit. Its size alone
+cannot explain both original errors. We replayed the five saved
+updates with a separate 38,928,384-byte copy for restoration.

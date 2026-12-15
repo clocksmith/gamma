@@ -1,0 +1,62 @@
+\clearpage
+\subsection{Do the original weight pairs matter?}
+
+\paragraph{Why try a sine lift?}
+We first checked two real matrices in layer 11 on a constructed
+classification problem. Both inputs and readout directions were
+synthetic. Each method used the same coefficient budget, excluding
+metadata. The score adds classification loss and squared relative
+drift on a separate set of responses. Lower is better. We selected
+a learning rate on validation and averaged the test score over three
+seeds. Quantizing rank four during training closed much of the gap.
+
+\begin{center}\small
+\begin{tabular}{lrr}
+\toprule
+Fit & Key & Router \\
+\midrule
+@st14Screen@
+\bottomrule
+\end{tabular}
+\end{center}
+
+Two of three clipped linear key fits failed the range check.
+We assigned no score to those attempts and used no replacement.
+These classification data provide no evidence about how well a
+packet can reproduce a specialist trained on language.
+
+\paragraph{Change the partner while keeping the teacher.}
+We returned to the same training and validation responses as in
+Appendix~\ref{app:transfer}. We permuted partner rows and columns
+separately, permuted all entries, or substituted Gaussian weights
+with the same mean and standard deviation. Only the features used by
+the edit changed. All comparisons used the same teacher inputs and
+targets. We measured local responses for the artificial partners
+without installing them for generation.
+
+\begin{center}\small
+\begin{tabular}{lrrr}
+\toprule
+Method & Initial (\%) & Five seeds (\%) & Wins over sine \\
+\midrule
+@st14Repeats@
+\bottomrule
+\end{tabular}
+\end{center}
+
+Both columns report the percentage reduction in normalized squared
+error relative to doing nothing. The first uses the smooth training
+approximation. After seeing that result, we varied initialization and
+batch order across five seeds including the first. The second column
+averages the rounded lifts or the unmerged VeRA responses. The count
+compares paired seeds against the original partners. VeRA led in
+all five. The runs share examples, shuffles and random bases.
+The small difference with Gaussian partners does not establish
+that the two methods are equivalent.
+
+\paragraph{How many directions did the teacher use?}
+On these four validation cases the leading four singular directions
+of $T_i$ accounted on average for @st14Q4@\% of the squared change
+in queries, @st14K4@\% in keys and @st14V4@\% in values. This
+calculation sees the answers and gives each matrix its own directions.
+The stored rank-four edit must find shared factors on training data.

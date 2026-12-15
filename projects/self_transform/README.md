@@ -44,6 +44,13 @@ the same eight responses. Undo recovered the quantized state in 56.3 ms.
 On a separate missing-field development test, the edit and base scored
 7/8 while four examples scored 8/8.
 
+On [ST14 development requests](inkling_warp_v14/README.md) a 15,944-byte
+shared rank-one edit solved 15 of 16 Hemlock functions. Sine and linear
+lifts each solved one. Four examples solved all 16. Removing the 72
+target updates from the public specialist preserved its 15 successes.
+See the [decision](inkling_warp_v14/DECISION.md)
+and [offline verification](inkling_warp_v14/REPLAY.md).
+
 ## Sequential adaptation
 
 [Shift audit](shift_audit_v1/README.md) compares an endpoint bound with exact replay on recorded streams. It includes the failed rolling-window speed test and the separate MovieLens accuracy result. Run `./replay.sh check` from that directory.

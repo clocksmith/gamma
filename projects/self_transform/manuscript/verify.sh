@@ -94,6 +94,7 @@ done
 (cd ../inkling_warp_v12/phase_service && shasum -a 256 -c RECEIPT.sha256 >/dev/null &&
  bash verify.sh && python3 -B tables.py | cmp - TABLES.md)
 (cd ../inkling_warp_v12/head_service && bash reproduce.sh)
+(cd ../inkling_warp_v14 && bash verify.sh)
 bash render.sh
 shasum -a 256 -c SNAPSHOT.sha256
 pdftotext -layout working.pdf - | cmp - build/main.txt
@@ -102,6 +103,6 @@ python3 - <<'PY'
 from pathlib import Path
 pages = Path('build/main.txt').read_text().split('\f')
 counts=[len([line for line in page.splitlines() if line.strip()]) for page in pages if page.strip()]
-assert len(counts)==93 and min(counts)>30
+assert len(counts)==98 and min(counts)>30
 print('Rendered lines per page',counts)
 PY

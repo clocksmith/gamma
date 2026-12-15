@@ -176,13 +176,21 @@ Page 92 places [the same two-byte edit inside one resident model](../inkling_war
 
 Page 93 times [32 batches in varying order](../inkling_warp_v12/head_service/TABLES.md). The embedded method missed the 5% target against the index and both LoRA implementations. The three projection readers and every operation outside generation together occupied [less than 0.74% of either decision window](../inkling_warp_v12/head_service/SCOPE.md). The [first auditor failed](../inkling_warp_v12/head_service/CORRECTION.md) because it used the score digest of the earlier rank reader. The recount checks the admitted two-byte reference without a tolerance.
 
+### M. Which changes carry the specialist's behavior?
+
+On 16 Hemlock development requests a 15,944-byte shared rank-one edit solved 15 after [fitting complete answers](../inkling_warp_v14/DIRECT.md). Sine and linear lifts each solved one. Four examples solved all 16. The reserve stayed closed.
+
+Page 94 removes all 72 query, key and value updates from a [public Hemlock specialist](../inkling_warp_v14/README.md). It kept the same 15 successes. Those updates alone solved none. Pages 95–96 measure the fitted responses and [change the partner weights](../inkling_warp_v14/STABILITY.md). Page 97 compares direct fits and separates the stored instruction from the additional 580,386,816 resident bytes on 96 matrices.
+
+Page 98 checks [32 earlier calls](../inkling_warp_v14/VOCABULARY.md) under four versions of the prompt. With a vocabulary of intent and argument names the unedited model solved nine, ahead of the saved rank-four and rank-32 fits at six and five. Removing the layer-23 value update recovered only one of the rank-32 adapter's two factual losses and introduced a different error.
+
 [Research assignment for the next experiment](RESEARCH_PROMPT.md)
 
 ## Build and verify
 
 From this folder in a full checkout, run `bash verify.sh` with Python 3.11+,
 NumPy, a C11 compiler, Node 22, Poppler and Tectonic with its TeX resources already cached.
-It checks both frozen v1 files, the v3 through v12 records, counterfactual
+It checks both frozen v1 files, the v3 through v12 records, the v14 comparison, counterfactual
 corruption tests, paired results, generated numbers, page count, references
 and rendered text. For the original comparator replay, see
 [verify-reference.sh](../inkling_warp_v3/verify-reference.sh). Remeasuring
@@ -217,4 +225,5 @@ archive and preview in the release slot remain the v1 snapshot.
 | Matched end-to-end economics | Open. The adapter had different preparation and supervision. |
 | Written policy to edit | [Compiler and constrained controller](../inkling_warp_v5/DISPATCH.md) |
 | Matched strategy evolution | [Inkling decision fork](../inkling_warp_v6/README.md) with both arms refitting and a frozen comparison policy |
+| Transfer from a specialist | [Teacher removal and prompt comparisons](../inkling_warp_v14/DECISION.md). Development only. |
 | Author sign-off and submission | Open |

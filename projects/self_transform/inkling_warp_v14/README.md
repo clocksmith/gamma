@@ -1,10 +1,33 @@
 # ST14 | A shared weight program on Inkling 2 Mini
 
-**The specialist still solved 15 of 16 Hemlock requests after we removed all 72 updates targeted for compression. Those updates alone solved none.** The 15,944-byte wave changed five answers and solved no request in native syntax. Four prompt examples solved all 16. This development comparison cannot earn Rung 3. The independently authored reserve stays closed.
+**After fitting complete answers, a 15,944-byte shared rank-one edit solved 15 of 16 Hemlock requests. The sine and linear lifts each solved one. Four examples solved all 16.** The additive baseline led the compact edits. No method could beat prompting on development accuracy. Under the [frozen comparison](PLAN.md), the independent reserve stays closed and ST14 remains at Rung 2.
 
-[Rung 3 decision and proposed pass criteria](DECISION.md)
+[Decision](DECISION.md) · [Reconstructed tables and paired results](TABLES.md) · [Saved packets](task_packets/) · [Reproduction](REPLAY.md)
 
-## What changed in the model
+## Fitting answers on one resident model
+
+| Development method | Native functions /16 | Including translation /16 | Kept /15 |
+|---|---:|---:|---:|
+| Base | 0 | 9 | 15 |
+| Four examples | 16 | 16 | Same weights |
+| Full public specialist | 15 | 15 | 15 |
+| Rank one, eight bits | 15 | 15 | 15 |
+| Sine lifts | 1 | 3 | 15 |
+| Clipped linear lifts | 1 | 3 | 15 |
+| Rank four, two bits | 0 | 10 | 15 |
+| VeRA | 0 | 1 | 15 |
+
+The [five direct fits](DIRECT.md) started from the activation fits below, enabled all 24 routers and used 16 training functions. Four validation functions selected between steps 8 and 16. All five selected step 16. Rank refers to the additive factors before grid rounding and skipped pairs. All five kept the 15 factual answers the base model got right. After removal the [run log](receipts/direct.jsonl) records the original whole-model and probe hashes.
+
+The [rank-one edit](receipts/direct_rank1.score.json) and the [public specialist](receipts/teacher.score.json) passed 14 requests in common. The edit solved `studio` but failed `star` with only 22 of 324 inputs correct. The specialist did the reverse. The edit kept all nine solutions from base plus translation and added six. The two lifts passed the same cases despite eight differences in generated text. Their one native success, `levels`, was already recoverable with translation.
+
+The compact fits used both specialist responses and labelled examples. Equal totals do not establish equivalent specialists, a compression ratio at equal quality, or autonomous editing. Enabling routers and changing the loss together prevents attributing the gain to either alone.
+
+## Replaying the saved edits
+
+After [two setup failures](REPLAY.md#initial-attempts), a [fresh process](receipts/replay.jsonl) rebuilt on the original host reproduced all 48 predictions byte for byte. The unedited model generated 624 tokens, the sine lifts 751 and rank one 666. All six batches matched their original first logits and token sequences. The separate scorer reproduced all three score files. After each removal, the FP32 and BF16 site hashes, full model hash and original factual logits matched. The replay used the same 16 development requests without the teacher or Hemlock training examples. It checks reproducibility on the same machine.
+
+## Fitting the specialist's internal responses first
 
 The [frozen comparison](PLAN.md) uses a real Hemlock specialist. Its [reference log](receipts/reference.jsonl) records all 144 attention products, the expert and vocabulary updates, and captured query, key and value responses for 16 fitting and four validation requests. The full teacher has no expert-router update. A total of 72 selected matrices have targets. The same matrix may be called three times on a token. The 24 layers execute 48 times in total.
 
