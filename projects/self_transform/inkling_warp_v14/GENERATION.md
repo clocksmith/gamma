@@ -1,0 +1,9 @@
+# ST14 | Does the change survive generation?
+
+Four examples already solve 16/16 development requests. No result here can qualify for the reserve. The full teacher solves 15 and keeps all 15 previously correct factual probes. Base solves zero in native syntax. The existing restricted translator recovers nine. These are fixed controls for the previously planned mechanism comparison.
+
+Use the best per-family validation checkpoints defined in [the mechanism plan](MECHANISM.md). Evaluate all eight deployable packets without retuning, with the same standalone prompts as base. Verify the original model, input hashes and eight packet hashes. One CPU resident serves all arms. Recover the touched words and the original 16-probe logit hash between arms and check the whole model after the last. A rejection is a failed arm even if the other arms pass. Compare the resulting response errors on the validation inputs to the smooth estimates. All prompt and response scores use the pinned independent interpreter.
+
+A common fixed random input of 64 rows probes each update separately. Measure the fraction of squared change in its best four singular directions on those inputs. Distinct effects may differ only in scale. The probe cannot certify full rank. For multiplicative coefficients, an all-zero row or column factor bounds rank from above, regardless of the partner. Track these bounds separately from behavior. Diagnostic probe memory, decoded caches, regenerated matrices, coefficient storage and process high water have different meanings.
+
+A switch clock over independent test edits cannot stand in for generation latency. A model with four demonstrations pays for its longer prompt. All times here are descriptive, on six CPU threads, with one run in a fixed order. No GPU or end-to-end serving advantage is inferred.
