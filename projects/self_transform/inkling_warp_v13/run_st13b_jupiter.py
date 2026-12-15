@@ -355,15 +355,45 @@ class MultiSiteBHLTrainer:
         return dict(step=step, loss=float(loss_val), grad_norm=math.sqrt(n2), lr=eta,
                     bytes=len(blob), install_ms=t_in, undo_ms=t_un, **extra)
 
+def pack_trie_batches(items: list[dict], max_count: int = 12, max_nodes: int = 750) -> list[list[dict]]:
+    """Deterministically pack prompts into trie batches respecting run.Paths (count<=16, nodes<=900)."""
+    ordered = sorted(items, key=lambda x: (len(x["ids"]), x["case"]))
+    batches = []
+    cur = []
+    verts = {}
+    for r in ordered:
+        # Simulate adding r["ids"] to current prefix trie
+        new_verts = 0
+        pos = -1
+        for tok_id in r["ids"]:
+            key = (pos, tok_id)
+            if key in verts:
+                pos = verts[key]
+            else:
+                new_verts += 1
+                pos = -(len(verts) + new_verts)
+        if cur and (len(cur) >= max_count or len(verts) + new_verts > max_nodes):
+            batches.append(cur)
+            cur = []
+            verts = {}
+        pos = -1
+        for tok_id in r["ids"]:
+            key = (pos, tok_id)
+            if key not in verts:
+                verts[key] = len(verts)
+            pos = verts[key]
+        cur.append(r)
+    if cur:
+        batches.append(cur)
+    return batches
+
 def generate_all(serve, tok, items: list[dict], batch_size: int, out_dir: Path, arm_name: str, log_fp) -> tuple[dict, dict]:
     t0 = now()
     preds_text = {}
     preds_ids = {}
     batches = []
-    # Group by length for fast shared-prefix prefill
-    ordered = sorted(items, key=lambda x: (len(x["ids"]), x["case"]))
-    for j in range(0, len(ordered), batch_size):
-        chunk = ordered[j:j + batch_size]
+    chunks = pack_trie_batches(items, max_count=batch_size, max_nodes=750)
+    for j, chunk in enumerate(chunks):
         batch_map = {r["case"]: r["ids"] for r in chunk}
         raw, details = serve.generate(batch_map, [], GEN_LIMIT)
         for cid, seq in raw.items():
@@ -371,8 +401,8 @@ def generate_all(serve, tok, items: list[dict], batch_size: int, out_dir: Path, 
             clean = [int(tok_id) for tok_id in seq if int(tok_id) != STOP]
             preds_ids[cid] = [int(x) for x in seq]
             preds_text[cid] = tok.decode(clean)
-        batches.append(dict(batch=j // batch_size, seconds=details["seconds"], tokens=details["emitted"], nodes=details["nodes"]))
-        log_event(log_fp, "gen-batch", arm=arm_name, batch=j // batch_size, seconds=round(details["seconds"], 2), tokens=details["emitted"])
+        batches.append(dict(batch=j, seconds=details["seconds"], tokens=details["emitted"], nodes=details["nodes"]))
+        log_event(log_fp, "gen-batch", arm=arm_name, batch=j, seconds=round(details["seconds"], 2), tokens=details["emitted"])
     (out_dir / f"{arm_name}-preds.json").write_text(json.dumps(preds_text, indent=2, sort_keys=True))
     (out_dir / f"{arm_name}-ids.json").write_text(json.dumps(preds_ids, indent=2, sort_keys=True))
     sha = hashlib.sha256(json.dumps(preds_ids, separators=(",", ":"), sort_keys=True).encode()).hexdigest()
@@ -446,7 +476,12 @@ def main():
     max_4s = max(len(r["ids"]) for r in dev_4shot)
     tot_toks = sum(len(r["goal"]) for r in fit_rows)
     if args.dry_run:
-        print(f"[PASS] ST13-B dry-run verified: fit={len(fit_rows)} (target_tokens={tot_toks}, max_len={max_fit}), dev={len(dev_rows)}, max_4shot_len={max_4s}, arms={args.arms}")
+        from run_policy import trie
+        dev_b = pack_trie_batches(dev_rows, max_count=12, max_nodes=750)
+        s4_b = pack_trie_batches(dev_4shot, max_count=4, max_nodes=750)
+        max_dev_n = max(len(trie([r["ids"] for r in ch]).ids) for ch in dev_b)
+        max_4s_n = max(len(trie([r["ids"] for r in ch]).ids) for ch in s4_b)
+        print(f"[PASS] ST13-B dry-run verified: fit={len(fit_rows)} (target_tokens={tot_toks}, max_len={max_fit}), dev={len(dev_rows)} ({len(dev_b)} batches, max_nodes={max_dev_n}<=900), 4shot ({len(s4_b)} batches, max_nodes={max_4s_n}<=900), arms={args.arms}")
         return
 
     lib = load_bhl_lib(str(ST13_BHL_DIR / "libbhl_atomic.so"))
@@ -516,7 +551,7 @@ def main():
         if spec["family"] in ("none", "4shot"):
             ret_stats = eval_retention(serve, keep, ref)
             items = dev_4shot if spec["family"] == "4shot" else dev_rows
-            bsz = 4 if spec["family"] == "4shot" else 16
+            bsz = 4 if spec["family"] == "4shot" else 12
             _, gen_stats = generate_all(serve, tokenizer, items, bsz, out_dir, arm, log_fp)
             serve.release()
             summary = dict(
@@ -573,7 +608,7 @@ def main():
             install_ms = (now() - t_in0) * 1000.0
             try:
                 ret_stats = eval_retention(serve, keep, ref)
-                _, gen_stats = generate_all(serve, tokenizer, dev_rows, 16, out_dir, arm, log_fp)
+                _, gen_stats = generate_all(serve, tokenizer, dev_rows, 12, out_dir, arm, log_fp)
                 serve.release()
             finally:
                 t_un0 = now()
@@ -596,7 +631,7 @@ def main():
             install_ms = (now() - t_in0) * 1000.0
             try:
                 ret_stats = eval_retention(serve, keep, ref)
-                _, gen_stats = generate_all(serve, tokenizer, dev_rows, 16, out_dir, arm, log_fp)
+                _, gen_stats = generate_all(serve, tokenizer, dev_rows, 12, out_dir, arm, log_fp)
                 serve.release()
             finally:
                 t_un0 = now()
