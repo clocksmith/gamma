@@ -330,8 +330,8 @@ for module in (readout_values, rank_values, public_values, binding_values, respo
     values.update(results)
 from native_numbers import native_values
 from call_numbers import call_ranks, call_spectra
-from service_numbers import replay
-calls = call_ranks() | call_spectra() | replay()
+from service_numbers import replay, head_costs
+calls = call_ranks() | call_spectra() | replay() | head_costs()
 assert not calls.keys() & values.keys()
 values.update(calls)
 native = native_values()
@@ -444,7 +444,7 @@ supplement = (
     + appendix("specialization", "Which changes alter the answer?", "teachers", "whole_turn", "resident_pairs", "checked_pairs")
     + appendix("language", "Generating programs with a reversible edit", "generation_table", "generation_rank", "generation_deploy", "generation_threshold", "generation_domain", "range_proof", "range_controls", "micro_result", "preserving_words")
     + appendix("behavior", "Which decisions require a specialist?", "deciding_tokens", "outside_programs", "call_ranks", "call_spectra")
-    + appendix("recovery", "What does exact restoration cost?", "recovery_index", "recovery_code", "recovery_history", "recovery_grid", "recovery_pairs", "recovery_service")
+    + appendix("recovery", "What does exact restoration cost?", "recovery_index", "recovery_code", "recovery_history", "recovery_grid", "recovery_pairs", "recovery_service", "recovery_bursts")
 )
 (work / "main.tex").write_text(main + supplement + "\n\\end{document}\n")
 Path("numbers.json").write_text(json.dumps(values, indent=2) + "\n")

@@ -1,0 +1,66 @@
+\clearpage
+\subsection{Does removing the index shorten the full request?}
+\label{app:fullcost}
+
+We repeated the same batch of eight development functions eight
+times per method on the same six CPU threads. We varied the order
+so each method occupied each position twice and each ordered pair
+of distinct methods occurred as neighbours twice. We used a single
+resident checkpoint. We committed all 32 output digests before
+grading. Repetition measures variation on this host. It adds no
+new tasks.
+
+The two integer methods place the recovery information either
+in the third heads or in a 131,396-byte index. Both use the same
+fitted program. The other two apply the equal-size, two-bit
+rank-one adapter at inference. All four emitted the same @gsTokens@
+tokens in every batch, passed all eight functions and retained
+all 15 original factual successes. The checkpoint and initial
+fact scores were restored.
+
+\begin{center}\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{lrrrrr}
+\toprule
+& \multicolumn{3}{c}{Median seconds} & \multicolumn{2}{c}{Rounds at target} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}
+Method & Ready & BF16 & Cold & Ready & BF16 \\
+\midrule
+@burstRows@
+\bottomrule
+\end{tabular}
+\end{center}
+
+Ready includes selection, full generation and return to the
+prepared state. For the integer methods, BF16 adds entry and
+return to the original words. Cold also charges registration
+and release, including the final byte check. Model loading is
+separate. The integer methods each hashed @burstHashReady@,
+@burstHashReturn@ and @burstHashCold@ verification bytes in
+these windows, plus the same inputs during generation.
+We matched the index checks with equal lengths of live weight
+data. Python and native calls can differ in cost.
+
+The last columns count rounds in which the embedded method took
+at most 95\% of the named alternative's time. We required all
+eight in both columns for each comparison. None passed on this shared host.
+
+\paragraph{Correction after the run.}
+Our \href{https://github.com/clocksmith/gamma/blob/9ee883e2df846ec2f78d898979f1682fcb51adf8/projects/self_transform/inkling_warp_v12/head_service/CORRECTION.md}{first auditor}
+required a score digest from the rank study, which read the
+projections differently. It rejected the initial scores. We used
+the two-byte reference committed before these timings. Initial
+and final scores matched that reference bit for bit. The original
+failure remains reproducible.
+
+\paragraph{How much time could disappear?}
+After the earlier replay we added a secondary calculation.
+In each interval of length $T$, generation took $G$, including
+$P$ in the three projection readers across seven visits per step.
+If every other part of generation took the same time, removing
+the entire readers and all work outside generation would save
+$(T-G+P)/T$. The largest share was
+@burstPrimary@\% across both decision windows and @burstMax@\%
+over all three.
+This even removes the ordinary matrix products. It allows no
+change in memory locality, other workloads or output length.

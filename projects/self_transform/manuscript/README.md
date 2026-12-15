@@ -174,6 +174,8 @@ Page 91 tests [turns and periodic shears](../inkling_warp_v12/integer_complex/RE
 
 Page 92 places [the same two-byte edit inside one resident model](../inkling_warp_v12/phase_service/TABLES.md). All 100 verified changes finished in under 20 ms after registration. The eight development functions, factual probes and exact BF16 return all passed. The tie with unmerged LoRA remained. The [isolated matrix tests](../inkling_warp_v12/inactive_heads/CPU.md) report separate costs for storing recovery data.
 
+Page 93 times [32 batches in varying order](../inkling_warp_v12/head_service/TABLES.md). The embedded method missed the 5% target against the index and both LoRA implementations. The three projection readers and every operation outside generation together occupied [less than 0.74% of either decision window](../inkling_warp_v12/head_service/SCOPE.md). The [first auditor failed](../inkling_warp_v12/head_service/CORRECTION.md) because it used the score digest of the earlier rank reader. The recount checks the admitted two-byte reference without a tolerance.
+
 [Research assignment for the next experiment](RESEARCH_PROMPT.md)
 
 ## Build and verify
