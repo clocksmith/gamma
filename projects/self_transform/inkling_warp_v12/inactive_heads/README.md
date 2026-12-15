@@ -17,6 +17,10 @@ Each row uses a 42,467,328-byte weight allocation. The percentages are error nor
 
 The 216 tiles each have 32,768 available bits. The worst one needed 7,649. The complete stream used 1,043,501 bits, of which 397,649 were ones. Those 397,649 BF16 words changed physically while the values exposed for inference were identical. The practical side stream occupies 130,528 bytes before 868 bytes of offsets. Within the exact assumptions of the [conditional count](PROOF.md), a single ideal-length fixed field for all ambiguous cells would require 878,039 bits, or 109,755 whole bytes before framing.
 
+## Six-thread CPU replay
+
+On Jupiter [both orders passed](CPU.md) the strict 100-change test with all 96 paired products identical. The worst masked call was 12.21 ms against 10.72 ms for the index. Neither method consistently finished first. Direct product ratios ranged from 0.988 to 1.045 across the four batch sizes and two orders. In the second order the masked reader was slower at every size. These measurements include more verification bytes for the index, so the [full-model comparison](../head_service/AMENDMENT.md) equalizes that work. Run `python3 -B tables_cpu.py | cmp - CPU.md` to regenerate the report from the two checked summaries.
+
 ## Scope
 
 The saving against this conventional implementation is **0.31%** of the three matrices. It assumes fixed 16-bit addressing and matched row scales. An unrestricted packer can compact the unused bit planes themselves. The measured comparison does not exclude it. Using redundancy in BF16 exponents for lossless storage and decoding values inside a product both have prior art, including [Fan et al., ZipServ](https://doi.org/10.1145/3779212.3790250). The test here uses a known invariant of the program menu to carry the information needed for exact undo in other heads. A dense adapter that touches those carriers is outside this test.

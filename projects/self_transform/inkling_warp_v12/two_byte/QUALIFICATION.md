@@ -1,0 +1,7 @@
+# Which numerical inputs reached the serving test?
+
+On Jupiter, Python selected the C library product.so as a Python extension instead of loading the intended [ctypes interface](product.py). This stopped the first launch at import, before any product, model request or timing measurement. Its empty output and log were kept separately. In the staged directory we linked `product/__init__.py` to the original `product.py`, verified they were the same file and ran [the frozen products script](products.sh) again. A byte comparison of the two library builds passed. Both SHA-256 hashes were `13ec519e6dd1c71062ce49ff9012aa01920e572afd9b29d950532f6772857927`. No kernel, scoring rule or timing code changed.
+
+Run `bash qualify.sh` on a fresh worker copy to reproduce the import layout. The helper checks module identity before and after the original script. Keep the package link available to subsequent Python callers. The check used Python 3.14.4 and GCC 15.2.0 on x86-64 with six CPU threads.
+
+From this directory, `python3 -B check_product.py amd` checks 120 products on [the three actual matrices](real-amd.json) and 40 on [constructed inputs](synthetic-amd.json). The maximum relative error was 2.60 × 10⁻⁷. In [the signed-integer test](../integer_service/amd-products.json), 388 more products passed with maximum relative error 2.77 × 10⁻⁷. This qualifies the readers for the [full-model replay](../phase_service/PLAN.md). It does not test the separate four-task comparison.

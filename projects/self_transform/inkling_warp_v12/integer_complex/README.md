@@ -4,6 +4,10 @@ The [predeclared numerical test](PLAN.md) passed for all three stored programs a
 
 The three 4,092-byte packets were fitted earlier on the **same** Hemlock task. They test different maps and pairings. No new generation, additional training or sealed cases enter this result.
 
+## Six-thread CPU replay
+
+Both orders passed the [strict timing test](../inactive_heads/CPU.md) on Jupiter. The two embedded runs each completed 100 verified changes. Their maxima were 11.12 and 8.90 ms. The runs with the 197,624-byte index had maxima of 12.80 and 10.40 ms. All recovered the original BF16 projections. Across these runs initial registration took 91.33–121.95 ms, outside the switch times. This comparison reads only the projection matrices. The [service replay](../phase_service/PLAN.md) asks what happens inside a resident model.
+
 ## Accuracy of the weight changes
 
 | Stack | Changed integer words, embedded | Relative error with embedded recovery | Relative error with side index |

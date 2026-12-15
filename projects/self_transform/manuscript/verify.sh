@@ -83,6 +83,14 @@ done
 (cd ../inkling_warp_v12/slot_calls && shasum -a 256 -c OUTSIDE.sha256 >/dev/null && bash verify.sh --outside)
 (cd ../inkling_warp_v12/slot_calls && bash verify.sh)
 (cd ../inkling_warp_v12/call_parts && shasum -a 256 -c RECEIPT.sha256 >/dev/null && bash verify.sh)
+(cd ../inkling_warp_v12/call_sites && bash verify.sh)
+(cd ../inkling_warp_v12/two_byte && shasum -a 256 -c CPU.sha256 >/dev/null &&
+ shasum -a 256 -c LOCK.sha256 >/dev/null && bash -n qualify.sh && python3 -B check_product.py amd)
+(cd ../inkling_warp_v12/integer_service && shasum -a 256 -c RECEIPT.sha256 >/dev/null && bash verify.sh)
+for p in integer_complex inactive_heads; do
+  (cd ../inkling_warp_v12/"$p" && shasum -a 256 -c RECEIPT.sha256 >/dev/null)
+done
+(cd ../inkling_warp_v12/inactive_heads && python3 -B tables_cpu.py | cmp - CPU.md)
 bash render.sh
 shasum -a 256 -c SNAPSHOT.sha256
 pdftotext -layout working.pdf - | cmp - build/main.txt
