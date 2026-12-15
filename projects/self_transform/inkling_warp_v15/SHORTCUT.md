@@ -1,0 +1,29 @@
+# Can we replace one complete visit to the recurrent core?
+
+A program that skips twelve full block calls could save as much as a quarter of the block visits. The question is whether its behavior survives. The cheapest rival is simply to stop the loop one pass earlier. This is a development experiment about changing the computation graph, with an external additive specialist. A pass bound cannot establish a speedup by itself.
+
+## Circuit
+
+At the end of each pass, the [pinned loop](../inkling_cpu_v1/cpu.py) leaves two new state vectors per position. They are the input to layer 12 and the output of layer 17. The rest of the final stack consists of the embedding and the prelude anchor. The third core visit starts from the anchor again and uses both vectors to construct messages. The final six layers can consume a pair from a different pass without changing the shape of the stack.
+
+Keep the same Q/K/V-only correction as in [the intervention](MEDIATION.md). Compute the first two visits for **every** prefix and every generated token. At the input to layer 18 use the following candidate. Row-normalize all four vectors by root mean square to form a 4 × 2304 matrix X. Define f as the constant 1 and the six pairwise dot products divided by 2304. Estimate both normalized third-pass vectors by
+
+    Y = X[2:4] + sum_j f[j] C[j] X
+
+Each C is 2 × 4. Thus an example can change its mixture according to the angles between its own states. Applying a common orthogonal channel change to all four states leaves the mixing coefficients fixed and rotates the prediction accordingly. The six-tail computation has its own fixed coordinates and need not have that symmetry. A reconstruction can spend zero bytes on angles yet require work to compute them.
+
+The strongest possible predictor whose outputs are in that four-vector span has a useful **local upper bound**. Project the real two target states into the span separately at every position. Measure how much of the error of using the second pair this would remove. It is an oracle with access to the missing states. Never feed its answers to a shortened decoder.
+
+## Controls and charge
+
+Use one fixed model and the saved 15,944-byte rank-one file for every run. Always include all its bytes. Baselines are the original 48 visits, one pass (24 visits), two passes (36), extrapolation by one fitted scalar per state from the previous two passes, a shared 2 × 4 linear correction, and twelve 2 × 4 corrections applied to consecutive 192-channel groups. The last uses 384 coefficient bytes versus 224 for the angle-dependent predictor. Each extra schedule includes an eight-byte header followed by little-endian FP32 coefficients and a 32-byte checksum. Even the largest pairing fits 16,384 bytes. Prediction happens at both prefill and decode, with no extra language tokens, model clone or retained starting weights. The working scratch includes the stacked four inputs (36,864 FP32 bytes per position), Gram, coefficient and output temporaries. Pilot timings include these operations.
+
+Fit the predictors once by least squares on **training** target prefixes from the 16 original examples. Predict normalized state residuals, using a ridge of 0.0001 times the number of position-channel observations. The scalar uses the last difference, sharing no coefficients between states. Use the same calibration for all learned shortcuts. Measure validation over the four available examples with independent token prefixes. Score local error and downstream full-vocabulary cross entropy separately. No development keys, reserves, evaluation access or parameter search on Jupiter.
+
+A scheduled session binds a temporary loop function, cache and site-count checks. Require 24, 36 or 48 attention slots and four times that number of convolution slots. Never change schedules on a populated cache. Require the rewritten full schedule to equal original factual logits and active logits before comparing. Release all histories after a request and restore the original call bindings. Require the pinned model and probe hashes after each arm. This inverse restores a program binding, not earlier inference activations.
+
+## Stop rule
+
+First measure plain two-pass and one-pass exits and regrade on Mars. If either preserves all 15 originally correct functions, all 15 factual successes and the unchanged stop rule, stop the predictor branch. It has no case for an extra two correct functions here. Otherwise evaluate all four fitted shortcuts. Require preserved 15 functions, all 15 factual successes and **two additional functions over every cheaper or equal-depth shortcut** to keep the angle predictor. A factual failure alone disqualifies it. No thresholds on local state error grant success. For a surviving shortcut require a separately frozen, randomized paired test with at least 10% less full request time than the full unmerged specialist at matched quality, including setup and restore. The earlier staged GPU screen answers another question.
+
+This test uses 16 previously studied Hemlock development requests, with native generation, 96-token limit, original independent grader, two batches of eight and the same 15 factual controls. Require the external Q/K/V natural arm to reproduce all fifteen installed successes and retain all fifteen facts before interpreting relative wins. Use the archived installed Q/K/V success IDs for retention. Time limit 45 min total on Jupiter, six CPU threads, peak process RSS below 52 GiB, 16 MiB of new resident study files. No blind data. The schedule is known to an external controller. An actual Rung 3 study would have to compare fresh tasks against independently refitted two-pass models, optimized external adapters with the same scheduling choices, cached demonstrations, retrieval and application-specific code.
