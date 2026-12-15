@@ -1,0 +1,13 @@
+# The first cache rejected a batch after all six fits had closed
+
+All six 96-update files passed independent validation at commit 754405d63. Their hashes are in [FROZEN_FITS.sha256](FROZEN_FITS.sha256). These fits all came from one training process. The [original plan](RANK.md) permits a restart with verified completed fits. The first process and the evaluation process must be reported separately.
+
+The group builder fixed 16 requests per plain batch, eight batches in all. In the shared decoder, Cache checked both the number of requests and the per-request sequence limit under the same exception. It allowed only 12 requests. The first plain batch raised `ValueError: window` while constructing the cache. Prompt-tree checks in the launcher had passed because they did not instantiate that cache. No generation batch returned, no development output was available for scoring, no rank had been selected and the 192 reserved requests were untouched. A base-only retention file already existed.
+
+The training log closed at 00:58:19 UTC on December 15, 2026 with an all-frozen event after 12,225.82 seconds. SHA-256 of that JSONL file is `587d362598d67cc620e462243abdfad1c6ecd8816cd7cbe83ab9f54bd6e21d39`. The failed worker returned at 00:58:35 UTC. The original run log including the traceback has digest `4601ef0f253df7c13c28dbf6b9111a08ed4793121237c101b9598e7db303b6c0`. The pre-interruption base retention file has digest `93e76b6a2807f6198ccccc9bee54c9bf8300b4d624ba2d372cd5f7c547ec1ce9`.
+
+## Narrow repair
+
+[The recovery builder](resume_evaluation.py) derives an isolated copy of the pinned cache module changing one constant from 12 to 16. All batch arrays already use the supplied row count. The same per-sequence 1,024-token bound, 48-token output limit, case partition, prompts, ordering, learned values and scoring rule remain. The builder removes the training call from the resumed entry point, saves a new opening record and checks checkpoint, probes, parity and files against the first one. All remaining generation and validation statements come from the locked rank worker.
+
+The first preflight read the original local cache module ahead of the temporary module and rejected the same batch. Running Python with the safe path option `-P` fixed import order. [The second preflight](restore.sh) instantiated all 31 groups and checked refusal of 17 rows and length 1,025. It verified the sizes, hashes and decoded factor bytes. These preflights generated no answers. The resumed evaluation uses six CPU threads at nice 19. Training used six at nice 10. Total timing must include both processes. The source clock, interrupted interval and evaluation clock have distinct endpoints.
