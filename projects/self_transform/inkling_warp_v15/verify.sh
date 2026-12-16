@@ -109,4 +109,5 @@ python3 -B gpu/chat_report.py partchatcheck greptrain02 | cmp - CHAT-SMALL-TABLE
 python3 -B gpu/chat_report.py partchat01 greptrain02 | cmp - CHAT-TABLE.md
 python3 -B gpu/chat_pairs.py partchat01 greptrain02 | cmp - CHAT-PAIRS.md
 python3 -B gpu/literal_report.py | cmp - LITERAL-TABLE.md
+python3 -B lookup.py | cmp - LOOKUP-TABLE.md
 printf '%s\n' 'ST15 receipt tables match.'
