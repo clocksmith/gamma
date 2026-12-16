@@ -1,0 +1,15 @@
+# What does a good token score hide?
+
+**The unedited checkpoint copies 138 of 143 value tokens under correct prefixes. Check how often the first wrong decision selects a field, starts another field or stops.** A model that has already chosen the wrong field can copy the right words and fail the request. Score this specifically before spending more training on copied words.
+
+Use only the 64 validation requests and 18 batches of [the terminal correction fit](DECISIONS.md). Teacher-force the official prefix once under the unchanged model. Reuse all 422 genuine decisions across its five output corrections including doing nothing. Require all original activation hashes, target hashes and top-one counts to match [choice01](CALL-FIT-RESULT.md). Rank eligible tokens by the capped vocabulary output, breaking exact ties by ascending token ID. Check sparse and full logits for each correction on batch one.
+
+## What a schedule can know
+
+A program may read the current grammar state. Four distinct states select the action, name a field, start its value and extend or close that value. Choose whether to apply one existing packet in each state. There are 16 bit masks per packet. A single bit must govern **all** options when a value can either continue or end. Whether the next required token is a word, a bar or the terminator is private. It is used only after predictions to distinguish errors. All corrections act on the hidden state after the final cache write. For a fixed prefix they cannot alter a future hidden state except by the next token choice.
+
+Count a reference path as correct only when every required next choice ranks first. Count the first miss and all misses, and report the ceiling if a chooser could pick perfectly among two or four alternatives at each position. A real beam can discard the prefix. Record the strongest stage schedule with one packet and the best choice from all four packets by stage, whole request and token. The last two use the answers. Never present those bounds as executable scores. A second program cannot be hidden inside a one-packet budget.
+
+Advance one schedule only if it gets at least 40/64 and five more complete validation paths than **both** always applying that packet and always omitting it. Maximize the number correct, then improvement, then prefer the first program in plain, values, context, focused order. Ties within a program favor turning it on in the first differing stage, in the order above. Include one byte for the schedule. A qualifying choice must still pass actual free generation with the same grammar, all 15 factual successes and exact recovery. Compare to every ordinary rival on the 128 development requests with the same ten-point screen. Close this switching rule on a miss.
+
+Use python3 -Bu forks.py desks.json ../choice01 terminal.selection under the pinned six-thread worker, at most 25 minutes, two MiB output and 52 GiB peak. Preserve the original hashes. Recount twice on Mars with python3 -B forks_report.py forks01. No optimization or new predictions on development cases during this diagnostic. All reserves stay closed.
