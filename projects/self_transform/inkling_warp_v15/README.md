@@ -96,6 +96,7 @@ On [36 Reploid search requests](CHAT-RESULT.md), four examples solved 33 under a
 | Can ordinary code close the gap on the search fixture? | Yes. Check for missing input and interpret once. Four examples then handled all 36 on replay with no extra reads. The late edit handled 31. | [Application replay](LITERAL-RESULT.md) |
 | Can an application restore known phrases? | 74/128 for retrieval with six gains and no lost successes. Best corrected edit 70. | [Lookup](LOOKUP-RESULT.md) |
 | Would perfect copying suffice? | At most 80/128 on retrieval and 78 on the edit if earlier choices stay unchanged. | [First differing tokens](OUTLINES-RESULT.md) |
+| Does extra weight on copying help? | 43 to 37 in the static correction. Both stage-dependent fits got 33 and one lost a fact. | [Output programs](TERMINAL-RESULT.md) |
 
 The [mechanism note](GEOMETRY.md) explains the original hypotheses and how to falsify them. The tables above record the subsequent evidence. No reserve contributed to any result.
 
