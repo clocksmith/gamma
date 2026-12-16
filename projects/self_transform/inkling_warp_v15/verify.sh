@@ -42,4 +42,6 @@ python3 -B gpu/code_report.py device01 pagetrace1 | cmp - DEVICE-TABLE.md
 python3 -B gpu/residency_report.py device01 | cmp - RESIDENCY-TABLE.md
 python3 -B gpu/slots_report.py device01 | cmp - SLOTS-TABLE.md
 python3 -B gpu/forecast_report.py device01 | cmp - FORECAST-TABLE.md
+python3 -B gpu/cut_replay.py splice01 | cmp - CUT-TABLE.md
+python3 -B gpu/draft_report.py device01 | cmp - DRAFT-TABLE.md
 printf '%s\n' 'ST15 receipt tables match.'
