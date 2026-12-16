@@ -86,4 +86,5 @@ python3 -B taps_report.py | cmp - TAPS-TABLE.md
 python3 -B triple_report.py triple01 | cmp - TRIPLES-TABLE.md
 python3 -B turn_report.py turn01 - | cmp - TURN-TABLE.md
 python3 -B read_report.py read01 | cmp - READ-TABLE.md
+python3 -B read_folds_report.py | cmp - READ-FOLDS-TABLE.md
 printf '%s\n' 'ST15 receipt tables match.'

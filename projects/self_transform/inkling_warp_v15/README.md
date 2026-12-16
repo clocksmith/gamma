@@ -73,6 +73,7 @@
 | Does the half bank retain subsequent factual answers? | It lost 5, 6 and 9 complete replies, despite 15/15 on all initial probes. Reject a general substitution. | [Three-part replies](TRIPLES-RESULT.md) |
 | Can the expert change wait for the final marker? | It preserved earlier history but scored 0/16 instead of 15/16. | [Expert timing](TURN-RESULT.md) |
 | How soon can a readout fill the call? | 61/128 at 6 blocks vs 60 at 48. General requests lost four net. No blanket exit. | [Reading depth](READ-RESULT.md) |
+| Can fitting scores identify where to stop? | 56/128 after cross-validation shortened only general calls, the domain down four. Stop. | [Depth selection](READ-FOLDS-RESULT.md) |
 
 The [mechanism note](GEOMETRY.md) explains the original hypotheses and how to falsify them. The tables above record the subsequent evidence. No reserve contributed to any result.
 
