@@ -27,6 +27,7 @@
 | Can we combine a smaller packet with the winning schedule? | 3,440 bytes reproduced the value mask exactly. Timing lifted full attention from 15 to 16 but cut values alone from 15 to 9. | [Export and interaction](VALUE-RESULT.md) |
 | Can two disjoint families learn the task? | The three attention fits scored 16, 16 and 14. Router projections scored zero, recurrent K/V three, and expert outputs 5/16. Stop this selector. | [Disjoint fits](BREADTH-RESULT.md) · [Agreement](SEEDS-TABLE.md) |
 | Can all 48 blocks run together on the shared GPU? | One loaded Doppler pipeline matched every recorded full logit hash in four conditions at both 2 and 32 positions. The outer experts use a host bank. | [Physical GPU](PAGED-RESULT.md) |
+| Can a selection table carry a language? | Three independent selection fits scored zero. A pre-sigmoid change that can affect mixture strength solved 11/16. All kept 15 facts. | [Offset comparison](ROUTER-RESULT.md) |
 
 The [mechanism note](GEOMETRY.md) explains the original hypotheses and how to falsify them. The tables above record the subsequent evidence. No reserve contributed to any result.
 

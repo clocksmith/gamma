@@ -36,4 +36,5 @@ python3 -B value_report.py value01 | cmp - VALUE-TABLE.md
 python3 -B fit_report.py breadth01 breadth | cmp - BREADTH-TABLE.md
 python3 -B seeds.py | cmp - SEEDS-TABLE.md
 python3 -B gpu/page_report.py receipts/pageprobe1 receipts/pagetrace1 | sed '$d' | cmp - PAGED-TABLE.md
+python3 -B fit_report.py router01 router | cmp - ROUTER-TABLE.md
 printf '%s\n' 'ST15 receipt tables match.'
