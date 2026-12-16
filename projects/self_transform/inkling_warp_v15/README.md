@@ -35,6 +35,7 @@
 | Is the cache benefit specific to one compact program? | The other program's counts already save 5.59% and 6.24% on the same slot layout. Close the proposed mixture. | [Profile transfer](PROFILE-RESULT.md) |
 | Can text alone identify a tool and fill every field? | In six supplied domains, the best new text classifier recovered 100/128 actions and 36 complete calls. | [Typed assistant requests](DESKS-RESULT.md) |
 | Can the expert score table alone carry the skill? | The calibrated 3,160 B program reached 15/16 and kept 15 facts. At unit gain, each effect alone gave zero and both together gave 11. | [Selection and mixture](BLEND-RESULT.md) |
+| How much does the unchanged model help an outside classifier? | Prompt and word states lifted exact calls from 36 to 48/128. Only 85 requests even have a full field pattern seen within their domain. | [Cross-domain extractor](FIELDS-RESULT.md) |
 
 The [mechanism note](GEOMETRY.md) explains the original hypotheses and how to falsify them. The tables above record the subsequent evidence. No reserve contributed to any result.
 
