@@ -122,4 +122,6 @@ python3 -B pot_report.py potential01 | cmp - POTENTIAL-TABLE.md
 python3 -B by_domain.py potential01 | cmp - BY-DOMAIN-TABLE.md
 python3 -B mix_scores.py potential01 | cmp - MIX-TABLE.md
 python3 -B splice_score.py potential01 | cmp - SPLICE-TABLE.md
+python3 -B pointer_report.py stages01 | cmp - STAGES-TABLE.md
+python3 -B pointer_delta.py stages01 | cmp - STAGES-DELTA.md
 printf '%s\n' 'ST15 receipt tables match.'

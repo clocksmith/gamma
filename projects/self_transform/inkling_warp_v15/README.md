@@ -108,6 +108,7 @@ On [36 Reploid search requests](CHAT-RESULT.md), four examples solved 33 under a
 | Can the edit and prompting vote on each word? | 39/64 at best with correct answers visible. At most 35 on excluded domains, below 42. | [Mixtures](MIX-RESULT.md) |
 | Does replacing argument text in examples fix field choices? | 37/64 using coefficients chosen on other domains, tied with leaving the combined scores alone. Stop this method. | [Example alignment](SPLICE-RESULT.md) |
 | Does a long tool catalog force a long prompt? | All 18 signatures and complete help for any two tools fit in at most 948 tokens. Tool choice remains untested. | [Directory](DIRECTORY-RESULT.md) |
+| Does separating global and local attention solve the field problem? | 65/128 complete. 117 right actions, 52 of those with wrong fields. | [Query and output](STAGES-RESULT.md) |
 
 The [mechanism note](GEOMETRY.md) explains the original hypotheses and how to falsify them. The tables above record the subsequent evidence. No reserve contributed to any result.
 
