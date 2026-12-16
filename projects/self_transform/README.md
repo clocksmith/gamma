@@ -86,7 +86,17 @@ selected the operation and copied the arguments directly from the input,
 solving 60. An earlier readout [at block six](inkling_warp_v15/READ-RESULT.md)
 solved 61 but lost four net correct answers in one domain. Choosing
 depth by [cross-validation](inkling_warp_v15/READ-FOLDS-RESULT.md)
-solved 56. These are outside controls on development requests.
+solved 56. A [combination of the ordinary methods](inkling_warp_v15/CONTROLS-RESULT.md)
+solved 67 after development selection. [One 12,360-byte attention edit](inkling_warp_v15/CALLS-RESULT.md)
+solved 61 despite choosing the right tool 117 times. These are open development requests.
+
+On the coding task, [delayed application](inkling_warp_v15/REPLY-RESULT.md)
+after a supplied declaration gave 16/16. A [terminal intervention](inkling_warp_v15/TAPE-RESULT.md)
+allowed exact reuse of measured histories, but one [repeat fit](inkling_warp_v15/REPEAT-RESULT.md)
+lost a factual answer. Only one placement has satisfied the selection rule.
+[Two versions of Reploid Grep](inkling_warp_v15/SCOPE-TRANSFER-RESULT.md)
+also exposed a boundary error in a text parser, tested in memory only.
+Self-Transform remains at Rung 2.
 
 ## Sequential adaptation
 
