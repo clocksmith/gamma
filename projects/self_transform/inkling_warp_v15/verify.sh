@@ -105,4 +105,7 @@ python3 -B eligibility_table.py usual01 | cmp - USUAL-PATHS.md
 python3 -B agreement.py | cmp - AGREEMENT-TABLE.md
 python3 -B grep_report.py greptrain02 | cmp - GREP-TABLE.md
 python3 -B grep_retry_report.py | cmp - GREP-REPLAY.md
+python3 -B gpu/chat_report.py partchatcheck greptrain02 | cmp - CHAT-SMALL-TABLE.md
+python3 -B gpu/chat_report.py partchat01 greptrain02 | cmp - CHAT-TABLE.md
+python3 -B gpu/chat_pairs.py partchat01 greptrain02 | cmp - CHAT-PAIRS.md
 printf '%s\n' 'ST15 receipt tables match.'
