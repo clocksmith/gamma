@@ -18,6 +18,7 @@
 | Can Inkling simply drop its last recurrent visit? | Two visits solved 2/16. Both shorter graphs always answered YES on factual probes. Skip the refit. | [Independent exit comparison](EXIT-RESULT.md) |
 | Can a tiny predictor replace the missing pass? | At best 4/16. Three predictors removed over 40% of state error and produced zero parsable programs. | [Forced prefixes and free decoding](SHORTCUT-RESULT.md) |
 | Do examples rescue the short graph? | Four examples fell from 16 to 2. They solved a different pair from the saved specialist. | [Two-pass controls](DEPTH-RESULT.md) · [Declaration check](HEADERS-RESULT.md) |
+| Do opposite changes cancel across core visits? | Factual logits moved 1.45× and 1.42× as far as isolated changes. Stop before training. | [Finite perturbations](PULSE-RESULT.md) |
 
 The [mechanism note](GEOMETRY.md) explains the original hypotheses and how to falsify them. The tables above record the subsequent evidence. No reserve contributed to any result.
 
