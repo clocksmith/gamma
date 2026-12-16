@@ -54,6 +54,7 @@
 | Does a written predicate survive the tail? | 0.7520 detector AUROC. Only 119/256 signs survive at the fixed reader. | [Signal test](SIGNALS-RESULT.md) |
 | Could repeated tokens avoid enough expert uploads? | Best bounded reuse saved 8.89% and 8.75% in simulation. Ordinary width six saved over 15%. | [Traffic test](MEMO-RESULT.md) |
 | Can a compact list of frequent experts improve the transfer budget? | Under 4% savings after matching retained rank. Stop the rule. | [Fixed profile](ALLOWANCE-RESULT.md) |
+| Are these six domains already solved? | Retrieved examples gave 118 right actions and 59 complete calls. No fixed pair cleared 80% on any domain. | [Catalog](CATALOG-RESULT.md) |
 
 The [mechanism note](GEOMETRY.md) explains the original hypotheses and how to falsify them. The tables above record the subsequent evidence. No reserve contributed to any result.
 
