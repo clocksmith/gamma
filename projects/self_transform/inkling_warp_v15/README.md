@@ -107,6 +107,7 @@ On [36 Reploid search requests](CHAT-RESULT.md), four examples solved 33 under a
 | When can we omit the examples? | The validation rule chose the edit twice and solved 76/128 on replay. Estimated savings at 76 were 4.23%, below 5%. | [Domain costs](BY-DOMAIN-RESULT.md) |
 | Can the edit and prompting vote on each word? | 39/64 at best with correct answers visible. At most 35 on excluded domains, below 42. | [Mixtures](MIX-RESULT.md) |
 | Does replacing argument text in examples fix field choices? | 37/64 using coefficients chosen on other domains, tied with leaving the combined scores alone. Stop this method. | [Example alignment](SPLICE-RESULT.md) |
+| Does a long tool catalog force a long prompt? | All 18 signatures and complete help for any two tools fit in at most 948 tokens. Tool choice remains untested. | [Directory](DIRECTORY-RESULT.md) |
 
 The [mechanism note](GEOMETRY.md) explains the original hypotheses and how to falsify them. The tables above record the subsequent evidence. No reserve contributed to any result.
 
