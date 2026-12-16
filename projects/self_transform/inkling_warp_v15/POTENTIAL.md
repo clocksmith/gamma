@@ -1,0 +1,23 @@
+# Can the words influence the decision before the field is named?
+
+**Use the early reader to score every way of finishing a call, then let the ordinary generator or an attention edit reconsider each field name.** The [first token discrepancy](OUTLINES-RESULT.md) limits an intervention confined to copying to 80/128 for retrieval and 78 for the edit. A shortcut that prunes too early can discard the right answer. Keep every legal name and source phrase available.
+
+## One distribution over many orders of words
+
+Keep [the 192 fitting and 64 validation cases](DESKS.md) from the original six domains. Fit the linked [range program](RANGES.md) to only those 192 fitting requests, using the ordinary [sixth block](READ.md) states. It scores each action, each typed phrase under that action and the total number of fields. Each complete call has weight equal to the exponential of the sum. There can be several ways to copy the same phrase. Every placement counts. No development inputs are graded.
+
+For a given action let H(k,p) sum possible continuations after k fields with the next permissible word at p. A completion can stop now if at least one field was given. Its weight is the exponential of the count score. Or choose a start at or after p, a later exclusive end j and a label. Multiply that phrase weight by H(k+1,j). Sum. At four fields only stopping is allowed. Compute these numbers backward. Begin with the action weights times H(0,0). Keep a forward distribution over all possible positions after an observed phrase. At the next label, sum forward weight times each candidate phrase weight times the corresponding backward weight. This lets a likely phrase increase its label's score **before** anyone chooses its spelling. At a word ending, split the stop and continue terms between delimiter tokens.
+
+Intersect the next-token mass with the grammar, take logs relative to the best and floor at −12. Add the resulting values to the model's capped logits with coefficient 0.25, 0.5 or 1. Compare changing name decisions only, both name and value decisions, and all decisions including the action. Unshifted scores are a control. Grammar and 48-token limit apply throughout. The future potential itself does not account for that cap. This is local rescoring. Greedy choices need not maximize the joint sequence weight or preserve its sampling distribution.
+
+## Decision and caveats
+
+First compare the dynamic program against explicit enumeration of all calls on four small problems, with repeated words and names sharing prefixes. Require identical support at every reachable prefix and probability error below 1e-11. The pure early reader got 28/64 correct paths on a preparatory validation run. Test the original four-example prompt, the [12,360-byte attention edit](CALLS-RESULT.md), and their [combined inputs](BOUND.md). Compare every legal next-token score to the model's full projection in each batch. Evaluate all 422 genuine decisions at their correct prefixes. A path passes only if all next tokens are greedy. At identical prefixes that is a necessary and sufficient check. Real free generation still has to verify batch arithmetic.
+
+Advance a policy only if one of its nine variants reaches at least 40/64 and gains at least five over its own zero-shift control. Prefer more correct, lower loss, then earlier listed scope and gain. Include the same correction on the ordinary rival when advancing an edit. A free-generation run still needs 13 above the strongest matched alternative, at least 87 on the current controls, and 15/15 active facts. The independent 90% target needs 116/128. Close this rescoring recipe on a miss.
+
+This is a prototype of an **external correction**. It uses different prompt states for the early and final readers, a second prefill cost, thousands of stored word coordinates, and 2,413,290 bytes of reconstructed FP32 coefficients. It does not count as a compact edit. An eventual compact program must account for regenerated state, extra input instructions, temporary memory and compile time. Replacing resident weights has no inferred advantage. No training claim can be made from a better output rule alone.
+
+## Reproduction
+
+Run python3 -Bu pot_capture.py desks.json ../calls01/shared.bin FRESH on the existing six-thread CPU. Limit 80 minutes, 52 GiB peak RSS and four MiB output. Use the original model and logit digests on each recovery. Run python3 -B pot_grade.py OPEN_DIRECTORY CAPTURE READ01 DESKS_JSON TOKENIZER FRESH on one grading thread twice. Require identical bytes and no more than 90 seconds and two GiB each. Keep the grade as receipts/RUN.grades.json and the worker events as receipts/RUN.jsonl. Run python3 -B pot_report.py RUN to recount. No reserve or service access.
