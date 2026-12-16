@@ -67,14 +67,26 @@ The [physical implementation](inkling_warp_v15/PARTITION-RESULT.md)
 fetched no experts after the first answer token in 96 requests. Both
 edits and cached examples kept 16/16. The scheduled edit took
 127.82 s per panel against 129.77 s for examples, a 1.50% difference.
-Starting
-the [specialist at the reply marker](inkling_warp_v15/ONSET-RESULT.md)
-solved just three. The rank-one correction added 0.635% to
+The same restriction on [longer factual answers](inkling_warp_v15/TRIPLES-RESULT.md)
+lost five previously correct replies for the ordinary model, six for the
+fresh specialist and nine for the scheduled specialist. Keep all experts
+available by default. Starting the [attention specialist](inkling_warp_v15/ONSET-RESULT.md)
+at the reply marker solved just three functions and the
+[expert program](inkling_warp_v15/TURN-RESULT.md) solved none.
+The rank-one correction added 0.635% to
 paired WebGPU block time on a fixed trace. A separate
 [3,160-byte expert program](inkling_warp_v15/ORDERS-RESULT.md)
 lost one fact in one of three fits, despite bit-exact recovery. The
 [verification script](inkling_warp_v15/verify.sh) checks recorded results
 without running the model.
+
+On [128 open assistant requests](inkling_warp_v15/CATALOG-RESULT.md)
+retrieved examples supplied 59 complete calls. A [joint readout](inkling_warp_v15/RANGES-RESULT.md)
+selected the operation and copied the arguments directly from the input,
+solving 60. An earlier readout [at block six](inkling_warp_v15/READ-RESULT.md)
+solved 61 but lost four net correct answers in one domain. Choosing
+depth by [cross-validation](inkling_warp_v15/READ-FOLDS-RESULT.md)
+solved 56. These are outside controls on development requests.
 
 ## Sequential adaptation
 
