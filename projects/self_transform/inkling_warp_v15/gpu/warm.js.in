@@ -1,0 +1,141 @@
+  // One isolated reader, three resident prefix histories, no user-facing context reuse.
+  const gen=pipe.generator, state=gen._state;
+  const opts=resolvePrefillOptions(state,{useChatTemplate:false,temperature:0,seed:0,profile:false});
+  const arms=['timed','fresh','shots'], history=new Map(), originals=new Map(), probes=new Map();
+  const rows=arm=>arm==='shots'?examples:cases;
+  const key=arm=>json([sha(raw),sha(inputs),arm,arm==='fresh'?sha(fresh):arm==='timed'?sha(packet):null]);
+  const reset=async()=>{
+    pipe.reset();pages.reset();guard();
+    calls=hits=marks=position=width=0;trail=null;
+    tokens=[];hashes=[];first=undefined;
+    await ready();
+  };
+  async function enter(arm){
+    assert(!op);
+    if(activeArms.includes(arm))op=await attach(arm);
+  }
+  async function leave(){
+    if(op){await op.detach();op=null;}
+    await reset();
+  }
+  function routeStats(arm,goal,n){
+    const page=pages.stats();
+    assert.equal(position,goal);
+    assert.equal(calls,24*marks);
+    assert.equal(hits,marks*(arm==='fresh'?24:arm==='timed'?18:0));
+    assert.equal(page.outer,calls/4);
+    assert.equal(page.rows,12*n);
+    return {page,calls,hits};
+  }
+  async function createHistory(arm){
+    const requests=rows(arm);
+    const ids=requests[0].ids;
+    const p=ids.findIndex((t,i)=>requests.some(x=>x.ids[i]!==t));
+    assert.equal(p,arm==='shots'?448:18);
+    const prefix=ids.slice(0,p);
+    await reset();const start=now();
+    await enter(arm);
+    const hidden=await gen._prefillInputIdsToHidden(prefix,{...opts});
+    await gen._commitPrefillHiddenChunk(hidden);
+    await ready();
+    const tail=now();
+    const snapshot=capture(device,state,prefix,key(arm));
+    await ready();
+    const finish=now();
+    history.set(arm,snapshot);
+    const digest=await historyDigest(device,state,p);
+    originals.set(arm,digest);
+    const full=routeStats(arm,p,p);
+    assert.throws(()=>snapshot.identify(prefix,key(arm)));
+    assert.throws(()=>snapshot.identify(ids,key(arms[(arms.indexOf(arm)+1)%3])));
+    const wrong=ids.slice();wrong[p-1]++;
+    assert.throws(()=>snapshot.identify(wrong,key(arm)));
+    const suffix=snapshot.identify(ids,key(arm));
+    const row=await gen._prefillInputIdsToLogits(suffix,{...opts});
+    const reference=sha(Buffer.from(row.buffer,row.byteOffset,row.byteLength));
+    probes.set(arm,reference);
+    await leave();
+    await enter(arm);
+    const again=snapshot.restore(ids,key(arm));position=p;
+    await ready();
+    assert.equal(await historyDigest(device,state,p),digest);
+    const other=await gen._prefillInputIdsToLogits(again,{...opts});
+    assert.equal(sha(Buffer.from(other.buffer,other.byteOffset,other.byteLength)),reference);
+    await leave();
+    log('prefix',{arm,p,source:json(prefix),digest,reference,history:snapshot.history,size:snapshot.size,
+      meta:snapshot.meta,ms:tail-start,save:finish-tail,...full,...memory()});
+  }
+  async function request(arm,index,round,order){
+    const item=rows(arm)[index],snap=history.get(arm);
+    const before=clocks(),start=now();
+    await enter(arm);
+    const bindEnd=now(),ids=snap.restore(item.ids,key(arm));
+    position=snap.n;
+    await ready();
+    const restoreEnd=now();
+    const result=await pipe.generateTokenIds('',{inputIds:ids,useChatTemplate:false,
+      temperature:0,topK:1,topP:1,seed:0,maxTokens:96,repetitionPenalty:1,suppressTokenIds:end,profile:false,speculation:null});
+    await ready();
+    const finish=now();
+    assert.deepEqual(result.inputTokenIds,ids);
+    assert.deepEqual(result.tokenIds,tokens.map(terminal));
+    assert(tokens.length&&tokens.length<=96);
+    if(!index)assert.equal(hashes[0],probes.get(arm));
+    assert(tokens.length===96||end.includes(terminal(tokens.at(-1))));
+    assert(tokens.slice(0,-1).every(x=>!end.includes(terminal(x))));
+    const work=routeStats(arm,item.ids.length+tokens.length-1,ids.length+tokens.length-1);
+    const answer={case:item.case,ids:tokens.slice(),logits:json(hashes),end};
+    const head=first;
+    await leave();
+    const done=now(),other=clocks().map((q,i)=>Number(q-before[i]));
+    log('serve',{arm,index,round,order,case:item.case,prompt:json(item.ids),length:item.ids.length,n:ids.length,
+        choices:json(answer.ids),logits:answer.logits,entry:hashes[0],count:answer.ids.length,ended:answer.ids.at(-1)===stop,other,
+        bind:bindEnd-start,restore:restoreEnd-bindEnd,first:head-start,generate:finish-restoreEnd,tail:finish-head,
+        cleanup:done-finish,wall:done-start,...work,...memory()});
+    return answer;
+  }
+  try {
+    const ref=[];
+    for(const q of facts)ref.push(await query('base','fact',q));
+    for(const arm of activeArms){
+      await enter(arm);
+      for(const q of facts)await query(arm,'fact',q);
+      await leave();
+    }
+    for(const arm of arms)await createHistory(arm);
+    await reset();
+    const repeats=folder.endsWith('check')?1:2;
+    const limit=repeats===1?1:16;
+    const answers=Object.fromEntries(arms.map(a=>[a,[]]));
+    const randomOrder=(n,label)=>Array.from({length:n},(_,i)=>i)
+      .sort((i,j)=>json([151961,label,i]).localeCompare(json([151961,label,j])));
+    for(let round=0;round<repeats;round++){
+      const indices=randomOrder(limit,'cases');
+      for(const index of round?indices.reverse():indices){
+        const order=randomOrder(3,index);
+        for(const [j,ai] of (round?order.reverse():order).entries()){
+          const arm=arms[ai],y=await request(arm,index,round,j);
+          if(!round)answers[arm][index]=y;
+          else assert.deepEqual(y,answers[arm][index]);
+        }
+      }
+    }
+    for(const arm of arms){
+      writeFileSync(resolve(folder,arm+'.generated'),JSON.stringify(answers[arm]),{flag:'wx',mode:0o600});
+      const snap=history.get(arm);
+      await enter(arm);snap.restore(rows(arm)[0].ids,key(arm));
+      await ready();assert.equal(await historyDigest(device,state,snap.n),originals.get(arm));
+      await leave();snap.destroy();
+      log('closed',{arm,trace:json(answers[arm]),digest:originals.get(arm),...memory()});
+    }
+    for(const [i,q] of facts.entries())assert.deepEqual(await query('reset','fact',q),ref[i]);
+    host.check();
+    log('immutable',{host:host.sha,packet:sha(packet),fresh:sha(fresh)});
+  }finally{
+    for(const snap of history.values())snap.destroy();
+    if(op)await op.detach();
+    await pipe.unload();
+    const pool=getBufferPool();
+    pool.clearPool();await pool.settleDeferredDestruction();
+    pages.destroy();
+  }
