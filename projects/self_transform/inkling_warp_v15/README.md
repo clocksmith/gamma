@@ -89,6 +89,7 @@ On 128 assistant requests, [constrained retrieval](USUAL-RESULT.md) completed **
 | Separate boundaries and names | 62 calls. Even perfect selection among 77 sources gives 107, missing 20 field lists and one action. | [Position controls](DELIMIT-RESULT.md) |
 | Does a grammar fix tool calls? | Four nearest examples rose from 59 to 68, the edit from 61 to 63. Even perfect fields for the predicted actions can give only 115 or 114, respectively. | [Controlled calls](USUAL-RESULT.md) |
 | Can agreement certify the answer? | The three-prediction vote gets 71. All three agree on 56, including 12 mistakes. | [Agreement](AGREEMENT-RESULT.md) |
+| Can we test a real switch? | The Grep adapter kept 15/15. Repeating training after a reader error reproduced the 12,360-byte packet exactly. | [Grep fit](GREP-RESULT.md) |
 
 The [mechanism note](GEOMETRY.md) explains the original hypotheses and how to falsify them. The tables above record the subsequent evidence. No reserve contributed to any result.
 
