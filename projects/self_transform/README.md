@@ -58,7 +58,10 @@ examples also scored 16/16. With [prefix reuse](inkling_warp_v15/WARM-RESULT.md)
 the scheduled edit took 185.76 seconds per set against 185.83 for cached
 examples. Even perfect timing information [would save only 1.37%](inkling_warp_v15/CHOICE-TABLE.md)
 by choosing among these programs on each request. The five percent
-serving target remains unmet. The rank-one correction added 0.635% to
+serving target remains unmet. [Using six outer experts during decoding](inkling_warp_v15/NARROW-RESULT.md)
+reduced physical uploads by 20.49–20.91% with all 16 functions correct
+for both attention programs **and** cached examples. This changes model
+computation. The rank-one correction added 0.635% to
 paired WebGPU block time on a fixed trace. A separate
 [3,160-byte expert program](inkling_warp_v15/ORDERS-RESULT.md)
 lost one fact in one of three fits, despite bit-exact recovery. The
