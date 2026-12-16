@@ -38,4 +38,5 @@ python3 -B seeds.py | cmp - SEEDS-TABLE.md
 python3 -B gpu/page_report.py receipts/pageprobe1 receipts/pagetrace1 | sed '$d' | cmp - PAGED-TABLE.md
 python3 -B fit_report.py router01 router | cmp - ROUTER-TABLE.md
 python3 -B carrier_replay.py carrier01 | cmp - CARRIER-TABLE.md
+python3 -B gpu/code_report.py device01 pagetrace1 | cmp - DEVICE-TABLE.md
 printf '%s\n' 'ST15 receipt tables match.'
