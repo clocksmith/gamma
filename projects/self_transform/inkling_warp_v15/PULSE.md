@@ -1,0 +1,11 @@
+# Does a zero-sum input cancel on unrelated requests?
+
+The three visits exchange selected states through four learned message gates. The common anchor resets between visits. An equal and opposite addition on visit two is therefore free to change the output even if the first perturbation disappeared entirely.
+
+Measure the actual frozen [graph](../inkling_cpu_v1/cpu.py) without fitting any parameters. Before physical block 12, add a fixed vector to its incoming residual for every token in the prefill. This is the state captured at the next six-layer boundary and read by later feedback. Keep all other states and operations unchanged. Check the exact sequence of 48 physical indices. All 24 feedback calls must receive four messages. Detach the intervention, verify complete checkpoint and probe hashes, discard transient activations. Use one resident model and no saved replacement weights.
+
+Use the saved query input direction and an isotropic direction from seed 155009. Normalize their common magnitude to 2% of the first-visit residual RMS using only the first two training prompts. Apply unit-length versions of [1,0,0], [0,1,0], [0,0,1], [1,-1,0] and [1,-2,1]. Require the zero perturbation to match untouched logits and repeat the query second-difference pulse exactly. Measure full-vocabulary next-logit RMS changes over the 15 originally correct facts and 16 development coding prefixes separately. Report changes to the top choice. A change need not improve a skill.
+
+Within each panel pool squared changes over both directions, then take roots. The reference is the root mean square of first-only and third-only responses. Keep a balanced schedule only at a factual ratio at most 0.20 and a coding ratio at least 0.50. Retire cancellation for that schedule above 0.50 on facts. Intermediate results do not justify training. Also report the minimum linear combination response over unit zero-sum schedules by projecting the three single-response Gram matrix onto the plane perpendicular to [1,1,1]. This descriptive estimate assumes superposition, which the finite response can violate.
+
+Run `python3 -Bu pulse.py` in the pinned CPU environment, under 60 minutes with six threads and 52 GiB maximum RSS. Keep only event measurements. On Mars use `python3 -B pulse_report.py`. No held-out reserve, no training, no new shader.
