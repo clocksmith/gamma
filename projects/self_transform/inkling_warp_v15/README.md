@@ -1,6 +1,13 @@
 # ST15 | What actually changes when Inkling specializes?
 
-**One compact program reached 16/16 on Hemlock development with 15/15 facts by changing when and how strongly its attention corrections apply.** Its original schedule solved 15 functions. The same program restricted to its router changes solved none. Four demonstrations already solve all 16. This is a study of how the behavior is implemented and what it costs. Self-Transform remains at **Rung 2**.
+**On a single resident Inkling 2 Mini running on a physical Doppler GPU, two compact attention programs each solved 16/16 Hemlock functions and kept 15/15 factual answers.** Four demonstrations also solved every function. [Device evidence](DEVICE-RESULT.md) establishes transfer. Neither a quality advantage nor a lifecycle saving has been demonstrated. Self-Transform remains at **Rung 2**.
+
+## Decisions for Reploid
+
+* **Keep all three visits.** Changing the schedule of an attention edit [gained one function](VISITS-RESULT.md). Removing a visit [lost thirteen](EXIT-RESULT.md). Timing the correction and removing a block of model computation have different effects.
+* **Keep the ordinary sidecar as a rival.** It costs [0.635% of block time](TWIN-RESULT.md) on the paired GPU trace. The [checked provider](CONTEXT.md) accepts one active adapter. Batching sixteen corrections cannot establish a saving for this use.
+* **Check active retention separately from undo.** A [3,160-byte intervention](BLEND-RESULT.md) changed which experts ran and their relative contributions. Its three [training orders](ORDERS-RESULT.md) solved 15, 15 and 14 functions. One lost a fact while active. All restored exactly.
+* **Measure whole outputs.** On [six open assistant domains](DESKS.md), an [external extractor](FIELDS-RESULT.md) recognized 112 of 128 actions in one setting and produced just 48 complete correct calls. These development requests and Hemlock cannot establish an unseen-task win.
 
 ## Results from one resident checkpoint
 

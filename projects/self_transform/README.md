@@ -51,11 +51,13 @@ target updates from the public specialist preserved its 15 successes.
 See the [decision](inkling_warp_v14/DECISION.md)
 and [offline verification](inkling_warp_v14/REPLAY.md).
 
-[ST15](inkling_warp_v15/README.md) isolated the compact program's
-attention changes. They preserved all 15 correct functions, even when
-the model was forced to use the original experts and mixture weights.
-Both forced variants lost a factual answer. The rank-one correction
-added 0.635% to paired WebGPU block time on a fixed trace. The
+[ST15](inkling_warp_v15/README.md) ran two compact attention programs
+on [one physical Doppler peer](inkling_warp_v15/DEVICE-RESULT.md).
+Each scored 16/16 and kept all 15 original factual answers. Four prompt
+examples also scored 16/16. The rank-one correction added 0.635% to
+paired WebGPU block time on a fixed trace. A separate
+[3,160-byte expert program](inkling_warp_v15/ORDERS-RESULT.md)
+lost one fact in one of three fits, despite bit-exact recovery. The
 [verification script](inkling_warp_v15/verify.sh) checks recorded results
 without running the model.
 
