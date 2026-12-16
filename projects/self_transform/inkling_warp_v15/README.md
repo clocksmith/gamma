@@ -84,6 +84,7 @@ The [compact attention program](CALLS-RESULT.md) picked the right operation in 1
 | Shared errors on the assistant calls | 55 missed by both selected decoders, 37 with both value lists wrong. All prediction hashes matched. | [Error audit](FAILURES-RESULT.md) |
 | One 12,360-byte edit for 32 actions | 61/128 complete, 117 actions, 15/15 retained. Half of 56 right-action failures had the wrong field count. | [Calls](CALLS-RESULT.md) |
 | Is the output-only method stable? | 15, 16 and 15 functions, but keep-08 failed in the third fit. Stop selection. | [Repeat](REPEAT-RESULT.md) |
+| Choosing each token given earlier answers | Base copied 138/143. The static correction improved other decisions from 202 to 224 of 279. | [Four programs](CALL-FIT-RESULT.md) |
 
 The [mechanism note](GEOMETRY.md) explains the original hypotheses and how to falsify them. The tables above record the subsequent evidence. No reserve contributed to any result.
 
