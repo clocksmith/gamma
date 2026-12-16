@@ -8,7 +8,7 @@ import zlib
 
 import numpy as np
 from scipy.optimize import linprog
-from depth_report import PERM, ARMS, DENOMS, audit, rows, verify_cut
+from fiveway_report import PERM, ARMS, DENOMS, audit, rows, verify_cut
 from desks import DESKS, TOKEN, key
 
 
