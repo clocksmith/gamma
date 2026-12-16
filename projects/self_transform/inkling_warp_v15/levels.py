@@ -5,7 +5,8 @@ import sys
 from delimit_report import panel
 from desk_pairs import outcomes
 from desk_report import verified
-from desks import DESKS
+from by_domain import assignment
+from desks import DESKS, key
 from recount import RAW, base, logits, read
 from trials_report import grades
 
@@ -64,6 +65,16 @@ def assemble(extras):
             )
         else:
             assert max(map(len, options)) <= len(modes["repair-near"][1])
+    _, picks = assignment("potential01")
+    selected = set()
+    for desk, (mode, index) in zip(DESKS, picks, strict=True):
+        how = ("action", "domain", "fallback")[index // 4]
+        selected.update(
+            c for c, r in repairs.items() if d[c] == desk and r["repair"][mode][how][index % 4]
+        )
+    check = read(RAW / "potential01.domain.json")
+    assert key(sorted(selected)) == check["exact"] and len(selected) == check["count"]
+    add("by-domain", "Examples or edit by domain", selected, 15, "external", "BY-DOMAIN")
     if "pointer" in extras:
         from pointer_report import audit
 
@@ -126,7 +137,13 @@ def summary(extras):
     )
     print("# What would move Self-Transform past Rung 2?\n")
     print(
-        f"**Rung 2.** On 128 open requests, {ordinary[0].lower()} solved **{len(ref)}**. The best edit before application repairs got **{len(changed[1])}** while retaining all 15 original facts. The edit with a phrase check got **{len(m['repair-shared'][1])}**. The 90% target requires **116**. The ten-point comparison currently requires at least **{strongest + 13}** if costs match. These are different targets.\n"
+        f"**Rung 2.** On 128 open requests, choosing examples or an edit by domain got **{len(m['by-domain'][1])}** on replay. The best fixed prompt policy, {ordinary[0].lower()}, got **{len(ref)}**. The best edit before application checks got **{len(changed[1])}** with all 15 original facts preserved. The 90% target requires **116**.\n"
+    )
+    print(
+        f"Against the fixed ordinary controls, a ten-point lead needs **{strongest + 13}** at matched cost. An ordinary external adapter can run the same domain rule. Against that expanded set of controls the comparison needs at least **{max(strongest, len(m['by-domain'][1])) + 13}**. These counts do not replace the [original screens](ROADMAP.md).\n"
+    )
+    print(
+        "The [domain rule](BY-DOMAIN-RESULT.md) used the edit only for inbox and travel. An unedited combination chosen with the answers visible also got 76. Estimated CPU time at that score fell 4.23%, short of 5% even before charging for setup and switching. The comparison with the cheapest way of getting 74 was 20.67% slower. Neither estimate is a live timing result.\n"
     )
     print("## Identical requests and exact calls\n")
     print(
@@ -137,7 +154,7 @@ def summary(extras):
     for name, a, k, kind, doc in sorted(m.values(), key=lambda row: -len(row[1])):
         print(f"| [{name}]({doc}-RESULT.md) | {len(a)} | {len(a - ref)} | {len(ref - a)} | {k} |")
     print(
-        f"\nThe strongest fixed combination of an action source and a field source among {len(components)} separate predictors got {best['pair']}. It uses {best['action']} for the operation and {best['fields']} for the fields. This search includes programs with edits and uses known outcomes. The ten-point reference excludes the candidate edits. The two phrase checks above are additional application rules. Their fact counts come from the underlying generation. [One 15,967-byte file](BOOK-RESULT.md) reconstructs the attention edit and its phrase checks. No edit here gets credit for physical weight mutation.\n"
+        f"\nThe strongest fixed combination of an action source and a field source among {len(components)} separate predictors got {best['pair']}. It uses {best['action']} for the operation and {best['fields']} for the fields. This search includes programs with edits and uses known outcomes. Counts in this recombination exclude the separate checks applied after generation. The phrase checks and domain choices are application rules. Their fact counts come from the underlying generation. [One 15,967-byte file](BOOK-RESULT.md) reconstructs the attention edit and its phrase checks. No edit here gets credit for physical weight mutation.\n"
     )
     print("## Is there a choice for a compiler to learn?\n")
     print(

@@ -1,6 +1,10 @@
 # What would move Self-Transform past Rung 2?
 
-**Rung 2.** On 128 open requests, retrieval with phrase check solved **74**. The best edit before application repairs got **63** while retaining all 15 original facts. The edit with a phrase check got **70**. The 90% target requires **116**. The ten-point comparison currently requires at least **87** if costs match. These are different targets.
+**Rung 2.** On 128 open requests, choosing examples or an edit by domain got **76** on replay. The best fixed prompt policy, retrieval with phrase check, got **74**. The best edit before application checks got **63** with all 15 original facts preserved. The 90% target requires **116**.
+
+Against the fixed ordinary controls, a ten-point lead needs **87** at matched cost. An ordinary external adapter can run the same domain rule. Against that expanded set of controls the comparison needs at least **89**. These counts do not replace the [original screens](ROADMAP.md).
+
+The [domain rule](BY-DOMAIN-RESULT.md) used the edit only for inbox and travel. An unedited combination chosen with the answers visible also got 76. Estimated CPU time at that score fell 4.23%, short of 5% even before charging for setup and switching. The comparison with the cheapest way of getting 74 was 20.67% slower. Neither estimate is a live timing result.
 
 ## Identical requests and exact calls
 
@@ -8,6 +12,7 @@ Each call needs the operation, every field name and its exact value in order. Th
 
 | Method | Exact /128 | Gained | Lost | Facts |
 |---|---:|---:|---:|---:|
+| [Examples or edit by domain](BY-DOMAIN-RESULT.md) | 76 | 6 | 4 | 15 |
 | [Retrieval with phrase check](LOOKUP-RESULT.md) | 74 | 0 | 0 | 15 |
 | [Edit with phrase check](LOOKUP-RESULT.md) | 70 | 11 | 15 | 15 |
 | [Four retrieved examples](USUAL-RESULT.md) | 68 | 0 | 6 | 15 |
@@ -20,7 +25,7 @@ Each call needs the operation, every field name and its exact value in order. Th
 | [Stage-specific output edit](TERMINAL-RESULT.md) | 33 | 4 | 45 | 15 |
 | [Stage-specific, extra copy weight](TERMINAL-RESULT.md) | 33 | 5 | 46 | 14 |
 
-The strongest fixed combination of an action source and a field source among 84 separate predictors got 68. It uses near for the operation and grammar-near for the fields. This search includes programs with edits and uses known outcomes. The ten-point reference excludes the candidate edits. The two phrase checks above are additional application rules. Their fact counts come from the underlying generation. [One 15,967-byte file](BOOK-RESULT.md) reconstructs the attention edit and its phrase checks. No edit here gets credit for physical weight mutation.
+The strongest fixed combination of an action source and a field source among 84 separate predictors got 68. It uses near for the operation and grammar-near for the fields. This search includes programs with edits and uses known outcomes. Counts in this recombination exclude the separate checks applied after generation. The phrase checks and domain choices are application rules. Their fact counts come from the underlying generation. [One 15,967-byte file](BOOK-RESULT.md) reconstructs the attention edit and its phrase checks. No edit here gets credit for physical weight mutation.
 
 ## Is there a choice for a compiler to learn?
 

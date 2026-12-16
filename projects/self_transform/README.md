@@ -95,7 +95,11 @@ retrieval to 74 and the best corrected edit to 70. Four
 [output programs](inkling_warp_v15/TERMINAL-RESULT.md) got 33–43.
 On 35 retrieval misses the [first wrong token](inkling_warp_v15/OUTLINES-RESULT.md)
 came while naming a field. A change confined to copying its value
-would arrive too late. These are 128 open development requests.
+would arrive too late. Using the edit for two domains and retrieved
+examples for four [got 76 on replay](inkling_warp_v15/BY-DOMAIN-RESULT.md).
+An unedited combination picked in hindsight reached the same score.
+The 4.23% estimated saving at 76 falls short of 5% and excludes switching.
+These are 128 open development requests. See the [current scorecard](inkling_warp_v15/RUNG.md).
 
 On the coding task, [delayed application](inkling_warp_v15/REPLY-RESULT.md)
 after a supplied declaration gave 16/16. A [terminal intervention](inkling_warp_v15/TAPE-RESULT.md)
