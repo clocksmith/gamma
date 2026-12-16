@@ -33,6 +33,7 @@
 | What predicts external expert traffic? | Earlier requests cut simulated bytes by 8.68% and 8.88% against local controls. The proposed clock and forecast failed. | [Traffic](TRAFFIC-RESULT.md) |
 | Can partial verification exactly replace replay? | Keeping one of two or three changed retained scores and cache bytes. Two of three matched. All greedy choices and one cancellation check passed. | [GPU history test](CUT-RESULT.md) |
 | Is the cache benefit specific to one compact program? | The other program's counts already save 5.59% and 6.24% on the same slot layout. Close the proposed mixture. | [Profile transfer](PROFILE-RESULT.md) |
+| Can text alone identify a tool and fill every field? | In six supplied domains, the best new text classifier recovered 100/128 actions and 36 complete calls. | [Typed assistant requests](DESKS-RESULT.md) |
 
 The [mechanism note](GEOMETRY.md) explains the original hypotheses and how to falsify them. The tables above record the subsequent evidence. No reserve contributed to any result.
 
