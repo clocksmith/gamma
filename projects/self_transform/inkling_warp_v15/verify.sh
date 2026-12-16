@@ -24,4 +24,5 @@ python3 -B depth_report.py | cmp - DEPTH-TABLE.md
 python3 -B header_check.py | cmp - HEADERS-TABLE.md
 python3 -B pulse_report.py | cmp - PULSE-TABLE.md
 python3 -B pulse_residual.py | cmp - RESPONSE-TABLE.md
+python3 -B gpu/scale_check.py receipts/scalecheck2 | cmp - SCALE-CHECK.txt
 printf '%s\n' 'ST15 receipt tables match.'
