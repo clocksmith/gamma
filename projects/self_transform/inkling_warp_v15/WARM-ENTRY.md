@@ -1,0 +1,7 @@
+# Move the sequence reset ahead of a verified restore
+
+**All three prefixes matched the direct suffix check, then the first full generation restarted at position zero.** See [the second check](receipts/warm2check/events.jsonl) and its [release record](receipts/warm2check/guard). No timed answer was completed. The [generator](https://github.com/clocksmith/doppler/blob/d30bf4ae189ca256f5da8043f554337b4b9cfad6/src/inference/pipelines/text/generator/generator.js#L109-L115) clears the sequence on every ordinary generation start. Calling its lower-level prefill routine directly had avoided this reset.
+
+On the isolated test instance, run that synchronous reset immediately before each measured restore. When generation starts, require the exact length in both caches, the high-water counter, the recorded position and every recurrent slot. Consume that admission once. Other resets, including those in the factual trials, proceed as usual. No eligibility, timing boundaries, service windows or grades change. This measures a custom runner. It makes no assertion about supported production cache switching.
+
+Three ordinary resets, two admitted lengths and eight deliberately mismatched lengths were checked with synthetic state. Build after [WARM-FIX](WARM-FIX.md) with python3 -B gpu/warm_entry.py PATH/doppler, verify gpu/WARM-ENTRY.sha256, and run warm-entry-guard.mjs under label warm3check before warm01. Require all original [physical checks](WARM.md). Charge both stopped attempts separately.
