@@ -1,6 +1,6 @@
 # What would move Self-Transform past Rung 2?
 
-**Rung 2.** On 128 open requests, retrieval with phrase check solved **74**. The best edit before application repairs got **63** while retaining all 15 original facts. The edit with a separate phrase check got **70**. The 90% target requires **116**. The ten-point comparison currently requires at least **87** if costs match. These are different targets.
+**Rung 2.** On 128 open requests, retrieval with phrase check solved **74**. The best edit before application repairs got **63** while retaining all 15 original facts. The edit with a phrase check got **70**. The 90% target requires **116**. The ten-point comparison currently requires at least **87** if costs match. These are different targets.
 
 ## Identical requests and exact calls
 
@@ -20,11 +20,11 @@ Each call needs the operation, every field name and its exact value in order. Th
 | [Stage-specific output edit](TERMINAL-RESULT.md) | 33 | 4 | 45 | 15 |
 | [Stage-specific, extra copy weight](TERMINAL-RESULT.md) | 33 | 5 | 46 | 14 |
 
-The strongest fixed combination of an action source and a field source among 84 separate predictors got 68. It uses near for the operation and grammar-near for the fields. This search includes programs with edits and uses known outcomes. The ten-point reference excludes the candidate edits. The two phrase checks above are additional application rules. Their fact counts come from the underlying generation. The edited lookup needs extra state beyond the compact edit. No edit here gets credit for physical weight mutation.
+The strongest fixed combination of an action source and a field source among 84 separate predictors got 68. It uses near for the operation and grammar-near for the fields. This search includes programs with edits and uses known outcomes. The ten-point reference excludes the candidate edits. The two phrase checks above are additional application rules. Their fact counts come from the underlying generation. [One 15,967-byte file](BOOK-RESULT.md) reconstructs the attention edit and its phrase checks. No edit here gets credit for physical weight mutation.
 
 ## Is there a choice for a compiler to learn?
 
-This [eligibility check](ELIGIBILITY.md) covers the completed programs shown here. It gives a chooser the answers in advance. It picks one whole program per domain. The terminal family acts after the final cache write. The attention family includes the original and grammar-constrained edits. The two families exclude application rules, external combinations and programs that lose a known fact.
+This [eligibility check](ELIGIBILITY.md) covers the completed programs shown here. It gives a chooser the answers in advance. It picks one whole program per domain. The [terminal repeat](REPEAT-RESULT.md) already lost a required fact, ruling out a controller here. This additional count asks whether a hypothetical repair to stability would leave enough tasks. The terminal family acts after the final cache write. The attention family includes the original and grammar-constrained edits. The two families exclude application rules, external combinations and programs that lose a known fact.
 
 | Domain | Needed | Attention | Terminal | Best ordinary listed |
 |---|---:|---:|---:|---:|

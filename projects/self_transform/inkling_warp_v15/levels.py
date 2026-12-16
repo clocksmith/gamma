@@ -126,7 +126,7 @@ def summary(extras):
     )
     print("# What would move Self-Transform past Rung 2?\n")
     print(
-        f"**Rung 2.** On 128 open requests, {ordinary[0].lower()} solved **{len(ref)}**. The best edit before application repairs got **{len(changed[1])}** while retaining all 15 original facts. The edit with a separate phrase check got **{len(m['repair-shared'][1])}**. The 90% target requires **116**. The ten-point comparison currently requires at least **{strongest + 13}** if costs match. These are different targets.\n"
+        f"**Rung 2.** On 128 open requests, {ordinary[0].lower()} solved **{len(ref)}**. The best edit before application repairs got **{len(changed[1])}** while retaining all 15 original facts. The edit with a phrase check got **{len(m['repair-shared'][1])}**. The 90% target requires **116**. The ten-point comparison currently requires at least **{strongest + 13}** if costs match. These are different targets.\n"
     )
     print("## Identical requests and exact calls\n")
     print(
@@ -137,11 +137,11 @@ def summary(extras):
     for name, a, k, kind, doc in sorted(m.values(), key=lambda row: -len(row[1])):
         print(f"| [{name}]({doc}-RESULT.md) | {len(a)} | {len(a - ref)} | {len(ref - a)} | {k} |")
     print(
-        f"\nThe strongest fixed combination of an action source and a field source among {len(components)} separate predictors got {best['pair']}. It uses {best['action']} for the operation and {best['fields']} for the fields. This search includes programs with edits and uses known outcomes. The ten-point reference excludes the candidate edits. The two phrase checks above are additional application rules. Their fact counts come from the underlying generation. The edited lookup needs extra state beyond the compact edit. No edit here gets credit for physical weight mutation.\n"
+        f"\nThe strongest fixed combination of an action source and a field source among {len(components)} separate predictors got {best['pair']}. It uses {best['action']} for the operation and {best['fields']} for the fields. This search includes programs with edits and uses known outcomes. The ten-point reference excludes the candidate edits. The two phrase checks above are additional application rules. Their fact counts come from the underlying generation. [One 15,967-byte file](BOOK-RESULT.md) reconstructs the attention edit and its phrase checks. No edit here gets credit for physical weight mutation.\n"
     )
     print("## Is there a choice for a compiler to learn?\n")
     print(
-        "This [eligibility check](ELIGIBILITY.md) covers the completed programs shown here. It gives a chooser the answers in advance. It picks one whole program per domain. The terminal family acts after the final cache write. The attention family includes the original and grammar-constrained edits. The two families exclude application rules, external combinations and programs that lose a known fact.\n"
+        "This [eligibility check](ELIGIBILITY.md) covers the completed programs shown here. It gives a chooser the answers in advance. It picks one whole program per domain. The [terminal repeat](REPEAT-RESULT.md) already lost a required fact, ruling out a controller here. This additional count asks whether a hypothetical repair to stability would leave enough tasks. The terminal family acts after the final cache write. The attention family includes the original and grammar-constrained edits. The two families exclude application rules, external combinations and programs that lose a known fact.\n"
     )
     print("| Domain | Needed | Attention | Terminal | Best ordinary listed |")
     print("|---|---:|---:|---:|---:|")
