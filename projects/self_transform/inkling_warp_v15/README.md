@@ -75,6 +75,7 @@
 | How soon can a readout fill the call? | 61/128 at 6 blocks vs 60 at 48. General requests lost four net. No blanket exit. | [Reading depth](READ-RESULT.md) |
 | Can fitting scores identify where to stop? | 56/128 after cross-validation shortened only general calls, the domain down four. Stop. | [Depth selection](READ-FOLDS-RESULT.md) |
 | Can the edit wait until the reply? | With a supplied declaration, 16/16 vs 14 ordinary. With fn alone, 1/16. All prompt state matched. | [Reply](REPLY-RESULT.md) |
+| Do vocabulary words supply better directions? | 40/128 native, 43 shuffled, 47 generated. Close. | [Vocabulary](LEX-RESULT.md) |
 
 The [mechanism note](GEOMETRY.md) explains the original hypotheses and how to falsify them. The tables above record the subsequent evidence. No reserve contributed to any result.
 
