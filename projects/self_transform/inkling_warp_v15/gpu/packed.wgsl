@@ -12,7 +12,7 @@ const count=RANKu;
 const lanes=256u/count;
 
 @compute @workgroup_size(256)
-fn main(@builtin(workgroup_id) w:vec3<u32>, @builtin(laneId_invocation_index) i:u32) {
+fn main(@builtin(workgroup_id) w:vec3<u32>, @builtin(local_invocation_index) i:u32) {
     let f=w.y;
     let n=select(1024u,3072u,f==0u);
     let start=select(5376u+(f-1u)*3328u,0u,f==0u);
