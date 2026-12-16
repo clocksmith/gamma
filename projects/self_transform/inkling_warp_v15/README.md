@@ -59,6 +59,7 @@
 | Does the speed advantage survive warm examples? | All three solved 16/16. Scheduled saved 0.036% against examples. Perfect per-request choice saved 1.374%. | [Restored histories](WARM-RESULT.md) |
 | Does narrowing the outer mixture save physical uploads? | 20.49–20.91% fewer bytes at 16/16 for both edits and ordinary cached examples. | [Six experts](NARROW-RESULT.md) |
 | Can a small feedback edit solve Hemlock? | 2,728 B of offsets solved 16/16 and lost three facts. The safer control ranked second on validation. | [Recurrent feedback](EXCHANGE-RESULT.md) |
+| Can later visits use an earlier output to steer a specialist? | 0/16 with delay versus 5/16 without. Best alternative 8/16. All retained 15 facts. | [Output projection](CARRY-RESULT.md) |
 
 The [mechanism note](GEOMETRY.md) explains the original hypotheses and how to falsify them. The tables above record the subsequent evidence. No reserve contributed to any result.
 

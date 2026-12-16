@@ -69,4 +69,5 @@ python3 -B gpu/session_cost.py warm01 | cmp - SESSION-COST-TABLE.md
 python3 -B gpu/narrow_report.py narrowcheck warm01 | cmp - NARROW-CHECK.md
 python3 -B gpu/narrow_report.py narrow01 warm01 | cmp - NARROW-TABLE.md
 python3 -B exchange_report.py exchange01 | cmp - EXCHANGE-TABLE.md
+python3 -B carry_report.py carry01 | cmp - CARRY-TABLE.md
 printf '%s\n' 'ST15 receipt tables match.'
