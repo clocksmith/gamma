@@ -97,6 +97,7 @@ On [36 Reploid search requests](CHAT-RESULT.md), four examples solved 33 under a
 | Can an application restore known phrases? | 74/128 for retrieval with six gains and no lost successes. Best corrected edit 70. | [Lookup](LOOKUP-RESULT.md) |
 | Would perfect copying suffice? | At most 80/128 on retrieval and 78 on the edit if earlier choices stay unchanged. | [First differing tokens](OUTLINES-RESULT.md) |
 | Does extra weight on copying help? | 43 to 37 in the static correction. Both stage-dependent fits got 33 and one lost a fact. | [Output programs](TERMINAL-RESULT.md) |
+| Do the edit and its phrase checks fit? | 15,967 bytes including the settings and integrity checks. Both original scores reproduced. | [Recovery](BOOK-RESULT.md) |
 
 The [mechanism note](GEOMETRY.md) explains the original hypotheses and how to falsify them. The tables above record the subsequent evidence. No reserve contributed to any result.
 
