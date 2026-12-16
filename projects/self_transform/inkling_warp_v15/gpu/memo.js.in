@@ -1,0 +1,75 @@
+
+// Keep all prompt calls. Decide on an answer input using only prior completed positions.
+// Inspecting route IDs here costs no inference because the physical run already produced them.
+const inputFile=readFileSync(resolve(dir,'inputs.json'));
+assert.equal(digest(inputFile),rows.find(x=>x.event==='parts').inputs);
+const inputs=JSON.parse(inputFile), hash=x=>digest(JSON.stringify(x));
+const policies=['exact','first6','last','word','pair','same4','word16','pair16','same416','unbounded'];
+const qty=(rule,history,tokens,p,group)=>{
+  if(!history.length)return false;
+  const latest=history.at(-1);
+  if(rule==='last')return true;
+  const candidates=rule==='unbounded'||rule.endsWith('16')?history:[latest];
+  for(const h of candidates){
+    if(rule.endsWith('16')&&p-h.p>16)continue;
+    if(tokens[p]!==tokens[h.p])continue;
+    if(rule.startsWith('pair')&&(!h.p||tokens[p-1]!==tokens[h.p-1]))continue;
+    if(rule.startsWith('same4')&&group.filter(x=>h.members.includes(x)).length<4)continue;
+    return true;
+  }
+  return false;
+};
+function requests(calls,ids,start,rule){
+  const table=Array.from({length:1536},()=>[]);
+  let p=0,total=0,skipped=0,bytes=0;
+  const seq=[];
+  for(let i=0;i<calls.length;i++){
+    const l=i%12,list=calls[i],n=list.length/8;
+    assert(Number.isInteger(n)&&n>=1);
+    assert(p+n<=start||p>=start&&n===1);
+    const retained=[];
+    for(let j=0;j<n;j++){
+      const group=Array.from(list.slice(j*8,j*8+8));
+      assert(new Set(group).size===8);
+      for(const [k,e] of group.entries()){
+        const history=table[128*l+e],a=p+j;
+        if(p>=start)total++;
+        if(p>=start && (rule==='first6'?k>=6:rule!=='exact'&&qty(rule,history,ids,a,group))){
+          skipped++;bytes+=(l>=8?8211456:4478976);
+        }else{
+          retained.push(e);history.push({p:a,members:group});
+        }
+      }
+    }
+    seq.push(Uint8Array.from(retained));
+    if(l===11)p+=n;
+  }
+  assert.equal(p,ids.length);assert.equal(total,96*(ids.length-start));
+  return {seq,total,skipped,bytes};
+}
+const summary=[];
+for(let i=0;i<3;i++){
+  const arm=arms[i],requestsById=arm==='shots'?inputs.examples:inputs.cases;
+  const output=JSON.parse(readFileSync(resolve(dir,arm+'.generated'),'utf8'));
+  const prior=quantized(measure([calls[i].slice(0,8)],'answers'));
+  for(let j=8;j<16;j++){
+    const trace=events[i][j],x=requestsById[j],y=output[j];
+    assert.equal(x.case,trace.case);assert.equal(y.case,trace.case);
+    assert.equal(hash(x.ids),trace.prompt);assert.equal(hash(y.ids),trace.choices);
+    const tokens=x.ids.concat(y.ids.slice(0,-1));
+    const above=trial(calls[i][j],'even','prior',prior);
+    const results={};
+    for(const rule of policies){
+      const {seq,total,skipped,bytes}=requests(calls[i][j],tokens,x.ids.length,rule);
+      const test=trial(seq,'even','prior',prior);
+      assert.equal(above.original-test.original,bytes);
+      assert.equal(above.extra-test.extra,4*skipped);
+      if(rule==='exact')assert.deepEqual(test,above);
+      // Leave one 32-bit routing word per original entry even on a hit.
+      results[rule]={skipped,bytes,charge:test.uploaded+above.extra};
+    }
+    summary.push({arm,index:j,case:trace.case,prompt:trace.prompt,route:trace.page.orders,
+      count:y.ids.length,reference:above.uploaded+above.extra,score:results});
+  }
+}
+console.log(JSON.stringify(summary));
