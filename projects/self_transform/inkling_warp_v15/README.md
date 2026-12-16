@@ -4,7 +4,7 @@
 
 [Ten research decisions and the promotion criteria](ROADMAP.md) · [Recount the evidence](#recount-without-a-device)
 
-The [compact attention program](CALLS-RESULT.md) picked the right operation in 117 of 128 assistant requests but solved only **61 complete calls**. The [strongest ordinary combination](CONTROLS-RESULT.md) solved 67. Of the 56 calls with a right operation and wrong fields, half had the wrong field count. In a separate [Reploid Grep test](SCOPE-TRANSFER-RESULT.md) compatibility code handled all 36 supplied intents but interpreting English caused an out-of-scope read. Keep the parser out of production.
+On 128 assistant requests, [constrained retrieval](USUAL-RESULT.md) completed **68 calls**. The same grammar with a 12,360-byte attention program completed 63. Both [improved](USUAL-TABLE.md) over unrestricted generation. With retrieval's current actions and the available labels, [even perfect extraction](USUAL-PATHS.md) would give 115. Reaching 90 percent requires 116. In a separate [Reploid Grep test](SCOPE-TRANSFER-RESULT.md) compatibility code handled all 36 supplied intents but interpreting English caused an out-of-scope read. Keep the parser out of production.
 
 ## Decisions for Reploid
 

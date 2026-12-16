@@ -88,7 +88,9 @@ solved 61 but lost four net correct answers in one domain. Choosing
 depth by [cross-validation](inkling_warp_v15/READ-FOLDS-RESULT.md)
 solved 56. A [combination of the ordinary methods](inkling_warp_v15/CONTROLS-RESULT.md)
 solved 67 after development selection. [One 12,360-byte attention edit](inkling_warp_v15/CALLS-RESULT.md)
-solved 61 despite choosing the right tool 117 times. These are open development requests.
+solved 61 despite choosing the right tool 117 times. [Using the same grammar](inkling_warp_v15/USUAL-RESULT.md)
+raised retrieval from 59 to 68 and the edit from 61 to 63. The 128
+requests are open development examples. Neither result is a blinded win.
 
 On the coding task, [delayed application](inkling_warp_v15/REPLY-RESULT.md)
 after a supplied declaration gave 16/16. A [terminal intervention](inkling_warp_v15/TAPE-RESULT.md)
