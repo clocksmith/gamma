@@ -9,7 +9,7 @@
 * **Keep all three visits.** Changing the schedule of an attention edit [gained one function](VISITS-RESULT.md). Removing a visit [lost thirteen](EXIT-RESULT.md). Timing the correction and removing a block of model computation have different effects.
 * **Keep the ordinary sidecar as a rival.** It costs [0.635% of block time](TWIN-RESULT.md) on the paired GPU trace. The [checked provider](CONTEXT.md) accepts one active adapter. Batching sixteen corrections cannot establish a saving for this use.
 * **Check active retention separately from undo.** A [3,160-byte intervention](BLEND-RESULT.md) changed which experts ran and their relative contributions. Its three [training orders](ORDERS-RESULT.md) solved 15, 15 and 14 functions. One lost a fact while active. All restored exactly.
-* **Measure whole outputs.** On [six open assistant domains](DESKS.md), an [external extractor](FIELDS-RESULT.md) recognized 112 of 128 actions in one setting and produced just 48 complete correct calls. These development requests and Hemlock cannot establish an unseen-task win.
+* **Measure whole outputs.** Across [six assistant domains](CATALOG-RESULT.md), prompting with retrieved examples picked the right action on 118 of 128 requests and filled in 59 completely. Even [perfectly renaming and reordering](ARGUMENTS-TABLE.md) the best of three responses per request would leave 35 errors. Both this panel and Hemlock are development data.
 
 ## Results from one resident checkpoint
 

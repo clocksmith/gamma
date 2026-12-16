@@ -21,7 +21,7 @@ The [project rule](../manuscript/RESEARCH_PROMPT.md#let-the-evidence-decide) req
 
 ## Before an autonomous editor
 
-The first choice is whether to intervene at all. A [lexical control](INTENTS-RESULT.md) already reached 435/448 on intent identification. Full calls demand exact values and names. Measure that headroom separately. Two working programs for one skill still do not show a reason to choose between them. The cheaper family must suffice on two tasks and the other must be needed on two. Stop if the best possible choices cannot cover five of six development tasks.
+The first choice is whether to intervene at all. A [lexical control](INTENTS-RESULT.md) already reached 435/448 on intent identification. On [six open assistant domains](CATALOG-RESULT.md), retrieved examples selected 118 of 128 actions and produced 59 correct complete calls. The best fixed pairing of action and argument predictors still fell below 80% in every domain. Two working programs for one skill still do not show a reason to choose between them. The cheaper family must suffice on two tasks and the other must be needed on two. Stop if the best possible choices cannot cover five of six development tasks.
 
 The Rung 4 target here is a resident editor that improves circuit choice across unfamiliar contracts. It needs to beat equal-budget external search and its own frozen policy, recover at least 80% of the attainable improvement, decline unsupported changes and restore the original checkpoint. The [earlier matched-state experiments](../../../docs/papers/self-transform-matched-state/README.md) are a separate result.
 
