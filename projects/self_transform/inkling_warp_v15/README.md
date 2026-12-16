@@ -24,6 +24,7 @@
 | How much can routing change while retaining the factual paths? | At least 52.843% of coding decisions could change individually. One packet preserved all 15,216 protected selections and every logit bit. | [Certified freedom](FLEX-RESULT.md) |
 | Does a constant gain explain the timing result? | Fixed peak, mean and original gains scored 13, 15 and 15. The repeated schedule scored 16 and kept the same 15 facts. | [Constant controls](AMPLITUDE-RESULT.md) |
 | Is single-intent routing a useful fresh quality contest? | A text index solved 435 of 448 public development requests across 28 other intents. Just 2.90 points remain. | [Ordinary rival](INTENTS-RESULT.md) |
+| Can we combine a smaller packet with the winning schedule? | 3,440 bytes reproduced the value mask exactly. Timing lifted full attention from 15 to 16 but cut values alone from 15 to 9. | [Export and interaction](VALUE-RESULT.md) |
 
 The [mechanism note](GEOMETRY.md) explains the original hypotheses and how to falsify them. The tables above record the subsequent evidence. No reserve contributed to any result.
 
