@@ -1,0 +1,9 @@
+# Two additional training orders for a 3,160-byte offset program
+
+**Entry is conditional.** Run only if the validation choice from [the first order](BLEND.md) reaches 12/16 in native execution with 15/15 original facts preserved. One changed order that loses more than two functions is enough to block the original robustness claim.
+
+Use the same [logit trainer](SMALLFIT.md) and first-order validation selection. Repeat with seeds 151902 and 151903. Each starts with a zero table. Here the seeds affect example order, not initialization. Choose the floating-point table with the smallest validation loss at steps eight and sixteen, preferring eight on a tie. For each selected table, run the eight quantized gain configurations in factors.py. The general encoder must produce exactly the same bytes as the pinned first-order encoder for all eight gains on the original packet. Choose the smallest validation loss, using listed order for ties. Recheck after selection. Generate once per order on all 16 open development prompts with the resulting 3,160 B file and evaluate the active factual probes.
+
+Require at least 12 native successes and 15 retained answers in each of three orders, with a range of at most two native successes. Count the first calibrated result unchanged. On a miss, retire this configuration as a reliably available second circuit. On success compare the two families on separate skills and account for synthesis cost before constructing a selector. A 3,160-byte representation is not evidence of cheaper synthesis or faster inference.
+
+Check ORDERS.sha256 and dependencies. Run `python3 -Bu offset_orders.py NEW_DIR` under the same CPU setup, six threads, 75 minutes, 52 GiB RSS and 4 MiB additional scratch. Verify every base digest. Score on Mars only and keep all keys there. Recount with `python3 -B offset_report.py LABEL FIRST_LABEL`. No reserve data.
