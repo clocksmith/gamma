@@ -116,6 +116,8 @@ def precompute(run,batch):
         s.set([],False)
         try:
             s.m.dist,s.m.conv=tree.dist,tree.conv
+            # Mirror stream12.forward when bypassing its vocabulary projection.
+            s.read.calls.clear()
             h=s.m.hidden(tree.ids)[tree.ends]
             s.read.verify()
             check(len(saved)==1 and t.equal(h,saved[0][:,0]) and len(h)==n,'forced trace')
