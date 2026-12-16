@@ -87,6 +87,7 @@ The [compact attention program](CALLS-RESULT.md) picked the right operation in 1
 | Choosing each token given earlier answers | Base copied 138/143. The static correction improved other decisions from 202 to 224 of 279. | [Four programs](CALL-FIT-RESULT.md) |
 | First disagreement | Of 67 misses, 12 began with a wrong span under the correct name. 43 involved a field shift or wrong name. | [Positions](EARLIEST-RESULT.md) |
 | Separate boundaries and names | 62 calls. Even perfect selection among 77 sources gives 107, missing 20 field lists and one action. | [Position controls](DELIMIT-RESULT.md) |
+| Does a grammar fix tool calls? | Four nearest examples rose from 59 to 68, the edit from 61 to 63. Even perfect fields for the predicted actions can give only 115 or 114, respectively. | [Controlled calls](USUAL-RESULT.md) |
 
 The [mechanism note](GEOMETRY.md) explains the original hypotheses and how to falsify them. The tables above record the subsequent evidence. No reserve contributed to any result.
 
