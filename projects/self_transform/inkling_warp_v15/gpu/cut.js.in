@@ -1,0 +1,124 @@
+  const gen=pipe.generator, state=gen._state;
+  assert(state===pipe || state.modelConfig===pipe.modelConfig);
+  const opts=resolvePrefillOptions(state,{useChatTemplate:false,maxTokens:16,temperature:0,profile:false,seed:0});
+  const tmp=buffer(2*2304*4,U.COPY_SRC|U.COPY_DST);
+  const vocab=pipe.modelConfig.vocabSize;
+  function rowHash(x) {
+    assert(x instanceof Float32Array && x.length===vocab && x.every(Number.isFinite));
+    let top=0;
+    for(let i=0;i<x.length;i++) if(x[i]>x[top])top=i;
+    return {top,sha:sha(Buffer.from(x.buffer,x.byteOffset,x.byteLength))};
+  }
+  async function stateHash(len) {
+    const c=state.kvCache,s=state.loopSession;
+    assert.equal(c.numLayers,48);
+    assert.equal(s.historyLen,3);
+    assert.equal(state.currentSeqLen,len);
+    assert.equal(c.currentSeqLen,len);
+    assert.equal(c.totalTokensSeen,len);
+    assert([...s.slotSeqLens].every(x=>x===len));
+    assert.equal(c._journalWindow,null);
+    const conv=await readback(['kConv','vConv','postAttnConv','postMlpConv'].map(f=>s.buffers[f]));
+    const spans=[];
+    for(let j=0;j<c.numLayers;j++){
+      const l=c.layers[j],spec=c.layerSpecs[j];
+      assert.equal(l.seqLen,Math.min(len,spec.capacityTokens));
+      const bytes=l.seqLen*spec.bytesPerToken;
+      spans.push([l.keysGPU,bytes],[l.valuesGPU,bytes]);
+    }
+    const b=buffer(sum(spans.map(x=>x[1])),U.MAP_READ|U.COPY_DST);
+    const enc=device.createCommandEncoder();
+    let offset=0;
+    for(const [src,n] of spans){enc.copyBufferToBuffer(src,0,b,offset,n);offset+=n;}
+    queue.submit([enc.finish()]);await b.mapAsync(GPUMapMode.READ);
+    const kv=sha(Buffer.from(b.getMappedRange()));
+    b.unmap();b.destroy();
+    return {kv,conv:sha(conv),kvBytes:offset,convBytes:conv.length,len};
+  }
+  let shortening=null;
+  globalThis.study.shorten=async(state0,journal,shadow)=>{
+    if(!shortening)return;
+    assert(state===state0&&journal&&shadow&&!shortening.moves);
+    const {k,abort}=shortening;
+    const begin=now();
+    const result=await cut(device,state,journal,shadow,k,tmp);
+    shortening.moves={...result,ms:now()-begin};
+    if(abort)throw abort;
+  };
+  async function attempt(source,k,n,variant) {
+    const short=variant!=='replay';
+    const p=12;
+    assert(source.length>=p+n+1);
+    const prefix=source.slice(0,p);
+    const test=source.slice(p,p+(short?n:k));
+    if(variant==='other'){
+      for(let i=k;i<n;i++){
+        test[i]=(test[i]+977)%vocab;
+        assert.notEqual(test[i],source[p+i]);
+      }
+    }
+    const follow=[source[p+k]];
+    calls=hits=marks=position=width=0;trail=null;
+    pipe.reset();pages.reset();guard();await ready();
+    const init=now();
+    const y=await gen._prefill(prefix,{...opts});
+    await ready();
+    const start=rowHash(y);
+    const before=await stateHash(p);
+    const abort=variant==='abort'?new Error('cancel before publication'):null;
+    shortening=short?{k,abort}:null;
+    const begin=now();
+    let z;
+    try{
+      z=await gen._prefill(test,{...opts,_returnAllLogits:true});
+      assert(!abort);
+    }catch(e){
+      if(!abort||e!==abort)throw e;
+      await ready();
+      assert(shortening.moves);
+      const reset=await stateHash(p);
+      assert.deepEqual(before,reset);
+      log('cancel',{arm:op?'fresh':'base',p,k,n,reset,moves:shortening.moves,...memory()});
+      shortening=null;return;
+    }
+    await ready();
+    const view=now()-begin;
+    const moves=shortening?.moves??null;
+    assert.equal(short,!!moves);shortening=null;
+    assert.equal(z.length,test.length*vocab);
+    const read=Array.from({length:k},(_,i)=>rowHash(z.subarray(vocab*i,vocab*(i+1))));
+    const committed=await stateHash(p+k);
+    assert.equal(position,p+test.length);position=p+k;
+    const logits=rowHash(await gen._prefill(follow,{...opts}));
+    const extended=await stateHash(p+k+1);
+    const page=pages.stats();
+    assert.equal(page.outer,calls/4);
+    assert.equal(page.rows,12*(p+test.length+1));
+    assert.equal(hits,op?calls:0);
+    log('cut',{arm:op?'fresh':'base',variant,p,k,n,start,before,read,committed,logits,extended,
+      ms:view,total:now()-init,moves,page,...memory()});
+  }
+  try {
+    for(const arm of ['base','fresh','reset']){
+      if(arm==='fresh')op=await attach(arm);
+      const seen=arm==='reset'?[[1,2]]:[[1,2],[1,3],[2,3]];
+      for(const [k,n] of seen){
+        for(const variant of ['replay','cut','other']){
+          await attempt(cases[0].ids,k,n,variant);
+        }
+      }
+      if(arm==='fresh'){
+        await attempt(cases[0].ids,1,3,'abort');
+        pipe.reset();await op.detach();op=null;
+      }
+    }
+    host.check();
+    log('immutable',{host:host.sha,packet:sha(packet),fresh:sha(fresh)});
+  }finally{
+    tmp.destroy();
+    if(op)await op.detach();
+    await pipe.unload();
+    const pool=getBufferPool();
+    pool.clearPool();await pool.settleDeferredDestruction();
+    pages.destroy();
+  }
