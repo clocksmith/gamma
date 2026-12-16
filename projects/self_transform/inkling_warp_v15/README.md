@@ -21,6 +21,7 @@
 | Do opposite changes cancel across core visits? | Factual logits moved 1.45× and 1.42× as far as isolated changes. Stop before training. | [Finite perturbations](PULSE-RESULT.md) |
 | Is there a bigger saving at 16 simultaneous corrections? | On the fixed GPU trace the median extra time was 10.315% separately and 3.379% packed. Five of six controls were quiet. The gate stays unresolved. Reploid admits one adapter. | [Scaling study](SCALE-RESULT.md) · [Reploid contexts](CONTEXT.md) |
 | Can we find a smaller subset of the learned edit? | The ranking reached 0.8804. Values alone handled 15 functions and kept all 15 facts with one correction per block. | [Six masks](BREADTH-A-RESULT.md) |
+| How much can routing change while retaining the factual paths? | At least 52.843% of coding decisions could change individually. One packet preserved all 15,216 protected selections and every logit bit. | [Certified freedom](FLEX-RESULT.md) |
 
 The [mechanism note](GEOMETRY.md) explains the original hypotheses and how to falsify them. The tables above record the subsequent evidence. No reserve contributed to any result.
 
