@@ -106,6 +106,7 @@ On [36 Reploid search requests](CHAT-RESULT.md), four examples solved 33 under a
 | Can likely later words rescue a field choice? | The edit improved from 24 to 35 of 64. Both prompt-based settings peaked at 38, below 40. | [Lookahead](POTENTIAL-RESULT.md) |
 | When can we omit the examples? | The validation rule chose the edit twice and solved 76/128 on replay. Estimated savings at 76 were 4.23%, below 5%. | [Domain costs](BY-DOMAIN-RESULT.md) |
 | Can the edit and prompting vote on each word? | 39/64 at best with correct answers visible. At most 35 on excluded domains, below 42. | [Mixtures](MIX-RESULT.md) |
+| Does replacing argument text in examples fix field choices? | 37/64 using coefficients chosen on other domains, tied with leaving the combined scores alone. Stop this method. | [Example alignment](SPLICE-RESULT.md) |
 
 The [mechanism note](GEOMETRY.md) explains the original hypotheses and how to falsify them. The tables above record the subsequent evidence. No reserve contributed to any result.
 
