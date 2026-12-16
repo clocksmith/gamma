@@ -31,4 +31,5 @@ python3 -B breadth_report.py --score | cmp - BREADTH-A-TABLE.md
 python3 -B flex_report.py flex01 | cmp - FLEX-TABLE.md
 python3 -B witness_report.py flex01 | cmp - WITNESS-TABLE.md
 python3 -B amplitude_report.py | cmp - AMPLITUDE-TABLE.md
+python3 -B index_report.py | cmp - INDEX-TABLE.md
 printf '%s\n' 'ST15 receipt tables match.'
