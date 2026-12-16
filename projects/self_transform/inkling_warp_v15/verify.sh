@@ -83,4 +83,5 @@ python3 -B gpu/paired_partition.py part01 | cmp - PARTITION-PAIRS.md
 python3 -B pieces_report.py | cmp - PIECES-TABLE.md
 python3 -B ranges_report.py | cmp - RANGES-TABLE.md
 python3 -B taps_report.py | cmp - TAPS-TABLE.md
+python3 -B triple_report.py triple01 | cmp - TRIPLES-TABLE.md
 printf '%s\n' 'ST15 receipt tables match.'

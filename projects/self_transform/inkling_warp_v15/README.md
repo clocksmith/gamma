@@ -70,6 +70,7 @@
 | Can existing predictions supply each required field? | 14 of 128 lack an intact field. Perfect assembly permits 113 complete calls. Best actual policy still 59. | [Assistant limits](PIECES-RESULT.md) |
 | Can argument selection change the tool choice? | Joint scoring 60 calls, independent 51, retrieval 59. The linked readout gets fewer actions right. | [Joint span scoring](RANGES-RESULT.md) |
 | How much fits below 16 KiB per domain? | 57/128 by fitting responses and 38 by fitting weights. Retrieval gets 59. Stop before live serving. | [Signed directions](TAPS-RESULT.md) |
+| Does the half bank retain subsequent factual answers? | It lost 5, 6 and 9 complete replies, despite 15/15 on all initial probes. Reject a general substitution. | [Three-part replies](TRIPLES-RESULT.md) |
 
 The [mechanism note](GEOMETRY.md) explains the original hypotheses and how to falsify them. The tables above record the subsequent evidence. No reserve contributed to any result.
 
