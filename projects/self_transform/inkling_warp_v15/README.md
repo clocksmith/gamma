@@ -13,6 +13,7 @@
 | Can adjacent weights supply a dictionary? | A seven-direction basis captured 0.012576% of one successful attention edit's squared movement. | [Quadrant experiment](QUADRANT-RESULT.md) |
 | Can a different order of reading improve sentence tagging? | Reversing the middle pass solved five of 80 complete sentences. Shuffling solved six. | [Reading experiment](WORD-RESULT.md) |
 | Can the earlier two states replace the third word state? | Even choosing mixtures with knowledge of the answer, the frozen head can score at most 644/959 within its norm bound or 722 at any magnitude. The third pass scored 748. | [Exclusions](SPAN-RESULT.md) · [Exact ceilings](CELLS-RESULT.md) |
+| Do alternating anchors explain the edit or its training gradient? | They capture 0.011874% and 0.039714% of squared energy respectively. Retire this basis. | [Pre-grade ranking and evidence](RANK-RESULT.md) |
 
 The [mechanism note](GEOMETRY.md) explains the original hypotheses and how to falsify them. The tables above record the subsequent evidence. No reserve contributed to any result.
 
