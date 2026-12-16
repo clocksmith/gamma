@@ -21,4 +21,5 @@ python3 -B paths_report.py exit01 | cmp - EXIT-TABLE.md
 python3 -B paths_report.py exit01 fit01 | cmp - SHORTCUT-TABLE.md
 python3 -B state_report.py | cmp - STATES-TABLE.md
 python3 -B depth_report.py | cmp - DEPTH-TABLE.md
+python3 -B header_check.py | cmp - HEADERS-TABLE.md
 printf '%s\n' 'ST15 receipt tables match.'
