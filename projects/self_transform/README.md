@@ -89,8 +89,13 @@ depth by [cross-validation](inkling_warp_v15/READ-FOLDS-RESULT.md)
 solved 56. A [combination of the ordinary methods](inkling_warp_v15/CONTROLS-RESULT.md)
 solved 67 after development selection. [One 12,360-byte attention edit](inkling_warp_v15/CALLS-RESULT.md)
 solved 61 despite choosing the right tool 117 times. [Using the same grammar](inkling_warp_v15/USUAL-RESULT.md)
-raised retrieval from 59 to 68 and the edit from 61 to 63. The 128
-requests are open development examples. Neither result is a blinded win.
+raised retrieval from 59 to 68 and the edit from 61 to 63.
+[Checking familiar phrases](inkling_warp_v15/LOOKUP-RESULT.md) raised
+retrieval to 74 and the best corrected edit to 70. Four
+[output programs](inkling_warp_v15/TERMINAL-RESULT.md) got 33–43.
+On 35 retrieval misses the [first wrong token](inkling_warp_v15/OUTLINES-RESULT.md)
+came while naming a field. A change confined to copying its value
+would arrive too late. These are 128 open development requests.
 
 On the coding task, [delayed application](inkling_warp_v15/REPLY-RESULT.md)
 after a supplied declaration gave 16/16. A [terminal intervention](inkling_warp_v15/TAPE-RESULT.md)

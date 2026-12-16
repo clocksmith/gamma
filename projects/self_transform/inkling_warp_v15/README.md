@@ -4,7 +4,7 @@
 
 [Ten research decisions and the promotion criteria](ROADMAP.md) · [Recount the evidence](#recount-without-a-device)
 
-On 128 assistant requests, [constrained retrieval](USUAL-RESULT.md) completed **68 calls**. The same grammar with a 12,360-byte attention program completed 63. Both [improved](USUAL-TABLE.md) over unrestricted generation. With retrieval's current actions and the available labels, [even perfect extraction](USUAL-PATHS.md) would give 115. Reaching 90 percent requires 116.
+On 128 assistant requests, [constrained retrieval](USUAL-RESULT.md) completed **68 calls**. The same grammar with a 12,360-byte attention program completed 63. Both [improved](USUAL-TABLE.md) over unrestricted generation. A [dictionary of earlier phrases](LOOKUP-RESULT.md) raised retrieval to **74** and the edit to 70 on replay. The [best of four terminal corrections](TERMINAL-RESULT.md) got 43. Even [perfect copying](OUTLINES-RESULT.md) after all earlier choices are fixed tops out at 80 for retrieval. With retrieval's current actions and the available labels, [even perfect extraction](USUAL-PATHS.md) would give 115. Reaching 90 percent requires 116.
 
 On [36 Reploid search requests](CHAT-RESULT.md), four examples solved 33 under a changed tool contract and a late edit solved 26. A [retrospective application replay](LITERAL-RESULT.md) checked for a missing term first and used a single interpretation across versions. Four examples then covered all 36 old, new and restored cases with no extra reads. The same rules with the late edit covered 31. The [standalone parser](SCOPE-TRANSFER-RESULT.md) read outside scope once. Keep it out of production.
 
