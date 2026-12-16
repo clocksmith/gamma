@@ -15,6 +15,7 @@
 | Can the earlier two states replace the third word state? | Even choosing mixtures with knowledge of the answer, the frozen head can score at most 644/959 within its norm bound or 722 at any magnitude. The third pass scored 748. | [Exclusions](SPAN-RESULT.md) · [Exact ceilings](CELLS-RESULT.md) |
 | Do alternating anchors explain the edit or its training gradient? | They capture 0.011874% and 0.039714% of squared energy respectively. Retire this basis. | [Pre-grade ranking and evidence](RANK-RESULT.md) |
 | When should the shared correction act? | First and third visits at √(3/2) strength gave 16/16 with all 15 facts. The graph still ran all 48 blocks. | [Arm V](VISITS-RESULT.md) |
+| Can Inkling simply drop its last recurrent visit? | Two visits solved 2/16. Both shorter graphs always answered YES on factual probes. Skip the refit. | [Independent exit comparison](EXIT-RESULT.md) |
 
 The [mechanism note](GEOMETRY.md) explains the original hypotheses and how to falsify them. The tables above record the subsequent evidence. No reserve contributed to any result.
 
