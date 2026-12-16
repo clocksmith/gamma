@@ -19,6 +19,7 @@
 | Can a tiny predictor replace the missing pass? | At best 4/16. Three predictors removed over 40% of state error and produced zero parsable programs. | [Forced prefixes and free decoding](SHORTCUT-RESULT.md) |
 | Do examples rescue the short graph? | Four examples fell from 16 to 2. They solved a different pair from the saved specialist. | [Two-pass controls](DEPTH-RESULT.md) · [Declaration check](HEADERS-RESULT.md) |
 | Do opposite changes cancel across core visits? | Factual logits moved 1.45× and 1.42× as far as isolated changes. Stop before training. | [Finite perturbations](PULSE-RESULT.md) |
+| Is there a bigger saving at 16 simultaneous corrections? | On the fixed GPU trace the median extra time was 10.315% separately and 3.379% packed. Five of six controls were quiet. The gate stays unresolved. Reploid admits one adapter. | [Scaling study](SCALE-RESULT.md) · [Reploid contexts](CONTEXT.md) |
 
 The [mechanism note](GEOMETRY.md) explains the original hypotheses and how to falsify them. The tables above record the subsequent evidence. No reserve contributed to any result.
 
