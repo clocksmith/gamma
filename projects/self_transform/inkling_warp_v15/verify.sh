@@ -73,4 +73,6 @@ python3 -B carry_report.py carry01 | cmp - CARRY-TABLE.md
 python3 -B circuit_report.py - - | cmp - CIRCUITS-TABLE.md
 python3 -B bank_report.py bank01 | cmp - BANK-TABLE.md
 python3 -B resident_report.py resident01 | cmp - RESIDENT-TABLE.md
+python3 -B onset_report.py onset01 | cmp - ONSET-TABLE.md
+python3 -B onset_braces.py | cmp - BRACES-TABLE.md
 printf '%s\n' 'ST15 receipt tables match.'

@@ -63,6 +63,7 @@
 | Can selection among these families justify an adaptive compiler? | Only attention qualified across training orders. Stop before training a selector. | [Eligibility and costs](CIRCUITS-RESULT.md) |
 | Can a fixed outer expert bank eliminate later transfers? | 15/16 with four or eight experts. Fitted gains reduced every layer error and dropped to 11/16. | [170 entries](BANK-RESULT.md) |
 | Does sharing GPU space across all layers preserve answers? | All four half-size sets solved 16/16 after full prompt processing on CPU. None qualified from the start. | [When to restrict](RESIDENT-RESULT.md) |
+| Can the same edit first turn on at reply time? | 3/16 from the final marker onward. Supplying a declaration to the ordinary model gave 14/16, then 15/16 with post hoc formatting. | [When to activate](ONSET-RESULT.md) |
 
 The [mechanism note](GEOMETRY.md) explains the original hypotheses and how to falsify them. The tables above record the subsequent evidence. No reserve contributed to any result.
 
