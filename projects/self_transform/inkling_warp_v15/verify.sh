@@ -102,4 +102,5 @@ python3 -B delimit_report.py | cmp - DELIMIT-TABLE.md
 python3 -B trials_report.py usual01 | cmp - USUAL-TABLE.md
 python3 -B earliest_table.py usual.first.json | cmp - USUAL-FIRST.md
 python3 -B eligibility_table.py usual01 | cmp - USUAL-PATHS.md
+python3 -B agreement.py | cmp - AGREEMENT-TABLE.md
 printf '%s\n' 'ST15 receipt tables match.'
