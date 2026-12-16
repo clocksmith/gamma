@@ -30,6 +30,7 @@
 | Can a selection table carry a language? | Three independent selection fits scored zero. A pre-sigmoid change that can affect mixture strength solved 11/16. All kept 15 facts. | [Offset comparison](ROUTER-RESULT.md) |
 | Can a new classifier overcome the old word ceiling? | Centering raised two visits from 803 to 960/1,182. The stronger three-visit reader scored 1,007. | [Word conditioning](CARRIER-RESULT.md) |
 | Can both specialists generate independently on a physical peer? | Both passed 16/16 with 15/15 facts on one Doppler GPU. Four examples also passed 16/16. One CPU text changed on GPU without a functional loss. | [GPU transfer](DEVICE-RESULT.md) |
+| What predicts external expert traffic? | Earlier requests cut simulated bytes by 8.68% and 8.88% against local controls. The proposed clock and forecast failed. | [Traffic](TRAFFIC-RESULT.md) |
 
 The [mechanism note](GEOMETRY.md) explains the original hypotheses and how to falsify them. The tables above record the subsequent evidence. No reserve contributed to any result.
 
