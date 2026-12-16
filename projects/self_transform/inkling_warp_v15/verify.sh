@@ -89,4 +89,5 @@ python3 -B read_report.py read01 | cmp - READ-TABLE.md
 python3 -B read_folds_report.py | cmp - READ-FOLDS-TABLE.md
 python3 -B reply_report.py reply01 | cmp - REPLY-TABLE.md
 python3 -B lex_report.py lex01 | cmp - LEX-TABLE.md
+python3 -B assistant_controls.py | cmp - CONTROLS-TABLE.md
 printf '%s\n' 'ST15 receipt tables match.'
