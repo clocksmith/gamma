@@ -52,4 +52,5 @@ python3 -B offset_report.py orders01 blend01 | cmp - ORDERS-TABLE.md
 python3 -B half_report.py half01 | cmp - HALF-TABLE.md
 python3 -B demo_report.py | cmp - DEMO-TABLE.md
 python3 -B bits_report.py bits01 bits02 | cmp - BITS-TABLE.md
+python3 -B answer_bits_report.py | cmp - ANSWER-TABLE.md
 printf '%s\n' 'ST15 receipt tables match.'
