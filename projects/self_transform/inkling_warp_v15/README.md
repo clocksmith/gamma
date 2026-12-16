@@ -56,6 +56,7 @@
 | Can a compact list of frequent experts improve the transfer budget? | Under 4% savings after matching retained rank. Stop the rule. | [Fixed profile](ALLOWANCE-RESULT.md) |
 | Are these six domains already solved? | Retrieved examples gave 118 right actions and 59 complete calls. No fixed pair cleared 80% on any domain. | [Catalog](CATALOG-RESULT.md) |
 | Does the speed advantage survive warm examples? | All three solved 16/16. Scheduled saved 0.036% against examples. Perfect per-request choice saved 1.374%. | [Restored histories](WARM-RESULT.md) |
+| Does narrowing the outer mixture save physical uploads? | 20.49–20.91% fewer bytes at 16/16 for both edits and ordinary cached examples. | [Six experts](NARROW-RESULT.md) |
 
 The [mechanism note](GEOMETRY.md) explains the original hypotheses and how to falsify them. The tables above record the subsequent evidence. No reserve contributed to any result.
 
