@@ -1,0 +1,19 @@
+# Spend on rare experts and retain frequent ones
+
+**At equal work, can a specialist retain more of Inkling's original choices per transferred byte?** The [old-response test](MEMO-RESULT.md) lost more opportunities than a simple change to six experts during generation. A different program can forgo evaluating some experts and recompute every value it does keep. It needs to respect the cost of loading rarely requested weights. The program changes the model explicitly. The placement code still has to reproduce the selections of that declared model regardless of available memory.
+
+## One budget with two meanings
+
+Compile a fixed set F per program from the earlier [training half](PROFILE.md) of the device trace. Take the 85 highest byte priorities from the answer profile among the 1,024 four-bit experts and independently among the 512 eight-bit experts. Break ties by flat ID. Those two counts correspond to the simultaneous addresses on the shared weight arena. Membership is a prediction of reuse. It never queries the physical cache and never reads another request's state at runtime.
+
+All prompt positions and all 36 middle visits run normally. For each outer layer and each generated input token, keep the first four experts of the original ordered eight, every expert in F and the first q experts outside F in their original order, taking the union. The costlier experts in the top four count toward q. The one-byte allowance q is 3, with adjacent alternatives 2 and 4. Export a 192-byte mask with eight-byte header and SHA-256, totaling 232 bytes. The fresh program plus this change would cost 12,592 B. A later behavioral test would normalize remaining probabilities to the original sum. No old vectors, new forecast network, forced placement or changed state outside the request.
+
+## Falsify on actual choices before paying for inference
+
+Use the same last eight cases per program and earlier frequency profile as MEMO. Compare the packet against always evaluating the first four, five, six, seven or eight during generation. Include every prefill byte, all original index bytes and the same address reuse control. Repeat with the other specialist's packet while preserving the method's own ordinary physical placement policy. For four examples use fresh as the swap. Recheck all full and six-expert reference totals. Compute twice with identical output. Check all 256 possible eight-expert membership patterns, every one-byte damage position, and the mixture calculation.
+
+A smaller number of experts trivially saves work. Compare against the lower cost envelope of ordinary widths. Allow an ordinary policy to toss a single coin per request, with the same probability across requests chosen in hindsight. The cheapest expected cost at a given expected count is attained with at most two widths. Repeat the comparison assigning descending positional values 8 to 1 to selected experts. Those are only proxies since ranking includes bias. Neither count nor position can establish an effect on quality.
+
+Require at least five percent fewer bytes than **each** matched envelope, at least five retained experts on average, and ten percent less traffic than the full execution on both compact programs. Advance at most one allowance to a quality screen, priority 3, 2, 4. A passing swapped profile precludes attributing the screen to specialist identity. Stop this program on failure. The same recorded continuation is used for every cost estimate. This assumption must be revisited on genuine free generation.
+
+On Mars build a new counts directory via gpu/profile_build.py as for PROFILE, run python3 -B gpu/allowance_build.py COUNTS and check gpu/ALLOWANCE.sha256. Run node COUNTS/allowance-screen.mjs PRIVATE_DEVICE_DIRECTORY and recount with python3 -B gpu/allowance_report.py device01. Cap five minutes per run with one process, 1 MiB of output. Only original development records enter the comparison.

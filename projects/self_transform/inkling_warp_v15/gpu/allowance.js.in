@@ -1,0 +1,85 @@
+
+// Model choices use the program alone. Their physical addresses come from the separate mapper.
+function frequent(prior){
+  assert.equal(prior.length,1536);
+  const fixed=new Uint8Array(1536);
+  for(const [low,high] of [[0,1024],[1024,1536]]){
+    const rank=Array.from({length:high-low},(_,j)=>j+low)
+      .sort((a,b)=>prior[b]-prior[a]||a-b);
+    for(let j=0;j<85;j++)fixed[rank[j]]=1;
+  }
+  return fixed;
+}
+
+function indices(t,ids,base,fixed){
+  if(t<=8)return Array.from({length:t},(_,i)=>i);
+  const out=[];
+  let left=t-10;
+  for(const [i,e] of ids.entries()){
+    const hit=fixed[base+e];
+    if(hit||left>0||i<4){
+      out.push(i);
+      if(!hit)left--;
+    }
+  }
+  return out;
+}
+function packet(fixed,q){
+  const header=Buffer.from([65,76,49,53,q,4,8,12]);
+  const a=Buffer.alloc(192);
+  for(const [i,b] of fixed.entries())if(b)a[i>>3]|=1<<(i&7);
+  const h=Buffer.concat([header,a]);
+  return Buffer.concat([h,createHash('sha256').update(h).digest()]);
+}
+function recover(b){
+  assert.equal(b.length,232);
+  assert(b.subarray(0,4).equals(Buffer.from('AL15')));
+  assert([2,3,4].includes(b[4])&&b[5]===4&&b[6]===8&&b[7]===12);
+  assert.equal(digest(b.subarray(0,-32)),b.subarray(-32).toString('hex'));
+  const mask=Uint8Array.from({length:1536},(_,i)=>(b[8+(i>>3)]>>(i&7))&1);
+  for (const view of [mask.slice(0,1024),mask.slice(1024)]){
+    assert.equal(view.reduce((s,x)=>s+x,0),85);
+  }
+  return mask;
+}
+function compare(seq,decode,fixed,t){
+  let n=0,w=0,k=0;
+  const next=seq.map((ids,j)=>{
+    if(j<seq.length-12*decode)return ids;
+    assert.equal(ids.length,8);
+    const layerslot=j%12;
+    const keep=indices(t,ids,128*layerslot,fixed);
+    assert(keep.length>=4&&keep.slice(0,4).every((v,i)=>v===i));
+    n++;
+    for(const i of keep){w+=8-i;k++;}
+    return Uint8Array.from(keep,i=>ids[i]);
+  });
+  assert.equal(n,12*decode);
+  return {next,w,k};
+}
+const summary=[];
+for(const [i,arm] of arms.entries()){
+  const prior=quantized(measure([calls[i].slice(0,8)],'answers'));
+  const fit=frequent(prior);
+  const foil=frequent(quantized(measure([calls[i===0?1:0].slice(0,8)],'answers')));
+  for(let j=8;j<16;j++){
+    const e=events[i][j],r=calls[i][j];
+    const charge=trial(r,'even','prior',prior).extra;
+    const result={};
+    for(const t of [4,5,6,7,8,12,13,14,22,23,24]){
+      let fixed=null;
+      if(t>8){
+        const b=packet(t>=20?foil:fit,t%10);
+        fixed=recover(b);
+        if(j===8){
+          for(let h=0;h<b.length;h++){const bad=Buffer.from(b);bad[h]^=1;assert.throws(()=>recover(bad));}
+        }
+      }
+      const {next,w,k}=compare(r,e.count-1,fixed,t>=20?t-10:t);
+      const v=trial(next,'even','prior',prior);
+      result[t]={total:v.uploaded+charge,kept:k,rank:w,mask:fixed?digest(fixed):null,choices:digest(Buffer.concat(next))};
+    }
+    summary.push({arm,j,orders:e.page.orders,selection:result});
+  }
+}
+console.log(JSON.stringify(summary));
