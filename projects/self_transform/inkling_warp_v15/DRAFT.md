@@ -1,0 +1,17 @@
+# Do route histories predict the next two tokens better than text?
+
+A specialist often reuses parts of an earlier answer with small changes. Can the expert choices behind a generated token help determine which earlier use should supply its continuation? Test this on [DEVICE](DEVICE.md) using the completed target answers, before building an extra prediction head. This is a planning calculation. This design followed the first GPU progress counters, before scoring the device texts or examining their ID streams.
+
+## Causal replay
+
+Within each of the three treatments, replay the scheduled sixteen questions in order. Start with an empty history, one hypothetical owner, no sharing between unrelated clients. Prefill emits the first answer token. Before predicting the following token use only the current visible answer, earlier completed responses and the outer 12 groups of eight expert IDs that **produced** the current token. For example the first token uses the last prompt position. The following forward pass remains hidden until a proposal has been made. Each prefix can borrow up to two already observed successors. Never predict from the unseen end of a response. Truncate only to respect the fixed 96-token limit.
+
+Among the last 128 available continuation records, retrieve the longest matching answer suffix of up to eight tokens. Never match across an answer boundary. Fall back to ordinary next-token execution on no match. The candidate resolves ties by maximum total expert membership overlap across the twelve layers, latest on ties. Controls choose the latest, the most frequent following tuple with latest on ties, the latest from within the current answer only, or the latest with up to 3,200 records. Include direct greedy generation. No model or dictionary updating beyond this history. With eight uint32 context IDs, a length, two uint32 successors, a length and 96 expert bytes, a straightforward candidate record occupies 138 packed bytes. At 128 records this is 17,664 B of additional mutable context per active owner, on top of the program. The simulation itself uses much larger Python objects and retains all traces to check the counts.
+
+## Prices
+
+Let the target process the known input plus zero, one or two tentative future inputs. Commit matching tokens through the first mismatch, or the complete proposal and the bonus token. Stop at the actual end. When fewer inputs survive than were computed, compare replaying the committed portion with [retaining it directly](CUT.md). Give the latter option to every algorithm equally. Count the rejected block in full in either case.
+
+Use relative decode prices (1,1,1), (1,1.5,2) and (1,2,3). Charge zero for cutting, prediction and state storage here as a favorable screen. Require the expert rule to reduce modeled work by 5% versus the **best** ordinary method with the same cut for each learned specialist at both the flat and middle prices. Below that, close this route-based tie breaker. Report all examples and the serial case. A positive result still requires real measurements of irregular transfer traffic, creation costs, activation, cancellation and multiple tasks, as well as stronger draft generators. No unmeasured equivalence between different batch kernels is assumed. No claim on prefill or end-to-end speed.
+
+Check DRAFT.sha256, then run `python3 -B gpu/drafts.py PRIVATE_RUN` to generate receipts/RUN.drafts.jsonl and `python3 -B gpu/draft_report.py RUN` for the totals. No reference answers, reserves or additional device calls.
