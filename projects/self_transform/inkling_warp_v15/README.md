@@ -1,6 +1,6 @@
 # ST15 | What actually changes when Inkling specializes?
 
-**On a physical Doppler GPU, Inkling generated 96 replies without fetching another expert after the first answer token.** [Half the experts per layer](PARTITION-RESULT.md) stayed on the device. Both compact edits and cached examples got 16/16. The scheduled edit saved [1.50% over examples](PARTITION-PAIRS.md), below the five percent goal. Even perfect per-request choices could save only [1.42%](HORIZON-TABLE.md) over the fastest fixed method. Self-Transform remains at **Rung 2**.
+**On a physical Doppler GPU, Inkling generated 96 replies without fetching another expert after the first answer token.** [Half the experts per layer](PARTITION-RESULT.md) stayed on the device. Both compact edits and cached examples got 16/16. The scheduled edit saved [1.50% over examples](PARTITION-PAIRS.md), below the five percent goal. Even perfect per-request choices could save only [1.42%](HORIZON-TABLE.md) over the fastest fixed method. On [longer factual replies](TRIPLES-RESULT.md), that expert restriction lost 5 to 9 previously correct answers out of 48, depending on the program. Keep the full expert bank available by default. Self-Transform remains at **Rung 2**.
 
 [Ten research decisions and the promotion criteria](ROADMAP.md) · [Recount the evidence](#recount-without-a-device)
 
@@ -11,7 +11,7 @@
 * **Test a change at the point it takes effect.** [Half the experts per layer](RESIDENT-RESULT.md) kept 16/16 on CPU after reading the prompt at full width. Applying the same restriction throughout lost two original facts. The [attention specialist](ONSET-RESULT.md) needed an earlier start. Activating it at the last prompt token got 3/16. Providing the function declaration without any edit got 14/16.
 * **Keep the ordinary sidecar as a rival.** It costs [0.635% of block time](TWIN-RESULT.md) on the paired GPU trace. The [checked provider](CONTEXT.md) accepts one active adapter. Batching sixteen corrections cannot establish a saving for this use.
 * **Check active retention separately from undo.** A [3,160-byte intervention](BLEND-RESULT.md) changed which experts ran and their relative contributions. Its three [training orders](ORDERS-RESULT.md) solved 15, 15 and 14 functions. One lost a fact while active. All restored exactly.
-* **Measure whole outputs.** Across [six assistant domains](CATALOG-RESULT.md), prompting with retrieved examples picked the right action on 118 of 128 requests and filled in 59 completely. Even [perfectly renaming and reordering](ARGUMENTS-TABLE.md) the best of three responses per request would leave 35 errors. Both this panel and Hemlock are development data.
+* **Measure whole outputs.** Across [six assistant domains](CATALOG-RESULT.md), prompting with retrieved examples picked the right action on 118 of 128 requests and filled in 59 completely. Even [perfectly renaming and reordering](ARGUMENTS-TABLE.md) the best of three responses per request would leave 35 errors. The [joint span readout](RANGES-RESULT.md) made 60 complete calls, the [compact readout](TAPS-RESULT.md) made 57. Both this panel and Hemlock are development data.
 
 ## Results from one resident checkpoint
 
@@ -71,6 +71,7 @@
 | Can argument selection change the tool choice? | Joint scoring 60 calls, independent 51, retrieval 59. The linked readout gets fewer actions right. | [Joint span scoring](RANGES-RESULT.md) |
 | How much fits below 16 KiB per domain? | 57/128 by fitting responses and 38 by fitting weights. Retrieval gets 59. Stop before live serving. | [Signed directions](TAPS-RESULT.md) |
 | Does the half bank retain subsequent factual answers? | It lost 5, 6 and 9 complete replies, despite 15/15 on all initial probes. Reject a general substitution. | [Three-part replies](TRIPLES-RESULT.md) |
+| Can the expert change wait for the final marker? | It preserved earlier history but scored 0/16 instead of 15/16. | [Expert timing](TURN-RESULT.md) |
 
 The [mechanism note](GEOMETRY.md) explains the original hypotheses and how to falsify them. The tables above record the subsequent evidence. No reserve contributed to any result.
 

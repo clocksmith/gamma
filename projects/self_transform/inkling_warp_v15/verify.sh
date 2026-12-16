@@ -84,4 +84,5 @@ python3 -B pieces_report.py | cmp - PIECES-TABLE.md
 python3 -B ranges_report.py | cmp - RANGES-TABLE.md
 python3 -B taps_report.py | cmp - TAPS-TABLE.md
 python3 -B triple_report.py triple01 | cmp - TRIPLES-TABLE.md
+python3 -B turn_report.py turn01 - | cmp - TURN-TABLE.md
 printf '%s\n' 'ST15 receipt tables match.'
