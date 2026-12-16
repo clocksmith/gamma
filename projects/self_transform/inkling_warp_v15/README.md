@@ -95,6 +95,7 @@ On [36 Reploid search requests](CHAT-RESULT.md), four examples solved 33 under a
 | Can a late edit replace full replay on a real GPU? | Each solved 26/36 with three losses each way. Eighteen examples solved 35. Replay of 130 affected tokens restored the conversation. | [Switch](CHAT-RESULT.md) · [Paired results](CHAT-PAIRS.md) |
 | Can ordinary code close the gap on the search fixture? | Yes. Check for missing input and interpret once. Four examples then handled all 36 on replay with no extra reads. The late edit handled 31. | [Application replay](LITERAL-RESULT.md) |
 | Can an application restore known phrases? | 74/128 for retrieval with six gains and no lost successes. Best corrected edit 70. | [Lookup](LOOKUP-RESULT.md) |
+| Would perfect copying suffice? | At most 80/128 on retrieval and 78 on the edit if earlier choices stay unchanged. | [First differing tokens](OUTLINES-RESULT.md) |
 
 The [mechanism note](GEOMETRY.md) explains the original hypotheses and how to falsify them. The tables above record the subsequent evidence. No reserve contributed to any result.
 
