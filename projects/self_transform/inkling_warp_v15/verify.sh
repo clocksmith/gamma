@@ -120,4 +120,5 @@ python3 -B forks_report.py forks02 | cmp - FORKS-TABLE.md
 python3 -B shear_report.py shear01 | cmp - SHEAR-TABLE.md
 python3 -B pot_report.py potential01 | cmp - POTENTIAL-TABLE.md
 python3 -B by_domain.py potential01 | cmp - BY-DOMAIN-TABLE.md
+python3 -B mix_scores.py potential01 | cmp - MIX-TABLE.md
 printf '%s\n' 'ST15 receipt tables match.'
