@@ -28,6 +28,7 @@
 | Can two disjoint families learn the task? | The three attention fits scored 16, 16 and 14. Router projections scored zero, recurrent K/V three, and expert outputs 5/16. Stop this selector. | [Disjoint fits](BREADTH-RESULT.md) · [Agreement](SEEDS-TABLE.md) |
 | Can all 48 blocks run together on the shared GPU? | One loaded Doppler pipeline matched every recorded full logit hash in four conditions at both 2 and 32 positions. The outer experts use a host bank. | [Physical GPU](PAGED-RESULT.md) |
 | Can a selection table carry a language? | Three independent selection fits scored zero. A pre-sigmoid change that can affect mixture strength solved 11/16. All kept 15 facts. | [Offset comparison](ROUTER-RESULT.md) |
+| Can a new classifier overcome the old word ceiling? | Centering raised two visits from 803 to 960/1,182. The stronger three-visit reader scored 1,007. | [Word conditioning](CARRIER-RESULT.md) |
 
 The [mechanism note](GEOMETRY.md) explains the original hypotheses and how to falsify them. The tables above record the subsequent evidence. No reserve contributed to any result.
 
