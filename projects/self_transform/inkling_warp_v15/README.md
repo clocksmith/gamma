@@ -102,6 +102,7 @@ On [36 Reploid search requests](CHAT-RESULT.md), four examples solved 33 under a
 | Does an edit help only while choosing a field? | 25/64 with stage switches. Even perfect token choices between the five outputs reach only 37. | [Choices](FORKS-RESULT.md) |
 | Can other vocabulary scores identify the fields? | 30/64 against 29 for a simple offset table. Neither reached 40. | [Vocabulary](SHEAR-RESULT.md) |
 | Can likely later words rescue a field choice? | The edit improved from 24 to 35 of 64. Both prompt-based settings peaked at 38, below 40. | [Lookahead](POTENTIAL-RESULT.md) |
+| When can we omit the examples? | The validation rule chose the edit twice and solved 76/128 on replay. Estimated savings at 76 were 4.23%, below 5%. | [Domain costs](BY-DOMAIN-RESULT.md) |
 
 The [mechanism note](GEOMETRY.md) explains the original hypotheses and how to falsify them. The tables above record the subsequent evidence. No reserve contributed to any result.
 
