@@ -51,6 +51,7 @@
 | Can one shared direction reproduce correctly paired examples? | 8.25% oracle. Layer signs 43.50%, mixed signs 44.85%. Close both proposed mechanisms. | [Response test](SIGNALS-RESULT.md) |
 | Does a written predicate survive the tail? | 0.7520 detector AUROC. Only 119/256 signs survive at the fixed reader. | [Signal test](SIGNALS-RESULT.md) |
 | Could repeated tokens avoid enough expert uploads? | Best bounded reuse saved 8.89% and 8.75% in simulation. Ordinary width six saved over 15%. | [Traffic test](MEMO-RESULT.md) |
+| Can a compact list of frequent experts improve the transfer budget? | Under 4% savings after matching retained rank. Stop the rule. | [Fixed profile](ALLOWANCE-RESULT.md) |
 
 The [mechanism note](GEOMETRY.md) explains the original hypotheses and how to falsify them. The tables above record the subsequent evidence. No reserve contributed to any result.
 
