@@ -2,6 +2,8 @@
 
 **On a single resident Inkling 2 Mini running on a physical Doppler GPU, two compact attention programs each solved 16/16 Hemlock functions and kept 15/15 factual answers.** Four demonstrations also solved every function. [Device evidence](DEVICE-RESULT.md) establishes transfer. Neither a quality advantage nor a lifecycle saving has been demonstrated. Self-Transform remains at **Rung 2**.
 
+[Ten research decisions and the promotion criteria](ROADMAP.md) · [Recount the evidence](#recount-without-a-device)
+
 ## Decisions for Reploid
 
 * **Keep all three visits.** Changing the schedule of an attention edit [gained one function](VISITS-RESULT.md). Removing a visit [lost thirteen](EXIT-RESULT.md). Timing the correction and removing a block of model computation have different effects.

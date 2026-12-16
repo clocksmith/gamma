@@ -1,0 +1,28 @@
+# Where Self-Transform can still win
+
+**Rung 2. The useful finding is that Inkling can reach the same score by changing different places. The outstanding problem is to make that freedom pay for a real request.** On [one physical GPU](DEVICE-RESULT.md) the two compact attention specialists, 12,360 and 15,944 bytes, and the four examples all solved 16 of 16 functions. All 15 previously correct facts survived. The programs are external corrections. No special advantage of mutating model weights follows.
+
+The [project rule](../manuscript/RESEARCH_PROMPT.md#let-the-evidence-decide) requires a decisive tradeoff against the strongest matched alternative for Rung 3. The working targets combine the [proposed ten-point quality bar](../inkling_warp_v14/DECISION.md) with a separate five percent lifecycle savings target at matched quality. Keep setup, application, memory, ordinary inference, cancellation, cleanup, verification and recovery on the ledger. Evidence needs fresh evaluation, a precommitted decision and an independent replay. A known development result cannot earn promotion.
+
+## Decisions by original priority
+
+| Rank | Question | Observed result and consequence |
+|---:|---|---|
+| 1 · M3 | Can a program remove work from the recurrent graph? | [Schedule](VISITS-RESULT.md) reached 16/16 at full depth. [Removal](EXIT-RESULT.md) reached 2/16 and [prediction](SHORTCUT-RESULT.md) at best 4/16. Close that exit. Test varying expert work while retaining the transitions. |
+| 2 · M2 | Can we choose a cheap circuit before fitting? | [Six masks](BREADTH-A-RESULT.md) gave 0.8804 rank correlation. Only attention passed the first [independent fits](BREADTH-RESULT.md). The [second offset fit](ORDERS-RESULT.md) lost a fact. Require two dependable families before a selector. |
+| 3 · M5 | Can we certify safe composition? | [2,167 compatible changes](ROUTE-RESULT.md) preserved every measured protected logit bit. [Selection-only training](ROUTER-RESULT.md) scored zero on all three attempts. Stop that skill family. |
+| 4 · M1 | Does materialization remove a meaningful serving cost? | [One sidecar](TWIN-RESULT.md) added 0.635% in measured GPU blocks. [Packed trials](SCALE-RESULT.md) lacked a required quiet control. [Reploid](CONTEXT.md) serves one active adapter on this path. No merger. |
+| 5 · M9 | Do opposite signs cancel after feedback? | [Both schedules](PULSE-RESULT.md) amplified factual drift. Stop before fitting. |
+| 6 · M6 | Can another program safely inherit existing state? | [Exact admission](PREFIX.md) requires agreement on every relevant history byte. Compare with direct score replay and with ordinary activation at the boundary when allowed. |
+| 7 · M4 | Can the current checkpoint supply the missing directions? | [Alternate anchors](RANK-RESULT.md) captured 0.011874% of the edit and 0.039714% of the training gradient. Retire these anchors. |
+| 8 · M7 | Can a forward pass compile examples? | [Per-family oracle](SIGNALS-RESULT.md) captured 8.25% of the pairing signal. Spreading signs won only 1.35 points. Stop direct reconstruction in these spaces. |
+| 9 · M10 | Can we write a durable predicate? | [119 of 256](SIGNALS-RESULT.md) intended signs survived to the final reader. No graft. |
+| 10 · M8 | Can an intervention transfer to other locations or models? | No qualifying pair of useful composable programs. Hold the cross-model trial. |
+
+## Before an autonomous editor
+
+The first choice is whether to intervene at all. A [lexical control](INTENTS-RESULT.md) already reached 435/448 on intent identification. Full calls demand exact values and names. Measure that headroom separately. Two working programs for one skill still do not show a reason to choose between them. The cheaper family must suffice on two tasks and the other must be needed on two. Stop if the best possible choices cannot cover five of six development tasks.
+
+The Rung 4 target here is a resident editor that improves circuit choice across unfamiliar contracts. It needs to beat equal-budget external search and its own frozen policy, recover at least 80% of the attainable improvement, decline unsupported changes and restore the original checkpoint. The [earlier matched-state experiments](../../../docs/papers/self-transform-matched-state/README.md) are a separate result.
+
+Starting revision 021e8938f6cc385ce93d4e22e1a7382546d01b93. The private merged roadmap has SHA-256 cac1a8abe7189b803e3c1fe2401db0a18b72d444c06227310e39b2050cc9e388. All reserve sets stay sealed. [Recount the public evidence](README.md#recount-without-a-device).
