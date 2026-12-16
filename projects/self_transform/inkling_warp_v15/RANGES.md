@@ -1,0 +1,19 @@
+# Can one decision choose both the tool and the words it needs?
+
+**The three prompt methods and 54 word classifiers all lack a required name and value combination on [14 requests](PIECES-RESULT.md).** Test a decoder that can introduce a field absent from all their outputs. Treat each possible span of the request as one unit. Let a strong location for a value change the chosen tool as well as the reverse. Use the same six open desks and factual allocation as [before](DESKS.md). No new model, reserved inputs or execution of calls.
+
+## What learns
+
+Use all 256 original fitting examples. Use only the original word and prompt states from [FIELDS](FIELDS.md), with its recorded digest. The 128 open development examples have never been hidden from the research program. The target is always a complete ordered call. This is an outside competitor with the correct domain supplied. No notion of autonomous editing is being tested.
+
+Choose the operation by a linear readout from the final prompt state and the sum of the word states. Center with the fitting mean of the corresponding state type and normalize each vector. Give each contiguous span a score for each trained field, using the first, last, average, previous and next word. Use zero for absent neighbors. Add span length (capped at eight) and an intercept. Average a common location score and a field-specific score with equal squared weights. Add one learned score for the number of fields.
+
+Use two models. The primary linked model also adds half a learned coefficient for the pair of operation and field at **each** selected span. The matched independent control sets that contribution to zero. No schema restrictions from fitting beyond the given action set and the global vocabulary of fields. A path chooses one to four non-overlapping spans in order. Repetition is allowed. The same value at different positions defines distinct paths. During fitting the original tags resolve ties in location.
+
+Fit by conditional likelihood over the action and **all** legal paths jointly, using a log sum over field identities at each edge. For count j and final position e, sum the weight of every possible starting position s times the total for j minus one fields **ending before** s. Cumulatively summing over e permits gaps without double counting. Use the maximum and backtrace for decoding. Penalize squared coefficient norm by 0.005 in the summed objective. Use deterministic FP32 L-BFGS from zero up to 65 iterations. No tuning on development cases.
+
+## Decision and costs
+
+Require the linked model to match or exceed 59 complete calls from retrieval **and** gain at least four over its independently scored control to spend time trying to compress this representation. Report 72 as the first score ten points above retrieval. No score at this stage confers a rung. Report how often the new method supplied a complete field list or value sequence where the previous ideal assembly lacked one. Count all gains and losses. Charge training, the existing prefix feature extraction, model state, role and domain names, both centering vectors, readout and transition parameters. Separate the peak memory needed for fitting and decoding. No inference code or hidden information from the old answers goes into the readout.
+
+Check RANGES.sha256 and dependencies. Compare the forward recurrence, its derivatives and maximum to direct enumeration, including padding. Check a small generated task with known spans. On Mars use one numerical thread to run python3 -B ranges.py train OPEN_DIRECTORY FEATURES NEW_FOLDER then python3 -B ranges.py grade OPEN_DIRECTORY FEATURES NEW_FOLDER in a fresh process. Repeat with a new folder. Cap each pair at six minutes. Require byte-identical grades and parameter hashes. Preserve the case-level indicators and digests in receipts/ranges.json. Use python3 -B ranges_report.py to reproduce the table offline.
