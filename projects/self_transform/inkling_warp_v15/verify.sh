@@ -113,4 +113,5 @@ python3 -B lookup.py | cmp - LOOKUP-TABLE.md
 python3 -B outlines_report.py | cmp - OUTLINES-TABLE.md
 python3 -B trials_report.py terminal01 | cmp - TERMINAL-TABLE.md
 python3 -B earliest_table.py both.first.json | cmp - TERMINAL-FIRST.md
+python3 -B levels.py | cmp - RUNG.md
 printf '%s\n' 'ST15 receipt tables match.'

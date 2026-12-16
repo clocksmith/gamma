@@ -2,7 +2,7 @@
 
 **On a physical Doppler GPU, Inkling generated 96 replies without fetching another expert after the first answer token.** [Half the experts per layer](PARTITION-RESULT.md) stayed on the device. Both compact edits and cached examples got 16/16. The scheduled edit saved [1.50% over examples](PARTITION-PAIRS.md), below the five percent goal. Even perfect per-request choices could save only [1.42%](HORIZON-TABLE.md) over the fastest fixed method. On [longer factual replies](TRIPLES-RESULT.md), that expert restriction lost 5 to 9 previously correct answers out of 48, depending on the program. Keep the full expert bank available by default. Self-Transform remains at **Rung 2**.
 
-[Ten research decisions and the promotion criteria](ROADMAP.md) · [Recount the evidence](#recount-without-a-device)
+[Current Rung 3 scorecard](RUNG.md) · [Ten research decisions and the promotion criteria](ROADMAP.md) · [Recount the evidence](#recount-without-a-device)
 
 On 128 assistant requests, [constrained retrieval](USUAL-RESULT.md) completed **68 calls**. The same grammar with a 12,360-byte attention program completed 63. Both [improved](USUAL-TABLE.md) over unrestricted generation. A [dictionary of earlier phrases](LOOKUP-RESULT.md) raised retrieval to **74** and the edit to 70 on replay. The [best of four terminal corrections](TERMINAL-RESULT.md) got 43. Even [perfect copying](OUTLINES-RESULT.md) after all earlier choices are fixed tops out at 80 for retrieval. With retrieval's current actions and the available labels, [even perfect extraction](USUAL-PATHS.md) would give 115. Reaching 90 percent requires 116.
 
