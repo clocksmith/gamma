@@ -1,6 +1,6 @@
 # ST15 | What actually changes when Inkling specializes?
 
-**On a single resident Inkling 2 Mini running on a physical Doppler GPU, two compact attention programs each solved 16/16 Hemlock functions and kept 15/15 factual answers.** Four demonstrations also solved every function. [Device evidence](DEVICE-RESULT.md) establishes transfer. Neither a quality advantage nor a lifecycle saving has been demonstrated. Self-Transform remains at **Rung 2**.
+**On one physical Doppler GPU, the scheduled specialist and four cached examples each solved 16/16 Hemlock functions in about 186 seconds.** Both kept all 15 previously correct facts. The apparent lead on [cold requests](DEVICE-RESULT.md) shrank to [0.036% with warm histories](WARM-RESULT.md). Even perfect timing information would save only [1.374% by choosing among these programs](CHOICE-TABLE.md). Self-Transform remains at **Rung 2**.
 
 [Ten research decisions and the promotion criteria](ROADMAP.md) · [Recount the evidence](#recount-without-a-device)
 

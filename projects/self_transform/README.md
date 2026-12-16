@@ -54,7 +54,11 @@ and [offline verification](inkling_warp_v14/REPLAY.md).
 [ST15](inkling_warp_v15/README.md) ran two compact attention programs
 on [one physical Doppler peer](inkling_warp_v15/DEVICE-RESULT.md).
 Each scored 16/16 and kept all 15 original factual answers. Four prompt
-examples also scored 16/16. The rank-one correction added 0.635% to
+examples also scored 16/16. With [prefix reuse](inkling_warp_v15/WARM-RESULT.md),
+the scheduled edit took 185.76 seconds per set against 185.83 for cached
+examples. Even perfect timing information [would save only 1.37%](inkling_warp_v15/CHOICE-TABLE.md)
+by choosing among these programs on each request. The five percent
+serving target remains unmet. The rank-one correction added 0.635% to
 paired WebGPU block time on a fixed trace. A separate
 [3,160-byte expert program](inkling_warp_v15/ORDERS-RESULT.md)
 lost one fact in one of three fits, despite bit-exact recovery. The
