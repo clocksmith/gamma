@@ -1,0 +1,9 @@
+# Admission to the six-domain comparison
+
+Before either new training run, fix how to handle two successful screens. The first [attention family](BREADTH-RESULT.md) already qualifies. Each of [feedback](EXCHANGE.md) and [output corrections](CARRY.md) can add one alternative. Use only the method selected on the first validation run in its own screen. A qualifying control is an ordinary alternative. It does not establish an advantage from coupling or delay.
+
+The selected method needs 12 of 16 complete functions and 15 retained facts on its first run to warrant the next two orders. All three scores must reach those levels, with a range at most two functions. Report the intersection as a separate diagnostic. Even if the count is stable the particular mistakes may change.
+
+If both qualify, take the smaller minimum deployable packet of the two, favoring feedback on a tie. Use that same choice for all six domains and keep the 12,360-byte attention family as the larger tier. A failure of that comparison does not authorize a retry with the other family. If neither qualifies there is no two-family comparison from these screens. This stage checks only whether making choices is plausible. It does not learn a selector or award a rung.
+
+Recount after both independent screen reports with python3 -B circuit_report.py FEEDBACK_REPEAT OUTPUT_REPEAT, using a single dash where the first fit stopped. Tables report all screen time, including unsuccessful arms. Times for individual fits separate optimizer and validation work, attachment, ordinary prefill plus generation, detachment, verification and a remainder that includes probe calls and packet handling. For the earlier attention family the total also covers three different site controls. A shared model load need not recur for every candidate. These single CPU timings do not establish a serving advantage.
