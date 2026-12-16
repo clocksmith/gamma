@@ -8,16 +8,20 @@ The [project rule](../manuscript/RESEARCH_PROMPT.md#let-the-evidence-decide) req
 
 | Rank | Question | Observed result and consequence |
 |---:|---|---|
-| 1 · M3 | Can a program remove work from the recurrent graph? | [Schedule](VISITS-RESULT.md) reached 16/16 at full depth. [Removal](EXIT-RESULT.md) reached 2/16 and [prediction](SHORTCUT-RESULT.md) at best 4/16. Close that exit. [Six outer experts](NARROW-RESULT.md) spared 20.49–20.91% of transferred bytes across all three methods. The [fixed bank](BANK.md) asks whether subsequent transfers can disappear. |
-| 2 · M2 | Can we choose a cheap circuit before fitting? | [Six masks](BREADTH-A-RESULT.md) gave 0.8804 rank correlation. Only attention passed the first [independent fits](BREADTH-RESULT.md). The [second offset fit](ORDERS-RESULT.md) lost a fact. [Compression](BITS-RESULT.md) restored retention but missed stability. Require [two dependable families](CIRCUITS.md) before a selector. |
+| 1 · M3 | Can a program remove work from the recurrent graph? | [Schedule](VISITS-RESULT.md) reached 16/16 at full depth. [Removal](EXIT-RESULT.md) reached 2/16 and [prediction](SHORTCUT-RESULT.md) at best 4/16. Close that exit. [Six outer experts](NARROW-RESULT.md) spared 20.49–20.91% of transferred bytes across all three methods. A [small outer bank](BANK-RESULT.md) missed one. Giving all 24 layers [half their experts](RESIDENT-RESULT.md) after the first output kept 16/16 on CPU. Measure [transfers on the device](PARTITION.md) and [later answers](TRIPLES.md) separately. |
+| 2 · M2 | Can we choose a cheap circuit before fitting? | [Six masks](BREADTH-A-RESULT.md) gave 0.8804 rank correlation. Only attention passed the first [independent fits](BREADTH-RESULT.md). The [second expert fit](ORDERS-RESULT.md) lost a fact. A [2,728-byte feedback shift](EXCHANGE-RESULT.md) solved all 16 and lost three. [Compression](BITS-RESULT.md) restored retention but missed stability. Require [two dependable families](CIRCUITS.md) before a selector. |
 | 3 · M5 | Can we certify safe composition? | [2,167 compatible changes](ROUTE-RESULT.md) preserved every measured protected logit bit. [Selection-only training](ROUTER-RESULT.md) scored zero on all three attempts. Stop that skill family. |
 | 4 · M1 | Does materialization remove a meaningful serving cost? | [One sidecar](TWIN-RESULT.md) added 0.635% in measured GPU blocks. [Packed trials](SCALE-RESULT.md) lacked a required quiet control. [Reploid](CONTEXT.md) serves one active adapter on this path. No merger. |
 | 5 · M9 | Do opposite signs cancel after feedback? | [Both schedules](PULSE-RESULT.md) amplified factual drift. Stop before fitting. |
-| 6 · M6 | Can another program safely inherit existing state? | [Exact admission](PREFIX.md) requires agreement on every relevant history byte. Compare with direct score replay and with ordinary activation at the boundary when allowed. |
+| 6 · M6 | Can another program safely inherit existing state? | [Exact admission](PREFIX.md) requires agreement on every relevant history byte. The [late specialist](ONSET-RESULT.md) preserved earlier history but solved 3/16. A supplied declaration got 14/16. [Test the combination](REPLY.md) without reprocessing the prompt. |
 | 7 · M4 | Can the current checkpoint supply the missing directions? | [Alternate anchors](RANK-RESULT.md) captured 0.011874% of the edit and 0.039714% of the training gradient. Retire these anchors. |
 | 8 · M7 | Can a forward pass compile examples? | [Per-family oracle](SIGNALS-RESULT.md) captured 8.25% of the pairing signal. Spreading signs won only 1.35 points. Stop direct reconstruction in these spaces. |
 | 9 · M10 | Can we write a durable predicate? | [119 of 256](SIGNALS-RESULT.md) intended signs survived to the final reader. No graft. |
 | 10 · M8 | Can an intervention transfer to other locations or models? | No qualifying pair of useful composable programs. Hold the cross-model trial. |
+
+## Which part of a request can change?
+
+In the [CPU trial](RESIDENT-RESULT.md), the same 64 experts per layer that solved all sixteen functions during generation cost two protected answers when used during the prompt as well. In the [activation trial](ONSET-RESULT.md), delaying the attention specialist until the reply marker cost thirteen functions. Prompt processing can require a broader choice of experts **and** the specialist. Switching only after the prompt has different consequences for these two changes. The short factual questions end before the change of experts. Measure [multi-token retention](TRIPLES.md) before recommending the restriction.
 
 ## Before an autonomous editor
 

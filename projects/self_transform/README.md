@@ -61,7 +61,10 @@ by choosing among these programs on each request. The five percent
 serving target remains unmet. [Using six outer experts during decoding](inkling_warp_v15/NARROW-RESULT.md)
 reduced physical uploads by 20.49–20.91% with all 16 functions correct
 for both attention programs **and** cached examples. This changes model
-computation. The rank-one correction added 0.635% to
+computation. On CPU, [limiting the available experts](inkling_warp_v15/RESIDENT-RESULT.md)
+to half per layer after full prompt processing also kept all 16. Starting
+the [specialist at the reply marker](inkling_warp_v15/ONSET-RESULT.md)
+solved just three. The rank-one correction added 0.635% to
 paired WebGPU block time on a fixed trace. A separate
 [3,160-byte expert program](inkling_warp_v15/ORDERS-RESULT.md)
 lost one fact in one of three fits, despite bit-exact recovery. The
