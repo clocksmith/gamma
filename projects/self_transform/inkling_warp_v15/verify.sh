@@ -92,4 +92,5 @@ python3 -B lex_report.py lex01 | cmp - LEX-TABLE.md
 python3 -B assistant_controls.py | cmp - CONTROLS-TABLE.md
 python3 -B tape_report.py tape02 | cmp - TAPE-TABLE.md
 python3 -B scope_report.py | cmp - SCOPE-TRANSFER-TABLE.md
+python3 -B failures_report.py | cmp - FAILURES-TABLE.md
 printf '%s\n' 'ST15 receipt tables match.'
