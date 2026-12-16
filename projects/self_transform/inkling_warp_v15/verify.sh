@@ -27,4 +27,5 @@ python3 -B pulse_residual.py | cmp - RESPONSE-TABLE.md
 python3 -B gpu/scale_check.py receipts/scalecheck2 | cmp - SCALE-CHECK.txt
 python3 -B gpu/scale_report.py receipts/scale01 | cmp - SCALE-TABLE.md
 python3 -B gpu/ceiling.py receipts/scale01 | cmp - CEILING-TABLE.md
+python3 -B breadth_report.py --score | cmp - BREADTH-A-TABLE.md
 printf '%s\n' 'ST15 receipt tables match.'
