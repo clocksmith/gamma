@@ -1,0 +1,236 @@
+  const {pack,execute}=await engine(folder);
+  const gen=pipe.generator, state=gen._state;
+  const opts=resolvePrefillOptions(state,{useChatTemplate:false,temperature:0,seed:0,profile:false});
+  const sample=folder.endsWith('check');
+  const history=new Map();
+  const base=[...pack.roles[0],...pack.history];
+  assert.equal(base.length,3147);
+  const version=arm=>Number(arm!=='before'&&arm!=='after');
+  const edits=arm=>arm==='hot'||arm==='full'||arm==='activate';
+  const prefix=arm=>[...pack.roles[version(arm)],
+    ...((arm==='four'?pack.examples:arm==='eighteen'?pack.all_examples:null)?.[1]??[])];
+  const tag=(arm,ids)=>json([sha(raw),config.digest,arm,source,json(ids),edits(arm)?sha(fresh):null]);
+  const strong=(logits)=>{
+    assert(logits.length>stop);
+    for(let i=0;i<logits.length;i++)assert(Number.isFinite(logits[i]));
+    return sha(Buffer.from(logits.buffer,logits.byteOffset,logits.byteLength));
+  };
+  const argmax=(row,indices)=>indices.reduce((x,y)=>row[pack.letters[y]]>row[pack.letters[x]]?y:x);
+  const answer=row=>argmax(row,[0,1,2,3,4,5]);
+  const stats=(total,n,edit)=>{
+    const page=pages.stats();
+    assert.equal(position,total);
+    assert.equal(calls,24*marks);
+    assert.equal(page.prompt,calls);
+    assert.equal(page.tail,0);
+    assert.equal(hits,edit?calls:0);
+    assert.equal(page.inputs,48*n);
+    return {page,calls,hits};
+  };
+  async function reset(){
+    pipe.reset();pages.reset();guard();
+    calls=hits=marks=position=width=0;trail=null;
+    tokens=[];hashes=[];first=undefined;
+    await ready();
+  }
+  async function change(use){
+    if(use&&!op)op=await attach('fresh');
+    else if(!use&&op){await op.detach();op=null;}
+  }
+  async function release(){
+    await change(false);await reset();
+  }
+  async function push(ids){
+    assert(ids.length>0);
+    const hidden=await gen._prefillInputIdsToHidden(ids,{...opts});
+    await gen._commitPrefillHiddenChunk(hidden);
+    await ready();
+  }
+  async function choose(ids){
+    assert(ids.length>0);
+    const row=await gen._prefillInputIdsToLogits(ids,{...opts});
+    await ready();
+    return {row,logits:strong(row)};
+  }
+  async function make(name,ids){
+    const key=tag(name,ids);
+    const snap=await archive(device,state,ids,key);
+    assert.throws(()=>snap.check(ids,'0'.repeat(64)));
+    const other=ids.slice();other[other.length-1]++;
+    assert.throws(()=>snap.check(other,key));
+    assert(!history.has(name));
+    const item={name,snap,ids,key};
+    history.set(name,snap);
+    return item;
+  }
+  async function restore(item,verify=false){
+    const {snap,ids,key}=item;
+    await reset();
+    assert.equal(key,tag(item.name,ids));
+    await snap.restore(ids,key);position=snap.n;
+    if(verify)assert.equal(await historyDigest(device,state,snap.n),snap.signature);
+  }
+  async function remember(arm,item){
+    const output=[];
+    for(const ids of pack.recall){
+      await restore(item);
+      const {row,logits}=await choose(ids);
+      const choice=answer(row);
+      let greedy=0;
+      for(let i=1;i<row.length;i++)if(row[i]>row[greedy])greedy=i;
+      output.push({choice,greedy,logits});
+    }
+    log('recall',{arm,output});
+    return output;
+  }
+  async function prepare(arm,root){
+    assert(!op);
+    await serviceWindow();
+    const floor=clocks(),start=now();
+    const replay=arm==='full'||arm==='chat';
+    if(replay)await reset();
+    else await restore(root);
+    const loaded=now();
+    await change(edits(arm));
+    const attached=now(),tail=arm==='chat'?[]:prefix(arm);
+    // Keep chat and instruction chunk boundaries identical for hot and full.
+    if(replay)await push(base);
+    const shared=now();
+    if(tail.length)await push(tail);
+    const readyAt=now(),ids=[...base,...tail];
+    const work=stats(ids.length,(replay?base.length:0)+tail.length,edits(arm));
+    const item=await make(arm,ids);
+    const saved=now();
+    const first=pack.questions[0].ids;
+    const direct=await choose(first);
+    await restore(item,true);
+    const second=await choose(first);
+    assert.equal(direct.logits,second.logits);
+    const before=now();
+    await release();
+    const end=now();
+    const other=clocks().map((v,i)=>Number(v-floor[i]));
+    const {snap}=item;
+    log('plan',{arm,key:item.key,prompt:json(ids),stage:tail.length,replay:replay?base.length:0,
+      n:snap.n,size:snap.size,kv:snap.history,meta:snap.meta,signature:snap.signature,repeat:second.logits,
+      load:loaded-start,attach:attached-loaded,shared:shared-attached,adapt:readyAt-shared,
+      save:saved-readyAt,verify:before-saved,release:end-before,wall:end-start,other,...work,...memory()});
+    return item;
+  }
+  async function request(item,arm,index,order){
+    await serviceWindow();
+    const floor=clocks(),start=now();
+    await change(edits(arm));
+    const attached=now();
+    await restore(item);
+    const loaded=now(),v=version(arm);
+    const input=pack.questions[index].ids;
+    const {row,logits}=await choose(input);
+    const choice=argmax(row,v?pack.new:pack.old);
+    const decided=now();
+    const record=await execute(v,index,choice);
+    const checked=now();
+    const work=stats(item.snap.n+input.length,input.length,edits(arm));
+    await release();
+    const done=now(),other=clocks().map((v,i)=>Number(v-floor[i]));
+    log('decision',{arm,version:v,index,order,logits,n:input.length,item:item.key,other,...record,
+      attach:attached-start,load:loaded-attached,predict:decided-loaded,check:checked-decided,
+      release:done-checked,wall:done-start,...work,...memory()});
+    return [choice,record.digest,logits];
+  }
+  async function continuation(root){
+    // One real transcript, both activation and cancellation. Keep all actual emitted tokens.
+    const turn=pack.questions[0].ids;
+    const utter=async(v)=>{
+      await push(pack.roles[v]);
+      const {row,logits}=await choose(turn);
+      const choice=argmax(row,v?pack.new:pack.old);
+      const record=await execute(v,0,choice);
+      const end=[pack.letters[choice],...pack.stop];
+      await push(end);
+      return {end,out:{...record,logits}};
+    };
+    await serviceWindow();
+    await restore(root,true);
+    const head=await utter(0);
+    const prefixIds=[...base,...pack.roles[0],...turn,...head.end];
+    const prev=await make('previous',prefixIds);
+    const cancel=now();
+    await change(true);await push(pack.roles[1]);
+    await change(false);
+    const before=now();await restore(prev,true);
+    const reverted=now();
+    log('cancelled',{spent:before-cancel,recover:reverted-before,signature:prev.snap.signature,
+       size:prev.snap.size,tokens:prefixIds.length,...memory()});
+    const start=now();
+    await change(true);
+    const update=await utter(1);
+    await change(false);
+    const applied=now();
+    const total=prefixIds.length+pack.roles[1].length+turn.length+update.end.length;
+    const altered=await historyDigest(device,state,total);
+    const restoreAt=now();
+    const resume=async()=>{
+      await restore(prev);
+      await push(pack.roles[1]);
+      await choose(turn);
+      await push(update.end);
+      return historyDigest(device,state,total);
+    };
+    const digest=await resume();
+    const repaired=now();
+    const last=await utter(0);
+    const final=await historyDigest(device,state,position);
+    assert.equal(await resume(),digest);
+    const again=await utter(0);
+    assert.equal(await historyDigest(device,state,position),final);
+    assert.equal(last.out.logits,again.out.logits);
+    assert.equal(last.out.digest,again.out.digest);
+    const fullIds=[...prefixIds,...pack.roles[1],...turn,...update.end,...pack.roles[0],...turn,...last.end];
+    const thread=await make('thread',fullIds);
+    assert.equal(thread.snap.signature,final);
+    log('conversation',{v1:head.out,v2:update.out,back:last.out,altered,digest,final,total,n:position,
+      suffix:total-prefixIds.length,apply:applied-start,audit:restoreAt-applied,repair:repaired-restoreAt,
+      thread:thread.snap.size,peakImages:prev.snap.size+root.snap.size+thread.snap.size,...memory()});
+    await remember('thread',thread);
+    await release();
+    for(const item of [prev,thread]){item.snap.destroy();history.delete(item.name);}
+  }
+  try {
+    await reset();
+    const ref=[];
+    const panel=sample?facts.slice(0,1):facts;
+    for(const f of panel)ref.push(await query('base','fact',f));
+    await change(true);
+    for(const f of panel)await query('fresh','fact',f);
+    await release();
+    const order=(sample?[0,13,26]:pack.questions.map((_,i)=>i))
+      .sort((a,b)=>json([151960,a]).localeCompare(json([151960,b])));
+    for(const index of order){
+      for(const v of [0,1,0])log('parser',{index,v,...await execute(v,index,null)});
+    }
+    const root=await prepare('chat',null);
+    const memoryProbes=await remember('chat',root);
+    await release();
+    const before=new Map();
+    const series=sample?['before','activate','hot','after']:['before','brief','full','bare','four','hot','eighteen','activate','after'];
+    for(const [j,arm] of series.entries()){
+      const item=(arm==='bare'||arm==='activate')?root:await prepare(arm,root);
+      await change(edits(arm));await remember(arm,item);await release();
+      const run=j%2?[...order].reverse():order;
+      for(const [o,index] of run.entries()){
+        const step=await request(item,arm,index,o);
+        if(arm==='before')before.set(index,step);
+        if(arm==='after')assert.deepEqual(before.get(index),step);
+      }
+      if(item!==root){item.snap.destroy();history.delete(arm);}
+      log('closed',{arm,key:item.key,count:run.length,...memory()});
+    }
+    await continuation(root);
+    await restore(root,true);
+    assert.deepEqual(await remember('returned',root),memoryProbes);
+    await release();
+    root.snap.destroy();history.delete('chat');
+    for(const [i,q] of panel.entries())assert.deepEqual(await query('reset','fact',q),ref[i]);
+    await inspect('end');
+    log('immutable',{host:host.original,profile:sha(bankFile),packet:sha(packet),fresh:sha(fresh)});
