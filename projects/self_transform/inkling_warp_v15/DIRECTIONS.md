@@ -1,0 +1,24 @@
+# Does a separate one-bit direction at each site carry the effect of correct examples?
+
+**On the partial run, a shared direction per family could capture at most 7.96% of the last-position response to four examples. Allowing 72 directions raised that ceiling to 71.36%.** Both bounds gave the oracle every amplitude. They used the same eight prompts for construction and scoring. This observation motivated a separate no-training test with constant amplitudes and transfer to eight different prompts.
+
+## Failed attempt and exact replay
+
+[The first log](receipts/cue01.jsonl) includes all four traces, including an identical repeat. It ends after three results. At cue.py line 121 the loop attempted a fourth read for the router, which is present in the stored packet and absent from the three captured projections. The process exited 1 with `IndexError: list index out of range` and never reached the original final integrity check. The last observed CPU process time on the wall was over 390 seconds. Do not include it in the successful run or assume restoration.
+
+Run cue_repeat.py in a new process. Retain the [frozen original screen](SIGNALS.md) and its decision. Assert exactly three output sizes plus the router, zip only Q/K/V and require exact reproduction of every trace digest. Recompute the three partial results within relative or absolute 1e-9. Verify the full model and factual logits. The additional calculations below take place **after** this verification and can never overturn the original screen.
+
+## A different allocation of the same space
+
+Use the original order by ID. With the first eight inputs only, calculate the mean change in the final prompt token's raw projection at each of 48 calls, for each family. For each of 24 physical layers, there are one or three such means. Estimate the dominant output direction via the Gram matrix of these means. Orient its largest absolute element positive. Use one bit per coordinate per layer and family, plus a separate constant FP32 multiplier per call and family, by projection of that mean. This costs 15,360 + 576 + 40 = 15,976 bytes. No amplitude comes from the evaluation half. Zero calibration labels.
+
+* Candidate **spread**. Mix the output coordinates using a fixed diagonal of seeded signs followed by a normalized Walsh transform in blocks of 1,024. Encode just the signs of the resulting entries. Apply the inverse transform in the decoder. This trades dependence on individual magnitudes for distributed signs. The vector acts on whatever coordinates the model actually uses. We make no assumption of spatial smoothness.
+* **sign** takes the signs directly. **random** uses fixed signs with the same scale estimation. **walsh** uses the truncated Walsh direction maximizing total squared projection of the first-half means for that site, with one multiplier per call. The latter two can use smaller representations.
+* **entries** and **hadamard** each keep the 3,187 largest absolute coefficients across all 245,760 entries of the mean, in original coordinates or the same orthogonal blocks without sign changes. Each coefficient has a 24-bit address and a binary16 value. Charge 15,975 bytes with header and checksum. Also show the full mean (983,040 B of FP32 payload alone).
+* Every compact recipe here expands to 983,040 B for a naive, full FP32 table of offsets by call. Stored coefficients, brief FP64 intermediates, full floating-point calibration responses and model histories are separate. No model forward uses these offsets in this diagnostic.
+
+## Decision
+
+For each contrast report 100 × (1 − squared prediction error / original squared change). Pool all three projection families. The main measure is the second-half intact versus reassigned response. A real advantage requires at least 25% reduction and five points over **every** other compact recipe on that measure. Further require at least five points on intact versus bare from using the correct instead of the reassigned examples to estimate the intervention. Otherwise close this candidate. That last control can identify a generic change in context that happens whether or not each example has the correct answer. Passing would warrant a causal test on separate development inputs. Even perfect reconstruction here does not imply a changed answer in free generation.
+
+Check DIRECTIONS.sha256 and dependencies. Use the six-thread setup of SIGNALS.md. On Jupiter run `python3 -Bu cue_repeat.py NEW_DIR` (20 minutes, 52 GiB peak process RSS, 1 MiB output). On Mars recount via `python3 -B signals_report.py cue cue02` and `python3 -B directions_report.py cue02`. Before launch check full and rank-one spectra, direct Walsh products, decoded sparse addresses against top magnitudes, orthogonality after projection, deterministic encoding and damaged-byte rejection. Only open development prefixes and the original training demonstrations are used.
