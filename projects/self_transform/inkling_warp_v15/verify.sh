@@ -46,4 +46,5 @@ python3 -B gpu/cut_replay.py splice01 | cmp - CUT-TABLE.md
 python3 -B gpu/draft_report.py device01 | cmp - DRAFT-TABLE.md
 python3 -B gpu/profile_report.py device01 | cmp - PROFILE-TABLE.md
 python3 -B desk_index.py | cmp - DESKS-TABLE.md
+python3 -B blend_report.py blend01 | cmp - BLEND-TABLE.md
 printf '%s\n' 'ST15 receipt tables match.'
