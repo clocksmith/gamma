@@ -1,0 +1,9 @@
+# Does the simplest output correction survive regrouping?
+
+The original [terminal comparison](TAPE.md) favors the smallest eligible program, which uses only the current hidden vector. Two different orders are required before treating it as a second reliable intervention alongside [attention](BREADTH-RESULT.md). This is a reproducibility check on the same development task. No scoring of this task can confer a rung.
+
+Use the exact same seeded 13,876-byte, three-component output program and optimizer. Replace the original hash order 0 in target_loss.order with orders 1 and 2 respectively. This changes the groups of four training requests and their order. Do not change the initialization or the sequence of batch indices within epochs. Record both new training capture summaries and order hashes. Require byte-identical validation features and targets across all three. Use the original validation minimum and the original sixteen open prompts and factual controls. No second method is eligible under this check.
+
+Require at least 12/16 native functions and all 15 original factual successes in each of the three runs, with a difference of at most two between best and worst, per the [earlier stability standard](CIRCUITS.md). Count the intersection and union and show changes against the same full ST14 reference. A pass admits the *placement* to a comparison across other contracts. A failure ends this recipe for program selection. This is an external correction with no advantage of physical weight mutation.
+
+Verify REPEAT.sha256 and TAPE.sha256. Run python3 -Bu repeat_terminal.py NEW_FOLDER in the same pinned six-thread CPU environment. Cap 35 minutes, peak 52 GiB and four MiB of new disk. Grade privately on Mars and recount with python3 -B repeat_report.py tape02 repeat01. Use only the original open work. No reserve access.
