@@ -46,6 +46,7 @@
 | Did the 3,160 B recipe replicate? | It scored 15, 15 and 14 functions. The second order lost one fact while active, failing the robustness requirement. | [Order dependence](ORDERS-RESULT.md) |
 | Does the most stable part of the expert program suffice? | Both visits together solved 15. Either alone solved zero even at matched strength. This tests two parts trained together. | [Timing and order](HALF-RESULT.md) |
 | Do the examples themselves need more than 512 bytes? | The four examples fit in 495 B with a checksum. They still add 430 tokens per request. Every GPU input digest matched. | [Ordinary compression](DEMO-RESULT.md) |
+| Can both interventions fit under 512 bytes? | A 496 B specialist kept 15 facts in every run but scored 12, 14 and 15. The spread exceeded the limit by one. | [Sparse encodings](BITS-RESULT.md) |
 
 The [mechanism note](GEOMETRY.md) explains the original hypotheses and how to falsify them. The tables above record the subsequent evidence. No reserve contributed to any result.
 
