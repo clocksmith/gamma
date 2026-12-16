@@ -15,4 +15,5 @@ python3 -B payback.py | cmp - PAYBACK-TABLE.md
 python3 -B span_report.py | cmp - SPAN-TABLE.md
 python3 -B cells_report.py | cmp - CELLS-TABLE.md
 python3 -B breadth_report.py | cmp - RANK-TABLE.md
+python3 -B arm_report.py | cmp - VISITS-TABLE.md
 printf '%s\n' 'ST15 receipt tables match.'

@@ -1,6 +1,6 @@
 # ST15 | What actually changes when Inkling specializes?
 
-**One compact program solved 15 of 16 Hemlock functions with only its attention corrections active.** The same program restricted to its router changes solved none. Four demonstrations already solve all 16. This is a study of how the behavior is implemented and what it costs. Self-Transform remains at **Rung 2**.
+**One compact program reached 16/16 on Hemlock development with 15/15 facts by changing when and how strongly its attention corrections apply.** Its original schedule solved 15 functions. The same program restricted to its router changes solved none. Four demonstrations already solve all 16. This is a study of how the behavior is implemented and what it costs. Self-Transform remains at **Rung 2**.
 
 ## Results from one resident checkpoint
 
@@ -14,6 +14,7 @@
 | Can a different order of reading improve sentence tagging? | Reversing the middle pass solved five of 80 complete sentences. Shuffling solved six. | [Reading experiment](WORD-RESULT.md) |
 | Can the earlier two states replace the third word state? | Even choosing mixtures with knowledge of the answer, the frozen head can score at most 644/959 within its norm bound or 722 at any magnitude. The third pass scored 748. | [Exclusions](SPAN-RESULT.md) · [Exact ceilings](CELLS-RESULT.md) |
 | Do alternating anchors explain the edit or its training gradient? | They capture 0.011874% and 0.039714% of squared energy respectively. Retire this basis. | [Pre-grade ranking and evidence](RANK-RESULT.md) |
+| When should the shared correction act? | First and third visits at √(3/2) strength gave 16/16 with all 15 facts. The graph still ran all 48 blocks. | [Arm V](VISITS-RESULT.md) |
 
 The [mechanism note](GEOMETRY.md) explains the original hypotheses and how to falsify them. The tables above record the subsequent evidence. No reserve contributed to any result.
 
