@@ -1,6 +1,6 @@
 # ST15 | What actually changes when Inkling specializes?
 
-**On one physical Doppler GPU, the scheduled specialist and four cached examples each solved 16/16 Hemlock functions in about 186 seconds.** Both kept all 15 previously correct facts. The apparent lead on [cold requests](DEVICE-RESULT.md) shrank to [0.036% with warm histories](WARM-RESULT.md). Even perfect timing information would save only [1.374% by choosing among these programs](CHOICE-TABLE.md). Self-Transform remains at **Rung 2**.
+**On a physical Doppler GPU, Inkling generated 96 replies without fetching another expert after the first answer token.** [Half the experts per layer](PARTITION-RESULT.md) stayed on the device. Both compact edits and cached examples got 16/16. The scheduled edit saved [1.50% over examples](PARTITION-PAIRS.md), below the five percent goal. Even perfect per-request choices could save only [1.42%](HORIZON-TABLE.md) over the fastest fixed method. Self-Transform remains at **Rung 2**.
 
 [Ten research decisions and the promotion criteria](ROADMAP.md) · [Recount the evidence](#recount-without-a-device)
 
@@ -66,6 +66,7 @@
 | Does sharing GPU space across all layers preserve answers? | All four half-size sets solved 16/16 after full prompt processing on CPU. None qualified from the start. | [When to restrict](RESIDENT-RESULT.md) |
 | Can the same edit first turn on at reply time? | 3/16 from the final marker onward. Supplying a declaration to the ordinary model gave 14/16, then 15/16 with post hoc formatting. | [When to activate](ONSET-RESULT.md) |
 | Does one expert set transfer? | Both 64-per-layer sets worked for both edits and four examples. Ordinary calibration preserved the full four-example prediction file. | [CPU transfer](TRANSFER-RESULT.md) |
+| Can the GPU stop fetching experts after reading the prompt? | Yes on 96 requests. Uploads fell 61–70% compared with six outer experts. All 3 programs got 16/16. The scheduled edit saved only 1.50% over cached examples. | [Physical placement](PARTITION-RESULT.md) |
 
 The [mechanism note](GEOMETRY.md) explains the original hypotheses and how to falsify them. The tables above record the subsequent evidence. No reserve contributed to any result.
 

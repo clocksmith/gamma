@@ -62,7 +62,12 @@ serving target remains unmet. [Using six outer experts during decoding](inkling_
 reduced physical uploads by 20.49–20.91% with all 16 functions correct
 for both attention programs **and** cached examples. This changes model
 computation. On CPU, [limiting the available experts](inkling_warp_v15/RESIDENT-RESULT.md)
-to half per layer after full prompt processing also kept all 16. Starting
+to half per layer after full prompt processing also kept all 16.
+The [physical implementation](inkling_warp_v15/PARTITION-RESULT.md)
+fetched no experts after the first answer token in 96 requests. Both
+edits and cached examples kept 16/16. The scheduled edit took
+127.82 s per panel against 129.77 s for examples, a 1.50% difference.
+Starting
 the [specialist at the reply marker](inkling_warp_v15/ONSET-RESULT.md)
 solved just three. The rank-one correction added 0.635% to
 paired WebGPU block time on a fixed trace. A separate

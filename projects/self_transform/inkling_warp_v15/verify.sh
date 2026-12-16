@@ -76,4 +76,8 @@ python3 -B resident_report.py resident01 | cmp - RESIDENT-TABLE.md
 python3 -B onset_report.py onset01 | cmp - ONSET-TABLE.md
 python3 -B onset_braces.py | cmp - BRACES-TABLE.md
 python3 -B transfer_report.py transfer01 | cmp - TRANSFER-TABLE.md
+python3 -B gpu/partition_report.py partcheck | cmp - PARTITION-CHECK.md
+python3 -B gpu/partition_report.py part01 | cmp - PARTITION-TABLE.md
+python3 -B gpu/envelope.py part01 | cmp - HORIZON-TABLE.md
+python3 -B gpu/paired_partition.py part01 | cmp - PARTITION-PAIRS.md
 printf '%s\n' 'ST15 receipt tables match.'
