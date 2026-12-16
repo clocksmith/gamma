@@ -62,4 +62,8 @@ python3 -B desk_report.py desk01 | cmp - CATALOG-TABLE.md
 python3 -B desk_pairs.py desk01 | cmp - PAIRS-TABLE.md
 python3 -B desk_full.py desk01 | cmp - CATALOG-EXTENDED-TABLE.md
 python3 -B desk_parts_report.py desk01 | cmp - ARGUMENTS-TABLE.md
+python3 -B gpu/warm_report.py warm3check | cmp - WARM-CHECK.md
+python3 -B gpu/warm_report.py warm01 | cmp - WARM-TABLE.md
+python3 -B gpu/choice.py warm01 | cmp - CHOICE-TABLE.md
+python3 -B gpu/session_cost.py warm01 | cmp - SESSION-COST-TABLE.md
 printf '%s\n' 'ST15 receipt tables match.'
