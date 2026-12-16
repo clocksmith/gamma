@@ -1,0 +1,67 @@
+  const counts=[2,4,8,16];
+  const kinds=counts.flatMap(n=>['serial'+n,'packed'+n]);
+  const coeff=Float32Array.from(new Int8Array(packet.buffer,packet.byteOffset+8,12032));
+  const gain=Float32Array.from([0,1,2,3],f=>Number(packet.readBigInt64LE(8+14464+15*(44+f)))/2**38);
+  const rankOne=readFileSync('rank1.wgsl','utf8');
+  const packed=readFileSync('packed.wgsl','utf8');
+  // Preserve the number and shape of the bytes each dot actually reads.
+  // Rotated copies stand for concurrent inputs in this cost screen only.
+  const rows=Array.from({length:16},(_,r)=>Float32Array.from(coeff,(_,j)=>coeff[(j+733*r)%coeff.length]));
+  const values=rows.map((_,r)=>Float32Array.from(gain,a=>a*(r%2?-1:1)*(1-r/32)/16));
+  const pack=xs=>Float32Array.from(xs.flatMap(x=>[...x]));
+  const factor=rows.map(x=>upload(x)),gains=values.map(x=>upload(x,true));
+  const factors=upload(pack(rows)),bb=upload(pack(values),true);
+  const zero=upload(new Float32Array(4),true),allZero=upload(new Float32Array(64),true);
+  const pipelines=new Map();
+  for(const r of [1,...counts]){
+    const code=r===1?rankOne:packed.replace('RANKu',r+'u');
+    const module=device.createShaderModule({code});
+    const pipe=await device.createComputePipelineAsync({layout:'auto',compute:{module,entryPoint:'main'}});
+    pipelines.set(r,{pipe,layout:pipe.getBindGroupLayout(0)});
+    log('kernel',{rank:r,digest:sha(code),factorBytes:r*12032*4});
+  }
+  function dispatch(rec,layer,m,list,kind,test=false){
+    const group=kind.startsWith('packed');
+    const n=Number(kind.slice(6));
+    const {pipe,layout}=pipelines.get(group?n:1);
+    const count=group?1:n;
+    for(let r=0;r<count;r++){
+      const args=group?[factors,test?bb:allZero]:[factor[r],test?gains[r]:zero];
+      const bind=device.createBindGroup({layout,entries:[...list,...args]
+        .map((buffer,binding)=>({binding,resource:{buffer}}))});
+      if(rec){
+        rec.recordDispatch(pipe,bind,[m,3,1],'st15_qkv_'+kind);
+      }else{
+        const e=device.createCommandEncoder(),p=e.beginComputePass();
+        p.setPipeline(pipe);p.setBindGroup(0,bind);p.dispatchWorkgroups(m,3,1);p.end();
+        queue.submit([e.finish()]);
+      }
+    }
+    return count;
+  }
+  for(const kind of kinds)for(const test of [true,false]){
+    const xs=[0,1,2].map(k=>Float32Array.from({length:4608},(_,i)=>((i*17+k*13)%53)-26));
+    const list=[...xs.map(x=>upload(x)),...[3072,1024,1024].map(n=>upload(new Float32Array(2*n).fill(.125)))];
+    dispatch(null,11,2,list,kind,test);
+    const data=await readback(list.slice(3));
+    let start=0,at=0,err=0,peak=0;
+    for(let f=0;f<3;f++){
+      const width=f===0?3072:1024;
+      for(let b=0;b<2;b++){
+        const ref=new Float64Array(width).fill(.125);
+        for(let r=0;r<Number(kind.slice(6));r++){
+          let dot=0;
+          for(let i=0;i<2304;i++)dot+=rows[r][start+width+i]*xs[f][2304*b+i];
+          if(test)for(let j=0;j<width;j++)ref[j]+=dot*values[r][f]*rows[r][start+j];
+        }
+        for(const x of ref){
+          peak=Math.max(peak,Math.abs(x-.125));
+          err=Math.max(err,Math.abs(x-data.readFloatLE(at)));at+=4;
+        }
+      }
+      start+=width+2304;
+    }
+    assert(at===data.length && (test?peak>0 && err<1e-4:err===0),'arithmetic '+err);
+    list.forEach(x=>x.destroy());
+    log('math',{kind,test,peak,err});
+  }
