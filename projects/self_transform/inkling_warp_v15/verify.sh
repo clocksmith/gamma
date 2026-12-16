@@ -115,4 +115,5 @@ python3 -B trials_report.py terminal01 | cmp - TERMINAL-TABLE.md
 python3 -B earliest_table.py both.first.json | cmp - TERMINAL-FIRST.md
 python3 -B levels.py | cmp - RUNG.md
 python3 -B repair_replay.py | cmp - BOOK-RESULT.md
+python3 -B group_report.py group01 | cmp - GROUP-TABLE.md
 printf '%s\n' 'ST15 receipt tables match.'
