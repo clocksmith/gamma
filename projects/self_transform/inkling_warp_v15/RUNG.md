@@ -1,10 +1,12 @@
 # What would move Self-Transform past Rung 2?
 
-**Rung 2.** On 128 open requests, choosing examples or an edit by domain got **76** on replay. The best fixed prompt policy, retrieval with phrase check, got **74**. The best edit before application checks got **63** with all 15 original facts preserved. The 90% target requires **116**.
+**Rung 2.** On 128 open requests, choosing examples or an edit by domain got **76** on replay. The best fixed prompt policy, retrieval with phrase check, got **74**. The best edit before application checks got **65** with all 15 original facts preserved. The 90% target requires **116**.
 
 Against the fixed ordinary controls, a ten-point lead needs **87** at matched cost. An ordinary external adapter can run the same domain rule. Against that expanded set of controls the comparison needs at least **89**. These counts do not replace the [original screens](ROADMAP.md).
 
 The [domain rule](BY-DOMAIN-RESULT.md) used the edit only for inbox and travel. An unedited combination chosen with the answers visible also got 76. Estimated CPU time at that score fell 4.23%, short of 5% even before charging for setup and switching. The comparison with the cheapest way of getting 74 was 20.67% slower. Neither estimate is a live timing result.
+
+Even a chooser given the answers in advance could get only **87/128** by selecting one intact response from the [query and output edit](STAGES-DELTA.md) or the domain policy for each request. This does not limit corrections within a call.
 
 ## Identical requests and exact calls
 
@@ -16,6 +18,7 @@ Each call needs the operation, every field name and its exact value in order. Th
 | [Retrieval with phrase check](LOOKUP-RESULT.md) | 74 | 0 | 0 | 15 |
 | [Edit with phrase check](LOOKUP-RESULT.md) | 70 | 11 | 15 | 15 |
 | [Four retrieved examples](USUAL-RESULT.md) | 68 | 0 | 6 | 15 |
+| [At invocation, stages](STAGES-RESULT.md) | 65 | 10 | 19 | 15 |
 | [Edit with grammar](USUAL-RESULT.md) | 63 | 10 | 21 | 15 |
 | [Original edit](CALLS-RESULT.md) | 61 | 10 | 23 | 15 |
 | [One example per action](USUAL-RESULT.md) | 60 | 6 | 20 | 15 |
@@ -25,7 +28,7 @@ Each call needs the operation, every field name and its exact value in order. Th
 | [Stage-specific output edit](TERMINAL-RESULT.md) | 33 | 4 | 45 | 15 |
 | [Stage-specific, extra copy weight](TERMINAL-RESULT.md) | 33 | 5 | 46 | 14 |
 
-The strongest fixed combination of an action source and a field source among 84 separate predictors got 68. It uses near for the operation and grammar-near for the fields. This search includes programs with edits and uses known outcomes. Counts in this recombination exclude the separate checks applied after generation. The phrase checks and domain choices are application rules. Their fact counts come from the underlying generation. [One 15,967-byte file](BOOK-RESULT.md) reconstructs the attention edit and its phrase checks. No edit here gets credit for physical weight mutation.
+The strongest fixed combination of an action source and a field source among 85 separate predictors got 68. It uses near for the operation and grammar-near for the fields. This search includes programs with edits and uses known outcomes. Counts in this recombination exclude the separate checks applied after generation. The phrase checks and domain choices are application rules. Their fact counts come from the underlying generation. [One 15,967-byte file](BOOK-RESULT.md) reconstructs the attention edit and its phrase checks. No edit here gets credit for physical weight mutation.
 
 ## Is there a choice for a compiler to learn?
 
@@ -33,14 +36,14 @@ This [eligibility check](ELIGIBILITY.md) covers the completed programs shown her
 
 | Domain | Needed | Attention | Terminal | Best ordinary listed |
 |---|---:|---:|---:|---:|
-| agenda | 20/24 | 8 | 7 | 12 |
-| inbox | 16/20 | 10 | 9 | 14 |
+| agenda | 20/24 | 10 | 7 | 12 |
+| inbox | 16/20 | 12 | 9 | 14 |
 | media | 16/20 | 8 | 8 | 9 |
 | travel | 16/20 | 11 | 4 | 9 |
-| local | 16/20 | 9 | 4 | 13 |
-| general | 20/24 | 17 | 14 | 17 |
+| local | 16/20 | 10 | 4 | 13 |
+| general | 20/24 | 18 | 14 | 17 |
 
-Choosing the better program separately for each domain with all answers visible reaches 63/128. Ignoring factual losses would give 63. Permitting a different choice for every request gives 69. Neither is a runnable policy.
+Choosing the better program separately for each domain with all answers visible reaches 69/128. Ignoring factual losses would give 69. Permitting a different choice for every request gives 75. Neither is a runnable policy.
 
 The two families can reach 80% on 0 of six domains between them. Five are required. The success counts for the individual families are 0 and 0. A selector also needs different winners, a gain at matched cost and new tasks. No selector has qualified.
 

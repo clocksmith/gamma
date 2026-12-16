@@ -75,12 +75,16 @@ def assemble(extras):
     check = read(RAW / "potential01.domain.json")
     assert key(sorted(selected)) == check["exact"] and len(selected) == check["count"]
     add("by-domain", "Examples or edit by domain", selected, 15, "external", "BY-DOMAIN")
-    if "pointer" in extras:
-        from pointer_report import audit
+    from pointer_report import audit
 
-        for name in ("stages", "regular") + (("standard", "address") if "controls" in extras else ()):
-            k, v, _ = audit(name + "01")
-            trial("user-" + k, "At invocation, " + k, v, "attention", k.upper())
+    invoked = ["stages"]
+    if "pointer" in extras:
+        invoked.append("regular")
+    if "controls" in extras:
+        invoked.extend(("standard", "address"))
+    for name in invoked:
+        k, v, _ = audit(name + "01")
+        trial("user-" + k, "At invocation, " + k, v, "attention", k.upper())
     if "bundle" in extras:
         from bound_report import analyze
 
@@ -144,6 +148,11 @@ def summary(extras):
     )
     print(
         "The [domain rule](BY-DOMAIN-RESULT.md) used the edit only for inbox and travel. An unedited combination chosen with the answers visible also got 76. Estimated CPU time at that score fell 4.23%, short of 5% even before charging for setup and switching. The comparison with the cheapest way of getting 74 was 20.67% slower. Neither estimate is a live timing result.\n"
+    )
+    joint = len(m['user-stages'][1] | m['by-domain'][1])
+    print(
+        f"Even a chooser given the answers in advance could get only **{joint}/128** by selecting one intact response from the [query and output edit](STAGES-DELTA.md) or the domain policy for each request. "
+        "This does not limit corrections within a call.\n"
     )
     print("## Identical requests and exact calls\n")
     print(
