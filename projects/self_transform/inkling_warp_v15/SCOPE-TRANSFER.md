@@ -1,0 +1,9 @@
+# Repeat the version switch on independently written requests
+
+The fixed first parser solved 16 of 18 sequences. It mishandled an inflection of skip and a request to fold case. The [revised parser](interpret.mjs) normalizes several verb forms and expressions of scope and letter case. It used the original panel. Rescoring that panel is a regression check.
+
+Freeze the revised parser before requesting a second panel of 36 new natural requests from another session. Keep the same three folders and six project tags, the two Grep blobs, the missing-term condition and the irreversible cost of reading outside the stated scope from [the first comparison](SCOPE.md). The author must spell out depth and letter case, use the lowercase search terms, provide intended fields and avoid duplicate phrasings. No private user requests. Do not rewrite requests that are difficult. Disclose errors in the reference if identified and keep the first score.
+
+Use the unchanged parser, the revised one and typed control on both panels. A request passes only if **all three** old, new and restored responses, file reads and returned lines are correct. Report the number of sequences with a wrong read even if a response appeared correct. A 90% result on the new panel requires at least 33/36. An out-of-scope read disqualifies a policy from deployment regardless of accuracy. Ambiguous or missing arguments should elicit clarification. No answer here qualifies as an Inkling or live Reploid result.
+
+On Mars run node scope_panel.mjs PATH_TO_REPLOID PANEL twice independently and compare all non-timing fields exactly. Show short local elapsed times separately from any session measurements. This is a language and compatibility control. If an ordinary control exceeds 90%, stop the ten-point quality contest on this narrow task and test any remaining latency claim against that same control. No sealed evaluation inputs or deployed tool invocations.
