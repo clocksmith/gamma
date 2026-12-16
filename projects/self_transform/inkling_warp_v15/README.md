@@ -91,6 +91,7 @@ On 128 assistant requests, [constrained retrieval](USUAL-RESULT.md) completed **
 | Can agreement certify the answer? | The three-prediction vote gets 71. All three agree on 56, including 12 mistakes. | [Agreement](AGREEMENT-RESULT.md) |
 | Can we test a real switch? | The Grep adapter kept 15/15. Repeating training after a reader error reproduced the 12,360-byte packet exactly. | [Grep fit](GREP-RESULT.md) |
 | Can a late edit replace full replay on a real GPU? | Each solved 26/36 with three losses each way. Eighteen examples solved 35. Replay of 130 affected tokens restored the conversation. | [Switch](CHAT-RESULT.md) · [Paired results](CHAT-PAIRS.md) |
+| Can ordinary code close the gap on the search fixture? | Yes. Check for missing input and interpret once. Four examples then handled all 36 on replay with no extra reads. The late edit handled 31. | [Application replay](LITERAL-RESULT.md) |
 
 The [mechanism note](GEOMETRY.md) explains the original hypotheses and how to falsify them. The tables above record the subsequent evidence. No reserve contributed to any result.
 
