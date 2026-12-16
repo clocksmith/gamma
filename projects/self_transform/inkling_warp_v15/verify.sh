@@ -56,4 +56,5 @@ python3 -B answer_bits_report.py | cmp - ANSWER-TABLE.md
 python3 -B signals_report.py cue cue02 | cmp - CUE-TABLE.md
 python3 -B signals_report.py register register01 | cmp - REGISTER-TABLE.md
 python3 -B directions_report.py cue02 | cmp - DIRECTIONS-TABLE.md
+python3 -B gpu/memo_report.py device01 | cmp - MEMO-TABLE.md
 printf '%s\n' 'ST15 receipt tables match.'
