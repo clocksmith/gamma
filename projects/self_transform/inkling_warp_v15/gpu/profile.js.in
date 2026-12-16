@@ -1,0 +1,65 @@
+
+layoutTest();
+const [dir]=process.argv.slice(2);
+const rows=readFileSync(resolve(dir,'events.jsonl'),'utf8').trim().split('\n').map(JSON.parse);
+assert.equal(rows.at(-1).event,'complete');
+const arms=['fresh','timed','shots'];
+const events=arms.map(a=>rows.filter(x=>x.kind==='code'&&x.arm===a));
+const calls=events.map(batch=>batch.map(x=>load(dir,x)));
+const labels=[
+  'local','decay','own','ownByte','other','prompt','joint','both','answer','prefill','program'
+];
+const shape=1536;
+function measure(training,part='all'){
+  const counts=new Uint32Array(shape);
+  let n=0;
+  for(const batch of training)for(const request of batch){
+    for(const [i,ids] of request.entries()){
+      if(part==='answers'&&ids.length!==8)continue;
+      if(part==='inputs'&&ids.length===8)continue;
+      if(i%12===0)n++;
+      for(const e of new Set(ids))counts[(i%12)*128+e]++;
+    }
+  }
+  assert(n>0&&Math.max(...counts)<=n);
+  return {n,counts};
+}
+function quantized(p){
+  // Each priority is its frequency per layer execution in the profiling sample.
+  return Uint8Array.from(p.counts,v=>Math.round(255*v/p.n));
+}
+function combine(p,q,ratio){
+  assert(ratio>=0&&ratio<=1);
+  return Uint8Array.from(p,(v,i)=>Math.round(ratio*v+(1-ratio)*q[i]));
+}
+const output=[];
+const start=calls.map(batch=>batch.slice(0,8));
+for(let i=0;i<arms.length;i++){
+  const mine=measure([start[i]]),other=measure([start[i===0?1:0]]);
+  const joint=measure(start);
+  const both=measure(start.slice(0,2));
+  const answer=quantized(measure([start[i]],'answers'));
+  const prefill=quantized(measure([start[i]],'inputs'));
+  // Three parts small-width read frequency and one part multi-position frequency.
+  const profiles={
+    own:mine.counts,ownByte:quantized(mine),other:quantized(other),prompt:quantized(measure([start[2]])),
+    joint:quantized(joint),both:quantized(both),answer,prefill,program:combine(answer,prefill,.75)
+  };
+  for(let j=8;j<16;j++){
+    const event=events[i][j];
+    const seq=calls[i][j];
+    const result={arm:arms[i],j,order:event.page.orders,source:events[i].slice(0,8).map(r=>r.page.orders),
+      profile:digest(profiles.program),n:mine.n,policies:{}};
+    assert.equal(profiles.program.byteLength,1536);
+    for(const k of labels){
+      const control={local:'freq',decay:'decay'}[k];
+      const v=trial(seq,'even',control??'prior',profiles[k]);
+      assert.equal(v.original,event.page.coldBytes);
+      assert.equal(v.extra,event.page.readback);
+      assert.equal(v.bytes,28160);
+      result.policies[k]=v.uploaded+v.extra;
+    }
+    output.push(result);
+  }
+}
+console.log(JSON.stringify(output,null,1));
