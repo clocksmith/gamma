@@ -100,6 +100,7 @@ On [36 Reploid search requests](CHAT-RESULT.md), four examples solved 33 under a
 | Do the edit and its phrase checks fit? | 15,967 bytes including the settings and integrity checks. Both original scores reproduced. | [Recovery](BOOK-RESULT.md) |
 | Does whole-call feedback help? | 24/64 with exact reward, 23 with partial credit, 27 continuing token training. Stop both. | [Reward](GROUP-RESULT.md) |
 | Does an edit help only while choosing a field? | 25/64 with stage switches. Even perfect token choices between the five outputs reach only 37. | [Choices](FORKS-RESULT.md) |
+| Can other vocabulary scores identify the fields? | 30/64 against 29 for a simple offset table. Neither reached 40. | [Vocabulary](SHEAR-RESULT.md) |
 
 The [mechanism note](GEOMETRY.md) explains the original hypotheses and how to falsify them. The tables above record the subsequent evidence. No reserve contributed to any result.
 
