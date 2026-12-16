@@ -1,6 +1,8 @@
 # Step 1 on two Doppler GPUs
 
-[Protocol](STEP1.md) and [frozen files](FREEZE.sha256) for the open Reploid CI desk comparison. No adapter, optimizer, existing reserve, tool execution or service change is needed. This is an application simulation inside a real model session. The original chat remains on the device until the temporary desk prompt is appended. The worker takes host snapshots to compare independent continuations on one model.
+[Results](RESULT.md) · [Protocol](STEP1.md) · [Frozen files](FREEZE.sha256)
+
+The open Reploid CI comparison uses two ordinary prompts. No adapter, optimizer, existing reserve, tool execution or service change is needed. This is an application simulation inside a real model session. The original chat remains on the device until the temporary desk prompt is appended. The worker takes host snapshots to compare independent continuations on one model.
 
 ## Rebuild
 
