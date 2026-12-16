@@ -98,7 +98,11 @@ allowed exact reuse of measured histories, but one [repeat fit](inkling_warp_v15
 lost a factual answer. Only one placement has satisfied the selection rule.
 [Two versions of Reploid Grep](inkling_warp_v15/SCOPE-TRANSFER-RESULT.md)
 also exposed a boundary error in a text parser, tested in memory only.
-Self-Transform remains at Rung 2.
+[On physical WebGPU](inkling_warp_v15/CHAT-RESULT.md), both full and late
+adapters solved 26 of 36. With missing inputs checked first and one
+interpretation translated for both versions, [four examples](inkling_warp_v15/LITERAL-RESULT.md)
+covered all 36 on replay with no extra reads. This was a retrospective
+application check. Self-Transform remains at Rung 2.
 
 ## Sequential adaptation
 

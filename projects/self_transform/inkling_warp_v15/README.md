@@ -4,7 +4,9 @@
 
 [Ten research decisions and the promotion criteria](ROADMAP.md) · [Recount the evidence](#recount-without-a-device)
 
-On 128 assistant requests, [constrained retrieval](USUAL-RESULT.md) completed **68 calls**. The same grammar with a 12,360-byte attention program completed 63. Both [improved](USUAL-TABLE.md) over unrestricted generation. With retrieval's current actions and the available labels, [even perfect extraction](USUAL-PATHS.md) would give 115. Reaching 90 percent requires 116. In a separate [Reploid Grep test](SCOPE-TRANSFER-RESULT.md) compatibility code handled all 36 supplied intents but interpreting English caused an out-of-scope read. Keep the parser out of production.
+On 128 assistant requests, [constrained retrieval](USUAL-RESULT.md) completed **68 calls**. The same grammar with a 12,360-byte attention program completed 63. Both [improved](USUAL-TABLE.md) over unrestricted generation. With retrieval's current actions and the available labels, [even perfect extraction](USUAL-PATHS.md) would give 115. Reaching 90 percent requires 116.
+
+On [36 Reploid search requests](CHAT-RESULT.md), four examples solved 33 under a changed tool contract and a late edit solved 26. A [retrospective application replay](LITERAL-RESULT.md) checked for a missing term first and used a single interpretation across versions. Four examples then covered all 36 old, new and restored cases with no extra reads. The same rules with the late edit covered 31. The [standalone parser](SCOPE-TRANSFER-RESULT.md) read outside scope once. Keep it out of production.
 
 ## Decisions for Reploid
 
