@@ -16,18 +16,19 @@
 | Do alternating anchors explain the edit or its training gradient? | They capture 0.011874% and 0.039714% of squared energy respectively. Retire this basis. | [Pre-grade ranking and evidence](RANK-RESULT.md) |
 | When should the shared correction act? | First and third visits at √(3/2) strength gave 16/16 with all 15 facts. The graph still ran all 48 blocks. | [Arm V](VISITS-RESULT.md) |
 | Can Inkling simply drop its last recurrent visit? | Two visits solved 2/16. Both shorter graphs always answered YES on factual probes. Skip the refit. | [Independent exit comparison](EXIT-RESULT.md) |
+| Can a tiny predictor replace the missing pass? | At best 4/16. Three predictors removed over 40% of state error and produced zero parsable programs. | [Forced prefixes and free decoding](SHORTCUT-RESULT.md) |
 
 The [mechanism note](GEOMETRY.md) explains the original hypotheses and how to falsify them. The tables above record the subsequent evidence. No reserve contributed to any result.
 
 ## What can pay for another fit?
 
-The next cost lever is the number of recurrent visits. [The shortcut protocol](SHORTCUT.md) compares plain exits with tiny predictors for the missing state. At 36 visits the graph drops 12 of 48 blocks. Time still depends on prefill, the number of generated tokens, caching, branch costs and the final vocabulary projection.
+Reducing recurrent visits failed the [behavioral comparison](SHORTCUT-RESULT.md). At 36 visits the graph drops 12 of 48 blocks. Time still depends on prefill, the number of generated tokens, caching, branch costs and the final vocabulary projection.
 
 There is a large difference between **reusing** an existing program and commissioning **another** fit. The 16 recorded rank-one [update clocks](../inkling_warp_v14/receipts/direct.jsonl) sum to 335.618 seconds, excluding initialization, validation, activation fitting and final checks. The installed attention-only [reference](receipts/masks01.jsonl) spent 112.303 seconds generating 16 answers. If an extra fit cost just those updates and a new method really saved 25% per set, 192 requests at that batch size would cover the extra cost. A 10% total saving would require 320 requests. These numbers are a sensitivity calculation. No two-pass timing follows from a block count.
 
 [Payback scenarios](PAYBACK-TABLE.md) assume a ready baseline and round up to complete sets of 16. For incremental setup C, baseline time T, fractional time saved s and required net saving t, the number of sets N must satisfy N × T × (s − t) ≥ C. With no extra setup and equal quality, a cheaper schedule pays off immediately. For an actual comparison include fitting, validation, setup, switching, verification and restoration on each side using measured times. Rerun `python3 -B payback.py --upfront 0` to see the already-fitted case.
 
-[Prefix reuse](PREFIX.md) asks a different question about bias-only changes in counterfactual replay. A cache must match a fresh run under the new program. For a product that can activate a change only from the next token, simply keep the cache. Neither protocol is a result.
+[Prefix reuse](PREFIX.md) asks a different question about bias-only changes in counterfactual replay. A cache must match a fresh run under the new program. For a product that can activate a change only from the next token, simply keep the cache. The prefix study has a separate decision rule.
 
 ## Recount without a device
 
