@@ -80,6 +80,7 @@
 | Can one history support four next-token distributions? | All four reproduced exactly. A 13,876 B readout got 15/16 with 15 facts. Three prompts at two positions. | [Terminal correction](TAPE-RESULT.md) |
 | Reploid Grep, code only | 33/36 new old→new→old sequences, one overread in simulation. Given arguments 36/36. | [Grep](SCOPE-TRANSFER-RESULT.md) |
 | Shared errors on the assistant calls | 55 missed by both selected decoders, 37 with both value lists wrong. All prediction hashes matched. | [Error audit](FAILURES-RESULT.md) |
+| One 12,360-byte edit for 32 actions | 61/128 complete, 117 actions, 15/15 retained. Half of 56 right-action failures had the wrong field count. | [Calls](CALLS-RESULT.md) |
 
 The [mechanism note](GEOMETRY.md) explains the original hypotheses and how to falsify them. The tables above record the subsequent evidence. No reserve contributed to any result.
 
