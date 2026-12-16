@@ -1,0 +1,5 @@
+# Include every ordinary prefix-only readout in the comparison
+
+Keep the [prompt screen](CATALOG.md) and the [41-method combination](PAIRS.md) unchanged. Add the 16 settings from [the prefix readout](ANSWER-RESULT.md) as further inputs for the same action/field swap, including the uncompressed ones. This gives 57 sets of responses and 3,249 ordered combinations with identical request IDs. Charge both predictors, even when their prompt formatting differs. The comparison tests headroom only.
+
+Known before this extension, using only the 54 outside predictors, the best single predictor reached 51 and the best fixed combination reached 52 of 128. The missing inputs are all three prompt controls on Inkling. Run `python3 -B desk_full.py desk01` after prompt scoring to finish the comparison. Count domains with at least 80% exact calls by any one fixed pair. If five are covered, do not start the six-domain selector. If any one pair covers at least 116 requests overall, drop a ten-point quality claim. Leave earlier failures binding. No examples, weights or cost controls change.
