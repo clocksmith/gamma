@@ -1,0 +1,9 @@
+# How much can perfect program choice save?
+
+The physical [warm test](WARM.md) fixes its pairwise comparison before any request. This separate calculation asks how much **additional** room exists to choose a different program per request. It was specified after one successful single-request check, before the full measurement. Exclude checks. Include the same three arms with identical histories. Count every measured wall interval, including program setup and cleanup, on both rounds.
+
+Require all 16 native successes on both repeats of every method. On any miss, report no comparable time bound. Otherwise use the mean paired cost of each request and arm. Grant a hypothetical chooser all outcomes and free knowledge of the fastest program for that exact request. Compare its total with the best fixed method. Also grant the chooser the first round's timings for each case and have it choose for the second. Then reverse the roles. Ties follow the warm program order. Include output length as an additional hindsight choice. Report but never reward variation across direct repeats as a choice a real user could make.
+
+If even the per-case minimum of the two-round means saves less than 5% of this sample, rule out a five percent serving advantage from any fixed mapping of these requests to this menu on these costs. This is an algebraic bound restricted to the recorded observations. It says nothing about unseen programs, power, alternative caching or future durations. At or above the threshold require the two opposite-order forecasts both to retain 5% before investigating further here. Any observed peer activity makes a positive timing conclusion ineligible. This is separate from the selector for unseen contracts. No new inference, predictions or reserve data.
+
+On Mars verify the source hashes, the warm checks, original grades and device records. Recount with python3 -B gpu/choice.py warm01.
