@@ -98,4 +98,5 @@ python3 -B calls_parts.py calls01 | cmp - CALLS-PARTS.md
 python3 -B repeat_report.py tape02 repeat01 | cmp - REPEAT-TABLE.md
 python3 -B choice_report.py choice01 | cmp - CALL-FIT-TABLE.md
 python3 -B earliest_table.py earliest.json | cmp - EARLIEST-TABLE.md
+python3 -B delimit_report.py | cmp - DELIMIT-TABLE.md
 printf '%s\n' 'ST15 receipt tables match.'
