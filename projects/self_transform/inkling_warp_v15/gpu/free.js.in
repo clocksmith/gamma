@@ -1,0 +1,179 @@
+  // Control source need not stay resident while a new binding is active.
+  factors.destroy(); zero.destroy(); gains.forEach(b=>b.destroy());
+  const inputs=readFileSync(resolve(folder,'inputs.json'));
+  const {stop,facts,cases,examples}=JSON.parse(inputs);
+  assert.equal(stop,200010);
+  for(const rows of [facts,cases,examples]){
+    assert.equal(rows.length,16);
+    assert.equal(new Set(rows.map(x=>x.case)).size,16);
+    for(const item of rows)assert(item.ids.length+96<=1024 && item.ids.every(Number.isInteger));
+  }
+  assert.equal(sha(inputs),'f673522ca938ce1e6283c6f20d96d7f56fe0009f25e97adf10e8104178ba5666');
+  const fresh=readFileSync('../../inkling_warp_v15/receipts/breadth01_attention1.bin');
+  assert.equal(sha(fresh),'5c8c0ffad2126ab50859d0e3be44638e42784cbef8c967512666d34b549f9707');
+  assert.equal(fresh.length,12360);
+  assert.equal(sha(fresh.subarray(0,-32)),fresh.subarray(-32).toString('hex'));
+  const layout0=side.getBindGroupLayout(0);
+  const now=()=>performance.now();
+  const layerAt=s=>s<6?s:s<42?6+(s-6)%12:s-24;
+  const activeArms=['fresh','timed'];
+  const tStart=now();
+  const blake=createRequire(import.meta.url)('blake3-wasm');
+  const host=readHost(root,JSON.parse(raw),b=>blake.hash(b),guard);
+  const pages=attachBanks(device,host,guard);
+  log('parts',{ms:now()-tStart,host:host.bytes,sha:host.sha,arena:pages.bytes,inputs:sha(inputs),fresh:sha(fresh),...memory()});
+
+  async function attach(arm) {
+    const t0=now();
+    assert(activeArms.includes(arm));
+    const timed=arm==='timed', bin=timed?packet:fresh;
+    const buffer=upload(Float32Array.from(new Int8Array(bin.buffer,bin.byteOffset+8,12032)));
+    const table=Array.from({length:24},(_,l)=>{
+      const a=Float32Array.from([0,1,2,3],k=>{
+        if(k===3)return 0;
+        if(!timed)return bin.readFloatLE(8+12032+4*(3*l+k));
+        const x=Number(bin.readBigInt64LE(8+14464+15*(4*l+k)))/2**38;
+        return l>=6 && l<18 ? x*Math.sqrt(1.5):x;
+      });
+      assert(a.every(Number.isFinite));
+      return upload(a,true);
+    });
+    await ready();
+    log('bound',{arm,ms:now()-t0,digest:sha(bin),bytes:bin.length,buffers:buffer.size+sum(table.map(x=>x.size))});
+    return {apply(rec,step,m,list){
+      if(timed&&step>=18&&step<30)return 0;
+      const bind=device.createBindGroup({layout:layout0,entries:[...list,buffer,table[layerAt(step)]]
+        .map((buffer,binding)=>({binding,resource:{buffer}}))});
+      if(rec)rec.recordDispatch(side,bind,[m,3,1],'st15_qkv');
+      else{
+        const e=device.createCommandEncoder(), p=e.beginComputePass();
+        p.setPipeline(side);p.setBindGroup(0,bind);p.dispatchWorkgroups(m,3,1);p.end();
+        queue.submit([e.finish()]);
+      }
+      return 1;
+    },async detach(){
+      const t=now();
+      await ready();
+      buffer.destroy();table.forEach(x=>x.destroy());
+      log('unbound',{arm,ms:now()-t});
+    }};
+  }
+
+  let op=null,calls,hits,marks,position,width,trail;
+  globalThis.study={begin:0,end:48,includes:i=>Number.isInteger(i)&&i>=0&&i<24,hot,guard,page:pages.page,
+    record(ids){
+      if(!trail)return;
+      const b=Buffer.allocUnsafe(2+ids.length);
+      b.writeUInt16LE(ids.length,0);
+      b.set(ids,2);
+      trail.push(b);
+    },
+    mark(rec,flag,p,n) {
+      assert.equal(p,position);
+      assert.equal(flag,marks%2);
+      if(flag){
+        assert.equal(width,n);
+        assert.equal(2*calls,48*(marks+1));
+        position+=n;
+      }else width=n;
+      marks++;
+    },
+    qkv(rec,layer,slot,n,p,list) {
+      const step=calls%48;
+      assert.equal(layer,layerAt(step));
+      assert.equal(slot,step<18||step>=42?layer:step+6);
+      assert.equal(n,width);
+      assert.equal(p,position);
+      calls++;
+      if(op)hits+=op.apply(rec,step,n,list);
+    }
+  };
+  const manifest=parseManifest(raw);
+  const pipe=await createPipeline(manifest,{
+    gpu:{device},runtimeConfig:createDopplerConfig({runtime:{inference:{
+      generation:{disableMultiTokenDecode:true},session:{prefillTokenChunkSize:64,decodeLoop:{rollback:'delta'}}
+    }}}).runtime,storage:createNodeFileArtifactStorageContext(root,manifest,{verifyHashes:true})
+  });
+  await ready();
+  const end=[...new Set([...(pipe.modelConfig.stopTokenIds??[]),pipe.tokenizer.getSpecialTokens?.()?.eos].filter(Number.isInteger))];
+  assert(end.length>0);
+  log('load',{ms:now()-tStart,end,...memory()});
+  let tokens,hashes,first;
+  // Use the full, unmasked numerical argmax. If the end-of-message
+  // token is absent from the runtime stop set, forward its termination
+  // through the existing EOS hook. No replacement enters another step.
+  const terminal=x=>x===stop&&!end.includes(x)?end[0]:x;
+  pipe.generator._sampleNextTokenFromLogits=logits=>{
+    if(!tokens.length)first=now();
+    assert(logits.length>stop);
+    let id=0;
+    for(let i=0;i<logits.length;i++){
+      if(!Number.isFinite(logits[i]))throw Error('nonfinite');
+      if(logits[i]>logits[id])id=i;
+    }
+    tokens.push(id);
+    hashes.push(sha(Buffer.from(logits.buffer,logits.byteOffset,logits.byteLength)));
+    return terminal(id);
+  };
+
+  async function query(arm,kind,item){
+    assert.equal(Boolean(op),activeArms.includes(arm));
+    const maxTokens=kind==='fact'?1:96;
+    tokens=[];hashes=[];first=undefined;
+    trail=kind==='code'?[]:null;
+    calls=hits=marks=position=width=0;
+    pipe.reset();pages.reset();guard();await ready();
+    const before=clocks(), begin=now();
+    const result=await pipe.generateTokenIds('',{inputIds:item.ids,useChatTemplate:false,
+      temperature:0,topK:1,topP:1,seed:0,maxTokens,repetitionPenalty:1,suppressTokenIds:end,profile:false,speculation:null});
+    await ready();
+    const wall=now()-begin, page=pages.stats();
+    const other=clocks().map((q,i)=>Number(q-before[i]));
+    assert.deepEqual(result.inputTokenIds,item.ids);
+    assert.deepEqual(result.tokenIds,tokens.map(terminal));
+    assert(tokens.length && tokens.length<=maxTokens);
+    assert(tokens.length===maxTokens||end.includes(terminal(tokens.at(-1))));
+    assert(tokens.slice(0,-1).every(x=>!end.includes(terminal(x))));
+    assert.equal(position,item.ids.length+tokens.length-1);
+    assert.equal(calls,24*marks);
+    assert.equal(hits,marks*(arm==='fresh'?24:arm==='timed'?18:0));
+    assert.equal(page.outer,calls/4);
+    assert.equal(page.rows,12*position);
+    let choicesFile=null;
+    if(trail){
+      const packed=Buffer.concat(trail);
+      assert.equal(packed.length,page.outer*2+page.rows*8);
+      choicesFile=sha(packed);
+      writeFileSync(resolve(folder,arm+'-'+choicesFile+'.choices'),packed,{flag:'wx',mode:0o600});
+    }
+    const resultHash=json(hashes);
+    log('query',{arm,kind,case:item.case,prompt:json(item.ids),length:item.ids.length,count:tokens.length,
+        choicesFile,choices:json(tokens),logits:resultHash,greedy:kind==='fact'?tokens[0]:null,ended:tokens.at(-1)===stop,
+        wall,first:first-begin,ttft:result.stats.ttftMs,other,page,calls,hits,...memory()});
+    return {logits:resultHash,ids:tokens.slice(),case:item.case,end};
+  }
+  try{
+    const ref=[];
+    for(const q of facts)ref.push(await query('base','fact',q));
+    for(const arm of ['fresh','timed','shots']){
+      if(activeArms.includes(arm)){
+        op=await attach(arm);
+        for(const q of facts)await query(arm,'fact',q);
+      }
+      const answers=[];
+      for(const q of arm==='shots'?examples:cases)answers.push(await query(arm,'code',q));
+      writeFileSync(resolve(folder,arm+'.generated'),JSON.stringify(answers),{flag:'wx',mode:0o600});
+      pipe.reset();
+      if(op){await op.detach();op=null;}
+      for(const [j,q] of facts.entries())assert.deepEqual(await query('after'+arm,'fact',q),ref[j]);
+      log('closed',{arm,trace:json(answers),...memory()});
+    }
+    host.check();
+    log('immutable',{host:host.sha,packet:sha(packet),fresh:sha(fresh)});
+  }finally{
+    if(op) await op.detach();
+    await pipe.unload();
+    const pool=getBufferPool();
+    pool.clearPool();await pool.settleDeferredDestruction();
+    pages.destroy();
+  }
