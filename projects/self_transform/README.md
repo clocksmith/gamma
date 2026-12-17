@@ -118,6 +118,10 @@ On the same drafts, [four isolated questions](inkling_warp_v15/branches/RESULT.m
 saved 18.59% over separate calls. They reproduced all 337 compared output
 hashes but answered all four correctly on only 17/64 drafts.
 
+The [same cached reviewer under three schedules](inkling_warp_v15/verified/RESULT.md)
+kept all 52 correct reviews. The fastest schedule saved 2.72% over the
+next fastest after setup and recovery, below the required 5%.
+
 On the coding task, [delayed application](inkling_warp_v15/REPLY-RESULT.md)
 after a supplied declaration gave 16/16. A [terminal intervention](inkling_warp_v15/TAPE-RESULT.md)
 allowed exact reuse of measured histories, but one [repeat fit](inkling_warp_v15/REPEAT-RESULT.md)

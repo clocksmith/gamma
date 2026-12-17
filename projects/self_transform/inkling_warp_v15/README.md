@@ -4,6 +4,8 @@
 
 [Current Rung 3 scorecard](RUNG.md) · [Ten research decisions and the promotion criteria](ROADMAP.md) · [Recount the evidence](#recount-without-a-device)
 
+[Checking answers while reading](verified/RESULT.md) preserved all 52 correct drafts from the cached role. It took 499.77 s against 513.72 s for the best rival. The 2.72% saving missed the target.
+
 [Independent questions](branches/RESULT.md) shared one reading with exact agreement on 337 comparisons. They took 18.59% less time than four separate requests and answered all four questions correctly on only 17/64 drafts.
 
 On [64 draft replies](preview/RESULT.md), four independent files read one model state trajectory and made all four correct judgments on 45 drafts. Eight cached examples got 52. The files caught one disclosure the prompt missed and raised four false alarms. [Recount all 19 methods](preview/README.md).

@@ -8,6 +8,8 @@ On [conversational CI requests](language/RESULT.md) ordinary code solved 113 of 
 
 [Four short question files](branches/RESULT.md) reproduced 337 full outputs from separate questions while saving 18.59% in the within-run comparison. Both versions judged only 17/64 drafts correctly. This passes the numerical and speed checks alone.
 
+[Overlapping verification and reading](verified/RESULT.md) reproduced all four model scores on all 64 drafts. It saved 2.72% against verification after reading, below the 5% rule for this experiment.
+
 ## Assistant calls
 
 On a separate set of 128 open requests, choosing examples or an edit by domain got **76** on replay. The best fixed prompt policy, retrieval with phrase check, got **74**. The best edit before application checks got **65** with all 15 original facts preserved. The 90% target requires **116**.

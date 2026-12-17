@@ -1,5 +1,7 @@
 # Verify a private review with a single resident model
 
+[All 64 drafts matched](RESULT.md). Verifying guesses while reading saved 2.72% over the faster rival.
+
 The original trial stopped on a numerical mismatch. See the [precision test and recount correction](PRECISION.md) before using this initial build. Use role_count.py for scoring.
 
 [Decision rule](PLAN.md) · [Program file](receipts/task/review.json) · [Frozen development inputs](FREEZE.sha256)
