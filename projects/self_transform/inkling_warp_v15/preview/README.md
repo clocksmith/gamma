@@ -34,12 +34,14 @@ python3 -B compare.py grade "$SCRATCH/controls.json"
 
 ## Only if the ordinary controls leave room
 
+Before scoring the GPU run, we found that the frozen program calls both nearest-example votes and recurrent visits `one` and `three`. Combining the two dictionaries would silently drop two controls. [The correction](names.py) names the three neighbor votes `near1`, `near3` and `near5` in temporary copies of the locked maps and verifies that the final scorecard retains each original prediction. It also preserves which method was selected when a neighbor vote wins the mixed control. [Original inputs and code](FREEZE.sha256) and [correction hash](NAMES.sha256) remain separate. The gate, fitting, packet encoding, numeric predictions and test cases are unchanged.
+
 Use the same worker with a new directory. Build its separate inputs with the support option below and use sequence 1 instead of 0 in the guard. The worker reads the example drafts without labels or instructions. Use a fresh output directory for learned files and preserve the hashes from the first stage.
 
 ~~~sh
 python3 -B prepare.py "$TOKENIZER" - support "$SUPPORT/inputs.json"
 mkdir "$FILES"
-python3 -B compare.py predict "$RUN" "$SCRATCH/inputs.json" "$TRAIN_RUN" "$SUPPORT/inputs.json" "$SCRATCH/code.json" "$SCRATCH/controls.json" "$FILES"
+python3 -B names.py "$RUN" "$SCRATCH/inputs.json" "$TRAIN_RUN" "$SUPPORT/inputs.json" "$SCRATCH/code.json" "$SCRATCH/controls.json" "$FILES"
 python3 -B compare.py grade "$FILES/all.json"
 ~~~
 
