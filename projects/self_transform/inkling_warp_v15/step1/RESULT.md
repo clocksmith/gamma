@@ -1,6 +1,6 @@
 # The full CI policy retained both facts and handled more switches
 
-**On the AMD peer, the full prompt got 107 of 128 calls right. The compressed prompt with four retrieved examples got 88.** Both recalled the requested suite and runner in all eight branches. The long prompt cost much more to activate. The [predeclared test](STEP1.md) also requires a lost recent fact, so these data do not justify fitting a specialist. The NVIDIA replication is pending.
+**On the AMD peer, the full prompt got 107 of 128 calls right. The compressed prompt with four retrieved examples got 88.** Both recalled the requested suite and runner in all eight branches. The long prompt cost much more to activate. The [predeclared test](STEP1.md) also requires a lost recent fact, so these data do not justify fitting a specialist. The [NVIDIA repeat](#second-device) gave the same decision, with 105 and 89 correct calls respectively.
 
 ## One chat, two policies, four settings
 
@@ -42,3 +42,24 @@ All four fixed examples can stay cached with the full policy. The short policy r
 Run `python3 -B run_checks.py amd` with Python 3.11 or newer, tokenizers and Node 22. The verifier checks hashes, event order, constrained choices and paired cases. All 16 cached repeats matched their direct logit hashes. All 16 public ticket and answer repairs matched an independent repeat. Restoring the original chat reproduced both original probe logits after every branch. The test did not ask those probes on the extended, repaired chat.
 
 The beginning and ending expert reassemblies matched. Tracked GPU allocation peaked at 13,512,629,600 bytes. A colocated provider recorded GPU activity during two decision intervals. Treat times as exploratory. The contracts use a small controlled ticket language with deterministic rules. Ordinary code can implement those rules. The comparison cannot establish a competitive advantage for weight edits. No weights were trained or changed. All prior reserves stayed sealed.
+
+## Second device
+
+**The full policy led again on NVIDIA. Both prompts still recalled both facts on all eight branches.** This is the same evaluation on another GPU. It adds no independent tickets. The devices agreed on 126/128 full-policy plans and 123/128 compressed plans. Do not assume identical generations across devices.
+
+| NVIDIA peer | Full policy | Compressed + retrieval |
+|---|---:|---:|
+| Complete plan | 105/128 | 89/128 |
+| Required run, all fields | 77/84 | 56/84 |
+| Required ask | 4/20 | 9/20 |
+| Required stop | 24/24 | 24/24 |
+| Suite changed, both correct | 8/10 | 0/10 |
+| Runner changed, both correct | 17/18 | 11/18 |
+| Policy changed, both correct | 23/25 | 13/25 |
+| Median switch through full reply | 564.10 s | 122.19 s |
+| Median switch through snapshot and turn repair | 593.28 s | 163.05 s |
+| Median warm reply | 25.11 s | 83.75 s |
+
+Both were right on 78 requests, full alone on 27, retrieval alone on 11 and neither on 12. All 16 direct repeats, 16 turn replays, and eight bank audits passed. Four separate launches took 28,599.45 seconds combined, including 553.84 seconds through pipeline setup. Tracked high water was 13,512,629,600 device bytes. The four histories ran in order 2, 1, 3, 0. The last followed a service cutover. Storage timeouts were observed on this host during the study. Treat these times as exploratory. Keep every stall and compare within each peer.
+
+Recount [all paired calls](calls.csv) and [scores](scores.json) with `python3 -B run_checks.py`. The script checks both peers against the existing files. [NVIDIA logs](receipts/nvidia/) include all four successful sessions. The [original protocol](STEP1.md) remains closed. No recent fact was lost, and the rules are amenable to a deterministic implementation.
