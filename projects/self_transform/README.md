@@ -15,7 +15,7 @@ remains unchanged.
 
 [Keeping the corrected examples](inkling_warp_v16/CACHE.md) reached 128/160 on a physical GPU. Fourteen of the twenty jobs improved relative to base Inkling. Storing the conversations separately cost 6.42 GB of host snapshots.
 
-[Using rules for uncertain choices](inkling_warp_v16/consult/FALLBACK.md) reached 141/160 after trying ten cutoffs on those answers. This is exploratory and includes 19 minutes of separate rule authoring. The [next test](inkling_warp_v16/branch/PLAN.md) checks how much of the original cache can be shared without changing a single decision.
+[Using rules for uncertain choices](inkling_warp_v16/consult/FALLBACK.md) reached 141/160 after trying ten cutoffs on those answers. This is exploratory and includes 19 minutes of separate rule authoring. [Sharing one history](inkling_warp_v16/branch/RESULT.md) cut retained buffers to 2.98 GB while reproducing all 500 reference replies. Small corrections raised later accuracy from 128 to 132. Over all 480 original requests they added just two successes. Restoring one deleted job took 37.61 s.
 
 [Retrieving four examples](inkling_warp_v16/RETRIEVE.md) scored 120/160 using 542 MB of host snapshots. [Picking a method per job](inkling_warp_v16/consult/RESULT.md) reached 125. The simpler full-history comparison still leads the three model paths.
 
