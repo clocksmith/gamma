@@ -1,0 +1,9 @@
+# Regime audit after isolating and shortening histories
+
+**Neither rearrangement retained the shared history's 128 correct requests out of 160. Moving the examples saved no memory. Keeping the first example of each answer pair saved memory but lost eleven correct requests on balance.**
+
+* **Scale.** The [isolated](ISOLATED.md) and [short](SHORT.md) runs use the same 20 jobs in mixed order. Each has 16 earlier corrections or confirmations and eight later requests. Both methods get all the original evidence. The jobs can be answered independently, so this test alone says little about jobs that need changing chat facts.
+* **Headroom.** From 128 correct there are 32 misses. From 132 with a small output correction there are 28. Even the exploratory 141 obtained after seeing outcomes leaves 19. Neither 125 nor 117 gets close. The shorter histories replace 11 of the shared method's errors with successes and 22 successes with errors. Coverage of answer labels by itself did not preserve how requests map to the labels.
+* **Capacity.** No packet cap restricted either control. All 16 examples in isolation used 3.20 GB for the chat and warm histories, versus 2.98 GB with the shared root. Shortening to 3,752 job tokens used 1.11 GB. That is a genuine memory option when some errors are tolerable. The [larger model](../giant/) and ordinary code remain eligible rivals, along with learned adapters.
+
+Stop tuning placement or the number of first examples on these decisions. The remaining [predeclared test](COMPARE.md) asks a different question. Can Inkling explain a condition from all 16 examples and answer from that explanation? The [writer](WRITER.md) already produced the conditions before these scores were known. Use them unchanged, charge their production cost and preserve truncated outputs. No fresh evidence or promotion is implied.
