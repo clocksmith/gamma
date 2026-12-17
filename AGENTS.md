@@ -82,6 +82,8 @@ to fold fresh `compare_eval_summary.json` outputs into the leaderboards under `p
 - Treat Gamma intent as the named proof target for the active lane (token game, benchmark, distillation, compression); keep lanes separate unless the user explicitly bridges them.
 - For compression work, anchor every run to the stated score target and dataset. Legal/memory gates are scaffolding unless they plausibly move the target metric.
 - Do not kill an idea from global average lift when the user asks for conditional attribution; separate current implementation weakness from the concept being tested.
+- Separate permanent evidence invariants (fresh blinded evals, full cost ledger, strongest fair rivals, independent replay) from disposable experiment parameters (byte caps, `N = 1–2` task counts, single-call margins); never inherit a prior run's working parameter as a permanent promotion gate.
+- After two consecutive misses or near-misses in the same experimental regime, pause micro-tuning and run a short Regime Audit (checking task scale, headroom below ceiling, and rival breadth, including unspecialized larger models where relevant) before launching a 3rd run; start every new frozen `PLAN.md` with a 2-line North-star link and headroom check.
 - Report distillation and other live jobs from the run contract, artifacts, checkpoints, scoreboards, process owners, logs, and GPU activity, never from a launched command alone. Base ETAs on measured counters (bytes, samples, log steps); state basis and uncertainty.
 - If a reporting artifact is the source of truth, encode gaps and next commands inside it, not in chat prose.
 

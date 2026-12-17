@@ -1,6 +1,6 @@
 # CATSCAN: Self-transform studies
 
-Parent: [Gamma research projects](../CATSCAN.md)
+Parent: [Gamma research projects](../CATSCAN.md) · Intent: [INTENT.md](INTENT.md)
 
 ## Target
 
