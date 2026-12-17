@@ -9,6 +9,8 @@ remains unchanged.
 
 ## Learning from corrections
 
+[Compare 84 recorded configurations](inkling_warp_v16/ledger/RESULT.md). Keeping each job’s feedback raised Inkling from 101 to 128 of 160 later requests. A private correction reached 132. The comparison covers accuracy, memory, timing and which costs remain unmeasured.
+
 [What counts as progress](INTENT.md) · [Why the single-role studies stopped](inkling_warp_v16/AUDIT.md) · [Twenty-job development task](inkling_warp_v16/TASK.md)
 
 [In a 30-turn conversation](inkling_warp_v16/chat/RESULT.md), one private Reploid worker used 20 lessons and committed visible answers. All 40 applications matched their isolated results. Thirty were correct. After removing every lesson, replay from visible text recovered each turn's exact internal state. [Revising one correction](inkling_warp_v16/book/PLAN.md) is a separate test.
