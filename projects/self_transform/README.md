@@ -13,6 +13,8 @@ remains unchanged.
 
 [Sixteen feedback turns per job](inkling_warp_v16/PLAIN.md) raised joint accuracy from 101 to 104 of 160 on the primary reader. [Application rules](inkling_warp_v16/RULES-RESULT.md) got 110.
 
+[Keeping the corrected examples](inkling_warp_v16/CACHE.md) reached 128/160 on a physical GPU. Fourteen of the twenty jobs improved relative to base Inkling. Storing the conversations separately cost 6.42 GB of host snapshots.
+
 ## Reversible Inkling specialization
 
 [Qwen checkpoint anchors](anchor_lifting_v2/README.md) fixed both earlier
