@@ -4,6 +4,8 @@
 
 [Current Rung 3 scorecard](RUNG.md) · [Ten research decisions and the promotion criteria](ROADMAP.md) · [Recount the evidence](#recount-without-a-device)
 
+[Learning one correction per check](signals/RESULT.md) fixed six of the original review mistakes and introduced one. It got 57/64, against 56 for a simpler correction.
+
 [Checking answers while reading](verified/RESULT.md) preserved all 52 correct drafts from the cached role. It took 499.77 s against 513.72 s for the best rival. The 2.72% saving missed the target.
 
 [Independent questions](branches/RESULT.md) shared one reading with exact agreement on 337 comparisons. They took 18.59% less time than four separate requests and answered all four questions correctly on only 17/64 drafts.

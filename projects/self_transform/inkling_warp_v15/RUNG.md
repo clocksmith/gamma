@@ -10,6 +10,8 @@ On [conversational CI requests](language/RESULT.md) ordinary code solved 113 of 
 
 [Overlapping verification and reading](verified/RESULT.md) reproduced all four model scores on all 64 drafts. It saved 2.72% against verification after reading, below the 5% rule for this experiment.
 
+[Choosing a correction for each check](signals/RESULT.md) reached 57/64, one ahead of a simpler selector. The [twenty-job study](../../inkling_warp_v16/TASK.md) asks what happens when a user gives corrections between jobs.
+
 ## Assistant calls
 
 On a separate set of 128 open requests, choosing examples or an edit by domain got **76** on replay. The best fixed prompt policy, retrieval with phrase check, got **74**. The best edit before application checks got **65** with all 15 original facts preserved. The 90% target requires **116**.

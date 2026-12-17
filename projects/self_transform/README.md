@@ -118,6 +118,9 @@ after one model reading. Independent files correctly answered all four on
 45/64 drafts, against 52 for eight cached examples. The files caught every
 disclosure in the 64 drafts and raised four false alarms.
 
+On these same familiar drafts [feedback on fitting examples](inkling_warp_v15/signals/RESULT.md)
+improved the cached reviewer from 52/64 to 57/64. The simpler rule got 56/64.
+
 On the same drafts, [four isolated questions](inkling_warp_v15/branches/RESULT.md)
 saved 18.59% over separate calls. They reproduced all 337 compared output
 hashes but answered all four correctly on only 17/64 drafts.
