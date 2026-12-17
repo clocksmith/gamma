@@ -1,6 +1,8 @@
 # What would move Self-Transform past Rung 2?
 
-**Rung 2.** On [conversational CI requests](language/RESULT.md) ordinary code solved 113 of 128, ahead of the full policy prompt at 106 and retrieval at 91. We repaired the code on those requests and skipped fitting an edit. The repair then missed [seven of 32 fresh requests](language/followup/RESULT.md), including a run recommendation for the wrong ticket. No CI action was taken.
+**Rung 2.** The [two-skill trial](switch/RESULT.md) passed removal and recovery. Activating both skills cost a correct search and a correct function and gained two different successes. Their 2/8 pairs fall below 7/8 for cached examples. A replay with the application taking the search role gives 8/8.
+
+On [conversational CI requests](language/RESULT.md) ordinary code solved 113 of 128, ahead of the full policy prompt at 106 and retrieval at 91. We repaired the code on those requests and skipped fitting an edit. The repair then missed [seven of 32 fresh requests](language/followup/RESULT.md), including a run recommendation for the wrong ticket. No CI action was taken.
 
 ## Assistant calls
 

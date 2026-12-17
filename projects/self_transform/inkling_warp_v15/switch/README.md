@@ -2,6 +2,22 @@
 
 An isolated one-owner Reploid session uses two small data files and a pinned Doppler worker. The test is prospective and [open](TRIAL.md). The [search fit](../GREP-RESULT.md) and [writer fit](../../inkling_warp_v14/DIRECT.md) are reused without training. The role text, search choices and 3,000 token conversation remain ordinary inputs. No generated function or search plan runs against a filesystem.
 
+## Inspect the recorded run
+
+[The measured verdict](RESULT.md) separates behavior from recovery. [KIT.md](KIT.md) describes the offline player. Give the player a new destination and the same Inkling tokenizer used for the study.
+
+~~~sh
+shasum -a 256 -c -s FREEZE.sha256
+shasum -a 256 -c -s EVIDENCE.sha256
+python3 -B verify.py verify "$TOKENIZER"
+python3 -B ledger.py
+python3 -B compare_routes.py "$TOKENIZER"
+python3 -B shape.py
+python3 -B exhibit.py "$TOKENIZER" "$NEW_DIRECTORY"
+~~~
+
+The first two Python checks verify the complete run and times. The next two describe secondary replays after the initial comparison. Neither changes the original grades. Open `skills.html` locally or extract `skill-files.zip` and use `python3 -B recount.py` in its root for a standard-library check starting from decoded answers. This check requires no access to reserves or production services.
+
 ## Rebuild for a physical AMD peer
 
 Start here, with the tooling and runtime from [Step 1](../step1/README.md). Use a new staging folder. The scorer sees both answer sets. The peer receives only the worker, service guard and unlabelled inputs.

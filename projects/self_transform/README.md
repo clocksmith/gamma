@@ -101,6 +101,14 @@ An unedited combination picked in hindsight reached the same score.
 The 4.23% estimated saving at 76 falls short of 5% and excludes switching.
 These are 128 open development requests. See the [current scorecard](inkling_warp_v15/RUNG.md).
 
+A [single Reploid session](inkling_warp_v15/switch/RESULT.md) loaded two
+12,740-byte skills. Removing either reproduced the other’s output and logit
+hash on the first request pair. Together they solved two of eight pairs.
+Four cached examples solved seven. [Conversational CI policy switches](inkling_warp_v15/language/RESULT.md)
+also favored simpler controls. Ordinary code solved 113/128 against
+106 for the full prompt and 91 for compressed rules with retrieval.
+The revised planner then missed [seven of 32 new requests](inkling_warp_v15/language/followup/RESULT.md).
+
 On the coding task, [delayed application](inkling_warp_v15/REPLY-RESULT.md)
 after a supplied declaration gave 16/16. A [terminal intervention](inkling_warp_v15/TAPE-RESULT.md)
 allowed exact reuse of measured histories, but one [repeat fit](inkling_warp_v15/REPEAT-RESULT.md)

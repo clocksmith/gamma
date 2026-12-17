@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>One conversation · Two skills</title>
+<style>
+*{box-sizing:border-box}
+:root{font:16px/1.45 system-ui,sans-serif;color:#162e30;background:#f4f5ef;--edge:#d5ddd8;--ink:#122f33;--ok:#086450;--bad:#a24020}
+body{margin:0}
+header{background:var(--ink);color:#effbf9}
+main,.head{width:min(1180px,94%);margin:auto}
+.head{padding:24px 0 30px}
+header p{color:#cee2dd;max-width:62ch;margin:6px 0}
+h1{font-size:clamp(30px,4vw,52px);line-height:1.1;font-weight:580;margin:12px 0 6px;letter-spacing:-.04em}
+h2{font-size:19px;margin:0 0 5px;letter-spacing:-.02em}
+p{margin:7px 0}
+.eyebrow,small{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.045em;text-transform:uppercase}
+.eyebrow{color:#b6e3bd}
+small{color:#4b6662}
+main{padding:19px 0 52px}
+button,select{color:inherit;background:#fff;font:inherit;cursor:pointer;border:1px solid #b4c5bf;border-radius:9px;padding:10px;max-width:100%}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #cb793b;outline-offset:3px}
+.controls,.card{background:white;border:1px solid var(--edge);border-radius:14px;padding:20px;min-width:0}
+.boxes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.space{justify-content:space-between}
+.controls{margin-bottom:14px}
+.switch{display:flex;gap:9px;align-items:center;font-weight:600}
+.switch:before{content:'';width:30px;height:17px;border-radius:10px;box-shadow:inset -13px 0 #c1ccc7;background:#fff;border:1px solid #acbbb4}
+.switch[aria-pressed=true]{color:#064f46;background:#e4f5e9;border-color:#408b7c}
+.switch[aria-pressed=true]:before{box-shadow:inset 13px 0 #067765;border-color:#067765}
+#stats{font-weight:600;font-variant-numeric:tabular-nums}
+#strip{display:grid;grid-template-columns:1fr 2fr 2fr 2fr 1fr;gap:5px;margin:18px 0 6px}
+.phase{text-align:center;font:12px system-ui;color:#51655f}
+.bar{height:15px;margin-bottom:5px;display:flex;gap:2px}
+.bar i{display:block;flex:1;border-radius:2px;background:#d9e1da}
+.bar .w{background:#1c8276}.bar .s{background:#835bb8}
+#caption,.note{font-size:14px;color:#48615e}
+.item{color:#1c3c40}
+.response{border-top:1px solid var(--edge);margin-top:12px;padding-top:16px}
+.badge{display:inline-block;font:650 14px system-ui;background:#e3f6ed;color:var(--ok);border-radius:7px;padding:5px 9px}
+.miss{background:#ffede5;color:var(--bad)}
+pre{font:14px/1.5 ui-monospace,monospace;background:#f3f5f1;padding:14px;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere}
+code{overflow-wrap:anywhere;font-size:13px}
+.table{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;border-bottom:1px solid #e0e7e2;text-align:right;white-space:nowrap}
+th{font-size:13px;color:#4c635e}
+th:first-child,td:first-child{text-align:left}
+td button{font-size:14px;font-weight:600;border:none;background:none;padding:3px 0;color:#145f56;text-align:left;text-decoration:underline;text-underline-offset:3px}
+tr.selected{background:#e2f3eb}
+summary{cursor:pointer;font-weight:650}
+details{margin-top:14px}
+#label{font-size:18px;font-weight:650}
+#cases{font-weight:550}
+.subhead{margin:15px 2px}
+@media(max-width:750px){.boxes{grid-template-columns:1fr}.card,.controls{padding:14px}.head{padding:17px 0}.switch{font-size:15px;padding:8px}.phase{font-size:10px}.bar{gap:1px}.row{gap:8px}.table{margin:0 -8px}td,th{padding:9px 6px}}
+@media(prefers-reduced-motion:no-preference){.bar i,.switch{transition:background .16s}}
+</style>
+</head>
+<body>
+<header><div class="head">
+<div class="eyebrow">Reploid / Inkling 2 Mini &nbsp; · &nbsp; Offline replay</div>
+<h1>One conversation, two skills</h1>
+<p>Turn the skills on and off. Compare recorded answers from a single 3,000-token chat. Try turning off the writer on pair 1 and watch the search plan change. No job runs here.</p>
+</div></header>
+<main>
+<section class="controls">
+<div class="row space">
+<div class="row"><button id="w" class="switch" aria-pressed="true">Write a function</button><button id="s" class="switch" aria-pressed="true">Plan a search</button></div>
+<div id="stats" aria-live="polite"></div>
+</div>
+<div id="strip" aria-hidden="true"></div>
+<div id="caption"></div>
+</section>
+<div class="row space subhead"><span id="label"></span>
+<label>Request pair <select id="cases"></select></label></div>
+<section class="boxes" aria-live="polite">
+<div class="card"><div class="row space"><small>Search plan</small><span class="badge" id="searchResult"></span></div>
+<p class="item" id="search"></p>
+<div class="response"><small>Selected action</small><h2 id="action"></h2>
+<p id="expected"></p><p class="note" id="searchCost"></p></div></div>
+<div class="card"><div class="row space"><small>Hemlock function</small><span class="badge" id="codeResult"></span></div>
+<p class="item" id="code"></p><pre id="output"></pre><p id="shape" class="note" hidden></p><p class="note" id="codeCost"></p></div>
+</section>
+<section class="card">
+<h2>All eight request pairs</h2>
+<p class="note">Select a method to see the same pair above. A pair passes only if the search plan and the generated function are both correct.</p>
+<div class="table"><table><thead><tr><th>Method</th><th>Search</th><th>Function</th><th>Pair</th><th>16 requests</th></tr></thead>
+<tbody id="table"></tbody></table></div>
+<p class="note">Times include failed answers, the first use of each role, and scheduler cleanup. The initial chat, file preparation and the separate recovery checks are outside this table. Rows marked * add measured costs from separate runs. They omit dispatch overhead. Application code ran on the grading computer.</p>
+</section>
+<details class="card"><summary>What was restored?</summary><p id="evidence"></p><p id="memory"></p>
+<p class="note">Only the first pair was tested for selective removal and cancellation. All eight pairs are independent continuations of one common chat. Neither specialist writes to checkpoint weights. Temporary instructions and their cache entries are discarded. Committing an answer requires replaying the public tail.</p>
+<h2>Pair 1 before and after removal</h2><p class="note">The first twelve characters of each SHA-256 identify all the output logits for one reply. Hover or select a digest for the full value. Equality was checked on the complete hashes.</p>
+<div class="table"><table><thead><tr><th>Request</th><th>Alone</th><th>Together</th><th>Alone again</th></tr></thead><tbody id="proof"></tbody></table></div>
+<small>Journal SHA-256</small><br><code id="digest"></code></details>
+</main>
+<script>
+const data=__RECEIPTS__;
+const $=id=>document.getElementById(id);
+const label={plain:'No skill',shots:'Four cached examples',retrieve:'Four retrieved examples',write:'Writer alone',middle:'Search alone',passes:'Both on separate passes',both:'Scheduled writer + full search',layers:'Both on separate layers',static:'Both on every visit',repeat:'Writer on every visit',find:'Search on every visit',per_task:'One skill per request *',application:'Application code',code_write:'Code search + writer *',code_shots:'Code search + cached examples *',code_retrieve:'Code search + retrieval *'};
+const plans={A:'Current folder, match case',B:'Current folder, ignore case',C:'Include subfolders, match case',D:'Include subfolders, ignore case',E:'Ask for the missing search term'};
+let mode='passes', index=0;
+function choose(m){mode=m;paint()}
+function row(k,text){
+  const node=document.createElement(k);
+  if(text!==undefined)node.textContent=text;
+  return node
+}
+const choices=['plain','write','middle','passes'];
+for(const [i,field] of ['w','s'].entries())$(field).onclick=()=>choose(choices[(Math.max(0,choices.indexOf(mode)))^(1<<i)]);
+data.cases.forEach((item,i)=>{const o=row('option',(i+1)+' · '+item.name);o.value=i;$('cases').append(o)});
+$('cases').onchange=e=>{index=+e.target.value;paint()};
+const p=data.proof;
+$('evidence').textContent='Identical original state and matching probe logits after cancel and reset. The public turn contained '+p.public.n+' tokens. Replaying them took '+(p.public.repair/1000).toFixed(2)+' s. The two fact checks after that turn returned “'+p.committed.join('” and “')+'”.';
+$('memory').textContent='Tracked GPU peak '+(p.peak/1e9).toFixed(2)+' GB. Root history and one additional branch used up to '+((p.root.bytes+p.root.meta+p.largest_branch)/1e6).toFixed(1)+' MB of logical host snapshots.';
+$('digest').textContent=data.events;
+for(const [kind,after] of [['search','remove-write'],['code','remove-middle']]){
+ const tr=row('tr');tr.append(row('td',kind==='search'?'Search':'Writer'));
+ for(const phase of ['initial','together',after]){
+  const match=data.isolation.find(x=>x.phase===phase&&x.kind===kind&&x.mode!=='plain');
+  const td=row('td'),digest=row('code',match.logits.slice(0,12));
+  digest.title=match.logits;digest.tabIndex=0;
+  digest.onclick=()=>{digest.textContent=digest.textContent.length===12?match.logits:match.logits.slice(0,12)};
+  digest.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();digest.click()}};
+  td.append(digest);tr.append(td)
+ }
+ $('proof').append(tr);
+}
+const duration=ms=>ms<1?ms.toFixed(3)+' ms':(ms/1000).toFixed(2)+' s';
+function paint(){
+ const item=data.cases[index],r=item.replies[mode],schedule=choices.indexOf(mode);
+ $('label').textContent=label[mode];
+ $('strip').replaceChildren();
+ const writer=schedule>=0&&!!(schedule&1),search=schedule>=0&&!!(schedule&2);
+ $('w').setAttribute('aria-pressed',String(writer));$('s').setAttribute('aria-pressed',String(search));
+ $('strip').style.display=schedule<0?'none':'grid';
+ for(const [k,x] of ['Entry','Pass 1','Pass 2','Pass 3','Exit'].entries()){
+   const a=row('div'),b=row('div');a.className='phase';b.className='bar';
+   for(let n=0;n<(k===0||k===4?6:12);n++){
+     const mark=row('i');mark.className=k===2?(search?'s':''):(writer?'w':'');b.append(mark)
+   }a.append(b,row('div',x));$('strip').append(a)
+ }
+ $('caption').textContent=schedule<0?'Comparing another method. Choose either switch to return to the pass schedule.':'48 block visits per token. The writer acts on the outer layers and passes 1 and 3. Search acts on pass 2.';
+ const result=(v,z)=>{let el=$(v+'Result');el.textContent=z;el.classList.toggle('miss',!r[v])};
+ function cost(k){
+  const extra=r[k+'_extra'],ms=r[k+'_ms'];
+  return extra===undefined?'Application code · '+duration(ms):duration(ms)+' · '+extra+' role and example tokens'+(r[k+'_first']?' · includes setup':' · cached role')
+ }
+ result('search',r.search?'Correct':'Missed');
+ result('code',r.code?'324/324 passed':!r.ended?'Incomplete':!r.syntax?'Invalid syntax':r.matches+'/324 passed');
+ for(const k of ['search','code']){$(k).textContent=item[k];$(k+'Cost').textContent=cost(k)}
+ $('action').textContent=plans[r.action]||'No plan';
+ $('expected').textContent='Expected '+plans[item.expected].toLowerCase()+'.';
+ $('shape').hidden=!r.header;
+ $('shape').textContent=r.header?'The body passed all 324 inputs after adding the requested function declaration. The original still scores zero.':'';
+ $('output').textContent=r.text||'No function returned.';
+ $('table').replaceChildren();
+ for(const [k,title] of Object.entries(label)){
+  const rec=data.cases.map(c=>c.replies[k]),total=rec.reduce((a,q)=>a+q.search_ms+q.code_ms,0);
+  const tr=row('tr'),td=row('td'),b=row('button',title);
+  if(k===mode){
+   tr.className='selected';b.setAttribute('aria-current','true');
+   const extra=schedule>0?' · '+((+writer + +search)*12740).toLocaleString('en-US')+' B':'';
+   $('stats').textContent=rec.filter(z=>z.search&&z.code).length+'/8 pairs'+extra;
+  }
+  b.onclick=()=>{choose(k);$('label').scrollIntoView({block:'center'})};
+  td.append(b);tr.append(td);
+  for(const count of [rec.filter(z=>z.search).length,rec.filter(z=>z.code).length,rec.filter(z=>z.search&&z.code).length])tr.append(row('td',count+'/8'));
+  tr.append(row('td',duration(total)));$('table').append(tr)
+ }
+}
+paint();
+</script>
+</body>
+</html>
