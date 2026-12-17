@@ -11,6 +11,8 @@ remains unchanged.
 
 [What counts as progress](INTENT.md) · [Why the single-role studies stopped](inkling_warp_v16/AUDIT.md) · [Twenty-job development task](inkling_warp_v16/TASK.md)
 
+[Sixteen feedback turns per job](inkling_warp_v16/PLAIN.md) raised joint accuracy from 101 to 104 of 160 on the primary reader. [Application rules](inkling_warp_v16/RULES-RESULT.md) got 110.
+
 ## Reversible Inkling specialization
 
 [Qwen checkpoint anchors](anchor_lifting_v2/README.md) fixed both earlier
