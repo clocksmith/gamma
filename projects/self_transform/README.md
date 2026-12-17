@@ -23,6 +23,8 @@ remains unchanged.
 
 [Keeping the corrected examples](inkling_warp_v16/CACHE.md) reached 128/160 on a physical GPU. Fourteen of the twenty jobs improved relative to base Inkling. Storing the conversations separately cost 6.42 GB of host snapshots.
 
+[A simple confidence warning](inkling_warp_v16/options/RESULT.md) caught 28 of 32 later errors by flagging 55 requests. The four missed errors rule out automatic trust. A limit on choosing a second complete answer explains why even the best fixed pair of recorded histories cannot reach 90% here.
+
 [Using rules for uncertain choices](inkling_warp_v16/consult/FALLBACK.md) reached 141/160 after trying ten cutoffs on those answers. This is exploratory and includes 19 minutes of separate rule authoring. [Sharing one history](inkling_warp_v16/branch/RESULT.md) cut retained buffers to 2.98 GB while reproducing all 500 reference replies. Small corrections raised later accuracy from 128 to 132. Over all 480 original requests they added just two successes. Restoring one deleted job took 37.61 s.
 
 [Keeping all experts directly accessible](inkling_warp_v16/resident/RESULT.md) reproduced the 500 decisions on Jupiter. The recorded worker time fell from 1,617 to 1,009 seconds and the peak tracked device requirement rose to 21.24 GB. [All twenty jobs transferred](inkling_warp_v16/delivery/RESULT.md) from AMD to NVIDIA. After correction 158/160 answers agreed. The first answer took a median 215.46 seconds per job on Orin. [Keeping mistakes and new answers](inkling_warp_v16/surprise/RESULT.md) cut stored history by 48.8%. It gained one correct request in the later 160 and lost two across all 480.
