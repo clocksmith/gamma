@@ -1,0 +1,7 @@
+# Freeze the compiled files at the feedback boundary
+
+**Only the first 320 state pairs enter the compiler.** For each of the cached and retrieved demonstration queues, commit the file digests before transferring the complete states for later scoring. A feedback case contains two sets of six FP32 vectors with 2,304 entries each. Copy exactly 35,389,440 bytes from the beginning of the state stream after the worker reports the checkpoint at index 319. Check the remote and local digests and enforce the [frozen input checks](../fit.py). The solver can see the queue text and prior feedback. It only uses job membership, profile and the first 320 labels. No answer from the final eight requests belongs to a fit.
+
+Each `.sha256` lists the fit ledger, 180 packed programs and 20 real-valued comparison directions. A second fit in a new process must reproduce all 200 data files. Timing fields in its ledger will differ. Reconstructing the full data requires the same checkpoint, raw captured states and original numerical environment. The public evidence package for a completed run contains the programs and digests. The [row checker](../check.mjs) tests the programs against checkpoint words separately. None of these checks grade later decisions.
+
+The underlying open requests were already used in the [plain stream](../../PLAIN.md). This ordering prevents feeding new labels to the programs. It does not restore blindness to an existing development panel.
