@@ -9,7 +9,7 @@ remains unchanged.
 
 ## Learning from corrections
 
-[Can the same request need different answers for two projects?](inkling_warp_v17/PLAN.md) The [two-job rehearsal](inkling_warp_v17/practice/RESULT.md) recovered both survivors after removal. The full study covers 40 project roles. No learning effect follows from the rehearsal.
+[Can the same request need different answers for two projects?](inkling_warp_v17/PLAN.md) The [two-job rehearsal](inkling_warp_v17/practice/RESULT.md) recovered both survivors after removal. A [second device](inkling_warp_v17/bridge/PRACTICE.md) reproduced both practice decisions from the files without seeing the feedback. The full study covers 40 project roles. No learning effect follows from the rehearsal.
 
 [Compare 84 recorded configurations](inkling_warp_v16/ledger/RESULT.md) or [inspect individual decisions offline](inkling_warp_v16/ledger/view/README.md). Keeping each job’s feedback raised Inkling from 101 to 128 of 160 later requests. A private correction reached 132. The comparison covers accuracy, memory, timing and which costs remain unmeasured.
 
