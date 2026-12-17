@@ -6,6 +6,8 @@ On [conversational CI requests](language/RESULT.md) ordinary code solved 113 of 
 
 [Four private checks](preview/RESULT.md) gave 45/64 exact drafts. Eight cached examples gave 52. The files took the lead on nine drafts and lost it on sixteen. Every surviving score was stable over 1,024 changes of active checks. Correctness and total cost still govern the decision.
 
+[Four short question files](branches/RESULT.md) reproduced 337 full outputs from separate questions while saving 18.59% in the within-run comparison. Both versions judged only 17/64 drafts correctly. This passes the numerical and speed checks alone.
+
 ## Assistant calls
 
 On a separate set of 128 open requests, choosing examples or an edit by domain got **76** on replay. The best fixed prompt policy, retrieval with phrase check, got **74**. The best edit before application checks got **65** with all 15 original facts preserved. The 90% target requires **116**.

@@ -1,6 +1,6 @@
 # Independent questions in one Reploid turn
 
-[Study and stop conditions](PLAN.md) · [Pinned inputs and code](FREEZE.sha256)
+[Measured results](RESULT.md) · [Numerical repair](WIDTH.md) · [Study and stop conditions](PLAN.md) · [Pinned inputs and code](FREEZE.sha256)
 
 This is an open GPU experiment on four short questions. It uses the [existing review material](../preview/README.md). The branch code only runs in a derived research worker. It does not modify Doppler or the Reploid service. The portable files contain ordinary question text, token IDs and a checkpoint reference. The worker checks the whole bundle against a pinned SHA-256. A checksum alone would not establish authorship.
 

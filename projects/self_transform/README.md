@@ -114,6 +114,10 @@ after one model reading. Independent files correctly answered all four on
 45/64 drafts, against 52 for eight cached examples. The files caught every
 disclosure in the 64 drafts and raised four false alarms.
 
+On the same drafts, [four isolated questions](inkling_warp_v15/branches/RESULT.md)
+saved 18.59% over separate calls. They reproduced all 337 compared output
+hashes but answered all four correctly on only 17/64 drafts.
+
 On the coding task, [delayed application](inkling_warp_v15/REPLY-RESULT.md)
 after a supplied declaration gave 16/16. A [terminal intervention](inkling_warp_v15/TAPE-RESULT.md)
 allowed exact reuse of measured histories, but one [repeat fit](inkling_warp_v15/REPEAT-RESULT.md)
