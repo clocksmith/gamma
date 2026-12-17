@@ -13,6 +13,8 @@ remains unchanged.
 
 [What counts as progress](INTENT.md) · [Why the single-role studies stopped](inkling_warp_v16/AUDIT.md) · [Twenty-job development task](inkling_warp_v16/TASK.md)
 
+[Undoing the latest correction](inkling_warp_v16/book/RESULT.md) recovered the earlier answer in all 20 jobs while the other job in each pair stayed exact. Keeping two revisions cost 645,157 file bytes and 3.06 GB of shared history buffers after teaching.
+
 [In a 30-turn conversation](inkling_warp_v16/chat/RESULT.md), one private Reploid worker used 20 lessons and committed visible answers. All 40 applications matched their isolated results. Thirty were correct. After removing every lesson, replay from visible text recovered each turn's exact internal state. [Revising one correction](inkling_warp_v16/book/PLAN.md) is a separate test.
 
 [Sixteen feedback turns per job](inkling_warp_v16/PLAIN.md) raised joint accuracy from 101 to 104 of 160 on the primary reader. [Application rules](inkling_warp_v16/RULES-RESULT.md) got 110.
