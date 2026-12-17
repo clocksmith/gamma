@@ -23,6 +23,8 @@ remains unchanged.
 
 [Keeping the corrected examples](inkling_warp_v16/CACHE.md) reached 128/160 on a physical GPU. Fourteen of the twenty jobs improved relative to base Inkling. Storing the conversations separately cost 6.42 GB of host snapshots.
 
+[Choosing question order from earlier mistakes](inkling_warp_v16/position/RESULT.md) got 126/160 against 128 unchanged. Even choosing each correct field from either order after the fact reached only 131.
+
 [A simple confidence warning](inkling_warp_v16/options/RESULT.md) caught 28 of 32 later errors by flagging 55 requests. The four missed errors rule out automatic trust. A limit on choosing a second complete answer explains why even the best fixed pair of recorded histories cannot reach 90% here.
 
 [Using rules for uncertain choices](inkling_warp_v16/consult/FALLBACK.md) reached 141/160 after trying ten cutoffs on those answers. This is exploratory and includes 19 minutes of separate rule authoring. [Sharing one history](inkling_warp_v16/branch/RESULT.md) cut retained buffers to 2.98 GB while reproducing all 500 reference replies. Small corrections raised later accuracy from 128 to 132. Over all 480 original requests they added just two successes. Restoring one deleted job took 37.61 s.
