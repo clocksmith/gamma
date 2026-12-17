@@ -15,6 +15,8 @@ remains unchanged.
 
 [In the local text client](inkling_warp_v16/owner/RESULT.md), a 2,566-byte print lesson survived a second process. Removing the lesson preserved a 3,064-token conversation, independently reconstructed on the device. Loading the file took 2.57 seconds after startup.
 
+[Reusing a verified chat](inkling_warp_v16/quiet/RESULT.md) cut the median of two undo commands from 171.97 to 0.43 ms. The 46-command process went from 229.13 to 225.13 seconds, including startup and final reconstruction. A second process recovered the same visible turn and two facts.
+
 [Undoing the latest correction](inkling_warp_v16/book/RESULT.md) recovered the earlier answer in all 20 jobs while the other job in each pair stayed exact. Keeping two revisions cost 645,157 file bytes and 3.06 GB of shared history buffers after teaching.
 
 [In a 30-turn conversation](inkling_warp_v16/chat/RESULT.md), one private Reploid worker used 20 lessons and committed visible answers. All 40 applications matched their isolated results. Thirty were correct. After removing every lesson, replay from visible text recovered each turn's exact internal state. [Revising one correction](inkling_warp_v16/book/PLAN.md) is a separate test.
