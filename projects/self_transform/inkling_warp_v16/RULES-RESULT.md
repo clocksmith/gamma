@@ -1,0 +1,15 @@
+# Handwritten rules answered both questions on 110 of 160 new items
+
+**A separate solver author used the job titles, questions and 16 answered items per job to write [ordinary application code](ordinary.py).** The author never saw the private policy, the final eight items per job or their labels. Two fresh processes reproduced every decision. It got 138/160 first questions and 128/160 second questions right. Both must be right. Per-job results ranged from three to seven of eight. [Per-job grading](receipts/ordinary/grade.json) · [Predictions](receipts/ordinary/predictions.json)
+
+The [preparation log](receipts/ordinary/timing.json) reports 1,145.672 seconds including rule writing, feedback checks and 272 self-authored examples. That averages 57.28 seconds per job. Individual job times are unknown. This uses an outside coding agent. It is a practical competitor when someone can prepare software, with no demonstration of on-device learning. All 320 feedback items informed the code. Its perfect fit on them is in-sample.
+
+The source is 73,064 bytes for all 20 jobs. The [first](receipts/ordinary/ledger.json) and [second](receipts/ordinary/again.json) local CPU runs spent 4.59 and 4.60 milliseconds on the 160 final predictions in total after loading. Peak process memory in the first was 24,330,240 bytes. These are ARM Mac measurements without a chat UI or network. They exclude preparation. Compare equivalent preparation and serving costs before claiming a deployment win. The [planning margin](PLAN.md) still fits, at 110 + 8 = 118 of 160.
+
+## Practice and reproducibility
+
+After [two setup failures](PRACTICE.md), the [replacement check](receipts/practice/passed/events.jsonl) completed all six practice requests, two intervening-job repeats, selective file removal and recovery. An independent numerical implementation regenerated all 20 files byte for byte and agreed on all 60 scores to a maximum absolute difference of 1.34e-15. The Python verifier originally nested the two digests in a list. The corrected verifier matches the stored flat three-element record. No GPU results were changed. Practice data never count for quality or timing.
+
+Run `python3 -B rebuild_open.py` to regenerate the fictional data, check adjudication, rebuild the exact feedback supplied to the solver and reproduce the entire grade. For the private GPU evaluator use `python3 -B rebuild_open.py /new/empty/path` with a path that does not yet exist. Keep `truth.json`, the author files and grading separate from model requests. The [input builder](inputs.py) serializes only feedback for the first 320 items.
+
+The [trace checker](verify.py) verifies order, model and worker identity, single-process visits, response and feedback sequencing, repeats, file digests, earlier chat probes and bank recovery. The [numerical replay](replicate.py) uses a separate transform and least-squares implementation. It requires the recorded state samples and local job files. Its check on the same traces does not substitute for an independent run on fresh tasks. This is open development.
