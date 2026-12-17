@@ -1,0 +1,7 @@
+# Shared history on Jupiter, practice
+
+**The short trial preserved the owner’s original conversation and rebuilt one removed job from its 394-byte record.** On the Radeon peer, the worker used the same [two-job practice sequence](PLAN.md) as [Orin](ORIN.md). The run checked two feedback rounds, the next request for each job, two repeats, a cold reimport and the original facts. All eight requests completed. The provider activity counter stayed unchanged during the six non-repeat requests.
+
+The two history records were 394 and 421 bytes. Four images shared 341,236,140 bytes of host buffers including indexes and scratch after learning. Rebuilding the 100-token job took 5.22 s including reading, storage and verification. The entire run took 183.83 s. Tracked device allocations peaked at 13,512,684,896 bytes. The maximum sampled worker RSS in the event stream was 9,090,244,608 bytes, which includes the staged expert bank. These are separate counters on unified memory.
+
+This is a technical check. Use the [public transcript](amd-practice.zip) to check the full-bank comparison before any later scoring. Re-open to a new destination with `python3 -B records.py open branch/amd-practice.zip "$OUT"` and run `python3 -B branch/correct.py receipts "$OUT" --smoke`. The private sample and catalog checks ran on their original files. The public transcript exposes their hashes. No existing sealed inputs were accessed.
