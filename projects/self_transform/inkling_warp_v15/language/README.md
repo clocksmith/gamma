@@ -4,6 +4,17 @@ This open development comparison puts conversational change requests through [Re
 
 [Predeclared comparison](PROTOCOL.md) · [Request pairs](requests.json) · [Independent rules](referee.py) · [Code rival](ordinary.mjs) · [Source checksums](CONTROL.sha256)
 
+## Regrade without a GPU
+
+[The original planner got 113 of 128 decisions right](RESULT.md). The revised parser then [failed on seven of 32 new requests](followup/RESULT.md). All inputs here are fictional. Use Python 3.11 or later with tokenizers and Node 22. To run the interactive comparison, open the generated HTML in a browser. It runs the two ordinary parsers locally. Model answers appear only for the original measured text and defaults. Nothing launches a job or sends user input.
+
+~~~sh
+shasum -a 256 -c RESULT.sha256
+python3 -B verify.py
+(cd followup && python3 -B score_control.py)
+python3 -B desk.py /tmp/inkling-policy.html
+~~~
+
 ## Reconstruction
 
 Start in this directory with an unused staging directory, a separate temporary scoring folder and the original repository objects present. Requirements match [Step 1](../step1/README.md). The operator supplies the tokenizer path, the Doppler and Reploid checkout paths, and the existing model. Keep the evaluator and keys off the inference host.

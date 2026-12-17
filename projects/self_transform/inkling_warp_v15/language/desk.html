@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Switch a project policy</title>
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0 auto;padding:clamp(12px,4vw,54px);max-width:1060px;background:#f3f5ef;color:#162f30;font:16px/1.55 system-ui,sans-serif}
+h1{font-size:clamp(32px,4vw,50px);letter-spacing:-.042em;line-height:1.13;margin:10px 0}
+h2{font-size:20px;line-height:1.2;margin:6px 0}
+p{margin:7px 0}
+small{font:600 12px/1.45 ui-monospace,monospace;letter-spacing:.05em;text-transform:uppercase;color:#45625f}
+main{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:15px;margin:20px 0 15px}
+article,.results{padding:clamp(14px,2.3vw,24px);border-radius:14px;background:white;border:1px solid #d1dcd3}
+aside{border-radius:14px;background:#123635;color:white;padding:24px}
+aside small{color:#b1cbd2}
+#plan{font-size:clamp(25px,3vw,34px);color:#b2ebc8;font-weight:620;letter-spacing:-.03em}
+#plan.bad{color:#ffc598}
+label{display:flex;flex-direction:column;gap:4px;margin:6px 0;font-size:14px;color:#3b5755;font-weight:550}
+button,select,textarea{padding:10px;border:1px solid #b1c6bf;border-radius:8px;background:white;color:#153f3a;cursor:pointer;font:16px system-ui,sans-serif;max-width:100%}
+button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #cb793b;outline-offset:2px}
+textarea{resize:vertical;width:100%;min-height:145px;line-height:1.5;cursor:text}
+.column{display:flex;gap:8px;flex-wrap:wrap}
+.column label{flex:1 1 90px}
+button{background:#eef5f1;font-weight:550}
+hr{border:none;border-top:1px solid #ffffff33;margin:19px 0}
+.note{font-size:14px;color:#48625e}
+aside .note{color:#c4ded1}
+.unit{border-bottom:1px solid #e3eae4;padding:9px 0}
+.meter{display:grid;grid-template-columns:minmax(10ch,1fr) minmax(80px,1.2fr) 78px;align-items:center;gap:10px;font-weight:500;font-size:15px}
+.meter b{text-align:right;font-variant-numeric:tabular-nums}
+.track{background:#e4eae3;border-radius:5px}
+.track i{display:block;height:10px;background:#278478;border-radius:5px}
+.detail{font-size:14px;color:#46635f}
+@media(max-width:650px){main{grid-template-columns:1fr}.meter{font-size:14px;grid-template-columns:1fr minmax(40px,.5fr) 68px}aside{padding:17px}}
+</style>
+</head>
+<body>
+<small>Reploid · Local simulation</small>
+<h1>Switch a project policy</h1>
+<p>Try the same request under two fictional team policies. The application code runs in this page. It never starts a job, reads a repository or sends your text anywhere.</p>
+<main>
+<article>
+<label>Example<select id="pick"></select></label>
+<label>Change request<textarea id="item" spellcheck="false" maxlength="720"></textarea></label>
+<div class="column">
+<label>Policy<select id="desk"><option>Harbor</option><option>Studio</option></select></label>
+<label>Test suite<select id="suite"><option>Unit</option><option>Full</option></select></label>
+<label>Runner<select id="runner"><option>Local</option><option>Cloud</option></select></label>
+</div>
+<div class="column"><button id="reset">Restore example</button><button id="more">Next example</button></div>
+</article>
+<aside aria-live="polite">
+<small>Revised parser</small><div id="plan"></div>
+<p id="outcome"></p>
+<hr>
+<small>Original parser</small><h2 id="first"></h2>
+<p id="rule" class="note"></p>
+<hr>
+<p class="note">The revision used the original 64 requests for debugging. The next 32 were written separately afterward. Check the proposed action before relying on it.</p>
+</aside>
+</main>
+<section class="results">
+<h2>How the four prompts compared</h2>
+<p class="note">Each bar shows complete plans on the same 128 development cases. Times are medians from a physical AMD GPU with a 3,000-token chat already prepared. They include errors.</p>
+<div id="lines"></div>
+<p class="note" id="caveat"></p>
+</section>
+<script>
+__ROUTE_CODE__
+const data=__ROUTE_DATA__;
+const el=id=>document.getElementById(id);
+const node=(kind,text)=>{const e=document.createElement(kind);if(text!==undefined)e.textContent=text;return e};
+const nameOf=s=>s==='stop'?'Stop':s==='ask'?'Ask for details':s.replace('run ','').replace(' ',' tests · ')+' runner';
+const methods={full:'Full policy',short:'Compressed + retrieval',bare:'Compressed alone',fixed:'Compressed + examples'};
+for(const [i,r] of data.rows.entries()){
+  const o=node('option',(i<64?'Original '+(i+1):'Fresh '+(i-63))+' · '+r.text.slice(0,33)+'…');o.value=i;el('pick').append(o)
+}
+function load(){
+  const x=data.rows[el('pick').selectedIndex];
+  el('item').value=x.text;el('runner').selectedIndex=x.h%2;el('suite').selectedIndex=x.h>>1;paint()
+}
+function paint(){
+  const saved=data.rows[el('pick').selectedIndex], text=el('item').value.trim();
+  const d=el('desk').selectedIndex,s=el('suite').selectedIndex,h=2*s+el('runner').selectedIndex;
+  const desk=el('desk').value, args=[text,desk,el('suite').value.toLowerCase(),el('runner').value.toLowerCase()];
+  const original=ordinary(...args),next=revised(...args),gold=saved.key[d*4+h],match=text===saved.text;
+  const visible=match&&saved.machine&&h===saved.h;
+  const disputed=match&&saved.other&&saved.other[d*4+h]!==gold;
+  el('plan').textContent=nameOf(next);el('plan').className=match&&next!==gold?'bad':'';
+  el('first').textContent=nameOf(original);
+  el('outcome').textContent=!match?'New wording. No reference answer.':disputed?'The two readers disagreed.':next===gold?'Matches the reference.':'Missed. Expected '+nameOf(gold)+'.';
+  el('rule').textContent=d?'Studio can run documentation tests during a pending audit. Dependencies stay local.':'Harbor stops for a pending audit. A dependency change needs approval and a cloud runner.';
+  const lines=el('lines');lines.replaceChildren();
+  for(const [method,title] of Object.entries(methods)){
+    const a=data.stats.quality[method].exact,t=data.stats.timing[method];
+    const unit=node('div'),row=node('div'),bar=node('div'),fill=node('i');
+    unit.className='unit';row.className='meter';bar.className='track';fill.style.width=a/128*100+'%';
+    bar.append(fill);row.append(node('span',title),bar,node('b',a+'/128'));unit.append(row);
+    const detail=node('p',(visible?'Here it chose “'+nameOf(saved.machine[d][method])+'”. ':'')+
+       t.reply_s.median.toFixed(2)+' s first reply · '+t.warm_s.median.toFixed(2)+' s warm');
+    detail.className='detail';unit.append(detail);lines.append(unit);
+  }
+  el('caveat').textContent=visible?'The selected request has a matching recorded GPU reply.':'There was no GPU run with this exact wording and these preferences. Only the two application parsers run here.';
+}
+el('pick').onchange=load;
+for(const id of ['desk','runner','suite'])el(id).onchange=paint;
+el('item').oninput=paint;el('reset').onclick=load;
+el('more').onclick=()=>{el('pick').selectedIndex=(el('pick').selectedIndex+1)%data.rows.length;load()};
+load()
+</script>
+</body></html>

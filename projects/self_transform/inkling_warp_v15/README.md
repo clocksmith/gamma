@@ -4,6 +4,8 @@
 
 [Current Rung 3 scorecard](RUNG.md) · [Ten research decisions and the promotion criteria](ROADMAP.md) · [Recount the evidence](#recount-without-a-device)
 
+On [64 conversational requests under two CI policies](language/RESULT.md), ordinary code solved 113 of 128 plans. The full prompt got 106 and compressed rules with retrieval got 91. Fixing the code closed the gap on the original requests. The revised planner missed [seven of 32 fresh ones](language/followup/RESULT.md). Only a simulation is available.
+
 A [15,967-byte program](BY-DOMAIN-RESULT.md) chose the edit for inbox and travel and examples elsewhere. It solved **76/128** on replay. The best unedited combination in hindsight tied it. The estimated CPU time difference at that score was 4.23%, below 5% before including setup and switching. An ordinary unmerged adapter can use the same program.
 
 The [query and output program](STAGES-RESULT.md) got 65/128. It solved 11 calls the domain rule missed and lost 22. Even choosing the right response from either on each request would give 87. The ten-point lead over 76 needs 89.

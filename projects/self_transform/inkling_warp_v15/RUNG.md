@@ -1,6 +1,10 @@
 # What would move Self-Transform past Rung 2?
 
-**Rung 2.** On 128 open requests, choosing examples or an edit by domain got **76** on replay. The best fixed prompt policy, retrieval with phrase check, got **74**. The best edit before application checks got **65** with all 15 original facts preserved. The 90% target requires **116**.
+**Rung 2.** On [conversational CI requests](language/RESULT.md) ordinary code solved 113 of 128, ahead of the full policy prompt at 106 and retrieval at 91. We repaired the code on those requests and skipped fitting an edit. The repair then missed [seven of 32 fresh requests](language/followup/RESULT.md), including a run recommendation for the wrong ticket. No CI action was taken.
+
+## Assistant calls
+
+On a separate set of 128 open requests, choosing examples or an edit by domain got **76** on replay. The best fixed prompt policy, retrieval with phrase check, got **74**. The best edit before application checks got **65** with all 15 original facts preserved. The 90% target requires **116**.
 
 Against the fixed ordinary controls, a ten-point lead needs **87** at matched cost. An ordinary external adapter can run the same domain rule. Against that expanded set of controls the comparison needs at least **89**. These counts do not replace the [original screens](ROADMAP.md).
 
