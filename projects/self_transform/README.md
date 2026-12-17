@@ -109,6 +109,11 @@ also favored simpler controls. Ordinary code solved 113/128 against
 106 for the full prompt and 91 for compressed rules with retrieval.
 The revised planner then missed [seven of 32 new requests](inkling_warp_v15/language/followup/RESULT.md).
 
+A [private draft review](inkling_warp_v15/preview/RESULT.md) asked four questions
+after one model reading. Independent files correctly answered all four on
+45/64 drafts, against 52 for eight cached examples. The files caught every
+disclosure in the 64 drafts and raised four false alarms.
+
 On the coding task, [delayed application](inkling_warp_v15/REPLY-RESULT.md)
 after a supplied declaration gave 16/16. A [terminal intervention](inkling_warp_v15/TAPE-RESULT.md)
 allowed exact reuse of measured histories, but one [repeat fit](inkling_warp_v15/REPEAT-RESULT.md)

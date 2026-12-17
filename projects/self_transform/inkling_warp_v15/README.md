@@ -4,6 +4,8 @@
 
 [Current Rung 3 scorecard](RUNG.md) · [Ten research decisions and the promotion criteria](ROADMAP.md) · [Recount the evidence](#recount-without-a-device)
 
+On [64 draft replies](preview/RESULT.md), four independent files read one model state trajectory and made all four correct judgments on 45 drafts. Eight cached examples got 52. The files caught one disclosure the prompt missed and raised four false alarms. [Recount all 19 methods](preview/README.md).
+
 [Two 12,740-byte skills](switch/RESULT.md) ran on separate visits in one local Reploid session. Removing either reproduced the other’s original answer and logit hash. Both active solved only 2/8 request pairs, against 7/8 with four cached examples. Ordinary code for search plus cached examples for writing solved 8/8 on replay. [Open the replay](switch/KIT.md).
 
 On [64 conversational requests under two CI policies](language/RESULT.md), ordinary code solved 113 of 128 plans. The full prompt got 106 and compressed rules with retrieval got 91. Fixing the code closed the gap on the original requests. The revised planner missed [seven of 32 fresh ones](language/followup/RESULT.md). Only a simulation is available.

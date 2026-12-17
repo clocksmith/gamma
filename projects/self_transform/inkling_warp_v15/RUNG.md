@@ -4,6 +4,8 @@
 
 On [conversational CI requests](language/RESULT.md) ordinary code solved 113 of 128, ahead of the full policy prompt at 106 and retrieval at 91. We repaired the code on those requests and skipped fitting an edit. The repair then missed [seven of 32 fresh requests](language/followup/RESULT.md), including a run recommendation for the wrong ticket. No CI action was taken.
 
+[Four private checks](preview/RESULT.md) gave 45/64 exact drafts. Eight cached examples gave 52. The files took the lead on nine drafts and lost it on sixteen. Every surviving score was stable over 1,024 changes of active checks. Correctness and total cost still govern the decision.
+
 ## Assistant calls
 
 On a separate set of 128 open requests, choosing examples or an edit by domain got **76** on replay. The best fixed prompt policy, retrieval with phrase check, got **74**. The best edit before application checks got **65** with all 15 original facts preserved. The 90% target requires **116**.

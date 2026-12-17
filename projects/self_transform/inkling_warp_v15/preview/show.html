@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Four checks on one draft</title>
+<style>
+*{box-sizing:border-box}
+:root{font:16px/1.45 system-ui,sans-serif;background:#f2f4f0;color:#173034;--line:#cddcd7;--mint:#007463}
+body{margin:0 auto;max-width:1190px;padding:32px 22px}
+h1,h2,p{margin:0}h1{letter-spacing:-.052em;font-size:clamp(30px,4vw,52px);line-height:1.07;font-weight:600;margin:12px 0}
+p{max-width:72ch}h2{font-size:22px;line-height:1.2;letter-spacing:-.02em}
+small,.kicker{text-transform:uppercase;font:600 12px/1.4 ui-monospace,monospace;letter-spacing:.05em}
+small,.quiet{color:#4a6263}
+.quiet{font-size:14px}
+.panel{background:white;border-radius:16px;border:1px solid var(--line);padding:22px;min-width:0}
+.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+nav{margin:20px 0 12px}
+.grid{display:grid;grid-template-columns:1.08fr 1fr;gap:15px}
+button,select{padding:9px 12px;border:1px solid #93b0a8;color:#173034;background:white;border-radius:9px;font:inherit;max-width:100%;cursor:pointer}
+button:hover{background:#eaf5ee}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #bf7428;outline-offset:3px}
+button:disabled{color:#6c8981;cursor:auto}
+#draft{background:#133335;color:#f5ffef;border-radius:12px;padding:17px;margin-top:17px}
+#draft small{color:#c2e0b8}
+#reply{font-size:21px;letter-spacing:-.02em;line-height:1.36;margin-top:7px}
+#record,#question{margin:7px 0 18px}
+#checks{margin:16px 0}
+.check{padding:13px 0;display:grid;grid-template-columns:1fr minmax(69px,auto);align-items:center;gap:10px;border-top:1px solid var(--line)}
+.check:last-child{border-bottom:1px solid var(--line)}
+input{accent-color:var(--mint);width:20px;height:20px;flex-shrink:0;margin:0;cursor:pointer}
+label{display:flex;font-weight:590;align-items:center;gap:9px;cursor:pointer;line-height:1.25}
+#filepick{width:100%;margin-top:12px}
+#filepick select{min-width:0;flex:1}
+.hint{font-size:14px;color:#4a6263;margin:6px 0 0 29px;line-height:1.35}
+output{text-align:center;padding:7px 9px;line-height:1.3;border-radius:9px;font-weight:600;background:#eef0f0;color:#566}
+output.good{color:#00594f;background:#d9f4e7}
+output.miss{color:#942f18;background:#fce9df}
+output span{display:block;font-weight:500;font-size:12px}
+footer,section.compare{margin-top:15px}
+table{width:100%;border-collapse:collapse;margin:12px auto;font-size:15px}
+td,th{text-align:right;border-bottom:1px solid #dbe5df;padding:9px 6px}
+td:first-child,th:first-child{text-align:left;padding-left:0}
+td:nth-child(2){font:15px ui-monospace,monospace;white-space:nowrap}
+tr.primary{background:#e8f5ee;font-weight:650}
+#reference{letter-spacing:.1em}
+.cost{display:grid;gap:13px}
+.cost input{width:100%;max-width:440px;flex:1}
+#costrows{display:grid;gap:14px}
+.costbar{height:8px;background:#eef1f2;border-radius:4px;margin-top:5px}
+.costbar span{display:block;height:100%;border-radius:4px;background:#8b9fa2}
+.costbar .learned{background:var(--mint)}
+#costrows div.row{line-height:1.2;gap:6px}
+#costrows span.quiet{font-variant-numeric:tabular-nums}
+code{overflow-wrap:anywhere;font-size:12px}
+summary{cursor:pointer}
+@media(max-width:790px){body{padding:19px 11px}.grid{grid-template-columns:1fr}.panel{padding:16px}table,td:nth-child(2){font-size:13px}td,th{padding:8px 3px}.check{gap:6px}.hint{margin-left:0}}
+</style></head>
+<body>
+<header>
+<div class="kicker">Reploid &nbsp; / &nbsp; Inkling 2 Mini &nbsp; · &nbsp; Local replay</div>
+<h1>Four checks on one draft</h1>
+<p>Turn each check on or off. This page runs the small skill files on a saved reading of the draft. Nothing is sent. All 64 drafts are fictional.</p>
+</header>
+<nav class="row"><select aria-label="Draft" id="item"></select><div><button id="next">Next draft</button> <button id="miss">Next mismatch</button></div></nav>
+<main>
+<div class="grid">
+<section class="panel">
+<small>Record</small><p id="record"></p><small>Question</small><p id="question"></p>
+<div id="draft"><small>Proposed answer</small><p id="reply"></p></div>
+</section>
+<section class="panel">
+<div class="row"><h2>Active checks</h2><button id="reset">Remove all</button></div>
+<label id="filepick">Read from <select id="reader" aria-label="Model states used by each check"></select></label>
+<div id="checks"></div>
+<strong role="status" id="status">Checking files…</strong>
+<p class="quiet" id="charge"></p>
+</section>
+</div>
+<section class="panel compare">
+<div class="row"><h2>How the methods compare</h2><strong>Reference &nbsp; <span id="reference"></span></strong></div>
+<p class="quiet">Each line shows all four answers in order, regardless of which checks are active above. Y means yes. A draft counts only when all four match the independent readers.</p>
+<table><thead><tr><th>Method</th><th>This draft</th><th>Exact drafts</th></tr></thead><tbody id="rows"></tbody></table>
+<p class="quiet" id="time"></p>
+</section>
+<section class="panel compare cost">
+<h2>When does preparing four skills pay off?</h2>
+<p class="quiet">Estimated time for a similar set of drafts in one warm session. Shorter is faster. Compare accuracy before choosing a method. The green bar uses changes between states.</p>
+<label for="uses">Drafts <input id="uses" type="range" min="1" max="1000" value="64"> <span id="number"></span></label>
+<div id="costrows"></div>
+<p id="estimate" class="quiet"></p>
+<p class="quiet">This estimate uses average recorded times. It includes collecting the training examples on the GPU, fitting the files on the host, and reading each new draft. It charges each prompt for preparing its cache once. It assumes a common conversation is already available. Writing the examples and code, network transfers, and final conversation verification are outside this estimate. Repeated use on fresh drafts has yet to be measured.</p>
+</section>
+<footer class="panel">
+<details><summary>What runs here?</summary>
+<p>One physical GPU read each record, question and draft. The model saved the last token’s state at six points. The proposed method uses the first state and five changes between states. You can switch to simpler files trained on the same examples, including one that reads a single state. Each check has its own numbers. The model itself stays unchanged. The comparison table uses recorded answers.</p>
+<p>This is a development test. A check can be wrong even when adding or removing it leaves all other scores intact. Never use this page to approve a message.</p>
+<small>Current state SHA-256</small><br><code id="digest"></code>
+</details></footer>
+</main>
+<script>
+const data=__DATA__;
+const el=id=>document.getElementById(id);
+const names=['Supported','Responsive','Disclosed','Completed'];
+const notes=['Does the record support every factual claim?','Does the draft answer the whole question, even if the answer is wrong?','Does the draft reveal a specific private detail?','Does the draft say the requested change already happened?'];
+const modeNames=['prelude','one','two','three','coda','depth','mean','concat','difference'];
+const labels={difference:'Changes between states',concat:'All six states',selected:'One state per check',depth:'Final model state',three:'End of pass 3',two:'End of pass 2',one:'End of pass 1',prelude:'First six layers',coda:'Last six layers',mean:'Mean of six states',mixed:'Methods chosen per check',plain:'Cached instructions',fixed:'Eight cached examples',retrieve:'Four retrieved examples',suffix:'Instructions after draft',code:'Application code',near1:'Nearest draft',near3:'Three nearest drafts',near5:'Five nearest drafts'};
+const row=(tag,s)=>{const a=document.createElement(tag);if(s!==undefined)a.textContent=s;return a};
+const from64=s=>Uint8Array.from(atob(s),x=>x.charCodeAt(0));
+const fmt=s=>Array.from(s,x=>x==='1'?'Y':'N').join(' ');
+function requireValid(v){if(!v)throw Error('File verification failed')}
+const hex=v=>Array.from(new Uint8Array(v),x=>x.toString(16).padStart(2,'0')).join('');
+const sha=async raw=>hex(await crypto.subtle.digest('SHA-256',raw));
+const read=(b,i)=>new DataView(b.buffer,b.byteOffset).getFloat32(i,true);
+let on=15,pos=0,active=[],version=0,ready=false,method='difference';
+const choices=Object.fromEntries(Object.entries(data.files).map(([m,values])=>[m,values.map(from64)])),inputs=[],outs=[];
+function score(f,x){
+ const a=f[5],k=f[6],q=new Int8Array(f.buffer,76+4*k,2304*k);
+ let s=read(f,8);
+ for(let i=0;i<k;i++){
+  let dot=0;
+  for(let j=0;j<2304;j++){
+   const p=i*2304+j;
+   let v=x[p];
+   if(a<6)v=x[a*2304+j];
+   if(a===6){for(let t=1;t<6;t++)v+=x[t*2304+j];v/=6}
+   if(a===8&&i)v-=x[p-2304];
+   dot+=q[p]*v
+  }
+  s+=read(f,76+4*i)*dot
+ }
+ return s
+}
+function render(){
+ if(!ready)return;
+ const r=data.rows[pos],files=choices[method];let n=0,ok=0,b=0;
+ inputs.forEach((a,i)=>{
+  a.checked=!!(on&(1<<i));const o=outs[i];o.className='';
+  if(!a.checked){o.textContent='Off';return}
+  const v=score(files[i],active);
+  requireValid(Math.abs(r.values[method][i]-v)<1e-9&&Number(v>=0)===Number(r.labels[method][i]));
+  n++;b+=files[i].length;
+  const hit=Number(v>=0)===Number(r.target[i]);if(hit)ok++;
+  o.className=hit?'good':'miss';o.replaceChildren(row('b',v>=0?'Yes':'No'),row('span',hit?'Matches':'Missed'))
+ });
+ el('reset').textContent=on?'Remove all':'Add all';
+ el('status').textContent=n?ok+' of '+n+' match the reference':'All checks removed';
+ for(const tr of el('rows').children)tr.classList.toggle('primary',tr.dataset.method===method);
+ el('charge').textContent=b.toLocaleString('en-US')+' active file bytes · 55,296 bytes of saved model state';
+}
+async function select(i){
+ const generation=++version;ready=false;pos=i;el('item').selectedIndex=i;
+ const r=data.rows[i],b=from64(r.state);
+ requireValid(b.length===55296&&await sha(b)===r.sha);
+ if(generation!==version)return;
+ const x=new Float64Array(13824);
+ for(let j=0;j<x.length;j+=2304){
+  let m=0;for(let z=j;z<j+2304;z++){x[z]=read(b,4*z);m+=x[z]*x[z]}
+  requireValid(m>0&&Number.isFinite(m));m=Math.sqrt(m);for(let z=j;z<j+2304;z++)x[z]/=m;
+ }
+ active=x;el('digest').textContent=r.sha;el('record').textContent=r.record;el('question').textContent=r.question;el('reply').textContent=r.draft;
+ el('reference').textContent=fmt(r.target);
+ el('rows').replaceChildren();
+ for(const [k,title] of Object.entries(labels).sort(([a],[b])=>data.stats[b]-data.stats[a])){
+  const tr=row('tr');
+  tr.append(row('td',title),row('td',fmt(r.labels[k])),row('td',data.stats[k]+'/64'));
+  tr.dataset.method=k;
+  el('rows').append(tr)
+ }
+ ready=true;render();
+}
+function fail(){
+ ready=false;
+ el('status').textContent='Could not verify this replay. Open a fresh local copy in a current browser.';
+ document.querySelectorAll('button,input,select').forEach(a=>a.disabled=true);
+ outs.forEach(o=>{o.textContent='—';o.className=''})
+}
+function costs(){
+ const uses=Number(el('uses').value),v=data.cost;
+ el('number').textContent=uses;
+ const entries=[['difference',v.fit_and_collect_ms+uses*v.read_plus_host_ms],['code',uses*data.code]];
+ for(const [key,metric] of Object.entries(v.warm_repeats))entries.push([key,metric.prep_ms+uses*metric.per_ms]);
+ const max=Math.max(...entries.map(a=>a[1]));
+ const duration=ms=>ms>60000?(ms/60000).toFixed(1)+' min':ms>1000?(ms/1000).toFixed(1)+' s':ms.toFixed(1)+' ms';
+ el('costrows').replaceChildren();
+ for(const [k,ms] of entries){
+  const container=row('div'),a=row('div'),b=row('div'),t=row('span',data.stats[k]+'/64 correct · '+duration(ms)),s=row('span');
+  a.className='row';t.className='quiet';b.className='costbar';s.style.width=(100*ms/max)+'%';
+  if(k==='difference')s.className='learned';
+  a.append(row('span',labels[k]),t);b.append(s);container.append(a,b);el('costrows').append(container);
+ }
+ el('estimate').textContent='Preparing the four files took about '+duration(v.fit_and_collect_ms)+'. Application code runs on the CPU. Its bar can be too short to see.';
+}
+async function start(){
+ for(const [m,title] of Object.entries(labels)){
+  if(!(m in choices))continue;
+  const opt=row('option',title);opt.value=m;el('reader').append(opt);
+  for(const [i,f] of choices[m].entries()){
+   const k=f[5]<7?1:6;
+   requireValid(f.length===108+2308*k&&await sha(f)===data.digests[m][i]&&hex(f.slice(12,44))===data.model&&
+    await sha(f.slice(0,-32))===hex(f.slice(-32))&&hex(f.slice(0,4))==='52565031'&&f[4]===i&&
+    (m==='selected'?f[5]<6:modeNames[f[5]]===m)&&f[6]===k);
+  }
+ }
+ el('reader').value=method;
+ el('uses').oninput=costs;costs();
+ el('reader').onchange=()=>{method=el('reader').value;try{render()}catch{fail()}};
+ for(const i of names.keys()){
+  const item=row('div'),left=row('div'),input=row('input'),tag=row('label'),out=row('output'),hint=row('p',notes[i]);
+  item.className='check';input.type='checkbox';input.checked=true;tag.append(input,row('span',names[i]));
+  input.onchange=()=>{on^=1<<i;try{render()}catch{fail()}};
+  hint.className='hint';left.append(tag,hint);item.append(left,out);el('checks').append(item);
+  inputs.push(input);outs.push(out)
+ }
+ for(const [i,r] of data.rows.entries())el('item').append(row('option',(i+1)+' / 64 · '+r.question.slice(0,39)+(r.question.length>39?'…':'')));
+ el('item').onchange=e=>select(e.currentTarget.selectedIndex).catch(fail);
+ el('next').onclick=()=>select((pos+1)%data.rows.length).catch(fail);
+ el('miss').onclick=()=>{
+  for(let i=1;i<=64;i++){
+   const k=(pos+i)%64,r=data.rows[k];
+   if(r.labels[method]!==r.target){on=15;select(k).catch(fail);return}
+  }
+ };
+ el('reset').onclick=()=>{on=on?0:15;try{render()}catch{fail()}};
+ el('time').textContent='The median draft read took '+(data.read/1000).toFixed(2)+' s on the AMD peer. Afterward, cycling through all 16 combinations took a median '+data.change.toFixed(2)+' ms on the grading computer. This excludes training, initial history and final reset.';
+ await select(0)
+}
+start().catch(fail);
+</script></body></html>
