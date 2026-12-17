@@ -15,6 +15,8 @@ remains unchanged.
 
 [Keeping the corrected examples](inkling_warp_v16/CACHE.md) reached 128/160 on a physical GPU. Fourteen of the twenty jobs improved relative to base Inkling. Storing the conversations separately cost 6.42 GB of host snapshots.
 
+[Using rules for uncertain choices](inkling_warp_v16/consult/FALLBACK.md) reached 141/160 after trying ten cutoffs on those answers. This is exploratory and includes 19 minutes of separate rule authoring. The [next test](inkling_warp_v16/branch/PLAN.md) checks how much of the original cache can be shared without changing a single decision.
+
 ## Reversible Inkling specialization
 
 [Qwen checkpoint anchors](anchor_lifting_v2/README.md) fixed both earlier
