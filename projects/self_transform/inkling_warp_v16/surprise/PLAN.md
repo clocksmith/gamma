@@ -1,0 +1,23 @@
+North-star link: Teach one assistant from 320 confirmations and corrections across 20 interleaved jobs, preserving the chat and keeping less material in each job's active history. Ask the assistant to decide what it needs to remember after it gives its own answer.
+Headroom check: The first 320 answers with all demonstrations contained 77 mistakes. Replaying the proposed storage policy on those predictions would keep 130 examples, saving 7,559 tokens or 1,486,159,872 bytes of KV rows. A quarter of the measured 2,975,334,400 bytes of retained buffers is 743,833,600. On the 160 later requests even the strongest exploratory combination, 141, has room for 19 more. Scores and memory must be remeasured because omissions change later responses.
+
+# Keep a correction when it teaches something new
+
+**Can the model keep its decisions just as useful with less live memory by writing only the examples that correct it or demonstrate a new answer?** This is a development test of online selection. It is ordinary prompt memory available to every method. It does not imply any special advantage from mutating a checkpoint.
+
+## What changes
+
+Use the [same twenty jobs](../TASK.md), order, two judgments, 3,000-token thread, single private scheduler, original 48 visits, [shared snapshots](../branch/PLAN.md) and [same direct expert placement](../resident/PLAN.md). Preserve the original service and all hardware guards. Keep all previous reserves closed. Use this rule unchanged for both the unscored two-job test and the 20-job physical run.
+
+1. Give the underlying model's two decisions before receiving any feedback. Tell the model the job, both questions, the current request and only prior retained examples. Its first raw answer goes into the second question.
+2. When the owner confirms or corrects both decisions, keep the example if either underlying decision was wrong or the confirmed combination is new to that job. Ignore future requests. A correct repeat releases its provisional snapshot immediately. Otherwise use the confirmed answers to extend the job and its portable lesson. There is no confidence cutoff.
+3. The main score uses only the model's two answers. Keep the original two optional output corrections as a separate comparison. Those receive observations for all 16 responses per job and cost another 14,880 bytes per job. They do not control the admission rule or enter the hidden history. A skipped example can still inform this secondary method. Saving prompt memory does not erase feedback from the study's private observation logs.
+4. Repeat all 20 first later requests and require exact device-local logits, activations, routes and decisions. Check the chat digest and both facts after learning and after clearing the jobs. Delete the first job's warm state, restore its own accepted examples from disk, and require identical history and verification. Check device weights, no logical expert queue uploads, complete source and exact order. Any failure stops this build.
+
+## Measure what matters
+
+Count per-job retained examples, bytes with indices and scratch, peak device allocations, RSS, learning and feedback time, total service time, preparation, switch, replies, repeats, verification, one cold reload and cleanup. Report indirect costs and service activity. The recorded readouts and audit of every capture add overhead. Keep the 60-second extra adaptation allowance per job from the [stream plan](../PLAN.md). A slower or less accurate tradeoff may be useful but cannot be described as free.
+
+Require at least one quarter fewer retained history bytes after learning versus the direct expert worker, at least as many correct complete later decisions as its unmodified examples (128/160), and no drop over the entire 480 requests (371/480) before advancing this rule on its own. Show the count of fixed and spoiled requests. Separately compare the optional correction with its original 132/160 and 373/480. If the primary criterion passes, challenge the gain with a fixed chronological list of the same per-job count, charging its construction and measuring actual bytes. Include first-of-each, retrieval, ordinary calibration and application code. A win here would still require comparison with trained adapters and the larger peer, blinded evaluation on fresh material and independent replay.
+
+The [earlier regime audit](../REGIME.md) found little leverage in changing the size of a readout. This method changes the next model input and the state that survives. The earlier [consultation rule](../consult/RESULT.md) chose among three model methods after gathering all three histories. Here one decision uses a single history online. If it fails, do not tune thresholds or reselect mistakes on the same answers.
