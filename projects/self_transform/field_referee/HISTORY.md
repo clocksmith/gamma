@@ -1,0 +1,12 @@
+North-star link: Before putting any recurring correction in the weights, check whether a small ordinary rule can recognize when to apply it and leave other actions alone.
+Headroom check: Six examples exist for each of 32 actions. Eighteen actions have at least four agreements on the first name. The old retrieval arm made 50 field errors even after getting the action right. Actual overlap and downstream repair are unknown.
+
+# A small lookup control
+
+This is a supplementary development comparison registered during the unlabeled physical run and before opening any development grades. It cannot change the [frozen decision](PLAN.md). No extra inference, no fitted thresholds and no new labels.
+
+Learn a separate record for each action from the existing six fitting examples in their original order. Keep the first role and the next role or STOP. At the first fork, leave a proposed name alone if any example used it there. Otherwise replace it only if one alternative wins a strict majority with at least three votes. At the second fork, use only examples with the same first role and apply the same rule. Require a legal continuation. If both would change, only apply the first change. The recorded baseline supplies the proposed name, never a reference field. For a zero-lookahead comparator also report forcing an alternative on complete agreement among at least three examples, including agreements with the proposal. The two controls are fixed separately. Neither consults a referee.
+
+Report the results with the first three examples and all six. Both operate over the same four-example retrieval trace drawn from the full pool. The earlier checkpoint only restricts this extra rule's evidence. This does not simulate a model that has seen only three examples. Measure direct and post-lookup accuracy, attempted changes, gains, damage, unavailable replacements, and transfer bytes for the extra record. Check action isolation and byte-exact detach/reattach of the extra rule, separately from physical model recovery. A logged intervention can establish exact outcomes under the frozen worker. It cannot price live serving, because a late decision may require rolling back to the field boundary and replaying the rest of the call.
+
+The primary threshold, roles and referral lists remain frozen. Report this control even if it loses. A simpler method with matching joint quality and verified lower cost would take priority over a specialist.
