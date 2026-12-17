@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Inkling · Project decisions</title>
+<style>@@SHEET@@</style>
+</head>
+<body>
+<header><div class="hwrap"><span class="brand"><svg role="presentation" aria-hidden="true" width="30" height="25" viewBox="0 0 30 25"><path d="M2 23V3L12 12V23ZM16 23V12L26 3V23Z" fill="currentColor"/><path d="M2 3L14 12L26 3" fill="none" stroke="#efb95f" stroke-width="3"/></svg>Inkling</span><span class="crumb">Self-Transform <span> / </span> Study 17</span><span class="tag">Offline replay</span></div></header>
+<main>
+<section class="intro">
+<div><div class="kicker">20 jobs · 40 project roles · development data</div>
+<h1>Same request, different decisions</h1>
+<p>Each job has two projects with different preferences. The owner supplies 16 judgments per project. Can Inkling get both decisions right on the next eight requests?</p></div>
+<div class="note"><strong id="dif"></strong><span>requests need a different answer for each project.</span></div>
+</section>
+<section class="methods" aria-label="Compare two methods">
+<article class="first"><label for="left">1 &nbsp; First method</label><select id="left"></select><div class="scoreline" id="lscore"></div></article>
+<article class="second"><label for="right">2 &nbsp; Second method</label><select id="right"></select><div class="scoreline" id="rscore"></div></article>
+</section>
+<div class="tools">
+<div class="filters" role="group" aria-label="Filter the same 160 requests">
+<button data-mode="all" aria-pressed="true">All</button>
+<button data-mode="conflict" aria-pressed="false">Projects disagree</button>
+<button data-mode="flip" aria-pressed="false">Different outcomes</button>
+<button data-mode="miss" aria-pressed="false">Both miss</button>
+</div>
+<div class="actions"><button id="swap">Swap</button><button id="reset">Reset</button></div>
+</div>
+<div class="overview" role="status" id="summary"></div>
+<details id="curve"><summary>What changed during teaching?</summary>
+<p>Each column covers one new request in every job. Advice came before the owner answered. The dotted line marks the last update. Later requests received no feedback. Cases vary in difficulty, so a rising line alone cannot establish a learning effect.</p>
+<div id="lines"></div>
+<div id="steps" aria-label="Select a round"></div>
+<div id="stepInfo"></div>
+</details>
+<div class="workspace">
+<section aria-labelledby="matrixTitle" id="map">
+<div class="line"><h2 id="matrixTitle">Later requests</h2><span>Each row runs in time order</span></div>
+<div id="key" class="key"></div>
+<div id="grid"></div>
+<p class="hint">Each square is a request. Its number shows which method got both projects right. Use the arrow keys to move between requests.</p>
+</section>
+<section id="detail" aria-label="Selected request">
+<div class="line"><span class="kicker" id="location"></span><div class="actions"><button aria-label="Previous request" id="prev">←</button><button aria-label="Next request" id="next">→</button></div></div>
+<div id="item"></div>
+<details id="definitions"><summary>How the owner judged this job</summary><div id="rules"></div></details>
+<details id="lessons"><summary>16 earlier judgments</summary><ol id="corrections"></ol></details>
+</section>
+</div>
+<details id="resources">
+<summary>Compare time, memory and storage</summary>
+<p>Physical runs on Jupiter include setup, a 3,000-token conversation, feedback, later requests, repeats, verification and recovery. A separate CPU replay cannot establish integrated serving speed. Device and host buffers can share physical memory.</p>
+<div id="charge"></div>
+</details>
+<footer>
+<p><strong>Evidence scope.</strong> These are fictional development cases with predetermined project rules. The methods saw the operator’s feedback or used their own prior knowledge. The rules shown here were reserved for grading. No live requests or external services are used. Choosing a method after seeing these answers requires a fresh test.</p>
+<span id="sha"></span>
+</footer>
+</main>
+<script type="application/json" id="data">@@PAYLOAD@@</script>
+<script>@@SCRIPT@@</script>
+</body>
+</html>
