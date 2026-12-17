@@ -7,6 +7,10 @@ versions. Each version owns its operator, tests and protocol.
 forks to the weight-edit studies. Its [v1 snapshot](../../docs/papers/self-transform-matched-state/README.md)
 remains unchanged.
 
+## Learning from corrections
+
+[What counts as progress](INTENT.md) · [Why the single-role studies stopped](inkling_warp_v16/AUDIT.md) · [Twenty-job development task](inkling_warp_v16/TASK.md)
+
 ## Reversible Inkling specialization
 
 [Qwen checkpoint anchors](anchor_lifting_v2/README.md) fixed both earlier
