@@ -25,6 +25,8 @@ remains unchanged.
 
 [Against a larger local model](inkling_warp_v16/giant/RESULT.md), Inkling with saved examples solved 128/160, Qwen 35B with those same examples solved 116 and plain Qwen solved 103. Qwen answered faster. This development comparison does not settle full lifecycle cost.
 
+[Six internal adapter controls](inkling_warp_v16/down/PLAIN.md) improved plain Inkling from 101 to 102–110/160 in a host replay of GPU observations. Both independent fits made the same 120 files. The strongest tied handwritten rules. None matched the 128 correct with all examples.
+
 [Rules Inkling wrote from its corrections](inkling_warp_v16/notes/RESULT.md) needed 786 MB of history and got 119/160. [Sharing correction signals across jobs](inkling_warp_v16/pool/RESULT.md) reached 134/160 in replay, up two over private corrections. Removing one job could change another job's answer. [Exact search](inkling_warp_v16/ledger/SEARCH.md) over the full-history model's existing two decisions could recover at most one more request.
 
 ## Reversible Inkling specialization
