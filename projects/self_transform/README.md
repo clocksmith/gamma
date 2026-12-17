@@ -17,6 +17,8 @@ remains unchanged.
 
 [Using rules for uncertain choices](inkling_warp_v16/consult/FALLBACK.md) reached 141/160 after trying ten cutoffs on those answers. This is exploratory and includes 19 minutes of separate rule authoring. [Sharing one history](inkling_warp_v16/branch/RESULT.md) cut retained buffers to 2.98 GB while reproducing all 500 reference replies. Small corrections raised later accuracy from 128 to 132. Over all 480 original requests they added just two successes. Restoring one deleted job took 37.61 s.
 
+[Keeping all experts directly accessible](inkling_warp_v16/resident/RESULT.md) reproduced the 500 decisions on Jupiter. The recorded worker time fell from 1,617 to 1,009 seconds and the peak tracked device requirement rose to 21.24 GB. [Two transferred jobs](inkling_warp_v16/delivery/PRACTICE.md) agreed on AMD and NVIDIA despite different internal scores. [Selective storage](inkling_warp_v16/surprise/PLAN.md) asks when owner feedback needs a place in active history.
+
 [Retrieving four examples](inkling_warp_v16/RETRIEVE.md) scored 120/160 using 542 MB of host snapshots. [Picking a method per job](inkling_warp_v16/consult/RESULT.md) reached 125. The simpler full-history comparison still leads the three model paths.
 
 [Against a larger local model](inkling_warp_v16/giant/RESULT.md), Inkling with saved examples solved 128/160, Qwen 35B with those same examples solved 116 and plain Qwen solved 103. Qwen answered faster. This development comparison does not settle full lifecycle cost.
