@@ -19,6 +19,8 @@ remains unchanged.
 
 [Retrieving four examples](inkling_warp_v16/RETRIEVE.md) scored 120/160 using 542 MB of host snapshots. [Picking a method per job](inkling_warp_v16/consult/RESULT.md) reached 125. The simpler full-history comparison still leads the three model paths.
 
+[Against a larger local model](inkling_warp_v16/giant/RESULT.md), Inkling with saved examples solved 128/160, Qwen 35B with those same examples solved 116 and plain Qwen solved 103. Qwen answered faster. This development comparison does not settle full lifecycle cost.
+
 ## Reversible Inkling specialization
 
 [Qwen checkpoint anchors](anchor_lifting_v2/README.md) fixed both earlier
