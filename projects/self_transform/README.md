@@ -17,6 +17,8 @@ remains unchanged.
 
 [Using rules for uncertain choices](inkling_warp_v16/consult/FALLBACK.md) reached 141/160 after trying ten cutoffs on those answers. This is exploratory and includes 19 minutes of separate rule authoring. The [next test](inkling_warp_v16/branch/PLAN.md) checks how much of the original cache can be shared without changing a single decision.
 
+[Retrieving four examples](inkling_warp_v16/RETRIEVE.md) scored 120/160 using 542 MB of host snapshots. [Picking a method per job](inkling_warp_v16/consult/RESULT.md) reached 125. The simpler full-history comparison still leads the three model paths.
+
 ## Reversible Inkling specialization
 
 [Qwen checkpoint anchors](anchor_lifting_v2/README.md) fixed both earlier
