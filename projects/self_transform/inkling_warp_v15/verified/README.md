@@ -1,5 +1,7 @@
 # Verify a private review with a single resident model
 
+The original trial stopped on a numerical mismatch. See the [precision test and recount correction](PRECISION.md) before using this initial build. Use role_count.py for scoring.
+
 [Decision rule](PLAN.md) · [Program file](receipts/task/review.json) · [Frozen development inputs](FREEZE.sha256)
 
 The worker runs the same eight-example prompt and four restricted choices under three schedules. It uses the Reploid scheduler on a single private session. It has no external tool privileges. Do not install the worker in a live service.
