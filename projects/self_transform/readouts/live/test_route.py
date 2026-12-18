@@ -7,7 +7,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from policy import choose, decide, train
 from test_policy import observation, reply
 from route import METHODS, run_round, schedule
-from verify_live import compare
+from verify_live import compare, verify_times
 
 
 class Replay(unittest.TestCase):
@@ -82,6 +82,20 @@ class Replay(unittest.TestCase):
                          lambda r: False, lambda r: self.fail('sent'), self.record)['rows']
         self.assertEqual(sum('denied' in r for r in data), 5)
         self.assertFalse(any(r['attempted'] or r['final'] != r['local'] for r in data))
+
+    def test_costs_do_not_overlap(self):
+        by_item = dict(inference_ns=100, render_ns=5, read_ns=2, predict_ns=3,
+                       attempted=True, call_ns=80, adopt_ns=4, helper=dict(socket_ns=79))
+        batch = dict(rows=[by_item], ready_ns=104, rank_ns=1, plan_write_ns=3,
+                     serving_ns=90, batch_ns=198)
+        verify_times(batch)
+        # Aggregate totals can agree even when a nested timer is impossible.
+        for changed in (dict(read_ns=99), dict(helper=dict(socket_ns=81)),
+                        dict(predict_ns=5), dict(adopt_ns=12)):
+            with self.assertRaises(ValueError):
+                verify_times(dict(batch, rows=[dict(by_item, **changed)]))
+        with self.assertRaises(ValueError):
+            verify_times(dict(batch, batch_ns=197))
 
     def test_counterbalance(self):
         runs = list(schedule())

@@ -96,6 +96,8 @@ def main(stage):
             check(sha(page) == sha(HERE/'view/decisions.html'), 'decision inspector')
     subprocess.run(['node', HERE/'crosscheck.mjs', EVIDENCE, stage], check=True)
     if stage == 'all':
+        with TemporaryDirectory() as temp:
+            subprocess.run(['bash', HERE/'live/stage.sh', Path(temp)/'resident'], check=True)
         sys.path.insert(0, str(HERE/'live'))
         from verify_live import audit
         folder = HERE/'live/evidence'

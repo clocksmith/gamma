@@ -42,6 +42,25 @@ def compare(row, a, b, plan, arm):
     return abs(row['score']-plan['scores'][arm]), prob_change
 
 
+def verify_times(batch):
+    # The nested costs are measurements inside the outer timers, never additive charges.
+    rows = batch['rows']
+    for row in rows:
+        check(row['inference_ns'] >= row['render_ns']+row['read_ns'] > 0
+              and row['predict_ns'] >= 0 and row['read_ns'] >= 0 and row['render_ns'] > 0,
+              'local timing')
+        if row['attempted']:
+            check(row['call_ns'] >= row['helper']['socket_ns'] > 0 and row['adopt_ns'] >= 0,
+                  'consultation timing')
+    check(batch['ready_ns'] >= sum(r['inference_ns']+r['predict_ns'] for r in rows),
+          'local total')
+    check(batch['serving_ns'] >= sum(r['call_ns']+r['adopt_ns'] for r in rows if r['attempted']),
+          'consultation total')
+    check(batch['rank_ns'] >= 0 and batch['plan_write_ns'] > 0 and
+          sum(batch[k] for k in ('ready_ns', 'rank_ns', 'plan_write_ns', 'serving_ns'))
+          == batch['batch_ns'], 'batch accounting')
+
+
 def audit(root, folder):
     # This checker deliberately cannot call either model.
     ids = order()['test']
@@ -77,8 +96,15 @@ def audit(root, folder):
         check(sum(r['selected'] for r in proposed) == 5, 'call budget')
         for t, row in enumerate(batch['rows'], start=20*i):
             differences.append(compare(row, local[t], peer[t], plans[t], arm))
-        check(sum(batch[k] for k in ('ready_ns', 'rank_ns', 'plan_write_ns', 'serving_ns'))
-              == batch['batch_ns'], 'batch accounting')
+        verify_times(batch)
+    check(sum(b['batch_ns'] for b in batches) <= meta['service_ns'], 'service time')
+    check(meta['startup_ns'] >= meta['peer_verify_ns']+meta['peer_load_ns']+meta['load_ns'],
+          'load time')
+    check(ledger['process_ns'] >= meta['elapsed_ns'] >=
+          sum(meta[k] for k in ('startup_ns', 'service_ns', 'release_ns', 'peer_close_ns', 'peer_recheck_ns')),
+          'resident total')
+    check(ledger['elapsed_ns'] == ledger['compile_ns']+ledger['verify_ns']+ledger['process_ns'],
+          'worker total')
     check(events == expected, 'incorrect event order')
     rss = [meta['before']] + [b['memory'] for b in batches]
     result = dict(exact_choices=len(differences), calls=len(events)-len(batches),
