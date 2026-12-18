@@ -69,6 +69,9 @@ that wins under those conditions.
   fell from 128/160 to 126/160. Both models had the same examples.
   The [two models ran separately](inkling_warp_v16/giant/RESULT.md), so the replay
   gives no live consultation cost.
+  In the [local selection pilot](local_selection/RESULT.md), the score margin
+  and the internal reader both got 141/160. The reader repaired three and
+  spoiled three relative to the margin. No threshold was retuned.
 - **G3 and G4.** [Keeping feedback](inkling_warp_v16/ledger/RESULT.md) raised
   the number of fully correct answers from 101 to 128 out of 160. Separate
   trials demonstrated

@@ -11,6 +11,8 @@ remains unchanged.
 
 ## Learning from corrections
 
+[When should Inkling use local rules?](local_selection/RESULT.md) The learned reader and a simple score margin each solved 141 of 160 open requests. Switching from the margin to the reader fixed three answers and broke three.
+
 [Which tool calls can one correction rescue?](field_referee/RESULT.md) Ordinary lookup solved 41 of 64 open requests. Even perfect choices on the best preselected 16 could reach only 44, below the cutoff of 45. No larger model was invoked. The [offline recount](field_referee/CHECKS.md) checks every selection.
 
 [Can the same request need different answers for two projects?](inkling_warp_v17/PLAN.md) The [two-job rehearsal](inkling_warp_v17/practice/RESULT.md) recovered both survivors after removal. A [second device](inkling_warp_v17/bridge/PRACTICE.md) reproduced both practice decisions from the files without seeing the feedback. The full study covers 40 project roles. No learning effect follows from the rehearsal.
