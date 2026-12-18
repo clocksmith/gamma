@@ -74,7 +74,9 @@ that wins under those conditions.
   spoiled three relative to the margin. No threshold was retuned.
   [Simulating consultation after that fallback](consultation/RESULT.md)
   yielded 140/160 on six calls. The strategy selected none of the six
-  requests where Qwen could have repaired the local answer.
+  requests where Qwen could have repaired the local answer. The
+  [regime audit](consultation/AUDIT.md) found four genuine local errors
+  among its six calls. Qwen also missed all four.
 - **G3 and G4.** [Keeping feedback](inkling_warp_v16/ledger/RESULT.md) raised
   the number of fully correct answers from 101 to 128 out of 160. Separate
   trials demonstrated
