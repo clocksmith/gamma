@@ -130,8 +130,15 @@ that wins under those conditions.
   The gain came from spoiling fewer correct answers. Lesson content and
   difficulty still differed, and corrections led on six of the 20 jobs.
   Each of 320 individual deletions matched a rebuild and each reversal
-  restored the original file bytes. Live conversation recovery after
-  arbitrary lesson removal remains untested.
+  restored the original file bytes.
+- **G4.** In a [ten-turn conversation](lesson_rewind/RESULT.md), deleting
+  an earlier example changed the score on all 20 jobs and the answer on
+  none. Every partner and restored job matched its original. A fresh
+  process reproduced all 20 shortened prompts and all 11 conversation
+  states. Restoring the file took a median 0.322 ms. Checking the
+  changed job, its partner and the restoration took about 26 seconds
+  per intervention. Each pair used separate decisions. Combining two
+  specialties in one judgment remains open.
 - **G5 and G6.** Transfer of a better learning strategy and declining reliance on
   outside help at matched quality remain unproven. In the
   [lesson comparison](lesson_choice/RESULT.md#complete-answers-and-what-changed),
