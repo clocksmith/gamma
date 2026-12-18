@@ -32,6 +32,13 @@ def verify_data(root):
         check(sha(root/name) == digest, name)
     with TemporaryDirectory() as temp:
         base = Path(temp)
+        source = root/'author/generate.py'
+        check(sha(source) == '23072d943b077410c352b107282e4ee6332c829cf23e1fe9b7c4e739b22330fd',
+              'case author source')
+        shutil.copyfile(source, base/'generate.py')
+        subprocess.run([sys.executable, '-I', '-B', base/'generate.py'], cwd=base, check=True)
+        for file in ('inputs.jsonl', 'labels.json'):
+            check(sha(base/file) == sha(root/'author'/file), 'case regeneration')
         # The judge saw exactly the author's final requests.
         (base/'judge').mkdir()
         shutil.copytree(root/'author', base/'author')
@@ -75,6 +82,10 @@ def main(stage):
     if stage != 'teach':
         verify_data(EVIDENCE)
         verify(EVIDENCE, 'test')
+        with TemporaryDirectory() as work:
+            page = Path(work)/'decisions.html'
+            subprocess.run([sys.executable, '-B', HERE/'view/build.py', page], check=True)
+            check(sha(page) == sha(HERE/'view/decisions.html'), 'decision inspector')
     subprocess.run(['node', HERE/'crosscheck.mjs', EVIDENCE, stage], check=True)
     if stage == 'all':
         sys.path.insert(0, str(HERE/'live'))

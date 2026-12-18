@@ -4,8 +4,9 @@ Build one resident Inkling 2 Mini that becomes more capable, needs less outside
 help and learns unfamiliar jobs faster through experience.
 
 **[G2. Intervention](#g2-intervention) is the priority.** Can Inkling predict
-which change will improve a complete answer? In the [consultation replay](consultation/AUDIT.md),
-four of six calls reached a real local error. The helper missed all four.
+which change will improve a complete answer? On [20 unfamiliar jobs](readouts/RESULT.md),
+the primary learned policy tied simple confidence routing at 167/240.
+They made different final decisions 40 times, winning 20 each.
 
 ## What counts as a win
 
@@ -75,7 +76,16 @@ replay. Rung 3 establishes competitive specialization. Rung 4 additionally
 requires causal evidence of a better learning strategy. Use the simplest method
 that wins under those conditions.
 
-- **G1 and G2.** The [confidence rule](inkling_warp_v16/options/RESULT.md)
+- **G1 and G2.** In the [new readout study](readouts/RESULT.md), Inkling
+  alone scored 162/240 and Qwen alone 178/240. At 60 calls, final confidence
+  found 32 of 78 errors. Every other method found fewer. The learned
+  policy using tuned readouts repaired 11 mistakes and spoiled six. The
+  secondary Coda policy repaired 11 and spoiled one, reaching 172. It
+  added 519 seconds of CPU work. No learned estimate of intervention value
+  beat [predicting zero gain](readouts/evidence/forecast.json) on mean
+  squared error. The primary screen failed and the stronger secondary
+  count needs independent confirmation.
+- **Earlier G1 and G2 evidence.** The [confidence rule](inkling_warp_v16/options/RESULT.md)
   [flagged 55 of 160 requests](inkling_warp_v16/options/predictions.json).
   Substituting Qwen's [recorded answers](inkling_warp_v16/ledger/comparison.json)
   on just those 55 repaired 11 mistakes and spoiled 13 correct answers. The score

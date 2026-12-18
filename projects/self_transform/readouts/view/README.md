@@ -1,6 +1,6 @@
 # Inspect an intervention
 
-Choose a consultation rule and an adoption rule to see which answers they changed. Each table cell opens its original requests with the rule, item, local answer, helper answer, reference judgment, priority within the round and call cost.
+Open the [standalone evaluation](decisions.html) locally. Choose a consultation rule and an adoption rule to see which answers they changed. Each table cell opens its original requests with the rule, item, local answer, helper answer, reference judgment, priority within the round and call cost.
 
 A skipped answer is visible to the evaluator only. The router had to choose before receiving any replies. A declined answer still incurred the call. The elapsed time sums the observed local path, the extra readout and the selected helper calls. It excludes setup, training, policy fitting and other costs listed separately in the [study protocol](../PLAN.md#decision-and-accounting).
 
