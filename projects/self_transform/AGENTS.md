@@ -4,6 +4,26 @@ Follow [Gamma's instructions](../../AGENTS.md), [Self-Transform INTENT](INTENT.m
 and [CATSCAN](CATSCAN.md). Use the [family index](README.md) for Node and Python
 test commands.
 
+## Interpreting Inkling 2 research
+
+- Read [INTENT](INTENT.md) for the research question and evidence requirements,
+  [GOALS](GOALS.md) for the owner's priorities and gaps, and the relevant
+  strategy and study records. When direction changes, record the dated owner
+  wording in the document that owns the decision. Label interpretations and
+  proposed implementations separately. Link back to that source in summaries.
+- Preserve what a new idea changes, which constraints it keeps, what would
+  distinguish it from a simpler mechanism and which parts remain open. For
+  [nonlinear layer folding](FOLDING.md), the topology question concerns how
+  operations compose within and across layers, including diagonal connections
+  and recurrent passes. Trace the dependencies before and after the change.
+  Choosing a route or skipping a pass alone cannot answer that question.
+- Check the operator, frozen plan and measured outcomes before generalizing.
+  Name the tested case, strongest rival and limits. Distinguish two skills
+  active on separate requests from one answer requiring both, exact removal
+  from behavior while active, and a hand-designed change from a learned
+  strategy. Preserve these distinctions in plans, reports and handoffs.
+  An unsuccessful implementation bounds the claim it actually tested.
+
 ## Preservation & Reproducibility
 
 - Preserve pinned operators, workers, protocols, and receipt hashes when moving files.

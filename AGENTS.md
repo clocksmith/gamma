@@ -25,6 +25,9 @@ failure.
   shared packages. [Component index](docs/COMPONENT_INDEX.md) locates charters.
 - [README](README.md) describes the CLI. [EMOJI.md](EMOJI.md) records the
   Unicode convention.
+- For Inkling 2 and Self-Transform, read the [project instructions](projects/self_transform/AGENTS.md)
+  before interpreting the goals, summarizing results or designing a study.
+  They link the current strategy and distinguish proposed mechanisms from evidence.
 
 ### Distillation Process Rules (critical)
 Before any distillation run or checkpoint sweep:

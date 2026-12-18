@@ -2,6 +2,10 @@
 
 [Inkling goals and current evidence](GOALS.md) · [Research charter](INTENT.md)
 
+[Nonlinear layer folding](FOLDING.md) traces the proposed changes to Inkling's
+computation, the experiments that tested parts of the idea and the open test
+of two separately learned skills in one answer.
+
 The Node studies and Python neural-proposer studies live here as sibling
 versions. Each version owns its operator, tests and protocol.
 

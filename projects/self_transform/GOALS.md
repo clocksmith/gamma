@@ -15,6 +15,11 @@ as recorded by the session that received them:
 - "find the best possible usage of inkling 2"
 - "inkling 2 vs other inkling 2"
 
+On `2026-12-18` the owner clarified the topology question. It covers
+[nonlinear folding](FOLDING.md) within a layer, across layers and diagonally.
+<!-- Owner, 2026-12-18: "no topology is layer folding, non linear neural net"
+     "folding can happen within a layer and across layers, also diagnoally" -->
+
 The rest of this section is our reading. The owner did not word it.
 
 **Why G2 moved.** The [regime audit](coda_skip/AUDIT.md) closed both synthetic
@@ -80,6 +85,13 @@ preserve the conversation and unrelated abilities. Measure how a change at
 one point in the computation affects each active specialty, alone and in
 combination.
 
+For [nonlinear layer folding](FOLDING.md), test which operations interact,
+which weights change and when those changes take effect, both separately
+and together. To test composition, first qualify each skill alone. With
+both active, test each skill again and then require both in one unfamiliar
+request without a solved joint example. Remove either skill and compare
+the survivor with the same skill installed alone.
+
 ### G5. Recursive improvement
 
 Show that experience changes how Inkling learns. First demonstrate that the
@@ -89,6 +101,10 @@ on unfamiliar jobs. Compare against both a frozen strategy and one reset between
 job groups. All three learners keep their specialties and receive matched budgets.
 Isolate the effect of the strategy for selecting or applying changes from the
 benefit of simply having more stored examples.
+
+For folding, can experience teach Inkling where, when and how to change
+connections, or when to leave them alone? Test the learned strategy on
+unfamiliar specialties under the same frozen and reset controls.
 
 ### G6. Independence
 

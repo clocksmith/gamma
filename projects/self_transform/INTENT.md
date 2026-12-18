@@ -27,6 +27,12 @@ Can Inkling reorganize its computation to solve a task with less work while pres
 
 Keep specific readouts, edits and compute schedules in experiment plans. A shortcut earns credit only for measured improvements in complete results or cost under the same constraints.
 
+### Nonlinear layer folding
+
+Can a specialty change the topology of Inkling's computation by changing how nonlinear operations compose? A [fold](FOLDING.md) could couple features within a layer, reorganize computation across layers, or connect different sites diagonally across depth and recurrent passes. It could enable two separately learned skills to interact in one answer even with every block still running.
+
+Distinguish which signals can interact, how weights transform them and when each operation runs. Test their interactions. Choosing an existing route, reading an earlier answer or dropping a pass alone leaves the folding hypothesis open.
+
 ## Three decisions to test separately
 
 Use only information available at the time of each decision. Score both alternatives on the same requests. Collect verified outcomes for a teaching sample that includes requests the current policy would skip. Charge for obtaining those outcomes and keep them hidden from the decision they evaluate.
