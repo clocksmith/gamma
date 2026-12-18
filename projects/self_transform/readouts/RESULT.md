@@ -110,6 +110,8 @@ The training and evaluation workers took 1,863.43 and 2,044.88 seconds respectiv
 
 The helper ran on the same CPU through a private Unix socket. No network inference or paid credits were used. No energy or remote latency was measured. The reference Inkling implementation and optimized quantized Qwen runtime differ. This is a comparison of the available systems, not a general speed claim about the models. Each question carried its own rule. No task-specific code, cached examples, LoRA, live user feedback or external service was tested.
 
+The [two-model replay](live/RESULT.md) then ran A, F0 and FC on the same first 60 requests with both models resident. All 180 local answers, 45 actual consultations, adoption decisions and 180 final answers matched the locked records. Total batch times were 204.44, 203.62 and 203.70 seconds respectively. This adds a measured serving check on repeated cases, with no evidence of a speed advantage.
+
 ## Reproduce and decide
 
 The [plan](PLAN.md) and [cases](CASES.json) were frozen at `98b872713`. The [fitted coefficients](FITTED.sha256) were locked at `b14367782` before evaluation. The [selections](SELECTED.sha256) were published at `4ce66e445` before test peer inference and the [adoptions](DECIDED.sha256) at `a1a864d96` before opening the evaluation key. Run `python3 -B verify.py test` for the two separate model panels. The [replay guide](REPLAY.md) describes each check. A second implementation recovered all 79 coefficients within 0.000000000001, all 2,400 priorities and selection decisions, 600 learned acceptances or refusals and 300 shared-list decisions.
