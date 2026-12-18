@@ -107,7 +107,14 @@ that wins under those conditions.
   original 32 errors. After local fallback they caught 15, 14 and 6 of 19.
   Use new jobs for the next comparison. The old 160 are closed to routing
   experiments.
-- **G3 and G4.** [Keeping feedback](inkling_warp_v16/ledger/RESULT.md) raised
+- **G3.** On [20 transfer jobs](lesson_choice/RESULT.md), the learned
+  one-lesson rule got 86/120 against 82 plain and 88 for keeping the latest
+  confirmation. Both departures from that simple rule spoiled one answer
+  and repaired none. Showing the nearest example got 89. Showing all six
+  got 92, with 646 additional seconds of CPU work compared with retrieval.
+  Qwen alone got 90. The full prompt fixed 19 of Qwen's errors and lost
+  17 of its correct answers. Its lead disappeared when one job was omitted.
+- **Earlier G3 and G4 evidence.** [Keeping feedback](inkling_warp_v16/ledger/RESULT.md) raised
   the number of fully correct answers from 101 to 128 out of 160. Separate
   trials demonstrated
   [undo of the latest correction](inkling_warp_v16/book/RESULT.md) and
@@ -126,6 +133,9 @@ that wins under those conditions.
   restored the original file bytes. Live conversation recovery after
   arbitrary lesson removal remains untested.
 - **G5 and G6.** Transfer of a better learning strategy and declining reliance on
-  outside help at matched quality remain unproven. In the consultation
+  outside help at matched quality remain unproven. In the
+  [lesson comparison](lesson_choice/RESULT.md#complete-answers-and-what-changed),
+  carrying a strategy trained on eight jobs got 88/120. Updating on 12
+  more jobs got 86. Resetting to the latest example got 85. In the consultation
   replay, carrying the strategy beat resetting it by three on the last
   120 requests, but tied staying local and required two more calls.
