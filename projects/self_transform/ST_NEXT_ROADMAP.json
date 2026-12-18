@@ -1,0 +1,976 @@
+{
+  "schema_version": "st-next-v1",
+  "envelope": {
+    "id": "st-next-triangulated-roadmap-20261215-v2",
+    "origin_ids": [
+      "st-next-claude-ef00b5-20261215-01",
+      "ST-NEXT-CIRCUIT-COMPILER-01",
+      "st-next-merged-20261215-01",
+      "st-next-v1-20261215-strategy-map",
+      "74553488c",
+      "bf93c8bd1",
+      "da0a7b72a",
+      "dcf456238",
+      "4b814ae6e",
+      "360dd0b32",
+      "30c20136a",
+      "395ff497ce763ad333d0dc071d8a58cfb2c37677"
+    ],
+    "author": {
+      "harness": "gemini",
+      "model": "antigravity",
+      "role": "adjudicator",
+      "blind": false
+    },
+    "basis": "mixed",
+    "status": "proposed",
+    "uncertainty": {
+      "confidence": "medium",
+      "unchecked_scope": [
+        "Physical Doppler WebGPU timings, actual matmul-selection.js kernel choices, fused rank-k microbenchmarks, and OPFS/SSD restore latency remain unmeasured.",
+        "ST15 masks01, cpu01/events.jsonl, HEMLOCK.md, TABLES.md, and GEOMETRY.md were audited by the Codex and Claude proposers rather than re-opened line-by-line by this adjudicator.",
+        "Empirical router top-k score margins m_ij across protected factual and task trajectories in inkling_moe_router.wgsl have not yet been histogrammed, and from-scratch straight-through router-only optimization has not been run.",
+        "Pass-1 latent linear separability using sparse lm_head row dictionaries and S_reg residual signal survival across RMSNorm and co-selected MoE experts (M6) remain untested.",
+        "All serialized packet and incremental buffer estimates exclude allocator/workspace/host-device peak overhead, which every experiment must measure and report separately.",
+        "Passing any <= 12-hour development kill test authorizes a frozen confirmatory experiment only; no rung is earned until blinded, independently graded evaluation and independent replay pass."
+      ],
+      "falsifier": "Retire the Self-Transform thesis at Rung 2 on Inkling 2 Mini if (1) single-dispatch fused WGSL rank-k sidecars keep WebGPU serving overhead < 5% across realistic active sets (k <= 8..64), (2) all compact (< 16 KiB) anchor-subspace, certified-routing, holonomy-pulse, forward-compiled, and transducer-graft programs fail to beat tuned 16 KiB unmerged LoRA or natural-context retrieval/code by >= +10 pp on single or composed tasks, and (3) autonomous circuit discovery fails to outperform equal-budget external search.",
+      "needs_owner_decision": true
+    }
+  },
+  "payload": {
+    "ground_truth_corrections": [
+      {
+        "claim_ref": "ST14-ST15 circuit redundancy and inert ST14 router bytes (da0a7b72a, 360dd0b32)",
+        "basis": "observed_disk",
+        "observation": "Verified across Codex and Claude: the full Hemlock teacher kept 15/16 with all 72 Q/K/V updates removed and scored 0/16 with all 144 attention updates alone (24 layers x 6 attention updates; 72 are Q/K/V). Conversely, the 15,944 B ST14 compact specialist kept 15/16 via Q/K/V alone (leaving its 2,792 router bytes functionally inert; Q/K/V-only unmerged execution reproduced outputs byte-for-byte) and scored 0/16 via routers alone; teacher and compact specialist shared 14 solved requests.",
+        "impact": "Multiple disjoint circuits can implement the same behavior at radically different storage/execution costs, making cost-aware circuit compilation a real scientific target—though causal minimality and from-scratch straight-through router-only fits remain untested."
+      },
+      {
+        "claim_ref": "Real Inkling projection shapes vs. Claude 2,304-square assumption (da0a7b72a/common.py)",
+        "basis": "observed_disk",
+        "observation": "Host-verified in da0a7b72a:projects/self_transform/inkling_warp_v14/common.py:16-18: q_proj is (3072, 2304), k_proj and v_proj are (1024, 2304), and mlp.gate is (128, 2304).",
+        "impact": "A fused rank-1 sidecar costs (1024+2304)/(1024*2304) = 1/709 of base matvec MACs on K/V (moving the 5% arithmetic break-even from Claude's k~58 to k~35 on K/V and k~66 on Q). Recurrent K/V (layers 6-17) totals 113,246,208 BF16 bytes (20% of Q/K/V bytes) covering 72 of 144 attention calls (50%)."
+      },
+      {
+        "claim_ref": "Doppler LoRA execution path, batch=1 dispatch physics, fusion legality, and shader dtypes",
+        "basis": "observed_disk",
+        "observation": "Host-verified in deco/doppler/src/inference/pipelines/text/lora-apply.js:56-70 (4 separate GPU ops—lora_a matmul, lora_b matmul, scale, residualAdd—plus 3 temporary buffers per call = 576 extra dispatches/token across 144 Q/K/V calls), matmul-selection.js (specialized matvec paths exist conditional on dtype/geometry), loop-layer-executor.js (recurrent message gating can feed distinct Q, K, and V inputs, so shared-input Q/K/V fusion is legal only where inputs coincide), and WGSL shader audit (array<f32>=1,111, array<f16>=406, array<u32>=338, zero int16 inference kernels, no i64 in WGSL).",
+        "impact": "On interactive batch=1 WebGPU, current 4-op lora-apply.js overhead is dominated by dispatch/bind-group/barrier counts rather than MACs, so WebGPU wins must be tested against BOTH current Doppler AND a fused single-dispatch packed rank-k WGSL sidecar. Native 2-byte WebGPU kernels must not be written before screening passes, and deterministic int64 subspace iteration must run on CPU/WASM."
+      },
+      {
+        "claim_ref": "ST15 CPU timing & 9.8% neutral-adapter gap (cpu01/events.jsonl, TABLES.md)",
+        "basis": "observed_disk",
+        "observation": "Instrumented correction time is 0.5422% (0.666 s / 122.88 s across 666 tokens) and 0.5508% of CPU decode. Total CPU times (base 113.25 s, neutral 124.38 s, active 122.88 s) reflect ~10 s single-batch swings (active run 1: 32.7 s / 42.2 s; run 2: 42.4 s / 32.6 s).",
+        "impact": "CPU direct arithmetic saving is capped near ~0.55%, and single-batch jitter prevents resolving a 5% CPU effect cleanly; move serving-efficiency screening to physical Doppler WebGPU with randomized base-vs-base noise-floor checks."
+      },
+      {
+        "claim_ref": "Doppler router selection-bias separation, identically zero analytical gradient, and ST12 workflows baseline (inkling_moe_router.wgsl:1-64)",
+        "basis": "observed_disk",
+        "observation": "Host-verified in deco/doppler/src/gpu/kernels/inkling_moe_router.wgsl:1-64: correction_bias is already bound at @binding(2) (FP32 storage buffer), top-k selects via strict '>' on sigmoid(logit) + correction_bias, and mixture weights use unbiased sigmoid(logit). Consequently, the analytical gradient d(loss)/d(correction_bias) is identically zero everywhere. Separately, ST12 workflows combined an 8/8 specialist with a failing 3/8 specialist before scoring 1/16.",
+        "impact": "Past 0/16 masked-router scores do not falsify router programmability, and naive autodiff on correction_bias will silently no-op. Any Pass-2/3 selection-bias trainer (M3, M6) must use a straight-through temperature-annealed soft-top-k surrogate or zeroth-order margin optimizer; selection-only bias programs need zero shader edits and support exact trajectory-relative non-interference certificates; composition tests must require every component specialist to qualify independently first."
+      },
+      {
+        "claim_ref": "ST12 integer_bridge in-band vs. out-of-band BF16 recovery adjudication (integer_bridge/README.md:7-16)",
+        "basis": "observed_disk",
+        "observation": "Host-verified in deco/gamma/projects/self_transform/inkling_warp_v12/integer_bridge/README.md:7-16: ST12 integer_bridge ALREADY implements and benchmarks BOTH side-index ('Integer plus side index': 196,756 B + 868 B offsets over 42.47 MB, error 0.5104-0.8443%) AND in-band embedded recovery (0 B extra stream, 1,573,311 bits in 599,651 1-LSB tweaks, error 0.5562-0.9647%), and in-band mode ALREADY passed 100 transitions including 6 mid-stack removals (HCV -> CV) and 10 empty-integer returns followed by exact BF16 restoration (extrema [-24909, 24884]). Contrary to gemini-chat-readonly's uninspected assumption, commutative integer addition/subtraction Q +/- DeltaQ does NOT corrupt in-band recovery bits once active specialists are subtracted back to the empty integer state (absent overflow).",
+        "impact": "Both recovery modes preserve commutative arbitrary-order peeling and bit-exact BF16 exit with +0 B FP32 promotion: in-band keeps external recovery RAM at 0 B, while out-of-band side-index (~524 KB for 113.25 MB recurrent K/V) trades ~0.46% RAM for slightly lower active quantization error (0.51% vs 0.56%) and zero block-capacity packing constraints."
+      },
+      {
+        "claim_ref": "Doppler recurrent message/forget gate structure, feedback geometry, storage-restore baseline, and mid-conversation KV state semantics",
+        "basis": "mixed",
+        "observation": "Host-verified in deco/doppler/src/gpu/kernels/inkling-ops.js:137-194 and deco/doppler/src/loader/inkling2-loop-loader.js:292-303: each recurrent core layer has 4 low-rank message gates (qMessageGate, kMessageGate, vMessageGate, mlpMessageGate), each with downProj, forgetGateProj, and messageGateProj weight matrices mixed per channel in inkling_message_gate_mix (plus runInklingDepthMixer)—they are vector projections, NOT 72 single scalars (scalar modulation across 12 layers x 3 passes x 4 gates x 2 = 288 scalars requires a small hook in inkling_message_gate_mix). Codex noted in inkling_warp_v15/GEOMETRY.md that recurrent passes return to a common anchor with selected message passing (making naive (J_F - I)v an approximation). Claude noted on-disk/OPFS shards already give a 0 B resident-RAM backup for single-skill reset. Gemini noted that restoring exact BF16 weights mid-conversation does not restore historical KV/conv/recurrent tensors created under a prior specialist.",
+        "impact": "Evaluate pass-specific holonomy pulses and gate modulation through the real Doppler message/depth-mixer graph; benchmark reversible arithmetic undo against timed storage re-read + upload (plus multi-skill ABC -> BC peeling); and price C_state explicitly in every N* break-even model (either post-boundary Activated-LoRA / certified-prefix reuse or charged prefix KV recompute)."
+      }
+    ],
+    "proposals": [
+      {
+        "proposal_id": "M1-immutable-anchor-subspace",
+        "target_rung": "rung_3_capability",
+        "category": "operator",
+        "lead_claim": "Immutable checkpoint anchor slices can deterministically generate matrix-specific rank-16/rank-8 bases for mutable sibling blocks (3.2-16.4 KiB packet, 0 B cached bases, exact arbitrary-order subtraction), beating 16 KiB unmerged LoRA and basis-charged LoRA-XS/TinyLoRA by >= +10 pp on multi-endpoint contract migration ONLY if anchor bases capture high energy of real task updates.",
+        "mechanism": {
+          "what_changes": "Two candidate partitionings sharing the same immutable-anchor principle: (A) 2x2 interleaved quadrant split on Q/K/V or o_proj holding diagonal W_00 and W_11 immutable and updating off-diagonal W_01 = U_00 M_01 V_11^T, W_10 = U_11 M_10 V_00^T; (B) 1D column-even mutable half B of 48 mid/late write-path matrices (o_proj, shared/top-routed MLP w_down, 4 lm_head blocks) anchored by immutable column-odd slice A (exact output coordinates) and immutable upstream odd-row slice (exact input coordinates): DeltaB = U_16(A) M V_16(U_prev)^T.",
+          "representation": "Variant A: two 8x8 int8 cores + scales (~132 B/site = 3,200 B across 24 o_proj sites, or 12,328 B across 48 attention sites). Variant B: 48 per-site 16x16 int8 coupling cores (12,288 B) + channel gates/scales (1,536 B) + optional 2,520 B Pass-2/3 router bias header + 40 B CRC = 16,384 B (768 aligned singular modes).",
+          "execution_point": "install",
+          "selector": "Phase-A: zero-training energy projection of existing ST14 updates and task gradients onto anchor bases. Phase-B: closed-form activation-covariance-weighted ridge regression against a verified r64 teacher (min_M ||(U M V^T - DeltaB_teacher) X_B^{1/2}||_F^2) + 16-step STE end-to-end KL polish with base-logit KL anchor.",
+          "exact_inverse": "Deterministic int64 fixed-point subspace iteration (2 steps on CPU/WASM; WGSL lacks i64) from strictly immutable anchor slices regenerates identical U, V on every host -> 1-pass commutative integer subtraction B <- B - round_i16(U M V^T) in arbitrary ABC -> BC order + validated ST12 integer_bridge recovery (embedded 0 B or out-of-band side-index).",
+          "working_precision": "2-byte per-row int16 integer_bridge lattice on mutable slices (+0 B FP32 weight promotion), native BF16 on immutable anchor slices, and one transient int64 scratch buffer freed immediately after install."
+        },
+        "accounting": {
+          "packet_bytes": 16384,
+          "extra_resident_ram_bytes": 393216,
+          "backup_bytes": 0,
+          "switch_cost_model": "Variant A (24 o_proj): 110,592 B row-exponent metadata; Variant B (48 write-path sites): 393,216 B row-exponent + optional side-index recovery metadata, ~1.1G MACs (~10-25 ms SIMD/WebGPU) for deterministic sketch + outer add/sub. Charge transient scratch and verification separately. External cached skinny FP16 bases cost ~2.06 MB (24 sites) to ~7.37 MB (48-50 sites).",
+          "per_token_cost_delta": "0 extra FLOPs, 0 extra dispatches, and 0 B cached SVD basis RAM after install (charging any native int16 unpack/scale penalty relative to base f16/BF16 dense matvec).",
+          "kv_state_policy": "Mid/late-layer (Layers 10-23) write-path placement preserves Layers 0-9 KV cache; boundary_activate recommended."
+        },
+        "strongest_competitor": {
+          "name": "optimized_unmerged_lora",
+          "best_optimized_form": "Tuned 16 KiB shared rank-1 int8 and rank-4 2-bit LoRA, LoRA-XS / TinyLoRA / SVFT / PSOFT (honestly charging ~2.06-7.37 MB cached FP16 basis RAM or per-token basis regen), deterministic AST/schema converter code, and unrestricted-context hybrid BM25+dense retrieval.",
+          "when_competitor_wins": "Whenever 2-7.4 MB of cached skinny bases fits easily in RAM, when anchor subspaces miss actual task directions (tail singular modes), on low-intrinsic-dimension global shifts like Hemlock, or when v1->v2 contract changes are purely syntactic 1-to-1 renames solvable by retrieval + code shims.",
+          "why_candidate_can_beat_it": "Concentrates 768 pretrained-aligned write-path modes into 16 KiB with 0 B cached basis RAM, 0 B backup RAM, and 0 extra runtime FLOPs on complex multi-endpoint prose/abstention contract migrations—if and only if immutable anchor geometry aligns with real task updates."
+        },
+        "assumptions": [
+          "Immutable sibling slices (diagonal quadrants or column-odd + upstream odd-row slices) share dominant singular subspaces with mutable sibling blocks AND with real task gradients/teacher updates.",
+          "Restricting updates to half the columns of 48 write-path sites (T_half) retains >= 90% of full-matrix specialist capacity.",
+          "Native 2-byte integer_bridge GPU serving mechanics (tested in M2) stay practical if Phase-A and Phase-B clear."
+        ],
+        "failure_modes": [
+          "Anchor bases capture base-weight energy but negligible task-update energy (tying random orthonormal bases S_rand).",
+          "Natural-context hybrid RAG + schema shim already clears > 85% of the 40-endpoint migration benchmark, leaving < 10 pp headroom.",
+          "Fixed-point int64 basis sketch is slower than caching 2-7 MB external bases."
+        ],
+        "cheap_kill_test": {
+          "name": "Phase-A (1h, zero training) anchor-basis projection -> Phase-B (6h) 40-endpoint headroom, ridge fit, and 100-transition inverse check",
+          "hours": 1,
+          "arms": [
+            "Phase-A (1h, zero training, CPU-only): project da0a7b72a Q/K/V update AND task gradients onto (a) 2x2 diagonal-quadrant 8D anchors and (b) 1D column-odd + upstream odd-row 16D anchors vs. target-block SVD, full-matrix SVD, and 20 random orthonormal seeds",
+            "Phase-B (6h, only if Phase-A passes, on 40-endpoint v1->v2 migration dev split of 120 clustered requests): Arm 0 (unrestricted hybrid RAG + schema shim), Arm T (converged r64 GPU teacher >= 88%, 15/15 kept), Arm T_half (Arm T restricted to column-even half B), Arm L1 (tuned 16 KiB shared r1 int8 & r4 2-bit LoRA), Arm S_anchor (16 KiB closed-form ridge + 16-step STE KL polish), Arm S_rand (matched 16 KiB with random orthonormal bases), plus 100 deterministic subset transitions with ST12 integer_bridge recovery"
+          ],
+          "noise_floor_check": "Phase-A: exact random-basis energy floor across 20 seeds and bit-identical fixed-point basis digests across repeated runs. Phase-B: cluster-bootstrapped 95% paired CIs (grouped by endpoint across 120 requests) and 3 seeds for L1/S_anchor/S_rand (require seed SD <= 2.0 pp).",
+          "pass_threshold": "Phase-A: at least one anchor scheme captures >= 10% of ST14 update energy (and >= 20% of task gradient energy), >= 100x random floor (and >= 2x random median on gradients), and >= 50% of target-derived SVD. Phase-B: Arm T beats Arm 0 by >= +20 pp; S_anchor captures >= 40% of T_half activation-weighted variance, beats S_rand by >= +8 pp, beats L1 by >= +10 pp with 15/15 kept, and passes 100/100 inverse checks.",
+          "kill_rule": "Stop immediately after 1 hour if both anchor schemes score < 10x random floor or < 20% of target-derived SVD. Stop in Phase-B (before any C11/WGSL installer) if Arm 0 is within 12 pp of Arm T, S_anchor captures < 20% variance, ties S_rand within 3 pp, misses +10 pp over L1, or has any inverse failure.",
+          "pinned_inputs": [
+            "da0a7b72a ST14 Q/K/V packet, COVERAGE.md, DECISION.md",
+            "pinned Inkling 2 Mini Q/K/V, o_proj, w_down, and lm_head weights",
+            "ST12 integer_bridge reference (deco/gamma/projects/self_transform/inkling_warp_v12/integer_bridge/)"
+          ]
+        }
+      },
+      {
+        "proposal_id": "M2-webgpu-partial-lattice-and-k-scaling",
+        "target_rung": "rung_3_systems",
+        "category": "serving",
+        "lead_claim": "A cost-aware compiler on physical Doppler WebGPU can cut batch=1 end-to-end serving latency by >= 5% at k = 1 (and >= 10-12% at k = 4..8..35 stacked specialists) by partially materializing recurrent Layers 6-17 K/V (113.25 MB = 20% of attention bytes covering 50% of calls) on a 2-byte commutative integer_bridge lattice while leaving remaining projections external via a fused WGSL sidecar.",
+        "mechanism": {
+          "what_changes": "24 recurrent K and V weight matrices (Layers 6-17, 113.25 MB BF16, executed 72 times/token across 3 passes) are installed in-place; remaining outer-layer Q/K/V and recurrent Q stay external unmerged sidecars.",
+          "representation": "Existing 15,944 B ST14 shared rank-1 int8 packet (13,152 B active Q/K/V vectors, router gains disabled), summed across active specialists before install, plus compiler placement mask and either 0 B in-band embedded recovery or 524,288 B out-of-band BF16 side-index (ST12 integer_bridge).",
+          "execution_point": "request_start",
+          "selector": "Deterministic compiler break-even rule per site family s: materialize s iff expected residency N > N_s* = (C_install(s) + C_verify(s) + C_undo(s) + C_state(s)) / (L_tokens * dt_sidecar(s)), ranking recurrent K/V 3x ahead of non-recurrent sites in calls-per-byte; benchmarked against oracle placement.",
+          "exact_inverse": "Single-skill reset via deterministic undo or timed OPFS/SSD shard re-read; multi-skill mid-stack peel (ABC -> BC) via whole-bundle int16 range preflight ([-24576, 24576] headroom) and 1-pass commutative integer subtraction Q <- Q - DeltaQ + ST12 integer_bridge BF16 exit ONLY if optimistic pre-installed WebGPU screening passes first (f16 add-then-subtract is not bit-exact).",
+          "working_precision": "Existing Doppler f16/FP32 buffers for the zero-switch optimistic screen; native 2-byte int16 row-scaled WGSL in-register unpack kernels (+0 B FP32 buffer promotion) deferred until screening clears >= 5%."
+        },
+        "accounting": {
+          "packet_bytes": 15944,
+          "extra_resident_ram_bytes": 557056,
+          "backup_bytes": 0,
+          "switch_cost_model": "Target 2-byte lattice mode: 557,056 B (~524 KB optional side-index + ~33 KB decoded factors/scales; or ~33 KB total in in-band embedded mode) + 16 KiB upload (<0.1 ms) + 1 GPU outer-product pass over 113.25 MB (~0.6-1.8 ms on 100-300 GB/s UMA). Temporary FP32 fallback during non-lattice prototype costs 113,304,448 B. Charge selection, preflight, transfer, sync, hashing, C_state, and removal; compare against timed OPFS/SSD restore of 113.25 MB.",
+          "per_token_cost_delta": "Removes 72 of 144 attention adapter calls/token (288 of 576 current lora-apply.js dispatches); against an idealized fused single-dispatch rank-k sidecar, arithmetic overhead is 1/709 per specialist on K/V (5% MAC crossover at k~35) and 1/1317 on Q (k~66), while batch=1 WebGPU bind-group/barrier overhead may cross 5-10% earlier (k=1..8) and merged cost stays O(1).",
+          "kv_state_policy": "Request-boundary switching or post-prefix Activated-LoRA boundary (C_state = 0); charge full Layers 6-23 KV/recurrent recompute if switched retroactively mid-sequence."
+        },
+        "strongest_competitor": {
+          "name": "optimized_unmerged_lora",
+          "best_optimized_form": "Single-dispatch fused packed rank-k WGSL matvec sidecar using specialized matmul-selection.js kernels, folded scale, legal shared-input fusion where Q/K/V inputs coincide, restore-from-storage for single-skill reset, and warm prefix-cached prompting.",
+          "when_competitor_wins": "Short residency (N < N*), k=1..16 once Doppler fuses applyLoRA into base matvec, concurrent heterogeneous users serialized by one mutable weight buffer, or warm cached short prompts (< 500 tokens).",
+          "why_candidate_can_beat_it": "Recurrent K/V reuse eliminates 50% of attention adapter calls for 20% of weight bytes, merged decode stays O(1) as active set k scales past WebGPU bind-group/dispatch limits, and commutative peel beats storage restore+replay on multi-skill ABC -> BC."
+        },
+        "assumptions": [
+          "Saved Q/K/V specialist reproduces 15/16 native and 15/15 kept identically on physical WebGPU (and under per-row int16 [-24576, 24576] quantization if lattice mode is built).",
+          "Physical WebGPU paired A/A timing noise is <= 1.0% CI half-width (p95 duplicate diff <= 2%).",
+          "In-register int16-to-f32 scale unpack in WGSL does not regress base matvec throughput enough to erase sidecar savings."
+        ],
+        "failure_modes": [
+          "Upgrading lora-apply.js to a fused single-dispatch rank-k matvec drops total 144-site overhead below 3% at k=1 and < 10% at k=8..64.",
+          "Summed specialists interfere functionally well before k reaches crossover.",
+          "In-register int16 unpack slows base matvec by 1-2%, wiping out the net gain.",
+          "OPFS/SSD storage restore + replay is faster than reversible arithmetic."
+        ],
+        "cheap_kill_test": {
+          "name": "Physical Doppler WebGPU Pre-Installed Ceiling, Fused k-Scaling, and Storage-Restore Screen",
+          "hours": 5,
+          "arms": [
+            "Arm A: unmodified resident Inkling 2 Mini on physical WebGPU",
+            "Arm B0: zero-valued adapter executing full current Doppler lora-apply.js path (forced identical token traces)",
+            "Arm B1: active saved ST14 Q/K/V rank-1 adapter on current Doppler path (logging matmul-selection.js kernel IDs & dispatch counts)",
+            "Arm B2: optimized fused single-dispatch rank-k WGSL matvec microbenchmark & sidecar projection (k = 1, 8, 35, 64) vs. merged 1024x2304 matrix",
+            "Arm C_opt: pre-installed recurrent K/V (layers 6-17) + external remainder (optimistic 0-ms switch upper bound)",
+            "Arm D_opt: pre-installed all-72 Q/K/V with zero external attention adapter (optimistic 100% merge upper bound)",
+            "Arm F: timed OPFS/disk re-read + GPU upload of 113.25 MB recurrent K/V + warm/cold cached 4-shot reference"
+          ],
+          "noise_floor_check": "Run 3 shader-warmup passes then 20 interleaved randomized paired blocks (A/A and B1/B1 duplicates) over the 16 dev requests (666 tokens) using WebGPU timestamp queries / fenced submissions; require 95% paired CI half-width <= 1.0% and p95 duplicate diff <= 2.0%.",
+          "pass_threshold": "Identical 15/16 native and 15/15 kept outputs; Arm D_opt beats BOTH Arm B1 and fused Arm B2 by >= 5.0% at k = 1 (or >= 10.0% at k = 8, or >= 5.0% at some k <= 64) with paired 95% CI lower bound > 0 and > 2x noise floor; Arm C_opt captures >= 60% of Arm D_opt's gain; report exact N* at 1, 4, 8, and 16 requests.",
+          "kill_rule": "Stop all GPU installation and native-int16 WGSL kernel work immediately if pre-installed Arm D_opt saves < 5.0% over fused Arm B2 at k = 1 AND < 10.0% at k = 8 AND < 5.0% up to k = 64. Mark inconclusive if noise floor exceeds bounds.",
+          "pinned_inputs": [
+            "da0a7b72a ST14 packet (projects/self_transform/inkling_warp_v14/task_packets/)",
+            "360dd0b32 ST15 Q/K/V mask & CPU reference",
+            "16 Hemlock dev requests & 15 factual probes",
+            "Inkling manifest ddc09c8c476cdecd9959c531842907f43f02a7c7db65f2e2fe6f3b522bcead17",
+            "deco/doppler/src/inference/pipelines/text/lora-apply.js & matmul-selection.js"
+          ]
+        }
+      },
+      {
+        "proposal_id": "M3-certified-pass-routing-composition",
+        "target_rung": "rung_3_capability",
+        "category": "composition",
+        "lead_claim": "Pass-2/3 MoE selection-bias programs (3.2-6.2 KB) trained with straight-through soft-routing annealing under trajectory-relative margin polytope constraints achieve >= +10 pp higher multi-specialist composition accuracy (A + B) with provable bit-identical preservation of protected Base, A-only, and B-only trajectories, beating AlphaEdit null-space projected LoRA, unconstrained pass-aware LoRA, and combined prompting/retrieval.",
+        "mechanism": {
+          "what_changes": "Only the discrete top-k selection correction_bias buffer at @binding(2) of inkling_moe_router.wgsl across the 24 Pass-2/3 recurrent slots (or all 48 calls), leaving Layers 0-5, Pass 1, expert weights, and unbiased post-selection sigmoid mixture weights untouched (with an optional <= 12 KiB certified-dormant-expert rank-1 payload restricted to (slot, expert) pairs with 0 hits on protected trajectories if pure selection bias stalls < 70%).",
+          "representation": "24 slots x 128 experts int8 deltas + per-slot scales + header = 3,160-3,200 B (Pass 2/3), or 48x128 int8 = 6,244 B (all 48 calls).",
+          "execution_point": "pass_specific",
+          "selector": "Straight-through temperature-annealed soft-top-k surrogate (or zeroth-order margin optimizer, fixing d(loss)/d(correction_bias) == 0) with hard linear polytope projection after every step: sum_k max(0, b_{k,j} - b_{k,i}) + slack < m_{ij}(x) across protected Base, A-active, and B-active trajectories.",
+          "exact_inverse": "Remove specialist from integer coefficient ledger and rebuild FP32 bias buffer (plus commutative int16 peel on any optional dormant-expert tiles); restore base @binding(2) when empty (< 0.02 ms bit-exact identity).",
+          "working_precision": "Signed int8 packet with widened integer composition -> deterministic 12,288-24,576 B FP32/Q16.16 bias buffer (strict index tie-breaking); base model weights stay native BF16."
+        },
+        "accounting": {
+          "packet_bytes": 3200,
+          "extra_resident_ram_bytes": 24576,
+          "backup_bytes": 0,
+          "switch_cost_model": "One 12.3-24.6 KB buffer write (< 0.05 ms CPU/WebGPU); offline polytope margin certification runs in < 1 s over cached reference margins (account separately for margin database and search workspace).",
+          "per_token_cost_delta": "0 extra dispatches and 0 extra FLOPs (inkling_moe_router.wgsl already reads correction_bias at @binding(2)).",
+          "kv_state_policy": "Layers 0-5 and Pass 1 stay untouched; on certified protected trajectories, zero-Jacobian discrete invariance proves bit-identical KV/recurrent states across all 24 layers by induction."
+        },
+        "strongest_competitor": {
+          "name": "external_bias_adapter",
+          "best_optimized_form": "Equal-byte AlphaEdit null-space projected pass-aware Q/K/V+router LoRA, identically margin-constrained external bias table, unconstrained 3.2 KB Pass-2/3 selection bias, request-level classifier disabling adapters on unrelated prompts, combined natural-context hybrid retrieval, and verified external rules.",
+          "when_competitor_wins": "Requests cleanly separate by single task (where a request-level gate gives exact identity), or a task demands novel token-emission subspaces absent from Inkling's existing 128-expert bank.",
+          "why_candidate_can_beat_it": "Continuous null-space projections still leak floating-point drift that compounds across 48 recurrent calls when A + B compose on mixed multi-skill requests, whereas inkling_moe_router.wgsl's decoupled selection gate has literally zero Jacobian inside the margin polytope—delivering exact inductive bit-identity on protected trajectories."
+        },
+        "assumptions": [
+          "Base top-k routing in inkling_moe_router.wgsl is 100% deterministic across repeated runs.",
+          "Empirical top-k boundary margins m_ij leave sufficient positive slack above int8 step size (>= 90% of protected calls > 5x int8 step).",
+          "Re-routing among existing 128 experts across 24 Pass-2/3 slots reaches >= 80% standalone accuracy once trained with a non-zero straight-through gradient.",
+          "Owner confirms weight-free router-selection programs qualify under Self-Transform's scope."
+        ],
+        "failure_modes": [
+          "Protected margins m_ij are too narrow (< 5% flippable task routes or < 90% > 5x int8 step).",
+          "Pure expert re-selection stalls < 70% solo accuracy even with straight-through annealing.",
+          "External bias adapter achieves exact parity (limiting the Rung-3 claim to the trajectory-certified composition algorithm rather than weight mutation)."
+        ],
+        "cheap_kill_test": {
+          "name": "Phase-A (5h) determinism, margin-slack histogram, & straight-through solo expressivity -> Phase-B (10h) A+B cross-trajectory composition",
+          "hours": 5,
+          "arms": [
+            "Phase-A (5h): log top-k indices & margins m_ij across 48 calls on 15 factual probes + 64 dev prompts; run straight-through annealed unconstrained 3.2 KB Pass-2/3 bias trainer on two disjoint policy/contract dev tasks (Task A, Task B) vs. base + schema prompt + hybrid retrieval",
+            "Phase-B (10h, only if Phase-A passes): compare base+prompt/RAG, external rules, composed 15.9 KB AlphaEdit-projected pass-aware rank-1 LoRA, unconstrained summed biases, base-only constrained biases, and trajectory-relative certified A+B composition on 12 A-only / 12 B-only / 24 joint / 16 unrelated requests"
+          ],
+          "noise_floor_check": "Two independent base runs must yield 100% bit-identical expert orderings and margins; zero effect from a common constant bias shift; 3 training seeds for straight-through Arm 1 (require seed SD <= 2.0 pp) and >= 90% of protected router calls having m_ij > 5x int8 step.",
+          "pass_threshold": "Phase-A: 100% deterministic routing, >= 20% flippable task routes under full 15/15 factual margins, AND unconstrained ST solo arm achieves >= 80% on BOTH Task A and Task B (>= +15 pp over base+RAG). Phase-B: >= 10/12 solo each, 0 certified-order violations, >= 20/24 joint, and >= +10 pp (or >= +3/24) over strongest eligible rival including AlphaEdit LoRA.",
+          "kill_rule": "Stop in Phase-A on any nondeterminism, < 5% flippable routes, or if unconstrained ST fails to clear 70% solo on either task (only continue if pairing with <= 12 KiB certified-dormant-expert tiles clears 80% within the same window). Stop in Phase-B on any certificate failure or if composed AlphaEdit LoRA / unconstrained rival ties or wins.",
+          "pinned_inputs": [
+            "deco/doppler/src/gpu/kernels/inkling_moe_router.wgsl",
+            "clocksmith/gamma@da0a7b72a:projects/self_transform/inkling_warp_v12/workflows/README.md",
+            "15 factual probes & 16 dev requests (Phase-A margin audit)",
+            "Two newly authored independent dev contracts + simulator (Phase-A/B; no sealed blind splits)"
+          ]
+        }
+      },
+      {
+        "proposal_id": "M4-zero-sum-holonomy-and-loop-gates",
+        "target_rung": "rung_3_capability",
+        "category": "architecture",
+        "lead_claim": "Zero-static-sum recurrent holonomy pulses (sum_{p=1}^3 alpha_p = 0, e.g., [+1, -1, 0] and [+1, -2, +1]) coupled with pass-specific modulation of Inkling's real message-gate and depth-mixer paths (4.8-14.0 KiB, 0 weight bytes touched) exploit input-dependent recurrent Jacobian curvature to self-gate multi-step reasoning while cancelling static drift—beating unconstrained LoReFT/Pass-IA3 and static 16 KiB LoRA by >= +10 pp under 3-specialist composition + 100-probe retention.",
+        "mechanism": {
+          "what_changes": "Zero-static-sum residual perturbation schedules across Layers 6-17 Passes 1-3 plus compact pass-specific scalar modulation hooks inside inkling_message_gate_mix (covering the disk-verified 4 gates per core layer: qMessageGate, kMessageGate, vMessageGate, mlpMessageGate, evaluated through the real GEOMETRY.md message/depth-mixer graph; 0 base weight bytes mutated).",
+          "representation": "K = 3 rank-1 detector-pulse pairs (g_k, v_k) in int8^{2304x2} (13,824 B) driven by zero-sum 3-pass wavelets ([+1,-1,0], [+1,-2,+1]) + 12 layers x 3 passes x 4 message gates x 2 int8 scalar shifts (288 B, or 72 B MLP-only subset) + FP16 scales & 40 B CRC = 14,232 B (or 4,984 B at K = 1).",
+          "execution_point": "pass_specific",
+          "selector": "Unrolled 3-pass gradient optimization through the actual loop-layer-executor.js / GEOMETRY.md recurrent graph enforcing exact alpha_3 = -(alpha_1 + alpha_2) at every step plus a commutator-norm regularizer penalizing response on protected factual hidden states.",
+          "exact_inverse": "Detach/zero the <= 14.2 KB schedule buffer in loop-layer-executor.js (0 weight bytes touched; 0.00 ms bit-exact restoration).",
+          "working_precision": "int8 packet unpacked to <= 29,184 B resident FP16/FP32 loop-control vectors; all base model weights stay native BF16."
+        },
+        "accounting": {
+          "packet_bytes": 14232,
+          "extra_resident_ram_bytes": 29184,
+          "backup_bytes": 0,
+          "switch_cost_model": "<= 14.2 KB buffer swap (< 0.02 ms CPU/WebGPU); 0 weight scans, 0 recovery bitplanes.",
+          "per_token_cost_delta": "3 to 36 vector dot+FMA ops per token (< 0.03% of token FLOPs, fusible directly into loop-layer-executor's existing inkling_message_gate_mix kernel).",
+          "kv_state_policy": "Preserves Layers 0-5 KV cache identically; activate on new-turn boundary to avoid mixed-history Layers 6-23 KV states."
+        },
+        "strongest_competitor": {
+          "name": "optimized_unmerged_lora",
+          "best_optimized_form": "Matched 14.2 KB unconstrained pass-conditioned LoReFT / Pass-IA3 (sum alpha_p != 0) with identical message-gate hooks, plus equal-byte pass-aware LoRA (Relaxed Recursive Transformer) and 15,944 B static shared Q/K/V rank-1 LoRA.",
+          "when_competitor_wins": "Unconstrained LoReFT wins when a task mainly requires a constant unconditioned output vocabulary shift at Pass 3 -> Layers 18-23; pass-aware LoRA wins if continuous weight-space changes outperform residual pulses.",
+          "why_candidate_can_beat_it": "Unconstrained steering injects permanent static bias into Layers 18-23 even on off-domain inputs, compounding drift when k >= 3 specialists stack. A zero-sum pulse cancels along flat/passive subspaces and produces net displacement only where the real recurrent operator bends the state—providing a continuous, 0-weight-touch dynamical filter."
+        },
+        "assumptions": [
+          "Inkling's 3-pass recurrent operator on Layers 6-17 exhibits strong input-dependent curvature anisotropy between active algorithmic reasoning states and unrelated factual states (verified on the real GEOMETRY.md message graph, not an idealized (J_F - I)v map).",
+          "Adding a 288-scalar (or 72-scalar MLP-only) pass modulation hook inside inkling_message_gate_mix gives clean gradient leverage over multi-step state persistence (rpn_vm, bind_swap, ud_pos)."
+        ],
+        "failure_modes": [
+          "Enforcing sum alpha_p = 0 strips required Pass-3 output-format steering, dropping single-task accuracy > 5 pp below unconstrained LoReFT.",
+          "Nonlinear cross-terms from k >= 3 simultaneous pulses still interfere on joint prompts.",
+          "Real anchor-return message passing (GEOMETRY.md) attenuates holonomy cancellation compared to a pure iterated residual block."
+        ],
+        "cheap_kill_test": {
+          "name": "Zero-Sum Holonomy Pulse vs. Unconstrained LoReFT & Static LoRA 3-Way Composition Screen",
+          "hours": 4,
+          "arms": [
+            "Arm U: 14.2 KB unconstrained Pass-1/2/3 residual + message-gate hook adapter (sum alpha_p != 0)",
+            "Arm H: matched 14.2 KB zero-static-sum Holonomy Pulse + message-gate hook adapter (alpha_1 + alpha_2 + alpha_3 = 0)",
+            "Arm P: matched 15.9 KB pass-aware Q/K/V rank-1 LoRA",
+            "Arm L: matched 15.9 KB static shared rank-1 Q/K/V LoRA"
+          ],
+          "noise_floor_check": "Train all 4 arms across 3 seeds (1,000 GPU steps, N = 1,024 examples) on three algorithmic/state tasks (rpn_vm, bind_swap, ud_pos); require single-task dev score SD <= 1.5 pp across seeds.",
+          "pass_threshold": "Arm H stays within <= 2.0 pp of unconstrained Arm U on single-task accuracy (>= 75% each) AND beats Arm U, Arm P, and Arm L by >= +10.0 pp on simultaneous 3-specialist composition + a 100-probe factual/math retention suite.",
+          "kill_rule": "Kill immediately if the zero-sum constraint drops single-task accuracy > 5.0 pp below Arm U OR fails to beat Arm U and Arm P by >= +10.0 pp on 3-way composition + retention.",
+          "pinned_inputs": [
+            "deco/doppler/src/inference/pipelines/text/loop/loop-layer-executor.js",
+            "deco/doppler/src/gpu/kernels/inkling-ops.js",
+            "deco/doppler/src/loader/inkling2-loop-loader.js",
+            "inkling_warp_v15/GEOMETRY.md"
+          ]
+        }
+      },
+      {
+        "proposal_id": "M5-prompt-to-packet-forward-compiler",
+        "target_rung": "rung_5_beyond",
+        "category": "wildcard",
+        "lead_claim": "A working demonstration prompt can be compiled into a 15,944 B attention rank-1 packet using forward passes only (closed-form least squares on the prompt-induced Q/K/V attention delta), removing gradient training and GB-scale KV caches so a resident model can consolidate prompts into a compact skill library.",
+        "mechanism": {
+          "what_changes": "weights (Q/K/V shared rank-1 terms solved by closed-form least squares matching attention outputs with vs. without the demonstration prefix)",
+          "representation": "Existing 15,944 B ST14 shared rank-1 int8 packet",
+          "execution_point": "request_start",
+          "selector": "resident_model (draft/validate prompt -> forward-only least-squares compile -> evict prompt prefix from context)",
+          "exact_inverse": "Existing packet undo or unmerged sidecar unload",
+          "working_precision": "fp32 offline/on-device least-squares solve -> int8 packet"
+        },
+        "accounting": {
+          "packet_bytes": 15944,
+          "extra_resident_ram_bytes": 0,
+          "backup_bytes": 0,
+          "switch_cost_model": "Compile once in tens of forward passes (zero backprop); swap as a 16 KB packet",
+          "per_token_cost_delta": "Eliminates entire demonstration prefix and its KV cache (1.46-1.70 GB peak batch cache in ST14 CPU runs) from every subsequent request",
+          "kv_state_policy": "Compiled request runs cleanly with zero demonstration prefix"
+        },
+        "strongest_competitor": {
+          "name": "prompting",
+          "best_optimized_form": "Warm prefix-cached prompting (SGLang-style KV reuse across requests)",
+          "when_competitor_wins": "Single persistent skill with abundant KV RAM (4-shot already achieves 16/16 on Hemlock)",
+          "why_candidate_can_beat_it": "Zero KV cache memory across 1,000+ stored skills, shorter attention span on every token, and zero gradient training—enabling live self-consolidation of skills"
+        },
+        "assumptions": [
+          "Prompt-induced shifts in attention outputs can be usefully approximated by a static shared rank-1 Q/K/V update.",
+          "Closed-form fit on 8 prompts generalizes to the 8 held-out prompts."
+        ],
+        "failure_modes": [
+          "In-context prompt effects are too position- and token-dependent for static rank-1 compression.",
+          "Memorizes the 8 fitted requests while scoring 0/8 on the held-out half."
+        ],
+        "cheap_kill_test": {
+          "name": "Forward-only least-squares compilation of the ST14 4-shot prompt",
+          "hours": 6,
+          "arms": [
+            "Compiled 16 KB packet solved from 8 requests, evaluated on all 16 (fitted 8 and held-out 8 reported separately)",
+            "Norm-matched random rank-1 packet (control)",
+            "Original 4-shot prompt"
+          ],
+          "noise_floor_check": "Norm-matched random rank-1 control must score <= 1/16 native.",
+          "pass_threshold": ">= 8/16 native with 15/15 kept, including >= 3/8 on the held-out half.",
+          "kill_rule": "<= 2/16 native overall OR 0/8 on the held-out half.",
+          "pinned_inputs": [
+            "pinned Inkling 2 Mini checkpoint",
+            "ST14 4-shot prompt",
+            "16 Hemlock dev requests & 15 factual probes"
+          ]
+        }
+      },
+      {
+        "proposal_id": "M6-algebraic-transducer-graft",
+        "target_rung": "rung_5_beyond",
+        "category": "wildcard",
+        "lead_claim": "Zero-SGD Constructive Transducer Grafting—compiling formal multi-clause Mealy/Boolean/abstention specifications in < 200 ms with ZERO gradient descent directly into human-auditable <= 8 KiB bytecode by binding sparse frozen-lm_head-dictionary concept detectors to 3-pass SwiGLU bilinear logic inside 3 lukewarm/unselected MoE experts—tests whether pretrained recurrent MoE weights can serve as a deterministic, inspectable compilation target beating SGD LoRA on edge-case exactness, Python shims on latent prose disambiguation, and RAG on per-token cost.",
+        "mechanism": {
+          "what_changes": "Targeted rank-r (r <= 8) integer_bridge deltas inside 3 lukewarm/unselected MoE experts (gateUpProj and downProj; one each in Pass 1, Pass 2, Pass 3 of Layers 6-17) plus their 3 router rows / correction_bias triggers, leaving 100% of experts selected along protected Base trajectories untouched.",
+          "representation": "Dictionary-indexed Constructive Neural Bytecode (<= 8,192 B): each latent concept detector c_m and output emitter e_q is encoded in ~48-96 B as a sparse 16-to-32-term int8 linear combination of frozen lm_head/embedding rows, paired with an explicit human-readable Boolean/Mealy transition table lowered into SwiGLU bilinear (SiLU(gate) * up) coefficients.",
+          "execution_point": "install",
+          "selector": "Closed-form algebraic compiler (0 backprop steps): (1) fit linear concept detectors c_m in the frozen lm_head row span from 2-4 contrast phrases per predicate via ridge pseudoinverse orthogonal to protected hidden states H_prot; (2) select lukewarm experts (0 hits on H_prot, active trigger sigmoid in [0.10, 0.35] or boosted via H_prot-nullspace rank-1 router row delta so post-selection unbiased sigmoid weight in inkling_moe_router.wgsl is well-conditioned); (3) lower Pass-1 predicate latches -> Pass-2 SwiGLU bilinear conjunctions in low-singular-value residual subspace S_reg -> Pass-3 lm_head pseudoinverse emitters/vetoes.",
+          "exact_inverse": "Commutative 2-byte integer_bridge subtraction on the 3 grafted expert tiles + router bias reset restores 100% bit-exact BF16 checkpoint SHA-256 in < 0.5 ms; margin-certified unselected experts preserve protected trajectories bit-identically even while installed.",
+          "working_precision": "2-byte integer_bridge on the 3 target MoE expert tiles (~1.5 MB touched out of whole model) + native BF16 everywhere else."
+        },
+        "accounting": {
+          "packet_bytes": 8192,
+          "extra_resident_ram_bytes": 16384,
+          "backup_bytes": 0,
+          "switch_cost_model": "< 200 ms total zero-SGD compilation from raw spec + < 0.5 ms install/undo over 3 MoE expert tiles (~1.5 MB touched; charge recovery metadata if side-index mode used).",
+          "per_token_cost_delta": "0 extra dispatches, 0 extra FLOPs, 0 extra prompt tokens.",
+          "kv_state_policy": "Preserves Layers 0-5 KV cache; bit-identical KV states across all 24 layers on protected non-trigger trajectories."
+        },
+        "strongest_competitor": {
+          "name": "external_agent",
+          "best_optimized_form": "External deterministic AST/Python rule engine + LLM structured-extraction prompt, unrestricted-context hybrid RAG, and 96-to-1,000-step GPU-trained 16 KiB / 2 MB SGD LoRA.",
+          "when_competitor_wins": "External Python code wins whenever predicates depend strictly on already-structured JSON input rather than ambiguous prose intent; GPU SFT wins on fuzzy open-ended stylistic tasks without discrete logical structure.",
+          "why_candidate_can_beat_it": "Beats Python shims when firing a rule or abstention hinges on Inkling's internal latent disambiguation of ambiguous prose (linearly separable in Layer 10 Pass-1 hidden states before emission), and beats SGD LoRA by compiling in < 200 ms with 0 gradient steps, zero edge-case forgetting, and full human legibility of every rule."
+        },
+        "assumptions": [
+          "Sparse 16-to-32-term combinations of frozen lm_head/embedding rows linearly separate latent semantic predicates in Layer 6-17 Pass-1 hidden states with high margin.",
+          "Low-singular-value residual register directions S_reg survive RMSNorm, depth mixing, and unmodified co-selected experts cleanly from Pass 1 through Pass 2 and Pass 3 to Layer 23 lm_head.",
+          "Nullspace-projected router row boosts or inverse-sigmoid scaling cleanly overcome inkling_moe_router.wgsl's unbiased sigmoid mixture weighting on lukewarm experts without overflowing int16 bounds."
+        ],
+        "failure_modes": [
+          "RMSNorm rescaling, depth-mixer blending, and unmodified top-(k-1) co-selected experts wash out or rotate the Pass-1 -> Pass-2 -> Pass-3 S_reg scratchpad signal.",
+          "Frozen lm_head row span does not align with mid-layer Pass-1 hidden geometry (representation failure)."
+        ],
+        "cheap_kill_test": {
+          "name": "3-Pass Constructive XOR/Abstention Transducer Signal-Survival & Latent-Probe Screen",
+          "hours": 5,
+          "arms": [
+            "Arm 0: Base Inkling 2 Mini + external regex/keyword Python shim on 64 ambiguous-prose 2-clause conjunction/abstention requests (fire v2 action iff LatentConcept_A AND NOT LatentConcept_B)",
+            "Arm SGD: 96-to-500-step 16 KiB shared rank-1 LoRA trained on 4 contrast examples per concept",
+            "Arm Graft: Zero-SGD (< 200 ms) 3-expert Pass-1->2->3 Constructive Transducer Graft compiled in closed form from the exact same 4 contrast examples per concept"
+          ],
+          "noise_floor_check": "Test across 4 independent concept pairs (256 total requests) and 3 random 4-shot contrast draws; measure (a) out-of-sample AUROC of 32-term lm_head-dictionary linear probes at Layer 10 Pass 1, and (b) SNR of S_reg register vectors arriving at Layer 23 Pass 3.",
+          "pass_threshold": "32-term lm_head probes achieve >= 0.92 out-of-sample AUROC at Pass 1; S_reg retains >= 3.0x SNR over background expert noise at Layer 23; and zero-SGD Arm Graft achieves >= 85% exact match with 15/15 bit-identical factual retention, beating both Arm 0 and 4-shot Arm SGD by >= +15.0 pp.",
+          "kill_rule": "Kill immediately if (1) 32-term lm_head probes score < 0.80 AUROC at Pass 1, OR (2) grafted Pass-1 -> Pass-2 -> Pass-3 S_reg SNR collapses below 1.5x at Layer 23 due to RMSNorm / co-selected expert interference.",
+          "pinned_inputs": [
+            "deco/doppler/src/gpu/kernels/inkling_moe_router.wgsl",
+            "deco/doppler/src/inference/pipelines/text/loop/loop-layer-executor.js",
+            "clocksmith/gamma@da0a7b72a:projects/self_transform/inkling_warp_v14/VOCABULARY.md"
+          ]
+        }
+      },
+      {
+        "proposal_id": "M7-circuit-redundancy-breadth-audit",
+        "target_rung": "rung_3_capability",
+        "category": "architecture",
+        "lead_claim": "Testing whether >= 2 disjoint compact site families trained from scratch (Q/K/V-only, 24 routers-only via straight-through/ZO, recurrent K/V-only 113.25 MB, and non-attention-only) independently solve the same behavior verifies whether a circuit compiler has real multi-tier alternatives rather than a single dominant site family.",
+        "mechanism": {
+          "what_changes": "Disjoint site masks of the existing 15,944 B ST14 shared rank-1 int8 layout trained from scratch (using straight-through soft-top-k for the 24-router-only arm to fix d(loss)/d(correction_bias) == 0).",
+          "representation": "Existing 15,944 B ST14 masked shared rank-1 int8 packet (and 3,200 B Pass-2/3 router bias for router-only control).",
+          "execution_point": "request_start",
+          "selector": "Offline masked fits across disjoint site families.",
+          "exact_inverse": "Existing ST14 undo or unmerged sidecar unload.",
+          "working_precision": "FP32 active sites during offline diagnostic fit -> int8 packet."
+        },
+        "accounting": {
+          "packet_bytes": 15944,
+          "extra_resident_ram_bytes": 0,
+          "backup_bytes": 0,
+          "switch_cost_model": "Offline diagnostic using existing ST14 CPU/GPU harness; measures per-family byte footprint (14.2 MB routers vs. 113.25 MB recurrent K/V vs. 566.23 MB full Q/K/V).",
+          "per_token_cost_delta": "Depends on winning site mask (feeds exact cost table into M9 compiler).",
+          "kv_state_policy": "boundary_activate"
+        },
+        "strongest_competitor": {
+          "name": "optimized_unmerged_lora",
+          "best_optimized_form": "Fixed-template full Q/K/V 16 KiB unmerged LoRA.",
+          "when_competitor_wins": "If only full Q/K/V achieves >= 12/16 at 16 KiB, leaving zero alternative cheap circuits for a compiler to select.",
+          "why_candidate_can_beat_it": "If >= 2 disjoint cheap circuits independently match full Q/K/V (e.g., 14.2 MB routers or 113.25 MB recurrent K/V), it validates circuit degeneracy beyond the single Hemlock teacher-vs-ST14 pair and unlocks the M9 compiler."
+        },
+        "assumptions": [
+          "Existing ST14 trainer supports per-family masks cleanly in 16 updates (with straight-through routing enabled for the router-only arm)."
+        ],
+        "failure_modes": [
+          "Only full Q/K/V clears >= 12/16 native, collapsing compiler choice breadth."
+        ],
+        "cheap_kill_test": {
+          "name": "Disjoint-family masked fits from scratch on ST14 dev fixture",
+          "hours": 8,
+          "arms": [
+            "Q/K/V-only (3 seeds)",
+            "24 routers-only from scratch (straight-through soft-top-k)",
+            "Recurrent K/V-only (Layers 6-17, 113.25 MB)",
+            "Non-attention-only (o_proj / MLP write-path subset)"
+          ],
+          "noise_floor_check": "3-seed Q/K/V spread <= 2/16.",
+          "pass_threshold": ">= 2 disjoint site families independently reach >= 12/16 native with 15/15 kept.",
+          "kill_rule": "Kill multi-family circuit-compiler breadth premise if only 1 site family clears >= 12/16.",
+          "pinned_inputs": [
+            "da0a7b72a ST14 trainer",
+            "16 Hemlock dev requests & 15 factual probes"
+          ]
+        }
+      },
+      {
+        "proposal_id": "M8-certified-prefix-state-reuse",
+        "target_rung": "rung_4_autonomy",
+        "category": "wildcard",
+        "lead_claim": "Recording a compact ordered router-margin certificate during ordinary prefix processing defines an exact compatibility region in bias space—allowing future, previously unseen selection-bias specialists to retroactively reuse the full KV, convolution, and recurrent prefix state with zero replay.",
+        "mechanism": {
+          "what_changes": "Accumulate minimum observed ordered expert-selection margins for every distinct expert pair at the 24 editable Pass-2/3 slots during prefix processing; admit a later specialist without prefix replay only if its aggregate bias shift stays strictly inside every recorded margin.",
+          "representation": "24 x 128 x 127 x 4 B = 1,560,576 B conservative FP32 margin table + 64 B header (per certified prefix) + 12,288 B active bias table.",
+          "execution_point": "prefill",
+          "selector": "Deterministic runtime compatibility checker testing candidate active set against stored inequalities; falls back to exact replay or segment-level partial replay when violated.",
+          "exact_inverse": "Restore prior bias binding; retain state only when model, prefix, schedule, arithmetic, and certified region match (proves state equality, never rewrites emitted text).",
+          "working_precision": "Conservative downward-rounded FP32 margins and upward-bounded score differences; rejects equality, nondeterminism, or unsupported transforms."
+        },
+        "accounting": {
+          "packet_bytes": 3200,
+          "extra_resident_ram_bytes": 1572928,
+          "backup_bytes": 0,
+          "switch_cost_model": "1.56 MB per certified prefix + 12 KB bias table + prefill margin-reduction overhead; compare amortized against full prefix replay or storing separate per-specialist KV caches.",
+          "per_token_cost_delta": "Margin comparison/min-reduction during prefill; 0 during decode unless extending the certified prefix.",
+          "kv_state_policy": "Exact certified retroactive state reuse across KV, convolution, and recurrent states; strict fallback to reconstruction on any margin violation."
+        },
+        "strongest_competitor": {
+          "name": "prompting",
+          "best_optimized_form": "Activated LoRA, boundary/delayed activation after a shared base prefix, SGLang radix-tree prefix caching, and per-specialist KV cache retention at equal RAM.",
+          "when_competitor_wins": "Boundary-only activation already yields identical answers, prefixes are short, specialists alter early routing, or certificate construction exceeds replay cost.",
+          "why_candidate_can_beat_it": "Certifies exact retroactive equivalence for unseen future specialist combinations without re-running them over the prefix—a transferable stateful-reuse principle if margins stay wide enough."
+        },
+        "assumptions": [
+          "M3-certified-pass-routing-composition qualifies first (selection biases are the only mutable parameter on the certified prefix).",
+          "Deterministic router execution under fixed device and numeric policy."
+        ],
+        "failure_modes": [
+          "Minimum margins collapse toward zero on long prefixes, making acceptance < 25%.",
+          "A single false acceptance invalidates the soundness guarantee.",
+          "Delayed boundary activation gives the same practical behavior for free."
+        ],
+        "cheap_kill_test": {
+          "name": "Offline prefix compatibility replay with adversarial boundary perturbations",
+          "hours": 7,
+          "arms": [
+            "Complete replay (ground truth)",
+            "No-replay delayed boundary activation",
+            "Simple minimum top-8 margin certificate",
+            "Ordered-pair aggregate certificate",
+            "Per-specialist KV retention at matched memory budget"
+          ],
+          "noise_floor_check": "Repeat two unchanged prefixes 3x requiring exact router-order and state hashes; include adversarial perturbations immediately inside and outside margins to verify zero false acceptances.",
+          "pass_threshold": "Across 16 prefixes x 16 active sets (256 combinations): 0 false acceptances, >= 50% acceptance among compatible nonzero programs, >= 25% acceptance among useful attempted switches, and >= 20% amortized replay saving after charging certificate build/check cost.",
+          "kill_rule": "Stop immediately on any false acceptance, < 25% useful acceptance, negative net saving, or parity with cheap boundary activation.",
+          "pinned_inputs": [
+            "Qualified M3 selection-only programs + adversarial numerical fixtures",
+            "inkling_moe_router.wgsl exact ordering semantics",
+            "16 newly authored dev prefix families (no blind reserve)"
+          ]
+        }
+      },
+      {
+        "proposal_id": "M9-autonomous-circuit-compiler",
+        "target_rung": "rung_4_autonomy",
+        "category": "autonomy",
+        "lead_claim": "An Equivalence-Class Circuit Compiler (ST-IR bytecode <= 16 KiB + 64 KiB meta-learned Circuit Placement Prior) lets resident Inkling probe unfamiliar contracts via 1-pass internal sensitivity features, lower them into the minimum-cost surviving circuit tier (3.2 KB Pass-2/3 router bias, 4.8-14.2 KB holonomy gate pulse, or 16 KB partial/anchor lattice edit) under explicit N* and trajectory-margin constraints, and outperform both equal-budget external adaptive search and a matched-state frozen-compiler fork.",
+        "mechanism": {
+          "what_changes": "Typed bounded Reversible Neural IR (ST-IR) spanning verified primitives from M1-M4 (Pass-2/3 selection-bias edits, holonomy pulses & message-gate hooks, immutable-anchor/partial-lattice edits, and explicit no-op abstention) guided by a meta-updated 64 KiB Circuit Placement Prior.",
+          "representation": "Typed ST-IR bytecode packet (<= 16,384 B ceiling, lowered to 3,160-8,384 B when lighter tiers verify) + 65,536 B meta-learned Circuit Placement Prior table.",
+          "execution_point": "request_start",
+          "selector": "Stage 1: 1-backward-pass 4-example Fisher/gradient-ratio diagnostic probe predicting cheapest passing circuit tier. Stage 2: resident model proposing/refining <= 8 candidate programs minimizing J(pi; N) = C_compile + C_install + C_undo + C_state + N * dt_token(pi) subject to external deterministic verifier & independent simulator; audited via matched-state checkpoint forks (evolving prior vs. frozen prior under identical FLOP/oracle ledgers).",
+          "exact_inverse": "Instruction-level verified per-opcode inverse executed in reverse order (buffer detach for Tier 1/2; commutative integer_bridge peel for Tier 3), gated by whole-model SHA-256 and probe-logit parity; verifier and grader remain strictly outside editable state.",
+          "working_precision": "Integer program fields + native BF16 + targeted 2-byte integer_bridge only on materialized Tier-3 tensors (+0 B global FP32 promotion)."
+        },
+        "accounting": {
+          "packet_bytes": 16384,
+          "extra_resident_ram_bytes": 622592,
+          "backup_bytes": 0,
+          "switch_cost_model": "Dynamic lowering guarantees C_switch <= 0.05 ms whenever N < N* (Tier 1/2 or unmerged sidecar) and pays 1-25 ms lattice install only when N > N* amortizes it. Workspace 32-64 KB for Tier 1/2 up to 622.6 KB if Tier-3 side-index + 64 KiB prior are resident. Charge all model-generated tokens, probes, rollouts, simulator calls, and verification end-to-end.",
+          "per_token_cost_delta": "Strictly <= best single-tier realization; approaches 0 extra FLOPs when a 3.2 KB Pass-2/3 router or partially materialized circuit matches a dense adapter.",
+          "kv_state_policy": "Compiler prices C_state(prefix_len) directly in J(pi; N), preferring Pass-2/3 and late-layer equivalent circuits that preserve shared prefix KV caches (certified reuse via M8 where valid, else exact reconstruction)."
+        },
+        "strongest_competitor": {
+          "name": "external_agent",
+          "best_optimized_form": "1) External adaptive agent / bandit / evolutionary search + fixed-template Q/K/V LoRA + retrieval + Python shims given identical model calls, simulator, and compute budget; 2) Text-to-LoRA / SEAL-style controller; 3) Matched-state frozen-prior compiler fork (Self-Transform v1 identical-start control) given identical per-task FLOPs without cross-task meta-prior updates.",
+          "when_competitor_wins": "One fixed tier Pareto-dominates every task, external search matches or beats the resident compiler at equal budget, diagnostic probes misroute on 4-example variance (repeating Self-Transform v1's negative result), or discovery cost exceeds downstream serving savings.",
+          "why_candidate_can_beat_it": "Exploits internal circuit degeneracy to emit 3-5x smaller non-interfering Pass-2/3 programs on routing/control tasks while reserving 16 KiB spectral edits for dense lexical/schema tasks—earning Rung 4 only if matched-state meta-priors and internal sensitivity features measurably beat both equal-budget external search and the frozen-prior fork on unseen contracts."
+        },
+        "assumptions": [
+          "At least two distinct circuit tiers (from M1-M4 & M7) survive their Rung-3 kill tests and exhibit complementary Pareto strengths across task families.",
+          "Oracle coverage over the frozen ST-IR library is verified BEFORE testing autonomy.",
+          "Cheap 4-example 1-pass Fisher/gradient sensitivity features predict the minimum-cost passing tier out-of-sample.",
+          "Simulator never leaks evaluation answers or acts as the task solver."
+        ],
+        "failure_modes": [
+          "One fixed operator family Pareto-dominates all tasks on accuracy, latency, and composition.",
+          "Even an oracle over ST-IR fails to beat prompting/code.",
+          "1-pass diagnostic probe variance misroutes the compiler at chance level (<= 3/6).",
+          "External adaptive search or the frozen-prior fork ties the resident compiler."
+        ],
+        "cheap_kill_test": {
+          "name": "Stage-1 (8h) 6-Task Pareto Frontier & 1-Pass Probe Predictability -> Stage-2 (12h) Oracle Gate & 8-Candidate Autonomous Discovery",
+          "hours": 8,
+          "arms": [
+            "Stage-1 (8h): Fixed Tier-1 (3.2 KB Pass-2/3 router bias), Fixed Tier-2 (14.2 KB holonomy gate pulse), Fixed Tier-3 (16 KB additive/anchor edit) across 6 diverse dev micro-contracts + Leave-One-Task-Out 1-pass 4-example Fisher/gradient-ratio probe classifier",
+            "Stage-2 (12h, only if Stage-1 passes, on 8 new dev contracts): base+docs/RAG, external code/schema shim, oracle over frozen ST-IR library (ceiling gate), uniform + external adaptive search over identical library, matched-state frozen-prior compiler fork, resident compiler proposing/revising <= 8 candidates, and ablation withholding internal-response features"
+          ],
+          "noise_floor_check": "Stage-1: repeat 4-example probe across 5 disjoint draws/task (30 draws), requiring >= 85% tier-prediction consistency. Stage-2: exact deterministic repeats, randomized candidate IDs/order, 1 intervention-free task, 1 impossible underspecified task, 1 irrelevant instruction, 3 proposal seeds.",
+          "pass_threshold": "Stage-1: no single tier Pareto-dominates all 6 tasks (>= 2 tasks admit a >= 3x cheaper or >= +10 pp cleaner-composing T1/T2 circuit while >= 2 require T3), AND leave-one-task-out probe picks minimum-cost passing tier on >= 5/6 tasks. Stage-2 Gate 1 (oracle): >= 54/64 and >= +8 over best conventional baseline. Stage-2 Gate 2 (autonomy): resident compiler recovers >= 80% of oracle lift in <= 8 candidates, beats matched external search and frozen-prior fork by >= +4 requests (or >= 3x lower synthesis compute at matched quality), declines every unsupported edit, and achieves 0 restoration failures.",
+          "kill_rule": "Kill multi-tier compiler after Stage-1 if one fixed tier wins/ties within 3 pp on accuracy, cost, AND 2-skill composition across all 6 tasks OR probe accuracy <= 3/6. Stop in Stage-2 if oracle fails Gate 1 or resident compiler fails to beat external search, frozen-prior fork, or code/prompting.",
+          "pinned_inputs": [
+            "Qualified M1/M3/M4 operators & M7 breadth table",
+            "clocksmith/gamma@da0a7b72a:projects/self_transform/inkling_warp_v14/README.md",
+            "clocksmith/gamma@395ff497c:docs/papers/self-transform-matched-state/",
+            "inkling_warp_v15/GEOMETRY.md",
+            "6 + 8 newly authored dev micro-contracts + independent simulator (no prior sealed splits)"
+          ]
+        }
+      },
+      {
+        "proposal_id": "M10-portable-causal-role-algebra",
+        "target_rung": "rung_5_beyond",
+        "category": "wildcard",
+        "lead_claim": "Skills may be expressible as 256-byte portable programs over empirically fingerprinted causal roles—discovered in one model and compiled onto another via a small calibration map while preserving composition without target-task training.",
+        "mechanism": {
+          "what_changes": "Replace literal layer/expert IDs with causal role fingerprints measured via task-independent linguistic contrasts; translate symbolic skill instructions into target-native selection tables or reversible permutations via a constrained correspondence map with abstention.",
+          "representation": "256 B portable skill program (64 B header + up to 24x8 B role instructions) + shared 64,512 B target role dictionary (49,152 B int8 fingerprints + 3,072 B indices + 12,288 B active bias table).",
+          "execution_point": "request_start",
+          "selector": "One-time target calibration -> constrained correspondence solver with cycle-consistency check and abstention for unmatched roles.",
+          "exact_inverse": "Invert target-native permutations or additive bias entries using deterministic target arithmetic; verify translating program + inverse restores exact target state.",
+          "working_precision": "FP32 calibration -> int8 fingerprints, u8 maps, signed instructions; approximate behavioral transfer, exact mechanical reversal."
+        },
+        "accounting": {
+          "packet_bytes": 256,
+          "extra_resident_ram_bytes": 64512,
+          "backup_bytes": 0,
+          "switch_cost_model": "One-time calibration probe pass amortized over transferred skills + < 0.1 ms target binding; report raw and amortized calibration costs separately.",
+          "per_token_cost_delta": "Target-native binding cost (0 extra arithmetic on existing router-bias shader).",
+          "kv_state_policy": "Never transfer KV/recurrent state across checkpoints; rebuild target-local state."
+        },
+        "strongest_competitor": {
+          "name": "prompting",
+          "best_optimized_form": "Portable natural-language specifications, executable code, direct target LoRA, activation alignment, and external agents given the same calibration probe budget.",
+          "when_competitor_wins": "Semantic roles distribute differently across models, portable prompts/code already transfer cleanly, or brief target-native adaptation beats calibration+translation.",
+          "why_candidate_can_beat_it": "If causal-role correspondence preserves both single skills and their compositions across independently trained architectures with amortized calibration, it establishes a true model-independent intervention algebra."
+        },
+        "assumptions": [
+          "Horizon proposal with zero prior empirical support; initial 10h falsifier tests across distinct recurrent positions within Inkling (which cannot prove cross-model transfer by itself).",
+          "True Rung 5 requires >= 2 independently trained architecture families, unseen skills, preserved composition, zero target-task labels, and reliable abstention."
+        ],
+        "failure_modes": [
+          "Correspondences fail to outperform activation correlation or literal index reuse.",
+          "Single edits transfer while compositions break.",
+          "Direct target adaptation is cheaper than calibration."
+        ],
+        "cheap_kill_test": {
+          "name": "Within-model causal-role correspondence & composition transfer across 3 recurrent positions",
+          "hours": 10,
+          "arms": [
+            "Known synthetic permutation positive control",
+            "Literal expert-index reuse",
+            "Random mappings (3 seeds)",
+            "Activation-correlation matching",
+            "Causal response fingerprint matching",
+            "Direct target-site search at equal probe budget",
+            "Portable prompt & code baseline"
+          ],
+          "noise_floor_check": "Require >= 99% recovery on synthetic permutation control outside exact ties; exclude effects < 3x repeat noise.",
+          "pass_threshold": "Across 3 frozen recurrent slots and 24 source interventions on held-out contrasts: >= 75% nontrivial effect-sign agreement, >= +15 pp over unguided matching, >= 80% direct-vs-intermediate cycle consistency, >= 6/8 preserved 2-program compositions, and 0 inverse failures.",
+          "kill_rule": "Stop if synthetic control < 99%, causal fingerprints fail to beat activation/index controls, composition preservation < 6/8, or direct target search is consistently cheaper.",
+          "pinned_inputs": [
+            "Inkling fixed-loop execution slots",
+            "3 pre-selected recurrent slots & disjoint dev calibration/transfer contrasts",
+            "No sealed evaluation reserve"
+          ]
+        }
+      }
+    ],
+    "retire_list": [
+      {
+        "direction": "Entrywise sine lifting (BHL-Wave) and clipped-linear partner shears across shared Q/K/V",
+        "reason": "Scored 1/16 native vs. 15/16 shared rank-1 int8 at identical 15,944 B (da0a7b72a); 5-start teacher activation capture (4.68%) tied Gaussian/shuffled partners (4.67%/4.62%) and lost to VeRA (5.28%) on all 5 starts.",
+        "basis": "observed_disk"
+      },
+      {
+        "direction": "Attributing ST14's 15/16 to saved 14.16 MB routers or discrete router permutations",
+        "reason": "ST15 masks01 ablation scored 0/16 native with routers alone and 15/16 with Q/K/V alone (from-scratch straight-through router-only fits stay open in M3/M7).",
+        "basis": "observed_disk"
+      },
+      {
+        "direction": "Naive autodiff training of inkling_moe_router.wgsl correction_bias",
+        "reason": "correction_bias enters strictly inside discrete '>' top-k selection while mixture weights use unbiased sigmoid(logit), making d(loss)/d(correction_bias) == 0 identically; requires straight-through soft-top-k or zeroth-order optimization.",
+        "basis": "observed_disk"
+      },
+      {
+        "direction": "CPU serving-latency crossover for 1-specialist rank-1 merging",
+        "reason": "Instrumented correction is 0.542-0.551% (0.666 s / 122.88 s) while ~10 s single-batch jitter prevents resolving a 5% effect cleanly.",
+        "basis": "observed_disk"
+      },
+      {
+        "direction": "96-site active FP32 (Q38) weight promotion as a zero-backup memory-saving claim",
+        "reason": "Promoting 290.2M BF16 weights (580.39 MB) to FP32 adds +580.39 MB (identical to a full untouched BF16 backup) and switches in 928-4,561 ms on CPU.",
+        "basis": "observed_disk"
+      },
+      {
+        "direction": "Single-specialist merged serving over an idealized fused rank-1 sidecar on MAC count alone",
+        "reason": "Arithmetic cost of 1 fused rank-1 term is 1/709 on K/V and 1/1317 on Q; merged serving requires batch=1 dispatch/barrier overhead or stacked concurrent k.",
+        "basis": "theoretical"
+      },
+      {
+        "direction": "Compressing the public Hemlock teacher's 72 Q/K/V updates or claiming Hemlock accuracy for Rung 3",
+        "reason": "COVERAGE.md proved all 144 teacher attention updates alone score 0/16 while removing all 72 Q/K/V preserves 15/16; 4-shot prompting scores 16/16 at 0 B. Hemlock stays strictly a diagnostic and systems fixture.",
+        "basis": "observed_disk"
+      },
+      {
+        "direction": "Multi-gigabyte expanded VeRA configuration",
+        "reason": "Consumed 2.66 GB of expanded bases and achieved 0/16 native in ST14.",
+        "basis": "observed_disk"
+      },
+      {
+        "direction": "Raw 2D FFT or adjacent-channel butterfly rotations over raw neuron or expert indices",
+        "reason": "Hidden neuron and MoE expert indices carry permutation symmetry, giving index adjacency no semantic meaning.",
+        "basis": "theoretical"
+      },
+      {
+        "direction": "Unsplit self-overwriting SVD bases (W_1 = W_0 + U_16(W_0) M V_16(W_0)^T) and unaligned 1D row splits",
+        "reason": "Overwriting W_0 shifts singular vectors (U_16(W_1) != U_16(W_0)) and breaks backup-free undo, while unaligned 1D row splits scramble opposite-half output coordinates unless anchored on immutable cross-slices (M1).",
+        "basis": "design_proposal"
+      },
+      {
+        "direction": "Simultaneous expert+router relabeling or standalone rank/norm/undo metrics as superiority claims",
+        "reason": "Consistent relabeling is a no-op gauge; full-rank diagonals run cheaply externally; norm preservation and exact undo do not guarantee safe composition.",
+        "basis": "design_proposal"
+      },
+      {
+        "direction": "Artificial context-window truncation imposed purely to handicap prompting or retrieval",
+        "reason": "Deployment budgets must be realistic; every eligible competitor must receive natural context limits and legal caching/code optimizations.",
+        "basis": "design_proposal"
+      },
+      {
+        "direction": "Training an autonomous selector before verifying oracle coverage of its intervention library",
+        "reason": "A controller cannot surpass the ceiling of its permitted operators.",
+        "basis": "design_proposal"
+      }
+    ],
+    "ranked_sequence": [
+      {
+        "rank": 1,
+        "proposal_id": "M1-immutable-anchor-subspace",
+        "why_now": "1-hour zero-training CPU Phase-A projection check testing both 2x2 diagonal-quadrant and 1D column-odd/upstream-row anchor bases on existing da0a7b72a weights—cheapest falsifier on the entire board (any GPU 2-byte lattice installer stays gated on M2).",
+        "depends_on": []
+      },
+      {
+        "rank": 2,
+        "proposal_id": "M2-webgpu-partial-lattice-and-k-scaling",
+        "why_now": "5-hour zero-training physical Doppler WebGPU screen using the saved ST14 15/16 specialist; immediately settles the entire Rung-3 serving-efficiency track (current 4-op tax, fused rank-k sidecar for k=1..64, recurrent K/V 50%-calls/20%-bytes ceiling, and storage-restore latency) before building any native int16 WGSL kernel.",
+        "depends_on": []
+      },
+      {
+        "rank": 3,
+        "proposal_id": "M3-certified-pass-routing-composition",
+        "why_now": "5-hour Phase-A determinism, margin-slack histogram, and straight-through solo expressivity screen on existing inkling_moe_router.wgsl; tests the sharpest unique mathematical property of Inkling's hardware graph (zero-Jacobian discrete selection giving inductive bit-identity under A+B composition in 3.2 KB).",
+        "depends_on": []
+      },
+      {
+        "rank": 4,
+        "proposal_id": "M4-zero-sum-holonomy-and-loop-gates",
+        "why_now": "4-hour, 0-weight-touch test of recurrent dynamical curvature ([+1,-1,0] pass pulses + inkling_message_gate_mix modulation) vs. unconstrained LoReFT on 3-way composition; provides continuous reasoning modulation if pure discrete expert re-selection (M3) hits an expressivity ceiling.",
+        "depends_on": []
+      },
+      {
+        "rank": 5,
+        "proposal_id": "M5-prompt-to-packet-forward-compiler",
+        "why_now": "6-hour zero-backprop forward-only least-squares compilation test turning a working 4-shot prompt into a 16 KB packet with zero KV cache.",
+        "depends_on": []
+      },
+      {
+        "rank": 6,
+        "proposal_id": "M6-algebraic-transducer-graft",
+        "why_now": "5-hour high-upside Rung-5 wildcard kill test checking Pass-1 sparse lm_head-dictionary probe AUROC (>= 0.92) and Layer-23 S_reg SNR (>= 3.0x) for < 200 ms zero-SGD constructive automata compilation into 3 lukewarm MoE experts; reuses M3's router margin diagnostics.",
+        "depends_on": [
+          "M3-certified-pass-routing-composition"
+        ]
+      },
+      {
+        "rank": 7,
+        "proposal_id": "M7-circuit-redundancy-breadth-audit",
+        "why_now": "8-hour masked-fit breadth check from scratch (including straight-through routers-only and recurrent K/V-only) to verify that >= 2 disjoint compact circuit families work before investing in multi-tier compiler infrastructure.",
+        "depends_on": []
+      },
+      {
+        "rank": 8,
+        "proposal_id": "M8-certified-prefix-state-reuse",
+        "why_now": "7-hour offline replay test of retroactive certified KV/conv/recurrent state reuse for unseen future specialists; depends on M3 establishing viable selection-bias programs.",
+        "depends_on": [
+          "M3-certified-pass-routing-composition"
+        ]
+      },
+      {
+        "rank": 9,
+        "proposal_id": "M9-autonomous-circuit-compiler",
+        "why_now": "Stage-1 (8h) 6-task Pareto-frontier + 1-pass Fisher-probe predictability audit followed by Stage-2 (12h) oracle + 8-candidate autonomous discovery vs. external search and matched-state frozen-prior fork; requires surviving multi-tier operators from M1-M4 and M7.",
+        "depends_on": [
+          "M1-immutable-anchor-subspace",
+          "M2-webgpu-partial-lattice-and-k-scaling",
+          "M3-certified-pass-routing-composition",
+          "M4-zero-sum-holonomy-and-loop-gates",
+          "M7-circuit-redundancy-breadth-audit"
+        ]
+      },
+      {
+        "rank": 10,
+        "proposal_id": "M10-portable-causal-role-algebra",
+        "why_now": "10-hour within-model causal-role correspondence & composition transfer pilot for the Rung-5 horizon; defer until M9 validates a reusable intervention language.",
+        "depends_on": [
+          "M9-autonomous-circuit-compiler"
+        ]
+      }
+    ],
+    "open_disagreements_or_decisions": [
+      {
+        "topic": "Primary Rung-3 wedge: Serving Efficiency at Matched Quality (M2) vs. Multi-Specialist Certified Composition & Capability (M1/M3/M4)",
+        "positions": [
+          {
+            "label": "systems_efficiency_first",
+            "argument": "ST14 already produced a verified 15/16 15.9 KB specialist; measuring partial recurrent K/V materialization on physical WebGPU avoids task-design confounds and can earn an efficiency Rung 3 immediately if WebGPU sidecar dispatch/barrier costs exceed 5%.",
+            "falsifier": "Pre-installed weights save < 5% over a single-dispatch fused rank-k WGSL matvec sidecar at realistic active skill counts (k <= 8..64)."
+          },
+          {
+            "label": "certified_composition_and_capability_first",
+            "argument": "Systems literature (Punica, S-LoRA, dLoRA) makes low-rank serving latency a narrow target, whereas provable bit-exact trajectory non-interference (M3), zero-sum holonomy composition (M4), or 768-mode 0-RAM anchor synthesis (M1) establishes a capability gap continuous LoRA and RAG cannot match.",
+            "falsifier": "M1, M3, and M4 all fail to clear >= +10 pp over tuned 16 KiB unmerged LoRA, AlphaEdit/LoReFT, and natural-context RAG on dev."
+          }
+        ],
+        "needs_owner_decision": true
+      },
+      {
+        "topic": "Scope of Self-Transform: do weight-free interventions (router selection biases M3, holonomy/message-gate schedules M4) qualify?",
+        "positions": [
+          {
+            "label": "Programmable circuit scope (Yes)",
+            "argument": "The goal is compiling the cheapest temporary reversible specialist inside one resident model; a 3.2 KB router-bias program with provable non-interference should lead if it wins.",
+            "falsifier": "Owner scopes Self-Transform strictly to authoritative in-place weight mutations."
+          },
+          {
+            "label": "Strict in-place weight scope (No)",
+            "argument": "External bias tables and activation hooks are conventional adapters/steering; counting them dilutes the zero-backup weight-transformation claim.",
+            "falsifier": "All useful weight edits are matched or beaten externally, leaving no measurable advantage for physical weight mutation."
+          }
+        ],
+        "needs_owner_decision": true
+      },
+      {
+        "topic": "Composition certification contract: Sequential Library Compilation vs. Blind Independent Packet Synthesis",
+        "positions": [
+          {
+            "label": "sequential_library_compilation",
+            "argument": "Compiling specialist B against already-resident A's recorded Pass-2/3 trajectory margins (without editing A) makes bilateral non-interference a convex linear projection during B's fit, guaranteeing bit-identical preservation of both A and Base.",
+            "falsifier": "Polytope slack shrinks too rapidly with library depth, making the 3rd or 4th sequentially compiled specialist infeasible."
+          },
+          {
+            "label": "blind_independent_synthesis",
+            "argument": "True modular libraries (100-10,000 packets) should compile each specialist independently against Base alone and check margin collisions in < 1 ms at load time without knowing partner specialists in advance.",
+            "falsifier": "Independently compiled specialists collide on > 40% of pairs at load time when unguided by partner trajectory margins."
+          }
+        ],
+        "needs_owner_decision": true
+      },
+      {
+        "topic": "2-byte lattice baseline contract: Lossless BF16 integer_bridge Recovery (in-band 0 B or ~524 KB side-index) vs. Canonical Per-Row int16 Resident Base",
+        "positions": [
+          {
+            "label": "lossless_bf16_integer_bridge",
+            "argument": "Preserving exact official BF16 SHA-256 restoration via ST12 integer_bridge (either 0 B in-band embedded recovery, already proven over 100 transitions, or ~524 KB out-of-band side-index for slightly lower quantization error) eliminates base-checkpoint conversion objections.",
+            "falsifier": "Active int16 lattice inference diverges from BF16 logits on border tokens or recovery exit exceeds WebGPU latency budgets."
+          },
+          {
+            "label": "canonical_int16_resident_base",
+            "argument": "Freezing one per-row [-24576, 24576] int16 resident checkpoint across all arms (base, RAG, unmerged sidecar, merged) gives ~14.6-bit mantissa precision (vs. BF16's 7-bit), 0 B recovery metadata, and pure commutative integer SIMD/WGSL updates.",
+            "falsifier": "Converting Inkling 2 Mini to [-24576, 24576] int16 degrades any of the 15 factual probes or alters baseline benchmark scores relative to BF16."
+          }
+        ],
+        "needs_owner_decision": true
+      },
+      {
+        "topic": "Primary serving workload & mid-session KV/recurrent cache semantics",
+        "positions": [
+          {
+            "label": "Post-boundary activation only (Activated-LoRA, C_state = 0)",
+            "argument": "Activating specialists strictly on tokens after the skill-invocation boundary sets C_state = 0 B / 0 ms, enabling instant mid-chat toggling and clean prefix cache reuse across long-lived bursts or high-k stacks.",
+            "falsifier": "Multi-turn contract tasks requiring re-extraction of facts buried in earlier unadapted turns drop >= 5 pp accuracy compared to full prefix KV recomputation."
+          },
+          {
+            "label": "Charged prefix KV recomputation (Layers 6-23)",
+            "argument": "Recomputing Layers 6-23 KV cache on mid-session switch guarantees exact single-model mathematical consistency across the entire context window and prices C_state transparently in N*.",
+            "falsifier": "On >= 2,000-token sessions, prefix KV recomputation dominates switch latency and pushes N* beyond realistic session lengths."
+          },
+          {
+            "label": "Retroactive certified prefix reuse (M8)",
+            "argument": "Records a 1.56 MB router-margin certificate during prefill so future unseen selection-bias specialists reuse historical KV/conv/recurrent state with zero replay when strictly inside margins.",
+            "falsifier": "Minimum margins collapse on long prefixes (< 25% useful acceptance) or delayed boundary activation gives identical outputs for free."
+          }
+        ],
+        "needs_owner_decision": true
+      },
+      {
+        "topic": "Is restore-from-storage a sufficient rival to exact reversible arithmetic?",
+        "positions": [
+          {
+            "label": "Fair baseline for single-skill reset",
+            "argument": "Immutable on-disk/OPFS shards already give 0 B resident-RAM backup; reversible arithmetic must beat timed storage re-read + upload to claim a systems win on reset.",
+            "falsifier": "Measured storage read + GPU upload of 113.25 MB recurrent K/V is materially slower than reversible undo."
+          },
+          {
+            "label": "Insufficient for multi-skill mid-stack peeling",
+            "argument": "Storage restore cannot peel A out from under active B and C without restoring base and replaying B and C.",
+            "falsifier": "Storage restore + replay of active skills matches direct commutative peel latency."
+          }
+        ],
+        "needs_owner_decision": false
+      },
+      {
+        "topic": "Which GPU competitor defines the Rung-3 systems bar?",
+        "positions": [
+          {
+            "label": "Current optimized Doppler path",
+            "argument": "Beating the fastest existing Doppler implementation (lora-apply.js + matmul-selection.js) is actionable systems evidence.",
+            "falsifier": "A small fusion patch folding scale + rank-1 into base matvec erases the gain."
+          },
+          {
+            "label": "Strongest technically credible fused sidecar",
+            "argument": "A durable research claim requires beating a single-dispatch fused packed rank-k WGSL sidecar (M2 Arm B2) and adaptive merge policy.",
+            "falsifier": "Fused sidecars cannot satisfy the same memory, bind-group, or portability limits under equal engineering budget."
+          }
+        ],
+        "needs_owner_decision": false
+      },
+      {
+        "topic": "Should native 2-byte integer WebGPU inference kernels ever be built?",
+        "positions": [
+          {
+            "label": "Only after M2 proves >= 5% gain at realistic k",
+            "argument": "Doppler currently has zero int16 inference shaders; writing unpack/scale kernels before screening risks wasted engineering.",
+            "falsifier": "M2 Arm D_opt / C_opt confirms >= 5% gain over fused Arm B2 at an interference-free active set k."
+          },
+          {
+            "label": "Prefer f16 merge + storage restore",
+            "argument": "Avoids custom integer inference kernels entirely if single-skill reset dominates and storage I/O is fast.",
+            "falsifier": "Mid-stack peeling (ABC -> BC) or slow browser storage dominates real usage."
+          }
+        ],
+        "needs_owner_decision": false
+      },
+      {
+        "topic": "Strict trajectory certification vs. behavioral preservation for composition",
+        "positions": [
+          {
+            "label": "Strict trajectory preservation (M3/M8)",
+            "argument": "Guarantees exact mathematical non-interference on protected paths and enables certified prefix-state reuse.",
+            "falsifier": "Admissible margin region is too small (< 5% flippable) or blocks useful circuit redundancy."
+          },
+          {
+            "label": "Behavioral preservation",
+            "argument": "Allows alternative internal routes that keep outputs intact without locking intermediate expert orderings.",
+            "falsifier": "Behavior-only constraints regress on unseen contrasts or cannot certify cache reuse."
+          }
+        ],
+        "needs_owner_decision": false
+      },
+      {
+        "topic": "Rung-3 promotion bar: narrow workload tradeoff vs. 4-specialist general claim",
+        "positions": [
+          {
+            "label": "Narrow pre-registered Rung-3 tradeoff",
+            "argument": "One important frozen workload beating the strongest competitor by >= 5% lifecycle cost (matched quality) or >= +10 pp unseen accuracy with paired 95% CIs and independent replay.",
+            "falsifier": "Paired bounds fail against any stronger eligible competitor or unrelated retention drops."
+          },
+          {
+            "label": "General specialist system",
+            "argument": "Require 4 fresh specialist wins over both base representations with multiple-comparison correction and preserved unrelated skills.",
+            "falsifier": "Effect fails to hold across independent domains or authors."
+          }
+        ],
+        "needs_owner_decision": true
+      },
+      {
+        "topic": "Definition of Rung 5 horizon",
+        "positions": [
+          {
+            "label": "Zero-SGD constructive automata compilation (M6)",
+            "argument": "Compiling human-auditable formal specifications directly into lukewarm MoE circuits in < 200 ms with zero gradient descent.",
+            "falsifier": "Pass-1 lm_head probes fail (< 0.80 AUROC) or S_reg signal collapses (< 1.5x SNR) through RMSNorm/co-selected experts."
+          },
+          {
+            "label": "Portable causal-role programs across architectures (M10)",
+            "argument": "Discovering skills in one model and translating them + their compositions onto another architecture without target-task training.",
+            "falsifier": "Translation loses to portable prompts, code, or brief direct target adaptation."
+          },
+          {
+            "label": "Autonomous cumulative self-improvement (M9/M5)",
+            "argument": "A resident model that compiles its own working prompts/experiences into compact packets and measurably accelerates adaptation on later unfamiliar tasks.",
+            "falsifier": "Equal-budget conventional adaptive learner or frozen-prior fork matches the acceleration."
+          }
+        ],
+        "needs_owner_decision": true
+      }
+    ]
+  }
+}
