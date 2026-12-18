@@ -11,6 +11,8 @@ remains unchanged.
 
 ## Learning from corrections
 
+[Does lesson count explain the gap?](lesson_balance/RESULT.md) With 97 lessons at the same byte cost, confirmations averaged 103.07/160 against 82 for corrections. All 1,310,720 subsets were evaluated on the same plain reader.
+
 [Which lessons helped later answers?](lesson_removal/RESULT.md) The plain reader got 104/160 with all feedback and 82 with corrections alone. All 320 individual removals matched rebuilding, and all 320 reversals restored the original files.
 
 [When should Inkling seek a second opinion?](consultation/RESULT.md) The local fallback got 141/160. A strategy that learned from earlier calls got 140 with six simulated consultations. None of the six could repair a local error.

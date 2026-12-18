@@ -106,6 +106,10 @@ that wins under those conditions.
   In a [separate plain reader](lesson_removal/RESULT.md), no lessons,
   corrections alone, confirmations alone and all lessons scored 101, 82,
   106 and 104 out of 160. There were 97 corrections and 223 confirmations.
+  [At the same count in every job](lesson_balance/RESULT.md), 97
+  confirmations averaged 103.07 correct against 82 for the 97 corrections.
+  The gain came from spoiling fewer correct answers. Lesson content and
+  difficulty still differed, and corrections led on six of the 20 jobs.
   Each of 320 individual deletions matched a rebuild and each reversal
   restored the original file bytes. Live conversation recovery after
   arbitrary lesson removal remains untested.
