@@ -72,11 +72,18 @@ that wins under those conditions.
   In the [local selection pilot](local_selection/RESULT.md), the score margin
   and the internal reader both got 141/160. The reader repaired three and
   spoiled three relative to the margin. No threshold was retuned.
+  [Simulating consultation after that fallback](consultation/RESULT.md)
+  yielded 140/160 on six calls. The strategy selected none of the six
+  requests where Qwen could have repaired the local answer.
 - **G3 and G4.** [Keeping feedback](inkling_warp_v16/ledger/RESULT.md) raised
   the number of fully correct answers from 101 to 128 out of 160. Separate
   trials demonstrated
   [undo of the latest correction](inkling_warp_v16/book/RESULT.md) and
   [conversation recovery](inkling_warp_v16/chat/RESULT.md). Selective retention
   and a competitive advantage from combining specialties remain open.
+  The same margin fallback scored 141 with full history and 133 with
+  selective history despite the smaller history leading 129 to 128 alone.
 - **G5 and G6.** Transfer of a better learning strategy and declining reliance on
-  outside help at matched quality remain unproven.
+  outside help at matched quality remain unproven. In the consultation
+  replay, carrying the strategy beat resetting it by three on the last
+  120 requests, but tied staying local and required two more calls.
