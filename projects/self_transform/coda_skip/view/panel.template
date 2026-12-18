@@ -1,0 +1,39 @@
+<article id="bounds">
+  <h2>Which Coda reads can Inkling skip?</h2>
+  <p class="intro">Five requests can get help. When a request's highest possible score falls below the fifth best known score, Inkling can skip reading pass one.</p>
+  <div class="viz-controls">
+    <label class="form-label">Round<select id="round"></select></label>
+    <label class="form-label">Question<select id="wording"><option value="1">Eligible?</option><option value="0">Ineligible?</option></select></label>
+    <label class="form-label">Job<select id="job"></select></label>
+  </div>
+  <div class="layout">
+    <div class="ranked">
+      <div id="tally" class="tabular-nums" aria-live="polite"></div>
+      <p id="timing" class="text-small tabular-nums"></p>
+      <div class="key text-small">
+        <span><i class="dot"></i>Full score</span><span><i class="tick"></i>Upper bound</span>
+        <span><i class="rule"></i>Cutoff <b id="cut"></b></span>
+      </div>
+      <div id="axis" class="text-small tabular-nums"><span id="lo"></span><span id="hi"></span></div>
+      <div id="rows" role="group" aria-label="Jobs ranked by upper bound"></div>
+      <p class="text-small note">Full scores for skipped jobs come from a separate run. The calculation uses full precision. The labels are rounded.</p>
+    </div>
+    <aside class="card" aria-live="polite">
+      <div class="viz-row"><strong id="selection"></strong><span id="status"></span></div>
+      <p id="explain" class="tabular-nums"></p>
+      <p id="score" class="tabular-nums text-small"></p>
+      <hr>
+      <p id="question"></p>
+      <p id="item"></p>
+      <table>
+        <caption class="sr-only">Answers on both wordings</caption>
+        <thead><tr><th>Decision</th><th>Eligible?</th><th>Ineligible?</th></tr></thead>
+        <tbody id="answers"></tbody>
+      </table>
+      <p id="pair"></p>
+      <p class="text-small">Each wording was evaluated separately. The complete policy and the shortcut made the same choices. A matching choice can still be wrong.</p>
+    </aside>
+  </div>
+</article>
+<script type="application/json" id="records">___RECORDS___</script>
+<script>___CODE___</script>
