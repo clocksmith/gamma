@@ -7,7 +7,7 @@ import unittest
 from panel import read
 from compare import compute, compare
 import route_pair
-from portable import compare_hosts, other_host
+from portable import compare_hosts, other_host, same_forecasts
 
 
 class Portable(unittest.TestCase):
@@ -33,6 +33,19 @@ class Portable(unittest.TestCase):
         self.full, self.skip = [
             compute(rows, name, self.w, local, float) for name in ("full", "skip")
         ]
+
+    def test_forecast_counts(self):
+        raw = dict(FD=dict(predicted_net=1.0, actual_net=-2))
+        alt = deepcopy(raw)
+        alt["FD"]["predicted_net"] += 1e-15
+        same_forecasts(alt, raw)
+        alt["FD"]["actual_net"] += 1
+        with self.assertRaisesRegex(ValueError, "forecast counts"):
+            same_forecasts(alt, raw)
+        alt["FD"]["actual_net"] = -2
+        alt["FD"]["predicted_net"] += 1e-8
+        with self.assertRaisesRegex(ValueError, "forecast arithmetic"):
+            same_forecasts(alt, raw)
 
     def test_separate_hosts(self):
         a, b = self.full, self.skip

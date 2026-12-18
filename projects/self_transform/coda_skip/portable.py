@@ -91,12 +91,46 @@ def other_host():
         route_pair.compare = compare
 
 
+def same_forecasts(new, saved):
+    """Signed forecast summaries are supplemental and use no decisions as outputs."""
+    if isinstance(new, dict):
+        check(isinstance(saved, dict) and new.keys() == saved.keys(), "forecast fields")
+        for k, val in new.items():
+            if k in ("predicted_net", "mean_squared_error"):
+                check(abs(val - saved[k]) <= LIMIT, "forecast arithmetic")
+            else:
+                same_forecasts(val, saved[k])
+    else:
+        check(new == saved, "forecast counts")
+
+
+def verify_forecasts(folder):
+    from panel import lines, read
+    from value import account
+
+    scores = read(folder / "report.json")
+    forecast = account(
+        lines(folder / "decisions.jsonl"),
+        read(folder / "author/labels.json"),
+        read(HERE / "used.json"),
+        scores["scores"],
+    )
+    same_forecasts(forecast, read(folder / "value.json"))
+    for name, parts in forecast["forecasts"].items():
+        calls = scores["referrals"][name]["both"]
+        check(
+            parts["chosen"]["actual_net"] == calls["fixes"] - calls["risks"],
+            "before adoption",
+        )
+
+
 def main(stage):
     with other_host():
         verify.replay(stage)
         if stage == "all":
             from view.build import build, data
 
+            verify_forecasts(HERE / "evidence")
             with TemporaryDirectory() as folder:
                 page = Path(folder) / "selection.html"
                 build(data(HERE / "evidence"), page)

@@ -11,6 +11,8 @@ remains unchanged.
 
 ## Learning from corrections
 
+[Can Inkling skip a read without changing an answer?](coda_skip/RESULT.md) Skipping 134 Coda reads saved 142 seconds and preserved all 480 decisions. The policy scored 369 with 120 consultations. A local rewrite scored 370 with none. [Inspect both wordings](coda_skip/view/README.md) or [read the regime audit](coda_skip/AUDIT.md).
+
 [Does reading intermediate passes improve second opinions?](readouts/RESULT.md) On 240 unfamiliar requests, the learned tuned readout tied ordinary confidence routing at 167. Reading earlier states through the Coda reached 172 in a secondary comparison and cost 519 extra CPU seconds. [Inspect each request](readouts/view/README.md).
 
 [Which example should Inkling keep?](lesson_choice/RESULT.md) Learning which single lesson to save scored 86/120 on 20 transfer jobs. Always keeping a confirmation when available scored 88. Retrieving one of six examples got 89 and showing all six got 92.

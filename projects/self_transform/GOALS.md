@@ -3,10 +3,12 @@
 Build one resident Inkling 2 Mini that becomes more capable, needs less outside
 help and learns unfamiliar jobs faster through experience.
 
-**[G2. Intervention](#g2-intervention) is the priority.** Can Inkling predict
-which change will improve a complete answer? On [20 unfamiliar jobs](readouts/RESULT.md),
-the primary learned policy tied simple confidence routing at 167/240.
-They made different final decisions 40 times, winning 20 each.
+**[G2. Intervention](#g2-intervention) is the priority.** Can Inkling
+predict which change will improve a complete answer? A [shortcut](coda_skip/RESULT.md)
+saved 5.5% of local batch time while preserving every decision. The
+policy it accelerated scored 369/480 with 120 calls. A local wording
+rule scored 370 with none. The [regime audit](coda_skip/AUDIT.md)
+closes these jobs to further routing experiments.
 
 ## What counts as a win
 
@@ -76,7 +78,17 @@ replay. Rung 3 establishes competitive specialization. Rung 4 additionally
 requires causal evidence of a better learning strategy. Use the simplest method
 that wins under those conditions.
 
-- **G1 and G2.** In the [new readout study](readouts/RESULT.md), Inkling
+- **G1 and G2.** For [240 items asked both ways](coda_skip/RESULT.md),
+  low confidence found 53 of 112 local errors but taking the replies
+  automatically lost eight answers net. The learned Coda policy found
+  17 errors. Its 120 calls offered only seven repairs. Even perfect
+  adoption could reach just 375, below the required 378. It missed all
+  19 possible repairs on ineligibility questions. The local rewrite
+  solved both wordings on 185 items against 169 for the Coda policy.
+  The rewrite requires a verified complement between the two questions.
+  [Skipping 134 reads](coda_skip/BOUNDS.md) preserved all 120 selections
+  and all 480 answers, with 52.90 MB more intermediate storage.
+- **First readout study.** In the [original comparison](readouts/RESULT.md), Inkling
   alone scored 162/240 and Qwen alone 178/240. At 60 calls, final confidence
   found 32 of 78 errors. Every other method found fewer. The learned
   policy using tuned readouts repaired 11 mistakes and spoiled six. The
@@ -86,7 +98,8 @@ that wins under those conditions.
   squared error. In an [exploratory check](readouts/RESULT.md#how-much-depended-on-inklings-yes-or-no),
   Qwen offered 14 net repairs when Inkling answered No and two when
   it answered Yes. The Coda learner spent 53 of its 60 calls on No.
-  Test both switch directions on different jobs before adopting a policy.
+  The later paired test above used different jobs and reversed the
+  question on each item.
 - **Earlier G1 and G2 evidence.** The [confidence rule](inkling_warp_v16/options/RESULT.md)
   [flagged 55 of 160 requests](inkling_warp_v16/options/predictions.json).
   Substituting Qwen's [recorded answers](inkling_warp_v16/ledger/comparison.json)
