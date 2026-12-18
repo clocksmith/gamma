@@ -1,42 +1,34 @@
 # Inkling goals
 
 Build one resident Inkling 2 Mini that becomes more capable, needs less outside
-help and learns unfamiliar jobs faster through experience—and identify the best
-possible usage of Inkling 2 across its own operating modes, workloads and
-sibling models.
+help and learns unfamiliar jobs faster through experience, while identifying the
+best usage of Inkling 2 across its own operating modes and provisioned variants
+under matched lifecycle costs.
 
-**[G0. Best usage of Inkling 2](#g0-best-usage-of-inkling-2) and [G4. Specialization](#g4-specialization) are the active priorities.**
-[G2. Intervention](#g2-intervention) is demoted from top priority after the
-[regime audit](coda_skip/AUDIT.md) closed both synthetic binary routing panels:
-a [Coda shortcut](coda_skip/RESULT.md) trimmed 5.5% from a 2,588 s local path
-(still 2,514 s with 120 calls), scoring 369/480 against 370 for a 1,524 s local
-wording rule with zero calls, while `Qwen3.6-35B-A3B` proved too weak as a
-teacher (348 vs. 368/480). Stored examples (101 to 128/160; 82 to 92/120)
-remain the only clear learning lift above noise. Next: screen 20+ non-binary
-jobs to find where Inkling 2 Mini modes and a verified stronger helper have
-real headroom, then test the resident specialization loop against matched LoRA
+## Current owner priority (2026-12-18)
+
+**[G4. Specialization](#g4-specialization) is the active priority.** On
+`2026-12-18`, the owner directed two updates:
+
+1. **Demote [G2. Intervention](#g2-intervention) from top priority** after the
+   [regime audit](coda_skip/AUDIT.md) closed both synthetic binary routing
+   panels: a [Coda shortcut](coda_skip/RESULT.md) trimmed 5.5% from a 2,588 s
+   local path (still 2,514 s with 120 calls), scoring 369/480 against 370 for a
+   1,524 s local wording rule with zero calls, while `Qwen3.6-35B-A3B` proved
+   too weak as a teacher (348 vs. 368/480). Stored examples (101 to 128/160;
+   82 to 92/120) remain the only clear learning lift above noise.
+2. **Test the best usage of Inkling 2, including Inkling 2 against other
+   Inkling 2** (pass counts, thinking effort settings, prompt/retrieval vs.
+   adapters, runtime/quantization choices, and other provisioned, authorized
+   Inkling 2 checkpoints) alongside external rivals in the
+   [Standard Rival Table](INTENT.md#standard-rival-table).
+
+Next: screen 20+ non-binary development jobs on a separate calibration split
+(never held-out evaluation or blind jobs) to verify helper and mode headroom
+out of sample, then test the resident specialization loop against matched LoRA
 and Activated LoRA under full lifecycle costs.
 
 ## What counts as a win
-
-### G0. Best usage of Inkling 2
-
-Find the workloads and operating configurations where Inkling 2 Mini delivers
-its strongest quality-per-cost. Compare **Inkling 2 against other Inkling 2**
-under matched lifecycle costs:
-
-- **Same-checkpoint modes:** loop/pass count and reasoning effort (fewer,
-  default or extra passes), direct vs. thinking or tool-use generation,
-  long-context examples vs. retrieval vs. LoRA and Activated LoRA, and fast
-  GPU/quantized runtimes vs. reference CPU paths.
-- **Same-family siblings:** Inkling 2 Mini against larger Inkling 2 models
-  (e.g., Inkling 2 Small where authorized), both as a standalone ceiling and as
-  a teacher for selective deferral.
-- **External peers:** matched-size non-Inkling models and stronger fleet or
-  authorized API helpers.
-
-Treat a decisive win by a simpler Inkling 2 mode—or a clear result that another
-model beats Inkling 2 on a task class—as actionable evidence, not a failure.
 
 ### G1. Self-awareness
 
@@ -98,7 +90,7 @@ drop in calls cannot hide a shift in cost.
 
 ## Where the evidence stands
 
-**Rung 2.** These seven goals describe substrate fit and capabilities. The [promotion criteria](INTENT.md#research-milestones-rung-3-vs-rung-4)
+**Rung 2.** These six goals describe capabilities. The [promotion criteria](INTENT.md#research-milestones-rung-3-vs-rung-4)
 require fresh blinded work, full cost accounting, exact undo and independent
 replay. Rung 3 establishes competitive specialization. Rung 4 additionally
 requires causal evidence of a better learning strategy. Use the simplest method
@@ -106,7 +98,6 @@ that wins under those conditions.
 
 | Goal | Strongest current evidence | Remaining question |
 | --- | --- | --- |
-| G0. Best usage of Inkling 2 | Saved examples lifted Inkling 2 Mini from [101 to 128/160](inkling_warp_v16/ledger/RESULT.md) and [82 to 92/120](lesson_choice/RESULT.md) on synthetic rules; [Coda skipping](coda_skip/RESULT.md) cut a 2,588 s local path by 5.5% (still slower than plain 1,547 s). | Across Inkling 2 Mini's own modes (loop count, thinking/tool use, long context vs. LoRA/Activated LoRA), larger Inkling 2 siblings and non-Inkling peers, where does Inkling 2 Mini win on non-binary work? |
 | G1. Self-awareness | [Low confidence](coda_skip/RESULT.md#finding-a-useful-call-and-acting-on-it) found 53 of 112 errors in 120 reviews. It missed 59 and flagged 67 correct answers. | Can another signal catch more errors at that budget? |
 | G2. Intervention | The [Coda policy](coda_skip/RESULT.md) repaired seven answers and spoiled six. Its choices made the required score unreachable. | Can Inkling identify a useful alternative before paying for it? |
 | G3. Learning | [Showing all six examples](lesson_choice/RESULT.md) scored 92/120. Retrieving one got 89 and learning which one to keep got 86. | Which lessons earn the extra time and storage on later work? |

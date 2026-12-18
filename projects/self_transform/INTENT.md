@@ -8,17 +8,19 @@ A local open model on consumer hardware should remember what a user taught it wh
 
 ## North Star
 
-Build one **resident Inkling 2 Mini** that learns to predict, verify and improve the consequences of changing its own behavior, becoming increasingly capable and independent through experience—and discover the **best possible usage of Inkling 2** across its own operating modes, task domains and sibling models.
+Build one **resident Inkling 2 Mini** that learns to predict, verify and improve the consequences of changing its own behavior, becoming increasingly capable and independent through experience.
+
+By owner direction (`2026-12-18`), this track also asks **what is the best possible usage of Inkling 2**, including **Inkling 2 against other Inkling 2** configurations (pass counts, thinking effort settings, prompt/retrieval vs. adapters, and runtime/quantization choices) and other provisioned, authorized Inkling 2 checkpoints alongside external models.
 
 Inkling should acquire and combine at least 20 specialties. It should answer locally when capable and seek authorized help through the mesh when the expected benefit justifies the cost. Learning from verified user feedback and verified external answers should reduce the need for help at equal or better quality. Experience acquiring earlier specialties should make unfamiliar ones easier to learn.
 
-Compare Inkling 2 Mini both against **other ways of running Inkling 2** (different loop/pass budgets, direct vs. thinking or tool-use generation, long-context prompts vs. retrieval vs. adapters, and fast quantized/GPU runtimes) and against **larger Inkling 2 siblings** and matched non-Inkling models. Every adaptation must earn its full lifecycle cost and be exactly reversible. Weight edits, shared or compressed history, retrieval, routing and combinations of these are all candidates. Whenever a simpler Inkling 2 mode or another model wins under the full cost ledger, treat that as a decisive finding and use it.
+Every adaptation must earn its full lifecycle cost and be exactly reversible. Weight edits, shared or compressed history, retrieval, routing and combinations of these are all candidates. Whenever a simpler method — ordinary code, rules, a simpler Inkling 2 configuration, or another model — wins under the full cost ledger, use it.
 
 ## Research hypotheses
 
-Can Inkling reorganize its computation to solve a task with less work while preserving its knowledge, conversation and unrelated abilities, and where does Inkling 2 Mini actually deliver its strongest quality-per-cost? Treat this as four separate questions. Evidence for one does not settle the others.
+Can Inkling reorganize its computation to solve a task with less work while preserving its knowledge, conversation and unrelated abilities, and which Inkling 2 operating modes earn a real Pareto win on unfamiliar work? Treat this as four separate questions. Evidence for one does not settle the others.
 
-- **Best usage of Inkling 2 ([G0](GOALS.md#g0-best-usage-of-inkling-2)).** Across Inkling 2 Mini's own levers (loop/pass count, reasoning effort, 1M-token context vs. retrieval vs. LoRA/Activated LoRA, and fast runtimes), non-Inkling peers and larger Inkling 2 siblings, which workloads and modes earn a real Pareto win?
+- **Inkling 2 mode comparison (within-family scope).** On a named unfamiliar job set under matched lifecycle costs, does changing pass count, thinking effort, prompt/retrieval vs. adapters, runtime/quantization, or switching to another provisioned Inkling 2 checkpoint beat default-mode Inkling 2 Mini and matched non-Inkling rivals?
 - **Reading a decision ([G2](GOALS.md#g2-intervention)).** Where does information become useful for deciding whether an intervention will help? An early prediction of Inkling's final answer can faithfully reproduce a mistake.
 - **Changing behavior ([G3](GOALS.md#g3-learning) and [G4](GOALS.md#g4-specialization)).** Where can a reversible change improve one specialty while preserving what already works? Check both corrections and confirmations on later requests.
 - **Learning a strategy ([G5](GOALS.md#g5-recursive-improvement)).** Can experience improve how Inkling chooses what to change and what to preserve, and does that strategy transfer to unfamiliar work?
@@ -81,9 +83,9 @@ Include all applicable rivals under matched constraints.
 | Rival | Comparison |
 | --- | --- |
 | Base Inkling | Measure the gain over a plain default-mode prompt. |
-| Other Inkling 2 Mini modes | Compare loop/pass budgets (fewer, default or extra passes), direct vs. thinking/tool-use generation, and runtime/quantization choices on the same checkpoint under matched cost. |
-| Larger Inkling 2 siblings | Compare against larger same-family models (e.g., Inkling 2 Small) where authorized, measuring both standalone ceilings and teacher rescue headroom. |
-| Unspecialized larger model (fleet or authorized API) | Report standalone accuracy and count requests each model alone solves, even when the larger model scores lower overall. Screen dense local peers or authorized frontier helpers upfront when a stronger teacher is needed. |
+| Other Inkling 2 Mini modes | Compare pass budgets, thinking effort settings, prompt/retrieval vs. adapters, and runtime/quantization choices on the same checkpoint under matched lifecycle cost. |
+| Other provisioned Inkling 2 variants | Where another Inkling 2 checkpoint or sibling is provisioned and authorized, measure both standalone ceilings and teacher rescue headroom against Inkling 2 Mini. |
+| Unspecialized larger model (fleet or authorized API) | Report standalone accuracy and count requests each model alone solves, even when the larger model scores lower overall. Screen dense local peers or authorized helpers on a separate development split when a stronger teacher is needed. |
 | Cached prompts, retrieval and ordinary code | Include simple confidence calibration and rules where maintainable. Charge for preparing them. |
 | Cached examples with selective deferral | Route by confidence threshold or logit margin under the same consultation budget. |
 | Standard LoRA and Activated LoRA | Include fitting time, adapter storage, switching and rebuild costs. |
@@ -94,5 +96,5 @@ After two consecutive misses or near-misses in the same regime, stop launching v
 
 Begin every frozen `PLAN.md` with two lines.
 
-1. `North-star link:` State how a win advances best usage of Inkling 2, multi-task adaptation, independence at matched quality or learning efficiency.
-2. `Headroom check:` Before spending GPU time or building a full loop, quantify the margin available over calibrated baselines and verify on a cheap screen that any proposed helper actually outperforms base Inkling on the target jobs. Show that any accuracy target is attainable below 100%. For deferral, bound repairs minus regressions under a feasible routing and adoption policy, including consultation and context costs. Perfect choices made in hindsight give only an upper bound.
+1. `North-star link:` State how a win advances multi-task adaptation, best Inkling 2 usage on unfamiliar work, independence at matched quality or learning efficiency.
+2. `Headroom check:` Before spending GPU time or building a full loop, verify on a separate development or calibration split — never on held-out evaluation jobs or blind reserves — that calibrated baselines leave attainable headroom below 100% and that any proposed helper or alternative mode beats base Inkling out of sample. For deferral, bound out-of-sample repairs minus regressions under a feasible non-oracle routing and adoption policy, charging consultation and context costs; raw in-sample counts and hindsight choices give only an upper bound.
