@@ -25,6 +25,14 @@ Each set has 240 requests in 20 jobs. Guessing would get about 42 per set. The b
 
 Inkling's most likely next token was one of the allowed options on 423 of the 480 requests.
 
+## Checks made after grading
+
+These three checks use the keys, so they are exploratory and decide nothing. [Script](after.py) · [output](evidence/after-1.json)
+
+- **The second pass holds little that the third pass loses.** The third pass repaired 136 second-pass misses and destroyed 51 correct second-pass answers. Where the third pass was wrong and the second chose a different option, the second was right 24 of 82 times on set A and 27 of 106 on set B. Picking a random other option would be right about 17.6 and 22.2 times.
+- **Confidence did not find those answers.** Four ways of choosing between the two passes by their scores got 115 to 119 on set A and 94 to 100 on set B. Always taking the third pass got 126 and 104. Choosing with the key would get 150 and 131.
+- **Inkling's margin did not beat asking Qwen3.8 every time.** The best margin limit on set A asked on 186 requests and got 151, against 147 for always asking. The same limit on set B asked on 216 and got 137, against 140.
+
 ## Costs of this run
 
 | Arm | CPU threads | Seconds for 480 | Peak memory, GB |
