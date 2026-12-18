@@ -3,9 +3,9 @@
 Build one resident Inkling 2 Mini that becomes more capable, needs less outside
 help and learns unfamiliar jobs faster through experience.
 
-**[G2. Intervention](#g2-intervention) is the priority.** Across 20 development
-jobs, Inkling's confidence warning caught 28 of 32 errors, yet accepting Qwen's
-answer on every warning would have cost two correct answers overall.
+**[G2. Intervention](#g2-intervention) is the priority.** Can Inkling predict
+which change will improve a complete answer? In the [consultation replay](consultation/AUDIT.md),
+four of six calls reached a real local error. The helper missed all four.
 
 ## What counts as a win
 
@@ -24,12 +24,21 @@ or reduce cost at the same quality compared with the strongest local fallback
 and simple confidence routing. Count repairs, spoiled answers and every attempted
 call, including failures and rejected replies.
 
+Test whether a different way of reading intermediate states improves those
+decisions beyond final confidence. Measure prediction of Inkling's own answer,
+detection of errors and gains from intervention separately. Verify the outcome
+of every available alternative on the teaching sample, including cases the
+current policy skips. Freeze the methods before testing on unfamiliar jobs.
+Charge for training, extra computation, memory and context reconstruction.
+
 ### G3. Learning
 
-Decide which verified user corrections and external answers to retain. Compare
+Decide which verified corrections, confirmations and external answers to retain. Compare
 later unfamiliar requests with and without each lesson. Show that selective
 retention earns its cost against keeping examples or retrieving them on demand.
-Check for regressions and undo the lesson exactly.
+Check for regressions and undo the lesson exactly. To isolate lesson type,
+compare equal amounts of feedback on matched work. Test lessons individually
+and together because their effects can overlap.
 
 ### G4. Specialization
 
@@ -37,7 +46,9 @@ Switch and combine at least 20 specialties in live conversations on one resident
 model. Demonstrate a decisive advantage over the [matched rivals](INTENT.md#standard-rival-table)
 across quality and full lifecycle cost. Show local performance with external calls
 disabled and report assisted results separately. Removing any specialty must
-preserve the conversation and unrelated abilities.
+preserve the conversation and unrelated abilities. Measure how a change at
+one point in the computation affects each active specialty, alone and in
+combination.
 
 ### G5. Recursive improvement
 
@@ -46,6 +57,8 @@ revised learner improves on the original. Then show that carrying its strategy
 forward reduces the feedback, time or compute needed to reach the same quality
 on unfamiliar jobs. Compare against both a frozen strategy and one reset between
 job groups. All three learners keep their specialties and receive matched budgets.
+Isolate the effect of the strategy for selecting or applying changes from the
+benefit of simply having more stored examples.
 
 ### G6. Independence
 
@@ -77,6 +90,11 @@ that wins under those conditions.
   requests where Qwen could have repaired the local answer. The
   [regime audit](consultation/AUDIT.md) found four genuine local errors
   among its six calls. Qwen also missed all four.
+  At a [55-request review budget](consultation/RESULT.md), confidence,
+  calibrated risk and raw pass disagreement caught 28, 27 and 10 of the
+  original 32 errors. After local fallback they caught 15, 14 and 6 of 19.
+  Use new jobs for the next comparison. The old 160 are closed to routing
+  experiments.
 - **G3 and G4.** [Keeping feedback](inkling_warp_v16/ledger/RESULT.md) raised
   the number of fully correct answers from 101 to 128 out of 160. Separate
   trials demonstrated
@@ -85,6 +103,12 @@ that wins under those conditions.
   and a competitive advantage from combining specialties remain open.
   The same margin fallback scored 141 with full history and 133 with
   selective history despite the smaller history leading 129 to 128 alone.
+  In a [separate plain reader](lesson_removal/RESULT.md), no lessons,
+  corrections alone, confirmations alone and all lessons scored 101, 82,
+  106 and 104 out of 160. There were 97 corrections and 223 confirmations.
+  Each of 320 individual deletions matched a rebuild and each reversal
+  restored the original file bytes. Live conversation recovery after
+  arbitrary lesson removal remains untested.
 - **G5 and G6.** Transfer of a better learning strategy and declining reliance on
   outside help at matched quality remain unproven. In the consultation
   replay, carrying the strategy beat resetting it by three on the last

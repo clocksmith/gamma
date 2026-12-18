@@ -14,9 +14,19 @@ Inkling should acquire and combine at least 20 specialties. It should answer loc
 
 Every adaptation must earn its full lifecycle cost and be exactly reversible. Weight edits, shared or compressed history, retrieval, routing and combinations of these are all candidates. Whenever a simpler method wins under the full cost ledger, use it.
 
+## Research hypotheses
+
+Can Inkling reorganize its computation to solve a task with less work while preserving its knowledge, conversation and unrelated abilities? Treat this idea of computational folding as three questions. Evidence for one does not settle the others.
+
+- **Reading a decision ([G2](GOALS.md#g2-intervention)).** Where does information become useful for deciding whether an intervention will help? An early prediction of Inkling's final answer can faithfully reproduce a mistake.
+- **Changing behavior ([G3](GOALS.md#g3-learning) and [G4](GOALS.md#g4-specialization)).** Where can a reversible change improve one specialty while preserving what already works? Check both corrections and confirmations on later requests.
+- **Learning a strategy ([G5](GOALS.md#g5-recursive-improvement)).** Can experience improve how Inkling chooses what to change and what to preserve, and does that strategy transfer to unfamiliar work?
+
+Keep specific readouts, edits and compute schedules in experiment plans. A shortcut earns credit only for measured improvements in complete results or cost under the same constraints.
+
 ## Three decisions to test separately
 
-Use only information available at the time of each decision. Score both alternatives on the same requests.
+Use only information available at the time of each decision. Score both alternatives on the same requests. Collect verified outcomes for a teaching sample that includes requests the current policy would skip. Charge for obtaining those outcomes and keep them hidden from the decision they evaluate.
 
 | Decision | When to decide | What to measure |
 | --- | --- | --- |
@@ -29,7 +39,7 @@ Use only information available at the time of each decision. Score both alternat
 ### Permanent evidence requirements
 
 - Require fresh blinded evaluation for every promotion. Familiar development cases cannot confer Rung 3 or Rung 4.
-- Count adaptation, memory, storage, switching, inference, verification, human intervention and recovery. Include consultation latency, credits and the cost of sharing context.
+- Count adaptation, memory, storage, switching, inference, verification, human intervention and recovery. Include the measured cost of reading internal states, fitting predictors, repeating computation, reconstructing context and consulting other models. Record latency, credits and the cost of sharing context.
 - Demonstrate exact undo of any skill while preserving conversation state and unrelated capabilities.
 - Compare against the strongest fair alternatives with the same information, permissions, hardware and resource ceilings.
 - Require independent replay from pinned receipts and preserved source closures.
