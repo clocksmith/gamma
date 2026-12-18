@@ -1,6 +1,7 @@
 """Invented votes only. No model output."""
 import unittest
 
+from assemble import assemble
 from score import decide, grade
 
 
@@ -36,6 +37,23 @@ class Score(unittest.TestCase):
         self.assertTrue(decide(strong, weak)['helper']['passed'])
         self.assertFalse(decide(weak, strong)['helper']['passed'])
         self.assertFalse(decide(strong, behind)['helper']['passed'])
+
+
+class Assemble(unittest.TestCase):
+    def test_disputed_items_and_short_jobs_leave(self):
+        def job(name):
+            return dict(id=name, title='t', rule='r', options=['a', 'b'],
+                        items=[dict(text=f'{name} {i}', answer='a') for i in range(12)])
+        judged = {f'{name}-{i:02d}': 'a' for name in ('x01', 'x02') for i in range(1, 13)}
+        judged['x01-03'] = 'b'
+        judged['x02-01'] = judged['x02-02'] = 'unclear'
+        del judged['x02-12']
+        kept, removed, jobs = assemble(dict(jobs=[job('x01'), job('x02')]), judged)
+        self.assertEqual(jobs, ['x01'])
+        self.assertEqual(len(kept), 11)
+        self.assertEqual(len(removed), 13)
+        self.assertEqual([r['id'] for r in kept][:2], ['x01-01', 'x01-02'])
+        self.assertNotIn('x01-03', {r['id'] for r in kept})
 
 
 if __name__ == '__main__':
