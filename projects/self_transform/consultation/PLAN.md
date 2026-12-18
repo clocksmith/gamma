@@ -1,0 +1,27 @@
+North-star link: Does carrying experience of paid interventions into new jobs improve consultation and adoption, after local selection and with different ways of retaining feedback?
+Headroom check: The open margin fallback got 141/160. Qwen with examples answers six of those 19 misses correctly, so even perfect whole-answer adoption stops at 147. A two-request pilot gain needs two rescues with no regressions, or three with one. At most 32 calls are allowed. No GPU time.
+
+# Learning from a second opinion
+
+## Regime audit
+
+The [local pilot](../local_selection/RESULT.md) tied the historical margin rule. Leave its cutoff unchanged. Here the intervention is an additional answer after the local choice, with a separate decision about accepting it. The unit is a complete request. In this open simulation the owner verifies each purchased reply after the decision. This feedback was unavailable in the original run. It updates only the decision strategy. The recorded assistants, histories and rule outputs stay fixed.
+
+Use the open v16 records pinned at `fc4dc217f5041fef0681ba926e887db85d295754`. These cases and many aggregate outcomes are familiar. There is no claim of a new blind sample. All feedback and payments beyond the original teaching phase are simulated. Do not contact any provider, execute actions, change model weights or open any reserve.
+
+## Local work and warnings
+
+Use the unchanged two-decision margin fallback for the primary local answer. Repeat it on the recorded selective history (keeps errors and new answers) and retrieval of four examples, without tuning. Report their original and final scores, gains and losses, and published storage and worker costs separately. No new history construction or physical removal claim.
+
+Recover diagnostics from the original full-history state samples, pinned by the public archive. Verify every row digest and the final two logits per question within 0.002, with exact agreement on choices. Apply the same normalization and head to visits 18, 30 and 42. These are projections. Compute the mean over questions of the Jensen-Shannon divergence of the three binary distributions, in nats. Publish only derived numbers and source hashes. Compare confidence (product of the chosen probabilities), disagreement and calibrated risk for catching errors on the 55 highest-risk requests. This comparison uses the full batch and is separate from consultation. For calibration, fit ridge regression on the 320 earlier original error flags with features [1, 1 - confidence, disagreement] and penalty 2 including the intercept. No rule outputs enter that fit. Report warnings for both original and locally corrected answers. Use chronological order for ties.
+
+## A new feedback schedule
+
+Order the jobs by ID in four groups of five. Present eight successive batches per group, one request per job in the original within-job order. Only the 16 original examples per job precede its eight decisions. This rearranges existing answers, assuming isolated histories. Every policy has a maximum of one call per batch. History, work and question order are the same for all policies. Predict first. Reveal only the selected Qwen answer with matched examples. Decide whether to take the whole answer. Only then reveal its reference and charge one owner review, even if the answer was discarded.
+
+- Compare staying local, lowest confidence, highest pass disagreement and highest calibrated risk. The last three take one answer per batch. For each selection report both always accepting and learning to accept. Also report the maximum rescues on the selected list, which requires hindsight.
+- The adaptive selector uses shared features [1, 1 - confidence, disagreement, fraction of bits where Inkling and rules differ]. Start from a consultation score of 0.90 minus confidence. Predict the residual to the observed change in whole-answer correctness from switching to Qwen (+1, 0 or -1). Choose the highest positive score, breaking ties by job ID. Accept when the predicted change is nonnegative. The acceptance model starts at zero and adds the fraction of proposed bits different from the local choice to the feature vector. Both residual fits use ridge penalty 2 including the intercept, with only that policy's earlier verified calls.
+- Compare three otherwise identical strategies. Frozen never updates either model. Reset learns within each group and clears only its strategy between groups. Carry keeps the strategy across groups. All retain the same recorded local specialties. Check exact removal of a job's stored contributions by comparing with reconstruction from other records. Hold the logged choices fixed for this accounting check. A later action may depend on an earlier example.
+- On the same full-history stream, carry must improve by at least two complete requests over staying local and every simple routing control at no greater call count than those routers to merit another intervention test. For strategy transfer, compare with frozen and reset on groups two through four and report total cost differences. Report per-group calls and outcomes. Different groups can have different difficulty, so a fall in calls cannot establish independence.
+
+Record advice, choices, corrections, false switches, refusals, job-level effects, model input tokens and recorded external service timing where available. Separation of processes and cache paths prevents a live cost claim. Treat every comparison as development evidence. A miss retires this design on these cases. Do not retune it.
