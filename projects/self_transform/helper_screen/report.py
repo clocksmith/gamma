@@ -1,22 +1,35 @@
 """Grade both sets from the recorded outputs, apply the decision rule and total the costs."""
 import json
+from math import sqrt
 from pathlib import Path
 import sys
 
-from score import decide, grade, load
+from score import decide, grade, load, votes
 
 
 def part(rows, prefix):
     return [r for r in rows if r['id'].startswith(prefix)]
 
 
+def clustered(arm, base):
+    """The lead in standard errors when jobs, not items, are the independent units."""
+    jobs = sorted({i.split('-')[0] for i in base})
+    per = [sum(arm[i] - base[i] for i in base if i.split('-')[0] == j) for j in jobs]
+    mean = sum(per) / len(per)
+    spread = sqrt(len(per) / (len(per) - 1) * sum((d - mean) ** 2 for d in per))
+    return round(sum(per) / spread, 3) if spread else 0.0
+
+
 def helper_cost(calls, receipt):
+    # A helper records its thread count in the server arguments. An Inkling thinking arm records it directly.
     thoughts = [c['think'] for c in calls if c['think']]
+    threads = receipt['threads'] if 'threads' in receipt else int(receipt['argv'][receipt['argv'].index('-t') + 1])
     return dict(requests=len(calls), seconds=round(sum(c['wall_ns'] for c in calls) / 1e9, 2),
                 prompt_tokens=sum(c['tokens'] for c in calls),
                 thinking_tokens=sum(t['tokens'] for t in thoughts),
+                thoughts_started=sum(t.get('started', True) for t in thoughts),
                 thoughts_closed=sum(t['closed'] for t in thoughts),
-                peak_bytes=receipt['peak_bytes'], threads=int(receipt['argv'][receipt['argv'].index('-t') + 1]))
+                peak_bytes=receipt['peak_bytes'], threads=threads)
 
 
 def report(evidence, arms):
@@ -27,7 +40,11 @@ def report(evidence, arms):
     for name in 'ab':
         requests = load(evidence/name/'requests.jsonl')
         key = json.loads((evidence/name/'key.json').read_text())
-        out[name] = grade(requests, key, part(inkling, name), {a: part(c, name) for a, c in helpers.items()})
+        mine = {a: part(c, name) for a, c in helpers.items()}
+        out[name] = grade(requests, key, part(inkling, name), mine)
+        correct = votes(requests, key, part(inkling, name), mine)
+        for arm, record in out[name]['arms'].items():
+            record['job_errors'] = clustered(correct[arm], correct['inkling-3'])
     out['decision'] = decide(out['a'], out['b'])
     receipt = json.loads((run/'inkling/receipt.json').read_text())
     out['costs'] = dict(inkling=dict(

@@ -31,3 +31,11 @@ The format was first read from the copy of the Inkling template shipped with lla
 - The worker is checked on the practice items first. They decide nothing.
 - `inkling-t0` against the base arm isolates permission to think. `inkling-t2` and `inkling-t9` against `inkling-t0` isolate the effort level.
 - The order is `inkling-t9`, `inkling-t0`, `inkling-t2`. An arm that measured speed leaves no room for is dropped before any of its outputs exist.
+
+## Added statistic
+
+Items inside one job share a rule, so the plan's item-level error can overstate certainty. Two jobs swept 12 to 0 with 18 jobs tied give 4.90 item-level errors and 1.45 job-level errors.
+
+The result therefore also gives each arm's lead in job-clustered standard errors: the net lead divided by the root of `n / (n - 1)` times the summed squared deviation of the `n` jobs' net leads from their mean.
+
+The decision rule is unchanged. Where the two figures disagree about three errors, the result says so beside the decision.

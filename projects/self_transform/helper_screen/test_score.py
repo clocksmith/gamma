@@ -2,6 +2,7 @@
 import unittest
 
 from assemble import assemble
+from report import clustered
 from score import decide, grade
 
 
@@ -54,6 +55,15 @@ class Assemble(unittest.TestCase):
         self.assertEqual(len(removed), 13)
         self.assertEqual([r['id'] for r in kept][:2], ['x01-01', 'x01-02'])
         self.assertNotIn('x01-03', {r['id'] for r in kept})
+
+
+class Clustered(unittest.TestCase):
+    def test_two_swept_jobs_are_weak_evidence_by_job(self):
+        ids = [f'j{j:02d}-{i:02d}' for j in range(20) for i in range(12)]
+        base = {i: False for i in ids}
+        arm = {i: i.startswith(('j00', 'j01')) for i in ids}
+        self.assertEqual(clustered(arm, base), 1.453)
+        self.assertEqual(clustered(base, base), 0.0)
 
 
 if __name__ == '__main__':
