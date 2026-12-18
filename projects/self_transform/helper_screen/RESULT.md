@@ -1,0 +1,60 @@
+# No direct helper passed the frozen rule
+
+**Qwen3.8 27B answered 287 of 480 judged requests. Plain Inkling 2 Mini, with its answer forced, answered 230. The helper's lead was 2.57 paired standard errors on the first set and 3.93 on the second. The frozen rule needs three on the first set, so it does not pass. Qwen3.6 35B A3B trailed on one set and led on the other.**
+
+Five thinking arms are still running or queued: both helpers with up to 400 thinking tokens, and three [added](ADDED.md) Inkling arms. This page changes as each group is locked. Self-Transform stays at Rung 2.
+
+[Plan](PLAN.md) · [Added arms and statistic](ADDED.md) · [Locked sets](FREEZE.sha256) · [Locked outputs](OUTPUTS-1.sha256) · [Grades and costs](evidence/report-1.json)
+
+## Answers
+
+Each set has 240 requests in 20 jobs. Guessing would get about 42 per set. The base arm is Inkling after three passes with the prefix `Answer:` forced. Errors are the net lead in standard errors, by item as the plan defines and by job as [added](ADDED.md#added-statistic).
+
+| Arm | Set A right | Net | Item errors | Job errors | Set B right | Net | Item errors | Job errors | Passed |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Inkling, three passes (base) | 126 | | | | 104 | | | | |
+| Inkling, two passes | 85 | -41 | -4.35 | -3.83 | 60 | -44 | -4.45 | -4.54 | no |
+| Inkling, one pass | 50 | -76 | -6.94 | -6.23 | 41 | -63 | -5.88 | -5.29 | no |
+| Qwen3.6 35B A3B, direct | 109 | -17 | -2.25 | -2.48 | 112 | +8 | +0.91 | +0.85 | no |
+| Qwen3.8 27B, direct | 147 | +21 | +2.57 | +2.10 | 140 | +36 | +3.93 | +3.36 | no |
+
+- **Qwen3.8 27B led on both sets.** It repaired 44 and lost 23 on set A, then repaired 60 and lost 24 on set B. Leaving out any one job keeps its lead between 16 and 24 on set A and between 31 and 40 on set B. It led in 25 of the 40 jobs and trailed in 9.
+- **It still fails the rule as written.** The item and job figures agree: under three on set A, over three on set B. Pooling the sets gives +57, or 4.64 item errors and 3.89 job errors. The plan did not register pooling, so that figure decides nothing.
+- **Qwen3.6 35B A3B changed sign again.** It was 17 behind on set A and 8 ahead on set B. It led one earlier panel and trailed the next.
+- **Inkling needs its third pass here.** Stopping after two passes lost 85 answers across both sets. Stopping after one lost 139.
+
+Inkling's most likely next token was one of the allowed options on 423 of the 480 requests.
+
+## Costs of this run
+
+| Arm | CPU threads | Seconds for 480 | Peak memory, GB |
+| --- | ---: | ---: | ---: |
+| Inkling, three passes | 6 | 5,508.13 | 21.01 |
+| Inkling, both early reads, extra | 6 | 3,221.59 | same process |
+| Qwen3.6 35B A3B, direct | 6 | 710.96 | 20.26 |
+| Qwen3.8 27B, direct | 8 | 2,319.18 | 16.34 |
+
+All arms shared one machine at the same time and used different thread counts. These are the costs of this run. They do not rank speeds.
+
+## What the sets are
+
+Two authors each wrote 20 jobs of 12 items under the [writing contract](CONTRACT.md). A separate judge answered each set under the [judging contract](JUDGE.md) without the author's answers. The judges matched the authors on all 480 items, so [nothing was removed](evidence/roles.json).
+
+All four sessions used one model family. Their agreement shows the items are unambiguous to that family. It does not show the items are fair to other models.
+
+This is a development evaluation. The builder wrote the [practice items](evidence/practice/README.md) and set the difficulty on them, and saw neither set before it was locked.
+
+## Departures from the plan
+
+- [`assemble.py`](assemble.py) and [`report.py`](report.py) were written after the plan was frozen. `assemble.py` applies the plan's removal rule and was finished before either set arrived. It removed nothing.
+- Three Inkling thinking arms and the job-level error were [added](ADDED.md) after the freeze and before any output was graded.
+- The helpers' thinking arms ran beside the base arm, which slowed all of them.
+
+## Replay
+
+```bash
+cd projects/self_transform/helper_screen
+(cd evidence && shasum -a 256 -c ../FREEZE.sha256 ../OUTPUTS-1.sha256)
+python3 -B -m unittest test_score
+python3 -B report.py evidence q36 q38
+```
