@@ -1,0 +1,55 @@
+<section id="inkling-review">
+  <h2>Which second opinions helped?</h2>
+  <div class="text-small" id="sample"></div>
+  <div class="viz-controls">
+    <label class="form-label">Consultation rule
+      <select id="signal" class="form-select">
+        <option value="A">A · Final confidence</option>
+        <option value="B">B · Raw disagreement</option>
+        <option value="C">C · Tuned disagreement</option>
+        <option value="D">D · Coda disagreement</option>
+        <option value="E">E · Shifted Coda</option>
+        <option value="F0">F0 · Learned, final only</option>
+        <option value="FB">FB · Learned, raw</option>
+        <option value="FC" selected>FC · Learned, tuned</option>
+        <option value="FD">FD · Learned, Coda</option>
+        <option value="FE">FE · Learned, shifted</option>
+      </select>
+    </label>
+    <label class="form-label">Adoption rule
+      <select id="mode" class="form-select">
+        <option value="gated">Learn when to accept</option>
+        <option value="always">Always accept</option>
+      </select>
+    </label>
+  </div>
+  <div class="viz-row" aria-live="polite" aria-atomic="true">
+    <h2 class="tabular-nums" id="total"></h2>
+    <span class="tabular-nums" id="net"></span>
+  </div>
+  <div class="text-small tabular-nums" id="cost"></div>
+  <table class="table table-sm">
+    <caption class="sr-only">Request counts by correctness and consultation outcome</caption>
+    <thead>
+      <tr><th scope="col">Correct answer</th><th scope="col" class="text-center">Skipped</th><th scope="col" class="text-center">Declined</th><th scope="col" class="text-center">Used</th></tr>
+    </thead>
+    <tbody id="outcomes"></tbody>
+  </table>
+  <div class="card">
+    <div class="viz-row">
+      <label class="form-label">Request
+        <select class="form-select" id="record"></select>
+      </label>
+      <strong id="effect"></strong>
+    </div>
+    <div aria-live="polite" id="details">
+      <p id="rule"></p>
+      <p id="item"></p>
+      <strong id="votes"></strong>
+      <div id="ranking" class="text-small tabular-nums"></div>
+    </div>
+  </div>
+  <div class="text-small">Skipped replies come from the separate evaluation panel. The policy never saw them. Times sum recorded components and exclude startup and training.</div>
+</section>
+<script type="application/json" id="inkling-records">___DATA___</script>
+<script>___SCRIPT___</script>
