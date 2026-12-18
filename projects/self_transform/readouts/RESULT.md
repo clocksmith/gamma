@@ -36,6 +36,27 @@ The primary FC rule needed at least four more correct answers than every registe
 
 The [exact random baseline](evidence/diagnostics.json) averages 10.5 repairs and 6.5 losses under automatic adoption. The central 95 percent of random net changes on these particular items runs from -3 to +11. The best observed +10 fits inside that range. This is descriptive, with no confidence interval for new jobs and no adjustment for choosing among secondary results.
 
+### How much depended on Inkling's Yes or No?
+
+On the 127 local No answers, Qwen offered 22 repairs and risked eight losses. On the 113 Yes answers it offered 20 repairs and risked 18 losses. Inkling's error rates were similar (41/127 and 37/113). How much a call could help depended on which way Inkling answered.
+
+After scoring, we [counted all possible random selections](polarity.py) that keep each method's exact number of Yes and No referrals in each round. This isolates selection before adoption. The table assumes every reply is accepted. The range contains the 2.5th and 97.5th percentiles of net gains under that random selection rule.
+
+| Method | Calls on No / Yes | Errors found / random mean | Net gain / random mean | Random range |
+| --- | ---: | ---: | ---: | ---: |
+| A | 22 / 38 | 32 / 20.66 | +5 / +3.64 | -3 to +10 |
+| B | 60 / 0 | 11 / 19.30 | +5 / +6.82 | +2 to +12 |
+| C | 0 / 60 | 13 / 19.96 | -4 / +1.26 | -5 to +7 |
+| D | 60 / 0 | 13 / 19.30 | +3 / +6.82 | +2 to +12 |
+| E | 28 / 32 | 7 / 20.18 | 0 / +4.17 | -3 to +11 |
+| F0 | 60 / 0 | 9 / 19.30 | +4 / +6.82 | +2 to +12 |
+| FB | 50 / 10 | 13 / 18.87 | +3 / +5.25 | -1 to +11 |
+| FC | 51 / 9 | 23 / 19.76 | +6 / +6.19 | 0 to +12 |
+| FD | 53 / 7 | 25 / 20.00 | +10 / +6.82 | +1 to +13 |
+| FE | 59 / 1 | 20 / 19.04 | +7 / +6.50 | +1 to +12 |
+
+Only A caught more errors than the upper end of its [matched random range](evidence/polarity.json). **All ten net gains fell inside their respective ranges.** Even the Coda learner spent 53 of 60 calls on No. This exploratory comparison on fixed outcomes cannot establish how the policies would perform on new jobs. A fresh test should vary which answer means success and track both switch directions.
+
 ## Where the intermediate information became readable
 
 After pass two, the shifted Coda reproduced the final decision on 181 items compared with 123 using the raw output head. Its disagreement still found only seven errors. The fitted affine projections were much cheaper. Predicting what Inkling will say and predicting whether a second model will help gave different answers.

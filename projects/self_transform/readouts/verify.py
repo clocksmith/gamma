@@ -11,6 +11,7 @@ from common import check, inputs, sha
 from diagnostics import analyze
 from forecast import evaluate as forecast
 from ledger import compute, load
+from polarity import breakdown
 from score import evaluate
 from split import split
 
@@ -63,6 +64,13 @@ def verify(root, phase):
         check(extra == load(root, 'diagnostics.json'), 'analysis')
         predicted = forecast(load(root, 'decisions.json'), load(root, 'test.json'))
         check(predicted == load(root, 'forecast.json'), 'gains')
+        polarity = breakdown(load(root, 'decisions.json'), load(root, 'test.json'))
+        check(polarity == load(root, 'polarity.json'), 'conditional reference')
+        for method, stats in polarity['by_arm'].items():
+            ref = report['summary']['methods'][method]
+            for new, original in [('wrong', 'local_errors_touched'), ('repairs', 'possible_repairs'),
+                                  ('losses', 'possible_losses'), ('items', 'calls')]:
+                check(stats['Yes'][new] + stats['No'][new] == ref[original], 'answer split')
     print(phase, 'verified', report['summary']['requests'], 'requests', flush=True)
 
 

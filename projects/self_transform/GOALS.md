@@ -83,8 +83,10 @@ that wins under those conditions.
   secondary Coda policy repaired 11 and spoiled one, reaching 172. It
   added 519 seconds of CPU work. No learned estimate of intervention value
   beat [predicting zero gain](readouts/evidence/forecast.json) on mean
-  squared error. The primary screen failed and the stronger secondary
-  count needs independent confirmation.
+  squared error. In an [exploratory check](readouts/RESULT.md#how-much-depended-on-inklings-yes-or-no),
+  Qwen offered 14 net repairs when Inkling answered No and two when
+  it answered Yes. The Coda learner spent 53 of its 60 calls on No.
+  Test both switch directions on different jobs before adopting a policy.
 - **Earlier G1 and G2 evidence.** The [confidence rule](inkling_warp_v16/options/RESULT.md)
   [flagged 55 of 160 requests](inkling_warp_v16/options/predictions.json).
   Substituting Qwen's [recorded answers](inkling_warp_v16/ledger/comparison.json)
