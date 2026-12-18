@@ -8,3 +8,7 @@ These checks supplement the [frozen comparison](PLAN.md). They do not add a poli
 4. Charge for the complete peer panel even when only some of the calls would be used at serving time. Recompute both chat prompt hashes from the released inputs and check the hashes of the fitted methods, results, code, data and timing records. Time each offline verification separately from inference.
 
 These diagnostics use the same 240 evaluation items, with each job yielding 12 related observations. They establish no additional generalization or promotion result.
+
+## Did the pre-call forecasts predict gains?
+
+Before opening the evaluation key, add one descriptive [forecast check](forecast.py) for the five learned policies. Each predicts a signed change in correctness **if the helper's answer is adopted unconditionally**. Compare its total prediction to repairs minus losses on the selected and skipped requests. Under the same 240 outcomes, compare mean squared error with predicting zero gain everywhere. Zero is also the average gain on the 144 training examples. Use raw scores, count any estimates outside the possible range and never clip or retune. A signed gain is neither a probability nor a price. Adoption, context disclosure and elapsed time remain separate. This does not change the primary comparison.

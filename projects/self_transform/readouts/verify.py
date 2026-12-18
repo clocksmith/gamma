@@ -9,6 +9,7 @@ from time import monotonic
 
 from common import check, inputs, sha
 from diagnostics import analyze
+from forecast import evaluate as forecast
 from ledger import compute, load
 from score import evaluate
 from split import split
@@ -53,6 +54,8 @@ def verify(root, phase):
     if phase == 'test':
         extra = analyze(load(root, 'decisions.json'), load(root, 'test.json'), report)
         check(extra == load(root, 'diagnostics.json'), 'analysis')
+        predicted = forecast(load(root, 'decisions.json'), load(root, 'test.json'))
+        check(predicted == load(root, 'forecast.json'), 'gains')
     print(phase, 'verified', report['summary']['requests'], 'requests', flush=True)
 
 
