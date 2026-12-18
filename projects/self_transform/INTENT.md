@@ -1,6 +1,6 @@
 # INTENT: Self-Transform Studies
 
-Parent: [Gamma INTENT](../../INTENT.md) · Charter: [CATSCAN.md](CATSCAN.md)
+Parent: [Gamma INTENT](../../INTENT.md) · [Inkling goals](GOALS.md) · Charter: [CATSCAN.md](CATSCAN.md)
 
 ## Need
 

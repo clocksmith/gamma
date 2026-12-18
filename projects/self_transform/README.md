@@ -1,5 +1,7 @@
 # Self-transform studies
 
+[Inkling goals and current evidence](GOALS.md) · [Research charter](INTENT.md)
+
 The Node studies and Python neural-proposer studies live here as sibling
 versions. Each version owns its operator, tests and protocol.
 
@@ -15,7 +17,7 @@ remains unchanged.
 
 [Compare 84 recorded configurations](inkling_warp_v16/ledger/RESULT.md) or [inspect individual decisions offline](inkling_warp_v16/ledger/view/README.md). Keeping each job’s feedback raised Inkling from 101 to 128 of 160 later requests. A private correction reached 132. The comparison covers accuracy, memory, timing and which costs remain unmeasured.
 
-[What counts as progress](INTENT.md) · [Why the single-role studies stopped](inkling_warp_v16/AUDIT.md) · [Twenty-job development task](inkling_warp_v16/TASK.md)
+[Why the single-role studies stopped](inkling_warp_v16/AUDIT.md) · [Twenty-job development task](inkling_warp_v16/TASK.md)
 
 [In the local text client](inkling_warp_v16/owner/RESULT.md), a 2,566-byte print lesson survived a second process. Removing the lesson preserved a 3,064-token conversation, independently reconstructed on the device. Loading the file took 2.57 seconds after startup.
 
