@@ -11,6 +11,8 @@ remains unchanged.
 
 ## Learning from corrections
 
+[Which lessons helped later answers?](lesson_removal/RESULT.md) The plain reader got 104/160 with all feedback and 82 with corrections alone. All 320 individual removals matched rebuilding, and all 320 reversals restored the original files.
+
 [When should Inkling seek a second opinion?](consultation/RESULT.md) The local fallback got 141/160. A strategy that learned from earlier calls got 140 with six simulated consultations. None of the six could repair a local error.
 
 [When should Inkling use local rules?](local_selection/RESULT.md) The learned reader and a simple score margin each solved 141 of 160 open requests. Switching from the margin to the reader fixed three answers and broke three.
