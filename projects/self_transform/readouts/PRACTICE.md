@@ -1,0 +1,11 @@
+# Practice and isolation
+
+The case author received only the fictional assistant task, data schema and length, count and variation constraints. A different judge manually answered all items from their text alone. The author finalized 113 items after the judge began, so the judge rechecked those against the final wording. They agreed on all 480 answers with no unresolved ambiguity. Authoring took 556 seconds and the judge reported 69 seconds. A third role wrote the independent outcome scorer. All roles used the same agent family with different sessions. This is development evidence with a common filesystem and separate working directories. Actual choices and grades stay separate until scoring.
+
+[The split](split.py) enforces agreement and exact coverage before assigning jobs. The [case pins](CASES.json) record both label files, the final text and the four generated inputs. The worker receives only the input messages for the relevant stage. The training key is used separately on the host. The evaluation key cannot be used for tuning and opens only after adoption decisions have been committed. The older 160 items and all existing blind reserves are excluded.
+
+## What ran before freezing
+
+Only [four practice items](practice.jsonl) and a short fixed greedy test were used in setup. On the provisioned CPU, the archived 282-shard verifier passed. The vectorized worker reproduced the three original greedy tokens. The first two helper practice attempts failed. The runtime required an explicit load mode in place of the former memory-map switch, and the two returned probabilities from a grammar trial summed to 0.9980. The final practice used equal positive offsets on the two logits to request both probabilities and normalized within that pair. Compared with a separate unshifted top-4096 readout on each item, the maximum absolute difference was 0.000001403. Four responses were recorded with zero cached prompt tokens.
+
+The Inkling practice exercised fitting on the first two items and every branch on the next two. All three checks of the original computation and third-pass Coda matched bit for bit. This verifies branch isolation on these items. The frozen worker repeats the checks during the study.
