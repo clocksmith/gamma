@@ -76,6 +76,8 @@ def verify(name):
     run(folder, "-m", "unittest", "discover")
     if name == "lesson_balance":
         balance(folder)
+    elif name == "readouts":
+        run(folder, "check_other_host.py")
     elif name == "lesson_rewind":
         run(folder, "audit.py")
     elif name == "coda_skip":

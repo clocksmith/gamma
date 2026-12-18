@@ -208,7 +208,7 @@ result hashes, regrades the recorded decisions, rebuilds both inspectors
 and runs the study tests. No network, model files or inference are needed.
 For the distinction between exact physical replay and comparing derived
 scores across platforms, see [Coda replay](coda_skip/PORTABILITY.md) and
-[the original readout checks](readouts/REPLAY.md).
+[readout replay](readouts/CROSS_HOST.md).
 
 From this directory, `npm test` runs all ten original CPU tests from a foreign
 working directory. Each study also supports `npm test` locally. No dependency
