@@ -8,25 +8,34 @@ under matched lifecycle costs.
 ## Current owner priority (2026-12-18)
 
 **[G4. Specialization](#g4-specialization) is the active priority.** On
-`2026-12-18`, the owner directed two updates:
+`2026-12-18` the owner approved moving it there from
+[G2. Intervention](#g2-intervention) and added a second question. Their words,
+as recorded by the session that received them:
 
-1. **Demote [G2. Intervention](#g2-intervention) from top priority** after the
-   [regime audit](coda_skip/AUDIT.md) closed both synthetic binary routing
-   panels: a [Coda shortcut](coda_skip/RESULT.md) trimmed 5.5% from a 2,588 s
-   local path (still 2,514 s with 120 calls), scoring 369/480 against 370 for a
-   1,524 s local wording rule with zero calls, while `Qwen3.6-35B-A3B` proved
-   too weak as a teacher (348 vs. 368/480). Stored examples (101 to 128/160;
-   82 to 92/120) remain the only clear learning lift above noise.
-2. **Test the best usage of Inkling 2, including Inkling 2 against other
-   Inkling 2** (pass counts, thinking effort settings, prompt/retrieval vs.
-   adapters, runtime/quantization choices, and other provisioned, authorized
-   Inkling 2 checkpoints) alongside external rivals in the
-   [Standard Rival Table](INTENT.md#standard-rival-table).
+- "find the best possible usage of inkling 2"
+- "inkling 2 vs other inkling 2"
 
-Next: screen 20+ non-binary development jobs on a separate calibration split
-(never held-out evaluation or blind jobs) to verify helper and mode headroom
-out of sample, then test the resident specialization loop against matched LoRA
-and Activated LoRA under full lifecycle costs.
+The rest of this section is our reading. The owner did not word it.
+
+**Why G2 moved.** The [regime audit](coda_skip/AUDIT.md) closed both synthetic
+binary routing panels. A [Coda shortcut](coda_skip/RESULT.md) trimmed 5.5%
+from a 2,588 s local path (still 2,514 s with 120 calls). Its policy scored
+369/480 against 370 for a 1,524 s local wording rule with no calls.
+`Qwen3.6-35B-A3B` led plain Inkling on the first panel (178 against 162 of
+240) and trailed it on the second (348 against 368 of 480). These panels never
+offered a reliably better answer to route toward. Stored examples (101 to
+128/160 and 82 to 92/120) remain the only clear learning lift above noise.
+
+**What "other Inkling 2" covers.** Pass counts, thinking effort settings,
+prompts or retrieval against adapters, runtime and quantization choices, and
+any other provisioned, authorized Inkling 2 checkpoint. They join the external
+rivals in the [Standard Rival Table](INTENT.md#standard-rival-table).
+
+**Next.** Screen 20 or more non-binary development jobs, kept apart from any
+evaluation or blind jobs, for helper and mode headroom under the
+[headroom check](INTENT.md#anti-tunnel-vision-guardrails). Then test the
+resident specialization loop against matched LoRA and Activated LoRA under
+full lifecycle costs.
 
 ## What counts as a win
 
