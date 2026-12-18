@@ -17,6 +17,8 @@ remains unchanged.
 
 [Which example should Inkling keep?](lesson_choice/RESULT.md) Learning which single lesson to save scored 86/120 on 20 transfer jobs. Always keeping a confirmation when available scored 88. Retrieving one of six examples got 89 and showing all six got 92.
 
+[Does undo reverse an actual answer change?](lesson_toggle/RESULT.md) In 17 jobs selected for a known change, removing the lesson repaired nine answers and spoiled eight. Restoring it returned the original answer every time. All three unchanged controls stayed stable.
+
 [Can Inkling undo an earlier example in a conversation?](lesson_rewind/RESULT.md) Every restored job and every partner matched. A second process reproduced all 20 shortened prompts and all 11 conversation states. Every score moved but no vote changed.
 
 [Does lesson count explain the gap?](lesson_balance/RESULT.md) With 97 lessons at the same byte cost, confirmations averaged 103.07/160 against 82 for corrections. All 1,310,720 subsets were evaluated on the same plain reader.
@@ -198,6 +200,15 @@ application check. Self-Transform remains at Rung 2.
 [Shift audit](shift_audit_v1/README.md) compares an endpoint bound with exact replay on recorded streams. It includes the failed rolling-window speed test and the separate MovieLens accuracy result. Run `./replay.sh check` from that directory.
 
 ## Tests
+
+From this directory, run `python3 -B check_inkling.py` to [check the six
+intervention and lesson studies](check_inkling.py). Use Python 3.11 or
+later with NumPy, Bash, shasum and Node 22. This checks the source and
+result hashes, regrades the recorded decisions, rebuilds both inspectors
+and runs the study tests. No network, model files or inference are needed.
+For the distinction between exact physical replay and comparing derived
+scores across platforms, see [Coda replay](coda_skip/PORTABILITY.md) and
+[the original readout checks](readouts/REPLAY.md).
 
 From this directory, `npm test` runs all ten original CPU tests from a foreign
 working directory. Each study also supports `npm test` locally. No dependency

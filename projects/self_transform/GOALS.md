@@ -78,28 +78,65 @@ replay. Rung 3 establishes competitive specialization. Rung 4 additionally
 requires causal evidence of a better learning strategy. Use the simplest method
 that wins under those conditions.
 
-- **G1 and G2.** For [240 items asked both ways](coda_skip/RESULT.md),
-  low confidence found 53 of 112 local errors but taking the replies
-  automatically lost eight answers net. The learned Coda policy found
-  17 errors. Its 120 calls offered only seven repairs. Even perfect
-  adoption could reach just 375, below the required 378. It missed all
-  19 possible repairs on ineligibility questions. The local rewrite
-  solved both wordings on 185 items against 169 for the Coda policy.
-  The rewrite requires a verified complement between the two questions.
-  [Skipping 134 reads](coda_skip/BOUNDS.md) preserved all 120 selections
-  and all 480 answers, with 52.90 MB more intermediate storage.
+| Goal | Strongest current evidence | Remaining question |
+| --- | --- | --- |
+| G1. Self-awareness | [Low confidence](coda_skip/RESULT.md#finding-a-useful-call-and-acting-on-it) found 53 of 112 errors in 120 reviews. It missed 59 and flagged 67 correct answers. | Can another signal catch more errors at that budget? |
+| G2. Intervention | The [Coda policy](coda_skip/RESULT.md) repaired seven answers and spoiled six. Its choices made the required score unreachable. | Can Inkling identify a useful alternative before paying for it? |
+| G3. Learning | [Showing all six examples](lesson_choice/RESULT.md) scored 92/120. Retrieving one got 89 and learning which one to keep got 86. | Which lessons earn the extra time and storage on later work? |
+| G4. Specialization | [Undo reversed all 17 selected vote changes](lesson_toggle/RESULT.md) and left all 20 partners unchanged. A second process recovered every visible turn. | Can one model combine specialties inside a single judgment and beat the full rival set? |
+| G5. Recursive improvement | A [strategy learned on eight jobs](lesson_choice/RESULT.md#complete-answers-and-what-changed) got 88/120. Updating it on 12 more jobs got 86 and resetting to the latest example got 85. | Can a better learning strategy cause further gains on new jobs? |
+| G6. Independence | The [consultation replay](consultation/RESULT.md#did-the-strategy-transfer) tied staying local at 107/120 in the last three groups, using two extra calls. | Do consultations and costs decline across equally difficult periods while quality holds? |
+
+### What the decision studies isolate
+
+On [240 items asked both ways](coda_skip/RESULT.md), taking the low-confidence
+referrals automatically cost eight correct answers net. The learned Coda
+policy found 17 local errors in 120 calls. Only seven could be repaired,
+so perfect adoption could reach just 375, below the required 378. It missed
+all 19 possible repairs on ineligibility questions. The local rewrite solved
+both wordings on 185 items against 169 for Coda. Its use requires a verified
+complement between the two questions.
+
+[Skipping 134 reads](coda_skip/BOUNDS.md) preserved all 120 selections
+and all 480 answers, at the cost of 52.90 MB more intermediate storage.
+The call budget was fixed, so the speedup says nothing about learning to
+need less help.
+
+### What the lesson studies isolate
+
+On [20 transfer jobs](lesson_choice/RESULT.md), plain Inkling got 82/120
+and keeping the latest confirmation got 88. The two departures from that
+simple rule each spoiled one answer and repaired none. Showing all six
+examples took 646 seconds longer on the CPU than retrieval. Qwen alone got 90.
+The full prompt fixed 19 of Qwen's errors and lost 17 of its correct answers.
+Its lead disappeared when one job was omitted.
+
+In a [ten-turn conversation](lesson_rewind/RESULT.md), removing an earlier
+example changed the score on all 20 jobs and the answer on none. Every
+partner and restored job matched its original. Restoring the file took a
+median 0.322 ms. Checking the changed job, its partner and the restoration
+took about 26 seconds per intervention. Each pair used separate decisions.
+
+In a [second session](lesson_toggle/RESULT.md), we selected one known
+answer change from each of 17 jobs, plus three unchanged controls.
+Removing the only example repaired nine answers and spoiled eight.
+Reinstating it restored the original answer every time. Both sessions
+recovered all 11 conversation boundaries from visible text. The second
+sample tests reversal of known effects. It cannot estimate how often
+removing a lesson helps.
+
+### Earlier development records
+
 - **First readout study.** In the [original comparison](readouts/RESULT.md), Inkling
   alone scored 162/240 and Qwen alone 178/240. At 60 calls, final confidence
   found 32 of 78 errors. Every other method found fewer. The learned
   policy using tuned readouts repaired 11 mistakes and spoiled six. The
   secondary Coda policy repaired 11 and spoiled one, reaching 172. It
-  added 519 seconds of CPU work. No learned estimate of intervention value
+  added 519 seconds on the CPU. No learned estimate of intervention value
   beat [predicting zero gain](readouts/evidence/forecast.json) on mean
   squared error. In an [exploratory check](readouts/RESULT.md#how-much-depended-on-inklings-yes-or-no),
   Qwen offered 14 net repairs when Inkling answered No and two when
   it answered Yes. The Coda learner spent 53 of its 60 calls on No.
-  The later paired test above used different jobs and reversed the
-  question on each item.
 - **Earlier G1 and G2 evidence.** The [confidence rule](inkling_warp_v16/options/RESULT.md)
   [flagged 55 of 160 requests](inkling_warp_v16/options/predictions.json).
   Substituting Qwen's [recorded answers](inkling_warp_v16/ledger/comparison.json)
@@ -118,15 +155,12 @@ that wins under those conditions.
   At a [55-request review budget](consultation/RESULT.md), confidence,
   calibrated risk and raw pass disagreement caught 28, 27 and 10 of the
   original 32 errors. After local fallback they caught 15, 14 and 6 of 19.
-  Use new jobs for the next comparison. The old 160 are closed to routing
-  experiments.
-- **G3.** On [20 transfer jobs](lesson_choice/RESULT.md), the learned
-  one-lesson rule got 86/120 against 82 plain and 88 for keeping the latest
-  confirmation. Both departures from that simple rule spoiled one answer
-  and repaired none. Showing the nearest example got 89. Showing all six
-  got 92, with 646 additional seconds of CPU work compared with retrieval.
-  Qwen alone got 90. The full prompt fixed 19 of Qwen's errors and lost
-  17 of its correct answers. Its lead disappeared when one job was omitted.
+  The old 160 are closed to routing experiments.
+- **G5 and G6.** In the last three groups of the [consultation replay](consultation/RESULT.md#did-the-strategy-transfer),
+  carrying a strategy across jobs scored 107/120, three ahead of resetting it.
+  Staying local also got 107. Difficulty varied by group. Transfer of
+  an improved learning strategy and declining reliance on outside help
+  at matched quality remain unproven.
 - **Earlier G3 and G4 evidence.** [Keeping feedback](inkling_warp_v16/ledger/RESULT.md) raised
   the number of fully correct answers from 101 to 128 out of 160. Separate
   trials demonstrated
@@ -144,18 +178,3 @@ that wins under those conditions.
   difficulty still differed, and corrections led on six of the 20 jobs.
   Each of 320 individual deletions matched a rebuild and each reversal
   restored the original file bytes.
-- **G4.** In a [ten-turn conversation](lesson_rewind/RESULT.md), deleting
-  an earlier example changed the score on all 20 jobs and the answer on
-  none. Every partner and restored job matched its original. A fresh
-  process reproduced all 20 shortened prompts and all 11 conversation
-  states. Restoring the file took a median 0.322 ms. Checking the
-  changed job, its partner and the restoration took about 26 seconds
-  per intervention. Each pair used separate decisions. Combining two
-  specialties in one judgment remains open.
-- **G5 and G6.** Transfer of a better learning strategy and declining reliance on
-  outside help at matched quality remain unproven. In the
-  [lesson comparison](lesson_choice/RESULT.md#complete-answers-and-what-changed),
-  carrying a strategy trained on eight jobs got 88/120. Updating on 12
-  more jobs got 86. Resetting to the latest example got 85. In the consultation
-  replay, carrying the strategy beat resetting it by three on the last
-  120 requests, but tied staying local and required two more calls.
