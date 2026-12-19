@@ -115,6 +115,18 @@ both active, test each skill again and then require both in one unfamiliar
 request without a solved joint example. Remove either skill and compare
 the survivor with the same skill installed alone.
 
+#### Specialization shortlist
+
+Owner-selected candidates (2026-12-18). These are proposed workloads, not
+qualified specialties or additions to the frozen helper screen.
+
+- **WGSL writing and repair.** Generate or fix a shader; check compilation
+  and behavior on held-out inputs.
+- **Rhyming poetry.** Write to a supplied rhyme scheme and test whether a
+  user correction transfers to new lines without repeating the example.
+- **Odd-one-out word puzzles.** Identify the outlier and explain the shared
+  category on fresh word lists with one defensible answer.
+
 ### G5. Recursive improvement
 
 Show that experience changes how Inkling learns. First demonstrate that the
