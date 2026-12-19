@@ -59,3 +59,5 @@ The base arm read a forced answer after one, two and three passes of the middle 
 - At three passes the loop must match the pinned reader before any other count runs. [`test_passes.py`](test_passes.py) checks the loop's order of calls without weights.
 - It runs first on the 24 practice items, which decide nothing. A count that produces unusable thoughts there is dropped.
 - A full run on the two locked sets would be a development comparison against `inkling-t9`. The sets have been graded, so it cannot support a claim on fresh work.
+
+**Outcome, 2026-12-19.** On the 24 practice items, [one](evidence/practice/passes-1/calls.jsonl), [two](evidence/practice/passes-2/calls.jsonl) and [four](evidence/practice/passes-4/calls.jsonl) passes got 8, 9 and 8 right, against 24 for three. They closed 2, 1 and 1 of their 24 thoughts. All three counts are dropped under the rule above and none goes to the locked sets. This bounds changing the pass count on every token with unchanged weights. It does not test a fold whose weights were fitted to the new schedule.

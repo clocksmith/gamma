@@ -206,9 +206,9 @@ forbid thinking. An [earlier bounded-action study](inkling_warp_v12/turns/PLAN.m
 rendered effort none without forcing the reply, and 15 of its 20 completed
 base turns [opened a thinking segment](inkling_warp_v12/turns/episode/base-scores.json).
 The [helper screen](helper_screen/RESULT.md) is the first to compare effort
-levels. Its [declared thinking arms](helper_screen/ADDED.md)
-were still running on `2026-12-18`. On [24 practice items](helper_screen/evidence/practice/README.md),
-which decide nothing, the forced answer got 10 and thinking at 0.9 got 24.
+levels. On its 480 rule items the forced answer got 230 and thinking got 474
+to 477 at levels 0, 0.2 and 0.9, so forced-answer scores understate Inkling
+and those items leave no useful quality headroom.
 
 | Goal | Strongest current evidence | Remaining question |
 | --- | --- | --- |
