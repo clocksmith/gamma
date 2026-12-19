@@ -102,7 +102,16 @@ and together because their effects can overlap.
 
 Switch and combine at least 20 specialties in live conversations on one resident
 model. Demonstrate a decisive advantage over the [matched rivals](INTENT.md#standard-rival-table)
-across quality and full lifecycle cost. Show local performance with external calls
+across quality and full lifecycle cost.
+
+Twenty specialties are the first proof, not the ceiling. The long-term target
+is **1,000 distinct specialties** that one resident Inkling can learn, recall
+or load on demand, combine where appropriate, and undo independently without
+losing the conversation. This does not require 1,000 simultaneous activations.
+Track candidates separately from tested and qualified specialties in the
+[1,000-candidate catalog](SPECIALTIES.md).
+
+Show local performance with external calls
 disabled and report assisted results separately. Removing any specialty must
 preserve the conversation and unrelated abilities. Measure how a change at
 one point in the computation affects each active specialty, alone and in
