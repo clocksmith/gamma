@@ -121,6 +121,14 @@ replay. Rung 3 establishes competitive specialization. Rung 4 additionally
 requires causal evidence of a better learning strategy. Use the simplest method
 that wins under those conditions.
 
+**"Plain Inkling" below means a forced answer.** Every study in this table
+took Inkling's answers from the pinned CPU reader, which wrote
+`Thinking effort level: 0` and then forced the answer prefix. The official template writes 0.9 when no level is
+given, and level 0 does not forbid thinking. The [helper screen](helper_screen/RESULT.md)
+is the first study here to let Inkling think. Its [declared thinking arms](helper_screen/ADDED.md)
+were still running on `2026-12-18`. On [24 practice items](helper_screen/evidence/practice/README.md),
+which decide nothing, the forced answer got 10 and thinking at 0.9 got 24.
+
 | Goal | Strongest current evidence | Remaining question |
 | --- | --- | --- |
 | G1. Self-awareness | [Low confidence](coda_skip/RESULT.md#finding-a-useful-call-and-acting-on-it) found 53 of 112 errors in 120 reviews. It missed 59 and flagged 67 correct answers. | Can another signal catch more errors at that budget? |
