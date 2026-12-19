@@ -36,6 +36,11 @@ mixtures of states from the preceding pass into Q, K, V and the MLP. The
 diagonal example adds a direct path from pass 1 to pass 3. Charge the
 retained projection and its lifetime. Keep token causality intact.
 
+Each block [scores 128 experts, runs the top eight and adds their outputs](inkling_cpu_v1/cpu.py#L96-L132)
+with weights that sum to eight. Our reading of the horizontal example is
+a change to which experts enter that sum, how they are weighted or how
+their outputs combine. The owner has not defined it further.
+
 One possible coupling takes a source state `s` and a destination input `u`
 and feeds `u + U((V s) * sigmoid(G u))` to the destination nonlinearity.
 Here `*` is elementwise multiplication. Compare with the link disabled,
@@ -74,26 +79,104 @@ what they could see.
 - [Narrowing the expert mixture](inkling_warp_v15/NARROW-RESULT.md) saved
   20.49% to 20.91% of GPU upload bytes across edits and examples. This
   measures traffic. A latency advantage needs a separate measurement.
-
+- [One 3,160-byte change to the expert scores](inkling_warp_v15/BLEND-RESULT.md)
+  solved 15/16 functions and kept all 15 facts. Applied only to which
+  experts are chosen, or only to the weights of those already chosen, the
+  same table produced no parsable function. Three [selection-only fits](inkling_warp_v15/ROUTER-RESULT.md)
+  also solved 0/16.
 - On the [helper screen](helper_screen/RESULT.md), skipping the third pass
   lost 85 of 230 correct answers and skipping two lost 139. Both skips
   forced the answer.
-
-**Predicting whether another pass helps.** A session proposed a test in the
-spirit of [JEPA](https://arxiv.org/abs/2301.08243), which learns by
-predicting a representation. From Inkling's state after one or two passes,
-predict whether the next pass repairs a wrong answer. The owner has not
-adopted it. The nearest results are above: closer state estimates solved
-fewer functions, and [confidence rules for choosing between passes](helper_screen/RESULT.md#checks-made-after-grading)
-scored below always taking the third. Both forced the answer. The untested
-version compares a learned predictor with confidence and answer-change
-rules on fresh work with thinking allowed, and charges for the predictor.
 
 Keep the [geometry and inverse arguments](inkling_warp_v15/GEOMETRY.md),
 [proposals](ST_NEXT_ROADMAP.json) and [study decisions](inkling_warp_v15/ROADMAP.md)
 distinct. Trace each mechanism by its operation and source. For example,
 `M1` names an immutable anchor subspace in the proposal file and a serving
 cost question in the study decisions.
+
+## What predicting a representation can and cannot buy
+
+[JEPA](https://arxiv.org/abs/2301.08243) learns by predicting the
+representation of one part of an input from another part. A session
+proposed borrowing that for Inkling's three visits. The owner has not
+adopted it, and this section is our reading. A predicted state could do
+three different jobs. The records settle the first for the predictors
+tried, bound the second and have not tried the third.
+
+| Job | Strongest record | Standing |
+| --- | --- | --- |
+| Stand in for a skipped visit | Four [fitted predictors](inkling_warp_v15/SHORTCUT-RESULT.md) of the third visit's states solved 0 to 4 of 16 functions against 15 at full depth. | Closed for those predictors and for mixtures of the two earlier states. |
+| Decide whether to run a visit, or which visit's answer to keep | On the [helper screen](helper_screen/RESULT.md#checks-made-after-grading), choosing between the second and third answers with the key gets 281 of 480 against 230 for always taking the third. Four score rules got 209 to 219. | Bounded with the answer forced. Unmeasured with thinking allowed. |
+| Supply the target when a fold is fitted | None. | Untested. The only job that bears on combining two skills. |
+
+**Standing in for a visit.** The predictor that removed 48.31% of the
+state error left by a two-visit exit solved no function. The one that
+removed 0.55% solved four. On 959 tagged words [no mixture of the two earlier states](inkling_warp_v15/CELLS-RESULT.md)
+could score above 644 with the original classifier inside its norm
+bound, or 722 at any magnitude, against 748 for the real third visit.
+Each word got its own coefficients, chosen with the answer in hand. That
+bound covers
+mixtures. A nonlinear predictor stays possible, and its own cost counts
+against the twelve block calls it replaces. A smaller state error is
+not a better answer, so score any such predictor on complete answers.
+
+**Deciding about a visit.** With the answer forced, the third visit
+repaired 136 second-visit misses and destroyed 51 correct answers. A
+perfect chooser gains those 51 and nothing more. Cost sets a second
+limit. Reading an answer after two visits runs 36 of the 48 block
+calls, and 54 if the third visit then runs. A rule that needs the early
+answer therefore saves block calls only when it stops on more than a
+third of requests. The third visit changed at least 187 of the 480
+answers, which leaves at most 293 where stopping changes nothing. A
+predictor that reads the state itself skips the six closing blocks.
+That is its one cost advantage over a confidence rule. Generated text
+is less forgiving: [two of 16 functions survived](inkling_warp_v15/EXIT-RESULT.md)
+a two-visit exit. None of this is measured with thinking allowed. That
+test would compare a learned predictor with confidence and
+answer-change rules on fresh work and charge for the predictor.
+
+**Supplying a target for a fold.** This one is our proposal. Take a
+first skill whose result a second skill needs, as in the
+[test below](#a-test-that-separates-interference-from-composition).
+Write each of its teaching requests twice, once with the result left to
+work out and once with the result stated in the text. Fit the fold so
+that on the first wording [the states one visit hands to the next](inkling_cpu_v1/cpu.py#L216-L225)
+match what the unchanged model holds on the second wording. The fold is
+then taught where to leave its result. This needs no solved joint
+example and no key for the second skill.
+
+Two outside results say why the visit matters. In the language models
+studied, the first step of a two-step question [resolves in early layers and the second in later ones](https://arxiv.org/abs/2406.12775).
+Patching a later state back into an earlier layer produced the right
+answer in up to 66% of previously wrong cases. Inkling's second and
+third visits already receive the preceding visit's states in every
+block. Models fine-tuned on made-up facts [failed to compose two of them](https://arxiv.org/abs/2411.16353)
+and could succeed when one fact was already known. So let the first
+skill act on an earlier visit than the second and test the reverse
+placement. Start with a taught skill feeding an ability Inkling
+already has, then try two taught skills.
+
+A win must beat the same fold fitted on answers alone at equal size,
+rewriting the request in ordinary code, cached examples, and Inkling
+[allowed to think](helper_screen/ADDED.md), which can carry the first
+result through its thought. Shuffle the targets across requests as a
+control. Drop the idea if answer-only fitting or shuffled targets do as
+well on complete joint requests.
+
+Three records caution against it. Closer states gave worse programs
+above. [Sending one number per layer](inkling_warp_v15/CARRY-RESULT.md)
+from one visit to the next solved no function, against five for the
+same link inside a visit. [Two skills on separate visits](inkling_warp_v15/switch/RESULT.md)
+still interfered through shared states and got 2 of 8 pairs. Which
+states to match, whether one site is enough and what the extra forward
+passes cost are open. The nearest prior work [moves a teacher's written reasoning into hidden states](https://arxiv.org/abs/2311.01460)
+and [adds a representation objective to language-model fine-tuning](https://arxiv.org/abs/2509.14252).
+The difference to establish here is a removable fold on a repeated
+visit, with undo checked.
+
+All three jobs are candidate mechanisms, not goals. Score each on the
+interleaved job set against the best plain Inkling 2 mode, in the
+[order the goals give](GOALS.md#current-owner-priority-2026-12-18).
 
 ## A test that separates interference from composition
 
@@ -110,8 +193,10 @@ got 1/16 against 14/16 for examples, but one adapter got only 3/8 alone.
    class and B applies that class's quantity limit. Vary the mark and the
    quantity independently so either can change the correct answer. Include
    irrelevant changes that should leave it fixed. Compare with A alone,
-   B alone, neither, and explicit chaining outside the model. Check whether
-   disabling only the proposed coupling removes the joint gain.
+   B alone, neither, explicit chaining outside the model, and Inkling
+   allowed to think, where A's result can pass through the thought.
+   Check whether disabling only the proposed coupling removes the joint
+   gain.
 3. Remove either skill. Compare the surviving program and model bytes with
    a fresh installation of the survivor. Preserve visible conversation,
    rebuild affected attention, convolution and recurrent state, and verify

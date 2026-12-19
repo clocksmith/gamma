@@ -45,11 +45,25 @@ prompts or retrieval against adapters, runtime and quantization choices, and
 any other provisioned, authorized Inkling 2 checkpoint. They join the external
 rivals in the [Standard Rival Table](INTENT.md#standard-rival-table).
 
-**Next.** Screen 20 or more non-binary development jobs, kept apart from any
-evaluation or blind jobs, for helper and mode headroom under the
-[headroom check](INTENT.md#anti-tunnel-vision-guardrails). Then test the
-resident specialization loop against matched LoRA and Activated LoRA under
-full lifecycle costs.
+**Next, in order.** Each step sets the bar for the one after it.
+
+1. Screen 20 or more non-binary development jobs, kept apart from any
+   evaluation or blind jobs, for helper and mode headroom under the
+   [headroom check](INTENT.md#anti-tunnel-vision-guardrails). The
+   [helper screen](helper_screen/RESULT.md) is that screen.
+2. Build the interleaved job set for the resident specialization loop
+   that the [Need](INTENT.md#need) describes. Teach a rule during one
+   job, switch jobs, score a fresh case of the first job, then undo the
+   lesson and check that the first job reverts while the second job and
+   the conversation stay intact. Use at least 20 jobs and enough lessons
+   that keeping every example costs real context and time. With six
+   examples a job, [showing them all](lesson_choice/RESULT.md) still
+   scored highest.
+3. On that set, find the best plain Inkling 2 mode among thinking effort,
+   cached prompts and retrieved examples, and run matched LoRA and
+   Activated LoRA under full lifecycle costs. That result is the bar.
+4. Score [folds and predicted states](FOLDING.md#what-predicting-a-representation-can-and-cannot-buy)
+   against that bar on the same set. None is a target by itself.
 
 ## What counts as a win
 
