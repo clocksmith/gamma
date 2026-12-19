@@ -60,6 +60,22 @@ Pilot task counts, per-skill byte caps, speed and accuracy targets, operator fam
 
 ## Research Milestones (Rung 3 vs. Rung 4)
 
+### The ladder
+
+Rung numbers follow the five-rung research ladder used for every project in this workspace. Score one exact claim at a time. Each rung needs checkable evidence and a stated difference from the closest prior work. A negative result can qualify. Publishing or releasing moves nothing.
+
+| Rung | The claim must show | In this track |
+| --- | --- | --- |
+| 1. New observation | A previously unrecorded result in a clearly defined setting, with evidence of exactly what happened. | Single measurements, such as [undo reversing all 17 selected vote changes](lesson_toggle/RESULT.md). |
+| 2. New understanding | Why a result occurs and when it holds or fails, turned into a usable rule for choosing between approaches. | **Current.** See the reading below. |
+| 3. New method | A distinct approach that improves an important tradeoff against the strongest matched alternative. | [Reversible multi-task specialization](#rung-3-reversible-multi-task-specialization-pareto-tradeoff). |
+| 4. New capability or principle | A task previously out of reach under comparable constraints, or a principle that holds beyond its first case and guides later work. | [Recursive learning improvement](#rung-4-recursive-learning-improvement). |
+| 5. Breakthrough | A major limitation removed or an open question settled, in a form others can check and use. | No target set. The [proposal file](ST_NEXT_ROADMAP.json) tags three long-range candidates `rung_5_beyond`. |
+
+**What Rung 2 covers here.** This paragraph is our reading. No record states what earned the rung. The [matched-state study](../../docs/papers/self-transform-matched-state/README.md) explained a gain: against matched continued training its first test's incremental effect was +0.35% with reset history and −1.19% with retained history, where the gain over stopping was 25.97%. The Inkling studies explain when a reversible edit fails to pay. [Different sites can carry the same skill](inkling_warp_v15/ROADMAP.md). Exact removal restores stored state and cannot protect [an answer given while a change is active](inkling_warp_v15/EXCHANGE-RESULT.md). No edit has passed a frozen screen against stored examples, retrieval or ordinary code at full cost. Rung 3 needs one such pass on fresh blinded work.
+
+**Strategy records.** [FOLDING.md](FOLDING.md) holds the current hypotheses for G4 and G5. The [study decisions](inkling_warp_v15/ROADMAP.md) record an outcome for each of ten ranked questions, and the [scorecard](inkling_warp_v15/RUNG.md) says what would move those workloads past Rung 2. The [proposal file](ST_NEXT_ROADMAP.json) lists ten proposals dated `2026-12-15`, status proposed. The decisions cite a private merged roadmap by hash, which is a different file, and the two number their items differently. Matched by content, which is our reading, proposals M1 to M8 and M10 correspond to decision rows 7, 4, 3, 5, 8, 9, 2, 6 and 10. M9, the autonomous compiler, was not run because no selector qualified. Decision row 1, removing work from the recurrent graph, has no single counterpart in the file.
+
 ### Rung 3: Reversible Multi-Task Specialization (Pareto Tradeoff)
 
 Rung 3 requires **one reproducible, decisive Pareto win against the strongest fair alternatives** on fresh blinded requests across `N >= 20` recurring jobs interleaved in live conversations.

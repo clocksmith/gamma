@@ -115,7 +115,8 @@ drop in calls cannot hide a shift in cost.
 
 ## Where the evidence stands
 
-**Rung 2.** These six goals describe capabilities. The [promotion criteria](INTENT.md#research-milestones-rung-3-vs-rung-4)
+**Rung 2, new understanding.** The [ladder](INTENT.md#the-ladder) defines all
+five rungs. These six goals describe capabilities. The [promotion criteria](INTENT.md#research-milestones-rung-3-vs-rung-4)
 require fresh blinded work, full cost accounting, exact undo and independent
 replay. Rung 3 establishes competitive specialization. Rung 4 additionally
 requires causal evidence of a better learning strategy. Use the simplest method
@@ -125,9 +126,13 @@ that wins under those conditions.
 wrote `Thinking effort level: 0` and then forced the reply to open as visible
 text, so Inkling could not start a thinking segment. The first five rows used
 the pinned CPU reader with the prefix `Answer:`. The consultation replay used
-GPU records from `inkling_warp_v16` that forced `<|content_text|>`. The official template writes 0.9 when no level is
-given, and level 0 does not forbid thinking. The [helper screen](helper_screen/RESULT.md)
-is the first study here to let Inkling think. Its [declared thinking arms](helper_screen/ADDED.md)
+GPU records from `inkling_warp_v16` that forced `<|content_text|>`. The
+official template writes 0.9 when no level is given, and level 0 does not
+forbid thinking. An [earlier bounded-action study](inkling_warp_v12/turns/PLAN.md)
+rendered effort none without forcing the reply, and 15 of its 20 completed
+base turns [opened a thinking segment](inkling_warp_v12/turns/episode/base-scores.json).
+The [helper screen](helper_screen/RESULT.md) is the first to compare effort
+levels. Its [declared thinking arms](helper_screen/ADDED.md)
 were still running on `2026-12-18`. On [24 practice items](helper_screen/evidence/practice/README.md),
 which decide nothing, the forced answer got 10 and thinking at 0.9 got 24.
 
