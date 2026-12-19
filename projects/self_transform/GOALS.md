@@ -62,8 +62,11 @@ rivals in the [Standard Rival Table](INTENT.md#standard-rival-table).
 3. On that set, find the best plain Inkling 2 mode among thinking effort,
    cached prompts and retrieved examples, and run matched LoRA and
    Activated LoRA under full lifecycle costs. That result is the bar.
-4. Score [folds and predicted states](FOLDING.md#what-predicting-a-representation-can-and-cannot-buy)
-   against that bar on the same set. None is a target by itself.
+4. On the same set, test reversible weight changes and changes to how
+   Inkling runs, separately and together. Compare against the bar above
+   and check which change caused any gain. Evaluate
+   [predicted states](FOLDING.md#what-predicting-a-representation-can-and-cannot-buy)
+   separately as a way to choose when extra computation is useful.
 
 ## What counts as a win
 
@@ -104,6 +107,21 @@ Switch and combine at least 20 specialties in live conversations on one resident
 model. Demonstrate a decisive advantage over the [matched rivals](INTENT.md#standard-rival-table)
 across quality and full lifecycle cost.
 
+On 2026-12-19 the owner clarified that G4 includes “weight and model
+transformations for specialization.” Learning from live work and finding
+useful model transformations are both research objectives. Progress on
+saved lessons does not establish that transforming the model helps.
+
+Test four matched conditions on fresh, blinded cases: unchanged model,
+weight edit only, execution change only, and both together. Execution
+changes include pass schedules and [nonlinear layer folding](FOLDING.md).
+Compare against the strongest thinking-enabled Inkling, saved rules or
+retrieved examples, and matched standard and Activated LoRA. A transform
+earns credit by improving quality at the same total cost, or matching
+quality at lower total cost. Count learning, application, switching,
+inference, verification, and undo, including rebuilding conversation state
+when needed.
+
 Twenty specialties are the first proof, not the ceiling. The long-term target
 is **1,000 distinct specialties** that one resident Inkling can learn, recall
 or load on demand, combine where appropriate, and undo independently without
@@ -113,9 +131,11 @@ Track candidates separately from tested and qualified specialties in the
 
 Show local performance with external calls
 disabled and report assisted results separately. Removing any specialty must
-preserve the conversation and unrelated abilities. Measure how a change at
-one point in the computation affects each active specialty, alone and in
-combination.
+preserve the conversation and unrelated abilities. Remove each model
+change independently. Verify exact restoration of any edited weights and
+of the previous execution configuration, and compare behavior with a clean
+rebuild using the same effective conversation and remaining skills. Measure
+which changes matter to each specialty, alone and in combination.
 
 For [nonlinear layer folding](FOLDING.md), test which operations interact,
 which weights change and when those changes take effect, both separately
