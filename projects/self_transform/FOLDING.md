@@ -126,10 +126,13 @@ perfect chooser gains those 51 and nothing more. Cost sets a second
 limit. Reading an answer after two visits runs 36 of the 48 block
 calls, and 54 if the third visit then runs. A rule that needs the early
 answer therefore saves block calls only when it stops on more than a
-third of requests. The third visit changed at least 187 of the 480
-answers, which leaves at most 293 where stopping changes nothing. A
-predictor that reads the state itself skips the six closing blocks.
-That is its one cost advantage over a confidence rule. Generated text
+third of requests. The third visit [changed the choice on 324 of the 480 requests](helper_screen/RESULT.md#checks-made-after-grading),
+so stopping leaves the answer alone on 156, just under a third. By our
+arithmetic such a rule cannot come out ahead here. A predictor that
+reads the state itself skips the six closing blocks, its one cost
+advantage over a confidence rule. At best it saves 12 block calls on
+those 156 requests, about 8% of all block calls. Agreement between the
+first two visits did not mark the stable answers. Generated text
 is less forgiving: [two of 16 functions survived](inkling_warp_v15/EXIT-RESULT.md)
 a two-visit exit. None of this is measured with thinking allowed. That
 test would compare a learned predictor with confidence and
