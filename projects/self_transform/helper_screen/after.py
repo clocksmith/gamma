@@ -38,6 +38,16 @@ def third_pass(data):
                 random_spread=round(sum(p * (1 - p) for p in chance) ** .5, 1))
 
 
+def stability(data):
+    """How often the third pass changed the second pass's choice, and whether earlier agreement predicted it."""
+    changed = [r for r in data if r['choice'][1] != r['choice'][2]]
+    agreed = [r for r in data if r['choice'][0] == r['choice'][1]]
+    return dict(unchanged=len(data) - len(changed), changed=len(changed),
+                changed_wrong_to_wrong=sum(r['answer'] not in r['choice'][1:] for r in changed),
+                first_two_agreed=len(agreed), changed_where_agreed=sum(r['choice'][1] != r['choice'][2] for r in agreed),
+                changed_where_differed=sum(r['choice'][0] != r['choice'][1] for r in changed))
+
+
 def choose_pass(data):
     """Ways to choose between the second and third pass answers without the key."""
     def pick(r, rule):
@@ -76,4 +86,5 @@ if __name__ == '__main__':
     a, b = rows(folder, 'a'), rows(folder, 'b')
     print(json.dumps(dict(third_pass=dict(a=third_pass(a), b=third_pass(b)),
                           choose_pass=dict(a=choose_pass(a), b=choose_pass(b)),
+                          third_pass_stability=dict(a=stability(a), b=stability(b)),
                           route_by_margin_fit_on_a=routing(a, b)), indent=1, sort_keys=True))
