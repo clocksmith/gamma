@@ -47,3 +47,15 @@ Declared on `2026-12-18` after the first group was graded and before any thinkin
 The result will also list, for each of the 40 jobs, the correct answers out of 12 for the forced answer and for every thinking arm (`report.py evidence --jobs ARMS`). The table shows where thinking already reaches the ceiling and where the forced answer trails it. It serves as the [headroom check](../INTENT.md#anti-tunnel-vision-guardrails) for the next plan.
 
 Twelve items cannot settle anything about one job. The table changes no decision here, and the forced-answer column was already derivable from the first group's grades.
+
+## Pass counts with thinking, written after grading
+
+Written on 2026-12-18 after both helper groups were graded, so it is exploratory and decides nothing under the plan.
+
+The base arm read a forced answer after one, two and three passes of the middle blocks. Skipping the third pass lost 85 of its 230 correct answers. No arm has skipped a pass with thinking allowed. In the [owner's wording](../GOALS.md#current-owner-priority-2026-12-18), skipping or reusing layers is a fold, and [the folding record](../FOLDING.md#what-predicting-a-representation-can-and-cannot-buy) lists this case as unmeasured.
+
+[`passes.py`](passes.py) runs the thinking worker with the twelve middle blocks run a chosen number of times on every token. One pass makes 24 block calls a token, two make 36, three make 48 and four make 60. The question is whether thought tokens can stand in for a pass: a two-pass arm wins only if it reaches the three-pass arm's answers for fewer block calls in total, thought included.
+
+- At three passes the loop must match the pinned reader before any other count runs. [`test_passes.py`](test_passes.py) checks the loop's order of calls without weights.
+- It runs first on the 24 practice items, which decide nothing. A count that produces unusable thoughts there is dropped.
+- A full run on the two locked sets would be a development comparison against `inkling-t9`. The sets have been graded, so it cannot support a claim on fresh work.
