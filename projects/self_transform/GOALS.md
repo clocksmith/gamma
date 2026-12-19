@@ -45,28 +45,36 @@ prompts or retrieval against adapters, runtime and quantization choices, and
 any other provisioned, authorized Inkling 2 checkpoint. They join the external
 rivals in the [Standard Rival Table](INTENT.md#standard-rival-table).
 
-**Next, in order.** Each step sets the bar for the one after it.
+**2026-12-19 owner correction:** “we can already have all the teaching transformations ready to go, we don't HAVE to learn on the fly.” Teaching transformations may be prepared offline. G4 starts by finding transformations that actually specialize
+Inkling. Live acquisition is a separate research arm, not an entry condition.
 
-1. Screen 20 or more non-binary development jobs, kept apart from any
-   evaluation or blind jobs, for helper and mode headroom under the
-   [headroom check](INTENT.md#anti-tunnel-vision-guardrails). The
-   [helper screen](helper_screen/RESULT.md) is that screen.
-2. Build the interleaved job set for the resident specialization loop
-   that the [Need](INTENT.md#need) describes. Teach a rule during one
-   job, switch jobs, score a fresh case of the first job, then undo the
-   lesson and check that the first job reverts while the second job and
-   the conversation stay intact. Use at least 20 jobs and enough lessons
-   that keeping every example costs real context and time. With six
-   examples a job, [showing them all](lesson_choice/RESULT.md) still
-   scored highest.
-3. On that set, find the best plain Inkling 2 mode among thinking effort,
-   cached prompts and retrieved examples, and run matched LoRA and
-   Activated LoRA under full lifecycle costs. That result is the bar.
-4. On the same set, test reversible weight changes and changes to how
-   Inkling runs, separately and together. Compare against the bar above
-   and check which change caused any gain. Evaluate
-   [predicted states](FOLDING.md#what-predicting-a-representation-can-and-cannot-buy)
-   separately as a way to choose when extra computation is useful.
+**G4 execution order.**
+
+1. **Find a useful transformation on one specialty.** Choose a task with
+   measured headroom against strong thinking-enabled Inkling. Prepare candidate
+   weight edits and execution changes offline. On fresh blinded cases, compare
+   unchanged, weight-only, execution-only, and combined conditions with matched
+   warm rules or examples, retrieval, standard LoRA and Activated LoRA. Qualify
+   only a gain in quality at equal total cost or equal quality at lower total
+   cost. Record preparation separately from use, and count both.
+2. **Verify live use and undo on one resident model.** Load the prepared
+   transformation mid-chat, switch jobs, return to a fresh case, then remove it.
+   Verify exact restoration of any edited weights and runtime settings. Check
+   the conversation and unrelated job against a clean replay, and charge for
+   activation, switching, any context rebuild, and undo verification.
+3. **Qualify a second transformation independently, then test composition.**
+   Require one unfamiliar request whose answer needs both skills in addition to
+   separate probes. Test both activation orders and remove either skill while
+   checking the survivor against a clean replay.
+4. **Scale to 20 qualified specialties, then toward 1,000.** Apply the same
+   evidence and cost requirements on interleaved jobs. Study learning from live
+   corrections separately under G3, and transfer of the learning strategy under
+   G5. Neither is a prerequisite for prepared G4 transformations.
+
+The [helper screen](helper_screen/RESULT.md) informs matched comparisons and
+intervention research; it is not a prerequisite for preparing a transformation.
+Evaluate [predicted states](FOLDING.md#what-predicting-a-representation-can-and-cannot-buy)
+separately as a way to decide when extra computation is useful.
 
 ## What counts as a win
 
@@ -109,8 +117,10 @@ across quality and full lifecycle cost.
 
 On 2026-12-19 the owner clarified that G4 includes “weight and model
 transformations for specialization.” Learning from live work and finding
-useful model transformations are both research objectives. Progress on
-saved lessons does not establish that transforming the model helps.
+useful model transformations are both research objectives. G4 accepts prepared
+transformations; it tests live activation, switching, composition and removal,
+not necessarily live acquisition. Progress on saved lessons does not establish
+that transforming the model helps.
 
 Test four matched conditions on fresh, blinded cases: unchanged model,
 weight edit only, execution change only, and both together. Execution
