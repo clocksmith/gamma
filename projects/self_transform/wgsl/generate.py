@@ -13,11 +13,11 @@ import torch
 import cpu
 import think
 from common import check, clock, log, sha, write
-from incremental import Cache
 from inkling import TOKENIZER
+from long import Long, Plain
 from passes import Folded, qualify
 
-WINDOW = 1024  # the checkpoint's position table has 1,024 distances
+WINDOW = 3072  # prompt, thought and answer together
 ANSWER = 260
 LANES = 12
 ASK = ('This WGSL code is broken. It may fail to compile, give wrong results, or both. Task: {spec}\n\n```wgsl\n{code}\n```\n\n'
@@ -32,9 +32,31 @@ def prompt(tok, row, level, notes):
     return ids
 
 
+def past_window(model, tok, rows):
+    """Cached steps across position 1,024 must reproduce one uncached read under the same rules."""
+    ids = [i for r in rows for i in prompt(tok, r, '0.9', '')][:1044]
+    check(len(ids) == 1044, 'long check')
+    think.HISTORY[0] = Plain()
+    try:
+        want = model.hidden(ids)[1014:]
+    finally:
+        think.HISTORY[0] = think.Plain
+    cache = Long(1, 1060)
+    cache.prefill(0, 1014)
+    model.read(ids[:1014], cache)
+    got = []
+    for i in ids[1014:]:
+        cache.step([0])
+        got.append(model.read([i], cache))
+    got = torch.cat(got)
+    gap = float((got - want).abs().max())
+    check(gap < 1e-2 and model.top(got) == model.top(want), f'long parity {gap}')
+    return gap
+
+
 def serve(model, tok, batch, special, out):
     opener, end, reply, text, stop = special
-    cache = Cache(len(batch), WINDOW)
+    cache = Long(len(batch), WINDOW)
     lanes = []
     for j, (rid, ids) in enumerate(batch):
         timer = clock()
@@ -111,6 +133,8 @@ def execute(args):
         out.mkdir(mode=0o700)
         model.passes = passes
         parity = qualify(model, tok, check_rows)
+        long_gap = past_window(model, tok, rows)
+        print(spec, 'parity', parity, 'past 1,024', long_gap, flush=True)
         begin = clock()
         for n in range(0, len(prepared), LANES):
             record = serve(model, tok, prepared[n:n + LANES], special, out)
@@ -120,7 +144,7 @@ def execute(args):
         write(out/'receipt.json', dict(
             model=cpu.PIN, tokenizer=TOKENIZER, torch=torch.__version__, arm=spec, level=level, passes=passes, window=WINDOW,
             answer_cap=ANSWER, count=len(rows), data=sha(args.data), notes=sha(args.notes), answers=sha(out/'answers.jsonl'),
-            worker=sha(__file__), threads=6, lanes=LANES, parity=parity, load_ns=ready - start, serve_ns=clock() - begin,
+            worker=sha(__file__), threads=6, lanes=LANES, parity=parity, long_parity=long_gap, load_ns=ready - start, serve_ns=clock() - begin,
             peak_bytes=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024, cpu_seconds=time.process_time()))
 
 
