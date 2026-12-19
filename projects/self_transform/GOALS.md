@@ -122,8 +122,10 @@ requires causal evidence of a better learning strategy. Use the simplest method
 that wins under those conditions.
 
 **"Plain Inkling" below means a forced answer.** Every study in this table
-took Inkling's answers from the pinned CPU reader, which wrote
-`Thinking effort level: 0` and then forced the answer prefix. The official template writes 0.9 when no level is
+wrote `Thinking effort level: 0` and then forced the reply to open as visible
+text, so Inkling could not start a thinking segment. The first five rows used
+the pinned CPU reader with the prefix `Answer:`. The consultation replay used
+GPU records from `inkling_warp_v16` that forced `<|content_text|>`. The official template writes 0.9 when no level is
 given, and level 0 does not forbid thinking. The [helper screen](helper_screen/RESULT.md)
 is the first study here to let Inkling think. Its [declared thinking arms](helper_screen/ADDED.md)
 were still running on `2026-12-18`. On [24 practice items](helper_screen/evidence/practice/README.md),
