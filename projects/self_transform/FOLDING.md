@@ -6,8 +6,11 @@ A second possible win is equal quality at lower full cost. A fold could add
 computation to gain a capability, or remove work while preserving one.
 
 The [owner's topology question](GOALS.md#current-owner-priority-2026-12-18)
-covers folding within a layer, across layers and diagonally. The examples
-below are hypotheses for [G4](GOALS.md#g4-specialization). They leave the
+covers folding within a layer, across layers and diagonally. In the owner's
+words, folding the middle layers horizontally means mixing the layer's own
+mixture-of-experts buffers, and folding across the net means skipping
+layers. The owner is testing different combinations of reusing the layers.
+The other examples below are hypotheses for [G4](GOALS.md#g4-specialization). They leave the
 frozen studies and [current evidence at Rung 2](GOALS.md#where-the-evidence-stands)
 unchanged.
 
@@ -20,8 +23,8 @@ what information each must preserve. These possibilities can overlap.
 
 | Form | Example of a change to test |
 | --- | --- |
-| Within a layer | Let one feature group alter the gate of another before the layer combines their outputs. Measure whether the interaction depends on both inputs. |
-| Across layers | Replace a span with a learned nonlinear operator, or reconnect an intermediate feature to a later operation. Account for every residual and message the rest of the model still uses. |
+| Within a layer (horizontal) | Mix the layer's own mixture-of-experts buffers, the owner's example. Or let one feature group alter the gate of another before the layer combines their outputs. Measure whether the interaction depends on both inputs. |
+| Across layers | Skip layers or reuse them in a different combination, the owner's example. Or replace a span with a learned nonlinear operator, or reconnect an intermediate feature to a later operation. Account for every residual and message the rest of the model still uses. |
 | Across passes | Change how an earlier visit supplies evidence to a later visit of the same block while keeping its stored weights fixed. |
 | Diagonal | Couple different sites along more than one axis. For example, save a projection from layer 7 on pass 1 and use it directly in a different feature group at layer 14 on pass 3. |
 | Compound | Combine independently learned folds that share an intermediate state. Compare both orders and test how removing one changes the other. |
@@ -47,9 +50,11 @@ and on what inputs, then test that claim separately from exact undo.
 
 Vary connectivity, weight transformation, strength and timing separately
 and jointly. An edit can implement a new dependency. A schedule can expose
-the same weights to different states. Merely selecting an existing path,
-reading an intermediate answer or stopping early cannot establish that a
-fold caused the gain. Record who chose the change and what they could see.
+the same weights to different states. Skipping or reusing layers is a
+fold. A skip that fails bounds that skip and leaves other folds open.
+Routing a request down an existing path changes no composition, so it
+cannot show that a fold caused a gain. Record who chose the change and
+what they could see.
 
 - [FQ01](inkling_warp_v11/fold/README.md) reversibly encodes weight words.
   Its [routing score](inkling_warp_v11/route/README.md) of 994/1,024 tied
@@ -69,6 +74,20 @@ fold caused the gain. Record who chose the change and what they could see.
 - [Narrowing the expert mixture](inkling_warp_v15/NARROW-RESULT.md) saved
   20.49% to 20.91% of GPU upload bytes across edits and examples. This
   measures traffic. A latency advantage needs a separate measurement.
+
+- On the [helper screen](helper_screen/RESULT.md), skipping the third pass
+  lost 85 of 230 correct answers and skipping two lost 139. Both skips
+  forced the answer.
+
+**Predicting whether another pass helps.** A session proposed a test in the
+spirit of [JEPA](https://arxiv.org/abs/2301.08243), which learns by
+predicting a representation. From Inkling's state after one or two passes,
+predict whether the next pass repairs a wrong answer. The owner has not
+adopted it. The nearest results are above: closer state estimates solved
+fewer functions, and [confidence rules for choosing between passes](helper_screen/RESULT.md#checks-made-after-grading)
+scored below always taking the third. Both forced the answer. The untested
+version compares a learned predictor with confidence and answer-change
+rules on fresh work with thinking allowed, and charges for the predictor.
 
 Keep the [geometry and inverse arguments](inkling_warp_v15/GEOMETRY.md),
 [proposals](ST_NEXT_ROADMAP.json) and [study decisions](inkling_warp_v15/ROADMAP.md)

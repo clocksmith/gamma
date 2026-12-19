@@ -20,6 +20,15 @@ On `2026-12-18` the owner clarified the topology question. It covers
 <!-- Owner, 2026-12-18: "no topology is layer folding, non linear neural net"
      "folding can happen within a layer and across layers, also diagnoally" -->
 
+Later that day the owner gave two examples. Folding the middle layers
+horizontally mixes the layer's own mixture-of-experts buffers. Folding
+across the net skips layers. The owner is testing different combinations
+of reusing the layers, which repeat three times in each pass.
+<!-- Owner, relayed 2026-12-18: "And each pass it actually repeats the middle layers 3 times"
+     "So it's a way to compress the model in a sense"
+     "Right now I'm testing different combinations of reusing the layers"
+     "Folding the middle layers horizontally (mixing the mixture of expert buffers of the layer itslef) and across the neural net( skipping layers)" -->
+
 The rest of this section is our reading. The owner did not word it.
 
 **Why G2 moved.** The [regime audit](coda_skip/AUDIT.md) closed both synthetic

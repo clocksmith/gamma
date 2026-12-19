@@ -16,7 +16,9 @@ test commands.
   [nonlinear layer folding](FOLDING.md), the topology question concerns how
   operations compose within and across layers, including diagonal connections
   and recurrent passes. Trace the dependencies before and after the change.
-  Choosing a route or skipping a pass alone cannot answer that question.
+  In the owner's wording it includes mixing a layer's own mixture-of-experts
+  buffers and skipping or reusing layers. A failed skip bounds that skip,
+  not folding. Choosing a route for a request is not a fold.
 - Check the operator, frozen plan and measured outcomes before generalizing.
   Name the tested case, strongest rival and limits. Distinguish two skills
   active on separate requests from one answer requiring both, exact removal

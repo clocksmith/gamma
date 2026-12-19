@@ -31,7 +31,7 @@ Keep specific readouts, edits and compute schedules in experiment plans. A short
 
 Can a specialty change the topology of Inkling's computation by changing how nonlinear operations compose? A [fold](FOLDING.md) could couple features within a layer, reorganize computation across layers, or connect different sites diagonally across depth and recurrent passes. It could enable two separately learned skills to interact in one answer even with every block still running.
 
-Distinguish which signals can interact, how weights transform them and when each operation runs. Test their interactions. Choosing an existing route, reading an earlier answer or dropping a pass alone leaves the folding hypothesis open.
+Distinguish which signals can interact, how weights transform them and when each operation runs. Test their interactions. In the [owner's wording](GOALS.md#current-owner-priority-2026-12-18), folding includes mixing a layer's own mixture-of-experts buffers and skipping or reusing layers across the net. A skip that fails bounds that skip and leaves other folds open. Choosing a route for a request is not a fold.
 
 ## Three decisions to test separately
 
