@@ -1,0 +1,11 @@
+WGSL reminders:
+- Only i32, u32, f32 and bool scalars. No 64-bit types, no implicit conversion: u32 values need u suffixes (1u) or u32(x).
+- Shift amounts are u32. Shifting a u32 right fills with zeros; shifting an i32 right keeps the sign.
+- bitcast<T>(x) keeps the bits; T(x) converts the value.
+- Parameters and let are read-only. Use var for a copy you change. You cannot assign to a swizzle like v.xy.
+- No ?: operator. select(a, b, cond) returns b when cond is true.
+- if and loop bodies need braces. No recursion.
+- Comparing vectors gives a vector of bool; use all() or any().
+- pow, clamp, min and max need every argument to have the same type, so write vec3<f32>(2.4).
+- Matrices are built from columns.
+- cross takes vec3 only.
