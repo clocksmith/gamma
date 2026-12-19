@@ -39,3 +39,11 @@ Items inside one job share a rule, so the plan's item-level error can overstate 
 The result therefore also gives each arm's lead in job-clustered standard errors: the net lead divided by the root of `n / (n - 1)` times the summed squared deviation of the `n` jobs' net leads from their mean.
 
 The decision rule is unchanged. Where the two figures disagree about three errors, the result says so beside the decision.
+
+## Added table
+
+Declared on `2026-12-18` after the first group was graded and before any thinking output was graded.
+
+The result will also list, for each of the 40 jobs, the correct answers out of 12 for the forced answer and for every thinking arm (`report.py evidence --jobs ARMS`). The table shows where thinking already reaches the ceiling and where the forced answer trails it. It serves as the [headroom check](../INTENT.md#anti-tunnel-vision-guardrails) for the next plan.
+
+Twelve items cannot settle anything about one job. The table changes no decision here, and the forced-answer column was already derivable from the first group's grades.

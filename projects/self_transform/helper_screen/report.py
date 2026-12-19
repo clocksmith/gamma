@@ -20,6 +20,24 @@ def clustered(arm, base):
     return round(sum(per) / spread, 3) if spread else 0.0
 
 
+def by_job(marks):
+    """Correct answers per job for each arm. Twelve items a job show headroom and decide nothing."""
+    names = sorted({i.split('-')[0] for i in marks['inkling-3']})
+    return {j: {arm: sum(v for i, v in m.items() if i.split('-')[0] == j) for arm, m in marks.items()} for j in names}
+
+
+def jobs(evidence, arms):
+    run = evidence/'run'
+    inkling = load(run/'inkling/local.jsonl')
+    helpers = {a: load(run/a/'calls.jsonl') for a in arms}
+    out = {}
+    for name in 'ab':
+        requests = load(evidence/name/'requests.jsonl')
+        key = json.loads((evidence/name/'key.json').read_text())
+        out.update(by_job(votes(requests, key, part(inkling, name), {a: part(c, name) for a, c in helpers.items()})))
+    return out
+
+
 def helper_cost(calls, receipt):
     # A helper records its thread count in the server arguments. An Inkling thinking arm records it directly.
     thoughts = [c['think'] for c in calls if c['think']]
@@ -59,4 +77,5 @@ def report(evidence, arms):
 
 if __name__ == '__main__':
     folder = Path(sys.argv[1])
-    print(json.dumps(report(folder, sys.argv[2:]), indent=1, sort_keys=True))
+    make, arms = (jobs, sys.argv[3:]) if sys.argv[2:3] == ['--jobs'] else (report, sys.argv[2:])
+    print(json.dumps(make(folder, arms), indent=1, sort_keys=True))

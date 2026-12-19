@@ -2,7 +2,7 @@
 import unittest
 
 from assemble import assemble
-from report import clustered
+from report import by_job, clustered
 from score import decide, grade
 
 
@@ -64,6 +64,14 @@ class Clustered(unittest.TestCase):
         arm = {i: i.startswith(('j00', 'j01')) for i in ids}
         self.assertEqual(clustered(arm, base), 1.453)
         self.assertEqual(clustered(base, base), 0.0)
+
+
+class ByJob(unittest.TestCase):
+    def test_counts_each_arm_inside_each_job(self):
+        ids = [f'j{j:02d}-{i:02d}' for j in range(2) for i in range(12)]
+        marks = {'inkling-3': {i: i.endswith(('-01', '-02')) for i in ids},
+                 'think': {i: i.startswith('j01') for i in ids}}
+        self.assertEqual(by_job(marks), {'j00': {'inkling-3': 2, 'think': 0}, 'j01': {'inkling-3': 2, 'think': 12}})
 
 
 if __name__ == '__main__':
