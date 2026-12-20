@@ -26,4 +26,4 @@ Code is pinned in [FREEZE.sha256](FREEZE.sha256).
 
 ## Changes before grading
 
-On 2026-12-20, with stock still answering and no answer read or graded, the headroom check was made to follow from the rule. The first version opened if thinking missed at least 24 of 240 or if answering at once trailed thinking by at least 24. It could close on an adapter that would pass: stock at 210 at once and 217 after a thought leaves room for a gain of 24. The rule for the adapter did not change.
+On 2026-12-20, with stock still answering and no answer read or graded, the headroom check was made to follow from the rule. The first version opened if thinking missed at least 24 of 240 or if answering at once trailed thinking by at least 24. It could close on an adapter that would pass: stock at 210 at once and 217 after a thought leaves room for a gain of 24. The rule for the adapter did not change. The result will say whether the old check would have decided differently.

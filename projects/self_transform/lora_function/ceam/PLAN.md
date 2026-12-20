@@ -23,7 +23,9 @@ Headroom check: room exists if stock answering at once gets 32 or fewer of 40. A
 
 **Reported apart.** The 32 questions with an answer, the 16 pairs with both twins right, the 8 without an answer, and the gains and losses in each. Eight gains that are all "unknown" would pass step 1, so the result must say where the gains fall.
 
-**Long ledgers.** If the adapter leads stock by at least 4 of 12 on the padded set, the skill is said to hold on these padded ledgers. Four gains could be two pairs, so no wider claim is made. Otherwise it is reported for short ledgers alone.
+**Long ledgers.** If the adapter leads stock by at least 4 of 12 on the padded set, the skill is said to hold on these padded ledgers. Four gains could be two pairs, so no wider claim is made. Otherwise it is reported for short ledgers alone. The lead on the same 12 short is shown beside it, since a lead of eight that shrinks to four has lost half. Twins share a ledger, so this is six comparisons at most.
+
+**Cost.** Decode steps leave out reading the ledger. Passing step 2 on cost picks a teacher and proves no saving; that needs whole times, start to finish.
 
 **Passes.** The author found that the second pass matters most. If the adapter qualifies, it runs with the second pass off (`101`) and with the third pass off (`110`). [The switch](../char/switch.py) must first match the ordinary installation exactly with every pass on, match the outer blocks alone with every pass off, and give the same answers read whole or token by token for each mixed setting. A run counts only if its `checks.json` holds a passing check for every setting used. An edit that is on for some passes only is a change to how the model runs, not a plain weight change, and is charged as one.
 
