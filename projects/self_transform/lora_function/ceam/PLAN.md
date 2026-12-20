@@ -1,5 +1,5 @@
 North-star link: GOALS needs an adapter with a real, separate ability before any function can replace it. This checks whether adapter 7 has one, and on which passes it works.
-Headroom check: room exists if thinking misses at least 8 of 40, or if answering at once gets at least 8 fewer than thinking. Otherwise this adapter is dropped.
+Headroom check: room exists if stock answering at once gets 32 or fewer of 40. Above that no adapter could pass the rule below, and this one is dropped.
 
 # Does Inkling need help settling conflicting records?
 
@@ -21,8 +21,14 @@ Headroom check: room exists if thinking misses at least 8 of 40, or if answering
 3. more right than 15, which is the most any simple rule may score;
 4. [60 questions on nearby abilities](../char/neighbors.py) show at most 3 net losses, both at once and after a thought.
 
-**Long ledgers.** The result is called a searching skill only if the adapter also leads stock by at least 4 of 12 on the padded set. Otherwise it is reported for short ledgers alone.
+**Reported apart.** The 32 questions with an answer, the 16 pairs with both twins right, the 8 without an answer, and the gains and losses in each. Eight gains that are all "unknown" would pass step 1, so the result must say where the gains fall.
 
-**Passes.** The author found that the second pass matters most. If the adapter qualifies, it runs with the second pass off (`101`) and with the third pass off (`110`). [The switch](../char/switch.py) must first match the ordinary installation exactly with every pass on, match the outer blocks alone with every pass off, and give the same answers read whole or token by token for each mixed setting. An edit that is on for some passes only is a change to how the model runs, not a plain weight change, and is charged as one.
+**Long ledgers.** If the adapter leads stock by at least 4 of 12 on the padded set, the skill is said to hold on these padded ledgers. Four gains could be two pairs, so no wider claim is made. Otherwise it is reported for short ledgers alone.
 
-**Limits.** Ordinary code answers every question. Our prompts state which records count and the author's do not, so scores are not comparable with the published ones. The longest prompt is 2,900 tokens, because our reader is checked to 3,072 positions. Four cases in a family are too few for a percentage, so families are reported as counts. Thinking runs only at level 0.2.
+**Passes.** The author found that the second pass matters most. If the adapter qualifies, it runs with the second pass off (`101`) and with the third pass off (`110`). [The switch](../char/switch.py) must first match the ordinary installation exactly with every pass on, match the outer blocks alone with every pass off, and give the same answers read whole or token by token for each mixed setting. A run counts only if its `checks.json` holds a passing check for every setting used. An edit that is on for some passes only is a change to how the model runs, not a plain weight change, and is charged as one.
+
+**Limits.** Ordinary code answers every question. Our prompts state which records count and the author's do not, so this is an instructed variant and scores are not comparable with the published ones. Every arm sees the same rules. The longest prompt is 2,900 tokens, because our reader is checked to 3,072 positions. Four cases in a family are too few for a percentage, so families are reported as counts. Thinking runs only at level 0.2.
+
+## Changes before grading
+
+On 2026-12-20, before stock had started on these questions, a reviewer found that the first headroom check did not match the rule. Stock at 27 at once and 33 after a thought would have closed the check, though an adapter at 39 would pass. Stock at 33 at once would have opened it, though a gain of 8 was then impossible. The check now follows from step 1. The rule did not change.

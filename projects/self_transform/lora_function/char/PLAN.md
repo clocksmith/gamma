@@ -1,5 +1,5 @@
 North-star link: GOALS needs an adapter with a real, separate ability before any function can replace it. This measures whether plain Inkling leaves anything for a character adapter to add.
-Headroom check: room exists if thinking misses at least 24 of 240, or if answering at once gets at least 24 fewer than thinking. Otherwise this adapter is dropped.
+Headroom check: room exists if stock answering at once gets 216 or fewer of 240. Above that no adapter could pass the rule below, and this one is dropped.
 
 # Does Inkling need help with exact characters?
 
@@ -23,3 +23,7 @@ Headroom check: room exists if thinking misses at least 24 of 240, or if answeri
 **Taking it apart**, if it qualifies: keep only blocks 6 to 17, keep only the rest, then remove the output gate, the queries and keys, and the values and output. Whatever seems to carry the skill is also tried alone. Repairs and losses are counted question by question against stock, by operation and length. The share of repairs a replacement must keep is fixed before any function is fitted.
 
 Code is pinned in [FREEZE.sha256](FREEZE.sha256).
+
+## Changes before grading
+
+On 2026-12-20, with stock still answering and no answer read or graded, the headroom check was made to follow from the rule. The first version opened if thinking missed at least 24 of 240 or if answering at once trailed thinking by at least 24. It could close on an adapter that would pass: stock at 210 at once and 217 after a thought leaves room for a gain of 24. The rule for the adapter did not change.

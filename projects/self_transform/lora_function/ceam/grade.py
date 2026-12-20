@@ -88,6 +88,12 @@ def cost(answers):
                 thought_tokens=sum(a['think']['tokens'] for a in answers), seconds=round(sum(a['wall_ns'] for a in answers) / 1e9, 1)), unfinished
 
 
+def apart(key, gained, lost):
+    """Gains and losses, and how many of each are on questions without an answer."""
+    none = {i for i, k in key.items() if not k['answerable']}
+    return dict(gained=len(gained), lost=len(lost), gained_unanswerable=len(gained & none), lost_unanswerable=len(lost & none))
+
+
 def grade(key, answers):
     """Rows whose id ends in -long answer the padded questions. They are left out of every count but `padded`."""
     long = [dict(a, id=a['id'].removesuffix('-long')) for a in answers if a['id'].endswith('-long')]
@@ -100,7 +106,9 @@ def grade(key, answers):
     good, read, table = score(key, said)
     spent, unfinished = cost(short)
     none = [i for i, k in key.items() if not k['answerable']]
+    settled = [i for i in key if i not in none]
     table |= dict(
+        answerable=dict(questions=len(settled)) | {name: len(hit.intersection(settled)) for name, hit in good.items()},
         unanswerable=dict(unknown=sum(read[i] == ('U', []) for i in none), malformed=sum(read[i] is None for i in none),
                           unsupported=sum(read[i] is not None and read[i][0] != 'U' for i in none)),
         mistaken_unknown=sum(letter(said[i]) == 'U' for i, k in key.items() if k['answerable']),
@@ -118,6 +126,6 @@ if __name__ == '__main__':
     runs = dict(x.split('=', 1) for x in sys.argv[2:])
     done = {arm: grade(key, [json.loads(x) for q in p.split(',') for x in Path(q).read_text().splitlines()]) for arm, p in runs.items()}
     for arm, (good, table) in done.items():
-        table['against'] = {other: {name: dict(gained=len(good[name] - base[name]), lost=len(base[name] - good[name])) for name in good}
+        table['against'] = {other: {name: apart(key, good[name] - base[name], base[name] - good[name]) for name in good}
                             for other, (base, _) in done.items() if other != arm}
     print(json.dumps({arm: t for arm, (_, t) in done.items()}, indent=1))
