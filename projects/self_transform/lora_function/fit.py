@@ -3,6 +3,7 @@
 Twelve training requests fit, the other four choose the step and the start, and the four validation requests only score.
 """
 import argparse
+from decimal import Decimal
 import json
 import math
 from pathlib import Path
@@ -16,6 +17,12 @@ sys.path.insert(0, str(HERE.parent / 'inkling_warp_v14'))
 from common import NAMES, SHAPES, check, emit, read_tensor, runtime, sha
 from packet import Engine, decode
 import functions as fn
+
+
+def compare(translation, function):
+    """At least 10% less error, decided on the decimal scores as reported. A zero translation error cannot be improved."""
+    b, c = Decimal(str(translation)), Decimal(str(function))
+    return b > 0 and 10*c <= 9*b, float((b - c) / b) if b > 0 else None
 
 
 def load(folder, hashes, layers, families, blob, library):
@@ -196,6 +203,6 @@ if __name__ == '__main__':
         emit(event='scored', name=name, bits=bits, error=scores[name, bits], sites=errors)
     for bits, name in winner.items():
         if ('constant', bits) in scores:
-            less = 1 - scores[name, bits] / scores['constant', bits]
-            emit(event='verdict', bits=bits, winner=name, less_error_than_translation=less, decides=bits == 1, nonlinear_helps=less >= .1)
+            helps, less = compare(scores['constant', bits], scores[name, bits])
+            emit(event='verdict', bits=bits, winner=name, less_error_than_translation=less, decides=bits == 1, nonlinear_helps=helps)
     emit(event='complete', fits=len(saved))

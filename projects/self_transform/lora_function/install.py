@@ -24,6 +24,23 @@ def change(weights, kept, sign):
     return dict(sign=sign, seconds=time.perf_counter()-start, moved=moved, skipped=skipped)
 
 
+def finished(events, status):
+    """File hashes from a fitting run that ended cleanly, named its winners and scored every file it saved."""
+    def of(kind):
+        return [e for e in events if e['event'] == kind]
+
+    def key(e):
+        return e['name'] + '-' + str(e['bits'])
+    saved = {key(e): e['sha'] for e in of('saved')}
+    last = events[-1] if events else {}
+    check(status.strip() == '0' and last.get('event') == 'complete' and last['fits'] == len(saved) == len(of('saved')) > 0,
+          'the fitting run did not finish')
+    check({key(e) for e in of('scored')} == set(saved), 'a saved file was never scored')
+    check({e['bits'] for e in of('winner')} == {e['bits'] for e in of('saved')} and {key(e) for e in of('winner')} <= set(saved),
+          'no recorded winner')
+    return saved
+
+
 if __name__ == '__main__':
     p = argparse.ArgumentParser()
     p.add_argument('fitted', type=Path)
@@ -32,8 +49,7 @@ if __name__ == '__main__':
     a = p.parse_args()
     out, fitted = a.out.resolve(), a.fitted.resolve()
     runtime('lora_function_install', 'dev-prompts.json')
-    saved = {e['name'] + '-' + str(e['bits']): e['sha'] for e in
-             map(json.loads, (fitted / 'events.jsonl').read_text().splitlines()) if e['event'] == 'saved'}
+    saved = finished([json.loads(x) for x in (fitted / 'events.jsonl').read_text().splitlines()], (fitted / 'status').read_text())
     fits = {}
     for arm in a.arms:
         blob = (fitted / (arm + '.stfn')).read_bytes()
