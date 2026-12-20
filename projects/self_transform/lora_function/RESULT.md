@@ -50,6 +50,26 @@ On the compact edit, query, key, value and core alone, and everything but the co
 
 The coda row of 16 in the table above depended on the attention output and head updates being on. [The next split](locate_pairs.py) tests what the coda needs beside it.
 
+## Curved functions copy the compact edit no better than translation
+
+**At the deciding size, one bit and 612 bytes, the result is inconclusive by the [frozen rule](FIT.md), with translation slightly ahead.** The best curve leaves 45.8% of the layer change unexplained on the four validation requests. Translation leaves 44.3%. Neither has the 10% margin.
+
+| Function | 612 bytes, one-bit | 3,524 bytes, eight-bit |
+| --- | ---: | ---: |
+| **Translation** | **44.3%** | **0.0%** |
+| Arctangent with offset | 45.8% | 0.03% |
+| Tanh with offset | 45.8% | 0.02% |
+| Cosine | 46.8% | 0.05% |
+| Sine with phase | 48.4% | 0.06% |
+| Sine of tanh | 50.3% | 0.4% |
+| Plain sine | 96.9% | 80.5% |
+
+**The curves do well by becoming flat.** A flat curve ignores the stored weight, so it is translation. At eight bits, the curves free to flatten ended 95% to 98% flat from the LoRA's own vectors and nearly all the way flat from random ones, apart from sine of tanh. Plain sine averages to zero, cannot flatten and fails. Tanh, cosine and sine held at their starting shape do worse at eight bits than the same curves left free.
+
+Eight-bit translation is exact because it stores the LoRA's own eight-bit numbers. At one bit, the best translation and the best curve are both the LoRA's signs with fitted sizes: 300 training steps did not improve either.
+
+This scores layer changes, not answers. [The next run](install.sh) installs one-bit translation, the arctangent and eight-bit translation with no LoRA loaded. [Run log](evidence/function01.jsonl) · [File hashes](FITTED-1.sha256)
+
 ## Reweighting a matrix's own directions cannot copy the compact edit
 
 Another idea was to change how each stored matrix treats its own directions, as any function of its singular values would. [This bound](spectrum.py) gives that method its best possible weight for every direction, 1,024 free numbers per matrix, on the 18 chosen value matrices.
