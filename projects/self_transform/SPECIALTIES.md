@@ -1,10 +1,13 @@
 # Inkling specialization candidate catalog
 
-Parent: [G4. Specialization](GOALS.md#g4-specialization) · [Self-Transform intent](INTENT.md)
+**1,000 candidate jobs.** Start by [replacing one working LoRA](GOALS.md#g4-specialization).
+The first live milestone is [20 qualified specialties](INTENT.md#rung-3-reversible-multi-task-specialization-pareto-tradeoff)
+on one resident Inkling. Each row proposes a distinct job or output. Listing
+one neither qualifies it nor authorizes a run. The frozen helper screen stays unchanged.
 
-This is a catalog of **1,000 proposed workloads**, not 1,000 installed or qualified specialties. The first live milestone is still 20; 1,000 is the long-term target for one resident Inkling. The model can keep lessons on demand rather than activating all 1,000 at once. Catalog entries are not run requests and do not change the frozen helper benchmark.
-
-A row names a distinct job or output to test, not a prompt template. Start by qualifying a prepared transformation on fresh cases against strong thinking-enabled Inkling and matched warm controls, with a grader or blinded rubric. A user correction is an input to a learning study, not a prerequisite for G4. Prepared transformations can be activated and removed live without being learned live. Keep the chat and unrelated lessons intact during undo; compare with an equivalent state and the same effective input. For software or operations, use provided inputs and score the proposed artifact without taking external actions. Private corrections stay out of this catalog.
+Score fresh work with a grader or blinded rubric. For software and operations,
+use provided inputs and judge the proposed artifact without taking external
+actions. Keep private corrections out of the catalog.
 
 | Area | Families | Candidates |
 | --- | ---: | ---: |

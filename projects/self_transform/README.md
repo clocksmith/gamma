@@ -1,10 +1,11 @@
 # Self-transform studies
 
-[Inkling goals and current evidence](GOALS.md) · [Research charter](INTENT.md)
+**Can a compact, reversible function on Inkling 2 Mini’s weights replace a
+working LoRA?** [Start with one skill](GOALS.md#g4-specialization). Find
+the updates that produce it, fit several functions to their layer responses,
+then remove the adapter and test the transformed model on fresh requests.
 
-[Nonlinear layer folding](FOLDING.md) traces the proposed changes to Inkling's
-computation, the experiments that tested parts of the idea and the open test
-of two separately learned skills in one answer.
+[Research intent](INTENT.md) · [Rung 2 evidence](GOALS.md#where-the-evidence-stands) · [Nonlinear layer folding](FOLDING.md)
 
 The Node studies and Python neural-proposer studies live here as sibling
 versions. Each version owns its operator, tests and protocol.
