@@ -77,7 +77,7 @@ def execute(args):
                       'steps', record['steps'], flush=True)
         check(all(x[k] is stock[i][k] for i, x in enumerate(model.layers) for k in x), 'undo ' + part)
         write(out/'receipt.json', dict(
-            model=cpu.PIN, tokenizer=TOKENIZER, torch=torch.__version__, part=part, pairs=len(kept[part]), of=len(pairs), level='0',
+            model=cpu.PIN, tokenizer=TOKENIZER, torch=torch.__version__, part=part, pairs=len(kept[part]), of=len(pairs), kept=sorted(map(list, kept[part])), level='0',
             window=args.window, answer_cap=args.answer, adapter=sha(args.adapter/'adapter_model.safetensors'), count=len(prepared),
             data=sha(args.questions), answers=sha(out/'answers.jsonl'), worker=sha(__file__), decoder=sha(generate.__file__), threads=6,
             lanes=generate.LANES, parity=parity, serve_ns=clock() - begin, cpu_seconds=time.process_time()))
