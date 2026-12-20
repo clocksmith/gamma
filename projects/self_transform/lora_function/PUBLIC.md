@@ -3,11 +3,9 @@ Headroom check: stock solves 0 of 16 Hemlock requests and the public LoRA's expe
 
 # Draft: the same question on the public LoRA
 
-**Not frozen.** [The last-blocks split](evidence/grade-3.json) changed the target. The last six blocks' experts keep 0 of the public LoRA's 15 repairs with everything else off, and the other 18 blocks' experts keep 2. All 24 together keep 15, so the skill needs both.
+**Not frozen yet.** The target is settled. The packed formats and fitting code are not written.
 
-**Which updates to copy.** [One more split](locate_pairs.py) tests what the last blocks need beside them. Fixed before it was run: use the arm with the fewest expert matrices that keeps at least 12 repairs and 14 of 15 facts with attention output and head off. Ties go to more repairs. If none does, copy all 24 blocks' experts, which keep 15. The two arms with attention output or head on only explain the result and cannot be picked.
-
-That rule left a tie. [Both](evidence/grade-5.json) the stem and coda experts (12 blocks, 3 matrices each) and the core and coda input matrices (18 blocks, 2 each) come to 36 matrices per expert and keep all 15 repairs. [One last split](locate_small.py) tries the stem and coda with their input matrices only, then each input matrix alone. Added before running it: the same rule applies across all the arms, and a remaining tie goes to fewer blocks. No further splits after this one.
+**What to copy: the two input matrices of every expert in the stem and coda.** With every other update off they keep all 15 repairs and 15 of 15 facts. That is 24 matrices per expert, the fewest of any arm that passed, under the rule set before [the pair split](evidence/grade-5.json) and [the last one](evidence/grade-6.json). Either input matrix alone keeps nothing, and neither end of the model works alone, so a method has to get all four parts right together.
 
 **Why a second target.** The compact edit is one shared row vector times one shared column vector, the same form as translation. The public LoRA's updates differ by matrix, so every method has to compress them. They are still additive updates, and nothing guarantees that stock weights predict them.
 

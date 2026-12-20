@@ -2,7 +2,7 @@
 
 **The compact edit's skill is in the value matrices, and mostly in the core. The public LoRA's is in its experts: those in the last six blocks, plus a partner elsewhere.** Development result on 16 known Hemlock requests. Four examples solve all 16. Rung 2.
 
-[Plan](PLAN.md) · Locked outputs [1](OUTPUTS-1.sha256), [2](OUTPUTS-2.sha256), [3](OUTPUTS-3.sha256), [5](OUTPUTS-5.sha256) · Grades [1](evidence/grade-1.json), [2](evidence/grade-2.json), [3](evidence/grade-3.json), [5](evidence/grade-5.json) · [Run log](evidence/locate01.jsonl)
+[Plan](PLAN.md) · Locked outputs [1](OUTPUTS-1.sha256), [2](OUTPUTS-2.sha256), [3](OUTPUTS-3.sha256), [5](OUTPUTS-5.sha256), [6](OUTPUTS-6.sha256) · Grades [1](evidence/grade-1.json), [2](evidence/grade-2.json), [3](evidence/grade-3.json), [5](evidence/grade-5.json), [6](evidence/grade-6.json) · [Run log](evidence/locate01.jsonl)
 
 Each cell is tasks solved, then how many of that specialist's own 15 repairs survive. Stock solves 0.
 
@@ -59,7 +59,7 @@ The coda row of 16 in the table above depended on the attention output and head 
 | Attention output updates | 16 (15) |
 | Vocabulary head | 0 (0) |
 
-**The coda experts need a partner, and several will do.** The stem experts solve nothing alone, and neither do the coda's, but together they keep every repair.
+**The coda experts need a partner, and several will do.** The stem experts solve nothing alone, and neither do the coda's, but together they keep every repair. [Their input matrices are enough](evidence/grade-6.json): gate and up together solve 16 and keep 15, and either one alone solves 0. That is the smallest part of the public LoRA that works, and the [next target](PUBLIC.md).
 
 ## Curved functions copy the compact edit no better than translation
 
