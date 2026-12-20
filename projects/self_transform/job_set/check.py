@@ -8,6 +8,7 @@ import re
 import sys
 
 DRAWS = 400
+FRESH = 74  # 50 teaching examples, the most INTENT.md allows a job, and 24 test items
 MODULES = {'random', 're', 'math', 'itertools', 'collections', 'datetime', 'string', 'fractions'}
 
 
@@ -71,8 +72,9 @@ def problems(job, path):
     counts = {o: answers.count(o) for o in job['options']}
     if min(counts.values()) < DRAWS // 20:
         found.append(f'{name}: every option must come up at least {DRAWS // 20} times in {DRAWS}, got {counts}')
-    if len(set(texts)) < DRAWS * 9 // 10:
-        found.append(f'{name}: only {len(set(texts))} different items in {DRAWS} draws')
+    fresh = set(draw(module, name + ' fresh', 6000)) - {item['text'] for item in job['items']}
+    if len(fresh) < FRESH:
+        found.append(f'{name}: only {len(fresh)} different new items in 6000 draws, need {FRESH}')
     lengths = [len(item['text']) for item in job['items']]
     mean = sum(map(len, texts)) / DRAWS
     if not min(lengths) * .6 <= mean <= max(lengths) * 1.25:
