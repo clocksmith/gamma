@@ -3,7 +3,9 @@ Headroom check: stock solves 0 of 16 Hemlock requests and the public LoRA's expe
 
 # Draft: the same question on the public LoRA
 
-**Not frozen.** Which expert updates to copy waits for [the last-blocks split](locate_coda.py). If those experts do not carry the skill alone, this plan is rewritten before anything is fitted.
+**Not frozen.** [The last-blocks split](evidence/grade-3.json) changed the target. The last six blocks' experts keep 0 of the public LoRA's 15 repairs with everything else off, and the other 18 blocks' experts keep 2. All 24 together keep 15, so the skill needs both.
+
+**Which updates to copy.** [One more split](locate_pairs.py) tests what the last blocks need beside them. Fixed before it was run: use the arm with the fewest expert matrices that keeps at least 12 repairs and 14 of 15 facts with attention output and head off. Ties go to more repairs. If none does, copy all 24 blocks' experts, which keep 15. The two arms with attention output or head on only explain the result and cannot be picked.
 
 **Why a second target.** The compact edit is one shared row vector times one shared column vector, the same form as translation. The public LoRA's updates differ by matrix, so every method has to compress them. They are still additive updates, and nothing guarantees that stock weights predict them.
 

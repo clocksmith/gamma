@@ -1,8 +1,8 @@
 # Two working LoRAs keep the same skill in different places
 
-**The compact edit's skill is in the value matrices, and mostly in the core. The public LoRA's is in its experts, and those in the last six blocks are enough while its other updates are on.** Development result on 16 known Hemlock requests. Four examples solve all 16. Rung 2.
+**The compact edit's skill is in the value matrices, and mostly in the core. The public LoRA's is in its experts across the model: the last six blocks need the others.** Development result on 16 known Hemlock requests. Four examples solve all 16. Rung 2.
 
-[Plan](PLAN.md) · Locked outputs [1](OUTPUTS-1.sha256), [2](OUTPUTS-2.sha256) · Grades [1](evidence/grade-1.json), [2](evidence/grade-2.json) · [Run log](evidence/locate01.jsonl)
+[Plan](PLAN.md) · Locked outputs [1](OUTPUTS-1.sha256), [2](OUTPUTS-2.sha256), [3](OUTPUTS-3.sha256) · Grades [1](evidence/grade-1.json), [2](evidence/grade-2.json), [3](evidence/grade-3.json) · [Run log](evidence/locate01.jsonl)
 
 Each cell is tasks solved, then how many of that specialist's own 15 repairs survive. Stock solves 0.
 
@@ -37,7 +37,18 @@ With the experts' output matrices removed it still solves 15. With their input m
 
 Every arm kept 15 of 15 unrelated facts, except the compact edit without its values, which kept 14. Stock weights were restored exactly at the end.
 
-On the compact edit, query, key, value and core alone, and everything but the core, repeat [ST15](../inkling_warp_v15/BREADTH-A-TABLE.md) with the same counts. The other rows are new. The public LoRA's coda experts are not its only route: 10 tasks survive without them. [A follow-up](locate_coda.py) tests those experts with every other update off.
+On the compact edit, query, key, value and core alone, and everything but the core, repeat [ST15](../inkling_warp_v15/BREADTH-A-TABLE.md) with the same counts. The other rows are new. 
+
+**The public LoRA's coda experts do not work alone.** With every other update off:
+
+| Experts switched on | Solved (repairs kept) |
+| --- | ---: |
+| All blocks | 16 (15) |
+| Coda | 0 (0) |
+| Coda, input matrices only | 0 (0) |
+| Stem and core | 3 (2) |
+
+The coda row of 16 in the table above depended on the attention output and head updates being on. [The next split](locate_pairs.py) tests what the coda needs beside it.
 
 ## Reweighting a matrix's own directions cannot copy the compact edit
 

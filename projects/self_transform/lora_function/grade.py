@@ -1,6 +1,6 @@
 """Score locked predictions with ST14's grader and apply the plan's rule. Written before any split output was scored.
 
-python3 grade.py PREDICTIONS_FOLDER DATA_FOLDER PART   (PART 1 is locate01, 2 is locate02, 3 is locate03. DATA_FOLDER comes from ../inkling_warp_v14/tasks.py)
+python3 grade.py PREDICTIONS_FOLDER DATA_FOLDER PART   (PART 1 is locate01, 2 is locate02, 3 is locate03, 5 is locate05. DATA_FOLDER comes from ../inkling_warp_v14/tasks.py)
 """
 from hashlib import sha256
 import json
@@ -13,7 +13,8 @@ BLOCKS = [f'{side}_{g}' for side in ('only', 'drop') for g in ('stem', 'core', '
 EXPECTED = {1: ['compact_' + x for x in ['all', *(f'{s}_{f}' for s in ('only', 'drop') for f in 'qkv'), *BLOCKS]]
             + ['public_' + x for x in ['no_attention', 'experts', 'head', 'no_head', 'no_experts', 'no_down', 'no_up', *BLOCKS]],
             2: ['compact_v_' + x for x in ('core', 'stem_core', 'core_coda', 'outer')],
-            3: ['public_' + x for x in ('coda_alone', 'coda_input', 'coda_gate', 'coda_up', 'rest_alone')]}
+            3: ['public_' + x for x in ('coda_alone', 'coda_input', 'coda_gate', 'coda_up', 'rest_alone')],
+            5: ['public_pair_' + x for x in ('every_input', 'core_coda', 'core_coda_input', 'stem_coda', 'coda_attention', 'coda_head')]}
 folder, data, part = Path(sys.argv[1]), Path(sys.argv[2]), int(sys.argv[3])
 locked, locked_run = {}, {}
 for line in (HERE / f'OUTPUTS-{part}.sha256').read_text().splitlines():
