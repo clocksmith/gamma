@@ -95,7 +95,7 @@ Each file was installed on stock weights with no LoRA loaded, used for all 16 re
 
 **Replacing the LoRA and undoing it works.** Each install and each undo took between 0.15 and 0.25 seconds on the CPU, and the stock weights were verified exactly after every file. The eight-bit file copies the selected updates almost perfectly. An exact copy of them keeps 12, and this lost one more, *field*.
 
-**Copying layer changes is a poor way to make a very small file.** Missing 44% to 46% of the change cost 11 of the selected updates' 12 repairs. ST15's [496-byte edit](../inkling_warp_v15/BITS-RESULT.md) was trained on the task instead and solved 12, 14 and 15 across three training orders. It edits different matrices, so this is a lead, not a comparison.
+**Low error is not what keeps a skill.** Missing 44% to 46% of the change cost 11 of the selected updates' 12 repairs. ST15's [496-byte edit](../inkling_warp_v15/BITS-RESULT.md) also missed 46% of what it copied, yet solved 12, 14 and 15 across three training orders. It edits expert routing rather than values, and it matched the strength of the change where these files weakened it. [The next run](RESCALE.md) restores the strength.
 
 [Request by request](evidence/grade-4.json) · [Locked outputs](OUTPUTS-4.sha256) · [Run log](evidence/install01.jsonl)
 

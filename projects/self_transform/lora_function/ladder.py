@@ -3,7 +3,7 @@
 The three files are fitted separately, so a repair one keeps and another loses is not evidence of what lost it.
 An exact copy of the selected updates keeps the 12 repairs they keep. A lossy fit can also recover the other three.
 
-python3 ladder.py PREDICTIONS_FOLDER DATA_FOLDER   (needs OUTPUTS-4.sha256, written and pushed first)
+python3 ladder.py PREDICTIONS_FOLDER DATA_FOLDER PART   (needs OUTPUTS-PART.sha256, written and pushed first. 4 is install01, 7 is install02)
 """
 from hashlib import sha256
 import json
@@ -27,8 +27,8 @@ def need(ok, reason):
         raise SystemExit(reason)
 
 
-def main(folder, data):
-    locked = {name: digest for digest, name in (x.split() for x in (HERE / 'OUTPUTS-4.sha256').read_text().splitlines())}
+def main(folder, data, part):
+    locked = {name: digest for digest, name in (x.split() for x in (HERE / f'OUTPUTS-{part}.sha256').read_text().splitlines())}
     present = {p.name for p in folder.glob('*.predictions')} | {'status', 'events.jsonl'}
     need(locked.keys() == present, 'outputs differ from the lock')
     for name, digest in locked.items():
@@ -71,4 +71,4 @@ def main(folder, data):
 
 
 if __name__ == '__main__':
-    main(Path(sys.argv[1]), Path(sys.argv[2]))
+    main(Path(sys.argv[1]), Path(sys.argv[2]), int(sys.argv[3]))
