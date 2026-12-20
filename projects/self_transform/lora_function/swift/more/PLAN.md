@@ -41,6 +41,8 @@ The shared limit can hide a trade: with 235 right for rank 4 and 234 for a short
 
 Each step gap must stay below zero in the middle 95% of 10,000 draws of the 40 question types.
 
+**Whether the run counts** is checked by [valid.py](valid.py), apart from the verdict, before the verdict is read: both named settings 12 of 12 live, and all 240 questions read again once each with stock's choice. A reviewing agent found that [grade.py](grade.py) reports these checks without gating on them. valid.py was added on 2026-12-20, before any answer existed. The worker, grader and rule did not change.
+
 **Costs, reported and not judged.** Stock and rank 4 take turns going first, batch by batch. Reading the adapter, installing it, running, and taking it out are [timed apart](more.py). Twelve questions also run one at a time. Memory is recorded at its peak and while the adapter is in. This installer holds a second dense copy of 96 matrices, 1,728 MiB, whatever the rank. With H seconds to switch and d seconds saved a question against the best simple setting, switching pays after more than H/d questions, or never if d is not above zero. The rivals' seconds are worked out from their steps and marked so.
 
 **Asking for less** is kept as a reference and not run again. On the old 240, ["Think in under 30 words."](../../../brief/RESULT.md) got 236 right in 35,395 steps. Rank 4 got 233 in 31,055: one gained, four lost, 12% fewer steps.
