@@ -29,3 +29,11 @@ Code is pinned in [FREEZE.sha256](FREEZE.sha256).
 On 2026-12-20, with stock still answering and no answer read or graded, the headroom check was made to follow from the rule. The first version opened if thinking missed at least 24 of 240 or if answering at once trailed thinking by at least 24. It could close on an adapter that would pass: stock at 210 at once and 217 after a thought leaves room for a gain of 24. The rule for the adapter did not change. The result will say whether the old check would have decided differently.
 
 **Grading in two steps, 2026-12-20.** Stock finished answering at once while the thinking pass was still running, with 36 of 240 answers written. The room check uses only the at-once answers, so those are locked in [OUTPUTS.sha256](OUTPUTS.sha256) and graded first. The thinking pass is already running with fixed code and questions, and nothing from this grade reaches it. Its answers are locked and graded when it ends. Only then can the old check be compared and the adapter be judged.
+
+**A second score, 2026-12-20.** Stock's at-once answers had been graded. The adapter had not started, and no thinking answer had been read. Stock had wrapped 49 answers in JSON objects that the frozen grader does not open, so an adapter could gain by learning the format alone. [content.py](content.py) now scores all three arms a second time:
+
+- An object with exactly one field is replaced by its value. Spaces are kept. Whole numbers count only on the three counting questions. A string written as JSON twice over is opened once more, since no question contains a quote mark.
+- Anything else keeps its frozen mark. No reading is chosen by looking at the key.
+- Bare lists of single characters are joined in a third score, shown only as a sensitivity check.
+
+The frozen score still decides whether the adapter qualifies. We may say it has the character *skill* only if it passes the same margins under the second score too. If it passes only the frozen one, we report better formatting, with the measured gain in content beside it. Gains, losses and format-only wins are shown question by question, with the six new operations apart. A reviewing agent proposed these rules.

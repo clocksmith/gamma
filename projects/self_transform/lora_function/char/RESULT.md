@@ -14,7 +14,7 @@
 
 It took 4,936 decode steps. Four answers were cut off, none of them right. The answers were [hashed](OUTPUTS.sha256) and pushed in `1a6789328` before grading. The full table is in [grade-direct.json](evidence/stock1/grade-direct.json).
 
-**Format, checked after grading.** Stock wrapped 49 answers in an object such as `{"answer": "..."}`, which the frozen grader does not open. Opening them adds 8 right answers and makes 51. An adapter could gain those 8 by learning the format alone, so its gain will be reported both ways. The frozen score decides: the adapter needs at least 67. To lead by 24 with both sides' objects opened, it would need 75.
+**Format, checked after grading.** Stock wrapped 49 answers in an object such as `{"answer": "..."}`, which the frozen grader does not open. [Opening them](content.py) adds 8 right answers and makes 51: 41 on the familiar operations and 10 on the new ones. An adapter could gain those 8 by learning the format alone, so its gain will be reported both ways. The frozen score decides: the adapter needs at least 67. To lead by 24 with both sides' objects opened, it would need 75.
 
 **Still to come.** Stock is answering the same questions after a thought. Those answers are needed to judge the adapter against the [rule](PLAN.md). The adapter answers next.
 
