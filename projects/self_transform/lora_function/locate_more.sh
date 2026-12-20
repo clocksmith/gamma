@@ -9,3 +9,4 @@ mkdir ../locate02
 rc=0
 nice -n 12 "$PYTHON_BIN" -Bu locate_more.py ../locate02 ../bundle.so > ../locate02/events.jsonl 2> ../locate02/log || rc=$?
 printf '%s\n' "$rc" > ../locate02/status
+exit "$rc"

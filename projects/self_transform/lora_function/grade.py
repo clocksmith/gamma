@@ -40,6 +40,8 @@ if restored['event'] != 'restored' or not restored['model']:
     raise SystemExit('no full model check before the end')
 if {e['arm'] + '.predictions': e['sha'] for e in events if e['event'] == 'decode'} != locked:
     raise SystemExit('answers do not match the hashes the run recorded')
+# The run's own `kept` counts unrelated facts. The grader's `repairs_kept` counts the specialist's Hemlock repairs.
+FACTS = {e['arm']: e['kept'] for e in events if e['event'] == 'active'}
 # What each whole specialist solved in ST14, from its committed grades.
 SOURCE = {side: {k for k, v in json.loads((HERE.parent / f'inkling_warp_v14/receipts/{name}.score.json').read_text())['items'].items()
                  if v['pass_native']} for side, name in (('compact', 'direct_rank1'), ('public', 'teacher'))}
@@ -52,7 +54,7 @@ for path in sorted(folder.glob('*.predictions')):
         raise SystemExit('not the locked output: ' + path.name)
     passed = {k for k, v in report['items'].items() if v['pass_native']}
     source = SOURCE[path.stem.split('_')[0]]
-    arms[path.stem] = dict(solved=len(passed), kept=len(passed & source), of=len(source), lost=sorted(source - passed),
+    arms[path.stem] = dict(solved=len(passed), repairs_kept=len(passed & source), repairs=len(source), facts=FACTS[path.stem], lost=sorted(source - passed),
                            gained=sorted(passed - source), parsed=report['totals']['native_grammar'],
                            translated=report['totals']['pass_alternate'])
 
@@ -69,7 +71,7 @@ def verdict(only, without, kept=''):
 
 def say(only, without, kept=''):
     a = arms[only]
-    return f"{verdict(a['solved'], arms[without]['solved'], kept)}. Keeps {a['kept']} of the specialist's {a['of']} repairs"
+    return f"{verdict(a['solved'], arms[without]['solved'], kept)}. Keeps {a['repairs_kept']} of the specialist's {a['repairs']} repairs and {a['facts']} of 15 facts"
 
 
 rules = {}

@@ -1,4 +1,5 @@
-"""Pick the updates step 2 will fit: fewest packed one-bit bytes among tested compact arms that keep 12 of the edit's repairs.
+"""Pick the updates step 2 will fit, among tested compact arms that keep 12 of the edit's 15 Hemlock repairs.
+Fewest packed one-bit bytes, then most repairs kept, then most unrelated facts kept. Arms still tied are all chosen.
 
 python3 choose.py GRADE-1.json GRADE-2.json
 """
@@ -32,8 +33,11 @@ if __name__ == '__main__':
         arms |= {k.removeprefix('compact_'): v for k, v in json.loads(Path(path).read_text())['arms'].items() if k.startswith('compact_')}
     if arms.keys() != SETS.keys():
         raise SystemExit(f'need every tested compact arm: {sorted(arms.keys() ^ SETS.keys())}')
-    table = sorted((packed(*SETS[a]), -arms[a]['kept'], a) for a in arms)
-    fit = [(size, -kept, a) for size, kept, a in table if -kept >= 12]
-    print(json.dumps(dict(table=[dict(arm=a, bytes=size, sites=len(SETS[a][0])*len(SETS[a][1]), kept=-kept) for size, kept, a in table],
-                          chosen=fit[0][2] if fit else None, families=SETS[fit[0][2]][0] if fit else None,
-                          layers=list(SETS[fit[0][2]][1]) if fit else None), indent=1))
+    table = [dict(arm=a, bytes=packed(*SETS[a]), sites=len(SETS[a][0])*len(SETS[a][1]), repairs_kept=arms[a]['repairs_kept'],
+                  facts=arms[a]['facts'], families=SETS[a][0], layers=list(SETS[a][1])) for a in arms]
+
+    def rank(x):
+        return x['bytes'], -x['repairs_kept'], -x['facts']
+    table.sort(key=lambda x: (rank(x), x['arm']))
+    fit = [x for x in table if x['repairs_kept'] >= 12]
+    print(json.dumps(dict(chosen=[x for x in fit if rank(x) == rank(fit[0])], table=table), indent=1))

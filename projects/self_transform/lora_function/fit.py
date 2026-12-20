@@ -1,4 +1,7 @@
-"""Fit each function to the layer changes the installed compact edit really makes. No prompts or answers are loaded."""
+"""Fit each function to the layer changes the installed compact edit really makes. No prompts or answers are loaded.
+
+Twelve training requests fit, the other four choose the step and the start, and the four validation requests only score.
+"""
 import argparse
 import json
 import math
@@ -35,6 +38,11 @@ def load(folder, hashes, layers, families, blob, library):
             y = x @ exact[i].T
             gap = max(gap, float((y - formula).square().sum() / y.square().sum()))
             parts[split] = (x, y)
+        # capture() saved four requests at a time, so the last quarter of the rows is the last four requests.
+        x, y = parts.pop('train')
+        check(len(x) == (96 if i//4 in (*range(6), *range(18, 24)) else 288), 'capture rows')
+        cut = len(x)*3//4
+        parts |= dict(train=(x[:cut], y[:cut]), choose=(x[cut:], y[cut:]))
         w = stock[i]
         sigma = float(w.std())
         sites[i] = dict(**parts, w=w, u=(w[:, ::2]/sigma).contiguous(), v=(w[:, 1::2]/sigma).contiguous(), sigma=sigma)
@@ -43,15 +51,16 @@ def load(folder, hashes, layers, families, blob, library):
 
 
 def installed(sites, kept):
-    """Held-out error of the packed file itself: install it on a copy of the stock weights and compare outputs."""
+    """Error of the packed file itself on both unfitted splits: install it on a copy of the stock weights and compare outputs."""
     shape = fn.FUNCTIONS[kept['name']][0]
-    errors = {}
+    errors = dict(choose={}, validation={})
     for i, gain in kept['gains'].items():
         s, (k, c) = sites[i], kept['curve'][i % 4]
         w = s['w'].clone()
         fn.apply(w, lambda z, k=k, c=c: shape(z, k, c), *kept['factors'][i % 4], gain, kept['sigma'][i], 1)
-        x, y = s['validation']
-        errors[i] = float((x @ (w - s['w']).T - y).square().sum() / y.square().sum())
+        for split in errors:
+            x, y = s[split]
+            errors[split][i] = float((x @ (w - s['w']).T - y).square().sum() / y.square().sum())
         fn.apply(w, lambda z, k=k, c=c: shape(z, k, c), *kept['factors'][i % 4], gain, kept['sigma'][i], -1)
         check(t.equal(w, s['w']), 'function undo')
     return errors
@@ -108,7 +117,7 @@ def fit(name, bits, origin, sites, families, source, steps, seed):
 
     def mean(d):
         return math.fsum(d.values()) / len(d)
-    errors = held('validation')
+    errors = held('choose')
     best = (mean(errors), 0, state(), errors)
     first = best[0]
     ids = list(sites)
@@ -124,7 +133,7 @@ def fit(name, bits, origin, sites, families, source, steps, seed):
                 curve[f].grad *= t.tensor([float(move_k), float(move_c)])
         opt.step()
         if step % 50 == 0 or step == steps:
-            errors = held('validation')
+            errors = held('choose')
             emit(event='step', name=name, bits=bits, origin=origin, step=step, error=mean(errors), seconds=time.perf_counter()-start)
             if mean(errors) < best[0]:
                 best = (mean(errors), step, state(), errors)
@@ -137,9 +146,9 @@ def fit(name, bits, origin, sites, families, source, steps, seed):
             flat[f] = float(z.mean().square() / z.square().mean())
     blob = fn.pack(*(kept[k] for k in ('name', 'bits', 'factors', 'curve', 'gains', 'sigma')))
     real = installed(sites, fn.unpack(blob, SHAPES))
-    emit(event='fitted', name=name, bits=bits, origin=origin, estimate=error, error=mean(real), start=first, step=at,
-         curve=kept['curve'], flat=flat, bytes=len(blob), sites=real, seconds=time.perf_counter()-start)
-    return mean(real), blob
+    emit(event='fitted', name=name, bits=bits, origin=origin, estimate=error, choose=mean(real['choose']), error=mean(real['validation']), start=first, step=at,
+         curve=kept['curve'], flat=flat, bytes=len(blob), sites=real['validation'], seconds=time.perf_counter()-start)
+    return mean(real['choose']), mean(real['validation']), blob
 
 
 if __name__ == '__main__':
@@ -166,7 +175,7 @@ if __name__ == '__main__':
     for bits in a.bits:
         for name in a.names:
             tried = [(*fit(name, bits, origin, sites, a.families, decode(blob), a.steps, 91), origin) for origin in a.origins]
-            error, packed, origin = min(tried, key=lambda z: z[0])
+            _, error, packed, origin = min(tried, key=lambda z: z[0])
             path = a.out / f'{name}-{bits}.stfn'
             path.write_bytes(packed)
             emit(event='saved', name=name, bits=bits, origin=origin, error=error, bytes=len(packed), sha=sha(path.read_bytes()))
