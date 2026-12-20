@@ -14,6 +14,8 @@
 
 It took 4,936 decode steps. Four answers were cut off, none of them right. The answers were [hashed](OUTPUTS.sha256) and pushed in `1a6789328` before grading. The full table is in [grade-direct.json](evidence/stock1/grade-direct.json).
 
-**Format, checked after grading.** Stock wrapped 49 answers in an object such as `{"answer": "..."}`, which the frozen grader does not open. Opening them adds 8 right answers and makes 51. An adapter could gain those 8 by learning the format alone, so its gain will be reported both ways. The frozen score decides.
+**Format, checked after grading.** Stock wrapped 49 answers in an object such as `{"answer": "..."}`, which the frozen grader does not open. Opening them adds 8 right answers and makes 51. An adapter could gain those 8 by learning the format alone, so its gain will be reported both ways. The frozen score decides: the adapter needs at least 67. To lead by 24 with both sides' objects opened, it would need 75.
 
-**Still to come.** Stock is answering the same questions after a thought. Those answers are needed to say whether the old room check would have decided differently, and to judge the adapter against the [rule](PLAN.md). The adapter answers next.
+**Still to come.** Stock is answering the same questions after a thought. Those answers are needed to judge the adapter against the [rule](PLAN.md). The adapter answers next.
+
+**The old room check agrees.** It opened if thinking missed at least 24, or led answering at once by at least 24. With 43 at once, one of those holds for every possible thinking score. A reviewing agent pointed this out after the first version of this page said the thinking answers were needed to tell.
