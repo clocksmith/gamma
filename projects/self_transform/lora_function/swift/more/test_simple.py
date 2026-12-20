@@ -1,5 +1,6 @@
 import unittest
 
+import numpy as np
 import torch
 
 import simple
@@ -58,6 +59,47 @@ class Simple(unittest.TestCase):
                 shorter += len(cut) < len(stock)
             self.assertEqual(decode(model, 50)[0], stock)  # the push is gone again
         self.assertGreater(shorter, 40)
+
+    def test_exact_push_at_the_rounding_edge(self):
+        # A push equal to the rounded margin at a choice: the rounded margin can be wrong there, the exact rule may not.
+        tried = 0
+        for seed in range(40):
+            model = Toy(seed)
+            stock, closed = decode(model, 50)
+            h = model.read(START + [THINK] + stock)[len(START):]
+            records = simple.scored(h @ model.d['lm_head.weight'].T, END)[:len(stock) + closed]
+            self.assertEqual(simple.kept(records, 0.0, END), len(stock))
+            for own, other, _ in records:
+                bias = float(np.float32(other) - np.float32(own))
+                if bias <= 0:
+                    continue
+                with simple.Pushed(model, END, bias):
+                    live = decode(model, 50)[0]
+                self.assertEqual(live, stock[:simple.kept(records, bias, END)])
+                tried += 1
+        self.assertGreater(tried, 200)
+
+    def test_stops_adds_in_float32_and_breaks_ties_by_token(self):
+        # The case a reviewing agent built: the rounded margin equals the push, the float32 sum ties the other token.
+        tie = (12.052000045776367, 32.00199890136719, 3)
+        self.assertEqual(float(np.float32(tie[1]) - np.float32(tie[0])), 19.94999885559082)
+        self.assertFalse(simple.stops(tie, 19.95, END))  # a lower token wins the tie, so the thought goes on
+        self.assertTrue(simple.stops(tie[:2] + (END + 1,), 19.95, END))  # the end token is lower, so it wins
+        self.assertEqual(simple.pushed([19.94999885559082], 19.95), 0)  # the rounded margin says stop either way
+        # Another reviewer's case with no tie: the margin rounds up past the push, the sum rounds above the other score.
+        up = (-10.0, float(np.float32(9.95)), 3)
+        self.assertEqual(float(np.float32(up[1]) - np.float32(up[0])), 19.950000762939453)
+        self.assertEqual(simple.pushed([19.950000762939453], 19.95), 1)  # the rounded margin says go on
+        self.assertTrue(simple.stops(up, 19.95, END))  # a live push stops
+        self.assertFalse(simple.stops((1.0, 2.0, 3), 0.0, END))
+        self.assertTrue(simple.stops((2.0, 1.0, 3), 0.0, END))
+
+    def test_opening_kept_apart(self):
+        watched = simple.Watched(None, END)
+        watched.calls = [[(1.0, 9.0, THINK)], [(2.0, 8.0, THINK)]] + [[(0.5, 4.0, 1), (0.5, 4.0, 2)]] + [[(0.0, 1.0, 1)]] * 2
+        self.assertEqual(watched.gaps([1, 1], [3, 3]), [[(0.5, 4.0, 1)], [(0.5, 4.0, 2)]])
+        self.assertEqual(watched.openings, [(1.0, 9.0, THINK), (2.0, 8.0, THINK)])
+        self.assertTrue(simple.stops(watched.openings[1], 6.5, END))  # this push would skip the second thought
 
     def test_calls_sorted_by_request(self):
         # Three requests decoded together: thoughts of 2, 0 and 3 tokens, the last one cut at 3, and two-token answers.

@@ -6,6 +6,7 @@ length under every C and every B, and only the forced answer has to be read agai
 """
 from hashlib import sha256
 
+import numpy as np
 import torch
 
 
@@ -23,8 +24,31 @@ def margins(model, start, special, thought):
 
 
 def pushed(gaps, bias):
-    """Thought tokens kept when the end token gets `bias`. `gaps` has one more entry than the thought if stock closed it."""
+    """Thought tokens kept when the end token gets `bias`, from rounded margins. Kept for tune.py, which only set lengths.
+
+    It can be wrong by one choice where a margin lies within rounding of `bias`; the run uses `kept`.
+    """
     return next((n for n, gap in enumerate(gaps) if gap < bias), len(gaps))
+
+
+def scored(scores, end):
+    """What a live push needs at each choice: the end token's score, the best other score and its token, as stored in float32."""
+    own, rest = scores[:, end].clone(), scores.clone()
+    rest[:, end] = -torch.inf
+    token = rest.argmax(1)  # argmax returns the first of equal maxima
+    return list(zip(own.tolist(), rest.gather(1, token[:, None])[:, 0].tolist(), token.tolist()))
+
+
+def stops(record, bias, end):
+    """Whether a live push picks the end token at this choice: the push is added in float32, and a tie goes to the lower token."""
+    own, other, token = record
+    total, other = np.float32(own) + np.float32(bias), np.float32(other)
+    return bool(total > other or (total == other and end < token))
+
+
+def kept(records, bias, end):
+    """Thought tokens kept under a push, exactly as a live run with the same scores. `records` has one more entry if stock closed it."""
+    return next((n for n, r in enumerate(records) if stops(r, bias, end)), len(records))
 
 
 class Watched:
@@ -39,10 +63,8 @@ class Watched:
 
         def top(h):
             scores = h @ model.head.T
-            chosen, own = scores.argmax(1).tolist(), scores[:, end].clone()
-            scores[:, end] = -torch.inf
-            calls.append((scores.max(1).values - own).tolist())
-            return chosen
+            calls.append(scored(scores, end))
+            return scores.argmax(1).tolist()
         model.top = top
         return self
 
@@ -50,10 +72,12 @@ class Watched:
         del self.model.top
 
     def gaps(self, choices, steps):
-        """Sorts the calls by request. think.serve reads each opening, then at every step the open thoughts, then any that finish."""
+        """Sorts the calls by request. think.serve reads each opening, then at every step the open thoughts, then any that finish.
+
+        Each entry is a record for `stops`. The openings are kept apart in `self.openings`, one record a request.
+        """
         calls, out = iter(self.calls), [[] for _ in choices]
-        for _ in choices:
-            next(calls)
+        self.openings = [next(calls)[0] for _ in choices]
         for step in range(max(steps)):
             still = [j for j, n in enumerate(choices) if step < n]
             if still:

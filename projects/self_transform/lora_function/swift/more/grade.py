@@ -69,5 +69,9 @@ if __name__ == '__main__':
     names = [f'cap-{c}' for c in settings['caps']] + [f'push-{b}' for b in settings['pushes']]
     arms = {'stock': load(run/'stock'/'calls.jsonl'), 'r4': load(run/'r4'/'calls.jsonl'),
             **{n: load(run/'rivals'/(n + '.jsonl')) for n in names}}
-    print(json.dumps(dict(grade(json.loads(key.read_text()), {r['id']: r['options'] for r in load(requests)}, arms),
+    # A push that would skip a thought at its opening cannot be read from stock's thoughts, so it leaves the comparison.
+    dropped = [n for n in names if any(c.get('opening_flip') for c in arms[n])]
+    for n in dropped:
+        del arms[n]
+    print(json.dumps(dict(dropped=dropped, **grade(json.loads(key.read_text()), {r['id']: r['options'] for r in load(requests)}, arms),
                           live=load(run/'live'/'checks.jsonl'), reread=sum(r['same'] for r in load(run/'rivals'/'checks.jsonl')), costs=costs(run)), indent=1))

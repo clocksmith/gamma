@@ -112,22 +112,24 @@ def execute(args):
         calls = [json.loads(x) for x in (args.output/'stock'/'calls.jsonl').read_text().splitlines()][-len(batch):]
         closed = [c['think']['closed'] for c in calls]
         check(all(c['think']['started'] for c in calls), 'a request without a thought')
-        gaps = watched.gaps([len(t) + c for t, c in zip(thoughts, closed)], [c['steps'] for c in calls])
-        for g, shut in zip(gaps, closed):
-            check(all(x >= 0 for x in g[:-1]) and (g[-1] < 0) == shut, 'margins')
-        cuts = [{n: min(len(t), v) if kind == 'cap' else simple.pushed(g[:len(t) + shut], v) for n, (kind, v) in names.items()}
-                for t, g, shut in zip(thoughts, gaps, closed)]
-        cuts = [{n: min(length, len(t)) for n, length in cut.items()} for cut, t in zip(cuts, thoughts)]
+        gaps, end = watched.gaps([len(t) + c for t, c in zip(thoughts, closed)], [c['steps'] for c in calls]), special[1]
+        for g, t, shut, opening in zip(gaps, thoughts, closed, watched.openings):
+            # With no push the records must give back stock's own thought and opening.
+            check(len(g) == len(t) + shut and simple.kept(g, 0.0, end) == len(t) and not simple.stops(opening, 0.0, end), 'margins')
+        # A push that would choose the end token at the opening skips the thought; stock's thoughts cannot show that, so it is marked.
+        cuts = [{n: min(len(t), v) if kind == 'cap' else None if simple.stops(opening, v, end) else simple.kept(g, v, end)
+                 for n, (kind, v) in names.items()} for t, g, opening in zip(thoughts, gaps, watched.openings)]
         room = max(len(r['start']) + len(t) + len(r['answer']) for r, t in zip(batch, thoughts)) + 6
         read = simple.branches(Cache, room, model, batch, special, thoughts,
-                               [[*cut.values(), len(t)] for cut, t in zip(cuts, thoughts)])
+                               [[*(x for x in cut.values() if x is not None), len(t)] for cut, t in zip(cuts, thoughts)])
         for row, t, cut, scores, call in zip(batch, thoughts, cuts, read, calls):
             pick = {n: max(range(len(s)), key=s.__getitem__) for n, s in scores.items()}
             log(args.output/'rivals'/'checks.jsonl', dict(id=row['id'], same=pick[len(t)] == call['choice'],
                                                           gap=max(abs(a - b) for a, b in zip(scores[len(t)], call['scores']))))
             for n, length in cut.items():
-                log(args.output/'rivals'/(n + '.jsonl'), dict(id=row['id'], thought_tokens=length, sha=simple.digest(t[:length]),
-                                                              steps=simple.steps(length, row), choice=pick[length]))
+                log(args.output/'rivals'/(n + '.jsonl'), dict(id=row['id'], opening_flip=True, thought_tokens=None, sha=None, steps=None,
+                                                              choice=None) if length is None else
+                    dict(id=row['id'], thought_tokens=length, sha=simple.digest(t[:length]), steps=simple.steps(length, row), choice=pick[length]))
 
     begin = clock()
     for turn, n in enumerate(range(0, len(prepared), think.LANES)):
