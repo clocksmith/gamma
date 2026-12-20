@@ -22,11 +22,14 @@ def blind(authored, letter):
     return [dict(id=rid, words=p['words']) for rid, p in named(authored, letter)]
 
 
-def assemble(authored, judges, letter):
+def assemble(authored, judges, letter, earlier=()):
     kept, removed = [], []
+    known = {frozenset(r['options']) for r in earlier}
     for rid, p in named(authored, letter):
         verdicts = [j.get(rid, {}).get('answer', 'missing') for j in judges]
-        if all(v == p['answer'] for v in verdicts):
+        if frozenset(p['words']) in known:
+            removed.append(dict(id=rid, author=p['answer'], judges='same five words as an earlier set'))
+        elif all(v == p['answer'] for v in verdicts):
             kept.append(dict(id=rid, options=p['words'], rule=RULE, item=', '.join(p['words']), answer=p['answer'],
                              level=p['level']))
         else:
@@ -40,9 +43,11 @@ if __name__ == '__main__':
     if sys.argv[1] == 'blind':
         print(json.dumps(blind(json.loads(Path(sys.argv[2]).read_text()), sys.argv[3]), indent=1))
         sys.exit()
-    letter, authored, out, *judged = sys.argv[1:]
+    letter, authored, out, *judged = [a for a in sys.argv[1:] if not a.startswith('--earlier=')]
+    earlier = [json.loads(line) for a in sys.argv[1:] if a.startswith('--earlier=')
+               for line in Path(a.split('=', 1)[1]).read_text().splitlines()]
     kept, removed = assemble(json.loads(Path(authored).read_text()), [json.loads(Path(j).read_text()) for j in judged],
-                             letter)
+                             letter, earlier)
     out = Path(out)
     out.mkdir(parents=True)
     (out/'authored.json').write_bytes(Path(authored).read_bytes())
