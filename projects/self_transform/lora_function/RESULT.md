@@ -113,6 +113,23 @@ All three kept 15 of 15 facts and undid exactly. Layer error went up, from 44% t
 
 First run: [request by request](evidence/grade-4.json), [locked outputs](OUTPUTS-4.sha256), [log](evidence/install01.jsonl). Full strength: [request by request](evidence/grade-7.json), [locked outputs](OUTPUTS-7.sha256), [log](evidence/install02.jsonl)
 
+## The public LoRA's expert changes cannot be read off the stored weights
+
+[This check](experts.py) recorded the target in [the public plan](PUBLIC.md) on 16 training requests: 12 set every number, 4 scored it. Each figure is the share of the LoRA's change left unexplained, averaged over 24 block and matrix pairs.
+
+| Idea | Left unexplained |
+| --- | ---: |
+| Rescale each stock neuron's output | 97.5% |
+| Same, with neurons shuffled | 97.5% |
+| One update shared by every expert in a block, any rank | 95.9% |
+| The best possible shared update, chosen after seeing the answer | 87.4% |
+
+**The stored weights do not help.** A change proportional to them explains no more with the real neurons than with shuffled ones, in any block. This covers one scale per neuron shared by a block's experts, not a separate function for each expert.
+
+**The experts' changes are nearly unrelated.** Eight experts run at each position. If their changes were completely unrelated, the best shared update would leave 87.5%, and it leaves 87.4%. A small shared file cannot copy this LoRA layer by layer. One sign per neuron for each of the 3,072 expert matrices already takes 432 KiB.
+
+**So the skill is small but this LoRA's way of doing it is not.** The compact edit keeps 12 repairs in 3,524 bytes. It was trained on the task, not copied from the public LoRA. [Log](evidence/experts.jsonl).
+
 ## Reweighting a matrix's own directions cannot copy the compact edit
 
 Another idea was to change how each stored matrix treats its own directions, as any function of its singular values would. [This bound](spectrum.py) gives that method its best possible weight for every direction, 1,024 free numbers per matrix, on the 18 chosen value matrices.

@@ -3,7 +3,7 @@ Headroom check: stock solves 0 of 16 Hemlock requests and the public LoRA's expe
 
 # Draft: the same question on the public LoRA
 
-**Not frozen yet.** The target is settled. The packed formats and fitting code are not written.
+**On hold. Do not build these files.** [The first check](RESULT.md#the-public-loras-expert-changes-cannot-be-read-off-the-stored-weights) found that stock neurons predict the change no better than shuffled ones, and that experts' changes are nearly unrelated. The 16, 64 and 256 KiB sizes cannot hold even one sign per neuron for every expert. Running all 20 files would mostly measure that. The next plan is under review.
 
 **What to copy: the two input matrices of every expert in the stem and coda.** With every other update off they keep all 15 repairs and 15 of 15 facts. That is 24 matrices per expert, the fewest of any arm that passed, under the rule set before [the pair split](evidence/grade-5.json) and [the last one](evidence/grade-6.json). Either input matrix alone keeps nothing, and neither end of the model works alone, so a method has to get all four parts right together.
 
