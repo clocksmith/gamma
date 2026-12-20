@@ -84,6 +84,11 @@ what they could see.
   experts are chosen, or only to the weights of those already chosen, the
   same table produced no parsable function. Three [selection-only fits](inkling_warp_v15/ROUTER-RESULT.md)
   also solved 0/16.
+- [A nonlinear link between passes](lora_function/RESULT.md#trained-on-the-task-612-bytes-of-translation-keeps-11-and-15-of-15-a-fold-does-not-beat-it)
+  kept 28 of 30 repairs at 612 bytes, over two training runs. Plain
+  translation kept 26, the same link without the curve 30, and the fold
+  fed the wrong signal 29. This bounds one fold on a job translation can
+  already hold.
 - On the [helper screen](helper_screen/RESULT.md), skipping the third pass
   lost 85 of 230 correct answers and skipping two lost 139. Both skips
   forced the answer.

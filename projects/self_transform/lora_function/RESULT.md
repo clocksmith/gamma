@@ -109,9 +109,39 @@ All three kept 15 of 15 facts and undid exactly. Layer error went up, from 44% t
 
 **Translation wins by the frozen rule, 7 to 5, but a lead of two is only a reason to repeat.** The curve keeps no repair that translation loses. Translation alone keeps *park* and *scale*. The idea of restoring strength also came after the first grades on these same requests, so this is exploratory. The eight-bit file changed by less than 0.1% and gained *field*, so one request can flip on almost nothing.
 
-**This ends the curve test on the compact edit.** Translation led on layer error and on repairs, on a target shaped like translation. The [public LoRA](PUBLIC.md) is the fairer test.
+**This ends the test of curves on stored weights for the compact edit.** Translation led on layer error and on repairs, on a target shaped like translation. The [public LoRA](PUBLIC.md) is the fairer test.
 
 First run: [request by request](evidence/grade-4.json), [locked outputs](OUTPUTS-4.sha256), [log](evidence/install01.jsonl). Full strength: [request by request](evidence/grade-7.json), [locked outputs](OUTPUTS-7.sha256), [log](evidence/install02.jsonl)
+
+## Trained on the task, 612 bytes of translation keeps 11 and 15 of 15. A fold does not beat it.
+
+The files above were copied from a trained edit. These were [trained on the task itself](FOLD.md) at 612 bytes, in five forms, twice each. The two runs differ only in the order of the training requests. `c` is a block's reading of the current token and `s` is the same reading one pass earlier, or from the block before in the first pass.
+
+| Added to the values | Run A | Run B | Of 30 | Validation loss, A and B |
+| --- | ---: | ---: | ---: | ---: |
+| Translation, `a c` | 11 | 15 | 26 | 0.167, 0.144 |
+| **Linear link, `a c + b s`** | **15** | **15** | **30** | 0.101, 0.105 |
+| Fold, `a c + b s tanh(k c)` | 14 | 14 | 28 | 0.106, 0.106 |
+| Fold with the wrong earlier signal | 14 | 15 | 29 | 0.142, 0.126 |
+| Curve with no link, `a c + b c tanh(k c)` | 14 | 11 | 25 | 0.112, 0.090 |
+
+**Inconclusive by the [frozen rule](FOLD.md), with no sign that the fold helps.** It leads translation by 2 of 30, where the rule asked for 4. It trails the same link without the curve, and it trails the fold fed the wrong signal. A lead that survives neither control is not evidence for the fold.
+
+**The order of training moved more than the formula did.** Translation went from 11 to 15 and the curve from 14 to 11 when only the order changed. The linear link's perfect score is the best of five and not something this test set out to show. It needs a repeat before it means anything.
+
+**Training on the task matters more than copying.** Copied from the trained edit, 612 bytes of translation kept 7. Started from ST14's fit to the specialist's activations and trained on the answers, it keeps 11 and 15. This is not a size record: ST15's [496-byte edit](../inkling_warp_v15/BITS-RESULT.md) solved 12, 14 and 15.
+
+**Low loss did not pick the best file.** The lowest of all ten, 0.090, kept 11, tied for fewest.
+
+All ten files kept 15 of 15 facts and undid exactly. [Request by request](evidence/grade-8.json), [locked outputs](OUTPUTS-8.sha256), [log](evidence/fold01.jsonl).
+
+### Audit: stop comparing formulas on Hemlock
+
+- **No room.** Eight of ten files kept 14 or 15 of 15. Sixteen requests cannot separate formulas that close.
+- **No need.** One translation already holds this skill, so nothing here requires a nonlinear function.
+- **No use.** Four examples in the prompt solve all 16.
+
+A fair next test needs a job one translation cannot hold. Our candidate is two skills in one file that want opposite answers, where the current reading has to decide which applies. Translation must fail it first, or it has no room either. ST15's [two-skill trial](../inkling_warp_v15/switch/RESULT.md) got 2 of 8 pairs, so interference is real there. Nothing has been run.
 
 ## The public LoRA's expert changes cannot be read off the stored weights
 
