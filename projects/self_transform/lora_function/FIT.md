@@ -19,4 +19,8 @@ Headroom check: stock solves 0 of 16 and the compact edit 15. Four examples solv
 
 A lead of one or two repairs on 16 requests is a reason to repeat with new requests, not a finding. Report new passes separately from kept repairs, since a better score is not better copying.
 
+Each of the first two questions has three outcomes. The nonlinear winner **wins** if it passes. Translation **wins** by the same margin the other way: at least 10% less layer error than the nonlinear winner, or more repairs kept with the facts and undo intact. Anything else is **inconclusive**, such as 7% less error with equal repairs.
+
+One-bit translation keeping 13 or more of the 15 repairs leaves the nonlinear function a lead of two at most, so Hemlock could then only give a reason to repeat.
+
 If translation wins both questions, the prediction in [the plan](PLAN.md) holds for this edit: a function of the stored weights does not add anything, and the next place to try a compact function is in generating the coefficients.
