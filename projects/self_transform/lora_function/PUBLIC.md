@@ -9,6 +9,10 @@ Headroom check: stock solves 0 of 16 Hemlock requests and the public LoRA's expe
 
 **Why a second target.** The compact edit is one shared row vector times one shared column vector, the same form as translation. The public LoRA's updates differ by matrix, so every method has to compress them. They are still additive updates, and nothing guarantees that stock weights predict them.
 
+**These weights are stored in four bits in blocks 0 to 19.** A function of one stored weight is then only a table of 16 numbers. Sine, tanh and the rest are all special cases, so one free table stands in for every one of them there.
+
+**First check, before any file is built.** [experts.py](experts.py) records the LoRA's change on 12 training requests and scores three ideas on four others: rescaling the stock neurons, which is what a change proportional to the stored weights does, the same with neurons shuffled, and one update shared by all experts. If real neurons explain no more than shuffled ones, the function arm has to work without help from that simplest use of the weights, and the additive sizes come from the shared curve.
+
 **Recording.** Only the chosen expert updates are on. Record each projection's inputs and change, and the joint gated output, on identical routed inputs. Report how many experts never appear while fitting.
 
 **Files.** Four packed sizes: 16, 64, 256 and 1,024 KiB, counting masks, scales, indices, dictionaries and undo state. Five methods, each with the same number of choices at every size:
