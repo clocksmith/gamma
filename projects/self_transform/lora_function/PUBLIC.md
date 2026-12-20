@@ -7,6 +7,8 @@ Headroom check: stock solves 0 of 16 Hemlock requests and the public LoRA's expe
 
 **Which updates to copy.** [One more split](locate_pairs.py) tests what the last blocks need beside them. Fixed before it was run: use the arm with the fewest expert matrices that keeps at least 12 repairs and 14 of 15 facts with attention output and head off. Ties go to more repairs. If none does, copy all 24 blocks' experts, which keep 15. The two arms with attention output or head on only explain the result and cannot be picked.
 
+That rule left a tie. [Both](evidence/grade-5.json) the stem and coda experts (12 blocks, 3 matrices each) and the core and coda input matrices (18 blocks, 2 each) come to 36 matrices per expert and keep all 15 repairs. [One last split](locate_small.py) tries the stem and coda with their input matrices only, then each input matrix alone. Added before running it: the same rule applies across all the arms, and a remaining tie goes to fewer blocks. No further splits after this one.
+
 **Why a second target.** The compact edit is one shared row vector times one shared column vector, the same form as translation. The public LoRA's updates differ by matrix, so every method has to compress them. They are still additive updates, and nothing guarantees that stock weights predict them.
 
 **Recording.** Only the chosen expert updates are on. Record each projection's inputs and change, and the joint gated output, on identical routed inputs. Report how many experts never appear while fitting.

@@ -1,8 +1,8 @@
 # Two working LoRAs keep the same skill in different places
 
-**The compact edit's skill is in the value matrices, and mostly in the core. The public LoRA's is in its experts across the model: the last six blocks need the others.** Development result on 16 known Hemlock requests. Four examples solve all 16. Rung 2.
+**The compact edit's skill is in the value matrices, and mostly in the core. The public LoRA's is in its experts: those in the last six blocks, plus a partner elsewhere.** Development result on 16 known Hemlock requests. Four examples solve all 16. Rung 2.
 
-[Plan](PLAN.md) · Locked outputs [1](OUTPUTS-1.sha256), [2](OUTPUTS-2.sha256), [3](OUTPUTS-3.sha256) · Grades [1](evidence/grade-1.json), [2](evidence/grade-2.json), [3](evidence/grade-3.json) · [Run log](evidence/locate01.jsonl)
+[Plan](PLAN.md) · Locked outputs [1](OUTPUTS-1.sha256), [2](OUTPUTS-2.sha256), [3](OUTPUTS-3.sha256), [5](OUTPUTS-5.sha256) · Grades [1](evidence/grade-1.json), [2](evidence/grade-2.json), [3](evidence/grade-3.json), [5](evidence/grade-5.json) · [Run log](evidence/locate01.jsonl)
 
 Each cell is tasks solved, then how many of that specialist's own 15 repairs survive. Stock solves 0.
 
@@ -48,7 +48,18 @@ On the compact edit, query, key, value and core alone, and everything but the co
 | Coda, input matrices only | 0 (0) |
 | Stem and core | 3 (2) |
 
-The coda row of 16 in the table above depended on the attention output and head updates being on. [The next split](locate_pairs.py) tests what the coda needs beside it.
+The coda row of 16 in the table above depended on the attention output and head updates being on. [The next split](evidence/grade-5.json) tested what the coda needs beside it.
+
+| Coda experts, plus | Solved (repairs kept) |
+| --- | ---: |
+| **Stem experts** | **16 (15)** |
+| **Core experts** | **16 (15)** |
+| Core experts, input matrices only in both | 16 (15) |
+| Stem and core experts, input matrices only in all | 15 (15) |
+| Attention output updates | 16 (15) |
+| Vocabulary head | 0 (0) |
+
+**The coda experts need a partner, and several will do.** The stem experts solve nothing alone, and neither do the coda's, but together they keep every repair.
 
 ## Curved functions copy the compact edit no better than translation
 
