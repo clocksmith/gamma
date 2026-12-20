@@ -42,6 +42,11 @@ Adapter ranks estimate ease of distillation, not verified benefit. Variants and 
    Require better quality at equal total cost or equal quality at lower
    total cost. Report the function’s size alongside the LoRA’s, counting
    every coefficient, index, lookup table and undo record.
+   Report quality and cost together for each capability. Set a minimum
+   savings cutoff only if a deployment budget, break-even calculation, or
+   measurement uncertainty justifies it before fresh answers are opened.
+   The Swift screen's 25% cutoff is historical, not a stop rule for Swift
+   or a requirement for other G4 capabilities (owner, 2026-12-20).
 
 ### Switch, combine and scale
 
@@ -75,7 +80,7 @@ both together. Trace what connects, which weights change and when.
 | [ST9](inkling_warp_v9/README.md) | A rank-one LoRA changed only layer 23’s attention output projection. On one archived miss, the columns omitted by the compact edit alone fixed the answer. Check which inputs the edit covers. |
 | [ST8](inkling_warp_v8/TABLES.md) | Sine and rotation each scored 27/32. Rank-one LoRA scored 28/32. [Exact undo](inkling_warp_v8/README.md) covered Q16 after lossy conversion from FP16. |
 | [LoRA to function](lora_function/RESULT.md) | Trained on the task, 612 bytes of translation kept 11 and 15 of 15 repairs. No nonlinear form has met its rule for beating that. Asked for Python instead, translation broke no answers and the fold broke 10 of 28. |
-| [Swift adapter](lora_function/swift/RESULT.md) | It took 81% of stock's decode steps with three to five net losses in 240. The limit was 75%, so it is not a teacher. Character editing is checked next. |
+| [Swift adapter](lora_function/swift/RESULT.md) | Saved about 19% of decode steps with three to five fewer right in 240. Missed the original 25% screen; continue rank-4 follow-up on fresh cases with matched quality and full cost. Character editing remains a separate track. |
 | [Thinking control](helper_screen/RESULT.md) | Inkling solved 474–477/480 with thinking and 230/480 with forced answers. A weak control can exaggerate the benefit. |
 
 The owner’s [shortlist](SPECIALTIES.md) from 2026-12-18 includes rhyming
