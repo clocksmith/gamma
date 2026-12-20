@@ -2,6 +2,7 @@
 
 python3 grade.py PREDICTIONS_FOLDER DATA_FOLDER PART   (PART 1 is locate01, 2 is locate02. DATA_FOLDER comes from ../inkling_warp_v14/tasks.py)
 """
+from hashlib import sha256
 import json
 from pathlib import Path
 import subprocess
@@ -13,14 +14,32 @@ EXPECTED = {1: ['compact_' + x for x in ['all', *(f'{s}_{f}' for s in ('only', '
             + ['public_' + x for x in ['no_attention', 'experts', 'head', 'no_head', 'no_experts', 'no_down', 'no_up', *BLOCKS]],
             2: ['compact_v_' + x for x in ('core', 'stem_core', 'core_coda', 'outer')]}
 folder, data, part = Path(sys.argv[1]), Path(sys.argv[2]), int(sys.argv[3])
-locked = {}
+locked, locked_run = {}, {}
 for line in (HERE / f'OUTPUTS-{part}.sha256').read_text().splitlines():
     digest, name = line.split()
     if name.endswith('.predictions'):
         locked[Path(name).name] = digest
+    else:
+        locked_run[Path(name).name] = digest
 present, expected = {p.name for p in folder.glob('*.predictions')}, {x + '.predictions' for x in EXPECTED[part]}
 if not expected == locked.keys() == present:
     raise SystemExit(f'outputs differ. Not locked: {sorted(expected ^ locked.keys())}. Not present: {sorted(expected ^ present)}')
+# The run must have ended cleanly. The last answers are written before the final undo check, so their presence proves nothing.
+STOCK = json.loads(next(x for x in (HERE.parent / 'inkling_warp_v14/receipts/replay.jsonl').read_text().splitlines()
+                        if '"event": "start"' in x))
+for name in ('status', 'events.jsonl'):
+    if sha256((folder / name).read_bytes()).hexdigest() != locked_run.get(name):
+        raise SystemExit('not the locked run record: ' + name)
+if (folder / 'status').read_text().strip() != '0':
+    raise SystemExit('the run did not exit cleanly')
+events = [json.loads(x) for x in (folder / 'events.jsonl').read_text().splitlines()]
+last, restored = events[-1], events[-2]
+if (last['event'], last.get('arms')) != ('complete', len(expected)) or any(last[k] != STOCK[k] for k in ('fp32', 'bf16')):
+    raise SystemExit('no complete event with stock weights restored')
+if restored['event'] != 'restored' or not restored['model']:
+    raise SystemExit('no full model check before the end')
+if {e['arm'] + '.predictions': e['sha'] for e in events if e['event'] == 'decode'} != locked:
+    raise SystemExit('answers do not match the hashes the run recorded')
 # What each whole specialist solved in ST14, from its committed grades.
 SOURCE = {side: {k for k, v in json.loads((HERE.parent / f'inkling_warp_v14/receipts/{name}.score.json').read_text())['items'].items()
                  if v['pass_native']} for side, name in (('compact', 'direct_rank1'), ('public', 'teacher'))}
