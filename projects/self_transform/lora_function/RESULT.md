@@ -1,0 +1,30 @@
+# Two working LoRAs keep the same skill in different places
+
+**The compact edit's skill is in the value matrices, and mostly in the core. The public LoRA's is in its experts, and those in the last six blocks are enough while its other updates are on.** Development result on 16 known Hemlock requests. Four examples solve all 16. Rung 2.
+
+[Plan](PLAN.md) · [Locked outputs](OUTPUTS-1.sha256) · [Grades](evidence/grade-1.json) · [Run log](evidence/locate01.jsonl)
+
+Each cell is tasks solved, then how many of that specialist's own 15 repairs survive. Stock solves 0.
+
+| Compact edit, 72 matrices | Only this | Without this |
+| --- | ---: | ---: |
+| Query | 0 (0) | 16 (15) |
+| Key | 0 (0) | 15 (15) |
+| **Value** | **15 (14)** | **0 (0)** |
+| Stem, blocks 0–5 | 0 (0) | 15 (15) |
+| **Core, blocks 6–17** | **12 (12)** | **0 (0)** |
+| Coda, blocks 18–23 | 0 (0) | 13 (13) |
+
+| Public LoRA without its query, key and value updates | Only this | Without this |
+| --- | ---: | ---: |
+| **Experts, everything else off** | **16 (15)** | **0 (0)** |
+| Vocabulary head, everything else off | 0 (0) | 15 (15) |
+| Stem experts, with attention output and head on | 0 (0) | 16 (15) |
+| Core experts, with attention output and head on | 1 (0) | 16 (15) |
+| **Coda experts, with attention output and head on** | **16 (15)** | 10 (9) |
+
+With the experts' output matrices removed it still solves 15. With their input matrices removed it solves 0. The updates that matter change what the experts compute from their input, not how they write the result back.
+
+Every arm kept 15 of 15 unrelated facts, except the compact edit without its values, which kept 14. Stock weights were restored exactly at the end.
+
+On the compact edit, query, key, value and core alone, and everything but the core, repeat [ST15](../inkling_warp_v15/BREADTH-A-TABLE.md) with the same counts. The other rows are new. The public LoRA's coda experts are not its only route: 10 tasks survive without them. [A follow-up](locate_coda.py) tests those experts with every other update off.
