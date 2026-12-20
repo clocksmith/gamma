@@ -75,7 +75,7 @@ def examine(x, ids, stock, change, pair, gen):
     # Rank is cut where the fitting inputs have their energy, so each rank is the best one for these inputs.
     u, _, _ = t.linalg.svd(common @ x[fit].T, full_matrices=False)
     target = change[held]
-    shared = {k: left((x[held] @ common.T @ u[:, :k] @ u[:, :k].T)[:, None].expand_as(target), target) for k in RANKS}
+    shared = {str(k): left((x[held] @ common.T @ u[:, :k] @ u[:, :k].T)[:, None].expand_as(target), target) for k in RANKS}
     shared['all'] = left((x[held] @ common.T)[:, None].expand_as(target), target)
     mean = change.mean(1, keepdim=True).expand_as(change)
     return dict(own=rescale(stock), shuffled=sum(rescale(stock[..., t.randperm(1152, generator=gen)]) for _ in range(10))/10,
@@ -110,7 +110,7 @@ def main():
     session.verify('experts', full=True)
     check(stamps(session.weights) == initial, 'undo')
     emit(event='mean', **{k: sum(z[k] for z in scores)/len(scores) for k in ('own', 'shuffled', 'best_shared', 'unseen', 'size')},
-         shared={k: sum(z['shared'][k] for z in scores)/len(scores) for k in (*RANKS, 'all')})
+         shared={k: sum(z['shared'][k] for z in scores)/len(scores) for k in (*map(str, RANKS), 'all')})
     emit(event='complete', matrices=len(scores), **initial)
 
 
