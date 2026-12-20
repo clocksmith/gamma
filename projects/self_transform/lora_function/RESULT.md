@@ -38,3 +38,17 @@ With the experts' output matrices removed it still solves 15. With their input m
 Every arm kept 15 of 15 unrelated facts, except the compact edit without its values, which kept 14. Stock weights were restored exactly at the end.
 
 On the compact edit, query, key, value and core alone, and everything but the core, repeat [ST15](../inkling_warp_v15/BREADTH-A-TABLE.md) with the same counts. The other rows are new. The public LoRA's coda experts are not its only route: 10 tasks survive without them. [A follow-up](locate_coda.py) tests those experts with every other update off.
+
+## Reweighting a matrix's own directions cannot copy the compact edit
+
+Another idea was to change how each stored matrix treats its own directions, as any function of its singular values would. [This bound](spectrum.py) gives that method its best possible weight for every direction, 1,024 free numbers per matrix, on the 18 chosen value matrices.
+
+| Share of the edit's change left unexplained | 12 fitting requests | 4 held requests |
+| --- | ---: | ---: |
+| Every direction's weight free | 75.1% | 75.8% |
+| Same, with the directions paired at random | 74.9% | |
+| One-bit translation, 612 bytes | | 44.2% |
+
+The free method loses by a wide margin, and the matrix's own pairing does no better than a random one. Changes that mix different directions are not covered. [Run log](evidence/spectrum.jsonl).
+
+**This target favours translation.** The compact edit is one shared row vector times one shared column vector per family, which is exactly what translation stores. Functions of the weights are asked to copy something made without them. A loss here says little about a LoRA whose updates differ by matrix.
