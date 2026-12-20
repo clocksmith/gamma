@@ -46,3 +46,7 @@ No answer was cut. Of the 18 misses without notes, 13 did not compile. An edit h
 ## Repair examples for fitting
 
 [`repairs/`](repairs/) holds 299 broken versions of 90 correct helpers ([bank](repairs/bank.mjs), [breaker](repairs/break.mjs), [pairs](repairs/fit.jsonl)). None of the helpers is among the 24 tasks. The same session wrote the helpers and the tasks, and chose the kinds of damage after seeing Inkling's mistakes on the tasks. Scores on these 24 tasks are therefore development scores. A win needs new tasks from a separate author.
+
+## A LoRA trained on them
+
+It [repaired 8 of 24 without a thought and kept 13 of 15 facts](lora/RESULT.md), short of the 14 and 14 it needed. It learned syntax, not logic.
