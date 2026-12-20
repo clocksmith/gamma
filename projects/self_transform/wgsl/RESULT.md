@@ -50,3 +50,7 @@ No answer was cut. Of the 18 misses without notes, 13 did not compile. An edit h
 ## A LoRA trained on them
 
 It [repaired 8 of 24 without a thought and kept 13 of 15 facts](lora/RESULT.md), short of the 14 and 14 it needed. It learned syntax, not logic.
+
+## Is there anything left to learn?
+
+Yes. On [48 new tasks from a separate author](sealed/RESULT.md), mostly logic faults, thinking repaired 44 and answering at once 27.

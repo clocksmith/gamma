@@ -79,7 +79,9 @@ both together. Trace what connects, which weights change and when.
 The owner’s [shortlist](SPECIALTIES.md) from 2026-12-18 includes rhyming
 poetry, odd-one-out word puzzles and WGSL writing or repair. The [WGSL repair
 set](wgsl/RESULT.md) missed its quality gate. Four of six misses in the
-best setting were cut short.
+best setting were cut short. On [48 new tasks](wgsl/sealed/RESULT.md),
+thinking repaired 44 and answering at once 27, so an edit could aim to reach
+thinking's answers without the thought.
 
 ## Other goals
 
