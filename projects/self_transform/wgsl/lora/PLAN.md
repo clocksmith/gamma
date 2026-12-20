@@ -13,3 +13,5 @@ Headroom check: without a thought Inkling repairs [6 of 24](../RESULT.md#without
 **The LoRA becomes the source specialist** if it solves at least 14 of 24 without notes and keeps at least 14 of the 15 factual answers. That is four above the notes and within one of thinking. Report repairs and losses against the no-thought arm, adapter size, fitting time and serving time either way.
 
 **What this cannot show.** The session that wrote the repair examples also wrote the 24 tasks and had seen Inkling's mistakes on them. This is a development score. If the LoRA passes, a separate author writes fresh tasks before any claim, and only then do we fit functions to replace it.
+
+**Change before any training.** The first version would have crashed at its first checkpoint: it passed `sha` twice. The adapter hash is now `adapter`. [test_train.py](test_train.py) runs the whole loop on a tiny stand-in model. Data, settings and the acceptance rule did not change.

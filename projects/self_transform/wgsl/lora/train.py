@@ -150,7 +150,7 @@ def main():
             if step % a.every == 0 or step == total:
                 value = validate(session, held, step)
                 digest = lora.save(out / f'step-{step}.pt')
-                emit(event='saved', step=step, loss=value, sha=digest, **session.facts())
+                emit(event='saved', step=step, loss=value, adapter=digest, **session.facts())
                 best = min(best, (value, step))
     lora.off()
     check(stamps(session.weights) == initial, 'restore')
