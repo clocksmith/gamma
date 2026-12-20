@@ -3,7 +3,7 @@ Headroom check: rank 4 took 19% fewer steps than stock on the [first 240 questio
 
 # Does Swift save more thinking than one number can?
 
-**Draft, not launched.** [Exact characters](../../char/PLAN.md) goes first.
+**Frozen 2026-12-20, before launch.** It runs on Jupiter after the [character](../../char/trained/PLAN.md) runs ahead of it in the queue.
 
 **Written after the first Swift result, on new questions.** The first screen, its 75% limit and its verdict stay as recorded. This test has no percentage limit. The owner's coordinating agent relayed the request to go on with rank 4 and drop that limit.
 
@@ -16,7 +16,20 @@ Headroom check: rank 4 took 19% fewer steps than stock on the [first 240 questio
 
 **Why the rivals need no run of their own.** Until a cap or a push stops it, a thought is stock's own, token for token. [One stock thought](simple.py) therefore gives its length under every setting, and only the forced answer is read again. [A test](test_simple.py) shows this on a toy model. The worker also runs one cap and one push for real on the first 12 questions, and reads every stock thought again at its own full length. The run counts only if all 24 live thoughts, choices and step counts match, and all 240 full-length choices match stock's.
 
-**Settings** come from [thought lengths on the old questions](tune.py), never from answers. They are added here before launch.
+**Settings** come from [thought lengths on the old questions](tune.py), never from answers. [settings.json](settings.json) holds eight:
+
+| Setting | Steps on the old 240 | Share of stock's 38,380 |
+| --- | ---: | ---: |
+| `cap-133`, matched to rank 4's 31,055 | 31,037 | 80.9% |
+| `cap-160` | 34,103 | 88.9% |
+| `cap-120` | 28,944 | 75.4% |
+| `cap-100` | 25,132 | 65.5% |
+| `cap-80` | 20,718 | 54.0% |
+| `cap-60` | 15,960 | 41.6% |
+| `push-19.95`, the largest push tuned | 37,173 | 96.9% |
+| `push-19.0` | 37,619 | 98.0% |
+
+No push up to 20 came close to rank 4's steps, so six of the eight are caps. The first cap and the first push are the two run live.
 
 **Rule.** "Close" means at most five more answers lost than gained against stock, the accuracy limit of the first screen. The best simple setting is the close one with the fewest steps, or stock if none is close. It is picked with the answers in hand from eight settings, which favors the rivals. Rank 32 is not run: on the old questions it was right on everything rank 4 was, and on two more, in 129 fewer steps. So a pass here says nothing about rank 4 against other ranks, except in bytes. Rank 4 goes on only if all three hold:
 
@@ -36,4 +49,4 @@ Each step gap must stay below zero in the middle 95% of 10,000 draws of the 40 q
 
 **If rank 4 goes on:** the [60 nearby questions](../../char/neighbors.py), at once and after a thought. Then remove and restore its matrices by type and by block range. A reversible function is fitted only if some part carries the saving alone, and it meets new questions, rank 4, a compressed adapter of equal size and the best simple setting.
 
-**Limits.** Ordinary code answers every question, so this cannot show that the saving is useful. Stock is near the ceiling, so accuracy can show damage and not gain. These are new draws from the same 40 question makers, not questions by a separate author, so this is development evidence. The separately written set that the first plan promised is still owed before any claim about a replacement. The seed was drawn at random after the code was pinned, and the answers are hashed and pushed before grading.
+**Limits.** Ordinary code answers every question, so this cannot show that the saving is useful. Stock is near the ceiling, so accuracy can show damage and not gain. These are new draws from the same 40 question makers, not questions by a separate author, so this is development evidence. The separately written set that the first plan promised is still owed before any claim about a replacement. The 240 [new questions](requests.jsonl) were drawn with [the job sampler](../../../job_set/sample.py), six a job, avoiding the old 240 and the screen set. Its seed was drawn at random after the code was pinned. The seed and key are private until the answers are hashed and pushed: [PRIVATE.sha256](PRIVATE.sha256). Code is pinned in [MORE.sha256](MORE.sha256), questions and settings in [DATA.sha256](DATA.sha256).
