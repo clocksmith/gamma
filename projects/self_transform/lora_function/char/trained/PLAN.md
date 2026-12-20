@@ -11,7 +11,12 @@ Headroom check: stock got 36 of 120 on these operations, 41 with wrapped objects
 
 **Rule.** The adapter qualifies for replacement on these six operations if it gets at least 24 more right than stock under the [frozen score](../grade.py), and at least 24 more under the [second score](../content.py), which opens wrapped objects. If it passes only the first, we report better formatting and stop. If it fails, #4 is dropped as a first target and the next adapter in the [ranking](../../ADAPTER_RANKING.md) takes its place.
 
-**If it qualifies**, finding the updates that carry the skill starts at once on these questions. A replacement is then tested against the adapter on a third draw, with nearby abilities and exact undo. It must match or beat the adapter there.
+**Added before any answer, 2026-12-20**, from a reviewing agent:
+
+- Counting, finding and counting different characters gave 15 of the first run's 19 net gains. Those three are reported apart from reversing, picking and hyphens, under both scores. This does not change the rule.
+- If the adapter misses, its operations are not divided again. [Adapter #7](../../ADAPTER_RANKING.md) is next.
+
+**If it qualifies**, finding the updates that carry the skill starts at once on these questions. A replacement is then tested against the adapter on a third draw that repeats no question from the first two, with nearby abilities and exact undo. It must match or beat the adapter there. The report says which of the adapter's repairs survive.
 
 **Limits.** This does not compare the adapter with thinking. Ordinary code answers every question.
 

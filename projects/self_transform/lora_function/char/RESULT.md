@@ -11,7 +11,7 @@
 
 - **On familiar operations the gain is clear.** 20 gained against 1 lost has a two-sided sign-test probability of 0.00002. Finding a character went from 6 to 13 of 20, counting from 7 to 11, and counting different characters from 2 to 6.
 - **On new operations there is no gain.** The card reports 94 of 100 against 48 on untrained kinds of task. Our six new operations did not show that.
-- **Part of the gain is format.** Stock wrapped 53 answers in an object and the adapter wrapped none. With objects opened the lead is 10, not 18.
+- **Part of the gain is format.** Stock began 53 answers as an object, 49 of which the second score can open. The adapter began none that way. With objects opened the lead is 10, not 18.
 - **It answers in fewer steps:** 2,742 against 4,936.
 
 The card's 248 of 270 was not reproduced. Our questions are different and harder for stock too: it got 18% here and 48% on the card's. The install follows the author's merge script: the same file, the same scale of 2 and all 144 matrices. Ours stays in float32 and theirs is rounded to bf16. The stock weights came back exactly afterward.
