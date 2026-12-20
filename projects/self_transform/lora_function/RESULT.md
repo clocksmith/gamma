@@ -79,7 +79,25 @@ The coda row of 16 in the table above depended on the attention output and head 
 
 Eight-bit translation is exact because it stores the LoRA's own eight-bit numbers. At one bit, the best translation and the best curve are both the LoRA's signs with fitted sizes: 300 training steps did not improve either.
 
-This scores layer changes, not answers. [The next run](install.sh) installs one-bit translation, the arctangent and eight-bit translation with no LoRA loaded. [Run log](evidence/function01.jsonl) · [File hashes](FITTED-1.sha256)
+[Run log](evidence/function01.jsonl) · [File hashes](FITTED-1.sha256)
+
+## With the LoRA removed, a 3,524-byte file keeps 11 of 15 repairs and a 612-byte one keeps 1
+
+Each file was installed on stock weights with no LoRA loaded, used for all 16 requests, then undone. Stock solves none.
+
+| Installed file | Bytes | Repairs kept | Facts | New passes |
+| --- | ---: | ---: | ---: | ---: |
+| Translation, eight-bit | 3,524 | **11 of 15** | 15 of 15 | 1 |
+| Translation, one-bit | 612 | 1 of 15 | 15 of 15 | 0 |
+| Arctangent with offset, one-bit | 612 | 1 of 15 | 15 of 15 | 0 |
+
+**Curve against translation is inconclusive, because 612 bytes was too small for both.** Each keeps the same single repair, *studio*. Nothing separates them at that size.
+
+**Replacing the LoRA and undoing it works.** Each install and each undo took between 0.15 and 0.25 seconds on the CPU, and the stock weights were verified exactly after every file. The eight-bit file copies the selected updates almost perfectly. An exact copy of them keeps 12, and this lost one more, *field*.
+
+**Copying layer changes is a poor way to make a very small file.** Missing 44% to 46% of the change cost 11 of the selected updates' 12 repairs. ST15's [496-byte edit](../inkling_warp_v15/BITS-RESULT.md) was trained on the task instead and solved 12, 14 and 15 across three training orders. It edits different matrices, so this is a lead, not a comparison.
+
+[Request by request](evidence/grade-4.json) · [Locked outputs](OUTPUTS-4.sha256) · [Run log](evidence/install01.jsonl)
 
 ## Reweighting a matrix's own directions cannot copy the compact edit
 
