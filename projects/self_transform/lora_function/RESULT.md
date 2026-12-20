@@ -2,7 +2,7 @@
 
 **The compact edit's skill is in the value matrices, and mostly in the core. The public LoRA's is in its experts, and those in the last six blocks are enough while its other updates are on.** Development result on 16 known Hemlock requests. Four examples solve all 16. Rung 2.
 
-[Plan](PLAN.md) · [Locked outputs](OUTPUTS-1.sha256) · [Grades](evidence/grade-1.json) · [Run log](evidence/locate01.jsonl)
+[Plan](PLAN.md) · Locked outputs [1](OUTPUTS-1.sha256), [2](OUTPUTS-2.sha256) · Grades [1](evidence/grade-1.json), [2](evidence/grade-2.json) · [Run log](evidence/locate01.jsonl)
 
 Each cell is tasks solved, then how many of that specialist's own 15 repairs survive. Stock solves 0.
 
@@ -14,6 +14,16 @@ Each cell is tasks solved, then how many of that specialist's own 15 repairs sur
 | Stem, blocks 0–5 | 0 (0) | 15 (15) |
 | **Core, blocks 6–17** | **12 (12)** | **0 (0)** |
 | Coda, blocks 18–23 | 0 (0) | 13 (13) |
+
+| Compact edit, value matrices only | Solved (repairs kept) | One-bit size |
+| --- | ---: | ---: |
+| Core | 5 (4) | 564 bytes |
+| Stem and coda | 0 (0) | 564 bytes |
+| Stem and core | 9 (8) | 612 bytes |
+| **Core and coda** | **13 (12)** | **612 bytes** |
+| All blocks | 15 (14) | 660 bytes |
+
+**The core values are needed but not enough alone.** They keep 4 repairs, and the coda values lift that to 12 while doing nothing without the core. The [frozen rule](choose.py) picks core and coda values for the function fits: the smallest update that keeps at least 12.
 
 | Public LoRA without its query, key and value updates | Only this | Without this |
 | --- | ---: | ---: |
