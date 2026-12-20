@@ -3,7 +3,7 @@ Headroom check: Stock Inkling gets 238 of 240 of these questions right, so answe
 
 # Does Swift think less and stay right?
 
-**Draft. No weights are downloaded and nothing has run.** It freezes when the adapter files are hashed into `FREEZE.sha256`.
+**Frozen before any run.** Code is pinned in [FREEZE.sha256](FREEZE.sha256) and the adapter files, which match the hashes on Hugging Face, in [ADAPTERS.sha256](ADAPTERS.sha256). [Runner](teach.sh).
 
 [Swift](https://huggingface.co/Cold-ServeLabs/Swift-Inkling-2-Mini-Unofficial-LoRA/tree/dd2c21b28ffae370cd8fe5c45d0b2529e392d688) is an adapter for shorter thinking. Another lab extracted it from a fully trained model. Its card says the rank-32 file holds 87.0% of the trained change and the rank-4 file 72.4%, and that only the query, key, value and output matrices of attention changed, in all 24 blocks.
 
@@ -17,7 +17,7 @@ The [requests](../../brief/evidence/requests.jsonl), prompt, thinking level 0.2,
 
 **Rule.** An adapter qualifies as a teacher if it loses at most five more answers than it gains and spends at most 75% of stock's decode steps. Steps decide, because seconds depend on what else the machine is doing. Answers are hashed and committed before [grading](grade.py).
 
-- **`r32` qualifies:** remove and restore its matrices by type and by block, to find which ones shorten the thought. Block 23's output matrix goes first, because the card says one direction holds 88.9% of the change there. That is a guess about weight size, not a result about behavior.
+- **`r32` qualifies:** remove and restore its matrices by type and by block, to find which ones shorten the thought. The stored change is spread out: by squared size, output matrices hold 42%, queries 34%, values 15% and keys 9%, and no single matrix holds more than 4%. Block 23, where the card reports one dominant direction, holds 6% in all. Size does not say which matrices shorten the thought, so every type and block range gets tested.
 - **Only `r4` qualifies:** the same steps on `r4`.
 - **Neither qualifies:** Swift is set aside and the next adapter in the [ranking](../ADAPTER_RANKING.md) is checked.
 
