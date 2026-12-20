@@ -46,6 +46,7 @@ class Switch(unittest.TestCase):
                 got = [v for _, v in self.model.run()]
                 want = [1.] * 6 + [float(m) for m in mask for _ in range(12)] + [1.] * 6
                 self.assertEqual(got, want, mask)
+                self.assertEqual(''.join(self.model.visits), ''.join(m * 12 for m in mask))
             self.model.clear()
             self.assertEqual({v for _, v in self.model.run()}, {0.})
             self.assertTrue(all(x['self_attn.v_proj.linear.weight'] is y for x, y in zip(self.model.layers, self.before)))
