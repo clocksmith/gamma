@@ -28,3 +28,21 @@ With both corrected ([script](regrade.mjs), [output](evidence/regrade-2.txt)) th
 The room is in cost. The cheapest thinking arm spent 1,071 thinking tokens and 163 seconds a request to write about 99 tokens of answer. Misses repeat a few facts the model does not hold: `bitCount` for `countOneBits` in all three arms, and 64-bit types, `cross` on `vec2`, assigning to a swizzle or a parameter without the notes.
 
 These tasks were written by the session that will build the transformation. Nothing here is blind.
+
+## Without a thought
+
+Skipping the thought, Inkling repaired **6 of 24**, and **10 with the notes** ([plan](DIRECT.md), [locked outputs](OUTPUTS-3.sha256), [grades](evidence/grade-3.json)). The limit for trying a fit was 11, so a prepared edit for direct answers is worth building.
+
+| Arm | Solved | Compiled | Thinking tokens | Seconds |
+| --- | ---: | ---: | ---: | ---: |
+| 0.2, no thought | 6 | 11 | 0 | 465 |
+| 0.2, no thought, with notes | 10 | 18 | 0 | 777 |
+| 0.2, thinking (above) | 15 | 17 | 25,713 | 3,914 |
+
+With the [two faulty tasks corrected](evidence/regrade-3.txt) the direct arms solve 7 and 11, which is the limit itself. The other jobs on the machine differed between runs, so compare tokens before seconds.
+
+No answer was cut. Of the 18 misses without notes, 13 did not compile. An edit has to beat the notes at their cost and come close to thinking.
+
+## Repair examples for fitting
+
+[`repairs/`](repairs/) holds 299 broken versions of 90 correct helpers ([bank](repairs/bank.mjs), [breaker](repairs/break.mjs), [pairs](repairs/fit.jsonl)). None of the helpers is among the 24 tasks. The same session wrote the helpers and the tasks, and chose the kinds of damage after seeing Inkling's mistakes on the tasks. Scores on these 24 tasks are therefore development scores. A win needs new tasks from a separate author.
