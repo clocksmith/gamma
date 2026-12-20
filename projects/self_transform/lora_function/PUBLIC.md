@@ -1,0 +1,26 @@
+North-star link: [G4, replace one specialist](../GOALS.md#replace-one-specialist). A win shows a function of the stored weights compressing a working LoRA better than additive edits of the same size.
+Headroom check: stock solves 0 of 16 Hemlock requests and the public LoRA's experts 16. Four examples also solve all 16, so this can test the method but never its usefulness. A lead of three repairs is impossible at any size where a rival keeps 13 of 15.
+
+# Draft: the same question on the public LoRA
+
+**Not frozen.** Which expert updates to copy waits for [the last-blocks split](locate_coda.py). If those experts do not carry the skill alone, this plan is rewritten before anything is fitted.
+
+**Why a second target.** The compact edit is one shared row vector times one shared column vector, the same form as translation. The public LoRA's updates differ by matrix, so every method has to compress them. They are still additive updates, and nothing guarantees that stock weights predict them.
+
+**Recording.** Only the chosen expert updates are on. Record each projection's inputs and change, and the joint gated output, on identical routed inputs. Report how many experts never appear while fitting.
+
+**Files.** Four packed sizes: 16, 64, 256 and 1,024 KiB, counting masks, scales, indices, dictionaries and undo state. Five methods, each with the same number of choices at every size:
+
+1. Translation, refitted.
+2. A shared low-rank dictionary with quantized numbers for each expert.
+3. The LoRA itself, sparse and quantized, with bytes given to the experts that matter most in training.
+4. The nonlinear function.
+5. The same function reading shuffled weight partners.
+
+**Discovery.** Install all 20 on stock weights with no LoRA and show every request. The function earns a confirmation run at one size if it keeps at least 8 of the 15 repairs there, leads both its shuffled twin and the best additive file by three or more, keeps 14 of 15 facts and undoes exactly. It must not trail by three at any other size. Ties go to the smaller size.
+
+**Confirmation.** Those five exact files, once, with no refitting, on at least 32 requests from a separate author. A repair there is a request stock gets wrong and the public LoRA gets right. The function must keep at least half the repairs. Against each of the two rivals, the requests only it repairs must outnumber those only the rival repairs by an exact one-sided 5% test. Facts and undo as above.
+
+**If no size qualifies,** stop using functions of single stored weights at these sizes on this target, and move to functions that generate the edit's coefficients, then to [layer folding](../FOLDING.md). If the rivals already keep 13 of 15 at every size, report a ceiling, not a loss.
+
+This plan came from an eight-turn review loop between the working session and two reviewing sessions on 2026-12-19.

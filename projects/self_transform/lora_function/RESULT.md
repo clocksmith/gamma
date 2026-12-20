@@ -51,4 +51,4 @@ Another idea was to change how each stored matrix treats its own directions, as 
 
 The free method loses by a wide margin, and the matrix's own pairing does no better than a random one. This comparison is exploratory, because the four held requests also chose which translation to keep. Changes that mix different directions are not covered. [Run log](evidence/spectrum.jsonl).
 
-**This target favours translation.** The compact edit is one shared row vector times one shared column vector per family, the same form translation stores, at one bit per entry instead of eight. Functions of the weights are asked to copy something made without them. A loss here says little about a LoRA whose updates differ by matrix.
+**This target favours translation.** The compact edit is one shared row vector times one shared column vector per family, the same form translation stores, at one bit per entry instead of eight. Functions of the weights are asked to copy something made without them. A loss here says little about a LoRA whose updates differ by matrix. [The draft plan for one](PUBLIC.md) is next.
