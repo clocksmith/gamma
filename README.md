@@ -6,7 +6,11 @@ and Python programs. BITS studies how compact vocabularies encode and compose
 them. The shared Python toolkit inspects token probabilities, compares model
 runtimes, and runs controlled experiments.
 
-Gamma separates protocols, execution, and reporting—fixing datasets, budgets, and baselines beforehand, charging full costs, and preserving null results alongside wins. Explore the [catalogue roadmap](projects/algorithm_solver/catalogue/ROADMAP-v1.md), [durable goals](GOALS.md), [architecture](docs/ARCHITECTURE.md), and [documentation index](docs/README.md).
+Start with the [repository layout](docs/REPOSITORY_LAYOUT.md) for installation,
+workspace selection and recovery. Use [architecture](docs/ARCHITECTURE.md) to
+find who owns a change. For research, see the [durable goals](GOALS.md),
+[catalogue roadmap](projects/algorithm_solver/catalogue/ROADMAP-v1.md) and
+[documentation index](docs/README.md).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/readme/qwen-b1-development-card-dark.svg">
@@ -17,13 +21,10 @@ Gamma separates protocols, execution, and reporting—fixing datasets, budgets, 
 
 - **BITS (program composition):** pick a vocabulary and compose a program at [256.one/labs/two-button](https://256.one/labs/two-button/).
 - **Browser token game:** [gamma-web-game.web.app](https://gamma-web-game.web.app/).
-- **Python CLI:**
-  ```bash
-  python3 -m venv .venv
-  source .venv/bin/activate
-  pip install -r requirements.txt
-  python gamma.py game          # Also: comparison, benchmark, mind-meld
-  ```
+- **Python CLI** — [Install both packages](docs/REPOSITORY_LAYOUT.md#install-the-python-toolkit),
+  then run `gamma help comparison` or `python -m gamma help comparison`.
+  Help needs no model. Comparing predictions requires two provisioned models
+  whose backends expose logits. See the [comparison example](gamma/comparison/README.md).
 
 ## What is verified
 
@@ -36,28 +37,26 @@ Gamma separates protocols, execution, and reporting—fixing datasets, budgets, 
 
 ## Python CLI
 
-The main command is:
-
-```bash
-python gamma.py [command] [options]
-```
+Use the installed `gamma` command or `python -m gamma`. Both call
+[`gamma.cli.main`](gamma/cli.py). The root [`gamma.py`](gamma.py) is kept for
+[compatibility](docs/REPOSITORY_LAYOUT.md#compatibility-launchers).
 
 | Surface | Command or link | Use |
 | --- | --- | --- |
-| Game and chat | `python gamma.py game` | Explore next-token prediction and model choices. |
-| Comparison | `python gamma.py comparison` | Compare model outputs and decoding behavior. |
-| Benchmarking | `python gamma.py benchmark` | Measure throughput, latency, output quality, or code generation. |
-| Mind Meld | `python gamma.py mind-meld` | Coordinate and route across active model engines. |
+| Game and chat | `gamma game` | Explore next-token prediction and model choices. |
+| Comparison | `gamma comparison` | [Compare next-token predictions](gamma/comparison/README.md). |
+| Benchmarking | `gamma benchmark` | Measure throughput, latency, output quality, or code generation. |
+| Mind Meld | `gamma mind-meld` | Coordinate and route across active model engines. |
 | State-log context | `python -m gamma.core.state_context events.txt --query 'READ REG_03 =>'` | Keep the requested state's source dependencies while discarding irrelevant events. |
 | Integrations | [`integration guide`](docs/integration-guide.md) | Connect APIs, MCP, and external backends. |
 
-Use the command help for workload-specific options:
+For workload options, ask the installed command for help.
 
 ```bash
-python gamma.py help benchmark
-python gamma.py help codegen
-python gamma.py game --comparison --help
-python gamma.py mind-meld --help
+gamma help benchmark
+gamma help codegen
+gamma comparison --help
+gamma mind-meld --help
 ```
 
 The [state-log compiler](gamma/core/state_context.py) runs on CPU without a model.
@@ -76,6 +75,9 @@ It changes the approach while holding the evaluation benchmark, success metric,
 objective, control environment, and replication contract fixed. The method
 helps attribute a measured change to the approach; it does not make a weak
 benchmark or an incomplete replication valid.
+
+Fix the dataset, budget and baseline before a run. Keep results separate from
+the protocol and preserve failures alongside gains.
 
 For each experiment, record the named baseline, changed inputs, evaluation set,
 metric, runtime, and replication result. The [SAME-R protocol](projects/samer/README.md)

@@ -11,14 +11,21 @@ Provide reproducible model, capability-transfer and algorithmic-composition rese
 ## Authority
 
 Owns evaluation, distillation, composition, authorized compression research and evidence.
+The [Python toolkit](gamma/CATSCAN.md) owns CLI workflows. The
+[core package](gamma-core/CATSCAN.md) owns reusable primitives. [Applications](apps/README.md)
+and [research projects](projects/CATSCAN.md) own their own release and study decisions.
+See [architecture](docs/ARCHITECTURE.md) for dependency direction and the
+[repository layout](docs/REPOSITORY_LAYOUT.md) for setup and recovery.
+
 Doppler owns production inference, Doe compiler/runtime correctness, Reploid rooms,
 and 256one production editor hosting.
 
 ## Scope
 
-Model engines, benchmarks and comparison under `gamma/`; translation/WGSL distillation,
-SAME-R and algorithm-solving research under `projects/`; game simulations.
-`projects/enwiki9/` is archived.
+The supported Python commands `gamma` and `python -m gamma` share a
+[dispatcher](gamma/cli.py). [`gamma.py`](gamma.py) is a compatibility launcher.
+Research includes translation and WGSL distillation, SAME-R, Self-Transform
+and algorithm solving. Gamma retains the evidence from the retired enwiki9 study.
 
 ## Contracts
 

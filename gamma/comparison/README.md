@@ -1,126 +1,57 @@
-# Comparison Module
+# Compare next-token predictions
 
-Direct head-to-head comparison of multiple language models.
+Use `gamma comparison` to see how at least two models predict the next token
+of the same text. Expect an interactive prompt. Each round extends one shared
+text, so the models keep seeing the same passage.
 
-## What's Here
+## Run a comparison
 
-- **comparison_mode.py** - Main comparison engine with side-by-side model evaluation
+[Install the toolkit and a backend](../../docs/REPOSITORY_LAYOUT.md#install-the-python-toolkit).
+Run `gamma help comparison` for the command shape, or `gamma comparison --help`
+for the parser's options. The equivalent module command is `python -m gamma comparison`.
 
-## Quick Start
-
-```python
-from gamma.comparison.comparison_mode import ComparisonMode
-
-# Models as list of (engine, model_name) tuples
-models = [
-    ("pytorch", "google/gemma-2-2b-it"),
-    ("ollama", "qwen2:7b")
-]
-
-# Run comparison
-comparison = ComparisonMode(models, args)
-comparison.run_comparison()  # Note: method is run_comparison(), not run()
-```
-
-## Features
-
-### Side-by-Side Comparison
-
-Compare how different models complete the same prompt:
-
-```
-Model A: "The quick brown fox jumps..."
-Model B: "The quick brown fox leaps..."
-Model C: "The quick brown fox bounds..."
-```
-
-### Probability Analysis
-
-See which model is most confident in its predictions:
-
-```
-Token: "jumps"
-  Model A: 85% confidence
-  Model B: 72% confidence
-  Model C: 68% confidence
-```
-
-### Interactive Evaluation
-
-Choose which model's output you prefer:
-
-```
-Which output do you prefer?
-1. Model A's prediction
-2. Model B's prediction
-3. Model C's prediction
-```
-
-## Command Line Usage
+For a local PyTorch comparison, set `MODEL_A` and `MODEL_B` to the absolute
+paths of two different, already provisioned model directories. Each needs a
+compatible tokenizer and weights. Use different final directory names, with
+no trailing slash, and enough memory for both models at once.
 
 ```bash
-# Run comparison from gamma.py
-python3 gamma.py comparison
-
-# Specify models
-python3 gamma.py comparison --models gpt-4 claude-3 llama-2
+gamma comparison --models "pytorch:${MODEL_A:?Set MODEL_A}" "pytorch:${MODEL_B:?Set MODEL_B}" --steps 5
 ```
 
-### Arguments
+The [argument parser](../game/cli/commands.py) accepts `--models` and
+`--comparison-models`. Each argument is `engine:model`. Without an engine
+prefix, Gamma assumes PyTorch. Without a model list, it asks you to select
+models interactively.
 
-| Argument | Description |
-|----------|-------------|
-| `--steps N` | Number of tokens to generate (rounds of comparison) |
-| `--temperature T` | Sampling temperature |
-| `--top-k K` | Top-k sampling parameter |
-| `--top-p P` | Top-p (nucleus) sampling parameter |
-| `--show-attention` | Display attention weights for each model |
-| `--player-choice-mode` | Let player vote on which model's prediction to use |
-| `--verbose` | Show detailed output |
+**Both engines must expose logits.** Logits are the next-token scores from
+which Gamma computes probabilities. The [capability registry](../engines/capability_registry.py)
+marks PyTorch as providing logits. Gamma’s Ollama integration supports text
+streaming and lacks logits.
+The [validator](../core/model_validator.py) rejects a backend without logits.
+If fewer than two eligible models load, the comparison stops. An older
+top-level help example pairs PyTorch with Ollama and cannot satisfy this check.
 
-## How It Works
+## Follow one request
 
-The comparison mode runs a token-by-token comparison loop:
+1. [`gamma.cli.main`](../cli.py) sends `comparison` to the [router](../core/cli_router.py).
+   It passes `--comparison` to the game CLI.
+2. [`run_comparison_mode`](../game/cli/main.py) parses model identifiers and
+   calls [`ComparisonMode.load_models`](comparison_mode.py). Eligible backends
+   come from [`get_engine`](../engines/engine_factory.py).
+3. [`run_comparison`](comparison_mode.py) calls the [engine interface](../core/engine_interface.py)
+   to encode the text, predict a token, read the five leading probabilities
+   and decode the selected token. Each backend tokenizes the updated text again.
 
-1. **Load Models** - All specified models are loaded into memory
-2. **Initialize Context** - Each model encodes the starting prompt
-3. **Prediction Round** - Each model predicts the next token
-4. **Display Comparison** - Shows top-5 predictions from each model side-by-side
-5. **Agreement Analysis** - Calculates consensus and confidence metrics
-6. **Token Selection** - Uses majority vote or highest-confidence model's prediction
-7. **Update Context** - All models update their context with the selected token
-8. **Repeat** - Continue for `--steps` rounds or until EOS
+## Read the result
 
-### Player Choice Mode
+A strict majority of matching token text determines the next token. Otherwise
+Gamma uses the highest-confidence model's choice by default. Adjust sampling
+with `--temperature`, `--top-k` and `--top-p`. Attention display also depends
+on backend support. The speed column times `predict_next` alone. Use the
+[benchmark guide](../../docs/BENCHMARKING.md) for performance studies.
 
-With `--player-choice-mode`, you can vote on which model's prediction to use:
-
-```
-Which model's prediction seems most appropriate?
-  1. gemma-2-2b-it: 'jumps' (85% confidence)
-  2. qwen2-7b: 'leaps' (72% confidence)
-Select model (1-2): _
-```
-
-## Final Statistics
-
-After the comparison ends, you'll see:
-
-- **Agreement Rate** - How often all models predicted the same token
-- **Average Confidence** - Per-model confidence scores
-- **Prediction Speed** - Per-model inference times
-- **Player Selection Scores** - Vote counts (in player choice mode)
-
-## Use Cases
-
-- **Model Selection** - Find the best model for your use case
-- **Confidence Analysis** - See which models are most confident
-- **Speed Comparison** - Benchmark inference times
-- **Behavior Analysis** - Understand model differences
-
-## See Also
-
-- **[Main README](../../README.md)** - GAMMA overview
-- **[Engines](../engines/README.md)** - Supported engine backends
-- **[Mind Meld](../mind_meld/README.md)** - Multi-model collaboration
-- **[Game Module](../game/README.md)** - Interactive game
+The current [implementation](comparison_mode.py) uses the last part of a model
+path as its display and context key. Equal names can overwrite a context.
+Leave `--player-choice-mode` off for paths containing a slash because the vote
+counter uses the full model name while the displayed choices use short names.

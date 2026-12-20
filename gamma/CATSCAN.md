@@ -13,11 +13,19 @@ Execute Gamma's supported interactive, comparison, benchmark, and coordination c
 
 ## Scope
 
-- Applies to runtime orchestration and shared Python behavior under `gamma/`.
+- The [command router](core/cli_router.py) selects a workflow. The
+  [engine interface](core/engine_interface.py) defines common operations and
+  the [registry](engines/capability_registry.py) records backend capabilities.
+- The [core adapter](core/gamma_core_adapter.py) connects the toolkit to the
+  independently packaged [gamma-core](../gamma-core/CATSCAN.md).
 
 ## Contracts
 
-- Input: CLI requests routed by [`gamma.py`](../gamma.py) and repository configuration.
+- The installed [`gamma` command](../pyproject.toml) and
+  [`python -m gamma`](__main__.py) call [`gamma.cli.main`](cli.py).
+  [`gamma.py`](../gamma.py) is a compatibility launcher.
+- [Workspace and source settings](../docs/REPOSITORY_LAYOUT.md#workspaces-and-packages)
+  control resource lookup and development imports.
 - Output: Typed runtime behavior, errors, events, and command results.
 
 ## Invariants
