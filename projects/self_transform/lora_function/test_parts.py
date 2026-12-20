@@ -31,11 +31,19 @@ class Parts(unittest.TestCase):
 
     def test_a_part_and_its_complement(self):
         self.assertEqual(chosen('all'), WHOLE)
-        for part in ('gate', 'look', 'carry', 'core', 'core+look'):
+        for part in ('gate', 'qk', 'relpos', 'vo', 'core', 'core+qk'):
             self.assertEqual(chosen(part) | chosen('no-' + part), WHOLE)
             self.assertFalse(chosen(part) & chosen('no-' + part))
-        self.assertEqual(chosen('core+look'), chosen('core') & chosen('look'))
+        self.assertEqual(chosen('core+qk'), chosen('core') & chosen('qk'))
         self.assertEqual(len(chosen('core')), 72)
+
+    def test_sizes_and_equal_parts(self):
+        self.assertEqual({p: len(k) for p, k in parts.select(['all', 'no-qk', 'no-relpos', 'no-gate'], WHOLE).items()},
+                         {'all': 144, 'no-qk': 96, 'no-relpos': 120, 'no-gate': 120})
+        five = {k for k in WHOLE if k[1] != 'o_proj.gate_proj'}
+        for bad in (['no-gate'], ['gate'], ['core', 'core'], ['vo', 'no-vo', 'no-no-vo']):
+            with self.assertRaises(ValueError):
+                parts.select(bad, five)
 
     def test_refuses_an_unknown_part(self):
         with self.assertRaises(ValueError):

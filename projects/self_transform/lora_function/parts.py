@@ -20,13 +20,14 @@ import think
 from common import check, clock, log, sha, write
 from inkling import TOKENIZER
 
-KINDS = dict(gate=('o_proj.gate_proj',), look=('q_proj.linear', 'k_proj.linear', 'relative_position_bias.linear'),
-             carry=('v_proj.linear', 'o_proj.linear'))  # what scales the output, where attention looks, and what it carries
+# what scales the output, what attention matches on, how distance counts, and what it carries
+KINDS = dict(gate=('o_proj.gate_proj',), qk=('q_proj.linear', 'k_proj.linear'), relpos=('relative_position_bias.linear',),
+             vo=('v_proj.linear', 'o_proj.linear'))
 RANGES = dict(stem=range(6), core=range(6, 18), coda=range(18, 24))
 
 
 def keep(part):
-    """`core` keeps one range or kind of matrix, `no-core` keeps all the rest, and `core+look` keeps what is in both."""
+    """`core` keeps one range or kind of matrix, `no-core` keeps all the rest, and `core+qk` keeps what is in both."""
     if part == 'all':
         return lambda block, site: True
     if part.startswith('no-'):
@@ -38,9 +39,17 @@ def keep(part):
     return lambda block, site: all(site in KINDS[n] if n in KINDS else block in RANGES[n] for n in names)
 
 
+def select(parts, pairs):
+    """The matrices each part keeps. Empty parts and parts equal to another one or to the whole adapter are refused."""
+    kept = {p: frozenset(k for k in pairs if keep(p)(*k)) for p in parts}
+    if not all(kept.values()) or len(set(kept.values())) < len(parts) or any(k == set(pairs) for p, k in kept.items() if p != 'all'):
+        raise ValueError(f'empty or equal parts { {p: len(k) for p, k in kept.items()} }')
+    return kept
+
+
 @torch.inference_mode()
 def execute(args):
-    check(torch.get_num_threads() == 6 and len(set(args.parts)) == len(args.parts), 'worker configuration')
+    check(torch.get_num_threads() == 6, 'worker configuration')
     root = Path(os.environ['MODEL'])
     check(sha(root/'tokenizer.json') == TOKENIZER, 'tokenizer')
     tok = Tokenizer.from_file(str(root/'tokenizer.json'))
@@ -48,8 +57,7 @@ def execute(args):
     check(all(x is not None for x in marks), 'special tokens')
     prepared = [(r['id'], ask.prompt(tok, r, '0', args.window, args.answer)) for r in map(json.loads, args.questions.read_text().splitlines())]
     pairs = adapter.load(args.adapter, list(adapter.SITES) if args.gate else ask.SITES)
-    sizes = {p: sum(keep(p)(*k) for k in pairs) for p in args.parts}
-    check(all(sizes.values()), f'empty part {sizes}')
+    kept = select(args.parts, pairs)
     cpu.guard(60)
     args.output.mkdir(mode=0o700)
     model = passes.Folded(root)
@@ -69,7 +77,7 @@ def execute(args):
                       'steps', record['steps'], flush=True)
         check(all(x[k] is stock[i][k] for i, x in enumerate(model.layers) for k in x), 'undo ' + part)
         write(out/'receipt.json', dict(
-            model=cpu.PIN, tokenizer=TOKENIZER, torch=torch.__version__, part=part, pairs=sizes[part], of=len(pairs), level='0',
+            model=cpu.PIN, tokenizer=TOKENIZER, torch=torch.__version__, part=part, pairs=len(kept[part]), of=len(pairs), level='0',
             window=args.window, answer_cap=args.answer, adapter=sha(args.adapter/'adapter_model.safetensors'), count=len(prepared),
             data=sha(args.questions), answers=sha(out/'answers.jsonl'), worker=sha(__file__), decoder=sha(generate.__file__), threads=6,
             lanes=generate.LANES, parity=parity, serve_ns=clock() - begin, cpu_seconds=time.process_time()))
