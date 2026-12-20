@@ -19,7 +19,7 @@ With the [two faulty tasks corrected](../evidence/regrade-4.txt) the LoRA solves
 
 ## Why it stopped at syntax
 
-Compiling rose from 11 to 16, solving only from 6 to 8. Eight of the 16 misses compile and give wrong numbers on some inputs. `ceil_div` overflows for large values, `half_round` goes through a 32-bit float and loses precision, and `second_max` starts both running values at the same element.
+Compiling rose from 11 to 16, solving only from 6 to 8. Eight of the 16 misses compile and give wrong numbers on some inputs. `ceil_div` overflows for large values, `half_round` uses `round`, which sends ties to the even number instead of away from zero, and `second_max` starts both running values at the same element.
 
 The examples did not teach that. Of the 299, 247 are repaired by changing one line, and 212 do not compile as given. The tasks need more: the LoRA itself changed two or more lines in 17 of 24. This fits the results, but no run has tested it.
 
