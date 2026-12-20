@@ -14,6 +14,10 @@ on one resident Inkling 2 Mini. Stock Inkling supplies the control.
 
 ### Replace one specialist
 
+Use the [existing-adapter ranking](lora_function/ADAPTER_RANKING.md) to pick
+a source LoRA. The 64 candidates are ranked by expected ease of distillation,
+not by verified skill transfer.
+
 1. **Locate the skill.** Start with a LoRA that fixes real mistakes.
    Compare the full adapter, the suspected updates alone, and the adapter
    without them. Remove and restore groups of updates to find which ones
