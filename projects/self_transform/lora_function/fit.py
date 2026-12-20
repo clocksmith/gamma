@@ -50,20 +50,23 @@ def load(folder, hashes, layers, families, blob, library):
     return sites
 
 
-def installed(sites, kept):
-    """Error of the packed file itself on both unfitted splits: install it on a copy of the stock weights and compare outputs."""
+def installed(sites, kept, split):
+    """Error of the packed file itself on one unfitted split: install it on a copy of the stock weights and compare outputs."""
     shape = fn.FUNCTIONS[kept['name']][0]
-    errors = dict(choose={}, validation={})
+    errors = {}
     for i, gain in kept['gains'].items():
         s, (k, c) = sites[i], kept['curve'][i % 4]
         w = s['w'].clone()
         fn.apply(w, lambda z, k=k, c=c: shape(z, k, c), *kept['factors'][i % 4], gain, kept['sigma'][i], 1)
-        for split in errors:
-            x, y = s[split]
-            errors[split][i] = float((x @ (w - s['w']).T - y).square().sum() / y.square().sum())
+        x, y = s[split]
+        errors[i] = float((x @ (w - s['w']).T - y).square().sum() / y.square().sum())
         fn.apply(w, lambda z, k=k, c=c: shape(z, k, c), *kept['factors'][i % 4], gain, kept['sigma'][i], -1)
         check(t.equal(w, s['w']), 'function undo')
     return errors
+
+
+def mean(d):
+    return math.fsum(d.values()) / len(d)
 
 
 def fit(name, bits, origin, sites, families, source, steps, seed):
@@ -115,8 +118,6 @@ def fit(name, bits, origin, sites, families, source, steps, seed):
                     curve={f: v.detach().tolist() for f, v in curve.items()},
                     gains={i: unit[i]*float(beta[place[i]]) for i in sites}, sigma={i: sites[i]['sigma'] for i in sites})
 
-    def mean(d):
-        return math.fsum(d.values()) / len(d)
     errors = held('choose')
     best = (mean(errors), 0, state(), errors)
     first = best[0]
@@ -145,10 +146,10 @@ def fit(name, bits, origin, sites, families, source, steps, seed):
             z = shape(sites[next(i for i in sites if i % 4 == f)]['u'], k, c).double()
             flat[f] = float(z.mean().square() / z.square().mean())
     blob = fn.pack(*(kept[k] for k in ('name', 'bits', 'factors', 'curve', 'gains', 'sigma')))
-    real = installed(sites, fn.unpack(blob, SHAPES))
-    emit(event='fitted', name=name, bits=bits, origin=origin, estimate=error, choose=mean(real['choose']), error=mean(real['validation']), start=first, step=at,
-         curve=kept['curve'], flat=flat, bytes=len(blob), sites=real['validation'], seconds=time.perf_counter()-start)
-    return mean(real['choose']), mean(real['validation']), blob
+    choose = mean(installed(sites, fn.unpack(blob, SHAPES), 'choose'))
+    emit(event='fitted', name=name, bits=bits, origin=origin, estimate=error, choose=choose, start=first, step=at,
+         curve=kept['curve'], flat=flat, bytes=len(blob), seconds=time.perf_counter()-start)
+    return choose, blob
 
 
 if __name__ == '__main__':
@@ -172,11 +173,29 @@ if __name__ == '__main__':
     check(sha(blob) == '5f8055c51b638e437744f0643d39cf519daa5fbb3ab1842e754e2818c0c9e197', 'packet')
     sites = load(a.located, hashes, a.layers, a.families, blob, a.library)
     emit(event='loaded', sites=len(sites), names=a.names, bits=a.bits, steps=a.steps)
+    saved = {}
     for bits in a.bits:
         for name in a.names:
             tried = [(*fit(name, bits, origin, sites, a.families, decode(blob), a.steps, 91), origin) for origin in a.origins]
-            _, error, packed, origin = min(tried, key=lambda z: z[0])
+            choose, packed, origin = min(tried, key=lambda z: z[0])
             path = a.out / f'{name}-{bits}.stfn'
             path.write_bytes(packed)
-            emit(event='saved', name=name, bits=bits, origin=origin, error=error, bytes=len(packed), sha=sha(path.read_bytes()))
-    emit(event='complete', fits=len(a.bits)*len(a.names))
+            saved[name, bits] = choose
+            emit(event='saved', name=name, bits=bits, origin=origin, choose=choose, bytes=len(packed), sha=sha(path.read_bytes()))
+    # Name the winner at each size before any validation error exists, then score every finished file once.
+    winner = {}
+    for bits in a.bits:
+        rivals = [n for n in a.names if n != 'constant']
+        if rivals:
+            winner[bits] = min(rivals, key=lambda n, bits=bits: saved[n, bits])
+            emit(event='winner', bits=bits, name=winner[bits], choose=saved[winner[bits], bits])
+    scores = {}
+    for name, bits in saved:
+        errors = installed(sites, fn.unpack((a.out / f'{name}-{bits}.stfn').read_bytes(), SHAPES), 'validation')
+        scores[name, bits] = mean(errors)
+        emit(event='scored', name=name, bits=bits, error=scores[name, bits], sites=errors)
+    for bits, name in winner.items():
+        if ('constant', bits) in scores:
+            less = 1 - scores[name, bits] / scores['constant', bits]
+            emit(event='verdict', bits=bits, winner=name, less_error_than_translation=less, decides=bits == 1, nonlinear_helps=less >= .1)
+    emit(event='complete', fits=len(saved))
