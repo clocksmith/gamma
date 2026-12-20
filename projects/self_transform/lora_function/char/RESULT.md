@@ -18,7 +18,7 @@ The card's 248 of 270 was not reproduced. Our questions are different and harder
 
 The adapter's answers were [hashed](OUTPUTS.sha256) and pushed in `0691b72f0` before grading. Full tables: [frozen score](evidence/adapter1/grade-direct.json), [second score](evidence/adapter1/content-direct.json).
 
-**Next.** A [fresh test](trained/PLAN.md) asks only the six familiar operations, with the same margin. It was chosen after seeing this result, so it can support a claim about those operations only. Stock after a thought is still answering, and the comparison with thinking waits for it.
+**Then.** A [fresh test](trained/RESULT.md) on only the six familiar operations missed too: 100 against 82 where 24 more was needed, and a lead of 7 with objects opened. #4 is dropped as the first target. Stock after a thought is still answering, and the comparison with thinking waits for it.
 
 **A reviewer read the key.** At 20:19 UTC on 2026-12-20 a reviewing agent read this draw's private key to count answers on 12 questions. Both at-once runs had already been locked and graded. Stock's thinking pass on the same questions was still running. Model answers cannot change because a reviewer saw the key, and the thinking answers are locked before grading as planned. But grading of this draw is not blind to reviewers from then on. The [fresh test's](trained/PLAN.md) key stays unread by reviewers until both of its runs are locked.
 
