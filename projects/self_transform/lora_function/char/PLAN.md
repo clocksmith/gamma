@@ -27,3 +27,5 @@ Code is pinned in [FREEZE.sha256](FREEZE.sha256).
 ## Changes before grading
 
 On 2026-12-20, with stock still answering and no answer read or graded, the headroom check was made to follow from the rule. The first version opened if thinking missed at least 24 of 240 or if answering at once trailed thinking by at least 24. It could close on an adapter that would pass: stock at 210 at once and 217 after a thought leaves room for a gain of 24. The rule for the adapter did not change. The result will say whether the old check would have decided differently.
+
+**Grading in two steps, 2026-12-20.** Stock finished answering at once while the thinking pass was still running, with 36 of 240 answers written. The room check uses only the at-once answers, so those are locked in [OUTPUTS.sha256](OUTPUTS.sha256) and graded first. The thinking pass is already running with fixed code and questions, and nothing from this grade reaches it. Its answers are locked and graded when it ends. Only then can the old check be compared and the adapter be judged.
