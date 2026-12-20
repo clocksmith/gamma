@@ -29,3 +29,8 @@ The prediction fails if a nonlinear function leaves at least 10% less held-out r
 ## 3. After that
 
 Step 2's details, including sizes, get their own frozen file before the fits run. Any function that survives still has to be tried on a task where examples do not already win.
+
+## Corrections before any scoring
+
+- The public specialist's `only_stem`, `only_core` and `only_coda` arms leave its attention output updates and vocabulary head on. They can show that a block's experts are enough **with those on**, never alone. The `no_experts` arm shows what those solve without any experts. If a block passes this way, rerun it with everything else off before calling it the carrier. [grade.py](grade.py) words the verdicts accordingly.
+- Step 2 fits the exact weight change the installed edit makes and scores each function from its packed file. Eight-bit translation can copy the target by construction, so it is a check. The one-bit comparison decides.

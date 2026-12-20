@@ -25,17 +25,22 @@ for path in sorted(folder.glob('*.predictions')):
                            passed=sorted(k for k, v in report['items'].items() if v['pass_native']))
 
 
-def verdict(only, without):
+def verdict(only, without, kept=''):
+    """kept names the updates left on in the 'only' arm. With any left on, nothing is shown to work alone."""
+    if only >= 12 and kept:
+        return f'enough with {kept} on, ' + ('and needed' if without <= 3 else 'but another route remains')
     if only >= 12:
         return 'carries the skill' if without <= 3 else 'enough alone, but another route remains'
-    return 'needed, not enough alone' if without <= 3 else 'neither needed nor enough'
+    short = f'enough with {kept} on' if kept else 'enough alone'
+    return f'needed, not {short}' if without <= 3 else f'neither needed nor {short}'
 
 
 rules = {}
 for side, groups in (('compact', ('q', 'k', 'v', 'stem', 'core', 'coda')), ('public', ('stem', 'core', 'coda'))):
     for g in groups:
         if {f'{side}_only_{g}', f'{side}_drop_{g}'} <= arms.keys():
-            rules[f'{side} {g}'] = verdict(arms[f'{side}_only_{g}']['solved'], arms[f'{side}_drop_{g}']['solved'])
+            rules[f'{side} {g}'] = verdict(arms[f'{side}_only_{g}']['solved'], arms[f'{side}_drop_{g}']['solved'],
+                                          'attention output and head' if side == 'public' else '')
 for name, only, without in (('public experts', 'public_experts', 'public_no_experts'), ('public head', 'public_head', 'public_no_head')):
     if {only, without} <= arms.keys():
         rules[name] = verdict(arms[only]['solved'], arms[without]['solved'])
