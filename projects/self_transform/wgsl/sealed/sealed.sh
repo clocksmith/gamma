@@ -7,7 +7,7 @@ mkdir "$out"
 export CUDA_VISIBLE_DEVICES='' ROCR_VISIBLE_DEVICES='' HIP_VISIBLE_DEVICES='' VK_DRIVER_FILES=/dev/null VK_ICD_FILENAMES=/dev/null PYTHONDONTWRITEBYTECODE=1
 : "${MODEL:?provisioned Inkling directory}"
 for f in WORKER THINK PASSES WGSL DIRECT; do sha256sum --quiet -c $f.sha256; done
-test "$(sha256sum < "$requests" | cut -d' ' -f1)" = e49450964bd2a26bd71398b1d3813893b37d62bd6c2d0bf935e98ee187cfc7eb
+test "$(sha256sum < "$requests" | cut -d' ' -f1)" = c3c23d25b267a795e8b89381c10c1685e7eadce6d3f4397520510b087929eaf6
 export OMP_NUM_THREADS=6 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=6 OMP_DYNAMIC=false
 rc=0
 for job in "direct direct.py" "think generate.py"; do
