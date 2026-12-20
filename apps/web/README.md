@@ -11,29 +11,31 @@ A browser-based game where you guess the next token an LLM will generate.
 - Attention heatmap showing token influence (when model supports it)
 - Multiple model options from small (135M) to experimental (3B)
 
-## Tech Stack
+## Browser entry point
 
-- **Inference**: Transformers.js with WebGPU/WASM
-- **Build**: None (static ES modules served directly)
-- **Hosting**: Firebase
-
-## Source of Truth
-
-- Edit files directly in `apps/web/`
-- Do not commit generated bundles under `apps/web/dist/`
-
-## Models
-
-Small models work on most devices. Experimental models may fail on some hardware.
+[`index.html`](index.html) loads [`app.js`](app.js) as an ES module and creates a
+`GammaApp` for the `gamma-root` element. The page then calls `app.init()`. Edit the modules and
+[styles](styles/gamma-theme.css) directly. The game uses Transformers.js and a
+WebGPU or WASM backend. Model availability depends on the browser and device.
 
 ## Development (static only)
 
+From the Gamma repository root, serve the application directory.
+
 ```bash
-cd gamma/apps/web
-python3 -m http.server 5173
+cd apps/web
+python3 -m http.server 5173 --bind 127.0.0.1
 ```
 
+Open [the local game](http://127.0.0.1:5173/). Choosing a model can download
+weights. Inspecting the static entry point requires no model.
+
 ## Deploy
+
+[Firebase Hosting](firebase.json) serves the current `apps/web/` directory
+and rewrites unmatched paths to `/index.html`. There is no build step.
+Keep `dist/` out of version control. Only for an authorized release, run the
+following from `apps/web/`.
 
 ```bash
 firebase deploy

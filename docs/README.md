@@ -1,6 +1,8 @@
 # GAMMA Documentation
 
-This directory is the canonical documentation index for GAMMA.
+Start with [what to run or change](SURFACES.md) for the Python comparison
+command, the web game and the Self-Transform studies. The [glossary](GLOSSARY.md)
+distinguishes software features, research evidence and run permissions.
 
 ## Architecture Map
 

@@ -6,11 +6,13 @@ and Python programs. BITS studies how compact vocabularies encode and compose
 them. The shared Python toolkit inspects token probabilities, compares model
 runtimes, and runs controlled experiments.
 
-Start with the [repository layout](docs/REPOSITORY_LAYOUT.md) for installation,
-workspace selection and recovery. Use [architecture](docs/ARCHITECTURE.md) to
-find who owns a change. For research, see the [durable goals](GOALS.md),
-[catalogue roadmap](projects/algorithm_solver/catalogue/ROADMAP-v1.md) and
-[documentation index](docs/README.md).
+[Start here](docs/SURFACES.md) to **compare models**, **edit the web game**
+or **check an Inkling claim**. The [repository layout](docs/REPOSITORY_LAYOUT.md)
+covers installation and recovery. [Architecture](docs/ARCHITECTURE.md) maps
+ownership and dependencies.
+
+[Glossary](docs/GLOSSARY.md) · [Documentation](docs/README.md) ·
+[Research goals](GOALS.md) · [Catalogue roadmap](projects/algorithm_solver/catalogue/ROADMAP-v1.md)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/readme/qwen-b1-development-card-dark.svg">
@@ -20,7 +22,8 @@ find who owns a change. For research, see the [durable goals](GOALS.md),
 ## Try it
 
 - **BITS (program composition):** pick a vocabulary and compose a program at [256.one/labs/two-button](https://256.one/labs/two-button/).
-- **Browser token game:** [gamma-web-game.web.app](https://gamma-web-game.web.app/).
+- **Browser token game** — [Play online](https://gamma-web-game.web.app/) or
+  [serve the static app locally](apps/web/README.md#development-static-only).
 - **Python CLI** — [Install both packages](docs/REPOSITORY_LAYOUT.md#install-the-python-toolkit),
   then run `gamma help comparison` or `python -m gamma help comparison`.
   Help needs no model. Comparing predictions requires two provisioned models
