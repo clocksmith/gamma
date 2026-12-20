@@ -71,6 +71,21 @@ class Compact(unittest.TestCase):
             compact.apply(self.layers, edit, 1)
         self.assertTrue(all(torch.equal(x[k], y[k]) for x, y in zip(self.layers, before) for k in x))
 
+    def test_fingerprint_sees_every_bit(self):
+        keys = [(0, compact.SITES[0]), (1, compact.SITES[1])]
+        first = compact.fingerprint(self.layers, keys)
+        w = self.layers[1][f'self_attn.{compact.SITES[1]}.weight']
+        old = w[0, 0].item()
+        w[0, 0] = torch.nextafter(w[0, 0], torch.tensor(1.))
+        self.assertNotEqual(compact.fingerprint(self.layers, keys)[keys[1]], first[keys[1]])
+        self.assertEqual(compact.fingerprint(self.layers, keys)[keys[0]], first[keys[0]])
+        w[0, 0] = old
+        self.assertEqual(compact.fingerprint(self.layers, keys), first)
+        w[0, 1] = 0.
+        zero = compact.fingerprint(self.layers, keys)[keys[1]]
+        w[0, 1] = -0.
+        self.assertNotEqual(compact.fingerprint(self.layers, keys)[keys[1]], zero)
+
 
 if __name__ == '__main__':
     unittest.main()

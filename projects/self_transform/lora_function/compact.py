@@ -132,6 +132,11 @@ def unpack(blob):
     return out
 
 
+def fingerprint(layers, keys):
+    """A hash of each stored matrix named in keys, from its raw bits, so -0 and +0 differ."""
+    return {k: sha256(layers[k[0]][f'self_attn.{k[1]}.weight'].contiguous().view(torch.int32).numpy().tobytes()).hexdigest() for k in keys}
+
+
 @torch.no_grad()
 def write(w, change, sign, rows=256):
     """Move one stored matrix in place. Returns how many weights changed and how many lie off the grid and were left alone."""
