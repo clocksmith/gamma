@@ -14,6 +14,13 @@ class Folded:
     def block(self, i):
         self.seen.append((i, float(self.layers[i]['self_attn.v_proj.linear.weight'][0, 0])))
 
+    def pinned(self, ids):  # helper_screen/passes.py leaves the base class behind like this
+        self.__class__ = Folded
+        return ids
+
+    def read(self, ids):
+        return torch.tensor([v for _, v in self.run()])
+
     def run(self):
         self.seen = []
         for i in [*range(6), *list(range(6, 18)) * 3, *range(18, 24)]:
@@ -42,6 +49,14 @@ class Switch(unittest.TestCase):
             self.model.clear()
             self.assertEqual({v for _, v in self.model.run()}, {0.})
             self.assertTrue(all(x['self_attn.v_proj.linear.weight'] is y for x, y in zip(self.model.layers, self.before)))
+
+    def test_survives_the_parity_check(self):
+        self.model.pinned([1])
+        self.assertIs(type(self.model), switch.Switched)
+        self.assertTrue(all(switch.verify(self.model, self.pairs, [[1]]).values()))
+        self.model.switch(self.pairs, '110')
+        with self.assertRaises(ValueError):
+            self.model.pinned([1])
 
     def test_refuses_a_bad_mask(self):
         for mask in ('11', '1121', '12a'):

@@ -24,6 +24,16 @@ class Switched(passes.Folded):
         self.layers = self.stock or self.layers
         self.stock = self.loaded = None
 
+    def pinned(self, ids):
+        """The pinned reader has no passes to switch, and Folded.pinned leaves a plain Folded behind. Put this class back."""
+        if self.loaded:
+            raise ValueError('clear the switch before the parity check')
+        kind = type(self)
+        try:
+            return super().pinned(ids)
+        finally:
+            self.__class__ = kind
+
     def block(self, i, *rest):
         if self.loaded:
             if i == 0:
@@ -34,3 +44,28 @@ class Switched(passes.Folded):
             if i in CORE:
                 self.layers[i] = (self.loaded if self.mask[self.trip] == '1' else self.stock)[i]
         return super().block(i, *rest)
+
+
+def verify(model, pairs, texts):
+    """On the real model: all passes on is the plain adapter, all off is its outer blocks alone, and clearing leaves stock. Exact."""
+    def read():
+        return [model.read(ids) for ids in texts]
+
+    def same(a, b):
+        return all(bool((x == y).all()) for x, y in zip(a, b, strict=True))
+
+    stock = read()
+    with adapter.Installed(model.layers, pairs):
+        full = read()
+    with adapter.Installed(model.layers, pairs, lambda block, site: block not in CORE):
+        outer = read()
+    got = {}
+    for mask in ('1' * model.passes, '0' * model.passes):
+        model.switch(pairs, mask)
+        got[mask] = read()
+        model.clear()
+    result = dict(kind=type(model) is Switched, full=same(got['1' * model.passes], full), outer=same(got['0' * model.passes], outer),
+                  cleared=same(read(), stock), differs=not same(full, outer) and not same(full, stock))
+    if not all(result.values()):
+        raise ValueError(f'pass switch {result}')
+    return result
