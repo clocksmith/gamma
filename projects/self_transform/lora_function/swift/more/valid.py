@@ -1,8 +1,8 @@
 """Whether a run counts, checked apart from its verdict. usage: valid.py RUN_FOLDER SETTINGS.json REQUESTS.jsonl
 
-The plan's condition: the first cap and the first push, run live on the first batch, match the offline reading on every
+The plan's condition: the first cap and the first push that skips no thought, run live on the first batch, match the offline reading on every
 question; and every stock thought, read again at full length, gives stock's own choice, once per question.
-A push that would skip a thought at some opening leaves the comparison (grade.py drops it), so its live check is not needed.
+A push that would skip a thought at some opening leaves the comparison (grade.py drops it); the next push is run live instead.
 Prints what it found and exits 1 if the run does not count, whatever grade.py says.
 """
 import json
@@ -17,11 +17,10 @@ def lines(path):
 def check(run, settings, requests, batch=12):
     run, tuned = Path(run), json.loads(Path(settings).read_text())
     ids = [r['id'] for r in lines(requests)]
-    named = [f"cap-{tuned['caps'][0]}", f"push-{tuned['pushes'][0]}"]
     live = {r['rival']: r for r in lines(run/'live'/'checks.jsonl')}
     reread = lines(run/'rivals'/'checks.jsonl')
-    flips = {n: sum(bool(r.get('opening_flip')) for r in lines(run/'rivals'/(n + '.jsonl'))) for n in named if n.startswith('push-')}
-    named = [n for n in named if not flips.get(n)]
+    flips = {f'push-{b}': sum(bool(r.get('opening_flip')) for r in lines(run/'rivals'/f'push-{b}.jsonl')) for b in tuned['pushes']}
+    named = [f"cap-{tuned['caps'][0]}", *[n for n in flips if not flips[n]][:1]]
     found = dict(dropped={n: k for n, k in flips.items() if k},
         live={n: (live[n]['same'], live[n]['of']) if n in live else None for n in named},
         reread=dict(rows=len(reread), unique=len({r['id'] for r in reread}), same=sum(r['same'] is True for r in reread),

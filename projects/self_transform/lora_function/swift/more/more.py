@@ -145,9 +145,10 @@ def execute(args):
               round((clock() - timer) / 1e9, 1), flush=True)
     # Both rivals for real on the first batch: the same thoughts and choices, or the shortcut is wrong.
     first = prepared[:think.LANES]
-    cap, push = tuned['caps'][0], tuned['pushes'][0]
+    # The push run live is the first one that skips no thought at any opening; a push that does is dropped from the comparison.
+    cap, push = tuned['caps'][0], next((b for b in tuned['pushes'] if not flipped(args.output, f'push-{b}')), None)
     for name, act in ((f'cap-{cap}', lambda ids, out: think.serve(model, ids, first, cap, special, out)),
-                      (f'push-{push}', lambda ids, out: pushed_run(model, special, push, ids, first, out))):
+                      *([(f'push-{push}', lambda ids, out: pushed_run(model, special, push, ids, first, out))] if push is not None else [])):
         out = args.output/'live'/name
         out.mkdir(mode=0o700)
         act(Ids(tok), out)
@@ -171,6 +172,10 @@ def execute(args):
         files={str(p.relative_to(args.output)): sha(p) for p in sorted(args.output.rglob('*.jsonl')) if p.name != 'private.jsonl'},
         serve_ns=clock() - begin, cpu_seconds=time.process_time()))
     print('done: every matrix holds its original bytes', flush=True)
+
+
+def flipped(output, name):
+    return any(json.loads(x).get('opening_flip') for x in (output/'rivals'/(name + '.jsonl')).read_text().splitlines())
 
 
 def pushed_run(model, special, push, ids, batch, out):
