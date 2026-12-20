@@ -14,8 +14,12 @@ Headroom check: room exists if thinking misses at least 24 of 240, or if answeri
 
 **Scoring.** [grade.py](grade.py) compares the whole string. An answer with the right content in the wrong format counts as right, and the strict count is reported beside it. Answers are hashed and pushed before grading.
 
-**If there is room**, the adapter answers the same questions at once. It qualifies as a teacher if it gets at least 24 more right than thinking, or if it loses at most 5 net to thinking at half the decode steps or fewer. The six new operations are reported separately. It must also be checked on copying, JSON, code, arithmetic and whether the thinking level still works. A function that replaces it would be tested on a new draw.
+**If there is room**, the adapter answers the same questions at once. It qualifies as a teacher if it gets at least 24 more right than thinking, or if it loses at most 5 net to thinking at half the decode steps or fewer. The six new operations are reported separately. It must also get at least 24 more right than stock answering at once, or nothing is taken apart. [60 questions](neighbors.py) on copying, JSON, sums, code and facts then check for damage, at once and after a thought, so they also show whether the thinking level still works. A function that replaces it would be tested on a new draw.
 
 **Limits.** Ordinary code answers every question, so a win here proves a method and not a use. Thinking runs only at level 0.2. A higher level must join before any claim that the adapter beats thinking.
+
+**Changes before any answer, 2026-12-20.** Two reviewing agents read the first version. The grader would have marked a blank reply right where the correct answer is empty; a blank is now always wrong, and right answers that were cut short are counted apart. The gain over stock at once was not required; now it is. Questions, worker and the rule against thinking did not change.
+
+**Taking it apart**, if it qualifies: keep only blocks 6 to 17, keep only the rest, then remove the output gate, the queries and keys, and the values and output. Whatever seems to carry the skill is also tried alone. Repairs and losses are counted question by question against stock, by operation and length. The share of repairs a replacement must keep is fixed before any function is fitted.
 
 Code is pinned in [FREEZE.sha256](FREEZE.sha256).

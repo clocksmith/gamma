@@ -3,6 +3,7 @@ import unittest
 
 from grade import grade, right
 import make
+import neighbors
 
 
 class Operations(unittest.TestCase):
@@ -27,6 +28,20 @@ class Operations(unittest.TestCase):
             self.assertEqual(len(s), int(r['id'].split('-')[1]))
 
 
+class Neighbors(unittest.TestCase):
+    def test_programs_print_what_the_key_says(self):
+        import contextlib
+        import io
+        rows, key = neighbors.draw('test')
+        self.assertEqual((len(rows), len({r['ask'] for r in rows})), (60, 60))
+        for r in rows:
+            if r['id'].startswith('code'):
+                shown = io.StringIO()
+                with contextlib.redirect_stdout(shown):
+                    exec(r['ask'].split('```python\n')[1].split('```')[0], {})
+                self.assertEqual(shown.getvalue().strip(), key[r['id']]['answer'])
+
+
 class Grade(unittest.TestCase):
     def test_reads_the_string_and_notes_the_format(self):
         self.assertEqual(right('"a b "', 'a b '), (True, True))
@@ -35,6 +50,10 @@ class Grade(unittest.TestCase):
         self.assertEqual(right('```json\n"ab"\n```', 'ab'), (True, False))
         self.assertEqual(right('""', ''), (True, True))
         self.assertEqual(right('"ab"', 'a'), (False, False))
+        self.assertEqual(right('', ''), (False, False))
+        self.assertEqual(right('\n', ''), (False, False))
+        self.assertEqual(right('{"a": 1}', {'a': 1}), (True, True))
+        self.assertEqual(right('{"a": "1"}', {'a': 1}), (False, False))
         self.assertEqual(right('The answer is "ab"', 'ab'), (False, False))
 
     def test_needs_every_question_once(self):
