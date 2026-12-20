@@ -141,7 +141,36 @@ All ten files kept 15 of 15 facts and undid exactly. [Request by request](eviden
 - **No need.** One translation already holds this skill, so nothing here requires a nonlinear function.
 - **No use.** Four examples in the prompt solve all 16.
 
-A fair next test needs a job one translation cannot hold. Our candidate is two skills in one file that want opposite answers, where the current reading has to decide which applies. Translation must fail it first, or it has no room either. ST15's [two-skill trial](../inkling_warp_v15/switch/RESULT.md) got 2 of 8 pairs, so interference is real there. Nothing has been run.
+A fair next test needs a job one translation cannot hold. We [looked for one](#translation-leaves-python-alone-and-the-linked-forms-do-not) in the nearest place, Hemlock against languages Inkling already knows, and translation handled it.
+
+## Translation leaves Python alone, and the linked forms do not
+
+We asked for the same 16 functions in Python and JavaScript, with no mention of Hemlock, while each edit was on. Stock gets 14 of 16 in each. No edit was trained on either language.
+
+| Edit on | Python: stock's 14 lost, run A | Run B | JavaScript: lost, A and B |
+| --- | ---: | ---: | ---: |
+| **Translation** | **0** | **0** | 0, 0 |
+| Fold with the wrong earlier signal | 0 | 0 | 0, 0 |
+| Curve with no link | 5 | 0 | 0, 1 |
+| Fold | 5 | 5 | 0, 0 |
+| Linear link | 7 | 3 | 0, 0 |
+| Public LoRA, one run | 0 | | 0 |
+
+**By the [frozen rule](LEAK.md) there is no conflict.** Translation writes Hemlock when asked for Hemlock and good Python when asked for Python. So this is not the job that needs a fold, and we will not train one for it.
+
+**The linear link's 30 of 30 came at a price.** It broke 10 of 28 Python answers over its two runs, and so did the fold. The broken answers mix Hemlock into Python: braces, semicolons, or a stray closing mark after a correct body. Feeding the fold the wrong signal removed the damage, so the link to the earlier reading appears to be what spreads the skill too far. The frozen rule did not test that, and each form has only two runs.
+
+**Fifteen facts did not catch this.** Every one of these files kept 15 of 15. The nearest ability is the better check, and later edits should face it.
+
+Every edited model also got *wagon* right in JavaScript, which stock misses. One request is not a gain in skill.
+
+[Request by request](evidence/grade-9.json) · [Locked outputs](OUTPUTS-9.sha256) · [Log](evidence/leak01.jsonl)
+
+## Where this leaves the function question
+
+**Plain translation is the form to use.** At 612 bytes no nonlinear form met its rule for beating it, on stored weights or on activations, and the two linked forms did more harm nearby. This covers one skill, one size and the formulas listed here.
+
+**The missing piece is a useful skill, not a better formula.** Four examples still solve all of Hemlock. The next work is the [WGSL audit](../wgsl/lora/RESULT.md): harder examples, protection for nearby abilities, and fresh tasks from a separate author.
 
 ## The public LoRA's expert changes cannot be read off the stored weights
 
