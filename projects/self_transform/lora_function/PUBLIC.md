@@ -19,7 +19,11 @@ Headroom check: stock solves 0 of 16 Hemlock requests and the public LoRA's expe
 
 **Discovery.** Install all 20 on stock weights with no LoRA and show every request. The function earns a confirmation run at one size if it keeps at least 8 of the 15 repairs there, leads both its shuffled twin and the best additive file by three or more, keeps 14 of 15 facts and undoes exactly. It must not trail by three at any other size. Ties go to the smaller size.
 
-**Confirmation.** Those five exact files, once, with no refitting, on at least 32 requests from a separate author. A repair there is a request stock gets wrong and the public LoRA gets right. The function must keep at least half the repairs. Against each of the two rivals, the requests only it repairs must outnumber those only the rival repairs by an exact one-sided 5% test. Facts and undo as above.
+**Confirmation.** Those five exact files, once, with no refitting, on at least 32 requests from a separate author.
+
+- **What counts.** A repair is a request stock gets wrong and the public LoRA gets right. Find these before scoring any of the five files. The author groups requests that vary one underlying problem, and each group counts once, kept only if every request in it is kept.
+- **Enough cases.** At least 20 separate repairs. With fewer, the author adds requests before any of the five files is scored, or the result is inconclusive.
+- **Passing.** The function keeps at least half of them. Against its shuffled twin and against each of the three additive files, the repairs only it keeps outnumber those only the rival keeps by an exact one-sided 5% test. It must pass all four. Facts and undo as above.
 
 **If no size qualifies,** stop using functions of single stored weights at these sizes on this target, and move to functions that generate the edit's coefficients, then to [layer folding](../FOLDING.md). If the rivals already keep 13 of 15 at every size, report a ceiling, not a loss.
 
