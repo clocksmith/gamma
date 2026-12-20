@@ -28,6 +28,9 @@ authorized outside help, and need less help as it learns new jobs.
 
 ## Permanent evidence requirements
 
+These are for claiming a result, not for starting work. [What done
+means](GOALS.md#what-done-means) says which checks each step needs.
+
 - **Test fresh work.** Freeze the method, cases, scoring and criteria before
   evaluation. Use independently authored blind cases, independent scoring
   and replay from pinned source and receipts for promotion.
@@ -100,8 +103,8 @@ opportunities, time, memory and compute. Repeat on fresh groups.
 Begin every frozen `PLAN.md` with two lines.
 
 1. **North-star link** — Name the goal and what a win would establish.
-2. **Headroom check** — Before GPU work or a full trial, quantify the
-   attainable gain over calibrated controls on separate development jobs.
+2. **Headroom check** — State the gain still possible over stock on separate
+   development jobs. A LoRA that beats stock there is enough to start fitting.
    Keep evaluation jobs and blind reserves untouched.
 
 For a proposed helper or alternative operating mode, require a net lead of

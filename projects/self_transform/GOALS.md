@@ -12,6 +12,25 @@ Inkling’s weights.** Then teach Inkling to discover those functions itself.
 **Active priority, 2026-12-19.** Prepare the function offline. Use it live
 on one resident Inkling 2 Mini. Stock Inkling supplies the control.
 
+### What done means
+
+**The first result is one useful skill, held by a change to Inkling's stored
+weights.** With the LoRA removed, the change gets at least as many unseen
+questions right as the LoRA did. Undoing it restores every weight exactly.
+Examples in the prompt must not already give the skill, so Hemlock is practice.
+Then replace a second useful skill.
+
+| Needed to | Checks |
+| --- | --- |
+| Start fitting | The LoRA clearly beats stock Inkling on development questions, both answering the same way. |
+| Claim the first result | Unseen questions, right answers gained and lost against the LoRA and stock, nearby abilities, exact undo. |
+| Claim it is the best choice | Thinking, examples in the prompt, equal-size rivals and full cost. |
+| Scale | Switching in a live chat, two skills together, then 20. |
+
+A check in a lower row never delays a higher one. After two misses without a
+new idea, change the approach. Every update says what the LoRA improved, whether
+the replacement matched it, and whether undo worked.
+
 ### Replace one specialist
 
 Pick a behavior from the [capability shortlist](lora_function/ADAPTER_RANKING.md#capabilities-we-are-after),
@@ -136,4 +155,6 @@ credits, context shared and total learning and serving costs.
 "Folding the middle layers horizontally (mixing the mixture of expert buffers of the layer itslef) and across the neural net( skipping layers)"
 2026-12-19: "weight and model transformations for specialization."
 "we can already have all the teaching transformations ready to go, we don't HAVE to learn on the fly."
+2026-12-20, answers to four questions on what done means: "Match or beat it",
+"No, it must be a useful skill", "Replace a second, useful skill", "After two misses".
 See INTENT.md for the 2026-12-19 decision to start from a working LoRA. -->
