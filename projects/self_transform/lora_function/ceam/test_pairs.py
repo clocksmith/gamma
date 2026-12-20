@@ -40,6 +40,16 @@ class Pairs(unittest.TestCase):
         self.assertEqual((named['corrected_decision'], named['broken_decision']), (1, 1))
         self.assertEqual((named['repaired_citation'], named['format_broken'], named['abstention_gained']), (1, 1, 1))
         self.assertEqual(out['moves']['unanswerable'], {'wrong letter to right': 1})
+        # Pair q has twin b2 unreadable in the new arm, so only pair p is compared: one gain there, none lost.
+        self.assertEqual(out['readable'], dict(pairs=1, base=0, new=1, gained=1, lost=0, left_out=1))
+
+    def test_format_alone_is_not_a_readable_gain(self):
+        # A reviewing agent's case: only the ANSWER label is added, and the decision and records stay the same.
+        right = {'a1': reply('A', 'REC-0001'), 'b1': reply('C', 'REC-0003', 'REC-0004'), 'b2': reply('D', 'REC-0005'), 'n1': reply('U')}
+        base = dict(right, a2='B\nEVIDENCE: REC-0002')
+        out = pairs.compare(self.key, base, dict(right, a2=reply('B', 'REC-0002')))
+        self.assertEqual(out['both letters']['gained'], 1)
+        self.assertEqual(out['readable'], dict(pairs=1, base=1, new=1, gained=0, lost=0, left_out=1))
 
 
 if __name__ == '__main__':

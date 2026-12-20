@@ -2,7 +2,8 @@
 
 usage: pairs.py KEY.json BASE=ANSWERS.jsonl NEW=ANSWERS.jsonl. Rows whose id ends in -long are left out.
 Diagnostic only: the rule in PLAN.md still decides. Twins differ in one fact, so a pair with both letters right
-is the evidence that decisions follow the facts. Gains from abstaining or from format are named apart.
+is the evidence that decisions follow the facts. A missing or unreadable ANSWER line can turn into a pair gain by format
+alone, so `readable` counts only pairs where both arms gave a letter A to D on both twins. The named counts overlap.
 """
 import json
 from pathlib import Path
@@ -49,6 +50,11 @@ def compare(key, base, new):
     for name, test in (('both letters', letters), ('both whole', whole)):
         a, b = both(base, test), both(new, test)
         out[name] = dict(base=len(a), new=len(b), gained=len(b - a), lost=len(a - b))
+    chose = lambda case, reply: letter(reply) in tuple('ABCD')  # noqa: E731
+    readable = both(base, chose) & both(new, chose)
+    a, b = both(base, letters) & readable, both(new, letters) & readable
+    out['readable'] = dict(pairs=len(readable), base=len(a), new=len(b), gained=len(b - a), lost=len(a - b),
+                           left_out=len(pairs) - len(readable))
     out['named'] = dict(
         corrected_decision=sum(letter(base[i]) != key[i]['answer'] and letter(new[i]) == key[i]['answer'] for i in answerable),
         broken_decision=sum(letter(base[i]) == key[i]['answer'] and letter(new[i]) != key[i]['answer'] for i in answerable),
