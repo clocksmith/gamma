@@ -23,6 +23,8 @@ Headroom check: stock solves 0 of 16 Hemlock requests and the public LoRA's expe
 4. The nonlinear function.
 5. The same function reading shuffled weight partners.
 
+**Strength.** Every file gets a gain per matrix so its change is as strong as the original on the fitting requests. On the compact edit [that alone](RESCALE.md) took the same 612-byte file from 1 repair to 7.
+
 **Discovery.** Install all 20 on stock weights with no LoRA and show every request. The function earns a confirmation run at one size if it keeps at least 8 of the 15 repairs there, leads both its shuffled twin and the best additive file by three or more, keeps 14 of 15 facts and undoes exactly. It must not trail by three at any other size. Ties go to the smaller size.
 
 **Confirmation.** Those five exact files, once, with no refitting, on at least 32 requests from a separate author.

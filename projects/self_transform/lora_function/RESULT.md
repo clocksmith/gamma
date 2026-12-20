@@ -81,7 +81,7 @@ Eight-bit translation is exact because it stores the LoRA's own eight-bit number
 
 [Run log](evidence/function01.jsonl) · [File hashes](FITTED-1.sha256)
 
-## With the LoRA removed, a 3,524-byte file keeps 11 of 15 repairs and a 612-byte one keeps 1
+## With the LoRA removed, a 3,524-byte file keeps 12 of 15 repairs and a 612-byte one keeps 7
 
 Each file was installed on stock weights with no LoRA loaded, used for all 16 requests, then undone. Stock solves none.
 
@@ -91,13 +91,27 @@ Each file was installed on stock weights with no LoRA loaded, used for all 16 re
 | Translation, one-bit | 612 | 1 of 15 | 15 of 15 | 0 |
 | Arctangent with offset, one-bit | 612 | 1 of 15 | 15 of 15 | 0 |
 
-**Curve against translation is inconclusive, because 612 bytes was too small for both.** Each keeps the same single repair, *studio*. Nothing separates them at that size.
+**This run could not separate curve from translation.** Each keeps the same single repair, *studio*.
 
-**Replacing the LoRA and undoing it works.** Each install and each undo took between 0.15 and 0.25 seconds on the CPU, and the stock weights were verified exactly after every file. The eight-bit file copies the selected updates almost perfectly. An exact copy of them keeps 12, and this lost one more, *field*.
+**Replacing the LoRA and undoing it works.** Each install and each undo took between 0.15 and 0.25 seconds on the CPU, and the stock weights were verified exactly after every file. The eight-bit file copies the selected updates almost perfectly. An exact copy of them keeps 12.
 
-**Low error is not what keeps a skill.** Missing 44% to 46% of the change cost 11 of the selected updates' 12 repairs. ST15's [496-byte edit](../inkling_warp_v15/BITS-RESULT.md) also missed 46% of what it copied, yet solved 12, 14 and 15 across three training orders. It edits expert routing rather than values, and it matched the strength of the change where these files weakened it. [The next run](RESCALE.md) restores the strength.
+**Low error is not what keeps a skill.** Missing 44% to 46% of the change cost 11 of the selected updates' 12 repairs. ST15's [496-byte edit](../inkling_warp_v15/BITS-RESULT.md) also missed 46% of what it copied, yet solved 12, 14 and 15 across three training orders. It edits expert routing rather than values, and it matched the strength of the change where these files weakened it. [The rerun](RESCALE.md) restored it.
 
-[Request by request](evidence/grade-4.json) · [Locked outputs](OUTPUTS-4.sha256) · [Run log](evidence/install01.jsonl)
+**At full strength, the same files work far better.** Each matrix got one new gain, set on the fitting requests. Signs, curves and sizes did not move.
+
+| Installed file | Bytes | Strength before | Repairs kept before | Repairs kept at full strength |
+| --- | ---: | ---: | ---: | ---: |
+| Translation, eight-bit | 3,524 | 99.9% | 11 | **12 of 15** |
+| Translation, one-bit | 612 | 75% | 1 | **7 of 15** |
+| Arctangent with offset, one-bit | 612 | 74% | 1 | 5 of 15 |
+
+All three kept 15 of 15 facts and undid exactly. Layer error went up, from 44% to 51% for translation, while the repairs went from 1 to 7. Fitting for the least error had been weakening the change.
+
+**Translation wins by the frozen rule, 7 to 5, but a lead of two is only a reason to repeat.** The curve keeps no repair that translation loses. Translation alone keeps *park* and *scale*. The idea of restoring strength also came after the first grades on these same requests, so this is exploratory. The eight-bit file changed by less than 0.1% and gained *field*, so one request can flip on almost nothing.
+
+**This ends the curve test on the compact edit.** Translation led on layer error and on repairs, on a target shaped like translation. The [public LoRA](PUBLIC.md) is the fairer test.
+
+First run: [request by request](evidence/grade-4.json), [locked outputs](OUTPUTS-4.sha256), [log](evidence/install01.jsonl). Full strength: [request by request](evidence/grade-7.json), [locked outputs](OUTPUTS-7.sha256), [log](evidence/install02.jsonl)
 
 ## Reweighting a matrix's own directions cannot copy the compact edit
 
