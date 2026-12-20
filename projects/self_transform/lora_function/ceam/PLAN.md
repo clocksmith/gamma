@@ -34,3 +34,5 @@ Headroom check: room exists if stock answering at once gets 32 or fewer of 40. A
 ## Changes before grading
 
 On 2026-12-20, before stock had started on these questions, a reviewer found that the first headroom check did not match the rule. Stock at 27 at once and 33 after a thought would have closed the check, though an adapter at 39 would pass. Stock at 33 at once would have opened it, though a gain of 8 was then impossible. The check now follows from step 1. The rule did not change.
+
+On 2026-12-20, still before any ledger answer existed, the same reviewer found that the [grader](grade.py) labeled some wrong short answers by the padded ledger's records. A short answer citing a record found only in the padding was called a wrong alias instead of an invented link. Labels now use only the records in the prompt that was answered. Scores and the rule did not change.

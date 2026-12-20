@@ -42,11 +42,12 @@ def letter(reply):
 KINDS = ('stale value', 'wrong alias', 'invented link', 'decoy accepted', 'other')
 
 
-def mistake(case, reply):
-    """The kind of mistake in a wrong reply. `reply` is what parse returned."""
+def mistake(case, reply, padded):
+    """The kind of mistake in a wrong reply. `reply` is what parse returned. Only records in the prompt it answers count as present."""
     if reply is None or reply[0] == 'U':
         return 'other'
-    cited = [(case['cites'] | case.get('padded', {})).get(r, 'absent') for r in reply[1]]
+    present = case['cites'] | (case['padded'] if padded else {})
+    cited = [present.get(r, 'absent') for r in reply[1]]
     if 'absent' in cited:
         return 'invented link'
     if 'decoy' in cited:
@@ -58,7 +59,7 @@ def mistake(case, reply):
     return 'stale value' if reply[0] == case['stale'] else 'other'
 
 
-def score(key, said):
+def score(key, said, padded=False):
     """Which questions are right, and the counts that make sense for any set of questions. `said` maps each to its reply."""
     want = {i: (k['answer'], k['evidence']) for i, k in key.items()}
     read = {i: parse(trim(s)) for i, s in said.items()}
@@ -70,7 +71,7 @@ def score(key, said):
 
     def counts(groups):
         ids = [i for p in groups.values() for i in p]
-        wrong = [mistake(key[i], read[i]) for i in ids if i not in good['trimmed']]
+        wrong = [mistake(key[i], read[i], padded) for i in ids if i not in good['trimmed']]
         out = dict(questions=len(ids)) | {name: len(hit.intersection(ids)) for name, hit in good.items()}
         if pairs := [p for name, p in groups.items() if name]:
             out |= dict(pairs=len(pairs), both_twins={name: sum(hit.issuperset(p) for p in pairs) for name, hit in good.items()})
@@ -115,7 +116,7 @@ def grade(key, answers):
         strict_though_cut=len(good['strict'].intersection(a['id'] for a in unfinished)), **spent)
     if long:
         before, _, was = score(again, {i: said[i] for i in again})
-        after, _, now = score(again, {a['id']: a['answer'] for a in long})
+        after, _, now = score(again, {a['id']: a['answer'] for a in long}, padded=True)
         table['padded'] = dict(short=was | cost([a for a in short if a['id'] in again])[0], long=now | cost(long)[0],
                                change={name: dict(gained=len(after[name] - before[name]), lost=len(before[name] - after[name])) for name in after})
     return good, table

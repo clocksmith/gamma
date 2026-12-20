@@ -169,16 +169,18 @@ class Grade(unittest.TestCase):
                             (('C', ['REC-1111', 'REC-4444']), 'wrong alias'), (('C', ['REC-1111', 'REC-9999']), 'invented link'),
                             (('C', ['REC-1111', 'REC-3333']), 'decoy accepted'), (('A', ['REC-2222', 'REC-1111']), 'other'),
                             (('C', ['REC-5555']), 'other'), (('U', []), 'other'), (None, 'other')):
-            self.assertEqual(mistake(case, reply), kind, reply)
-        self.assertEqual(mistake(dict(case, answerable=False), ('C', ['REC-4444'])), 'invented link')
-        self.assertEqual(mistake(dict(case, padded={'REC-9999': 'elsewhere'}), ('C', ['REC-9999'])), 'wrong alias')
+            self.assertEqual(mistake(case, reply, False), kind, reply)
+        self.assertEqual(mistake(dict(case, answerable=False), ('C', ['REC-4444']), False), 'invented link')
+        # A record that only the padded ledger holds is invented in a short answer.
+        both = dict(case, padded={'REC-9999': 'elsewhere'})
+        self.assertEqual([mistake(both, ('C', ['REC-9999']), long) for long in (False, True)], ['invented link', 'wrong alias'])
 
     def test_a_tie_that_leads_nowhere(self):
         rows, key, _ = make.draw('test')
         q = make.read(next(r['ask'] for r in rows if r['id'] == 'missing-2-0'))
         tie = next(r['id'] for r in q['records'] if r['kind'] == 'map' and r['e'] == q['entity'] and r['scope'] == q['scope'])
         rule = next(r['id'] for r in q['records'] if r['kind'] == 'rule' and r['scope'] == q['scope'])
-        self.assertEqual(mistake(key['missing-2-0'], ('A', [tie, rule])), 'invented link')
+        self.assertEqual(mistake(key['missing-2-0'], ('A', [tie, rule]), False), 'invented link')
 
     def test_short_against_padded(self):
         rows, key, _ = make.draw('test')
