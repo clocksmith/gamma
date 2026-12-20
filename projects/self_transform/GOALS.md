@@ -75,6 +75,7 @@ both together. Trace what connects, which weights change and when.
 | [ST9](inkling_warp_v9/README.md) | A rank-one LoRA changed only layer 23’s attention output projection. On one archived miss, the columns omitted by the compact edit alone fixed the answer. Check which inputs the edit covers. |
 | [ST8](inkling_warp_v8/TABLES.md) | Sine and rotation each scored 27/32. Rank-one LoRA scored 28/32. [Exact undo](inkling_warp_v8/README.md) covered Q16 after lossy conversion from FP16. |
 | [LoRA to function](lora_function/RESULT.md) | Trained on the task, 612 bytes of translation kept 11 and 15 of 15 repairs. No nonlinear form has met its rule for beating that. Asked for Python instead, translation broke no answers and the fold broke 10 of 28. |
+| [Swift adapter](lora_function/swift/RESULT.md) | It cut thinking to 81% of stock's steps with three to five net losses in 240. The limit was 75%, so it is not a teacher. Character editing is checked next. |
 | [Thinking control](helper_screen/RESULT.md) | Inkling solved 474–477/480 with thinking and 230/480 with forced answers. A weak control can exaggerate the benefit. |
 
 The owner’s [shortlist](SPECIALTIES.md) from 2026-12-18 includes rhyming
