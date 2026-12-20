@@ -1,0 +1,31 @@
+North-star link: [G4, replace one specialist](../GOALS.md#replace-one-specialist). A win shows which weight changes carry a working LoRA and whether a compact function of the weights can stand in for them.
+Headroom check: stock Inkling solves 0 of 16 Hemlock requests and both specialists solve 15. Four examples in the prompt solve all 16, so this task can test the mechanism but cannot qualify a specialty.
+
+# Replace a working LoRA with a function
+
+[ST14](../inkling_warp_v14/README.md#what-the-specialist-contributes) fitted its sine edit to 72 query, key and value updates of the public specialist. Those updates alone solved nothing. This study first finds the updates that matter, then fits functions to those.
+
+These are development runs on 16 known requests. No blind reserve is opened.
+
+## 1. Locate the skill
+
+[locate.py](locate.py) uses two specialists that already work.
+
+- **Compact.** ST14's trained rank-one edit, limited to query, key and value. [It solved 15 of 16](../inkling_warp_v15/HEMLOCK.md). Keep or drop each matrix family, then each block group: stem 0–5, core 6–17, coda 18–23.
+- **Public.** The published LoRA without its query, key and value updates, which also solved 15. Keep or drop the attention output updates, the experts, the vocabulary head, the expert input and output matrices, and the experts of each block group.
+
+A group **carries** the skill if it solves at least 12 of 16 alone and at most 3 remain without it. If it solves 12 alone and more than 3 remain without it, the skill has another route. Report every arm.
+
+With the compact edit active, record the input and the edit's output change at all 72 sites on every visit, on the 16 fitting and 4 validation requests.
+
+## 2. Fit functions to the compact edit
+
+Use only the sites that step 1 shows are needed. Every function adds to one column of a pair an amount computed from the other column, so subtracting the same integer undoes it. Fit sine, sine with a phase, cosine, tanh with an offset, arctangent with an offset and one composition. Refit each with the nonlinear term removed, which leaves plain translation. Give every method the same bytes.
+
+**Prediction, written before any fit.** The target is a smooth pattern across rows and columns. A function of the stored weights varies from entry to entry almost like noise. So a sine without a phase should capture little of the target. The others should do well only by flattening toward a constant, which is translation. If so, a function of the weights adds nothing here, and the place to try a compact function is in generating the coefficients.
+
+The prediction fails if a nonlinear function leaves at least 10% less held-out response error than translation at equal bytes. Either way, install the best nonlinear function and translation on stock weights and count complete answers.
+
+## 3. After that
+
+Step 2's details, including sizes, get their own frozen file before the fits run. Any function that survives still has to be tried on a task where examples do not already win.
