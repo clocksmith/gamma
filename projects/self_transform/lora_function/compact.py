@@ -154,11 +154,19 @@ def write(w, change, sign, rows=256):
 
 
 def apply(layers, edit, sign):
-    """Install (+1) or take out (-1) a whole file on the stored weights."""
+    """Install (+1) or take out (-1) a whole file on the stored weights. If one matrix refuses, the ones already written are put back."""
     moved = off = 0
-    for (block, site), change in edit.items():
-        a, b = write(layers[block][f'self_attn.{site}.weight'], change, sign)
-        moved, off = moved + a, off + b
+    written = []
+    try:
+        for (block, site), change in edit.items():
+            w = layers[block][f'self_attn.{site}.weight']
+            a, b = write(w, change, sign)
+            written.append((w, change))
+            moved, off = moved + a, off + b
+    except (OverflowError, ValueError, KeyError):
+        for w, change in reversed(written):
+            write(w, change, -sign)
+        raise
     return dict(moved=moved, off_grid=off)
 
 

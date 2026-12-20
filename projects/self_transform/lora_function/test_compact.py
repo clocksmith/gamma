@@ -62,6 +62,15 @@ class Compact(unittest.TestCase):
         with self.assertRaises(OverflowError):
             compact.apply(self.layers, big, 1)
 
+    def test_a_refused_file_leaves_no_matrix_changed(self):
+        edit = compact.unpack(compact.pack(self.pairs, 3000, 4)[0])
+        last = list(edit)[-1]
+        edit[last] = (edit[last][0] * 1e6, *edit[last][1:])
+        before = [{k: v.clone() for k, v in x.items()} for x in self.layers]
+        with self.assertRaises(OverflowError):
+            compact.apply(self.layers, edit, 1)
+        self.assertTrue(all(torch.equal(x[k], y[k]) for x, y in zip(self.layers, before) for k in x))
+
 
 if __name__ == '__main__':
     unittest.main()
