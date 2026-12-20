@@ -5,11 +5,9 @@ from pathlib import Path
 import sys
 import time
 
-import torch as t
-
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / 'inkling_warp_v14'))
-from common import check, emit, runtime, sha
+from common import SHAPES, check, emit, runtime, sha
 from live import Resident, attach, rows
 from play import stamps
 import functions as fn
@@ -17,12 +15,11 @@ import functions as fn
 
 def change(weights, kept, sign):
     shape = fn.FUNCTIONS[kept['name']][0]
-    codes = {f: [fn.quantize(v, kept['bits']) for v in pair] for f, pair in kept['factors'].items()}
     start = time.perf_counter()
     moved = skipped = 0
     for i, gain in kept['gains'].items():
         k, c = kept['curve'][i % 4]
-        a, b = fn.apply(weights[i], lambda z, k=k, c=c: shape(z, k, c), *codes[i % 4], gain, kept['sigma'][i], sign)
+        a, b = fn.apply(weights[i], lambda z, k=k, c=c: shape(z, k, c), *kept['factors'][i % 4], gain, kept['sigma'][i], sign)
         moved, skipped = moved + a, skipped + b
     return dict(sign=sign, seconds=time.perf_counter()-start, moved=moved, skipped=skipped)
 
@@ -39,9 +36,9 @@ if __name__ == '__main__':
              map(json.loads, (fitted / 'events.jsonl').read_text().splitlines()) if e['event'] == 'saved'}
     fits = {}
     for arm in a.arms:
-        path = fitted / (arm + '.pt')
-        check(sha(path.read_bytes()) == saved[arm], arm)
-        fits[arm] = t.load(path, weights_only=True)
+        blob = (fitted / (arm + '.stfn')).read_bytes()
+        check(sha(blob) == saved[arm], arm)
+        fits[arm] = fn.unpack(blob, SHAPES)
     tok = attach()
     items = rows(tok, 'dev')
     check(len(items) == 16, 'prompts')

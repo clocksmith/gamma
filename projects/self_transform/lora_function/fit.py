@@ -1,4 +1,4 @@
-"""Fit each function to the recorded layer changes of the compact edit. No model, prompts or answers are loaded."""
+"""Fit each function to the layer changes the installed compact edit really makes. No prompts or answers are loaded."""
 import argparse
 import json
 import math
@@ -11,34 +11,63 @@ import torch as t
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / 'inkling_warp_v14'))
 from common import NAMES, SHAPES, check, emit, read_tensor, runtime, sha
-from packet import decode
+from packet import Engine, decode
 import functions as fn
 
 
-def load(folder, hashes, layers, families):
-    sites = {}
-    for i in (4*j + f for j in layers for f in families):
-        parts = []
+def load(folder, hashes, layers, families, blob, library):
+    """Recorded inputs, and outputs from the exact integer change the edit makes to each stored matrix."""
+    every = [read_tensor(f'model.layers.{i//4}.{NAMES[i%4]}').contiguous() for i in range(96)]
+    chosen = [4*j + f for j in layers for f in families]
+    stock = {i: every[i].clone() for i in chosen}
+    engine = Engine(library, every)
+    moved = engine.apply(blob, 1)
+    exact = {i: every[i] - stock[i] for i in chosen}
+    engine.apply(blob, -1)
+    check(all(t.equal(every[i], stock[i]) for i in chosen), 'undo')
+    sites, gap = {}, 0.
+    for i in chosen:
+        parts = {}
         for split in ('train', 'validation'):
             path = folder / f'{split}-{i}.pt'
             check(sha(path.read_bytes()) == hashes[split, i], 'capture changed')
-            parts.append(t.load(path, weights_only=True))
-        w = read_tensor(f'model.layers.{i//4}.{NAMES[i%4]}')
+            x, formula = t.load(path, weights_only=True)
+            y = x @ exact[i].T
+            gap = max(gap, float((y - formula).square().sum() / y.square().sum()))
+            parts[split] = (x, y)
+        w = stock[i]
         sigma = float(w.std())
-        sites[i] = dict(train=parts[0], validation=parts[1], u=(w[:, ::2]/sigma).contiguous(),
-                        v=(w[:, 1::2]/sigma).contiguous(), sigma=sigma)
+        sites[i] = dict(**parts, w=w, u=(w[:, ::2]/sigma).contiguous(), v=(w[:, 1::2]/sigma).contiguous(), sigma=sigma)
+    emit(event='target', sites=len(sites), pairs=moved, formula_gap=gap)
     return sites
 
 
-def fit(name, bits, sites, families, source, steps, seed):
+def installed(sites, kept):
+    """Held-out error of the packed file itself: install it on a copy of the stock weights and compare outputs."""
+    shape = fn.FUNCTIONS[kept['name']][0]
+    errors = {}
+    for i, gain in kept['gains'].items():
+        s, (k, c) = sites[i], kept['curve'][i % 4]
+        w = s['w'].clone()
+        fn.apply(w, lambda z, k=k, c=c: shape(z, k, c), *kept['factors'][i % 4], gain, kept['sigma'][i], 1)
+        x, y = s['validation']
+        errors[i] = float((x @ (w - s['w']).T - y).square().sum() / y.square().sum())
+        fn.apply(w, lambda z, k=k, c=c: shape(z, k, c), *kept['factors'][i % 4], gain, kept['sigma'][i], -1)
+        check(t.equal(w, s['w']), 'function undo')
+    return errors
+
+
+def fit(name, bits, origin, sites, families, source, steps, seed):
     shape, k0, c0, move_k, move_c = fn.FUNCTIONS[name]
     start = time.perf_counter()
     factors, curve, gains = {}, {}, {}
     for f in families:
         r, g = (t.frombuffer(bytearray(b), dtype=t.int8).float() for b in source.factors[f])
+        if origin == 'random':
+            r, g = (t.randn(len(v), generator=t.Generator().manual_seed(seed + 10*f + n)) for n, v in enumerate((r, g)))
         factors[f] = [(v / v.square().mean().sqrt()).requires_grad_() for v in (r, g)]
         curve[f] = t.tensor([k0, c0], requires_grad=True)
-        own = float(r.square().mean().sqrt() * g.square().mean().sqrt())
+        own = math.prod(float(t.frombuffer(bytearray(b), dtype=t.int8).float().square().mean().sqrt()) for b in source.factors[f])
         for i in sites:
             if i % 4 == f:
                 gains[i] = source.sites[i][0] / 2**38 * own
@@ -96,7 +125,7 @@ def fit(name, bits, sites, families, source, steps, seed):
         opt.step()
         if step % 50 == 0 or step == steps:
             errors = held('validation')
-            emit(event='step', name=name, bits=bits, step=step, error=mean(errors), seconds=time.perf_counter()-start)
+            emit(event='step', name=name, bits=bits, origin=origin, step=step, error=mean(errors), seconds=time.perf_counter()-start)
             if mean(errors) < best[0]:
                 best = (mean(errors), step, state(), errors)
     error, at, kept, errors = best
@@ -106,20 +135,23 @@ def fit(name, bits, sites, families, source, steps, seed):
             k, c = kept['curve'][f]
             z = shape(sites[next(i for i in sites if i % 4 == f)]['u'], k, c).double()
             flat[f] = float(z.mean().square() / z.square().mean())
-    rows, columns = zip(*(SHAPES[f] for f in families), strict=True)
-    emit(event='fitted', name=name, bits=bits, error=error, start=first, step=at, curve=kept['curve'], flat=flat,
-         bytes=fn.size(len(sites), rows, columns, bits), sites=errors, seconds=time.perf_counter()-start)
-    return kept
+    blob = fn.pack(*(kept[k] for k in ('name', 'bits', 'factors', 'curve', 'gains', 'sigma')))
+    real = installed(sites, fn.unpack(blob, SHAPES))
+    emit(event='fitted', name=name, bits=bits, origin=origin, estimate=error, error=mean(real), start=first, step=at,
+         curve=kept['curve'], flat=flat, bytes=len(blob), sites=real, seconds=time.perf_counter()-start)
+    return mean(real), blob
 
 
 if __name__ == '__main__':
     p = argparse.ArgumentParser()
     p.add_argument('located', type=Path)
     p.add_argument('packet', type=Path)
+    p.add_argument('library', type=Path)
     p.add_argument('out', type=Path)
     p.add_argument('--layers', type=int, nargs='+', default=list(range(24)))
     p.add_argument('--families', type=int, nargs='+', default=[0, 1, 2])
-    p.add_argument('--bits', type=int, nargs='+', default=[8, 1])
+    p.add_argument('--bits', type=int, nargs='+', default=[1, 8])
+    p.add_argument('--origins', nargs='+', default=['inherited', 'random'])
     p.add_argument('--names', nargs='+', default=list(fn.FUNCTIONS))
     p.add_argument('--steps', type=int, default=300)
     a = p.parse_args()
@@ -129,12 +161,13 @@ if __name__ == '__main__':
     check(len(hashes) == 144, 'captures')
     blob = a.packet.read_bytes()
     check(sha(blob) == '5f8055c51b638e437744f0643d39cf519daa5fbb3ab1842e754e2818c0c9e197', 'packet')
-    sites = load(a.located, hashes, a.layers, a.families)
+    sites = load(a.located, hashes, a.layers, a.families, blob, a.library)
     emit(event='loaded', sites=len(sites), names=a.names, bits=a.bits, steps=a.steps)
     for bits in a.bits:
         for name in a.names:
-            kept = fit(name, bits, sites, a.families, decode(blob), a.steps, 91)
-            path = a.out / f'{name}-{bits}.pt'
-            t.save(kept, path)
-            emit(event='saved', name=name, bits=bits, sha=sha(path.read_bytes()))
+            tried = [(*fit(name, bits, origin, sites, a.families, decode(blob), a.steps, 91), origin) for origin in a.origins]
+            error, packed, origin = min(tried, key=lambda z: z[0])
+            path = a.out / f'{name}-{bits}.stfn'
+            path.write_bytes(packed)
+            emit(event='saved', name=name, bits=bits, origin=origin, error=error, bytes=len(packed), sha=sha(path.read_bytes()))
     emit(event='complete', fits=len(a.bits)*len(a.names))

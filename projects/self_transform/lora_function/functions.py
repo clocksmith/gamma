@@ -5,8 +5,11 @@ Each matrix family shares a row vector r and a column vector g across layers. Ea
     odd  += gain * r[row] * g[odd]  * f(new even / sigma)
 Weights move in whole steps of 2**-23, so subtracting the same steps restores them exactly.
 """
+from hashlib import sha256
 import math
+import struct
 
+import numpy as np
 import torch as t
 
 GRID = 1 << 23
@@ -44,9 +47,66 @@ def quantize(x, bits):
     return (x / scale).round().clamp(-127, 127) * scale
 
 
-def size(sites, rows, columns, bits):
-    """Stored bytes: codes, one gain and one sigma per matrix, scale, k and c per family, checksum."""
-    return sum((m*bits + 7)//8 + (n*bits + 7)//8 + 12 for m, n in zip(rows, columns, strict=True)) + 12*sites + 40
+HEAD = struct.Struct('<4sBBBBI')  # magic, version, function, bits, families, layers
+CURVE = struct.Struct('<ff')
+SITE = struct.Struct('<ff')  # gain of one code step, sigma
+
+
+def codes(x, bits):
+    """Integer codes and the value of one step."""
+    if bits == 1:
+        return t.where(x >= 0, 1, -1).to(t.int8), float(x.abs().mean())
+    step = float(x.abs().max().clamp_min(1e-8)) / 127
+    return (x / step).round().clamp(-127, 127).to(t.int8), step
+
+
+def pack(name, bits, factors, curve, gains, sigma):
+    """The whole edit as one file: everything needed to install and undo it on stock weights."""
+    families = sorted(factors)
+    layers = sorted({i // 4 for i in gains})
+    if sorted(gains) != [4*j + f for j in layers for f in families] or bits not in (1, 8):
+        raise ValueError('sites must be every chosen family in every chosen layer')
+    data = bytearray(HEAD.pack(b'STFN', 1, list(FUNCTIONS).index(name), bits, sum(1 << f for f in families),
+                               sum(1 << j for j in layers)))
+    step = {}
+    for f in families:
+        data += CURVE.pack(*curve[f])
+        step[f] = 1.
+        for x in factors[f]:
+            q, one = codes(x, bits)
+            step[f] *= one
+            data += (np.packbits(q.numpy() > 0) if bits == 1 else q.numpy()).tobytes()
+    for i in sorted(gains):
+        data += SITE.pack(gains[i]*step[i % 4], sigma[i])
+    return bytes(data) + sha256(data).digest()
+
+
+def unpack(blob, shapes):
+    if sha256(blob[:-32]).digest() != blob[-32:]:
+        raise ValueError('damaged file')
+    magic, version, index, bits, families, layers = HEAD.unpack_from(blob)
+    if magic != b'STFN' or version != 1 or bits not in (1, 8):
+        raise ValueError('format')
+    families = [f for f in range(4) if families >> f & 1]
+    sites = [4*j + f for j in range(24) if layers >> j & 1 for f in families]
+    at = HEAD.size
+    factors, curve, gains, sigma = {}, {}, {}, {}
+    for f in families:
+        curve[f] = CURVE.unpack_from(blob, at)
+        at += CURVE.size
+        factors[f] = []
+        for n in shapes[f]:
+            size = (n + 7)//8 if bits == 1 else n
+            raw = np.frombuffer(blob, np.uint8 if bits == 1 else np.int8, size, at)
+            q = np.unpackbits(raw, count=n).astype(np.float32)*2 - 1 if bits == 1 else raw.astype(np.float32)
+            factors[f].append(t.from_numpy(q.copy()))
+            at += size
+    for i in sites:
+        gains[i], sigma[i] = SITE.unpack_from(blob, at)
+        at += SITE.size
+    if at != len(blob) - 32:
+        raise ValueError('length')
+    return dict(name=list(FUNCTIONS)[index], bits=bits, factors=factors, curve=curve, gains=gains, sigma=sigma)
 
 
 def response(x, u, v, f, r, g, gain):
@@ -117,6 +177,26 @@ def self_test():
         assert t.equal(second, first)
         apply(first, f, r, g, 2e-4, sigma, -1)
         assert t.equal(first, w), name
+    shapes = ((600, 64), (40, 64))
+    for bits in (1, 8):
+        factors = {f: [t.randn(n, generator=gen) for n in shapes[f]] for f in (0, 1)}
+        gains, sigmas = {i: 1e-4*(i + 1) for i in (8, 9, 20, 21)}, {i: .02 + i/1000 for i in (8, 9, 20, 21)}
+        blob = pack('cosine', bits, factors, {0: (1.25, 0.), 1: (.5, .25)}, gains, sigmas)
+        back = unpack(blob, shapes)
+        assert len(blob) == 12 + sum(8 + (m*bits + 7)//8 + (n*bits + 7)//8 for m, n in shapes) + 4*8 + 32
+        assert back['name'] == 'cosine' and back['curve'] == {0: (1.25, 0.), 1: (.5, .25)}
+        for i in gains:
+            p, q = factors[i % 4], back['factors'][i % 4]
+            want = gains[i] * quantize(p[0], bits)[:, None] * quantize(p[1], bits)
+            assert t.allclose(back['gains'][i] * q[0][:, None] * q[1], want, rtol=1e-5, atol=0)
+        damaged = bytearray(blob)
+        damaged[40] ^= 1
+        try:
+            unpack(bytes(damaged), shapes)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError('damage accepted')
     try:
         apply(w.clone(), lambda z: t.ones_like(z), r, g, 10., sigma, 1)
     except OverflowError:
