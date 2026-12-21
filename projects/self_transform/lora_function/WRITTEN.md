@@ -26,11 +26,11 @@ The adapter's one gain over stock, a distinct-character count, holds with both f
 
 ## Next check, frozen 2026-12-20 before it ran
 
-[one_runner.py](one_runner.py) answers the same 12 questions with stock, the adapter, `e4m` and `e512k` in one process, on the same batch, with the same prompts and decoder. The adapter goes in as ask.py's installer puts it and each file as written.py writes it. A file is said to loop on its own if, in this run, it is cut off on a question where the adapter on the same batch ends its reply. Also reported: how many of the stock and adapter replies match their locked replies from the 240-question runs, which shows whether the batch around a question changes it; and for every arm, right answers, cut-off replies and answer tokens. Every stored tensor must be the one loaded after each arm, and every matrix a file names must hold its bits from before after it comes out.
+[one_runner.py](one_runner.py) answers the same 12 questions with stock, the adapter, `e4m` and `e512k` in one process, on the same batch, with the same prompts and decoder. The adapter goes in as ask.py's installer puts it and each file as written.py writes it. A file is said to loop on its own if, in this run, it is cut off on a question where the adapter on the same batch ends its reply. Also reported: how many of the stock and adapter replies match their locked replies from the 240-question runs, which shows whether they repeat across processes (a reviewer pointed out after the run that the 12 are the first batch of those runs, so this cannot show a batch effect); and for every arm, right answers, cut-off replies and answer tokens. Every stored tensor must be the one loaded after each arm, and every matrix a file names must hold its bits from before after it comes out.
 
 ## The loops are the files' own
 
-[Answers and receipts](evidence/one1/OUTPUTS.sha256). In one process and one batch, stock and the adapter gave exactly their locked replies from the 240-question runs on all 12 questions, and each file gave exactly its trial2 replies. So the batch around a question did not change it, and the runner is not the cause.
+[Answers and receipts](evidence/one1/OUTPUTS.sha256). In one process and one batch, stock and the adapter gave exactly their locked replies from the 240-question runs on all 12 questions, and each file gave exactly its trial2 replies. The 12 are the first batch of those runs, in the same order and lanes, so this shows the replies repeat across processes and runners; it says nothing about other batch neighbours. The same-process comparison below stands either way: the runner is not the cause. The adapter's settings file (`adapter_config.json`, `9457d79f…`, which sets its scale of 2) was not in the run's pin list and is recorded here.
 
 | One runner, one batch | Right | Cut off | Answer tokens | Same reply as the adapter |
 | --- | ---: | ---: | ---: | ---: |
@@ -48,5 +48,7 @@ Two more files of the same adapter, made with the same [compact.py](compact.py):
 - If `f8` ends every reply the adapter ends, the loops come from the change a file leaves out, and the bits are what to spend.
 - If `f8` still loops where the adapter ends, what is left is the weights skipped off the grid and the rounding to whole 2⁻²³ steps.
 - `f4all` against `e4m` shows what the 391 dropped directions add at 4 bits.
+
+`f8` is 9.8 MB, larger than a compact edit is meant to be, so even a clean `f8` says only what the 4-bit rounding costs, not that a compact file works. #4 is dropped, so no further compact runs on it follow this one; the next compact file is made for a teacher that qualifies.
 
 **Limits.** This shows the mechanics on the real weights, nothing about a skill. written.py times the undo but not the install, and records no peak memory. The edit is a quantized low-rank addition, the equal-size additive control in G4's terms, not a learned function. It needs float32 weights: stored in BF16 or quantized, the weights would need a different exact grid. #4 was dropped after two misses, so no replacement claim follows. The 12 questions come from a draw whose answers were already locked and graded.
