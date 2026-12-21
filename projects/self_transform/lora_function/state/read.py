@@ -16,7 +16,12 @@ RIVALS = ('stock-brief', 'stock-0.05')
 
 
 def rows(path):
-    return {r['id']: r for r in map(json.loads, Path(path).read_text().splitlines())}
+    """Replies by id. A repeated id is an error, not a silent overwrite."""
+    lines = [json.loads(x) for x in Path(path).read_text().splitlines()]
+    found = {r['id']: r for r in lines}
+    if len(found) != len(lines):
+        raise ValueError('repeated ids in ' + str(path))
+    return found
 
 
 def right(key, reply):
@@ -35,7 +40,7 @@ def arm(key, folder):
         thought_tokens=sum(r['think']['tokens'] for r in said.values()), opened=sum(r['think']['started'] for r in said.values()),
         cut=sum(r['think']['started'] and not r['think']['closed'] for r in said.values()), ended=sum(r['ended'] for r in said.values()),
         by_depth={d: sum(i in good for i in key if key[i]['depth'] == d) for d in depths},
-        serve_s=round(receipt['serve_ns'] / 1e9, 1), switch_s=round(receipt['switch_ns'] / 1e9, 2))
+        serve_ns=receipt['serve_ns'], serve_s=round(receipt['serve_ns'] / 1e9, 1), switch_s=round(receipt['switch_ns'] / 1e9, 2))
 
 
 def interval(key, a, b, draws=10_000):
@@ -71,7 +76,9 @@ def stage2(key, first, second, near, near_key, stock_near):
     before = rows(Path(first)/'stock-0.1'/'answers.jsonl')
     got = {a: arm(key, Path(second)/a) for a in ('stock-0.1', 'state-0.1', *RIVALS)}
     out = {a: t for a, (_, _, t) in got.items()}
-    out['replay'] = sum(got['stock-0.1'][0][i]['answer'] == before[i]['answer'] for i in key)
+    out['stock-0.2, stage 1'] = arm(key, Path(first)/'stock-0.2')[2]
+    same = ('answer', 'ended', 'steps', 'think')
+    out['replay'] = sum(all(got['stock-0.1'][0][i][f] == before[i][f] for f in same) for i in key)
     base_said, base_good, _ = got['stock-0.1']
 
     def close(a):
@@ -95,7 +102,7 @@ def stage2(key, first, second, near, near_key, stock_near):
     n = out['near']
     out['checks'] = dict(
         close=out['close']['state-0.1']['close'], fewer_steps=out['fewer']['stock-0.1']['fewer'],
-        fewer_seconds=out['state-0.1']['serve_s'] < out['stock-0.1']['serve_s'], beats_rivals=all(out['fewer'][r]['fewer'] for r in rivals),
+        fewer_seconds=out['state-0.1']['serve_ns'] < out['stock-0.1']['serve_ns'], beats_rivals=all(out['fewer'][r]['fewer'] for r in rivals),
         nearby=n['lost'] - n['gained'] <= 3 and n['opened'] >= 57)
     out['rivals_that_are_close'] = rivals
     out['qualifies'] = all(out['checks'].values()) if out['replay'] == len(key) else None

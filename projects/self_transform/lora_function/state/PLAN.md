@@ -36,7 +36,7 @@ Then [parts.py](../parts.py) answers the 60 [nearby questions](../ceam/RESULT.md
 4. **Beats the rivals:** fewer steps, by the test in 2, than each rival that is also close by the test in 1.
 5. **Nearby:** at most 3 net losses on the 60 nearby questions, against stock's 60, and a thought opened on at least 57.
 
-**Pass:** #3 is G4's second teacher. A compact replacement is fitted to it and tested on another fresh draw, in its own plan. **Fail:** #3 stops.
+**Pass:** #3 is a G4 teacher. A compact replacement is fitted to it and tested on another fresh draw, in its own plan. **Fail:** #3 stops.
 
 **Reported apart.** For every arm and by depth:
 - right answers, and right within 768 tokens;
@@ -45,6 +45,12 @@ Then [parts.py](../parts.py) answers the 60 [nearby questions](../ceam/RESULT.md
 
 Also for the adapter: the seconds spent installing and removing, and the questions gained and lost.
 
+`stock-0.2` from stage 1 is reported beside `stock-0.1`, so the adapter is seen against the thinking level used elsewhere too.
+
+**Limits.** Ordinary code answers every bin question exactly, so this is a test of the model's own thought, not of a skill code lacks. Stock and the adapter are both greedy here.
+
 **Rivals not run.** A larger general model; thought caps, which lost answers in the [brief screen](../../brief/RESULT.md); and sampling, since every arm here is greedy where the author sampled at 0.7.
+
+**Changed 2026-12-21, before any run.** A reviewer asked that seconds be compared in nanoseconds, not rounded; that the replay check compare the answer, ending, steps and thought, and refuse repeated ids; that the pass be called a G4 teacher, not the second; and that the limits and `stock-0.2` be stated. read.py and this page were changed; bins.py and the pins were not.
 
 **Runs.** Stage 1 may run beside another process, since none of its readings uses seconds. Stage 2 runs alone. Every answer is hashed and pushed before any is graded, and the seed and key stay private until then. [STATE.sha256](STATE.sha256) pins the runner, the worker files, the requests and the adapter, and the launcher checks them before it starts. [read.py](read.py) applies the readings above and was checked on questions drawn at a public seed.

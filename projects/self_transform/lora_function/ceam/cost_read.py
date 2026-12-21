@@ -25,6 +25,15 @@ def rows(path):
     return [json.loads(x) for x in Path(path).read_text().splitlines()]
 
 
+def by_id(path):
+    """Replies by id. A repeated id is an error, not a silent overwrite."""
+    lines = rows(path)
+    found = {r['id']: r for r in lines}
+    if len(found) != len(lines):
+        raise ValueError('repeated ids in ' + str(path))
+    return found
+
+
 def units(key):
     """Twin pairs and single ledgers, the units a resample draws."""
     out = {}
@@ -52,7 +61,7 @@ def read(key, locked, folders):
         for d in sorted(Path(folder).iterdir()):
             if (d/'receipt.json').exists():
                 arms[d.name] = d
-    said = {a: {r['id']: r for r in rows(d/'answers.jsonl')} for a, d in arms.items()}
+    said = {a: by_id(d/'answers.jsonl') for a, d in arms.items()}
     graded = {a: grade(key, list(said[a].values())) for a, d in arms.items()}
     base = 'stock-think'
     out = {}
@@ -65,7 +74,7 @@ def read(key, locked, folders):
                       unanswerable=table['unanswerable'], readable=compare(key, answers(arms[base]/'answers.jsonl'), answers(d/'answers.jsonl'))['readable'],
                       gained=gained, lost=lost, steps=table['steps'], thought_tokens=table['thought_tokens'],
                       opened=sum(r['think']['started'] for r in said[a].values()), closed=sum(r['think']['closed'] for r in said[a].values()),
-                      cut=table['cut'], serve_s=round(receipt['serve_ns'] / 1e9, 1), switch_s=round(receipt['switch_ns'] / 1e9, 2),
+                      cut=table['cut'], serve_ns=receipt['serve_ns'], serve_s=round(receipt['serve_ns'] / 1e9, 1), switch_s=round(receipt['switch_ns'] / 1e9, 2),
                       keeps=table['trimmed'] >= 38 and lost - gained <= 2)
     core = 'core-think'
     before = {r['id']: r['answer'] for r in rows(locked)}
@@ -78,7 +87,7 @@ def read(key, locked, folders):
         out['core-against'] = {o: less(o) for o in (base, *RIVALS) if o in out}
         rivals = [o for o in RIVALS if o in out and out[o]['keeps']]
         complete = set(RIVALS) <= set(out) and out['replay'] == len(key)
-        out['passes'] = (complete and out[core]['keeps'] and out['core-against'][base]['less'] and out[core]['serve_s'] < out[base]['serve_s']
+        out['passes'] = (complete and out[core]['keeps'] and out['core-against'][base]['less'] and out[core]['serve_ns'] < out[base]['serve_ns']
                          and all(out['core-against'][o]['less'] for o in rivals)) if complete else None
         out['rivals_that_keep'] = rivals
     if 'fewshot' in out:
