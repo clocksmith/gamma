@@ -1,4 +1,46 @@
-# Adapter 7 settles 30 of 40 ledgers at once, against 16 for stock, and stops Inkling from thinking
+# Blocks 6 to 17 of adapter 7 keep its ledger gain and leave Inkling's thought alone
+
+**Two parts separate, by the readings [fixed before they ran](LOCATE.md).** Adapter 7's 60 matrices in blocks 6 to 17 (`core`), installed alone, get 32 of 40 ledgers at once, against 30 for the whole adapter and 16 for stock. With them in, Inkling opens a thought on all 60 nearby questions and gets all 60 right after it. The adapter without blocks 18 to 23 (`no-coda`) gets 29 and also opens all 60. So #7 is not G4's second miss. Nothing is fitted yet. The [regime audit](../AUDIT.md) and the plan's few-shot control come first, and stock after a thought still gets all 40.
+
+[Locked answers](OUTPUTS.sha256), pushed before grading · [Readings](evidence/locate-read.json) · [Reader](locate_read.py), committed before grading
+
+| Part, installed alone | Matrices | Ledgers right at once, of 40 | The 32 with an answer | Readable pairs, both letters right (stock) | Thoughts opened, of 60 nearby | Right after a thought, of 60 | Reading |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Stock | 0 | 16 | 16 | 5 | 60 | 60 | |
+| `all` | 120 | 30 | 25 | 13 (5) | 0 | 38 | carries, stops |
+| `qk`, queries and keys | 48 | 15 | 15 | 3 (5) | 60 | 60 | |
+| `relpos`, relative position | 24 | 16 | 16 | 5 (5) | 60 | 60 | |
+| `vo`, values and outputs | 48 | 29 | 24 | 10 (5) | 0 | 33 | carries, stops |
+| `stem`, blocks 0 to 5 | 30 | 19 | 19 | 4 (5) | 60 | 60 | |
+| **`core`, blocks 6 to 17** | 60 | **32** | **26** | **11 (4)** | **60** | **60** | **separates** |
+| `coda`, blocks 18 to 23 | 30 | 16 | 16 | 5 (5) | 5 | 31 | stops |
+| `no-vo` | 72 | 20 | 20 | 6 (5) | 60 | 60 | |
+| `no-qk` | 72 | 30 | 26 | 12 (5) | 0 | 32 | carries, stops |
+| `no-relpos` | 96 | 28 | 24 | 12 (5) | 0 | 35 | carries, stops |
+| `no-stem` | 90 | 31 | 25 | 12 (4) | 0 | 17 | carries, stops |
+| `no-core` | 60 | 19 | 19 | 4 (5) | 2 | 44 | stops |
+| **`no-coda`** | 90 | **29** | **24** | **12 (5)** | **60** | **60** | **separates** |
+
+A readable pair is one where both arms gave a letter A to D on both twins, so stock's count depends on the part it is read against.
+
+**The run counts.** Run part by part, `all` gave adapter1's locked replies on all 40 ledgers and all 60 nearby questions, with the same prompts, decode steps and thought records. So the parts runner reproduces ask.py's. Every part's receipt matches stock's inputs, every row matches stock's prompt, and every part passed the three-pass check. After each part, every stored tensor was the one loaded.
+
+**Where each lives, from overlaps the screen did not test directly.** Every set holding both the value and output matrices and blocks 18 to 23 opens at most 5 thoughts. Every set missing either opens all 60. Every set holding both the value and output matrices and blocks 6 to 17 gets 28 or more ledgers. Every set missing either gets 20 or fewer. So the gain fits values and outputs in blocks 6 to 17, and the stopped thought fits values and outputs in blocks 18 to 23. No part held only those matrices in those blocks.
+
+**`core`'s gain.** Against stock at once it gained 18 and lost 2. Against the whole adapter it gained 3 and lost 1, with the same reply on 35 of 40, which is not a claim that it beats the adapter. [pairs.py](pairs.py) counts:
+
+- 10 decisions corrected and 3 broken;
+- 2 citations repaired and 1 broken;
+- 3 replies repaired in format;
+- 6 abstentions gained, and 2 wrong U's on ledgers that have an answer.
+
+By family, out of 8: supersession 8 (stock 4), cutoff 6 (5), alias 6 (3), surface 6 (4). Out of 4: missing 4 (0), decoy 2 (0). Decoys accepted: 5, against stock's 15.
+
+**After a thought, `core` thinks less.** On the 60 nearby questions it took 4,976 decode steps against stock's 5,751, 13.5% fewer, with 4,198 thought tokens against 4,973, and got every answer right. `no-coda` took 5,027. Stock is at the ceiling here, so this shows a saving without loss, not a gain. Serving seconds ran beside other jobs, so they are not compared.
+
+**Limits.** These are the development ledgers and the nearby questions already graded, and the builder has read both keys. This locates; it does not test. By the owner's bar relayed on 2026-12-20, a replacement must match stock's thinking on fresh cases at lower total cost, or beat it at comparable cost, without hurting nearby abilities. `core` at once gets 32 of 40 against stock thinking's 40. That makes it a fast mode that keeps the thought, not skill #1. `core` with a thought on the ledgers has not run.
+
+## The whole adapter: 30 of 40 at once, and no thought
 
 **Two verdicts, as [named before grading](PLAN.md).** As a teacher under the frozen rule, adapter 7 misses: it gets 30 of 40 at once where 38 were needed to come within 2 of stock's thinking, and it breaks nearby questions after a thought. By GOALS' bar for starting to fit, it passes: 14 more right than stock answering the same way, with the gain on the ledgers that have an answer and in readable twin pairs, not in abstention or format alone. It beats stock at once, not thinking.
 
