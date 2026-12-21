@@ -13,6 +13,10 @@ from halo_state.readout import is_right
 
 HERE = Path(__file__).resolve().parent
 RIVALS = ('stock-brief', 'stock-0.05')
+# The author's script counts generated tokens from the model's turn marker through the end-of-sampling token. bins.py opens that
+# marker in the prompt, takes the first token from the prompt's pass and stops at the end of the message, so a turn that ends
+# normally counts 3 fewer decode steps than the author's tokens: 765 steps are the author's 768. Not read as the author's budget.
+SPANS = (765, 766, 768)
 
 
 def rows(path):
@@ -36,7 +40,8 @@ def arm(key, folder):
     good = {i for i in key if right(key[i], said[i])}
     depths = sorted({k['depth'] for k in key.values()})
     return said, good, dict(
-        right=len(good), right_768=sum(said[i]['steps'] <= 768 for i in good), steps=sum(r['steps'] for r in said.values()),
+        right=len(good), right_within_steps={n: sum(said[i]['steps'] <= n for i in good) for n in SPANS},
+        right_after_cut=sum(said[i]['think']['started'] and not said[i]['think']['closed'] for i in good), steps=sum(r['steps'] for r in said.values()),
         thought_tokens=sum(r['think']['tokens'] for r in said.values()), opened=sum(r['think']['started'] for r in said.values()),
         cut=sum(r['think']['started'] and not r['think']['closed'] for r in said.values()), ended=sum(r['ended'] for r in said.values()),
         by_depth={d: sum(i in good for i in key if key[i]['depth'] == d) for d in depths},
@@ -72,7 +77,8 @@ def near_grade():
 
 
 def stage2(key, first, second, near, near_key, stock_near):
-    _, before_good, _ = arm(key, Path(first)/'stock-0.1')
+    if not stage1(key, first)['stage2_runs']:
+        raise ValueError('stage 1 did not earn stage 2')
     before = rows(Path(first)/'stock-0.1'/'answers.jsonl')
     got = {a: arm(key, Path(second)/a) for a in ('stock-0.1', 'state-0.1', *RIVALS)}
     out = {a: t for a, (_, _, t) in got.items()}

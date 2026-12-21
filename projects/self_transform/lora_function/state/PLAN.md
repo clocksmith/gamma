@@ -9,13 +9,13 @@ Headroom check: on the author's held-out questions, the release at minimal effor
 
 **Prompt.** [bins.py](../bins.py) writes what the author's chat template renders: their system message, then "Thinking effort level", then the question. The author's "minimal" effort is 0.1. The author's template, rendered with jinja2, gives the same text, up to the model's turn that bins.py opens after it, and [test_bins.py](../test_bins.py) holds it. Prompts run to 296 tokens. With 1,152 positions and 64 answer tokens, a thought has room for 786 to 800 tokens.
 
-**Scoring, the author's.** A reply is right if, stripped, it is the number and nothing else, and it ended normally (readout.py's `is_right`). Also reported is the author's own rule: right within 768 generated tokens, counting the thought, the answer and the format tokens. Decode steps are what bins.py counts.
+**Scoring, the author's.** A reply is right if, stripped, it is the number and nothing else, and it ended normally (readout.py's `is_right`). Decode steps are what bins.py counts, and every reading below uses them. The author's own budget is not claimed. Their script counts tokens from the model's turn marker through the end-of-sampling token. bins.py opens that marker in the prompt, takes the first token from the prompt's pass and stops at the end of the message. So a turn that ends normally counts 3 fewer here, and 765 decode steps are the author's 768 tokens. Right answers within 765, 766 and 768 steps are reported, as is any right answer given after a thought was cut off at its room.
 
 ## Stage 1: stock only
 
 `stock-0` (at once), `stock-0.1` and `stock-0.2` answer all 120, taking turns batch by batch in one process.
 
-- **Stage 2 runs only if** `stock-0.1` gets at least 12 more right than `stock-0`. Without that, the thought is not what the questions need, the cost claim has no rival, and #3 stops here.
+- **Stage 2 runs only if** `stock-0.1` gets at least 12 more right than `stock-0`. Without that, the thought is not what the questions need, the cost claim has no rival, and #3 stops here. [read.py](read.py) refuses to read stage 2 unless stage 1 earned it.
 
 ## Stage 2: the adapter and its rivals
 
@@ -39,7 +39,7 @@ Then [parts.py](../parts.py) answers the 60 [nearby questions](../ceam/RESULT.md
 **Pass:** #3 is a G4 teacher. A compact replacement is fitted to it and tested on another fresh draw, in its own plan. **Fail:** #3 stops.
 
 **Reported apart.** For every arm and by depth:
-- right answers, and right within 768 tokens;
+- right answers, right within 765, 766 and 768 decode steps, and right after a cut-off thought;
 - generated tokens, decode steps, thoughts opened and cut off;
 - serving seconds.
 
@@ -52,5 +52,7 @@ Also for the adapter: the seconds spent installing and removing, and the questio
 **Rivals not run.** A larger general model; thought caps, which lost answers in the [brief screen](../../brief/RESULT.md); and sampling, since every arm here is greedy where the author sampled at 0.7.
 
 **Changed 2026-12-21, before any run.** A reviewer asked that seconds be compared in nanoseconds, not rounded; that the replay check compare the answer, ending, steps and thought, and refuse repeated ids; that the pass be called a G4 teacher, not the second; and that the limits and `stock-0.2` be stated. read.py and this page were changed; bins.py and the pins were not.
+
+**Changed again 2026-12-21, while stage 1 ran and before any answer was read.** A reviewer found that a turn counted by bins.py is 3 tokens shorter than the same turn counted by the author's script, that an answer after a cut-off thought can still be right, and that the reader would read stage 2 after a failed stage 1. The step-count report and the stage order above were changed in read.py and this page. bins.py, the pins and the five checks were not.
 
 **Runs.** Stage 1 may run beside another process, since none of its readings uses seconds. Stage 2 runs alone. Every answer is hashed and pushed before any is graded, and the seed and key stay private until then. [STATE.sha256](STATE.sha256) pins the runner, the worker files, the requests and the adapter, and the launcher checks them before it starts. [read.py](read.py) applies the readings above and was checked on questions drawn at a public seed.
