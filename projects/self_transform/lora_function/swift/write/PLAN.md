@@ -29,4 +29,6 @@ The smallest file that stands in goes to the fresh test, in its own plan. Report
 
 **Not here.** Questions someone else wrote, nearby questions, rivals and seconds. These belong to the fresh test. So does the comparison with a reversible nonlinear function of the same size.
 
+**Changed 2026-12-21, while `write1` ran and before any answer was read.** A reviewer asked that a partial run could not read as valid. read.py now also requires all 120 questions and a replay of exactly 12 for stock and for rank 4.
+
 **Runs.** [WRITE.sha256](WRITE.sha256) pins the runner, the worker files, the questions, the adapter and the three files, and the launcher checks them before it starts. Every answer is hashed and pushed before any is read.

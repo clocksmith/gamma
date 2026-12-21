@@ -9,6 +9,7 @@ import random
 import sys
 
 KEEP = 0.75
+COUNT, LANES = 120, 12
 
 
 def load(path):
@@ -77,7 +78,7 @@ def read(key, options, locked, run):
             cut=sum(c[i]['think']['started'] and not c[i]['think']['closed'] for i in ids), opened=sum(c[i]['think']['started'] for i in ids),
             close=lost - gained <= 3, saves=low_high[1] < 0, keeps=base_steps - steps(c) >= KEEP * saving)
         out['files'][f]['stands_in'] = all(out['files'][f][k] for k in ('close', 'saves', 'keeps'))
-    valid = all(r['same'] == r['of'] > 0 for r in replay.values())
+    valid = len(ids) == COUNT and all(r['same'] == r['of'] == LANES for r in replay.values())
     standing = sorted((v['bytes'], f) for f, v in out['files'].items() if v['stands_in'])
     out['valid'] = valid
     out['chosen'] = (standing[0][1] if standing else None) if valid else None
