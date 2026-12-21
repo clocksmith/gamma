@@ -1,0 +1,25 @@
+# The compact edit goes into Inkling's stored weights and comes out bit for bit
+
+**A mechanics trial, not a test of the skill.** Two [compact files](compact.py) made from the character adapter (#4) were written into the real model's stored weights by [written.py](written.py). Each answered 12 questions from the [first character draw](char/PLAN.md) at once and was then taken out. No rule was set in advance and none is applied. The first try stopped as the model began to load, because its folder lacked `verified.json`, the record of the model's checked hash; this is the second.
+
+[Answers and receipts](evidence/written-trial2/OUTPUTS.sha256) · [Runner](written.py) · [Edit format](compact.py)
+
+| File | Bytes | Matrices | Directions | Change left out | Changed | Restored | Weights moved | Left alone, off the grid | Undo |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `e512k` | 523,172 | 134 of 144 | 227 | 28.1% | 134 | 134 | 563,407,859 | 267,555 | 2.81 s |
+| `e4m` | 4,193,612 | 144 of 144 | 1,913 | 2.9% | 144 | 144 | 643,603,845 | 273,637 | 2.91 s |
+
+**Install and restore worked.** After each file went in, every matrix it names had a different bit fingerprint from before. After it came out, every one matched its fingerprint from before again, and every stored tensor was still the object loaded at the start. written.py checks both and stops otherwise. The 144 matrices are the adapter's six attention sites in all 24 blocks. A weight is moved only if it lies on the 2⁻²³ grid below 2 in size and is not a stored −0, so that subtracting the same steps restores it exactly. About 270,000 weights a file are not, and keep their stock value while the edit is in. That is a gap between the file and the adapter, not an undo error. The model's three-pass check showed no difference with either file in.
+
+**Answers, question by question, against the locked answers of the [first draw](char/RESULT.md).**
+
+| 12 questions at once | Right | Same reply as the adapter |
+| --- | ---: | ---: |
+| Stock | 2 | 2 |
+| Character adapter | 3 | 12 |
+| `e4m` | 3, the adapter's three | 7 |
+| `e512k` | 4, the adapter's three and one more | 5 |
+
+The adapter's one gain over stock, a distinct-character count, holds with both files. `e512k` also counts the characters in `count-23-lower` right, where stock and the adapter did not. That is a net of one on 12 questions, not a repair, and the smaller file differs from the adapter's reply on 7 of the 12. These 12 cannot tell the files from the adapter.
+
+**Limits.** This shows the mechanics on the real weights, nothing about a skill. #4 was dropped after two misses, so no replacement claim follows. The 12 questions come from a draw whose answers were already locked and graded.
