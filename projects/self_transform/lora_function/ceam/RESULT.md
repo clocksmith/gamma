@@ -1,4 +1,31 @@
-# Blocks 6 to 17 of adapter 7 keep its ledger gain and leave Inkling's thought alone
+# With blocks 6 to 17 in, Inkling skips its thought on ledgers, and #7 stops as a G4 target
+
+**The [frozen cost test](COST.md) fails at its first condition.** With blocks 6 to 17 of adapter 7 in and thinking at level 0.2, Inkling opened no thought on any of the 40 ledgers and got 31 right. Stock's thought, run again in the same process, got all 40. Keeping the answers needed 38, with at most 2 net losses; `core-think` lost 9 and gained none. Passing needs `core-think` to keep the answers, so the rivals still running cannot change this. By the plan, #7 stops as a G4 target and is G4's second miss.
+
+[Locked answers](OUTPUTS.sha256), pushed before grading · [Reading](evidence/cost-read-costA.json) · [Reader](cost_read.py), committed before any answer existed
+
+| 40 short ledgers, thinking level 0.2 | `stock-think` | `core-think` |
+| --- | ---: | ---: |
+| Right (trimmed) | 40 | 31 |
+| Right letter | 40 | 33 |
+| The 32 with an answer | 32 | 26 |
+| The 8 without: unknown, unsupported, malformed | 8, 0, 0 | 5, 3, 0 |
+| The 16 pairs with both twins right | 16 | 12 |
+| Thoughts opened, of 40 | 40 | 0 |
+| Thought tokens | 29,715 | 0 |
+| Decode steps | 30,451 | 635 |
+| Serving seconds, same process, turns alternating | 5,086.5 | 1,688.8 |
+| Installing and removing, seconds | | 0.37 |
+
+**What the adapter improved, and what the part kept.** The whole adapter took stock at once from 16 to 30 of 40. Blocks 6 to 17 alone got 32 at once, and 31 here. They opened a thought on all 60 nearby questions, but on none of the ledgers. So the plan reports the part as stopping the thought on ledgers. With them in, Inkling answers a ledger at once whether asked to think or not. That is a fast mode at 31 to 32 of 40, not a match for stock's thought at 40.
+
+**The run counts.** `stock-think` gave stock1's locked replies on all 40. After every batch, each stored tensor was the one loaded, so removing the part restored stock each time.
+
+**Still to come.** `costB` runs `stock-0.1`, `stock-brief` and `fewshot`. Its answers will be locked, and the reader will then run on both processes, as fixed. That reading goes here. It reports the rivals and the few-shot control; it cannot change the verdict.
+
+**Next.** By the [regime audit](../AUDIT.md)'s first rule, the next target screens stock's thought first. [#3, state tracking](../state/PLAN.md), is in its first stage on questions drawn with its author's own generator.
+
+## Locating: blocks 6 to 17 keep the ledger gain at once and leave the nearby thought alone
 
 **Two parts separate, by the readings [fixed before they ran](LOCATE.md).** Adapter 7's 60 matrices in blocks 6 to 17 (`core`), installed alone, get 32 of 40 ledgers at once, against 30 for the whole adapter and 16 for stock. With them in, Inkling opens a thought on all 60 nearby questions and gets all 60 right after it. The adapter without blocks 18 to 23 (`no-coda`) gets 29 and also opens all 60. So #7 is not G4's second miss. Nothing is fitted yet. The [regime audit](../AUDIT.md) and the plan's few-shot control come first, and stock after a thought still gets all 40.
 
