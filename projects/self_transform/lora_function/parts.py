@@ -1,6 +1,7 @@
 """Answers at once with only part of an adapter installed, to find which part carries the skill.
 
-usage: parts.py OUT QUESTIONS.jsonl PART... --adapter FOLDER --window N --answer N [--gate]. Runs from the folder that holds ceam/ask.py.
+usage: parts.py OUT QUESTIONS.jsonl PART... --adapter FOLDER --window N --answer N [--gate] [--level 0.2].
+At level 0 no thought can open; at 0.2 the level is written in the prompt and a thought may open, as in ask.py. Runs from the folder that holds ceam/ask.py.
 """
 import argparse
 import json
@@ -53,9 +54,11 @@ def execute(args):
     root = Path(os.environ['MODEL'])
     check(sha(root/'tokenizer.json') == TOKENIZER, 'tokenizer')
     tok = Tokenizer.from_file(str(root/'tokenizer.json'))
-    marks = [-1, *(tok.token_to_id(x) for x in (think.END, think.MODEL, think.TEXT, '<|content_model_end_sampling|>'))]
-    check(all(x is not None for x in marks), 'special tokens')
-    prepared = [(r['id'], ask.prompt(tok, r, '0', args.window, args.answer)) for r in map(json.loads, args.questions.read_text().splitlines())]
+    special = [tok.token_to_id(x) for x in (think.THINK, think.END, think.MODEL, think.TEXT, '<|content_model_end_sampling|>')]
+    check(all(x is not None for x in special), 'special tokens')
+    # No token equals -1, so at level 0 no lane enters the thinking stage.
+    marks = special if args.level != '0' else [-1, *special[1:]]
+    prepared = [(r['id'], ask.prompt(tok, r, args.level, args.window, args.answer)) for r in map(json.loads, args.questions.read_text().splitlines())]
     pairs = adapter.load(args.adapter, list(adapter.SITES) if args.gate else ask.SITES)
     kept = select(args.parts, pairs)
     cpu.guard(60)
@@ -77,7 +80,7 @@ def execute(args):
                       'steps', record['steps'], flush=True)
         check(all(x[k] is stock[i][k] for i, x in enumerate(model.layers) for k in x), 'undo ' + part)
         write(out/'receipt.json', dict(
-            model=cpu.PIN, tokenizer=TOKENIZER, torch=torch.__version__, part=part, pairs=len(kept[part]), of=len(pairs), kept=sorted(map(list, kept[part])), level='0',
+            model=cpu.PIN, tokenizer=TOKENIZER, torch=torch.__version__, part=part, pairs=len(kept[part]), of=len(pairs), kept=sorted(map(list, kept[part])), level=args.level,
             window=args.window, answer_cap=args.answer, adapter=sha(args.adapter/'adapter_model.safetensors'), count=len(prepared),
             data=sha(args.questions), answers=sha(out/'answers.jsonl'), worker=sha(__file__), decoder=sha(generate.__file__), threads=6,
             lanes=generate.LANES, parity=parity, serve_ns=clock() - begin, cpu_seconds=time.process_time()))
@@ -92,4 +95,5 @@ if __name__ == '__main__':
     p.add_argument('--window', type=int, required=True)
     p.add_argument('--answer', type=int, required=True)
     p.add_argument('--gate', action='store_true')
+    p.add_argument('--level', default='0', choices=['0', '0.2'])
     execute(p.parse_args())
