@@ -1,6 +1,6 @@
 # Stock settles 16 of 40 ledgers at once and all 40 after a thought
 
-**There is room, so the adapter arms run.** Stock answering at once got 16 of 40 right, and the [frozen check](PLAN.md) opens at 32 or fewer. After a thought stock got every one right, at 42 times the decode steps. Under step 2 of the rule, the adapter must therefore get at least 38 of 40 at once, at most 2 net losses to thinking, to qualify. Its arms started on 2026-12-20 at 21:21 ET.
+**There is room, so the adapter arms run.** Stock answering at once got 16 of 40 right, and the [frozen check](PLAN.md) opens at 32 or fewer. After a thought stock got every one right, at 42 times the decode steps and 3.3 times the serving time, since reading a ledger of about 900 tokens dominates an answer at once. Under step 2 of the rule, the adapter must therefore get at least 38 of 40 at once, at most 2 net losses to thinking, to qualify. Its arms started on 2026-12-20 at 21:21 ET.
 
 [Locked answers](OUTPUTS.sha256), pushed before the key was read · [Grades](evidence/grade-stock1.json) · [Nearby grades](evidence/near-stock1.json) · [Grader](grade.py)
 
@@ -26,6 +26,6 @@
 
 **Padded ledgers.** On the 12 padded to as many as 2,712 tokens, stock at once got 3 right, against 7 on the same 12 short: 4 lost, none gained.
 
-**Nearby questions, stock.** At once 28 of 60: all 12 JSON and all 12 code, 4 of 12 facts, and none of the copies or sums. Of the 32 misses, 30 wrap the reply in a one-key object such as `{"answer": "7"}` where a JSON string was asked for, and 23 of those hold the right value. So at once these questions mostly measure format. After a thought, 60 of 60, in 5,751 decode steps.
+**Nearby questions, stock.** At once 28 of 60: all 12 JSON and all 12 code, 4 of 12 facts, and none of the copies or sums. Of the 32 misses, 30 wrap the reply in a one-key object such as `{"answer": "7"}` where a JSON string was asked for, and 23 of those hold the right value. So at once these questions mostly measure format, and with no copy or sum right they cannot show a loss there. After a thought, 60 of 60, in 5,751 decode steps, which makes that arm the stronger damage check.
 
 **Limits.** As in the plan: our prompts state which records count, so scores are not comparable with the adapter author's 34 of 120 for stock. Thinking runs only at level 0.2. Families of 4 or 8 are counts, not percentages.
