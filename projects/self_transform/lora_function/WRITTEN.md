@@ -28,4 +28,17 @@ The adapter's one gain over stock, a distinct-character count, holds with both f
 
 [one_runner.py](one_runner.py) answers the same 12 questions with stock, the adapter, `e4m` and `e512k` in one process, on the same batch, with the same prompts and decoder. The adapter goes in as ask.py's installer puts it and each file as written.py writes it. A file is said to loop on its own if, in this run, it is cut off on a question where the adapter on the same batch ends its reply. Also reported: how many of the stock and adapter replies match their locked replies from the 240-question runs, which shows whether the batch around a question changes it; and for every arm, right answers, cut-off replies and answer tokens. Every stored tensor must be the one loaded after each arm, and every matrix a file names must hold its bits from before after it comes out.
 
+## The loops are the files' own
+
+[Answers and receipts](evidence/one1/OUTPUTS.sha256). In one process and one batch, stock and the adapter gave exactly their locked replies from the 240-question runs on all 12 questions, and each file gave exactly its trial2 replies. So the batch around a question did not change it, and the runner is not the cause.
+
+| One runner, one batch | Right | Cut off | Answer tokens | Same reply as the adapter |
+| --- | ---: | ---: | ---: | ---: |
+| Stock | 2 | 0 | 195 | 2 |
+| Adapter | 3 | 0 | 161 | 12 |
+| `e4m` | 3 | 3 | 578 | 7 |
+| `e512k` | 4 | 1 | 273 | 5 |
+
+By the frozen definition, `e4m` loops on its own on 3 questions and `e512k` on 1, each where the adapter ends its reply. Every arm passed the three-pass check, every stored tensor was the one loaded after each arm, and every matrix came back to its bits. What remains to separate is the file's content, its 4-bit codes and the directions it leaves out, from the weights it skips off the grid.
+
 **Limits.** This shows the mechanics on the real weights, nothing about a skill. written.py times the undo but not the install, and records no peak memory. The edit is a quantized low-rank addition, the equal-size additive control in G4's terms, not a learned function. It needs float32 weights: stored in BF16 or quantized, the weights would need a different exact grid. #4 was dropped after two misses, so no replacement claim follows. The 12 questions come from a draw whose answers were already locked and graded.
