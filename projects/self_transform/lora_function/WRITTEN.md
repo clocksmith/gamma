@@ -51,4 +51,22 @@ Two more files of the same adapter, made with the same [compact.py](compact.py):
 
 `f8` is 9.8 MB, larger than a compact edit is meant to be, so even a clean `f8` says only what the 4-bit rounding costs, not that a compact file works. #4 is dropped, so no further compact runs on it follow this one; the next compact file is made for a teacher that qualifies.
 
+## The loops come from directions left out, not from the grid
+
+[Answers and receipts](evidence/one2/OUTPUTS.sha256). Same process, same batch, same 12 questions. Stock, the adapter and `e4m` repeated their one1 replies exactly.
+
+| One runner, one batch | Bytes | Right | Cut off | Answer tokens | Same reply as the adapter |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Stock | | 2 | 0 | 195 | 2 |
+| Adapter | 39,162,321 | 3 | 0 | 161 | 12 |
+| `e4m`, 1,913 directions, 4 bits | 4,193,612 | 3 | 3 | 578 | 7 |
+| `f4all`, 2,304 directions, 4 bits | 4,901,032 | 4 | 0 | 156 | 6 |
+| `f8`, 2,304 directions, 8 bits | 9,791,656 | 3 | 0 | 165 | 10 |
+
+- **By the first frozen reading, `f8` ends every reply the adapter ends, so the loops come from change the file leaves out.** All three files skip the same 273,637 weights off the grid, so the skipped weights are not the cause.
+- **At 4 bits it is the dropped directions.** `f4all` keeps the 391 directions `e4m` drops and does not loop, though its 4-bit rounding still leaves out 2.3% of the change. Leaving out 2.9% with directions missing looped, and leaving out 2.3% with every direction kept did not. So what a file leaves out matters more than how much.
+- **8 bits copies the adapter most closely.** `f8` gives the adapter's reply on 10 of 12 and its three right answers. `f4all` gets one more, `count-23-lower` again, a net of one and not a repair, and matches the adapter's reply on 6.
+
+This ends the compact runs on #4. For a teacher that qualifies, the first file to try keeps every direction; spending bytes on bits comes after.
+
 **Limits.** This shows the mechanics on the real weights, nothing about a skill. written.py times the undo but not the install, and records no peak memory. The edit is a quantized low-rank addition, the equal-size additive control in G4's terms, not a learned function. It needs float32 weights: stored in BF16 or quantized, the weights would need a different exact grid. #4 was dropped after two misses, so no replacement claim follows. The 12 questions come from a draw whose answers were already locked and graded.
