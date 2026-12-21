@@ -41,4 +41,12 @@ The adapter's one gain over stock, a distinct-character count, holds with both f
 
 By the frozen definition, `e4m` loops on its own on 3 questions and `e512k` on 1, each where the adapter ends its reply. Every arm passed the three-pass check, every stored tensor was the one loaded after each arm, and every matrix came back to its bits. What remains to separate is the file's content, its 4-bit codes and the directions it leaves out, from the weights it skips off the grid.
 
+## Next check, frozen 2026-12-20 before it ran: bits against directions against the grid
+
+Two more files of the same adapter, made with the same [compact.py](compact.py): `f4all` keeps all 2,304 directions at 4 bits (4,901,032 bytes, 2.3% of the change left out) and `f8` keeps all of them at 8 bits (9,791,656 bytes, 0.01% left out). So most of `e4m`'s 2.9% is rounding to 4 bits, not directions dropped. one_runner.py answers the same 12 questions with stock, the adapter, `e4m`, `f4all` and `f8`, in that order, in one process. Read as fixed now:
+
+- If `f8` ends every reply the adapter ends, the loops come from the change a file leaves out, and the bits are what to spend.
+- If `f8` still loops where the adapter ends, what is left is the weights skipped off the grid and the rounding to whole 2⁻²³ steps.
+- `f4all` against `e4m` shows what the 391 dropped directions add at 4 bits.
+
 **Limits.** This shows the mechanics on the real weights, nothing about a skill. written.py times the undo but not the install, and records no peak memory. The edit is a quantized low-rank addition, the equal-size additive control in G4's terms, not a learned function. It needs float32 weights: stored in BF16 or quantized, the weights would need a different exact grid. #4 was dropped after two misses, so no replacement claim follows. The 12 questions come from a draw whose answers were already locked and graded.
