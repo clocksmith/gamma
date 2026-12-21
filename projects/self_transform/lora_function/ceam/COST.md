@@ -17,7 +17,7 @@ Headroom check: stock after a thought gets 40 of 40 ledgers in 30,451 decode ste
 
 `stock-think` is run again so that its serving seconds come from the same hours as `core-think`. It must give stock1's locked thinking replies on all 40; if it does not, that is reported first. The two solved ledgers come from a fresh draw by [make.py](make.py) with a new private seed. [shots.py](shots.py) takes the draw's first ledger with an answer and its first without, in file order, into [shots.jsonl](shots.jsonl). The longest few-shot prompt is 2,747 tokens.
 
-**Runner.** [cost.py](../cost.py) loads the model once. For each batch of 12, every arm in the process answers in turn. Blocks 6 to 17 go in before `core-think`'s batch and come out after it, and the install and removal count in its serving seconds. After every batch, each stored tensor must be the one loaded. Two processes run on Jupiter, one after the other:
+**Runner.** [cost.py](../cost.py) loads the model once. For each batch of 12, every arm in the process answers in turn, and the order turns by one each batch, so no arm always goes first. Blocks 6 to 17 go in before `core-think`'s batch and come out after it, and the install and removal count in its serving seconds. After every batch, each stored tensor must be the one loaded. Two processes run on Jupiter, one after the other:
 
 - `costA`: `stock-think` and `core-think`, alternating;
 - `costB`, once `costA` has ended: `stock-0.1`, `stock-brief` and `fewshot`, alternating.
@@ -50,6 +50,6 @@ If `core-think` opens a thought on fewer than 30 of the 40 ledgers, that is repo
 
 **Rivals not run.** Few-shot stock after a thought; thought caps, since the brief screen found a 64-token cap lost 92 of 240; and a larger general model. Seconds are matched only within a process, so a rival is compared with `core-think` on decode steps.
 
-**Changed 2026-12-21, after `costA` started and before any answer existed.** A reviewer pointed out that a second process beside `costA` would confound its matched seconds. `costB` had started and was stopped before its first batch, and now runs after `costA`. The room and cut-off rule above were written down at the same reviewer's request.
+**Changed 2026-12-21, after `costA` started and before any answer existed.** A reviewer pointed out that a second process beside `costA` would confound its matched seconds. `costB` had started and was stopped before its first batch, and now runs after `costA`. The room and cut-off rule above were written down at the same reviewer's request. A second reviewer then pointed out two more things. First, `stock-think` went first in every batch. Second, the reader could pass `core-think` before the rivals had run. `costA` was stopped before its first answer and started again with the turning order. The reader now passes nothing until both runs are in and `stock-think` has given stock1's 40 locked replies.
 
 **Runs.** Every answer is hashed and pushed before any is graded. [COST.sha256](COST.sha256) pins the runner, the worker files, the questions, the solved ledgers and the adapter, and the launcher checks them before it starts.

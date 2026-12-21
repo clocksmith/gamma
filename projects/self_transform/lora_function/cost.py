@@ -3,7 +3,8 @@
 usage: cost.py OUT QUESTIONS.jsonl ARM... --adapter FOLDER [--shots SHOTS.jsonl] --window N --answer N
 An arm is a thinking level, an optional sentence added to the request, optional solved ledgers placed before it, and an optional part of
 the adapter (as parts.py names them). For every batch of 12 each arm answers in turn; a part goes in before its batch and comes out after,
-and its install and removal are timed and charged to it. Runs from the folder that holds ceam/ask.py.
+and its install and removal are timed and charged to it. The order of the arms turns by one each batch, so no arm always goes first.
+Runs from the folder that holds ceam/ask.py.
 """
 import argparse
 import json
@@ -39,6 +40,12 @@ def shown(shots):
 def request(row, arm, shots):
     level, extra, solved, _ = ARMS[arm]
     return dict(row, ask=(shown(shots) if solved else '') + row['ask'] + extra), level
+
+
+def rotation(arms, batch):
+    """The arms in the order they answer this batch: the list turned left by the batch number."""
+    k = batch % len(arms)
+    return list(arms[k:]) + list(arms[:k])
 
 
 def marks(special, level):
@@ -102,8 +109,10 @@ def execute(args):
             parity[arm] = passes.qualify(model, tok, checks)
         check(all(x[k] is stock[i][k] for i, x in enumerate(model.layers) for k in x), 'undo after the check ' + arm)
     spent = dict.fromkeys(args.arms, 0)
+    orders = []
     for n in range(0, len(rows), generate.LANES):
-        for arm in args.arms:
+        orders.append(rotation(args.arms, n // generate.LANES))
+        for arm in orders[-1]:
             begin = clock()
             with turns[arm]:
                 record = generate.serve(model, tok, prepared[arm][n:n + generate.LANES], marks(special, ARMS[arm][0]), args.output/arm)
@@ -121,7 +130,7 @@ def execute(args):
             adapter=sha(args.adapter/'adapter_model.safetensors') if part else None, window=args.window, answer_cap=args.answer,
             count=len(rows), data=sha(args.questions), answers=sha(out/'answers.jsonl'), worker=sha(__file__), decoder=sha(generate.__file__),
             threads=6, lanes=generate.LANES, parity=parity[arm], serve_ns=spent[arm], switch_ns=turns[arm].ns, cpu_seconds=time.process_time(),
-            order=list(args.arms)))
+            orders=orders))
 
 
 if __name__ == '__main__':

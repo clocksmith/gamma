@@ -1,6 +1,7 @@
 """Read COST.md's screen with its fixed readings.
 
-usage: cost_read.py KEY.json RUN_FOLDER... Each RUN_FOLDER holds cost.py's arm folders (answers.jsonl, receipt.json).
+usage: cost_read.py KEY.json STOCK1_THINK.jsonl RUN_FOLDER... Each RUN_FOLDER holds cost.py's arm folders (answers.jsonl, receipt.json).
+stock-think must give stock1's locked thinking replies; `replay` counts how many it does, and nothing is passed unless all 40 do.
 
 keeps      38 or more of 40 right, at most 2 net losses to stock-think
 less       fewer decode steps than the other arm, and the middle 95% of 10,000 resamples of the 16 twin pairs and 8 single ledgers
@@ -45,7 +46,7 @@ def interval(key, a, b, draws=10_000):
     return means[int(0.025 * draws)], means[int(0.975 * draws) - 1]
 
 
-def read(key, folders):
+def read(key, locked, folders):
     arms = {}
     for folder in folders:
         for d in sorted(Path(folder).iterdir()):
@@ -67,6 +68,8 @@ def read(key, folders):
                       cut=table['cut'], serve_s=round(receipt['serve_ns'] / 1e9, 1), switch_s=round(receipt['switch_ns'] / 1e9, 2),
                       keeps=table['trimmed'] >= 38 and lost - gained <= 2)
     core = 'core-think'
+    before = {r['id']: r['answer'] for r in rows(locked)}
+    out['replay'] = sum(said[base][i]['answer'] == before[i] for i in key) if base in said else None
     if core in out:
         def less(other):
             low, high = interval(key, said[core], said[other])
@@ -74,8 +77,9 @@ def read(key, folders):
                         less=out[core]['steps'] < out[other]['steps'] and high < 0)
         out['core-against'] = {o: less(o) for o in (base, *RIVALS) if o in out}
         rivals = [o for o in RIVALS if o in out and out[o]['keeps']]
-        out['passes'] = (out[core]['keeps'] and out['core-against'][base]['less'] and out[core]['serve_s'] < out[base]['serve_s']
-                         and all(out['core-against'][o]['less'] for o in rivals))
+        complete = set(RIVALS) <= set(out) and out['replay'] == len(key)
+        out['passes'] = (complete and out[core]['keeps'] and out['core-against'][base]['less'] and out[core]['serve_s'] < out[base]['serve_s']
+                         and all(out['core-against'][o]['less'] for o in rivals)) if complete else None
         out['rivals_that_keep'] = rivals
     if 'fewshot' in out:
         out['practice'] = out['fewshot']['right'] >= 28
@@ -83,4 +87,4 @@ def read(key, folders):
 
 
 if __name__ == '__main__':
-    print(json.dumps(read(json.loads(Path(sys.argv[1]).read_text()), sys.argv[2:]), indent=1))
+    print(json.dumps(read(json.loads(Path(sys.argv[1]).read_text()), sys.argv[2], sys.argv[3:]), indent=1))

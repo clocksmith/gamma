@@ -50,6 +50,12 @@ class Arms(unittest.TestCase):
         self.assertEqual({a for a, v in cost.ARMS.items() if v[3]}, {'core-think'})
         self.assertEqual(cost.ARMS['core-think'][:3], cost.ARMS['stock-think'][:3])
 
+    def test_the_order_turns_every_batch(self):
+        two, three = ['stock-think', 'core-think'], ['stock-0.1', 'stock-brief', 'fewshot']
+        self.assertEqual([cost.rotation(two, n) for n in range(4)], [two, two[::-1], two, two[::-1]])
+        self.assertEqual([cost.rotation(three, n)[0] for n in range(4)], ['stock-0.1', 'stock-brief', 'fewshot', 'stock-0.1'])
+        self.assertTrue(all(sorted(cost.rotation(three, n)) == sorted(three) for n in range(4)))
+
     def test_a_turn_without_a_part_installs_nothing(self):
         layers = [dict(w=object())]
         before = dict(layers[0])
