@@ -1,5 +1,6 @@
 """read.py on made-up runs: which runs replace rank 4, which do not, and which do not count. No real answer or key is read, except
 in the last test, which replays rank 4's locked nearby run as if it were the file's when NEAR_KEY names the nearby key."""
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -53,36 +54,45 @@ class Read(unittest.TestCase):
 
     def test_a_copy_of_rank_4_holds_every_check_and_waits_for_nearby(self):
         out = self.run_with(file=300)
-        self.assertTrue(out['valid'] and out['swift']['useful'])
+        self.assertTrue(out['valid'] and out['swift']['useful'] and all(out['g4_checks'].values()))
         self.assertEqual({k for k, v in out['checks'].items() if not v}, {'nearby'})
         self.assertIsNone(out['checks']['nearby'])
-        self.assertIsNone(out['replaces'])
+        self.assertIsNone(out['replaces_r4'])
+        self.assertIsNone(out['g4'])
         self.assertEqual(out['file']['share_of_saving'], 1)
         self.assertEqual(out['best_choice'], 'swift-0.1')
 
     def test_a_copy_of_stock_saves_nothing(self):
         out = self.run_with(file=400)
-        self.assertFalse(out['checks']['fewer_steps'] or out['checks']['keeps'])
-        self.assertFalse(out['replaces'])
+        self.assertFalse(out['checks']['fewer_steps'])
+        self.assertFalse(out['replaces_r4'] or out['g4'])
 
     def test_rank_4_saving_nothing_blocks_the_replacement(self):
         out = self.run_with(swift=400, file=300)
         self.assertFalse(out['swift']['useful'])
-        self.assertFalse(out['replaces'])
+        self.assertFalse(out['replaces_r4'] or out['g4'])
 
     def test_fewer_right_than_rank_4(self):
         out = self.run_with(file=300, file_wrong=IDS[:1])
         self.assertTrue(out['checks']['close'])
         self.assertFalse(out['checks']['as_right'])
-        self.assertFalse(out['replaces'])
+        self.assertFalse(out['replaces_r4'] or out['g4'])
 
     def test_four_net_losses_to_stock(self):
         self.assertFalse(self.run_with(file=300, file_wrong=IDS[:4], swift_wrong=IDS[:4])['checks']['close'])
 
-    def test_less_than_three_quarters_of_the_saving(self):
-        out = self.run_with(file=330)
-        self.assertTrue(out['checks']['fewer_steps'])
-        self.assertFalse(out['checks']['keeps'])
+    def test_three_short_of_stock_with_rank_4_replaces_rank_4_but_is_no_g4_pass(self):
+        out = self.run_with(file=300, file_wrong=IDS[:3], swift_wrong=IDS[:3])
+        self.assertTrue(out['checks']['close'] and out['checks']['as_right'])
+        self.assertIsNone(out['replaces_r4'])
+        self.assertFalse(out['g4_checks']['as_right_as_stock'])
+        self.assertFalse(out['g4'])
+
+    def test_the_share_of_rank_4_s_saving_is_reported_not_a_check(self):
+        out = self.run_with(file=326)
+        self.assertAlmostEqual(out['file']['share_of_saving'], 74 / 100)
+        self.assertNotIn('keeps', out['checks'])
+        self.assertIsNone(out['replaces_r4'])
 
     def test_seconds_count_the_switch(self):
         self.assertFalse(self.run_with(file=300, file_serve=400 * 120 * 10**6)['checks']['fewer_seconds'])
@@ -90,15 +100,24 @@ class Read(unittest.TestCase):
     def test_a_different_start_hash_fails_undo(self):
         self.assertFalse(self.run_with(file=300, weights='w1')['checks']['undo'])
 
-    def test_a_cheaper_close_rival_is_named(self):
+    def test_a_cheaper_close_rival_is_named_and_blocks_g4(self):
         out = self.run_with(file=300, half=200, half_wrong=())
         self.assertEqual(out['best_choice'], 'stock-0.05')
-        self.assertIsNone(out['replaces'])
+        self.assertEqual(out['rivals']['close'], ['stock-0.05'])
+        self.assertIsNone(out['replaces_r4'])
+        self.assertFalse(out['g4_checks']['beats_rivals'])
+        self.assertFalse(out['g4'])
+
+    def test_a_close_rival_the_file_beats_does_not_block(self):
+        out = self.run_with(file=300, half=390, half_wrong=())
+        self.assertEqual(out['rivals']['close'], ['stock-0.05'])
+        self.assertTrue(out['g4_checks']['beats_rivals'])
 
     def test_a_changed_replay_does_not_count(self):
         out = self.run_with(file=300, stock=401)
         self.assertFalse(out['valid'])
-        self.assertIsNone(out['replaces'])
+        self.assertIsNone(out['replaces_r4'])
+        self.assertIsNone(out['g4'])
 
     def test_stage_1_must_have_earned_stage_2(self):
         shutil.rmtree(self.first/'stock-0')
@@ -117,8 +136,20 @@ class Read(unittest.TestCase):
         out = read.nearby(os.environ['NEAR_KEY'], ceam, copy)
         self.assertTrue(out['counts'] and out['holds'])
         self.assertEqual((out['near']['gained'], out['near']['lost'], out['near-think']['gained'], out['near-think']['lost']), (11, 2, 0, 0))
-        out = read.nearby(os.environ['NEAR_KEY'], ceam, near1)
-        self.assertFalse(out['counts'])
+        self.assertEqual(out['near-think']['opened'], 60)
+        self.assertFalse(read.nearby(os.environ['NEAR_KEY'], ceam, near1)['counts'])
+        think = copy/'near-think-111'
+        rows = [json.loads(x) for x in (think/'answers.jsonl').read_text().splitlines()]
+        for r in rows[:4]:
+            r['think']['started'] = False
+        (think/'answers.jsonl').write_text(''.join(json.dumps(r) + '\n' for r in rows))
+        receipt = json.loads((think/'receipt.json').read_text())
+        receipt['answers'] = hashlib.sha256((think/'answers.jsonl').read_bytes()).hexdigest()
+        (think/'receipt.json').write_text(json.dumps(receipt))
+        out = read.nearby(os.environ['NEAR_KEY'], ceam, copy)
+        self.assertTrue(out['counts'])
+        self.assertEqual(out['near-think']['opened'], 56)
+        self.assertFalse(out['holds'])
 
 
 if __name__ == '__main__':

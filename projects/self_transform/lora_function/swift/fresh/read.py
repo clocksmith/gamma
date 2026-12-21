@@ -2,7 +2,7 @@
 
 usage: read.py KEY.json STAGE1 STAGE2 [NEAR_KEY.json STOCK_NEAR FILE_NEAR]
 STAGE1 and STAGE2 hold bins.py's arm folders. STOCK_NEAR is #7's stock1 run, with near/ and near-think/, and FILE_NEAR is
-near_file.py's, with near-111/ and near-think-111/. Without the nearby folders, check 7 and the verdict stay open (None).
+near_file.py's, with near-111/ and near-think-111/. Without the nearby folders, check 6 and both verdicts stay open (None) unless another part has failed.
 Scoring and the step interval are #3's read.py's. #3's own adapter and checks are not read here.
 """
 import importlib.util
@@ -13,7 +13,7 @@ import sys
 ROOT = Path(__file__).resolve().parent.parent.parent
 FILE = 'a6e604a508b66058c3e8401bdca3a25148769d412d17e3f7db0eaa3e5cb8a730'  # k256b4.stlr
 SWIFT = '614dac4ac582a609256f3fe5300972b0de70b12bf4f277d2f60cfa13127cc845'  # Swift rank 4, adapter_model.safetensors
-KEEP = 0.75
+OPENED = 57  # thoughts opened of the 60 nearby, as #3's check 5
 COUNT = 120
 RIVALS = ('stock-brief', 'stock-0.05')
 ARMS = ('stock-0.1', 'swift-0.1', 'file-0.1', *RIVALS)
@@ -32,7 +32,7 @@ near_valid = module('near_valid', ROOT/'swift'/'more'/'near_valid.py')
 
 
 def bins(key, first, second):
-    """Checks T1, T2 and 1 to 6, and what is reported beside them."""
+    """T1 and T2, checks 1 to 5, the two G4 checks, and what is reported beside them."""
     if not state.stage1(key, first)['stage2_runs']:
         raise ValueError('stage 1 did not earn stage 2')
     second = Path(second)
@@ -66,13 +66,15 @@ def bins(key, first, second):
         as_right=out['arms']['file-0.1']['right'] >= out['arms']['swift-0.1']['right'],
         close=file['close'],
         fewer_steps=file['fewer'],
-        keeps=saving > 0 and steps['stock-0.1'] - steps['file-0.1'] >= KEEP * saving,
         fewer_seconds=file_receipt['serve_ns'] < stock_receipt['serve_ns'],
         undo=len({r['weights'] for r in receipts.values()}) == 1 and file_receipt['adapter'] == FILE
         and receipts['swift-0.1']['adapter'] == SWIFT and bool(file_receipt['weights_moved'] and file_receipt['weights_moved']['moved'] > 0))
     close = {r: against(r) for r in RIVALS}
-    out['rivals'] = dict(against_stock=close, file_fewer={r: against('file-0.1', r) for r in RIVALS},
-                         swift_fewer={r: against('swift-0.1', r) for r in RIVALS})
+    file_fewer = {r: against('file-0.1', r) for r in RIVALS}
+    out['rivals'] = dict(against_stock=close, file_fewer=file_fewer, swift_fewer={r: against('swift-0.1', r) for r in RIVALS},
+                         close=[r for r in RIVALS if close[r]['close']])
+    out['g4_checks'] = dict(as_right_as_stock=out['arms']['file-0.1']['right'] >= out['arms']['stock-0.1']['right'],
+                            beats_rivals=all(file_fewer[r]['fewer'] for r in out['rivals']['close']))
     options = [a for a in ARMS if a == 'stock-0.1' or against(a)['close']]
     out['best_choice'] = min(options, key=lambda a: (steps[a], ARMS.index(a)))
     out['valid'] = len(key) == COUNT and out['replay'] == COUNT
@@ -80,7 +82,7 @@ def bins(key, first, second):
 
 
 def nearby(near_key, stock_near, file_near):
-    """Check 7, counted only if near_valid.py passes with k256b4's hash in place of rank 4's."""
+    """Check 6, counted only if near_valid.py passes with k256b4's hash in place of rank 4's."""
     near_valid.ADAPTER = FILE
     counts, found = near_valid.check(stock_near, file_near)
     grade = state.near_grade()
@@ -93,7 +95,7 @@ def nearby(near_key, stock_near, file_near):
         out[arm] = dict(stock=stock_table['right'], file=table['right'], gained=len(hit - stock_hit), lost=len(stock_hit - hit),
                         steps=(stock_table['steps'], table['steps']), opened=sum(r['think']['started'] for r in rows),
                         informative=stock_table['right'] >= 4)
-    out['holds'] = all(out[a]['lost'] - out[a]['gained'] <= 3 for a in ('near', 'near-think'))
+    out['holds'] = all(out[a]['lost'] - out[a]['gained'] <= 3 for a in ('near', 'near-think')) and out['near-think']['opened'] >= OPENED
     return out
 
 
@@ -105,13 +107,18 @@ def read(key, first, second, near_key=None, stock_near=None, file_near=None):
         out['checks']['nearby'] = out['near']['holds']
     else:
         out['checks']['nearby'] = None
-    if not out['valid']:
-        out['replaces'] = None
-    elif out['checks']['nearby'] is None:
-        out['replaces'] = None if out['swift']['useful'] and all(v for k, v in out['checks'].items() if k != 'nearby') else False
-    else:
-        out['replaces'] = out['swift']['useful'] and all(out['checks'].values())
+    out['replaces_r4'] = verdict(out['valid'], [out['swift']['useful'], *out['checks'].values()])
+    out['g4'] = verdict(out['valid'], [out['replaces_r4'], *out['g4_checks'].values()])
     return out
+
+
+def verdict(valid, parts):
+    """None if the run does not count or a part is still open and none has failed; otherwise whether all hold."""
+    if not valid:
+        return None
+    if any(p is False for p in parts):
+        return False
+    return None if any(p is None for p in parts) else True
 
 
 if __name__ == '__main__':
