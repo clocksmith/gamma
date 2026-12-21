@@ -37,4 +37,20 @@
 
 **Limits.** This is development evidence. The builder drew these questions from the same 40 question makers as the first screen. Ordinary code answers every question, and stock already gets 238 right, so accuracy can only show damage and the run cannot show that the saving is useful work. The separately written set the first plan promised is still owed before any claim about a replacement. No ablation or fitting has run.
 
-**Next.** The [60 nearby questions](NEAR.md), at once and after a thought, as the plan says. Rank 4 is not taken apart or fitted on these job questions next. A reviewer pointed out on 2026-12-20 that the [follow-up decision](../RESULT.md#follow-up-decision) asks for fresh, separately authored requests, and these were drawn by the builder. Localizing waits for a usefulness check on separately authored questions where stock is not at the ceiling, with level 0.1, pushes above 20 and the shorter prompt among the rivals.
+## Nearby questions: no damage
+
+**Rank 4 leaves the 60 nearby questions alone.** It lost 2 and gained 11 against stock at once, and matched stock on all 60 after a thought, where the [frozen rule](NEAR.md) allows 3 net losses in each arm. [near_valid.py](near_valid.py) passed before grading: every input, row and pass check matched #7's stock run.
+
+[Locked answers](OUTPUTS.sha256), pushed before grading · [Grades](evidence/grade-near1.json)
+
+| 60 nearby questions | Stock | Rank 4 | Gained | Lost |
+| --- | ---: | ---: | ---: | ---: |
+| At once | 28 | 37 | 11 | 2 |
+| After a thought | 60 | 60 | 0 | 0 |
+| Decode steps after a thought | 5,751 | 4,967 | | |
+| Thought tokens | 4,973 | 4,189 | | |
+
+- **At once, the gains are mostly format.** Stock wraps 30 replies in a one-key object where a JSON string was asked for, and rank 4 wraps 12. Its gains are 8 facts and 3 copies. Its two losses are code results with the wrong value: 55 for 60 and 9 for 18.
+- **After a thought the saving carries over.** Rank 4 took 86.4% of stock's decode steps, 13.6% fewer, with every answer right. Here stock is at the ceiling too, so this shows the saving without loss, not a gain. Serving time does not follow: rank 4 took 743 s against stock's 701 s after a thought, and 250 s against 235 s at once. The two ran in separate processes beside different jobs on the same machine, so these seconds are not a fair comparison and no time saving is claimed here.
+
+**Next.** Rank 4 is not taken apart or fitted on these job questions next. A reviewer pointed out on 2026-12-20 that the [follow-up decision](../RESULT.md#follow-up-decision) asks for fresh, separately authored requests, and these were drawn by the builder. Localizing waits for a usefulness check on separately authored questions where stock is not at the ceiling, with level 0.1, pushes above 20 and the shorter prompt among the rivals.
