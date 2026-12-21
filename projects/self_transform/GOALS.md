@@ -31,6 +31,18 @@ A check in a lower row never delays a higher one. After two misses without a
 new idea, change the approach. Every update says what the LoRA improved, whether
 the replacement matched it, and whether undo worked.
 
+**Owner, 2026-12-21.** Asked why we had not “failed faster” and clarified
+that “redirection is fine from human and agent”.
+
+**Execution.** Reassess new evidence immediately. Change the approach inside the
+assignment while preserving the goal, controls and permissions. Before a costly
+run, freeze the cheapest decisive comparison and its exact stopping bound.
+For new bin studies [screen the replacement first](lora_function/SCREEN.md).
+Keep other teacher searches separate. While a timed run holds the machine,
+prepare the next independent fit on development evidence without competing for
+resources. Skip work that cannot change any pending decision. Record why.
+Keep frozen runs intact and qualify survivors independently.
+
 ### Replace one specialist
 
 Pick a behavior from the [capability shortlist](lora_function/ADAPTER_RANKING.md#capabilities-we-are-after),

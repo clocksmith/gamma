@@ -206,6 +206,10 @@ application check. Self-Transform remains at Rung 2.
 
 ## Tests
 
+For [staged bin screens](lora_function/SCREEN.md), run
+`(cd lora_function && python3 -B -m unittest test_screen_bins test_bins)`
+with PyTorch, NumPy and tokenizers. These tests use synthetic replies.
+
 From this directory, run `python3 -B check_inkling.py` to [check the six
 intervention and lesson studies](check_inkling.py). Use Python 3.11 or
 later with NumPy, Bash, shasum and Node 22. This checks the source and
