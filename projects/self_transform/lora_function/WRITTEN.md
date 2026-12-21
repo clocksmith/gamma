@@ -13,13 +13,15 @@
 
 **Answers, question by question, against the locked answers of the [first draw](char/RESULT.md).**
 
-| 12 questions at once | Right | Same reply as the adapter |
-| --- | ---: | ---: |
-| Stock | 2 | 2 |
-| Character adapter | 3 | 12 |
-| `e4m` | 3, the adapter's three | 7 |
-| `e512k` | 4, the adapter's three and one more | 5 |
+| 12 questions at once | Right | Same reply as the adapter | Cut off at 160 tokens | Answer tokens |
+| --- | ---: | ---: | ---: | ---: |
+| Stock | 2 | 2 | 0 | 195 |
+| Character adapter | 3 | 12 | 0 | 161 |
+| `e4m` | 3, the adapter's three | 7 | 3 | 578 |
+| `e512k` | 4, the adapter's three and one more | 5 | 1 | 273 |
 
-The adapter's one gain over stock, a distinct-character count, holds with both files. `e512k` also counts the characters in `count-23-lower` right, where stock and the adapter did not. That is a net of one on 12 questions, not a repair, and the smaller file differs from the adapter's reply on 7 of the 12. These 12 cannot tell the files from the adapter.
+The adapter's one gain over stock, a distinct-character count, holds with both files. `e512k` also counts the characters in `count-23-lower` right, where stock and the adapter did not. That is a net of one on 12 questions, not a repair, and the smaller file differs from the adapter's reply on 7 of the 12. These 12 cannot tell the files from the adapter by score.
 
-**Limits.** This shows the mechanics on the real weights, nothing about a skill. #4 was dropped after two misses, so no replacement claim follows. The 12 questions come from a draw whose answers were already locked and graded.
+**The files loop where the adapter does not.** With the 4 MB file, three replies repeat until the 160-token limit: `"srenl wl wl wl…`, `"7e7e7e…` and `"y,e,c,e,e,e,d,e,e,e…`. These are `odd_even-47-spaces`, `reverse-47-runs` and `after-47-runs`. The 512 KB file loops on `reverse-47-runs` alone. The adapter and stock end every reply. The 4 MB file leaves out only 2.9% of the change, so leaving change out does not explain this alone. This trial ran neither stock nor the adapter through written.py, so a difference between runners is not ruled out either. The loops are recorded, not explained. Before a compact file stands in for a real teacher, the same runner should answer with stock, the adapter and the file, and the skipped off-grid weights and the 4-bit codes should be tried apart.
+
+**Limits.** This shows the mechanics on the real weights, nothing about a skill. written.py times the undo but not the install, and records no peak memory. The edit is a quantized low-rank addition, the equal-size additive control in G4's terms, not a learned function. It needs float32 weights: stored in BF16 or quantized, the weights would need a different exact grid. #4 was dropped after two misses, so no replacement claim follows. The 12 questions come from a draw whose answers were already locked and graded.
