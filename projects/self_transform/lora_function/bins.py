@@ -1,9 +1,10 @@
 """The bin questions of state/PLAN.md, several arms taking turns batch by batch in one process, as in cost.py.
 
-usage: bins.py OUT REQUESTS.jsonl ARM... --adapter FOLDER --window N --answer N [--count]
-An arm is an effort level, an optional sentence added to the question, and whether the #3 adapter is in. The prompt is the one the
-author's chat template renders: their system message, then the effort level, then the question. The order of the arms turns by one each
-batch. Runs from the folder that holds cost.py and ceam/ask.py.
+usage: bins.py OUT REQUESTS.jsonl ARM... --adapter FOLDER --window N --answer N [--swift FOLDER] [--file EDIT.stlr] [--count]
+An arm is an effort level, an optional sentence added to the question, and what is in the weights: nothing, the #3 adapter, Swift
+rank 4, or a compact file written into the stored weights. The prompt is the one the author's chat template renders: their system
+message, then the effort level, then the question. The order of the arms turns by one each batch. Runs from the folder that holds
+cost.py and ceam/ask.py, with compact.py and Swift's adapter.py as swift_adapter.py.
 """
 import argparse
 from hashlib import sha256
@@ -16,6 +17,7 @@ from tokenizers import Tokenizer
 import torch
 
 import adapter
+import compact
 import cpu
 import generate
 import passes
@@ -25,9 +27,12 @@ from cost import BRIEF, marks, rotation
 from inkling import TOKENIZER
 
 SITES = [s for s in adapter.SITES if s != 'o_proj.gate_proj']
-# name: (effort level written in the prompt, sentence added to the question, adapter in)
-ARMS = {'stock-0': ('0', '', False), 'stock-0.1': ('0.1', '', False), 'stock-0.2': ('0.2', '', False), 'state-0.1': ('0.1', '', True),
-        'stock-brief': ('0.1', BRIEF, False), 'stock-0.05': ('0.05', '', False)}
+# name: (effort level written in the prompt, sentence added to the question, what is in the weights)
+ARMS = {'stock-0': ('0', '', None), 'stock-0.1': ('0.1', '', None), 'stock-0.2': ('0.2', '', None), 'state-0.1': ('0.1', '', 'state'),
+        'stock-brief': ('0.1', BRIEF, None), 'stock-0.05': ('0.05', '', None), 'swift-0.1': ('0.1', '', 'swift'),
+        'file-0.1': ('0.1', '', 'file')}
+# Swift's short names to the engine weights.
+SWIFT = {'wq_du': 'q_proj.linear', 'wk_dv': 'k_proj.linear', 'wv_dv': 'v_proj.linear', 'wo_ud': 'o_proj.linear'}
 
 
 def text(row, arm):
@@ -46,25 +51,59 @@ def prompt(tok, row, arm, window, most):
     return ids
 
 
-class Turn:
-    """The whole adapter in for one batch and out after, timed."""
+def swift_pairs(folder):
+    import swift_adapter
+    return {(block, SWIFT[site]): v for (block, site), v in swift_adapter.load(folder, 4).items()}
 
-    def __init__(self, layers, pairs, on):
-        self.layers, self.pairs, self.on, self.ns = layers, pairs, on, 0
+
+class Written:
+    """A compact file written into the stored weights on entry and taken out on exit, its bits checked."""
+
+    def __init__(self, layers, edit):
+        self.layers, self.edit, self.moved = layers, edit, None
 
     def __enter__(self):
-        if self.on:
+        self.before = compact.fingerprint(self.layers, self.edit)
+        self.moved = compact.apply(self.layers, self.edit, +1)
+        installed = compact.fingerprint(self.layers, self.edit)
+        check(self.moved['moved'] > 0 and any(installed[k] != self.before[k] for k in self.edit), 'the file changed nothing')
+        return self
+
+    def __exit__(self, *_):
+        compact.apply(self.layers, self.edit, -1)
+        after = compact.fingerprint(self.layers, self.edit)
+        check(all(after[k] == self.before[k] for k in self.edit), 'edit bits after undo')
+
+
+def every(layers):
+    """One hash over the bytes of every attention matrix any arm can touch."""
+    h = sha256()
+    for block in range(24):
+        for site in SITES:
+            h.update(layers[block][f'self_attn.{site}.weight'].contiguous().view(torch.int32).numpy().tobytes())
+    return h.hexdigest()
+
+
+class Turn:
+    """One arm's change in for one batch and out after, timed. `make` builds the change, or is None for stock."""
+
+    def __init__(self, make):
+        self.make, self.ns, self.moved = make, 0, None
+
+    def __enter__(self):
+        if self.make:
             begin = clock()
-            self.installed = adapter.Installed(self.layers, self.pairs)
-            self.installed.__enter__()
+            self.change = self.make()
+            self.change.__enter__()
             self.ns += clock() - begin
         return self
 
     def __exit__(self, *exc):
-        if self.on:
+        if self.make:
             begin = clock()
-            self.installed.__exit__(*exc)
+            self.change.__exit__(*exc)
             self.ns += clock() - begin
+            self.moved = getattr(self.change, 'moved', None)
 
 
 @torch.inference_mode()
@@ -82,20 +121,27 @@ def execute(args):
         print(a, len(rows), 'questions, longest prompt', max(len(p) for _, p in prepared[a]), flush=True)
     if args.count:
         return
+    kinds = {ARMS[a][2] for a in args.arms}
+    check(('swift' in kinds) == bool(args.swift) and ('file' in kinds) == bool(args.file), 'an arm and its weights go together')
     pairs = adapter.load(args.adapter, SITES)
+    teacher = swift_pairs(args.swift) if args.swift else None
+    edit = compact.unpack(args.file.read_bytes()) if args.file else None
     cpu.guard(60)
     args.output.mkdir(mode=0o700)
     model = passes.Folded(root)
     stock = [dict(x) for x in model.layers]
+    start = every(model.layers)
+    makers = {None: None, 'state': lambda: adapter.Installed(model.layers, pairs), 'swift': lambda: adapter.Installed(model.layers, teacher),
+              'file': lambda: Written(model.layers, edit)}
     checks = [json.loads(x) for x in Path('practice_hard.jsonl').read_text().splitlines()[:2]]
     generate.WINDOW, generate.ANSWER = args.window, args.answer
-    turns = {a: Turn(model.layers, pairs, ARMS[a][2]) for a in args.arms}
+    turns = {a: Turn(makers[ARMS[a][2]]) for a in args.arms}
     parity = {}
     for a in args.arms:
         (args.output/a).mkdir(mode=0o700)
-        with Turn(model.layers, pairs, ARMS[a][2]):
+        with Turn(makers[ARMS[a][2]]):
             parity[a] = passes.qualify(model, tok, checks)
-        check(all(x[k] is stock[i][k] for i, x in enumerate(model.layers) for k in x), 'undo after the check ' + a)
+        check(all(x[k] is stock[i][k] for i, x in enumerate(model.layers) for k in x) and every(model.layers) == start, 'undo after the check ' + a)
     spent, orders = dict.fromkeys(args.arms, 0), []
     for n in range(0, len(rows), generate.LANES):
         orders.append(rotation(args.arms, n // generate.LANES))
@@ -108,12 +154,14 @@ def execute(args):
             log(args.output/a/'batches.jsonl', record)
             print(a, 'completed', min(n + generate.LANES, len(rows)), len(rows), 'seconds', round(spent[a] / 1e9, 2), 'steps', record['steps'],
                   flush=True)
+    check(every(model.layers) == start, 'bytes after undo')
     for a in args.arms:
         level, extra, on = ARMS[a]
         out = args.output/a
+        source = {'state': args.adapter/'adapter_model.safetensors', 'swift': args.swift and args.swift/'adapter_model.safetensors', 'file': args.file}.get(on)
         write(out/'receipt.json', dict(
             model=cpu.PIN, tokenizer=TOKENIZER, torch=torch.__version__, arm=a, level=level, added=extra, adapter_in=on,
-            adapter=sha(args.adapter/'adapter_model.safetensors') if on else None, window=args.window, answer_cap=args.answer, count=len(rows),
+            adapter=sha(source) if on else None, weights_moved=turns[a].moved, weights=start, window=args.window, answer_cap=args.answer, count=len(rows),
             data=sha(args.requests), answers=sha(out/'answers.jsonl'), worker=sha(__file__), decoder=sha(generate.__file__), threads=6,
             lanes=generate.LANES, parity=parity[a], serve_ns=spent[a], switch_ns=turns[a].ns, cpu_seconds=time.process_time(), orders=orders,
             prompts=sha256(''.join(map(str, (p for _, p in prepared[a]))).encode()).hexdigest()))
@@ -127,5 +175,7 @@ if __name__ == '__main__':
     p.add_argument('--adapter', type=Path, required=True)
     p.add_argument('--window', type=int, required=True)
     p.add_argument('--answer', type=int, required=True)
+    p.add_argument('--swift', type=Path)
+    p.add_argument('--file', type=Path)
     p.add_argument('--count', action='store_true')
     execute(p.parse_args())

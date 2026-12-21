@@ -36,8 +36,15 @@ class Prompt(unittest.TestCase):
         self.assertEqual(bins.text(ROW, 'stock-0.05'), TEMPLATE.replace('level: 0.1', 'level: 0.05'))
         self.assertEqual(bins.text(ROW, 'stock-brief'), TEMPLATE.replace('Q?', 'Q?\nThink in under 30 words.'))
 
-    def test_only_state_carries_the_adapter(self):
-        self.assertEqual({a for a, v in bins.ARMS.items() if v[2]}, {'state-0.1'})
+    def test_what_each_arm_puts_in_the_weights(self):
+        self.assertEqual({a: v[2] for a, v in bins.ARMS.items() if v[2]}, {'state-0.1': 'state', 'swift-0.1': 'swift', 'file-0.1': 'file'})
+
+    def test_swift_and_the_file_see_stock_s_prompt(self):
+        self.assertEqual(bins.text(ROW, 'swift-0.1'), TEMPLATE)
+        self.assertEqual(bins.text(ROW, 'file-0.1'), TEMPLATE)
+
+    def test_swift_names_map_to_the_engine(self):
+        self.assertEqual(set(bins.SWIFT.values()), {'q_proj.linear', 'k_proj.linear', 'v_proj.linear', 'o_proj.linear'})
 
     def test_roles_are_checked(self):
         with self.assertRaises(RuntimeError):
