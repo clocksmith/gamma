@@ -2,7 +2,7 @@
 
 **The [frozen cost test](COST.md) fails at its first condition.** With blocks 6 to 17 of adapter 7 in and thinking at level 0.2, Inkling opened no thought on any of the 40 ledgers and got 31 right. Stock's thought, run again in the same process, got all 40. Keeping the answers needed 38, with at most 2 net losses; `core-think` lost 9 and gained none. Passing needs `core-think` to keep the answers, so the rivals still running cannot change this. By the plan, #7 stops as a G4 target and is G4's second miss.
 
-[Locked answers](OUTPUTS.sha256), pushed before grading · [Reading](evidence/cost-read-costA.json) · [Reader](cost_read.py), committed before any answer existed
+[Locked answers](OUTPUTS.sha256), pushed before grading · [Reading](evidence/cost-read-costA.json) · [Reader](cost_read.py), committed before any answer existed · [Grades](evidence/grade-costA.json)
 
 | 40 short ledgers, thinking level 0.2 | `stock-think` | `core-think` |
 | --- | ---: | ---: |
@@ -10,7 +10,7 @@
 | Right letter | 40 | 33 |
 | The 32 with an answer | 32 | 26 |
 | The 8 without: unknown, unsupported, malformed | 8, 0, 0 | 5, 3, 0 |
-| The 16 pairs with both twins right | 16 | 12 |
+| The 16 pairs with both twins right | 16 | 10 |
 | Thoughts opened, of 40 | 40 | 0 |
 | Thought tokens | 29,715 | 0 |
 | Decode steps | 30,451 | 635 |
