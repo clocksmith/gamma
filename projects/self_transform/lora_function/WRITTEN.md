@@ -51,7 +51,7 @@ Two more files of the same adapter, made with the same [compact.py](compact.py):
 
 `f8` is 9.8 MB, larger than a compact edit is meant to be, so even a clean `f8` says only what the 4-bit rounding costs, not that a compact file works. #4 is dropped, so no further compact runs on it follow this one; the next compact file is made for a teacher that qualifies.
 
-## The loops come from directions left out, not from the grid
+## Keeping every direction removed the loops; the grid did not cause them
 
 [Answers and receipts](evidence/one2/OUTPUTS.sha256). Same process, same batch, same 12 questions. Stock, the adapter and `e4m` repeated their one1 replies exactly.
 
@@ -64,7 +64,7 @@ Two more files of the same adapter, made with the same [compact.py](compact.py):
 | `f8`, 2,304 directions, 8 bits | 9,791,656 | 3 | 0 | 165 | 10 |
 
 - **By the first frozen reading, `f8` ends every reply the adapter ends, so the loops come from change the file leaves out.** All three files skip the same 273,637 weights off the grid, so the skipped weights are not the cause.
-- **At 4 bits it is the dropped directions.** `f4all` keeps the 391 directions `e4m` drops and does not loop, though its 4-bit rounding still leaves out 2.3% of the change. Leaving out 2.9% with directions missing looped, and leaving out 2.3% with every direction kept did not. So what a file leaves out matters more than how much.
+- **At 4 bits, keeping the dropped directions removed the loops.** `f4all` keeps the 391 directions `e4m` drops and does not loop, though its 4-bit rounding still leaves out 2.3% of the change. On these 12, leaving out 2.9% with directions missing looped, and leaving out 2.3% with every direction kept did not. Three loops on 12 questions are too few to say this holds in general.
 - **8 bits copies the adapter most closely.** `f8` gives the adapter's reply on 10 of 12 and its three right answers. `f4all` gets one more, `count-23-lower` again, a net of one and not a repair, and matches the adapter's reply on 6.
 
 This ends the compact runs on #4. For a teacher that qualifies, the first file to try keeps every direction; spending bytes on bits comes after.
