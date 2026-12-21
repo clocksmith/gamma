@@ -1,0 +1,32 @@
+[run-contract] run_name=ceam_cost_costB pairs_input_spec=short.jsonl resume_from=none resume_stage=none decode=greedy eval_dataset_paths=short.jsonl device=cpu schedule=arms_alternate_by_batch runtime_mode=cpu sweep_mode=after_train
+stock-0.1 40 questions, longest prompt 917
+stock-brief 40 questions, longest prompt 925
+fewshot 40 questions, longest prompt 2747
+stock-0.1 completed 12 40 seconds 2143.63 steps 9779
+stock-brief completed 12 40 seconds 1780.68 steps 8191
+fewshot completed 12 40 seconds 2051.84 steps 180
+stock-brief completed 24 40 seconds 3350.97 steps 7769
+fewshot completed 24 40 seconds 4082.23 steps 206
+stock-0.1 completed 24 40 seconds 4273.81 steps 9011
+fewshot completed 36 40 seconds 6131.16 steps 203
+Traceback (most recent call last):
+  File "/home/x/deco-scratch/ceam-cost/cost.py", line 146, in <module>
+    execute(p.parse_args())
+    ~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/x/.local/lib/python3.14/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/x/deco-scratch/ceam-cost/cost.py", line 118, in execute
+    record = generate.serve(model, tok, prepared[arm][n:n + generate.LANES], marks(special, ARMS[arm][0]), args.output/arm)
+  File "/home/x/deco-scratch/ceam-cost/generate.py", line 76, in serve
+    h = model.read([lanes[j]['feed'].pop(0) for j in live], cache)
+  File "/home/x/deco-scratch/ceam-cost/passes.py", line 51, in read
+    h = self.hidden(ids)
+  File "/home/x/deco-scratch/ceam-cost/passes.py", line 42, in hidden
+    h = self.block(i, h, states, msg)
+  File "cached_block", line 51, in block
+    class Model:
+    
+  File "/home/x/deco-scratch/ceam-cost/long.py", line 64, in mix
+    scores = (q.view(n, 8, 3, 128) @ old[0].transpose(-1, -2)).view(n, 24, h - low) / 128**.5
+              ~~~~~~^^^^^^^^^^^^^^
+KeyboardInterrupt

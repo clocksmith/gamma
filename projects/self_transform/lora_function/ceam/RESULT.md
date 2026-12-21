@@ -21,7 +21,7 @@
 
 **The run counts.** `stock-think` gave stock1's locked replies on all 40. After every batch, each stored tensor was the one loaded, so removing the part restored stock each time.
 
-**Still to come.** `costB` runs `stock-0.1`, `stock-brief` and `fewshot`. Its answers will be locked, and the reader will then run on both processes, as fixed. That reading goes here. It reports the rivals and the few-shot control; it cannot change the verdict.
+**`costB` was stopped, unread.** It ran `stock-0.1`, `stock-brief` and `fewshot`, which could not change the verdict, and it shared Jupiter with #3's first stage. It was stopped after 24, 24 and 36 of 40 ledgers. Those answers are [locked](OUTPUTS.sha256) and not graded, so the rivals and the few-shot control are not reported.
 
 **Next.** By the [regime audit](../AUDIT.md)'s first rule, the next target screens stock's thought first. [#3, state tracking](../state/PLAN.md), is in its first stage on questions drawn with its author's own generator.
 
