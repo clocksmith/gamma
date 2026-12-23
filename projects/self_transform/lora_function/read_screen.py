@@ -18,8 +18,10 @@ def locked(path, digest):
     return json.loads(raw)
 
 
-def read(folder, lock, key_path):
+def read(folder, lock, key_path, draw_path):
+    """draw_path is the published draw.json. Draws share ids, so only its hashes tell this draw's key from another's."""
     screen = locked(folder/'screen.json', lock)
+    draw = json.loads(draw_path.read_text())
     arms = screen['arms']
     if screen['status'] != 'sealed' or screen['reason'] is not None or any(screen['skipped'].values()):
         raise ValueError('incomplete screen')
@@ -34,7 +36,9 @@ def read(folder, lock, key_path):
             raise ValueError('invalid arm ' + a)
     if FILE in arms and (receipts[FILE]['weights_moved'] or {}).get('moved', 0) <= 0:
         raise ValueError('no edit')
-    key = json.loads(key_path.read_text())
+    if any(r['data'] != draw['requests'] for r in receipts.values()):
+        raise ValueError('the run asked another draw')
+    key = locked(key_path, draw['key'])
     if len(key) != screen['count']:
         raise ValueError('key length')
     got = {a: state.arm(key, folder/a) for a in arms}
@@ -65,8 +69,9 @@ if __name__ == '__main__':
     parser.add_argument('folder', type=Path)
     parser.add_argument('lock', help='previously published SHA256 of screen.json')
     parser.add_argument('key', type=Path)
+    parser.add_argument('draw', type=Path, help='the draw.json published before the run')
     args = parser.parse_args()
-    result = read(args.folder, args.lock, args.key)
+    result = read(args.folder, args.lock, args.key, args.draw)
     print(json.dumps(result, indent=1))
     if result['next_action'] == 'stop':
         raise SystemExit(3)

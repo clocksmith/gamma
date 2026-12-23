@@ -49,8 +49,13 @@ Check all pins against the frozen inputs. On the grading host, from this
 directory, run the [reader](read_screen.py) against the published digest.
 
 ```sh
-python3 -B read_screen.py primary "$PUBLISHED_DIGEST" "$KEY"
+python3 -B read_screen.py primary "$PUBLISHED_DIGEST" "$KEY" draw.json
 ```
+
+Every draw reuses the same question ids, so another draw's key would grade
+without an error. [make.py](state/make.py) writes `draw.json`, which pairs the
+requests and the key by hash. Publish it with the plan, before the run. The
+reader refuses a run or a key that does not match it.
 
 The teacher must stay within its declared loss limit. A file must match or
 beat both stock and teacher on correct answers. Both must save steps with the

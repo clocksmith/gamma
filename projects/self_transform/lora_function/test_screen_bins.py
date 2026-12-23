@@ -79,6 +79,8 @@ class Worker(unittest.TestCase):
         for i in range(5):
             log(self.inputs, dict(id=str(i), messages=[], depth=i, set=i))
         write(self.key, {str(i): dict(expected='1', depth=i, set=i) for i in range(5)})
+        self.draw = Path('draw')
+        self.pair()
         self.args = parse(['out', 'requests', '--window', '14', '--answer', '2', '--max-losses', '1',
                            '--swift', '.', '--file', 'edit'])
         b = self.b = NS(**vars(bins))
@@ -124,8 +126,26 @@ class Worker(unittest.TestCase):
                                           ended=True, think=dict(started=True, closed=True, tokens=1)))
         return dict(requests=len(chunk), steps=steps * len(chunk))
 
+    def pair(self):
+        self.draw.write_text(json.dumps(dict(requests=sha(self.inputs), key=sha(self.key))))
+
     def grade(self):
-        return read(self.out, sha(self.out/'screen.json'), self.key)
+        return read(self.out, sha(self.out/'screen.json'), self.key, self.draw)
+
+    def test_a_key_or_a_run_from_another_draw_is_refused(self):
+        # Every arm is wrong by the true key. Another draw's key has the same ids and would make them all right.
+        write(Path('true'), {str(i): dict(expected='9', depth=i, set=i) for i in range(5)})
+        other, self.key = self.key, Path('true')
+        self.pair()
+        screen(self.b, self.args)
+        self.assertEqual({t['right'] for t in self.grade()['totals'].values()}, {0})
+        self.key = other
+        with self.assertRaisesRegex(ValueError, 'lock mismatch key'):
+            self.grade()
+        self.key = Path('true')
+        self.draw.write_text(json.dumps(dict(requests='other', key=sha(self.key))))
+        with self.assertRaisesRegex(ValueError, 'another draw'):
+            self.grade()
 
     def test_three_way_rotation_ends_at_qualification_only(self):
         result = screen(self.b, self.args)
@@ -234,7 +254,7 @@ class Worker(unittest.TestCase):
     def test_locks_cover_receipts_and_answers(self):
         screen(self.b, self.args)
         with self.assertRaisesRegex(ValueError, 'lock mismatch'):
-            read(self.out, 'wrong', self.key)
+            read(self.out, 'wrong', self.key, self.draw)
         (self.out/FILE/'answers.jsonl').write_text('')
         with self.assertRaisesRegex(ValueError, 'invalid arm'):
             self.grade()

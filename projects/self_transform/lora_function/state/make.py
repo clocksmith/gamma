@@ -3,8 +3,11 @@
 usage: make.py SEED SETS REQUESTS.jsonl KEY.json PUBLIC.jsonl...
 halo_state/ holds the author's generator.py, machine.py and readout.py byte for byte (see UPSTREAM.md). A set is six questions, one
 for each depth. Ids gain the prefix `fresh-`, since the author's public ids use the same numbers. Requests carry only what the model is sent; the key carries the answer and the program that gives it. No drawn question
-may repeat a public one word for word. The seed stays private until the answers are locked.
+may repeat a public one word for word. The seed stays private until the answers are locked. Every draw reuses the same ids, so a key from
+another draw would grade without an error. draw.json, written beside the key, pairs this draw's requests and key by hash. Publish it
+before the run.
 """
+from hashlib import sha256
 import json
 from pathlib import Path
 import sys
@@ -32,4 +35,7 @@ if __name__ == '__main__':
                                          for r in rows))
     Path(sys.argv[4]).write_text(json.dumps({'fresh-' + r['item_id']: dict(expected=r['expected'], depth=r['depth'], set=r['set_id'], query=r['query'],
                                                                 program=r['program']) for r in rows}, indent=1))
+    pair = dict(requests=sha256(Path(sys.argv[3]).read_bytes()).hexdigest(), key=sha256(Path(sys.argv[4]).read_bytes()).hexdigest())
+    with Path(sys.argv[4]).with_name('draw.json').open('x') as file:
+        file.write(json.dumps(pair, indent=1) + '\n')
     print(len(rows), 'questions in', sets, 'sets; none repeats any of', len(public), 'public ones')
