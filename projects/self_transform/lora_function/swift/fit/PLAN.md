@@ -3,6 +3,8 @@ Headroom check: on the first 120 development questions, `k256b4` kept 82.8% of r
 
 # Draft: does a cut measured on recorded inputs keep more of rank 4 than the cut in the weights?
 
+**Not run, decided 2026-12-22.** The fresh test ended in the outcome this draft waits for, but [rank 4 itself took more seconds than stock there, and no fewer steps than asking stock to be brief](../fresh/RESULT.md). Even an exact copy of rank 4 would fail, so no result here could change a decision. The method and its tests stay for a teacher whose saving is worth copying.
+
 **Draft, not frozen.** It runs only if the fresh test ends with T1 and T2 holding and a check from 1 to 6 failing. It is then frozen, with any change noted, before it runs. Nothing here touches the 120 bin questions.
 
 **The cut.** For a matrix with change D = B @ A, its output moves by D @ x. [weighted.py](weighted.py) keeps the directions of D that hold the most of the mean of |D @ x|², which is |D @ L|² for C = L @ Lᵀ, the inputs' mean second moment. It cuts D @ L = B @ (A @ L) by its SVD, maps each input direction back by L⁻¹, chooses directions across all 96 matrices by that measure, and chooses each code step and gain by it too. The file is [compact.py](../../compact.py)'s STLR format, so writing in and the exact undo are unchanged. With plain inputs it gives compact.py's file, and on made-up inputs that lie in a third of the dimensions it leaves out 2.8% of what the inputs see at 900 bytes, where compact.py leaves out 64% ([tests](test_weighted.py)).
