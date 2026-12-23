@@ -3,24 +3,24 @@
   <desc id="desc">Qwen 3.5 0.8B development run (seed 1103, 48 tables, 768 questions). Plain classifier scored 747/768 (97.3%, +1.0 pt vs adapter, inside 5-point margin), readout adapter scored 739/768 (96.2%, +5.1 pts vs warm KV, 255 ms median per question vs 246 ms for warm KV), and warm KV scored 700/768 (91.1%).</desc>
   <style>
     :root {
-      --bg: #0d1117;
-      --surface: #161b22;
-      --surface-alt: #1c2128;
-      --border: #30363d;
-      --text: #f0f6fc;
-      --text-muted: #9ca3af;
-      --text-subtle: #8b949e;
-      --track: #21262d;
-      --winner: #2dd4bf;
-      --winner-soft: #134e4a;
-      --winner-text: #99f6e4;
-      --adapter: #60a5fa;
-      --adapter-soft: #1e3a8a;
-      --adapter-text: #bfdbfe;
-      --warn-soft: #451a03;
-      --warn-text: #fcd34d;
-      --kv: #8b949e;
-      --mfc: #6e7681;
+      --bg: #000000;
+      --surface: #000000;
+      --surface-alt: #000000;
+      --border: #666666;
+      --text: #ffffff;
+      --text-muted: #cccccc;
+      --text-subtle: #aaaaaa;
+      --track: #333333;
+      --winner: #b58aff;
+      --winner-soft: #000000;
+      --winner-text: #b58aff;
+      --adapter: #70a8ff;
+      --adapter-soft: #000000;
+      --adapter-text: #70a8ff;
+      --warn-soft: #000000;
+      --warn-text: #ff8181;
+      --kv: #aaaaaa;
+      --mfc: #aaaaaa;
     }
     .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
@@ -112,10 +112,10 @@
 
   <!-- Row 2: Answer latency -->
   <text x="48" y="411" class="sans row-label">Answer latency / q</text>
-  <rect x="248" y="394" width="70" height="22" rx="4" fill="var(--winner-soft)"/>
+  <rect x="248" y="394" width="70" height="22" rx="4" fill="var(--winner-soft)" stroke="var(--winner-text)" stroke-width="1"/>
   <text x="283" y="409" text-anchor="middle" class="mono pill-text-win">187 ms</text>
   <text x="326" y="409" class="sans cell-sub">-59 ms vs warm KV</text>
-  <rect x="476" y="394" width="70" height="22" rx="4" fill="var(--warn-soft)"/>
+  <rect x="476" y="394" width="70" height="22" rx="4" fill="var(--warn-soft)" stroke="var(--warn-text)" stroke-width="1"/>
   <text x="511" y="409" text-anchor="middle" class="mono pill-text-warn">255 ms</text>
   <text x="554" y="409" class="sans cell-sub">+9 ms slower vs warm KV</text>
   <text x="704" y="411" class="mono cell-main">246 ms</text>
@@ -126,7 +126,7 @@
   <text x="48" y="463" class="sans row-label">Retained state / table</text>
   <text x="248" y="461" class="mono cell-main">Not reported in receipt</text>
   <text x="248" y="477" class="sans cell-sub">4 linear rows (layers 22-23)</text>
-  <rect x="476" y="446" width="94" height="22" rx="4" fill="var(--adapter-soft)"/>
+  <rect x="476" y="446" width="94" height="22" rx="4" fill="var(--adapter-soft)" stroke="var(--adapter-text)" stroke-width="1"/>
   <text x="523" y="461" text-anchor="middle" class="mono pill-text-adp">92-184 KB</text>
   <text x="476" y="481" class="sans cell-sub">~176-351x smaller vs warm KV</text>
   <text x="704" y="461" class="mono cell-main">32.4 MB median</text>
