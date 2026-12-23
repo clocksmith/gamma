@@ -63,6 +63,6 @@ On set 12 with 8 steps, the file and #3 gave the same wrong answer in the same n
 **Next.** These questions are now open and are not used as unseen again. Two tests go on, because each decides whether another blind test is worth running, and with which file:
 
 - [Do solved questions in the prompt already give the skill?](../examples/PLAN.md) Its choice of styles runs on questions that were already open. If stock with examples saves as much, this skill cannot carry G4's first result. **Added later on 2026-12-23:** on those questions examples gave [89% of the file's saving](../examples/RESULT.md).
-- [Is this file better than #3 cut the ordinary way to its size?](../even/PLAN.md) It was to run only after a pass. It now runs anyway, as that plan's dated change says.
+- [Is this file better than #3 cut the ordinary way to its size?](../even/PLAN.md) It was to run only after a pass. It now runs anyway, as that plan's dated change says. **Added later on 2026-12-23:** [no, they tie](../even/RESULT.md), and the ordinary cut is smaller.
 
 A new blind test needs its own plan and a new draw. It must also say beforehand what "as right as stock" means when both are near 99%, where a strict count is close to a coin toss.
