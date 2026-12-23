@@ -2,6 +2,7 @@
 import importlib.util
 import json
 from pathlib import Path
+import shutil
 import sys
 import unittest
 from unittest.mock import patch
@@ -19,15 +20,18 @@ def load(name, path):
 sys.path.insert(0, str(HERE.parent/'fresh'))
 fixture = load('fresh_fixture', HERE.parent/'fresh'/'test_read.py')
 examples, reader = load('examples', HERE/'examples.py'), load('examples_read', HERE/'read.py')
-IDS, STOCK, FILE = fixture.IDS, reader.STOCK, reader.FILE
+IDS, STOCK, FILE, base = fixture.IDS, reader.STOCK, reader.FILE, fixture.read
 OPEN = reader.state.rows(HERE.parent/'evidence'/'stage2'/STOCK/'answers.jsonl')
+FIRST = list(OPEN)[:36]
+LONG = dict(prompt_tokens=[1690, 1370], data=[reader.PINS['dev-taught.jsonl'], reader.PINS['dev-steps.jsonl']], worker=reader.PINS['long_check.py'],
+            decoder=reader.PINS['generate.py'], long=reader.PINS['long.py'], model=reader.fresh.ENGINE['model'], positions=41, same_tokens=True, holds=True, gap=1e-3)
 
 
 class Turns(unittest.TestCase):
     def test_every_thought_ends_on_the_right_answer(self):
-        for r in examples.solved():
-            for style in (examples.every_step, examples.only_what_counts):
-                self.assertEqual(style(r['program'], r['query']).splitlines()[-1].split('. ')[-1], f"{r['query']} {r['expected']}")
+        for r in (*examples.solved(), *examples.generate('train', 40, 0)):
+            for show in (examples.every_step, examples.only_what_counts):
+                self.assertEqual(show(r['program'], r['query']).splitlines()[-1].split('. ')[-1], f"{r['query']} {r['expected']}")
 
     def test_the_slice_holds_each_count_the_answer_passes_through(self):
         r = examples.solved()[0]
@@ -43,111 +47,174 @@ class Turns(unittest.TestCase):
         """As the model's chat template renders them: the thought, the answer, the end of the model's turn, the user's next turn."""
         r = examples.solved()[0]
         q, t = r['messages'][1]['content'], examples.every_step(r['program'], r['query'])
-        self.assertTrue(examples.before('steps').startswith(
+        front = {s: examples.before(examples.shown(s)) for s in examples.STYLES}
+        self.assertTrue(front['steps'].startswith(
             f'{q}<|end_message|><|message_model|><|content_thinking|>{t}<|end_message|><|message_model|><|content_text|>30<|end_message|>'
             '<|content_model_end_sampling|><|message_user|><|content_text|>Initially'))
-        self.assertTrue(examples.before('answers').startswith(f'{q}<|end_message|><|message_model|><|content_text|>30<|end_message|>'))
-        self.assertTrue(all(examples.before(s).endswith('<|message_user|><|content_text|>') for s in examples.STYLES))
+        self.assertTrue(front['answers'].startswith(f'{q}<|end_message|><|message_model|><|content_text|>30<|end_message|>'))
+        self.assertEqual(front['one'].count('<|message_model|>'), 2)
+        self.assertTrue(front['steps'].endswith(front['one']) and all(f.endswith('<|message_user|><|content_text|>') for f in front.values()))
+
+    def saved(self, **more):
+        return ([dict(id=i, messages=['', dict(content='Q' + i)]) for i in examples.TAUGHT], [dict(id=i, answer='7', ended=True, think=dict(closed=True)) | more for i in examples.TAUGHT],
+                [dict(id=i, text='T' + i) for i in examples.TAUGHT])
+
+    def test_the_teacher_s_thoughts_are_shown_whole_and_past_the_questions_that_choose(self):
+        self.assertEqual(examples.shown('taught', self.saved()), [('Q' + i, 'T' + i, '7') for i in examples.TAUGHT])
+        self.assertTrue(all(i in OPEN and i not in FIRST for i in examples.TAUGHT))
+        with self.assertRaisesRegex(ValueError, 'cut off'):
+            examples.shown('taught', self.saved(ended=False))
 
     def test_the_question_comes_last_and_an_example_is_never_asked(self):
-        row = dict(id='x', set='s', depth=1, messages=[dict(role='system', content='S'), dict(role='user', content='Q?')])
-        asked, = examples.ask([row], 'slice')
-        self.assertEqual(asked['messages'], [row['messages'][0], dict(role='user', content=examples.before('slice') + 'Q?')])
+        row, shown = dict(id='x', set='s', depth=1, messages=[dict(role='system', content='S'), dict(role='user', content='Q?')]), examples.shown('slice')
+        asked, = examples.ask([row], shown)
+        self.assertEqual(asked['messages'], [row['messages'][0], dict(role='user', content=examples.before(shown) + 'Q?')])
         self.assertEqual({k: asked[k] for k in ('id', 'set', 'depth')}, dict(id='x', set='s', depth=1))
-        row['messages'][1]['content'] = examples.solved()[1]['messages'][1]['content']
+        row['messages'][1]['content'] = shown[1][0]
         with self.assertRaisesRegex(ValueError, 'one of the questions'):
-            examples.ask([row], 'slice')
+            examples.ask([row], shown)
+
+
+class Pick(unittest.TestCase):
+    def test_every_style_that_could_match_the_file_is_kept(self):
+        """Choosing only the cheapest would hide a second style that does give the skill."""
+        table = dict(a=dict(right=34, steps=150), b=dict(right=36, steps=160), c=dict(right=36, steps=231), d=dict(right=33, steps=10), e=dict(right=36, steps=220))
+        self.assertEqual(reader.pick(table, 36, 200), ['a', 'b', 'e'])
+
+    def test_if_none_could_the_nearest_is_kept(self):
+        self.assertEqual(reader.pick(dict(a=dict(right=36, steps=400), b=dict(right=35, steps=300), c=dict(right=36, steps=300), d=dict(right=20, steps=9)), 36, 200), ['c'])
+        self.assertEqual(reader.pick(dict(a=dict(right=20, steps=9), b=dict(right=30, steps=900), c=dict(right=30, steps=800)), 36, 200), ['c'])
 
 
 class Read(unittest.TestCase):
-    setUp, arm = fixture.Read.setUp, fixture.Read.arm
+    setUp = fixture.Read.setUp
 
-    def run_of(self, style, folder, rows, dev=False, **more):
-        out = Path(folder)/STOCK
+    def arm(self, name, steps, wrong=(), **more):
+        """A made-up arm of the fresh test's stage 1, with the prompt lengths that a real one has."""
+        fixture.Read.arm(self, 'screen', name, steps, wrong, **more)
+        out = self.root/'screen'/name
+        rows = [json.loads(x) | dict(prompt_tokens=280) for x in (out/'answers.jsonl').read_text().splitlines()]
+        (out/'answers.jsonl').write_text(''.join(json.dumps(r) + '\n' for r in rows))
+        self.alter(out/'receipt.json', answers=fixture.digest(out/'answers.jsonl'))
+        return fixture.digest(out/'receipt.json')
+
+    def alter(self, path, **new):
+        first, *rest = path.read_text().splitlines(keepends=True)
+        path.write_text(json.dumps(json.loads(first) | new) + '\n' + ''.join(rest))
+
+    def write(self, name, rows, **more):
+        """What bins.py would leave for one style. `name` has dev- in front for the open questions."""
+        style, n, out = name.removeprefix('dev-'), len(rows), self.root/'runs'/f'examples-{name}'/STOCK
         out.mkdir(parents=True)
-        (out/'answers.jsonl').write_text(''.join(json.dumps(r | dict(prompt_tokens=1300)) + '\n' for r in rows))
-        n = len(rows)
-        (out/'batches.jsonl').write_text(json.dumps(dict(prefill_ns=10**9, decode_ns=10**9)) + '\n')
-        (out/'receipt.json').write_text(json.dumps({**reader.fresh.ENGINE, 'prompts': 'e', 'worker': reader.PINS['bins.py'], 'orders': [[STOCK]] * -(-n // 12),
-            'parity': reader.fresh.LOCKED['parity'], 'data': reader.PINS[('dev-' if dev else '') + style + '.jsonl'], 'arm': STOCK, 'adapter': None, 'adapter_in': None,
+        (out/'answers.jsonl').write_text(''.join(json.dumps(r | dict(prompt_tokens=r['prompt_tokens'] + reader.ADDED[style])) + '\n' for r in rows))
+        (out/'batches.jsonl').write_text(''.join(json.dumps(dict(requests=len(rows[k:k + 12]), steps=sum(r['steps'] for r in rows[k:k + 12]), prefill_ns=10**9, decode_ns=10**9)) + '\n'
+                                                 for k in range(0, n, 12)))
+        (out/'receipt.json').write_text(json.dumps({**reader.fresh.ENGINE, 'prompts': style, 'worker': reader.PINS['bins.py'], 'orders': [[STOCK]] * -(-n // 12),
+            'parity': reader.fresh.LOCKED['parity'], 'data': reader.PINS[name + '.jsonl'], 'arm': STOCK, 'adapter': None, 'adapter_in': None,
             'level': '0.1', 'added': '', 'weights_moved': None, 'switch_ns': 0, 'serve_ns': 1, 'count': n, 'window': 1152 + reader.ADDED[style],
             'answers': fixture.digest(out/'answers.jsonl')} | more))
 
     def dev(self, long=None, **styles):
-        """styles: name=(steps a question, questions made wrong)."""
-        root = self.root/'dev'
-        root.mkdir()
-        first = list(OPEN)[:reader.FIRST]
+        """styles: name=(steps a question, questions made wrong). The locked file took about 250 steps a question on these."""
         key = self.root/'open.json'
         key.write_text(json.dumps({i: dict(expected=OPEN[i]['answer'], depth=1, set=0) for i in OPEN}))
-        for name, (steps, wrong) in (dict(answers=(500, 0), steps=(500, 0), slice=(500, 0)) | styles).items():
-            self.run_of(name, root/('dev-' + name), [OPEN[i] | dict(steps=steps) | (dict(answer='x') if n < wrong else {}) for n, i in enumerate(first)], dev=True)
-        pins = reader.PINS
-        (root/'long').write_text(json.dumps(dict(data=[pins['dev-steps.jsonl'], pins['dev-answers.jsonl']], worker=pins['long_check.py'], decoder=pins['generate.py'],
-                                                 long=pins['long.py'], model=reader.fresh.ENGINE['model'], positions=41, same_tokens=True, holds=True, gap=1e-3) | (long or {})))
+        for name, (steps, wrong) in (dict.fromkeys(reader.ADDED, (500, 0)) | styles).items():
+            self.write('dev-' + name, [OPEN[i] | dict(steps=steps) | (dict(answer='x') if n < wrong else {}) for n, i in enumerate(FIRST)])
+        (self.root/'runs'/'examples-long').write_text(json.dumps(LONG | (long or {})))
         self.enterContext(patch.object(reader, 'OPEN_KEY', fixture.digest(key)))
-        return key, root
+        return key, self.root/'runs'
 
-    def test_the_cheapest_close_style_is_chosen(self):
-        self.assertEqual(reader.choose(*self.dev(answers=(10, 2), steps=(150, 1), slice=(160, 0)))['chosen'], 'steps')
+    def test_the_styles_are_chosen_on_open_answers(self):
+        out = reader.choose(*self.dev(answers=(10, 3), steps=(150, 2), slice=(270, 0), taught=(290, 0)))
+        self.assertEqual(out['chosen'], ['steps', 'slice'])
+        self.assertEqual((out['stock']['steps'], out['file']['steps']), (15787, 9019))
 
-    def test_if_none_is_close_the_most_right_is_chosen(self):
-        self.assertEqual(reader.choose(*self.dev(answers=(10, 9), steps=(150, 3), slice=(100, 4)))['chosen'], 'steps')
+    def test_styles_asked_the_same_prompts_are_refused(self):
+        key, runs = self.dev()
+        self.alter(runs/'examples-dev-one'/STOCK/'receipt.json', prompts='steps')
+        with self.assertRaisesRegex(ValueError, 'same prompts'):
+            reader.choose(key, runs)
 
     def test_a_long_prompt_fault_stops_the_choice(self):
-        for n, bad in enumerate((dict(gap=.1), dict(same_tokens=False), dict(holds=False), dict(data=['x', 'y']), dict(positions=1))):
+        for bad in (dict(gap=.1), dict(gap=-5.), dict(gap=False), dict(same_tokens=False), dict(same_tokens=1), dict(holds=False), dict(holds=1),
+                    dict(data=['x', 'y']), dict(positions=1), dict(prompt_tokens=[1690, 1015])):
             with self.subTest(bad):
-                key, root = self.dev(long=bad)
+                key, runs = self.dev(long=bad)
                 with self.assertRaisesRegex(ValueError, 'long prompts'):
-                    reader.choose(key, root)
-                root.rename(self.root/f'old{n}')
+                    reader.choose(key, runs)
+                shutil.rmtree(runs)
 
-    def final(self, steps, wrong=(), style='steps', file_wrong=(), published=None, **more):
-        key, dev = self.dev(steps=(150, 0))
-        base = fixture.read
-        arms = {base.STOCK: self.arm('screen', base.STOCK, 400), base.STATE: self.arm('screen', base.STATE, 200, adapter=base.TEACHER_SHA),
-                FILE: self.arm('screen', FILE, 210, file_wrong, adapter=base.FILE_SHA, weights_moved=base.MOVED)}
+    def final(self, file_wrong=(), spoil=None, more=None, **styles):
+        """styles: name=(steps a question, wrong ids) on the 120, for the styles that the open answers choose: steps and slice."""
+        key, runs = self.dev(steps=(150, 1), slice=(160, 0))
+        arms = {base.STOCK: self.arm(base.STOCK, 400), base.STATE: self.arm(base.STATE, 200, adapter=base.TEACHER_SHA),
+                FILE: self.arm(FILE, 210, file_wrong, adapter=base.FILE_SHA, weights_moved=base.MOVED)}
         sealed = self.root/'screen'/'screen.json'
         sealed.write_text(json.dumps(dict(status='sealed', reason=None, skipped=dict.fromkeys(arms, 0), count=120, max_losses=3, arms=arms)))
-        rows = [dict(id=i, answer='x' if i in wrong else fixture.KEY[i]['expected'], ended=True, steps=steps + fixture.KEY[i]['depth'],
-                     think=dict(started=True, closed=True, tokens=steps)) for i in IDS]
-        self.run_of(style, self.root/'final', rows, **more)
-        return reader.read(self.key, self.root/'screen', fixture.digest(sealed), key, dev, style, self.root/'final',
-                           published or reader.lock(style, self.root/'final'), self.draw)
+        for name, (steps, wrong) in (dict(steps=(300, ()), slice=(300, ())) | styles).items():
+            self.write(name, [dict(id=i, answer='x' if i in wrong else fixture.KEY[i]['expected'], ended=True, steps=steps + fixture.KEY[i]['depth'], prompt_tokens=280,
+                                   think=dict(started=True, closed=True, tokens=steps)) for i in IDS], **(more or {}))
+        choice = reader.choose(key, runs)
+        locks = choice['dev_digest'], reader.lock(choice['chosen'], runs)
+        if spoil:
+            spoil(runs)
+        return reader.read(self.key, self.root/'screen', fixture.digest(sealed), key, runs, *locks, self.draw)
 
     def test_dearer_examples_do_not_give_the_skill(self):
-        out = self.final(300)
-        self.assertEqual((out['verdict'], out['examples_already_give_the_skill']), ('beats', False))
-        self.assertEqual((out['prompt_tokens'], out['gap_to_teacher']['steps']), (120 * 1300, 12000))
+        out = self.final()
+        self.assertEqual(({s: r['verdict'] for s, r in out['styles'].items()}, out['examples_already_give_the_skill']), (dict(steps='beats', slice='beats'), False))
+        self.assertEqual((out['styles']['steps']['prompt_tokens'], out['styles']['steps']['prefill_s'], out['styles']['steps']['gap_to_teacher']['steps']), (120 * 1373, 10, 12000))
 
-    def test_equal_or_cheaper_examples_do(self):
-        self.assertTrue(self.final(210)['examples_already_give_the_skill'])
+    def test_one_style_that_matches_the_file_is_enough(self):
+        """The cheapest style loses four answers here. The other one gives the skill, and it must count."""
+        out = self.final(steps=(120, IDS[:4]), slice=(210, ()))
+        self.assertEqual({s: r['verdict'] for s, r in out['styles'].items()}, dict(steps='beats', slice='ties with'))
+        self.assertTrue(out['examples_already_give_the_skill'])
 
-    def test_cheaper_examples_do(self):
-        self.assertEqual(self.final(120, IDS[:3])['verdict'], 'loses to')
+    def test_cheaper_examples_three_behind_give_it(self):
+        self.assertEqual(self.final(steps=(120, IDS[:3]))['styles']['steps']['verdict'], 'loses to')
 
-    def test_cheap_examples_that_lose_answers_do_not(self):
-        self.assertFalse(self.final(120, IDS[:4])['examples_already_give_the_skill'])
+    def test_a_chosen_style_that_was_not_run_is_missed(self):
+        with self.assertRaises(FileNotFoundError):
+            self.final(spoil=lambda runs: shutil.rmtree(runs/'examples-slice'))
 
-    def test_only_the_chosen_style_is_read(self):
-        with self.assertRaisesRegex(ValueError, 'chosen on open questions is steps'):
-            self.final(300, style='slice')
+    def test_runs_changed_after_they_were_published_are_refused(self):
+        def dearer(runs):  # so that slice would no longer be chosen
+            out = runs/'examples-dev-slice'/STOCK
+            for n, steps in (('answers.jsonl', 500), ('batches.jsonl', 6000)):
+                (out/n).write_text(''.join(json.dumps(json.loads(x) | dict(steps=steps)) + '\n' for x in (out/n).read_text().splitlines()))
+            self.alter(out/'receipt.json', answers=fixture.digest(out/'answers.jsonl'))
+        for why, spoil in (('open runs', dearer), ('the runs', lambda runs: self.alter(runs/'examples-steps'/STOCK/'batches.jsonl', prefill_ns=1))):
+            with self.subTest(why), self.assertRaisesRegex(ValueError, why + ' are not what was published'):
+                self.final(spoil=spoil)
+            for folder in ('runs', 'screen'):
+                shutil.rmtree(self.root/folder)
 
-    def test_a_run_that_is_not_the_published_one_is_refused(self):
-        with self.assertRaisesRegex(ValueError, 'published'):
-            self.final(300, published='x')
+    def test_stock_s_own_prompts_are_refused(self):
+        with self.assertRaisesRegex(ValueError, 'same prompts'):
+            self.final(more=dict(prompts='p'))
 
     def test_a_file_that_did_not_qualify_is_not_compared(self):
         with self.assertRaisesRegex(ValueError, 'did not qualify'):
-            self.final(300, file_wrong=IDS[:1])
+            self.final(file_wrong=IDS[:1])
+
+    def test_prompts_of_another_length_are_refused(self):
+        with self.assertRaisesRegex(ValueError, 'these questions with its examples'):
+            reader.same_questions('one', {'a': dict(prompt_tokens=700)}, {'a': dict(prompt_tokens=280)})
+        with self.assertRaisesRegex(ValueError, 'these questions with its examples'):
+            reader.same_questions('one', {'b': dict(prompt_tokens=663)}, {'a': dict(prompt_tokens=280)})
 
     def test_runs_that_are_not_the_plans_are_refused(self):
         rows = [OPEN[i] for i in OPEN]
-        for n, bad in enumerate((dict(window=1152), dict(data='x'), dict(adapter='x'), dict(adapter_in='file'), dict(weights_moved=dict(moved=1)), dict(worker='x'),
-                                 dict(level='0.2'), dict(parity=reader.fresh.LOCKED['parity'] | dict(cached=9e-5)), dict(answers='x'), dict(count=119), dict(orders=[]))):
+        self.write('steps', rows)
+        reader.lock(['steps'], self.root/'runs')
+        for bad in (dict(window=1152), dict(data='x'), dict(adapter='x'), dict(adapter_in='file'), dict(weights_moved=dict(moved=1)), dict(worker='x'),
+                    dict(level='0.2'), dict(parity=reader.fresh.LOCKED['parity'] | dict(cached=9e-5)), dict(answers='x'), dict(count=119), dict(orders=[]),
+                    dict(serve_ns=0), dict(switch_ns=5)):
+            shutil.rmtree(self.root/'runs')
             with self.subTest(bad), self.assertRaises(ValueError):
-                self.run_of('steps', self.root/f'bad{n}', rows, **bad)
-                reader.lock('steps', self.root/f'bad{n}')
+                self.write('steps', rows, **bad)
+                reader.lock(['steps'], self.root/'runs')
 
 
 class Pins(unittest.TestCase):
@@ -159,7 +226,8 @@ class Pins(unittest.TestCase):
     def test_the_launcher_gives_each_style_the_same_room(self):
         text = (HERE/'examples.sh').read_text()
         for style, added in reader.ADDED.items():
-            self.assertIn(f'  {style}) window={1152 + added} ;;', text)
+            self.assertIn(f'  {style}|dev-{style}) window={1152 + added} ;;', text)
+        self.assertEqual(set(reader.ADDED), {*examples.STYLES, 'taught'})
 
 
 if __name__ == '__main__':

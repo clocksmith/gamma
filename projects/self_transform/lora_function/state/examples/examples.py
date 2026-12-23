@@ -1,9 +1,12 @@
-"""Put three solved questions in front of each bin question, as earlier turns of the same chat.
+"""Put one or three solved questions in front of each bin question, as earlier turns of the same chat.
 
-usage: examples.py REQUESTS.jsonl STYLE OUT.jsonl [--first N]
+usage: examples.py REQUESTS.jsonl STYLE OUT.jsonl [--first N] [--taught OPEN_REQUESTS.jsonl STATE_ANSWERS.jsonl STATE_THOUGHTS.jsonl]
 The questions come from the #3 author's generator in the same held-out wording, at a public seed, so anyone can make them again. The
 thoughts are written by code from the machine's own states. The turns are rendered as the model's chat template renders them and sit
 inside the user's text, so bins.py asks them unchanged. No drawn question may be one of the examples.
+
+The style `taught` shows #3's own thoughts instead, on three questions of the open draw that are past the 36 the styles are chosen on.
+Its prompts hold thought text, so like that text they are not published, only pinned.
 """
 import argparse
 import json
@@ -53,7 +56,9 @@ def only_what_counts(program, query):
     return '\n'.join([*lines, *(f'{n + 1}. {counts([held[n]], seen[n + 1])}' for n in needed)])
 
 
-STYLES = {'answers': None, 'steps': every_step, 'slice': only_what_counts}
+TAUGHT = 'fresh-heldout-bins-0010::depth-4', 'fresh-heldout-bins-0011::depth-8', 'fresh-heldout-bins-0012::depth-10'
+# style: (what the thoughts show, which solved questions are shown)
+STYLES = {'answers': (None, (0, 1, 2)), 'steps': (every_step, (0, 1, 2)), 'slice': (only_what_counts, (0, 1, 2)), 'one': (every_step, (2,))}
 
 
 def solved():
@@ -61,34 +66,49 @@ def solved():
     return [next(r for r in rows if r['set_id'].endswith(f'{n:04d}') and r['depth'] == d) for n, d in enumerate(PICKS)]
 
 
-def before(style):
+def shown(style, saved=None):
+    """The examples as (question, thought or None, answer). `saved` is #3's open questions, answers and thoughts, for `taught`."""
+    if style == 'taught':
+        asked, said, thoughts = ({r['id']: r for r in rows} for rows in saved)
+        if any(not said[i]['ended'] or not said[i]['think']['closed'] or '<|' in thoughts[i]['text'] for i in TAUGHT):
+            raise ValueError('a thought to show was cut off')
+        return [(asked[i]['messages'][1]['content'], thoughts[i]['text'], said[i]['answer']) for i in TAUGHT]
+    (show, picks), rows = STYLES[style], solved()
+    return [(rows[n]['messages'][1]['content'], show and show(rows[n]['program'], rows[n]['query']), rows[n]['expected']) for n in picks]
+
+
+def before(examples):
     """The solved turns, up to the opening of the user's next one."""
-    out = ''
-    for r in solved():
-        thought = STYLES[style] and STYLES[style](r['program'], r['query'])
-        out += (r['messages'][1]['content'] + END + (MODEL + THINK + thought + END if thought else '') + MODEL + TEXT + r['expected'] + END + STOP + USER + TEXT)
-    return out
+    return ''.join(question + END + (MODEL + THINK + thought + END if thought else '') + MODEL + TEXT + answer + END + STOP + USER + TEXT
+                   for question, thought, answer in examples)
 
 
-def ask(rows, style):
-    shown, front = {r['messages'][1]['content'] for r in solved()}, before(style)
+def ask(rows, examples):
+    used, front = {question for question, _, _ in examples}, before(examples)
     out = []
     for r in rows:
         system, user = r['messages']
-        if user['content'] in shown:
+        if user['content'] in used:
             raise ValueError('an example is one of the questions')
         out.append({**r, 'messages': [system, {**user, 'content': front + user['content']}]})
     return out
 
 
+def read(path):
+    return [json.loads(x) for x in path.read_text().splitlines()]
+
+
 if __name__ == '__main__':
     p = argparse.ArgumentParser()
     p.add_argument('requests', type=Path)
-    p.add_argument('style', choices=STYLES)
+    p.add_argument('style', choices=[*STYLES, 'taught'])
     p.add_argument('out', type=Path)
     p.add_argument('--first', type=int)
+    p.add_argument('--taught', type=Path, nargs=3)
     args = p.parse_args()
-    lines = [json.loads(x) for x in args.requests.read_text().splitlines()][:args.first]
+    if (args.style == 'taught') != bool(args.taught):
+        p.error('--taught goes with the style taught')
+    lines = ask(read(args.requests)[:args.first], shown(args.style, args.taught and [read(x) for x in args.taught]))
     with args.out.open('x') as file:
-        file.write(''.join(json.dumps(r) + '\n' for r in ask(lines, args.style)))
+        file.write(''.join(json.dumps(r) + '\n' for r in lines))
     print(args.style, len(lines), 'questions')

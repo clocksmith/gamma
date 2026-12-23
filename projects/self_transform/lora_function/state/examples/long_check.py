@@ -1,5 +1,6 @@
 """Prompts with examples run past 1,024 positions, where no earlier bin run read a whole prompt at once. Two of them, of different
-lengths and in one batch, are read with the cache, their last 40 tokens one at a time, and must match a read without it.
+lengths and in one batch, are read with the cache, their last 40 tokens one at a time, and must match a read without it. Both are
+past 1,024 before the first of those tokens, so every step also leaves out the positions that most layers no longer see.
 
 usage: long_check.py OUT.json REQUESTS.jsonl REQUESTS.jsonl
 """
@@ -23,7 +24,7 @@ def execute(out, paths):
     tok = Tokenizer.from_file(str(root/'tokenizer.json'))
     rows = [json.loads(Path(p).read_text().splitlines()[0]) for p in paths]
     asked = [b.prompt(tok, r, 'stock-0.1', 3072, 64) for r in rows]
-    b.check(len({len(x) for x in asked}) == len(asked) and max(map(len, asked)) > long.EXTENT + LAST, 'prompt lengths')
+    b.check(len({len(x) for x in asked}) == len(asked) and min(map(len, asked)) > long.EXTENT + LAST, 'prompt lengths')
     b.cpu.guard(60)
     model = b.passes.Folded(root)
     want = []

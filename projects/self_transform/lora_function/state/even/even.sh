@@ -1,11 +1,11 @@
 #!/bin/bash
 # PLAN.md's runs: one file cut the ordinary way, on the 120 questions of ../fresh. Set MODEL to the checkpoint folder.
-# usage: even.sh r2b4|r1b8|r4b2|r8b1
+# usage: even.sh r2b4|r3b3|r1b8|r4b2|r8b1
 set -uo pipefail
 umask 077
 : "${MODEL:?}"
 file=$1
-case $file in r2b4|r1b8|r4b2|r8b1) ;; *) echo "usage: even.sh r2b4|r1b8|r4b2|r8b1"; exit 2 ;; esac
+case $file in r2b4|r3b3|r1b8|r4b2|r8b1) ;; *) echo "usage: even.sh r2b4|r3b3|r1b8|r4b2|r8b1"; exit 2 ;; esac
 name=even-$file
 export CUDA_VISIBLE_DEVICES= ROCR_VISIBLE_DEVICES= HIP_VISIBLE_DEVICES= VK_DRIVER_FILES=/dev/null VK_ICD_FILENAMES=/dev/null PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=6 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=6 OMP_DYNAMIC=false
 cd "$(dirname "$0")"
