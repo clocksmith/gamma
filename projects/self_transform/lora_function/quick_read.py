@@ -76,7 +76,7 @@ def read(folder, marks, pins):
     for arm in ARMS:
         receipts[arm], said[arm] = load(folder, arm, pins)
     stock, strong, lora = (receipts[a] for a in ARMS)
-    if (len({frozenset(x) for x in said.values()}) > 1 or any(stock[k] != lora[k] for k in ('prompts', 'level', 'prefill', 'window')) or strong['prefill']
+    if (len({frozenset(x) for x in said.values()}) > 1 or any(stock[k] != lora[k] for k in ('prompts', 'level', 'prefill', 'window')) or strong['prefill'] is not False
             or any(len({json.dumps(r[k]) for r in receipts.values()}) > 1 for k in ('weights', 'answer_cap', 'count'))
             or strong['prompts'] == stock['prompts'] or float(strong['level']) <= float(stock['level']) or strong['window'] <= stock['window']):
         raise ValueError('the arms are not one round')
@@ -90,14 +90,17 @@ def read(folder, marks, pins):
         low, high = interval([said['lora'][i]['steps'] - said[other][i]['steps'] for i in sorted(ids)])
         cheaper = (2 * sum(marks['lora'].values()) >= len(ids) and high < 0 and lora['steps'] < receipts[other]['steps'] and lora['serve_ns'] < receipts[other]['serve_ns'])
         return dict(lead=len(gained) - len(lost), luck=luck(len(gained), len(lost)), gained=gained, lost=lost, step_gap=[low, high], cheaper=cheaper)
-    # The rival is the better of the two stock arms: more right, then fewer seconds.
-    rival = max(('strong', 'stock'), key=lambda a: (sum(marks[a].values()), -receipts[a]['serve_ns']))
+    # The rival is the better of the two stock arms: more right, then fewer seconds. To be kept for cost, the LoRA must be cheaper than
+    # each stock arm at most 1 behind the rival, or it could lose to plain stock and still pass because strong stock got one more right.
+    right = {a: sum(m.values()) for a, m in marks.items()}
+    rival = max(('strong', 'stock'), key=lambda a: (right[a], -receipts[a]['serve_ns']))
     gaps = {a: against(a) for a in ('stock', 'strong')}
-    arms = {a: dict(right=sum(marks[a].values()), steps=r['steps'], seconds=round(r['serve_ns'] / 1e9, 1), switch_seconds=round(r['switch_ns'] / 1e9, 1),
+    cheaper = all(gaps[a]['cheaper'] for a in gaps if right[rival] - right[a] <= 1)
+    arms = {a: dict(right=right[a], steps=r['steps'], seconds=round(r['serve_ns'] / 1e9, 1), switch_seconds=round(r['switch_ns'] / 1e9, 1),
                     thoughts=sum(x['think']['started'] for x in said[a].values()), cut_thoughts=sum(x['think']['started'] and not x['think']['closed'] for x in said[a].values()),
                     unfinished=sum(not x['ended'] for x in said[a].values())) for a, r in receipts.items()}
     best = gaps[rival]
-    return dict(verdict=verdict(len(best['gained']), len(best['lost']), len(ids), best['cheaper']), rival=rival, questions=len(ids), against=gaps, arms=arms)
+    return dict(verdict=verdict(len(best['gained']), len(best['lost']), len(ids), cheaper), rival=rival, cheaper=cheaper, questions=len(ids), against=gaps, arms=arms)
 
 
 if __name__ == '__main__':

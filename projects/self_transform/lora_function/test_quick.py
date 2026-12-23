@@ -188,6 +188,14 @@ class Read(unittest.TestCase):
         self.arms()
         self.assertEqual(self.read(12, 31, 30)['verdict'], 'keep, for cost')
 
+    def test_a_lora_no_cheaper_than_plain_stock_is_dropped_when_strong_stock_gets_one_more(self):
+        for lora in (200, 350):
+            self.arms(lora=lora)
+            out = self.read(31, 32, 31)
+            self.assertEqual((out['verdict'], out['rival'], out['against']['strong']['cheaper'], out['cheaper']), ('drop', 'strong', True, False))
+        self.arms(lora=100)
+        self.assertEqual(self.read(31, 32, 31)['verdict'], 'keep, for cost')
+
     def test_the_same_answers_in_the_same_steps_are_dropped(self):
         self.arms(strong=200)
         self.assertEqual(self.read(12, 31, 31)['verdict'], 'drop')

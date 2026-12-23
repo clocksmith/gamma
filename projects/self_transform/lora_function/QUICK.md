@@ -15,7 +15,7 @@ Three arms answer the same 32 questions, greedy, in one process, taking turns:
 - **Strong stock:** the next thinking effort up, with three solved examples in the prompt. The examples come from the author's training questions.
 - **The LoRA** at the author's setting.
 
-The LoRA is compared with the better of the two stock arms. The questions, examples, grader and settings are pinned before the run.
+The LoRA is compared with the better of the two stock arms. To be kept for cost, it must also be cheaper than the other one if that is at most 1 behind. The questions, examples, grader and settings are pinned before the run.
 
 | After 32, against the better stock arm | Verdict | Next |
 | --- | --- | --- |
