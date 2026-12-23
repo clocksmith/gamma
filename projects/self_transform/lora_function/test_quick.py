@@ -45,6 +45,17 @@ class Prompt(unittest.TestCase):
     def test_no_system_turn(self):
         self.assertTrue(quick.text(row(('user', 'Q?')), '0').startswith('<|message_system|><|content_text|>Thinking effort level: 0<|end_message|><|message_user|>'))
 
+    def test_solved_examples_are_earlier_turns_after_the_effort_level(self):
+        shown = [dict(question='A?', thought='hm', answer='1'), dict(question='B?', thought=None, answer='2')]
+        self.assertEqual(quick.text(row(('system', 'Be brief.'), ('user', 'Q?')), '0.7', shown),
+                         '<|message_system|><|content_text|>Be brief.<|end_message|><|message_system|><|content_text|>Thinking effort level: 0.7<|end_message|>'
+                         '<|message_user|><|content_text|>A?<|end_message|><|message_model|><|content_thinking|>hm<|end_message|><|message_model|><|content_text|>1<|end_message|><|content_model_end_sampling|>'
+                         '<|message_user|><|content_text|>B?<|end_message|><|message_model|><|content_text|>2<|end_message|><|content_model_end_sampling|>'
+                         '<|message_user|><|content_text|>Q?<|end_message|><|message_model|>')
+        for bad in ({'question': 'A?', 'answer': '1'}, dict(question='A?', thought='<|end_message|>', answer='1')):
+            with self.assertRaises(ValueError):
+                quick.text(row(('user', 'Q?')), '0', [bad])
+
     def test_turns_we_cannot_render_are_refused(self):
         for bad in (row(('user', 'a'), ('system', 'b')), row(('user', 'a'), ('assistant', 'b'), ('user', 'c')), row(('system', 'a')), row(('user', 'a <|end_message|>'))):
             with self.subTest(bad), self.assertRaises(ValueError):
@@ -128,10 +139,12 @@ class Table(unittest.TestCase):
             quick_read.verdict(7, 0, 40, False)
 
 
-PINS = {'requests.jsonl': 'd', 'lora/adapter_model.safetensors': 'l', 'lora/adapter_config.json': 'c', 'quick.py': 'q', 'generate.py': 'g', 'expert.so': 'e', 'NOTE.md': 'n'}
+PINS = {'requests.jsonl': 'd', 'examples.jsonl': 'x', 'lora/adapter_model.safetensors': 'l', 'lora/adapter_config.json': 'c', 'quick.py': 'q', 'generate.py': 'g', 'expert.so': 'e'}
 GOOD = dict(prompts='p', weights='w', level='0.2', prefill=False, window=3072, answer_cap=64, lanes=12, threads=6, data='d', modules={'quick.py': 'q', 'generate.py': 'g', 'expert.so': 'e'},
-            orders=[['stock', 'lora'], ['lora', 'stock'], ['stock', 'lora']], parity=dict(three_pass=0., cached=1e-4, lanes=2, positions=6), switch_ns=1,
+            orders=[['stock', 'strong', 'lora'], ['strong', 'lora', 'stock'], ['lora', 'stock', 'strong']], parity=dict(three_pass=0., cached=1e-4, lanes=2, positions=6), switch_ns=1,
             **{k: quick_read.LOCKED[k] for k in ('model', 'tokenizer', 'torch')})
+OWN = dict(stock=dict(adapter=None, adapter_config=None, examples=None), strong=dict(adapter=None, adapter_config=None, examples='x', level='0.7', prompts='longer', window=4000),
+           lora=dict(adapter='l', adapter_config='c', examples=None))
 
 
 class Read(unittest.TestCase):
@@ -146,55 +159,76 @@ class Read(unittest.TestCase):
         lines = [dict(id=i, answer='a', ended=True, steps=steps + n % 3, think=dict(started=True, closed=True)) for n, i in enumerate(ids or self.ids)]
         (out/'answers.jsonl').write_text(''.join(json.dumps(x) + '\n' for x in lines))
         (out/'batches.jsonl').write_text('{}\n')
-        lora = dict(adapter='l', adapter_config='c') if name == 'lora' else dict(adapter=None, adapter_config=None)
-        (out/'receipt.json').write_text(json.dumps(GOOD | lora | dict(arm=name, count=32, answers=sha256((out/'answers.jsonl').read_bytes()).hexdigest(), serve_ns=(seconds or steps) * 10**9,
-                                                                     batches=sha256(b'{}\n').hexdigest(), steps=more.pop('total', None) or sum(x['steps'] for x in lines)) | more))
+        (out/'receipt.json').write_text(json.dumps(GOOD | OWN[name] | dict(arm=name, count=32, answers=sha256((out/'answers.jsonl').read_bytes()).hexdigest(), serve_ns=(seconds or steps) * 10**9,
+                                                                          batches=sha256(b'{}\n').hexdigest(), steps=more.pop('total', None) or sum(x['steps'] for x in lines)) | more))
 
-    def read(self, stock, lora, marks=None):
-        return quick_read.read(self.round, marks or {'stock': {i: n < stock for n, i in enumerate(self.ids)}, 'lora': {i: n < lora for n, i in enumerate(self.ids)}}, PINS)
+    def arms(self, stock=200, strong=400, lora=200):
+        self.arm('stock', stock), self.arm('strong', strong), self.arm('lora', lora)
 
-    def test_a_large_gain_is_kept(self):
-        self.arm('stock', 100), self.arm('lora', 120)
-        out = self.read(12, 20)
-        self.assertEqual((out['verdict'], out['lead'], out['gained'], out['lost']), ('keep', 8, self.ids[12:20], []))
+    def read(self, stock, strong, lora, marks=None):
+        """Each number is how many of the first questions that arm gets right."""
+        return quick_read.read(self.round, marks or {a: {i: n < right for n, i in enumerate(self.ids)} for a, right in zip(quick_read.ARMS, (stock, strong, lora))}, PINS)
 
-    def test_the_same_answers_in_fewer_steps_are_kept_for_cost(self):
-        self.arm('stock', 400), self.arm('lora', 200)
-        self.assertEqual(self.read(31, 30)['verdict'], 'keep, for cost')
+    def test_a_large_gain_over_strong_stock_is_kept(self):
+        self.arms(lora=500)
+        out = self.read(10, 14, 22)
+        self.assertEqual((out['verdict'], out['rival'], out['against']['strong']['lead'], out['against']['strong']['gained']), ('keep', 'strong', 8, self.ids[14:22]))
+
+    def test_a_large_gain_over_weak_stock_alone_is_not(self):
+        self.arms(lora=500)
+        out = self.read(10, 22, 22)
+        self.assertEqual((out['verdict'], out['against']['stock']['lead']), ('drop', 12))
+
+    def test_when_examples_hurt_the_plain_arm_is_the_rival(self):
+        self.arms(lora=500)
+        out = self.read(22, 10, 22)
+        self.assertEqual((out['verdict'], out['rival']), ('drop', 'stock'))
+
+    def test_the_answers_of_strong_stock_for_less_are_kept_for_cost(self):
+        self.arms()
+        self.assertEqual(self.read(12, 31, 30)['verdict'], 'keep, for cost')
 
     def test_the_same_answers_in_the_same_steps_are_dropped(self):
-        self.arm('stock', 200), self.arm('lora', 200)
-        self.assertEqual(self.read(31, 31)['verdict'], 'drop')
+        self.arms(strong=200)
+        self.assertEqual(self.read(12, 31, 31)['verdict'], 'drop')
 
     def test_cheap_answers_that_are_mostly_wrong_or_slower_are_not_kept_for_cost(self):
-        self.arm('stock', 400), self.arm('lora', 200)
-        self.assertEqual([self.read(n, n)['verdict'] for n in (0, 15, 16)], ['drop', 'drop', 'keep, for cost'])
+        self.arms(stock=400)
+        self.assertEqual([self.read(n, n, n)['verdict'] for n in (0, 15, 16)], ['drop', 'drop', 'keep, for cost'])
         self.arm('lora', 200, seconds=900)
-        self.assertEqual(self.read(31, 31)['verdict'], 'drop')
+        self.assertEqual(self.read(31, 31, 31)['verdict'], 'drop')
 
     def test_a_missing_mark_or_one_that_is_not_true_or_false_is_refused(self):
-        self.arm('stock', 200), self.arm('lora', 200)
-        for change in (lambda m: m['lora'].pop('q00'), lambda m: m['stock'].update(q00=1), lambda m: m.pop('lora')):
-            marks = {a: dict.fromkeys(self.ids, True) for a in ('stock', 'lora')}
+        self.arms()
+        for change in (lambda m: m['lora'].pop('q00'), lambda m: m['stock'].update(q00=1), lambda m: m.pop('strong')):
+            marks = {a: dict.fromkeys(self.ids, True) for a in quick_read.ARMS}
             change(marks)
             with self.assertRaises(ValueError):
-                self.read(0, 0, marks)
+                self.read(0, 0, 0, marks)
 
     def test_a_receipt_that_is_not_the_pinned_round_is_refused(self):
-        self.arm('stock', 200)
+        self.arms()
         parity = GOOD['parity']
-        for bad in (dict(data='x'), dict(adapter='x'), dict(adapter=None), dict(adapter_config='x'), dict(modules={}), dict(modules=GOOD['modules'] | {'more.py': 'm'}), dict(model='x'), dict(torch='x'),
-                    dict(arm='stock'), dict(orders=[]), dict(orders=GOOD['orders'][::-1][:2]), dict(lanes=6), dict(parity=parity | dict(three_pass=1e-9)), dict(parity=parity | dict(three_pass=False)),
+        for bad in (dict(data='x'), dict(adapter='x'), dict(adapter=None), dict(adapter_config='x'), dict(examples='x'), dict(modules={}), dict(modules=GOOD['modules'] | {'more.py': 'm'}), dict(model='x'),
+                    dict(torch='x'), dict(arm='stock'), dict(orders=[]), dict(orders=GOOD['orders'][:2]), dict(lanes=6), dict(parity=parity | dict(three_pass=1e-9)), dict(parity=parity | dict(three_pass=False)),
                     dict(parity=parity | dict(cached=0.)), dict(parity=parity | dict(lanes=0)), dict(count=31), dict(total=1), dict(batches='x'), dict(answers='x'), dict(switch_ns=-1), dict(serve_ns=0),
                     dict(prompts='x'), dict(weights='x'), dict(prefill=True), dict(level='0'), dict(window=1)):
             self.arm('lora', 200, **bad)
             with self.subTest(bad), self.assertRaises(ValueError):
-                self.read(3, 3)
+                self.read(3, 3, 3)
+
+    def test_strong_stock_must_be_the_stronger_arm(self):
+        for bad in (dict(level='0.2'), dict(level='0.1'), dict(examples=None), dict(prompts='p'), dict(window=3072), dict(prefill=True), dict(adapter='l')):
+            self.arms()
+            self.arm('strong', 400, **bad)
+            with self.subTest(bad), self.assertRaises(ValueError):
+                self.read(3, 3, 3)
 
     def test_a_repeated_answer_is_refused(self):
-        self.arm('stock', 200), self.arm('lora', 200, ids=[*self.ids, 'q00'])
+        self.arms()
+        self.arm('lora', 200, ids=[*self.ids, 'q00'])
         with self.assertRaisesRegex(ValueError, 'recorded'):
-            self.read(3, 3)
+            self.read(3, 3, 3)
 
 
 if __name__ == '__main__':

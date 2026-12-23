@@ -9,29 +9,32 @@ Headroom check: of the [64 listed adapters](ADAPTER_RANKING.md#ranked-candidates
 
 ## The round
 
-Stock and the LoRA answer the same 32 questions, at the setting its author used, greedy, in one process, taking turns. The questions, grader and settings are pinned before the run.
+Three arms answer the same 32 questions, greedy, in one process, taking turns:
 
-| After 32 | Verdict | Next |
+- **Stock at the author's setting.** It shows whether we see the gain the author reports. If not, our setup is the first suspect.
+- **Strong stock:** the next thinking effort up, with three solved examples in the prompt. The examples come from the author's training questions.
+- **The LoRA** at the author's setting.
+
+The LoRA is compared with the better of the two stock arms. The questions, examples, grader and settings are pinned before the run.
+
+| After 32, against the better stock arm | Verdict | Next |
 | --- | --- | --- |
-| At least 6 more right than stock, and a coin toss would do as well at most 1 time in 20 | **Keep** | The two checks below |
-| At most 1 fewer right and at least half right, in fewer seconds, and in fewer steps with the whole 95% interval below zero | **Keep, for cost** | The two checks below |
+| At least 6 more right, and a coin toss would do as well at most 1 time in 20 | **Keep** | Its own plan and a blind test |
+| At most 1 fewer right and at least half right, in fewer seconds, and in fewer steps with the whole 95% interval below zero | **Keep, for cost** | Its own plan and a blind test |
 | Otherwise, at least 2 more right | **Tie** | 64 questions, then 128 |
 | Anything else | **Drop** | The next skill |
 
-Why 6: if the LoRA is no better than stock and they differ on 8 of the 32, it leads by 6 or more about 4% of the time. If they differ on 16, luck does that about 11% of the time, so the coin toss is asked as well: it takes each question on which they differ and asks how often chance alone would favour the LoRA as much. A LoRA needs to be about 19 points better to reach 6 half of the time. Smaller gains land in the tie row and need more questions.
+**Why strong stock is in the first round.** #4 and #7 [lost to stock's thought](AUDIT.md), Hemlock lost to four examples, and Swift lost to being asked to be brief. We found each of those late. The audit already says to screen stock's thought first. An outside review on 2026-12-23 pointed out that the first draft of this page did not.
 
-The lines grow with the round, so that luck passes them no more often. At 64 questions 8 more is kept and 4 more is a tie. At 128, 12 more is kept, and 6 more goes to the owner. The other limits stay as they are.
+**Why 6.** If the LoRA is no better than stock and they differ on 8 of the 32, it leads by 6 or more about 4% of the time. If they differ on 16, luck does that about 11% of the time, so the coin toss is asked as well: it takes each question on which they differ and asks how often chance alone would favour the LoRA as much. A LoRA needs to be about 19 points better to reach 6 half of the time. Smaller gains land in the tie row and need more questions.
 
-[quick.py](quick.py) runs a round and [quick_read.py](quick_read.py) applies this table to the marks that each skill's own grader gives.
+The lines grow with the round. At 64 questions 8 more is kept and 4 more is a tie. At 128, 12 more is kept, and 6 more goes to the owner. The other limits stay as they are.
 
-**Two checks on the same 32 before anything is cut from a LoRA we keep.** Each has already ended a target here.
-
-1. **Stock with more thought.** If its author ran stock at once or at low effort, stock also answers at the next effort up. [#4 and #7 both lost to stock's thought](AUDIT.md).
-2. **Stock with solved examples in the prompt.** Hemlock lost there, and [#3 is being tested now](state/examples/PLAN.md). The runner cannot show examples yet. That is added when a LoRA is kept.
+[quick.py](quick.py) runs a round. [quick_read.py](quick_read.py) applies this table to the marks that each skill's own grader gives. Seconds count the reading of the examples. A server that keeps a fixed opening would pay for that once, so a LoRA kept for cost must show its saving that way too in its own plan.
 
 ## The skills, in order
 
-Numbers are the authors' own. "Expected" is their gain scaled to 32 questions.
+Numbers are the authors' own, against stock at their setting. "Expected" is that gain scaled to 32 questions. Against strong stock we expect less, and we do not know how much.
 
 | Order | [Row](ADAPTER_RANKING.md#ranked-candidates) | Skill | Stock to LoRA, by the author | Expected | Graded by |
 | ---: | ---: | --- | --- | ---: | --- |
@@ -44,11 +47,11 @@ Numbers are the authors' own. "Expected" is their gain scaled to 32 questions.
 
 **What each row still needs:**
 
-- **14** loads as it is. Its author ran both at low effort and says stock tends to give a short answer there, so check 1 matters.
+- **14** loads as it is. Its author ran both at low effort and says stock tends to give a short answer there, so more thought may close the gap.
 - **26** also changes the image part of the model. Our loader refuses such a file today. These questions are text only, so the loader will skip those weights and say so.
 - **11** is graded for right answers only, since speed needs a GPU. Triton can run a kernel on a CPU in its interpreter mode, which we have not tried. The author tested 32 kernels. Two published files hold 20 of them, and the other 12 still have to be found. The author also says stock ran out of room at 1,024 tokens, so our round gives both more.
-- **23** may only teach a format, strict JSON with six keys. Stock scores zero, and check 2 is likely to settle it.
-- **28 and 49** should land in the tie row, by their authors' own numbers. For 28, what counts as right has to be fixed first, since its author scores in points and says most of the lead is the form of the reply. 49 needs the public Spider databases.
+- **23** may only teach a format, strict JSON with six keys. Stock scores zero, and the examples are likely to settle it.
+- **28 and 49** are the thinnest gains here, so they go last. They are kept for variety, which the owner asked for. For 28, what counts as right has to be fixed first, since its author scores in points and says most of the lead is the form of the reply. 49 needs the public Spider databases.
 
 **Changed from the list we were sent, and why:**
 
@@ -60,5 +63,7 @@ Numbers are the authors' own. "Expected" is their gain scaled to 32 questions.
 | 6 | How a complaint will be closed | Later. It predicts what a company did, so even a careful reader gets many wrong, and its author gives no score for stock. |
 | 17 | Grounded writing | Later. Its score comes from another model as judge, not from an exact check. |
 | 39 | Coding tools | Later. Its author reports the same tasks solved with 16.5% fewer tokens, over long runs in real repositories. |
+
+**What a kept skill must still show.** A cut file is the LoRA's own change in fewer bytes, which other work already does. What is ours to test is putting it into the live weights and taking it out exactly, with no second copy kept. So its plan also measures the plain alternative, the same small file kept beside the weights, in seconds and in memory. We have not measured that yet.
 
 **Limits.** Authors' questions may favour their own LoRA. Six skills are not all skills. A drop says that 32 questions showed no large gain, not that the LoRA has none.
