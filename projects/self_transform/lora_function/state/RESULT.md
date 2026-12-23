@@ -1,6 +1,6 @@
 # Adapter #3 answers bin questions as well as stock in 54% of the steps, so it is a G4 teacher
 
-**All five checks hold, by the reading [fixed before stage 1 ran](PLAN.md).** With #3 in, Inkling got all 120 fresh bin questions right in 28,147 decode steps. Stock at the same thinking level got 119 in 52,125. It also used fewer steps than both simpler ways to shorten stock's thought, and lost none of the 60 nearby questions. This is the whole adapter, 120 matrices. No compact replacement has been made or tested yet, so G4 is still open.
+**All five checks hold, by the reading [fixed before stage 1 ran](PLAN.md).** With #3 in, Inkling got all 120 fresh bin questions right in 28,147 decode steps. Stock at the same thinking level got 119 in 52,125. It also used fewer steps than both simpler ways to shorten stock's thought, and lost none of the 60 nearby questions. This is the whole adapter, 120 matrices. No compact replacement had been made or tested when this was written. [One has now](fresh/RESULT.md), and it did not pass, so G4 is still open.
 
 [Locked answers](OUTPUTS.sha256), pushed before each grading · [Reading](evidence/stage2-read.json) · [Reader](read.py)
 
@@ -29,7 +29,7 @@
 
 **What it does not show.** Whether a small file keeps this saving, other skills beyond those 60 questions, sampling, or thinking level 0.2 on bin questions. Ordinary code answers every bin question exactly, so this is a test of the model's own thought.
 
-**Next.** By the plan, a compact replacement is cut from #3 and tested on another fresh draw, in its own plan, by the [staged screen](../SCREEN.md). These 120 questions are now open and cannot be used as unseen again. [Swift](../swift/fresh/RESULT.md) was read from the same run and stops.
+**Next.** By the plan, a compact replacement is cut from #3 and tested on another fresh draw, in its own plan, by the [staged screen](../SCREEN.md). [It was](fresh/RESULT.md): the file matched #3 but got one fewer right than stock, so it did not pass. These 120 questions are now open and cannot be used as unseen again. [Swift](../swift/fresh/RESULT.md) was read from the same run and stops.
 
 ## Stage 1: stock needs its thought here, so a cost claim has room
 

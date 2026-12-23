@@ -25,4 +25,4 @@ Every column but `k512b4` holds stage 2's locked replies to the same questions.
 
 **What it does not show.** Unseen questions, seconds against stock, and nearby abilities. No smaller file was tried, so this is not the smallest that could hold. The file is #3's own change, coded smaller: it is not a new function, and it needs #3 to be made.
 
-**Next.** The [fresh test](../fresh/PLAN.md), on a new private draw.
+**Next.** The [fresh test](../fresh/PLAN.md), on a new private draw. [It stopped at stage 1](../fresh/RESULT.md): as right as #3, one behind stock.
