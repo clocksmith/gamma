@@ -1,8 +1,8 @@
 """QUICK.md's round: stock and one public LoRA answer the same questions at its author's setting, taking turns batch by batch in one process.
 
-usage: quick.py OUT REQUESTS.jsonl --adapter FOLDER --level LEVEL --window N --answer N [--count]
-Each request is an id and its messages, system turns before the user's. The prompt is what the model's own chat template renders. At
-level 0 the model answers at once. Runs from the folder that holds cost.py and ceam/ask.py. No answer key enters this process.
+usage: quick.py OUT REQUESTS.jsonl --adapter FOLDER --level LEVEL --window N --answer N [--prefill] [--count]
+Each request is an id and its messages, system turns before the user's. The prompt is what the model's own chat template renders. --prefill opens
+the answer for the model, as some authors do, so it cannot think first. Without it even level "none" leaves that to the model. Runs from the folder that holds cost.py and ceam/ask.py. No answer key enters this process.
 """
 import argparse
 from hashlib import sha256
@@ -10,6 +10,8 @@ import json
 import math
 import os
 from pathlib import Path
+import re
+import sys
 import time
 
 from tokenizers import Tokenizer
@@ -27,6 +29,8 @@ from inkling import TOKENIZER
 ARMS = ('stock', 'lora')
 LEVELS = {'none': '0', 'minimal': '0.1', 'low': '0.2', 'medium': '0.7', 'high': '0.9'}
 IMAGE = ('vision_tower.', 'multi_modal_projector.')
+# adapter.NAME, and the checkpoint's own name for the text model, which row 49's file uses.
+NAME = re.compile(r'(?:base_model\.model\.)?(?:model\.)?(?:language_model|llm)\.layers\.(\d+)\.(?:attn|self_attn)\.([\w.]+)\.lora_([AB])\.weight')
 
 
 def text(row, level):
@@ -64,7 +68,7 @@ def pairs(folder, blocks=24):
         if any(part in key for part in IMAGE):
             image += 1
             continue
-        found = adapter.NAME.fullmatch(key)
+        found = NAME.fullmatch(key)
         site = found and adapter.SHORT.get(found[2], found[2])
         check(site in adapter.SITES, 'a weight we cannot install: ' + key)
         _, inputs, outputs = adapter.SITES[site]
@@ -92,9 +96,16 @@ def every(layers):
     return h.hexdigest()
 
 
+def engine():
+    """The hash of every module of ours that this process loaded, and of the compiled experts. They all sit in the run's folder."""
+    here = Path(__file__).resolve().parent
+    files = {Path(m.__file__).resolve() for m in list(sys.modules.values()) if getattr(m, '__file__', None)} | {here/'expert.so'}
+    return {f.name: sha(f) for f in sorted(files) if f.parent == here}
+
+
 @torch.inference_mode()
 def execute(args):
-    check(torch.get_num_threads() == 6, 'worker configuration')
+    check(torch.get_num_threads() == 6 and args.window <= 8192, 'worker configuration')
     root = Path(os.environ['MODEL'])
     check(sha(root/'tokenizer.json') == TOKENIZER, 'tokenizer')
     tok = Tokenizer.from_file(str(root/'tokenizer.json'))
@@ -123,7 +134,8 @@ def execute(args):
     def restored():
         check(all(x[k] is stock[i][k] for i, x in enumerate(model.layers) for k in x), 'undo')
 
-    parity, spent, steps, orders = {}, dict.fromkeys(ARMS, 0), dict.fromkeys(ARMS, 0), []
+    parity, spent, switch, steps, orders = {}, dict.fromkeys(ARMS, 0), dict.fromkeys(ARMS, 0), dict.fromkeys(ARMS, 0), []
+    opening = marks(special, '0') if args.prefill else special
     for a in ARMS:
         (args.output/a).mkdir(mode=0o700)
         with on(a):
@@ -134,22 +146,28 @@ def execute(args):
         for a in orders[-1]:
             begin = clock()
             with on(a):
-                record = generate.serve(model, tok, ready[n:n + generate.LANES], marks(special, level), args.output/a)
+                put = clock()
+                record = generate.serve(model, tok, ready[n:n + generate.LANES], opening, args.output/a)
+                done = clock()
             restored()
-            spent[a] += clock() - begin
+            end = clock()
+            spent[a] += end - begin
+            switch[a] += end - begin - (done - put)
             steps[a] += record['steps']
             log(args.output/a/'batches.jsonl', record)
             print(a, min(n + generate.LANES, len(ready)), '/', len(ready), 'steps', steps[a], flush=True)
     check(every(model.layers) == start, 'bytes after undo')
     check(data == sha(args.requests), 'the questions changed')
+    modules = engine()
     for a in ARMS:
         out = args.output/a
         write(out/'receipt.json', dict(
-            model=cpu.PIN, tokenizer=TOKENIZER, torch=torch.__version__, arm=a, level=level, window=args.window, answer_cap=args.answer,
+            model=cpu.PIN, tokenizer=TOKENIZER, torch=torch.__version__, arm=a, level=level, prefill=args.prefill, window=args.window, answer_cap=args.answer,
             count=len(rows), data=data, adapter=sha(args.adapter/'adapter_model.safetensors') if a == 'lora' else None,
+            adapter_config=sha(args.adapter/'adapter_config.json') if a == 'lora' else None,
             sites=sorted({s for _, s in lora}) if a == 'lora' else None, image_weights_skipped=image if a == 'lora' else None, weights=start,
-            answers=sha(out/'answers.jsonl'), steps=steps[a], serve_ns=spent[a], orders=orders, parity=parity[a], lanes=generate.LANES, threads=6,
-            worker=sha(__file__), decoder=sha(generate.__file__), installer=sha(adapter.__file__), cpu_seconds=time.process_time(),
+            answers=sha(out/'answers.jsonl'), batches=sha(out/'batches.jsonl'), steps=steps[a], serve_ns=spent[a], switch_ns=switch[a], orders=orders, parity=parity[a], lanes=generate.LANES, threads=6,
+            modules=modules, cpu_seconds=time.process_time(),
             prompts=sha256(''.join(str(p) for _, p in ready).encode()).hexdigest()))
 
 
@@ -161,5 +179,6 @@ if __name__ == '__main__':
     p.add_argument('--level', choices=LEVELS, required=True)
     p.add_argument('--window', type=int, required=True)
     p.add_argument('--answer', type=int, required=True)
+    p.add_argument('--prefill', action='store_true', help='open the answer for the model, so it cannot think first')
     p.add_argument('--count', action='store_true', help='print the prompt sizes and stop before the model loads')
     execute(p.parse_args())

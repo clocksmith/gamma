@@ -81,6 +81,11 @@ class Loader(unittest.TestCase):
         self.assertEqual((len(out), image), (48, 0))
         self.assertEqual(float(out[3, 'q_proj.linear'][1][0, 0]), 3.)
 
+    def test_both_names_for_the_text_model_and_both_styles_of_site(self):
+        for style, block, site in (('llm', 'attn', 'wq_du'), ('model.language_model', 'self_attn', 'q_proj.linear'), ('language_model', 'attn', 'wq_du')):
+            self.assertEqual(quick.NAME.fullmatch(f'base_model.model.{style}.layers.7.{block}.{site}.lora_B.weight').groups(), ('7', site, 'B'))
+        self.assertIsNone(quick.NAME.fullmatch('base_model.model.vision.layers.7.attn.wq_du.lora_B.weight'))
+
     def test_image_weights_are_left_out_and_counted(self):
         out, image = self.make(extra=['base_model.model.model.vision_tower.merger.linear_1.lora_A.weight', 'base_model.model.model.vision_tower.merger.linear_1.lora_B.weight'])
         self.assertEqual((len(out), image), (48, 2))
@@ -98,15 +103,35 @@ class Loader(unittest.TestCase):
 
 class Table(unittest.TestCase):
     def test_the_rows(self):
-        for lead, cheaper, want in ((6, False, 'keep'), (5, False, 'tie: go to 64'), (2, False, 'tie: go to 64'), (1, False, 'drop'), (0, False, 'drop'), (-1, True, 'keep, for cost'),
-                                    (3, True, 'keep, for cost'), (-2, True, 'drop')):
-            with self.subTest(lead=lead, cheaper=cheaper):
-                self.assertEqual(quick_read.verdict(lead, 32, cheaper), want)
+        for gained, lost, cheaper, want in ((7, 1, False, 'keep'), (6, 0, False, 'keep'), (6, 1, False, 'tie: go to 64'), (2, 0, False, 'tie: go to 64'), (1, 0, False, 'drop'),
+                                            (3, 3, False, 'drop'), (1, 2, True, 'keep, for cost'), (3, 0, True, 'keep, for cost'), (0, 2, True, 'drop')):
+            with self.subTest(gained=gained, lost=lost, cheaper=cheaper):
+                self.assertEqual(quick_read.verdict(gained, lost, 32, cheaper), want)
+
+    def test_a_lead_of_six_among_many_differences_is_only_a_tie(self):
+        self.assertGreater(quick_read.luck(11, 5), quick_read.LUCK)
+        self.assertEqual(quick_read.verdict(11, 5, 32, False), 'tie: go to 64')
+
+    def test_luck_is_the_exact_tail(self):
+        self.assertEqual([quick_read.luck(*x) for x in ((0, 0), (1, 0), (7, 1), (0, 3))], [1., .5, 9 / 256, 1.])
+
+    def test_luck_keeps_a_lora_no_better_than_stock_at_most_one_time_in_twenty(self):
+        from math import comb
+        for count in quick_read.KEEP:
+            for differ in range(1, count + 1):
+                kept = sum(comb(differ, g) for g in range(differ + 1) if quick_read.verdict(g, differ - g, count, False) == 'keep') / 2**differ
+                self.assertLessEqual(kept, 0.05)
 
     def test_larger_rounds_need_a_larger_lead(self):
-        self.assertEqual([quick_read.verdict(7, n, False) for n in (32, 64, 128)], ['keep', 'tie: go to 128', 'tie at 128: the owner decides'])
+        self.assertEqual([quick_read.verdict(7, 0, n, False) for n in (32, 64, 128)], ['keep', 'tie: go to 128', 'tie at 128: the owner decides'])
         with self.assertRaises(ValueError):
-            quick_read.verdict(7, 40, False)
+            quick_read.verdict(7, 0, 40, False)
+
+
+PINS = {'requests.jsonl': 'd', 'lora/adapter_model.safetensors': 'l', 'lora/adapter_config.json': 'c', 'quick.py': 'q', 'generate.py': 'g', 'expert.so': 'e', 'NOTE.md': 'n'}
+GOOD = dict(prompts='p', weights='w', level='0.2', prefill=False, window=3072, answer_cap=64, lanes=12, threads=6, data='d', modules={'quick.py': 'q', 'generate.py': 'g', 'expert.so': 'e'},
+            orders=[['stock', 'lora'], ['lora', 'stock'], ['stock', 'lora']], parity=dict(three_pass=0., cached=1e-4, lanes=2, positions=6), switch_ns=1,
+            **{k: quick_read.LOCKED[k] for k in ('model', 'tokenizer', 'torch')})
 
 
 class Read(unittest.TestCase):
@@ -115,50 +140,61 @@ class Read(unittest.TestCase):
         self.addCleanup(folder.cleanup)
         self.round, self.ids = Path(folder.name), [f'q{n:02}' for n in range(32)]
 
-    def arm(self, name, steps, **more):
-        (self.round/name).mkdir()
-        raw = ''.join(json.dumps(dict(id=i, answer='a', ended=True, steps=steps + n % 3, think=dict(started=True))) + '\n' for n, i in enumerate(self.ids)).encode()
-        (self.round/name/'answers.jsonl').write_bytes(raw)
-        same = dict.fromkeys(('data', 'prompts', 'weights', 'level', 'window', 'answer_cap', 'orders', 'worker', 'decoder', 'installer', 'model'), 'same')
-        (self.round/name/'receipt.json').write_text(json.dumps(same | dict(count=32, answers=sha256(raw).hexdigest(), steps=sum(steps + n % 3 for n in range(32)), serve_ns=10**9,
-                                                                        adapter='x' if name == 'lora' else None) | more))
+    def arm(self, name, steps, seconds=None, ids=None, **more):
+        out = self.round/name
+        out.mkdir(exist_ok=True)
+        lines = [dict(id=i, answer='a', ended=True, steps=steps + n % 3, think=dict(started=True, closed=True)) for n, i in enumerate(ids or self.ids)]
+        (out/'answers.jsonl').write_text(''.join(json.dumps(x) + '\n' for x in lines))
+        (out/'batches.jsonl').write_text('{}\n')
+        lora = dict(adapter='l', adapter_config='c') if name == 'lora' else dict(adapter=None, adapter_config=None)
+        (out/'receipt.json').write_text(json.dumps(GOOD | lora | dict(arm=name, count=32, answers=sha256((out/'answers.jsonl').read_bytes()).hexdigest(), serve_ns=(seconds or steps) * 10**9,
+                                                                     batches=sha256(b'{}\n').hexdigest(), steps=more.pop('total', None) or sum(x['steps'] for x in lines)) | more))
 
-    def marks(self, stock, lora):
-        return {'stock': {i: n < stock for n, i in enumerate(self.ids)}, 'lora': {i: n < lora for n, i in enumerate(self.ids)}}
+    def read(self, stock, lora, marks=None):
+        return quick_read.read(self.round, marks or {'stock': {i: n < stock for n, i in enumerate(self.ids)}, 'lora': {i: n < lora for n, i in enumerate(self.ids)}}, PINS)
 
     def test_a_large_gain_is_kept(self):
         self.arm('stock', 100), self.arm('lora', 120)
-        out = quick_read.read(self.round, self.marks(12, 20))
+        out = self.read(12, 20)
         self.assertEqual((out['verdict'], out['lead'], out['gained'], out['lost']), ('keep', 8, self.ids[12:20], []))
 
     def test_the_same_answers_in_fewer_steps_are_kept_for_cost(self):
         self.arm('stock', 400), self.arm('lora', 200)
-        self.assertEqual(quick_read.read(self.round, self.marks(31, 30))['verdict'], 'keep, for cost')
+        self.assertEqual(self.read(31, 30)['verdict'], 'keep, for cost')
 
     def test_the_same_answers_in_the_same_steps_are_dropped(self):
         self.arm('stock', 200), self.arm('lora', 200)
-        self.assertEqual(quick_read.read(self.round, self.marks(31, 31))['verdict'], 'drop')
+        self.assertEqual(self.read(31, 31)['verdict'], 'drop')
+
+    def test_cheap_answers_that_are_mostly_wrong_or_slower_are_not_kept_for_cost(self):
+        self.arm('stock', 400), self.arm('lora', 200)
+        self.assertEqual([self.read(n, n)['verdict'] for n in (0, 15, 16)], ['drop', 'drop', 'keep, for cost'])
+        self.arm('lora', 200, seconds=900)
+        self.assertEqual(self.read(31, 31)['verdict'], 'drop')
 
     def test_a_missing_mark_or_one_that_is_not_true_or_false_is_refused(self):
         self.arm('stock', 200), self.arm('lora', 200)
-        short, odd = self.marks(3, 3), self.marks(3, 3)
-        short['lora'].pop('q00')
-        odd['stock']['q00'] = 1
-        for bad in (short, odd, {'stock': short['stock']}):
+        for change in (lambda m: m['lora'].pop('q00'), lambda m: m['stock'].update(q00=1), lambda m: m.pop('lora')):
+            marks = {a: dict.fromkeys(self.ids, True) for a in ('stock', 'lora')}
+            change(marks)
             with self.assertRaises(ValueError):
-                quick_read.read(self.round, bad)
+                self.read(0, 0, marks)
 
-    def test_arms_from_two_rounds_are_refused(self):
-        self.arm('stock', 200), self.arm('lora', 200, data='other')
-        with self.assertRaisesRegex(ValueError, 'one round'):
-            quick_read.read(self.round, self.marks(3, 3))
+    def test_a_receipt_that_is_not_the_pinned_round_is_refused(self):
+        self.arm('stock', 200)
+        parity = GOOD['parity']
+        for bad in (dict(data='x'), dict(adapter='x'), dict(adapter=None), dict(adapter_config='x'), dict(modules={}), dict(modules=GOOD['modules'] | {'more.py': 'm'}), dict(model='x'), dict(torch='x'),
+                    dict(arm='stock'), dict(orders=[]), dict(orders=GOOD['orders'][::-1][:2]), dict(lanes=6), dict(parity=parity | dict(three_pass=1e-9)), dict(parity=parity | dict(three_pass=False)),
+                    dict(parity=parity | dict(cached=0.)), dict(parity=parity | dict(lanes=0)), dict(count=31), dict(total=1), dict(batches='x'), dict(answers='x'), dict(switch_ns=-1), dict(serve_ns=0),
+                    dict(prompts='x'), dict(weights='x'), dict(prefill=True), dict(level='0'), dict(window=1)):
+            self.arm('lora', 200, **bad)
+            with self.subTest(bad), self.assertRaises(ValueError):
+                self.read(3, 3)
 
-    def test_changed_answers_are_refused(self):
-        self.arm('stock', 200), self.arm('lora', 200)
-        path = self.round/'lora'/'answers.jsonl'
-        path.write_text(path.read_text().replace('"a"', '"b"', 1))
+    def test_a_repeated_answer_is_refused(self):
+        self.arm('stock', 200), self.arm('lora', 200, ids=[*self.ids, 'q00'])
         with self.assertRaisesRegex(ValueError, 'recorded'):
-            quick_read.read(self.round, self.marks(3, 3))
+            self.read(3, 3)
 
 
 if __name__ == '__main__':
