@@ -42,6 +42,15 @@ An answer may take 256 tokens. A thought has at least 2,399 in every arm, and th
 1. A practice run of the whole path on two training questions. It is not graded.
 2. The round: `quick.sh policy low medium 3072 256`. [PINS.sha256](PINS.sha256) names everything it reads.
 3. The hashes of the three answer files are published before anyone grades.
-4. `policy.py mark`, then [quick_read.py](../../quick_read.py), both named in [GRADER.sha256](GRADER.sha256).
+4. `policy.py mark`, then [quick_read.py](../../quick_read.py) on each of the two sets of marks, both programs named in [GRADER.sha256](GRADER.sha256).
+
+**Changed 2026-12-23, after the run began and before it had written any answer. There are now two marks.** A third reviewer, with a solver of their own, found one more thing that the question leaves open, and we had missed it. When a missing fact turns an approve into an escalate, the question asks for "the deciding rule" and the facts it read. It does not say whether that is the rule that could not be checked or the approve it overturned. The author's key names the unchecked rule and lists no facts. Four of the 32 are like that: `missing-7004`, `missing-7031`, `exception-7034` and `exception-7034t`. A LoRA that learned the habit could gain all four from it, and 6 more right is enough to be kept.
+
+- **Exact:** the mark above, unchanged.
+- **Open:** on those four, only the decision and the missing facts have to match. The other 28 are marked as before.
+
+[quick_read.py](../../quick_read.py) reads each set. **The LoRA is kept only if both readings keep it,** and if one of them does so only for cost, that is the verdict. If the two verdicts differ in any other way, the round is a tie and goes to 64. Later rounds are marked both ways too. The questions, the key, the settings and quick_read.py are the same as before. One of the three examples shown to strong stock is such a case, so strong stock has seen the habit once.
+
+**A limit we cannot remove.** The LoRA's card says it was trained on 1,800 cases. The dataset holds 600 of them. None of the 32 questions or their policies is among those 600, but we cannot check the other 1,200.
 
 **If it ties,** the next round adds the next 16 of each set under the same rule. After that come the rest of both sets, then the author's third held-out set, up to 128. 141 published questions pass the check.

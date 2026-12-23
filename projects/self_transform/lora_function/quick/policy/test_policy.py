@@ -79,15 +79,36 @@ class Mark(unittest.TestCase):
         return '<answer>' + json.dumps(self.want | change) + '</answer>'
 
     def test_only_the_exact_last_line_is_right(self):
-        self.assertEqual(policy.mark('Reason: R2.\n' + self.line() + '\n', self.want), (True, True))
+        self.assertEqual(policy.mark('Reason: R2.\n' + self.line() + '\n', self.want), (True, True, True))
         for reply in ('', 'deny', self.line() + '\nDone.', self.line() + '\n' + self.line(), 'So ' + self.line(), '<answer>{"decision": "deny"</answer>', '<answer>[]</answer>'):
             with self.subTest(reply):
-                self.assertEqual(policy.mark(reply, self.want), (False, False))
+                self.assertEqual(policy.mark(reply, self.want), (False, False, False))
 
     def test_a_right_decision_for_the_wrong_reason_is_counted_apart(self):
-        self.assertEqual(policy.mark(self.line(rule='R1'), self.want), (False, True))
-        self.assertEqual(policy.mark(self.line(decision='approve'), self.want), (False, False))
-        self.assertEqual(policy.mark('<answer>{"decision": "deny"}</answer>', self.want), (False, True))
+        self.assertEqual(policy.mark(self.line(rule='R1'), self.want), (False, False, True))
+        self.assertEqual(policy.mark(self.line(decision='approve'), self.want), (False, False, False))
+        self.assertEqual(policy.mark('<answer>{"decision": "deny"}</answer>', self.want), (False, False, True))
+
+    def test_where_a_missing_fact_turns_an_approve_the_rule_and_its_facts_are_left_open(self):
+        want = said('escalate', 'R2', missing=['a'])
+
+        def line(**change):
+            return '<answer>' + json.dumps(want | change) + '</answer>'
+        self.assertEqual(policy.mark(line(), want), (True, True, True))
+        self.assertEqual(policy.mark(line(rule='R1', facts=['b']), want), (False, True, True))
+        self.assertEqual(policy.mark(line(missing=['b']), want), (False, False, True))
+        self.assertEqual(policy.mark(line(decision='deny'), want), (False, False, False))
+
+    def test_both_sets_of_marks_are_written_for_every_arm(self):
+        key = dict(q1=self.want, q2=said('escalate', 'R2', missing=['a']))
+        with tempfile.TemporaryDirectory() as folder:
+            for arm in policy.ARMS:
+                (Path(folder)/arm).mkdir()
+                other = key['q2'] | (dict(rule='R1') if arm == 'stock' else {})
+                (Path(folder)/arm/'answers.jsonl').write_text(''.join(json.dumps(dict(id=i, answer=f'<answer>{json.dumps(a)}</answer>')) + '\n' for i, a in (('q1', self.want), ('q2', other))))
+            found = policy.marks(key, Path(folder))
+        self.assertEqual({k: v['stock'] for k, v in found.items()}, dict(exact=dict(q1=True, q2=False), open=dict(q1=True, q2=True), decision=dict(q1=True, q2=True)))
+        self.assertEqual({k: v['lora'] for k, v in found.items()}, {k: dict(q1=True, q2=True) for k in ('exact', 'open', 'decision')})
 
 
 @unittest.skipUnless(os.environ.get('POLICY_DATA'), 'needs the author\'s files')
@@ -109,7 +130,8 @@ class Real(unittest.TestCase):
         flips = [i for i in key if i.rstrip('t') + 't' in key]
         self.assertEqual((len(flips), len({i.rstrip('t') for i in flips})), (16, 8))
         self.assertFalse({x['question'] for x in shown} & {r['messages'][-1]['content'] for r in asked})
-        self.assertTrue(all(policy.mark(x['answer'], policy.solve(x['question'])) == (True, True) for x in shown))
+        self.assertTrue(all(policy.mark(x['answer'], policy.solve(x['question'])) == (True, True, True) for x in shown))
+        self.assertEqual([i for i in key if key[i]['missing']], ['exception-7034', 'exception-7034t', 'missing-7004', 'missing-7031'])
 
 
 if __name__ == '__main__':

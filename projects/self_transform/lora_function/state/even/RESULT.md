@@ -1,6 +1,6 @@
 # An ordinary cut of #3 does as well as our file, and it is smaller
 
-**`k512b4` ties with `r2b4`, by the rule [fixed before any rival answered](PLAN.md). It is not the best choice at its size.** `r2b4` keeps the two strongest directions of #3 in every matrix, 4 bits a number, and nothing more. It got 119 of 120 right to the file's 118, in 405 fewer decode steps, from a file 8% smaller. Our way of choosing how many directions each matrix gets bought nothing here.
+**`k512b4` ties with `r2b4`, by the rule [fixed before any rival answered](PLAN.md). It is not the best choice at its size.** `r2b4` keeps the two strongest directions of #3 in every matrix, 4 bits a number, and nothing more. It got 119 of 120 right to the file's 118, in 405 fewer decode steps, from a file 8% smaller. Both files are coded the same way, by [compact.py](../../compact.py). The file's one extra idea, choosing how many directions each matrix gets, bought nothing here.
 
 **The other four cuts do not run.** The plan stops as soon as one ordinary cut is not beaten.
 
@@ -18,7 +18,7 @@
 
 **What `r2b4` shows, and what it does not.** It was written into the stored weights in the same way as our file, and the worker found every byte restored at the end. It is as right as stock in 42% fewer steps. **That is not a pass of the [fresh test](../fresh/RESULT.md).** The test was frozen for `k512b4`, which failed it by one. Swapping in the cut that happened to get one more right, on questions that are now open, would be picking the winner after the race. A claim for `r2b4` needs its own blind test.
 
-**So writing a small LoRA into the weights works here, and it does not need our coder.** Any small cut of #3 goes in and comes out the same way. What this skill lacks is a reason to do it: [three worked examples](../examples/RESULT.md) gave stock 89% of our file's saving on the open questions.
+**So a small cut of #3 can be written into the weights and taken out exactly, and it does not need a different rank for each matrix.** It still used our coder and our way of writing it in. We have not tried a cut with ordinary rounding. What this skill lacks is a reason to do it: [three worked examples](../examples/RESULT.md) gave stock 89% of our file's saving on the open questions.
 
 **The full cost,** filled in as the plan asks:
 
@@ -35,4 +35,4 @@
 
 **Limits.** One skill, one wording, one level of effort and one ordinary cut. A tie does not show that the two are equal. `r2b4` was not asked the nearby questions.
 
-**Next.** Later skills start from the ordinary cut. Our coder has to beat it on open questions before it is used in a blind test.
+**Next.** Later skills start from one rank everywhere, in the same coder. A different rank for each matrix has to beat that on open questions before it is used in a blind test.

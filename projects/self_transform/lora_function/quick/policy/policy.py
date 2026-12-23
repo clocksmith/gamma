@@ -1,7 +1,7 @@
 """Row 14's questions, examples and marks for QUICK.md's round. The questions are the author's held-out ones.
 
 usage: policy.py build DATA OUT          writes requests.jsonl, examples.jsonl and key.json
-       policy.py mark KEY.json RUN OUT   writes marks.json from RUN's three answer files
+       policy.py mark KEY.json RUN EXACT OPEN   writes both sets of marks from RUN's three answer files
 DATA is the author's published folder at the revision in PLAN.md. solve() works out each answer from the words of the question alone. The
 author's key also follows four habits that the question does not state, so build leaves out every question whose answer depends on one.
 """
@@ -80,14 +80,20 @@ def plain(row):
 
 
 def mark(reply, want):
-    """(the whole answer is right, the decision alone is right). The reply must end with its only answer line, as the question asks."""
+    """(the whole answer is right, it is right where the question is open, the decision alone is right).
+
+    The reply must end with its only answer line, as the question asks. The question is open where a missing fact turns an approve: it does
+    not say whether the deciding rule is then the unchecked one or the approve, nor which facts that rule read. The second mark asks there
+    for the decision and the missing facts only. Everywhere else it is the first.
+    """
     lines = reply.strip().splitlines()
     found = LINE.fullmatch(lines[-1].strip()) if lines and len(LINE.findall(reply)) == 1 else None
     try:
         said = json.loads(found[1]) if found else None
     except ValueError:
         said = None
-    return said == want, type(said) is dict and said.get('decision') == want['decision']
+    same = [type(said) is dict and said.get(k) == want[k] for k in ('decision', 'missing')]
+    return said == want, all(same) if want['missing'] else said == want, same[0]
 
 
 def rows(path):
@@ -118,20 +124,22 @@ def build(data, out):
 
 
 def marks(key, run):
-    whole, decision = {}, {}
+    out = {}
     for arm in ARMS:
         said = {r['id']: r['answer'] for r in rows(run/arm/'answers.jsonl')}
         if set(said) != set(key):
             raise ValueError(arm + ' did not answer the 32 questions')
-        both = {i: mark(said[i], key[i]) for i in key}
-        whole[arm], decision[arm] = ({i: b[n] for i, b in both.items()} for n in (0, 1))
-    return whole, decision
+        found = {i: mark(said[i], key[i]) for i in key}
+        for n, name in enumerate(('exact', 'open', 'decision')):
+            out.setdefault(name, {})[arm] = {i: m[n] for i, m in found.items()}
+    return out
 
 
 if __name__ == '__main__':
     if sys.argv[1] == 'build':
         build(Path(sys.argv[2]), Path(sys.argv[3]))
     else:
-        whole, decision = marks(json.loads(Path(sys.argv[2]).read_text()), Path(sys.argv[3]))
-        Path(sys.argv[4]).write_text(json.dumps(whole, indent=1, sort_keys=True) + '\n')
-        print('decision alone right:', {a: sum(d.values()) for a, d in decision.items()})
+        found = marks(json.loads(Path(sys.argv[2]).read_text()), Path(sys.argv[3]))
+        for name, path in zip(('exact', 'open'), sys.argv[4:6], strict=True):
+            Path(path).write_text(json.dumps(found[name], indent=1, sort_keys=True) + '\n')
+        print('decision alone right:', {a: sum(d.values()) for a, d in found['decision'].items()})
