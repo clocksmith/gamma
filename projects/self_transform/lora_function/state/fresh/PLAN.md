@@ -34,12 +34,12 @@ Their answers are hashed and published before they are graded. [read.py](read.py
 
 **Outcomes.**
 
-- **1 to 6 hold:** `k512b4` is G4's first replacement. The result goes to both reviewers at the acceptance gate before it is called done.
+- **1 to 6 hold:** `k512b4` is G4's first replacement: a compact, reversible change to the stored weights that stands in for #3. That is not a claim to be the best choice. Solved examples in the prompt and a nonlinear function of the same size are not tried here. The result goes to both reviewers at the acceptance gate before it is called done.
 - **Stage 1 says `stop`:** stage 2 does not run. If #3 helped but the file did not match it, a larger file or another cut goes back to development. This draw is then open and is not used as unseen again.
 - **5 or 6 fails:** the file stands in for #3 on these questions, but no G4 replacement is claimed. The result says which check failed and goes to the owner.
 
 **Reported apart.** For every arm and by depth: right answers, decode steps, thoughts opened and cut off, and serving seconds. For the file: the share of #3's saving it keeps, its step gap to #3 with an interval, the seconds to write it in and take it out, and after how many questions the seconds it saves repay one write-in and take-out.
 
-**Limits.** The file is #3's own change, coded smaller: it is not a new function, and it needs #3 to be made. Every arm is greedy at the author's minimal effort, where the author sampled at 0.7. The questions come from one generator, so this is one skill in one wording. Ordinary code answers every bin question exactly.
+**Limits.** The exact undo is of the float32 weights the engine runs from, unpacked from the checkpoint. Weights off the 2⁻²³ grid are skipped and keep their stock value. Writing into the checkpoint's own bfloat16 is not tested. Seconds are compared only within stage 1's process. The file is #3's own change, coded smaller: it is not a new function, and it needs #3 to be made. Every arm is greedy at the author's minimal effort, where the author sampled at 0.7. The questions come from one generator, so this is one skill in one wording. Ordinary code answers every bin question exactly.
 
 **Runs.** SCREEN.sha256 and NEAR.sha256 pin every input of the two processes that carry the file, and the rivals run from the first one's folder. The launchers check them and wait for more than 64,000,000 kB of free memory. The seed and key stay off the machine that runs the model.
