@@ -31,9 +31,9 @@ def moved(name):
 class Read(unittest.TestCase):
     setUp, arm = fixture.Read.setUp, fixture.Read.arm
 
-    def screen(self, file_wrong=(), file=210):
+    def screen(self, file_wrong=(), file=210, state_wrong=()):
         base = fixture.read
-        arms = {base.STOCK: self.arm('screen', base.STOCK, 400), base.STATE: self.arm('screen', base.STATE, 200, adapter=base.TEACHER_SHA, parity=RECORD | dict(cached=1.02e-4)),
+        arms = {base.STOCK: self.arm('screen', base.STOCK, 400), base.STATE: self.arm('screen', base.STATE, 200, state_wrong, adapter=base.TEACHER_SHA, parity=RECORD | dict(cached=1.02e-4)),
                 FILE: self.arm('screen', FILE, file, file_wrong, adapter=base.FILE_SHA, weights_moved=base.MOVED, parity=RECORD | dict(cached=9e-5))}
         (self.root/'screen'/'screen.json').write_text(json.dumps(dict(status='sealed', reason=None, skipped=dict.fromkeys(arms, 0), count=120, max_losses=3, arms=arms)))
         return fixture.digest(self.root/'screen'/'screen.json')
@@ -69,9 +69,22 @@ class Read(unittest.TestCase):
     def test_a_cheap_rival_three_behind_is_not(self):
         self.assertEqual(self.go(self.rival('r2b4', 100, IDS[:3]))['rivals']['r2b4']['verdict'], 'loses to')
 
-    def test_a_file_that_did_not_qualify_is_not_compared(self):
-        with self.assertRaisesRegex(ValueError, 'did not qualify'):
-            self.go(self.rival('r2b4', 260), file_wrong=IDS[:1])
+    def test_a_file_only_behind_stock_is_compared_and_the_stop_is_shown(self):
+        out = self.go(self.rival('r2b4', 260), file_wrong=IDS[:1], state_wrong=IDS[1:2])
+        self.assertEqual((out['stage1'], out['rivals']['r2b4']['verdict']), ('stop', 'beats'))
+
+    def refused(self, **screen):
+        with self.assertRaisesRegex(ValueError, 'did not keep the skill'):
+            self.go(self.rival('r2b4', 260), **screen)
+
+    def test_a_file_behind_the_teacher_is_not_compared(self):
+        self.refused(file_wrong=IDS[:1])
+
+    def test_a_file_that_saves_no_steps_is_not_compared(self):
+        self.refused(file=400)
+
+    def test_a_teacher_that_lost_the_skill_is_not_compared(self):
+        self.refused(state_wrong=IDS[:4])
 
     def test_the_order_is_fixed(self):
         for names in (['r1b8'], ['r2b4', 'r3b3'], list(even.ORDER[::-1])):

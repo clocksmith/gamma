@@ -67,8 +67,8 @@ def read(key_path, screen, digest, runs, draw=fresh.HERE/'draw.json'):
         if lock(name, folder) != published:
             raise ValueError(name + ' is not what was published')
     stage1, key, said, receipts = fresh.screen(Path(key_path), Path(screen), digest, Path(draw))
-    if stage1['next_action'] != 'qualify':
-        raise ValueError('the file did not qualify, so there is nothing to compare')
+    if not all(ok for check, ok in stage1['checks'].items() if check != 'matches stock'):  # PLAN.md, changed 2026-12-23
+        raise ValueError('the file did not keep the skill, so there is nothing to compare')
     good = {i for i in key if state.right(key[i], said[STOCK][i])}
     out = {}
     for name, folder, _ in runs:
@@ -82,7 +82,7 @@ def read(key_path, screen, digest, runs, draw=fresh.HERE/'draw.json'):
         out[name] = dict(totals=totals, by_depth=fresh.depths(key, replies), against_stock=dict(gained=len(right - good), lost=len(good - right)), close=close,
                          file_against_it=file, file_gap=against, moved=receipt['weights_moved'], verdict=verdict(close, against, back, file['lost'] - file['gained']))
     beaten = [r['verdict'] == 'beats' for r in out.values()]
-    return dict(file=stage1['totals'][FILE], share_of_saving=stage1['file']['share_of_saving'], rivals=out,
+    return dict(stage1=stage1['next_action'], file=stage1['totals'][FILE], share_of_saving=stage1['file']['share_of_saving'], rivals=out,
                 beats_every_even_cut=False if not all(beaten) else True if len(out) == len(ORDER) else None)
 
 

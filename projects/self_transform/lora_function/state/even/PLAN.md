@@ -33,6 +33,8 @@ Otherwise the file **loses to** a rival that takes fewer steps by the same test,
 
 **Locked first.** `read.py lock` holds each run to this plan without the key and prints one digest, which is published before the run is read. [read.py](read.py) refuses a run whose receipt names another file, other questions, prompts, settings or weights. It also holds each run to the exact number of stored weights that its file moves, which was worked out from the checkpoint before any run. A receipt does not name every module that the runner loads. The launcher checks those against EVEN.sha256.
 
+**Changed 2026-12-23, after stage 1 was graded and before any rival answered a question.** [Stage 1 said `stop`](../fresh/RESULT.md): the file matched #3 and kept its saving, but got one fewer right than stock. This plan was to run only after `qualify`. The rivals now run anyway, on the same 120 questions, because the owner asked for the comparison to be finished and because it says which file of this size is worth another blind test. The rivals, their order, the rule and the lock are unchanged. The reader now needs every stage 1 check but the match with stock, and it prints stage 1's outcome beside the verdict. The file's answers were known when this was decided, and no rival's were. No outcome here makes up for the miss in stage 1.
+
 ## Outcomes
 
 - **The file beats all five:** cutting by strength beats one rank everywhere at this size, on this skill.
