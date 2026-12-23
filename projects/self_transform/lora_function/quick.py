@@ -105,10 +105,13 @@ def every(layers):
 
 
 def engine():
-    """The hash of every module of ours that this process loaded, and of the compiled experts. They all sit in the run's folder."""
+    """The hash of every module of ours that this process loaded, and of the compiled experts. They all sit in the run's folder.
+
+    torch.classes gives `_classes.py` as its file, which would read as one of ours if it existed here.
+    """
     here = Path(__file__).resolve().parent
     files = {Path(m.__file__).resolve() for m in list(sys.modules.values()) if getattr(m, '__file__', None)} | {here/'expert.so'}
-    return {f.name: sha(f) for f in sorted(files) if f.parent == here}
+    return {f.name: sha(f) for f in sorted(files) if f.parent == here and f.exists()}
 
 
 @torch.inference_mode()
@@ -136,7 +139,7 @@ def execute(args):
     if args.count:
         return
     lora, image = pairs(args.adapter)
-    data, examples = sha(args.requests), sha(args.examples)
+    data, examples, modules = sha(args.requests), sha(args.examples), engine()
     cpu.guard(60)
     args.output.mkdir(mode=0o700)
     model = passes.Folded(root)
@@ -175,8 +178,8 @@ def execute(args):
             log(args.output/a/'batches.jsonl', record)
             print(a, min(n + generate.LANES, len(rows)), '/', len(rows), 'steps', steps[a], flush=True)
     check(every(model.layers) == start, 'bytes after undo')
-    check((data, examples) == (sha(args.requests), sha(args.examples)), 'the questions changed')
-    modules = engine()
+    loaded = engine()
+    check((data, examples) == (sha(args.requests), sha(args.examples)) and modules.items() <= loaded.items(), 'a file changed during the run')
     for a in ARMS:
         out = args.output/a
         write(out/'receipt.json', dict(
@@ -185,7 +188,7 @@ def execute(args):
             adapter_config=sha(args.adapter/'adapter_config.json') if a == 'lora' else None,
             sites=sorted({s for _, s in lora}) if a == 'lora' else None, image_weights_skipped=image if a == 'lora' else None, weights=start,
             answers=sha(out/'answers.jsonl'), batches=sha(out/'batches.jsonl'), steps=steps[a], serve_ns=spent[a], switch_ns=switch[a], orders=orders, parity=parity[a], lanes=generate.LANES, threads=6,
-            modules=modules, cpu_seconds=time.process_time(),
+            modules=loaded, cpu_seconds=time.process_time(),
             prompts=sha256(''.join(str(p) for _, p in ready[a]).encode()).hexdigest()))
 
 

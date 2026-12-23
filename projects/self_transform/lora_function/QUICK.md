@@ -3,7 +3,7 @@ Headroom check: of the [64 listed adapters](ADAPTER_RANKING.md#ranked-candidates
 
 # Quick round: 32 questions a skill, many kinds of skill
 
-**Proposed 2026-12-23. The owner's direction reached this page through another session, so no run starts until they confirm it here.** The numbers of questions are theirs: 32 first, then 64 and 128 to break ties, with the final confidence rule set later. The sorting lines below are ours and provisional.
+**Approved 2026-12-23.** The owner told the builder directly to publish the first skill, [row 14](quick/policy/PLAN.md), and run its 32 questions. The numbers of questions for the whole round, 32 first and then 64 and 128 to break ties, reached us as the owner's through another session, with the final confidence rule set later. The sorting lines below are ours and provisional.
 
 **A quick round sorts. It claims nothing.** It uses the authors' own held-out questions and graders. The blind-test rules apply to what survives it.
 
@@ -47,11 +47,11 @@ Numbers are the authors' own, against stock at their setting. "Expected" is that
 
 **What each row still needs:**
 
-- **14** loads as it is. Its author ran both at low effort and says stock tends to give a short answer there, so more thought may close the gap.
+- **14** is ready: [its plan](quick/policy/PLAN.md). Its author ran both at low effort and says stock tends to give a short answer there, so more thought may close the gap.
 - **26** also changes the image part of the model. Our loader refuses such a file today. These questions are text only, so the loader will skip those weights and say so.
 - **11** is graded for right answers only, since speed needs a GPU. Triton can run a kernel on a CPU in its interpreter mode, which we have not tried. The author tested 32 kernels. Two published files hold 20 of them, and the other 12 still have to be found. The author also says stock ran out of room at 1,024 tokens, so our round gives both more.
 - **23** may only teach a format, strict JSON with six keys. Stock scores zero, and the examples are likely to settle it.
-- **28 and 49** are the thinnest gains here, so they go last. They are kept for variety, which the owner asked for. For 28, what counts as right has to be fixed first, since its author scores in points and says most of the lead is the form of the reply. 49 needs the public Spider databases.
+- **28 and 49** are the thinnest gains here, so they go last. They are kept for variety. For 28, what counts as right has to be fixed first, since its author scores in points and says most of the lead is the form of the reply. 49 needs the public Spider databases.
 
 **Changed from the list we were sent, and why:**
 

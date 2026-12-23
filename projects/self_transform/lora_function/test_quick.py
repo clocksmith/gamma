@@ -6,6 +6,7 @@ import sys
 import tempfile
 import types
 import unittest
+from unittest import mock
 
 import quick_read
 
@@ -33,6 +34,22 @@ if torch:
 
 def row(*messages):
     return dict(id='x', messages=[dict(role=r, content=c) for r, c in messages])
+
+
+@unittest.skipUnless(torch, 'needs torch')
+class Engine(unittest.TestCase):
+    def test_a_module_whose_file_does_not_exist_is_not_ours(self):
+        """torch.classes says its file is `_classes.py`, which resolves into the folder the run starts from."""
+        odd = types.ModuleType('odd')
+        with tempfile.TemporaryDirectory() as folder, mock.patch.dict(sys.modules, odd=odd), mock.patch.object(quick, 'sha', lambda f: f.name):
+            here = Path(folder).resolve()
+            (here/'expert.so').touch()
+            (here/'ours.py').touch()
+            ours = types.ModuleType('ours')
+            ours.__file__ = str(here/'ours.py')
+            odd.__file__ = str(here/'_classes.py')
+            with mock.patch.dict(sys.modules, ours=ours), mock.patch.object(quick, '__file__', str(here/'quick.py')):
+                self.assertEqual(set(quick.engine()), {'expert.so', 'ours.py'})
 
 
 @unittest.skipUnless(torch, 'needs torch')
