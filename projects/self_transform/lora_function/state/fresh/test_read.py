@@ -174,10 +174,24 @@ class Read(unittest.TestCase):
             shutil.rmtree(self.root/'rivals')
             self.go()
 
+    def test_stage_1_is_checked_without_the_key(self):
+        """A refusal after the key is open would waste the questions, and any repair would look made to fit."""
+        self.go(stage2=False)
+        self.key.unlink()
+        self.assertEqual(set(read.checked(self.root/'screen', digest(self.root/'screen'/'screen.json'), self.draw)[0]), set(SCREEN))
+        with self.assertRaises(FileNotFoundError):
+            read.read(self.key, self.root/'screen', digest(self.root/'screen'/'screen.json'), (), self.draw)
+        for changed, said in ((dict(window=600), 'window'), (dict(steps=1), 'do not add up')):
+            shutil.rmtree(self.root/'screen')
+            shutil.rmtree(self.root/'rivals')
+            self.change = {a: changed for a in SCREEN}
+            with self.subTest(changed), self.assertRaisesRegex(ValueError, said):
+                self.go(stage2=False)
+
     def test_a_screen_sealed_under_looser_rules_is_refused(self):
         for changed in (dict(max_losses=50), dict(count=12), dict(count=12, max_losses=50)):
             with self.subTest(changed), self.assertRaisesRegex(ValueError, '3 losses allowed'):
-                self.pair(sealed=changed)
+                self.pair(everywhere=dict(count=changed.get('count', 120)), sealed=changed)
 
     def test_a_rival_from_another_run_is_refused(self):
         for name, value in dict(arm='stock-0.1', worker='other', parity=CLEAN | dict(three_pass=99.0), window=600, data='other', adapter=read.FILE_SHA,
@@ -227,7 +241,8 @@ class Read(unittest.TestCase):
             read.nearby(os.environ['NEAR_KEY'], stock, copy, installed | dict(cached=1e-4))
 
     def test_one_set_of_weights_has_one_three_pass_record(self):
-        """What the nearby check rests on: the same weights gave the same record in two processes, and different weights gave others."""
+        """What the nearby check rests on: the same weights gave the same record in two processes. These five differ, but two
+        files can share a record, so the file's hash is checked as well."""
         def record(*parts):
             found = json.loads(read.ROOT.joinpath(*parts).read_text())
             return found.get('parity') or found['adapter']

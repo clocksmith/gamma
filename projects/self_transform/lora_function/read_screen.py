@@ -18,8 +18,8 @@ def locked(path, digest):
     return json.loads(raw)
 
 
-def read(folder, lock, key_path, draw_path):
-    """draw_path is the published draw.json. Draws share ids, so only its hashes tell this draw's key from another's."""
+def sealed(folder, lock, draw_path):
+    """Everything about a screen that can be checked without the key: screen.json, its receipts and the draw's hashes."""
     screen = locked(folder/'screen.json', lock)
     draw = json.loads(draw_path.read_text())
     arms = screen['arms']
@@ -38,6 +38,13 @@ def read(folder, lock, key_path, draw_path):
         raise ValueError('no edit')
     if any(r['data'] != draw['requests'] for r in receipts.values()):
         raise ValueError('the run asked another draw')
+    return screen, receipts, draw
+
+
+def read(folder, lock, key_path, draw_path):
+    """draw_path is the published draw.json. Draws share ids, so only its hashes tell this draw's key from another's."""
+    screen, receipts, draw = sealed(folder, lock, draw_path)
+    arms = screen['arms']
     key = locked(key_path, draw['key'])
     if len(key) != screen['count']:
         raise ValueError('key length')

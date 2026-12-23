@@ -1,6 +1,7 @@
 """Read both stages of PLAN.md. Stage 1 is read by read_screen.py, unchanged; this adds the rivals and the nearby questions.
 
 usage: read.py KEY.json SCREEN SCREEN_DIGEST [RIVALS NEAR_KEY.json STOCK_NEAR FILE_NEAR STAGE2_DIGEST]
+       read.py check SCREEN SCREEN_DIGEST   holds stage 1 to the plan without the key, and runs before the key is opened
        read.py lock RIVALS FILE_NEAR   prints STAGE2_DIGEST, which is published before stage 2 is graded
 SCREEN, RIVALS and FILE_NEAR are the folders screen_bins.py, bins.py and near_file.py wrote. draw.json beside this file names the draw.
 
@@ -91,17 +92,24 @@ def lock(folder, file_near):
     return sha256(''.join(sha256(p.read_bytes()).hexdigest() for p in files).encode()).hexdigest()
 
 
-def screen(key_path, folder, digest, draw):
-    sealed = read_screen.locked(folder/'screen.json', digest)
-    if set(sealed['arms']) != {STOCK, STATE, FILE} or (sealed['count'], sealed['max_losses']) != (COUNT, MAX_LOSSES):
+def checked(folder, digest, draw):
+    """Hold stage 1 to PLAN.md. No key is needed, so a refusal is known while the questions are still unseen."""
+    sealed, receipts, _ = read_screen.sealed(folder, digest, draw)
+    if set(receipts) != {STOCK, STATE, FILE} or (sealed['count'], sealed['max_losses']) != (COUNT, MAX_LOSSES):
         raise ValueError('stage 1 must ask stock, #3 and the file 120 questions with 3 losses allowed')
-    out = read_screen.read(folder, digest, key_path, draw)
-    receipts = {a: json.loads((folder/a/'receipt.json').read_text()) for a in out['totals']}
     for a, adapter in ((STOCK, None), (STATE, TEACHER_SHA), (FILE, FILE_SHA)):
         held(receipts[a], [STOCK, STATE, FILE], arm=a, adapter=adapter, worker=PINS['screen_bins.py'], bins=PINS['bins.py'],
              weights_moved=MOVED if a == FILE else None)
-    key = json.loads(key_path.read_text())
     said = {a: state.rows(folder/a/'answers.jsonl') for a in receipts}
+    if any(len(x) != COUNT or set(x) != set(said[STOCK]) or sum(r['steps'] for r in x.values()) != receipts[a]['steps'] for a, x in said.items()):
+        raise ValueError('answers are missing or their steps do not add up')
+    return receipts, said
+
+
+def screen(key_path, folder, digest, draw):
+    receipts, said = checked(folder, digest, draw)
+    out = read_screen.read(folder, digest, key_path, draw)
+    key = json.loads(key_path.read_text())
     stock, teacher, file = (out['totals'][a] for a in (STOCK, STATE, FILE))
     saved, switch = stock['serve_ns'] - file['serve_ns'], receipts[FILE]['switch_ns']
     batches = len(receipts[FILE]['orders'])
@@ -176,5 +184,8 @@ def read(key_path, folder, digest, rest=(), draw=HERE/'draw.json'):
 if __name__ == '__main__':
     if sys.argv[1] == 'lock':
         print(lock(*sys.argv[2:]))
+    elif sys.argv[1] == 'check':
+        checked(Path(sys.argv[2]), sys.argv[3], HERE/'draw.json')
+        print('stage 1 is the run in PLAN.md; the key was not used')
     else:
         print(json.dumps(read(*sys.argv[1:4], sys.argv[4:]), indent=1))

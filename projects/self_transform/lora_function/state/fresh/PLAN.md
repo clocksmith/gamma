@@ -11,7 +11,7 @@ Headroom check: on the last 120 questions stock got 119 right in 52,125 decode s
 
 ## Stage 1: the screen
 
-[screen_bins.py](../../screen_bins.py) asks `stock-0.1`, `state-0.1` (#3 whole) and `file-0.1` in one process with nothing else of ours on the machine, taking turns batch by batch. Level 0.1, window 1152, 64 answer tokens, `--max-losses 3`, as [SCREEN.md](../../SCREEN.md) says. It stops as soon as #3 or the file can no longer use fewer steps than stock, or once stock is done and the file has taken as long. Then the digest of `screen.json`, which binds every answer, is published before the key is opened, and [read.py](read.py) reads it with [read_screen.py](../../read_screen.py)'s rules:
+[screen_bins.py](../../screen_bins.py) asks `stock-0.1`, `state-0.1` (#3 whole) and `file-0.1` in one process with nothing else of ours on the machine, taking turns batch by batch. Level 0.1, window 1152, 64 answer tokens, `--max-losses 3`, as [SCREEN.md](../../SCREEN.md) says. It stops as soon as #3 or the file can no longer use fewer steps than stock, or once stock is done and the file has taken as long. Then the digest of `screen.json`, which binds every answer, is published. `read.py check` then holds the run to this plan without the key. Only if it passes is the key opened, and [read.py](read.py) reads the answers with [read_screen.py](../../read_screen.py)'s rules:
 
 1. **Right:** the file gets at least as many right as #3, which is the [goal](../../../GOALS.md)'s test, and at least as many as stock.
 2. **Fewer steps than stock,** in total and with the middle 95% of the mean gap a question below zero, over 10,000 resamples of the 20 sets.
@@ -34,7 +34,7 @@ The key is open by now, so a rival could be changed to help the file. `read.py l
 
 **Undo.** In every process, each matrix the file names must hold its bits from before once it is taken out. In stage 1, one hash over all 120 attention matrices must also match at the start and the end. Otherwise the process stops and nothing from it counts.
 
-**What counts as this run.** Arms that agree with each other could all be wrong in the same way. So before any check is read, [read.py](read.py) holds every receipt to the settings above, the turns, the code and files pinned in SCREEN.sha256, the engine of the locked stage 2 run, and a three-pass difference of exactly zero. Stock's nearby answers and the nearby key must match the hashes published when they were locked. Anything else is refused, not graded. The nearby run must also show the same three-pass record as the file did in stage 1, which shows that the file was in. Two reviewers found these gaps before any arm answered.
+**What counts as this run.** Arms that agree with each other could all be wrong in the same way. So before any check is read, [read.py](read.py) holds every receipt to the settings above, the turns, the pinned files that a receipt names, the engine of the locked stage 2 run, and a three-pass difference of exactly zero. Stock's nearby answers and the nearby key must match the hashes published when they were locked. Anything else is refused, not graded. The launchers check the pinned files that no receipt names. If `read.py check` refuses stage 1, the key stays closed, and the fault is published before anything is repaired or run again. The nearby run must also show the same three-pass record as the file did in stage 1, which with the file's hash shows that the file was in. Two reviewers found these gaps before any arm answered.
 
 ### Outcomes
 
@@ -43,7 +43,7 @@ The key is open by now, so a rival could be changed to help the file. `read.py l
 - **Stage 1 says `stop`:** stage 2 does not run. If #3 helped but the file did not match it, a larger file or another cut goes back to development. This draw is then open and is not used as unseen again.
 - **5 or 6 fails:** the file passed stage 1 only, and no replacement is claimed. The result says which check failed and goes to the owner.
 
-**If a process dies.** Its partial answers are set aside unread, and the same command runs again unchanged in a new folder. Decoding is greedy, so the answers cannot be picked. The result says that it happened. After the key is open this holds for stage 2 only.
+**If a process dies** from an outside cause, such as a reboot or too little memory, its partial answers are set aside unread, and the same command runs again unchanged in a new folder. Decoding is greedy, so the answers cannot be picked. The result says that it happened. After the key is open this holds for stage 2 only. A stop by one of the worker's own checks is a result, above all an undo that is not exact: it is reported as a failure and not run again.
 
 **A good file can fail check 1 by chance.** If the file and stock each miss 1 in 120 and #3 misses 0.3%, independently, the file is at least as right as both about 44% of the time. The rule is the goal's, so it stays. A failure by one or two answers is reported as what it is, and the draw is spent either way.
 
