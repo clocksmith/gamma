@@ -56,6 +56,11 @@ class Bounds(unittest.TestCase):
             self.assertEqual(impossible({STOCK: 8, arm: 6}, {STOCK: 0, arm: 0}, 0, {STOCK: 4, arm: 4})['metric'], 'serve_ns')
             self.assertIsNone(impossible({STOCK: 8, arm: 6}, {STOCK: 1, arm: 0}, 2, {STOCK: 4, arm: 40}))
             self.assertEqual(impossible({STOCK: 8, arm: 9}, {STOCK: 1, arm: 1}, 2, {STOCK: 4, arm: 2})['metric'], 'steps')
+        # Beside a file, a slow teacher does not end the screen, but a slow file or a teacher without a step saving does.
+        done = {STOCK: 0, STATE: 0, FILE: 0}
+        self.assertIsNone(impossible({STOCK: 8, STATE: 6, FILE: 6}, done, 0, {STOCK: 4, STATE: 9, FILE: 3}))
+        self.assertEqual(impossible({STOCK: 8, STATE: 6, FILE: 6}, done, 0, {STOCK: 4, STATE: 3, FILE: 4})['arm'], FILE)
+        self.assertEqual(impossible({STOCK: 8, STATE: 8, FILE: 6}, done, 0, {STOCK: 4, STATE: 3, FILE: 3})['arm'], STATE)
 
 
 class Worker(unittest.TestCase):
@@ -137,6 +142,51 @@ class Worker(unittest.TestCase):
         screen(self.b, self.args)
         self.assertEqual(set(self.calls), {STOCK, STATE})
         self.assertEqual(self.grade()['next_action'], 'qualify')
+
+    def with_state(self):
+        self.args.state, self.args.swift = Path('.'), None
+
+    def test_state_beside_a_file_rotates_and_qualifies(self):
+        self.with_state()
+        result = screen(self.b, self.args)
+        self.assertEqual(result['status'], 'sealed')
+        self.assertEqual(self.calls, [STOCK, STATE, FILE, STATE, FILE, STOCK, FILE, STOCK, STATE])
+        grade = self.grade()
+        self.assertEqual(grade['next_action'], 'qualify')
+        self.assertEqual(set(grade['checks']), {STATE + ' fewer steps', STATE + ' close to stock', FILE + ' fewer steps', FILE + ' fewer seconds',
+                                                'matches teacher', 'matches stock'})
+
+    def test_a_file_that_loses_one_question_to_state_stops(self):
+        self.with_state()
+        self.errors.update({(FILE, '0'), (STOCK, '1')})
+        screen(self.b, self.args)
+        grade = self.grade()
+        self.assertEqual(grade['next_action'], 'stop')
+        self.assertTrue(grade['checks']['matches stock'])
+        self.assertFalse(grade['checks']['matches teacher'])
+
+    def test_state_with_too_many_losses_stops_a_perfect_file(self):
+        self.with_state()
+        self.errors.update({(STATE, '0'), (STATE, '1')})
+        screen(self.b, self.args)
+        grade = self.grade()
+        self.assertEqual(grade['next_action'], 'stop')
+        self.assertEqual([k for k, ok in grade['checks'].items() if not ok], [STATE + ' close to stock'])
+
+    def test_a_hopeless_file_beside_state_is_stopped_and_removed(self):
+        self.with_state()
+        self.steps.update({STOCK: 1, STATE: 1, FILE: 10})
+        self.assertEqual(screen(self.b, self.args)['reason']['arm'], FILE)
+        self.assertIsNone(self.active)
+        self.assertFalse(list(self.out.glob('*/receipt.json')))
+
+    def test_command_lines(self):
+        base = ['out', 'requests', '--window', '14', '--answer', '2', '--max-losses', '1']
+        for more in (['--swift', '.', '--file', 'edit'], ['--state', '.', '--file', 'edit'], ['--state', '.']):
+            parse(base + more)
+        for more in (['--swift', '.'], ['--file', 'edit'], ['--swift', '.', '--state', '.', '--file', 'edit'], []):
+            with self.assertRaises(SystemExit), contextlib.redirect_stderr(None):
+                parse(base + more)
 
     def test_stop_after_edit_removes_it_and_skips_unneeded_work(self):
         self.steps.update({STOCK: 1, SWIFT: 1, FILE: 10})

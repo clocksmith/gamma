@@ -21,8 +21,12 @@ for the teacher. Choose just one invocation per decision.
 
 ```sh
 python3 -Bu screen_bins.py primary requests.jsonl --window 1152 --answer 64 --max-losses 3 --swift swift-r4 --file candidate.stlr
+python3 -Bu screen_bins.py primary requests.jsonl --window 1152 --answer 64 --max-losses 3 --state state-adapter --file candidate.stlr
 python3 -Bu screen_bins.py teacher requests.jsonl --window 1152 --answer 64 --max-losses 3 --state state-adapter
 ```
+
+The first two compare a file with its teacher, Swift rank 4 or #3. The third
+tests #3 alone as a teacher.
 
 The arms rotate per batch on one loaded model, at identical effort and prompts.
 After each arm is removed, the worker compares its minimum possible steps

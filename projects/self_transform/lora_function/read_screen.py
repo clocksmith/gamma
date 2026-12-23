@@ -23,7 +23,7 @@ def read(folder, lock, key_path):
     arms = screen['arms']
     if screen['status'] != 'sealed' or screen['reason'] is not None or any(screen['skipped'].values()):
         raise ValueError('incomplete screen')
-    if set(arms) != set(screen['skipped']) or set(arms) not in ({STOCK, SWIFT, FILE}, {STOCK, STATE}):
+    if set(arms) != set(screen['skipped']) or set(arms) not in ({STOCK, SWIFT, FILE}, {STOCK, STATE, FILE}, {STOCK, STATE}):
         raise ValueError('unexpected comparison')
     receipts = {a: locked(folder/a/'receipt.json', digest) for a, digest in arms.items()}
     pinned = ('data', 'prompts', 'weights', 'model', 'tokenizer', 'worker', 'bins', 'orders', 'lanes', 'threads', 'window', 'answer_cap')
@@ -48,12 +48,13 @@ def read(folder, lock, key_path):
         interval = state.interval(key, answers, stock)
         evidence[a] = dict(gained=len(good - correct), lost=len(correct - good), interval=interval)
         checks[a + ' fewer steps'] = totals['steps'] < baseline['steps'] and interval[1] < 0
-        if a != SWIFT:
+        if a == FILE or FILE not in arms:  # beside a file, the teacher needs only the steps
             checks[a + ' fewer seconds'] = totals['serve_ns'] < baseline['serve_ns']
         if a != FILE:
             checks[a + ' close to stock'] = len(correct) - len(good) <= screen['max_losses']
     if FILE in arms:
-        checks['matches teacher'] = len(got[FILE][1]) >= len(got[SWIFT][1])
+        teacher = STATE if STATE in arms else SWIFT
+        checks['matches teacher'] = len(got[FILE][1]) >= len(got[teacher][1])
         checks['matches stock'] = len(got[FILE][1]) >= len(correct)
     return dict(next_action='qualify' if all(checks.values()) else 'stop', checks=checks, against_stock=evidence,
                 totals={a: totals for a, (_, _, totals) in got.items()}, lock=lock)

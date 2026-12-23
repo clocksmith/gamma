@@ -18,7 +18,7 @@ def step_cap(window, prompt_length):
 
 
 def impossible(steps, remaining, stock_room, elapsed):
-    """Every tested arm needs strictly fewer steps. Only the replacement (or #3) also needs fewer seconds."""
+    """Every tested arm needs strictly fewer steps. Only the replacement, or #3 on its own, also needs fewer seconds."""
     ceiling = steps[STOCK] + stock_room
     for arm in steps:
         if arm == STOCK:
@@ -26,7 +26,8 @@ def impossible(steps, remaining, stock_room, elapsed):
         floor = steps[arm] + remaining[arm]  # even an immediate stop needs one decode step
         if floor >= ceiling:
             return dict(arm=arm, metric='steps', minimum=floor, stock_maximum=ceiling)
-        if arm != SWIFT and not remaining[STOCK] and elapsed[arm] >= elapsed[STOCK]:
+        timed = arm == FILE or arm == STATE and FILE not in steps  # beside a file, the teacher needs only the steps
+        if timed and not remaining[STOCK] and elapsed[arm] >= elapsed[STOCK]:
             return dict(arm=arm, metric='serve_ns', minimum=elapsed[arm], stock_maximum=elapsed[STOCK])
     return None
 
@@ -48,7 +49,7 @@ def screen(b, args):
     check(len({r['id'] for r in rows}) == n and 0 <= args.max_losses < n and args.answer > 0, 'ids or limits')
     batch = [(r['id'], b.prompt(tok, r, STOCK, args.window, args.answer)) for r in rows]
     caps = [step_cap(args.window, len(ids)) for _, ids in batch]
-    arms = (STOCK, STATE) if args.state else (STOCK, SWIFT, FILE)
+    arms = (STOCK, STATE if args.state else SWIFT, *((FILE,) if args.file else ()))
     check(all(b.ARMS[a][:2] == ('0.1', '') for a in arms), 'different prompts')
     folder = args.state or args.swift
     sources = {STOCK: None, arms[1]: folder/'adapter_model.safetensors'}
@@ -147,8 +148,8 @@ def parse(argv=None):
     mode.add_argument('--state', type=Path)
     p.add_argument('--file', type=Path)
     args = p.parse_args(argv)
-    if bool(args.swift) != bool(args.file):
-        p.error('supply --swift and --file together, or --state alone')
+    if args.swift and not args.file:
+        p.error('supply --file with --swift. --state takes a file or stands alone')
     return args
 
 
