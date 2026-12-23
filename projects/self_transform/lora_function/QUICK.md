@@ -20,6 +20,10 @@ Stock and the LoRA answer the same 32 questions, at the setting its author used,
 
 Why 6: if the LoRA is no better than stock and they differ on 8 of the 32, it leads by 6 or more about 4% of the time. A LoRA needs to be about 19 points better to reach 6 half of the time. Smaller gains land in the tie row and need more questions.
 
+The lines grow with the round, so that luck passes them no more often. At 64 questions 8 more is kept and 4 to 7 is a tie. At 128, 12 more is kept, and 6 to 11 goes to the owner.
+
+[quick.py](quick.py) runs a round and [quick_read.py](quick_read.py) applies this table to the marks that each skill's own grader gives.
+
 **Two checks on the same 32 before anything is cut from a LoRA we keep.** Each has already ended a target here.
 
 1. **Stock after a thought.** If the LoRA answers at once, stock also gets to think. [#4 and #7 both lost there](AUDIT.md).
