@@ -66,4 +66,11 @@ Numbers are the authors' own, against stock at their setting. "Expected" is that
 
 **What a kept skill must still show.** A cut file is the LoRA's own change in fewer bytes, which other work already does. What is ours to test is putting it into the live weights and taking it out exactly, with no second copy kept. So its plan also measures the plain alternative, the same small file kept beside the weights, in seconds and in memory. We have not measured that yet.
 
+## Execution and runner rules (2026-12-23)
+
+- **Detached execution and clean recovery.** Launch timed runs detached (`systemd-run --user --collect` or a detached `tmux` session) so terminal disconnects cannot interrupt them. Keep interrupted partial outputs sealed and ungraded; never resume or mix partial runs with fresh ones.
+- **Jupiter GPU lease and Reploid coexistence.** Coordinate the `jupiter-gpu` bus lease with its holder before any GPU run. Do not evict `reploid-inkling-jupiter` without owner approval (note Jupiter's 120 GB shared GPU pool vs. the 0.5 GB dedicated slice reported by `rocm-smi`).
+- **Qualifying a faster runner.** Keep row 14 (`quick/policy/PLAN.md`) unchanged if restarted under its published plan. For any batched GPU or cached-prefix runner upgrade, qualify it first on 4–8 fixed practice items (within-GPU batch/prefix invariance plus scoped CPU/GPU scored parity, peak memory, and end-to-end throughput) and keep all three arms matched on one backend.
+- **Parallel preparation.** While one timed screen holds the execution host, prepare upcoming skills (`#26` text-only vision-weight filter, `#11` untruncated kernel harness) concurrently.
+
 **Limits.** Authors' questions may favour their own LoRA. Six skills are not all skills. A drop says that 32 questions showed no large gain, not that the LoRA has none.

@@ -1,7 +1,8 @@
 # Inkling goals
 
-**First, replace one working LoRA with a compact, reversible function on
-Inkling’s weights.** Then teach Inkling to discover those functions itself.
+**First, qualify compact, reversible self-transformations on Inkling’s weights
+—not merely compress LoRAs.** Then teach Inkling to discover those functions
+itself.
 
 [Intent and evidence requirements](INTENT.md) · [Current evidence](#where-the-evidence-stands) · [Study index](README.md)
 
@@ -22,14 +23,14 @@ Then replace a second useful skill.
 
 | Needed to | Checks |
 | --- | --- |
-| Start fitting | The LoRA clearly beats stock Inkling on development questions, both answering the same way. |
-| Claim the first result | Unseen questions, right answers gained and lost against the LoRA and stock, nearby abilities, exact undo. |
-| Claim it is the best choice | Thinking, examples in the prompt, equal-size rivals and full cost. |
-| Scale | Switching in a live chat, two skills together, then 20. |
+| Start fitting | The LoRA clearly beats stock Inkling (including strong stock with thinking and solved examples) on pinned screening questions. |
+| Prove G4 (claim a qualified skill) | Sealed unseen questions; right answers gained and lost against the source LoRA, **equal-size ordinary LoRA, unmerged adapters, stronger prompting/examples, and stock**; nearby abilities; total latency, memory, install/remove cost, and byte-for-byte exact undo; independent review. |
+| Scale beyond G4 | Activation, switching, removal, and composition in one resident model (1 -> 2 -> 20 skills), expanding the skill library only as skills qualify. |
 
-A check in a lower row never delays a higher one. After two misses without a
-new idea, change the approach. Every update says what the LoRA improved, whether
-the replacement matched it, and whether undo worked.
+After two misses without a new idea, change the approach. Stop experiments that
+cannot change a decision. Every update reports elapsed time, measured evidence
+(what the LoRA improved, whether the replacement beat equal-size rivals and
+prompting, and whether exact undo held), and the single remaining blocker.
 
 **Owner, 2026-12-21.** Asked why we had not “failed faster” and clarified
 that “redirection is fine from human and agent”.
@@ -113,6 +114,9 @@ both together. Trace what connects, which weights change and when.
 | [LoRA to function](lora_function/RESULT.md) | Trained on the task, 612 bytes of translation kept 11 and 15 of 15 repairs. No nonlinear form has met its rule for beating that. Asked for Python instead, translation broke no answers and the fold broke 10 of 28. |
 | [Swift adapter](lora_function/swift/RESULT.md) | Saved about 19% of decode steps with three to five fewer right in 240. Missed the original 25% screen; continue rank-4 follow-up on fresh cases with matched quality and full cost. Character editing remains a separate track. |
 | [Thinking control](helper_screen/RESULT.md) | Inkling solved 474–477/480 with thinking and 230/480 with forced answers. A weak control can exaggerate the benefit. |
+| [State tracking #3 blind](lora_function/state/fresh/RESULT.md) | Full #3 hit 120/120 with 46% fewer steps, but the 524 KB compact file scored 118/120 vs stock 119/120—missing its frozen bar. G4 remains at zero qualified skills. |
+| [Solved examples on #3](lora_function/state/examples/RESULT.md) | On 36 open questions, three solved examples in the prompt gave stock Inkling 89% of the custom file's step saving without editing weights. |
+| [Equal-size r2b4 on #3](lora_function/state/even/RESULT.md) | An ordinary equal-size quantized low-rank cut (`r2b4`) tied `#3`'s custom file and was smaller—confirming equal-size ordinary LoRA and unmerged adapters must gate G4 directly. |
 
 The owner’s [shortlist](SPECIALTIES.md) from 2026-12-18 includes rhyming
 poetry, odd-one-out word puzzles and WGSL writing or repair. The [WGSL repair
