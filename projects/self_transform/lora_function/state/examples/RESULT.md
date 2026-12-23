@@ -8,8 +8,8 @@
 
 | 36 open questions | Right | Decode steps | Against the file | Thoughts cut off |
 | --- | ---: | ---: | ---: | ---: |
-| Stock, no examples | 35 | 15,787 | +75% | |
-| `k512b4`, no examples | 36 | 9,019 | | |
+| Stock, no examples | 35 | 15,787 | +75% | 2 |
+| `k512b4`, no examples | 36 | 9,019 | | 0 |
 | Stock with `taught` | 36 | 9,761 | +8% | 0 |
 | Stock with `steps` | 33 | 5,017 | −44% | 0 |
 | Stock with `one` | 36 | 16,638 | +84% | 1 |
