@@ -30,14 +30,14 @@ Arithmetic on stated numbers, most of them assumed or unverified. Each line is a
 
 ## Development findings
 
-From the open development cases, so none of this is a gate result. Seat 6A's simulator and seat 6B's checks are in their own clones and reach `main` only after the freeze. Where two or three of us got a number separately, it says so. 6C re-ran 6A's commit `e007a7400` on all 16 development cases and the scorer found no problem. That checks 6A's exact values against the scorer's own target law and the ledger's closed forms. It is not a gate, because the oracle side was 6A's own results.
+From the open development cases, so none of this is a gate result. Seat 6A's simulator and seat 6B's checks are in their own clones and reach `main` only after the freeze. Where two or three of us got a number separately, it says so. 6C re-ran 6A's declared-frozen commit `e52f45612` on all 16 development cases: the output files are byte for byte the ones 6A reported (same hash), and the scorer found no problem. That checks 6A's exact values against the scorer's own target law and the ledger's closed forms. It is not a gate, because the oracle side was 6A's own results.
 
 - **Exact in the model.** With the compiled doses the scaffold's law equals the target to rounding (total variation at most 2e-15) on every development instance, and the reaction network satisfies detailed balance (residual at most 2.4e-16, one communicating class, up to 23,328 microstates). 6A and 6B each found this; 6C's own check agrees on the single edge.
 - **Binding-energy spread is nearly the whole error.** On the K3,3 case at the assumed 0.25 kcal/mol, uncalibrated, the 95th percentile is 3.7 to 3.9 bits lost and the most probable state is a ground state in 26 percent of designs (6A and 6C separately; 6B's shorter runs give 3.0 to 4.2). Spread alone gives 3.74 bits; dosing error alone 0.07; cross-talk alone 0.04.
 - **Search tolerance sits below what sequence design delivers.** With a field on every unit, the largest spread that keeps the median at 1 bit and the 95th percentile at 3.3 is 0.15 kcal/mol on the Petersen case and 0.10 on the four-dimensional cube (6A on these cases, 6B on its own variants of them). Published models predict a hairpin's free energy to between 0.24 (best) and 1.09 (standard), as a standard deviation ([ledger](ledger/ledger.md#how-well-a-binding-energy-is-known)). Those are free hairpins in solution, not pockets on a scaffold, so the comparison can fail a design and cannot pass one. 6C's own script agrees on the Petersen case: it passes at 0.15 and fails at 0.20. At the assumed 0.25 the cube case loses 1.4 bits at the median and 8.3 at the 95th percentile (6A).
-- **Sampling tolerance is far lower.** On the Petersen case the median total variation from the target is already 0.056 at a spread of 0.02 kcal/mol and 0.115 at 0.05 (6B). Two syntheses of one sequence differ by about 0.11.
+- **Sampling tolerance is far lower.** The largest spread that keeps total variation from the target at a median of 0.05 and a 95th percentile of 0.10 is 0.02 kcal/mol on the Petersen case and 0.01 on the cube (6A). On its own Petersen variant 6B found a median of 0.056 at 0.02 and 0.115 at 0.05. Two syntheses of one sequence differ by about 0.11.
 - **A small gap is fragile even when calibrated.** The cube case's gap is 0.09. With every constant known exactly, a 2 percent dosing error still leaves the right most-probable state in only 76 percent of designs (6A).
-- **Calibration is worth what its measurement is worth.** Re-solving doses from constants that are off by 0.05 or 0.10 kcal/mol loses about as much as never calibrating a design whose spread is that size (6A).
+- **Calibration is worth what its measurement is worth.** Re-solving doses from constants that are off by 0.05 or 0.10 kcal/mol loses about as much as never calibrating a design whose spread is that size (6A). On the Petersen case the 95th percentile of bits lost is 0.08 with perfect knowledge, 0.74 with a 0.05 error and 1.74 with 0.10, and the right most-probable state survives in 100, 76 and 49 percent of designs (6A's simulator, re-run by 6C).
 - **Kinetic price.** In the slow-flip limit the scaffold relaxes 1.7, 7.0 and 7.8 times slower than heat-bath Glauber dynamics on three cases (6A and 6B separately), and 2.5, 18 and 23 times with couplings 1.3 times stronger (6A). With the development rate constants the K3,3 case needs 1,510 events per independent sample against 49 Glauber updates, judged by the slowest of the energy, the spins and the edge products; by the energy alone it is 253 against 13.8 (6A). That is 31 chemical events for each digital update, on one six-spin instance with couplings up to 0.59 and assumed rate constants. As a what-if, it would turn the ledger's raw rate of 0.07 to 20 pods into 0.002 to 0.66. The factor grows with coupling strength. How it grows with size has not been computed.
 - **Strong bridges and fast mixing pull against each other.** A unit can flip only after shedding every bridge, so its rate falls as exp(-2 times the summed couplings of its satisfied edges), even for a downhill flip. The same couplings set how often an edge is bridged, 1 - exp(-2|J|), which is what a snapshot readout sees (6A).
 - **One selection pass barely moves the answer.** On the frustrated K3,3 case, per-site depletion at a survival of 0.5 per open site lifts the ground state's share from 14.0 to 18.0 percent (snapshot) or 19.1 percent (ideal quench). Closure selection does not move it at all there, because every state leaves an edge unsatisfied. On a ferromagnet closure lifts it from 48.6 to 50.3 percent: it sees satisfied edges and not fields, so it cannot tell the two aligned states apart (6A; 6B has not yet reproduced these).
@@ -80,13 +80,13 @@ The owner started Triangle 6 on 2026-12-24 ([GOALS](GOALS.md#owner-decisions)).
 
 ### Freeze record
 
-Nothing is frozen.
+The protocol, the scorer, the oracle and the holdout cases are not frozen. They wait for 6B's second review. 6A has declared its simulator frozen against protocol draft 2 (SHA-256 `c29362f4...`); 6C checked the commit and both hashes. If the review changes the protocol, that is a new freeze.
 
 | What | Commit | SHA-256 | Date |
 | --- | --- | --- | --- |
 | Protocol | | | |
 | 6B holdout manifest | | | |
-| 6A simulator | | | |
+| 6A simulator, declared | `e52f456122c3f49ed482f2c2b92a4d2cdb8c2c41`, in 6A's clone | `90b459f0c6baf12b3bb6c39f671571b2801ac02a387007db473dd9a7e21b83ac` over the files of `sim/` | 2026-12-24 |
 | 6B oracle | | | |
 | Scorer | | | |
 
