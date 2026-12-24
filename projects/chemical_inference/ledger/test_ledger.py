@@ -1,0 +1,182 @@
+"""Checks for the closed-form funnel and the ledger. Standard library only.
+
+    python3 -m unittest discover -s ledger -p 'test_*.py'    (from projects/chemical_inference)
+"""
+from __future__ import annotations
+
+import json
+import math
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+
+import funnel  # noqa: E402
+import ledger  # noqa: E402
+
+
+class Depletion(unittest.TestCase):
+    def test_yield_is_enrichment_to_the_minus_exposed_sites(self):
+        for enrichment in (1.1, 2.0, 10.0):
+            for exposed in (0, 1, 5, 20):
+                s = 1.0 / enrichment
+                self.assertAlmostEqual(funnel.depletion_survival(exposed, s), funnel.depletion_yield_at_enrichment(enrichment, exposed), places=15)
+                self.assertAlmostEqual(funnel.depletion_survival(exposed, s) / funnel.depletion_survival(exposed + 1, s), enrichment, places=12)
+
+    def test_twenty_open_sites_and_ten_fold_enrichment_leaves_1e_minus_20(self):
+        self.assertAlmostEqual(funnel.depletion_yield_at_enrichment(10.0, 20) / 1e-20, 1.0, places=9)
+
+    def test_cap_at_yield_floor(self):
+        self.assertAlmostEqual(funnel.depletion_enrichment_cap(20, math.exp(-2)), math.exp(0.1), places=12)
+        self.assertEqual(funnel.depletion_enrichment_cap(0, 0.5), math.inf)
+        cap = funnel.depletion_enrichment_cap(7, 0.3)
+        self.assertAlmostEqual(funnel.depletion_yield_at_enrichment(cap, 7), 0.3, places=12)
+
+
+class ClosureSelection(unittest.TestCase):
+    def closure(self, **kw):
+        base = dict(seal_exposure=1.7, discrimination=1e4, circle_recovery=1.0, linear_leak=1e-6)
+        base.update(kw)
+        return funnel.Closure(**base)
+
+    def test_single_mismatch_enrichment_never_exceeds_discrimination(self):
+        for discrimination in (10.0, 1e3, 1e5):
+            previous = math.inf
+            for exposure in (1e-4, 1e-2, 0.3, 1.0, 3.0, 10.0):
+                for leak in (0.0, 1e-6, 1e-3):
+                    c = funnel.Closure(exposure, discrimination, linear_leak=leak)
+                    ratio = c.survival(8) / c.survival(7, 1, 0)
+                    self.assertLessEqual(ratio, discrimination * (1 + 1e-9))
+                    self.assertGreaterEqual(ratio, 1.0 - 1e-12)
+                c = funnel.Closure(exposure, discrimination)
+                ratio = c.q_match() / c.q_mismatch()
+                self.assertLess(ratio, previous)  # falls as sealing runs longer
+                previous = ratio
+
+    def test_frustrated_target_is_not_enriched_by_closure(self):
+        c = self.closure(linear_leak=1e-4)
+        target = c.survival(matched=6, open_sites=2)
+        self.assertAlmostEqual(target, 1e-4, places=15)
+        self.assertAlmostEqual(target / c.survival(matched=5, open_sites=3), 1.0, places=12)
+        self.assertAlmostEqual(target / c.survival(matched=5, mismatched=1, open_sites=2), 1.0, places=12)
+
+    def test_second_digestion_does_not_square_mismatch_enrichment(self):
+        c = self.closure(linear_leak=1e-9)
+        one = c.survival(8) / c.survival(7, 1, 0)
+        two = c.survival(8, digest_passes=2) / c.survival(7, 1, 0, digest_passes=2)
+        self.assertLess(two, one * 1.01)          # sealed decoys survive again
+        self.assertLess(two, one ** 2 / 100)
+
+    def test_second_digestion_does_square_the_leak_of_unclosed_decoys(self):
+        c = self.closure(linear_leak=1e-3)
+        self.assertAlmostEqual(c.survival(7, 0, 1), 1e-3, places=15)                  # an open site never seals
+        self.assertAlmostEqual(c.survival(7, 0, 1, digest_passes=2), 1e-6, places=15)
+        one = c.survival(8) / c.survival(7, 0, 1)
+        two = c.survival(8, digest_passes=2) / c.survival(7, 0, 1, digest_passes=2)
+        # The target's own unclosed fraction is digested again too, so the gain is a little under 1/leak.
+        self.assertAlmostEqual(two / one, 1e3 * c.survival(8, digest_passes=2) / c.survival(8), delta=1e-6)
+        self.assertGreater(two / one, 990.0)
+        self.assertLess(two / one, 1000.0)
+
+    def test_yield_compounds_across_passes(self):
+        self.assertAlmostEqual(0.2 ** 2, 0.04, places=15)
+        exposure = funnel.exposure_for_yield(8, 0.2, 1.0, 1e-6)
+        c = funnel.Closure(exposure, 1e4, linear_leak=1e-6)
+        self.assertAlmostEqual(c.survival(8), 0.2, places=12)
+
+    def test_proposed_bench_threshold_needs_more_than_the_stated_discrimination(self):
+        exposure = funnel.exposure_for_yield(8, 0.2)
+        for discrimination in (1e3, 1e4):
+            c = funnel.Closure(exposure, discrimination)
+            self.assertLess(c.survival(8) / c.survival(7, 1, 0), 1e5)
+
+    def test_monte_carlo_agrees_with_closed_form(self):
+        c = funnel.Closure(seal_exposure=1.2, discrimination=5.0, open_discrimination=40.0, circle_recovery=0.9, linear_leak=0.05)
+        for case in ((6, 0, 0), (5, 1, 0), (4, 1, 1)):
+            exact = c.survival(*case)
+            estimate = funnel.simulate_closure_survival(c, *case, molecules=200_000, seed=128)
+            sigma = math.sqrt(exact * (1 - exact) / 200_000)
+            self.assertLess(abs(estimate - exact), 5 * sigma, case)
+
+    def test_odds_enrichment_matches_posterior_over_prior_odds(self):
+        prior_target, decoys = 1e-6, [(0.7, 1e-4), (0.3 - 1e-6, 2e-3)]
+        target = 0.2
+        post_target = prior_target * target
+        post_decoy = sum(f * s for f, s in decoys)
+        direct = (post_target / post_decoy) / (prior_target / sum(f for f, _ in decoys))
+        self.assertAlmostEqual(funnel.odds_enrichment(target, decoys) / direct, 1.0, places=12)
+
+
+class SearchBudget(unittest.TestCase):
+    def test_replicas_in_ten_millilitres_at_one_micromolar(self):
+        self.assertAlmostEqual(funnel.replicas(1e-6, 0.01) / 6.02214076e15, 1.0, places=12)
+
+    def test_bits_is_the_smaller_of_the_two_bounds_and_they_hold(self):
+        out = funnel.resolvable_bits(6e15, 0.2, 1e4, 1e9, 1e-3)
+        self.assertEqual(out["bits"], min(out["molecule_bits"], out["read_bits"]))
+        need = math.log(1e3)
+        prior = 2.0 ** -out["read_bits"]
+        odds = 1e4 * prior / (1 - prior)
+        self.assertAlmostEqual(1e9 * odds / (1 + odds) / need, 1.0, places=6)
+        self.assertAlmostEqual(6e15 * 2.0 ** -out["molecule_bits"] * 0.2 / need, 1.0, places=9)
+
+    def test_more_reads_or_enrichment_never_lose_bits(self):
+        a = funnel.resolvable_bits(6e15, 0.2, 1e3, 5e4)["bits"]
+        self.assertGreaterEqual(funnel.resolvable_bits(6e15, 0.2, 1e3, 1e9)["bits"], a)
+        self.assertGreaterEqual(funnel.resolvable_bits(6e15, 0.2, 1e5, 5e4)["bits"], a)
+
+    def test_digital_seconds(self):
+        self.assertAlmostEqual(funnel.digital_seconds(10, 2.0, 1024.0), 2.0, places=12)
+
+
+class Ledger(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.data = ledger.load_parameters()
+        cls.result = ledger.build(cls.data)
+
+    def test_every_parameter_has_a_status_and_a_source(self):
+        for name, entry in self.data["parameters"].items():
+            self.assertIn(entry["status"], ledger.STATUSES, name)
+            self.assertTrue(entry["source"].strip(), name)
+
+    def test_a_missing_source_is_refused(self):
+        broken = json.loads(json.dumps(self.data))
+        broken["parameters"]["pod_gpus"]["source"] = ""
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "parameters.json"
+            path.write_text(json.dumps(broken))
+            with self.assertRaises(ValueError):
+                ledger.load_parameters(path)
+
+    def test_build_is_deterministic(self):
+        again = ledger.build(ledger.load_parameters())
+        self.assertEqual(json.dumps(self.result, sort_keys=True), json.dumps(again, sort_keys=True))
+
+    def test_raw_rate_headline(self):
+        raw = self.result["raw_rate"]
+        self.assertAlmostEqual(raw["tube_replicas"] / 6.02214076e15, 1.0, places=9)
+        self.assertLess(raw["tube_over_pod_extrapolated"][1], 1.0)      # behind a newer pod even at 1 Hz
+        self.assertLess(raw["tube_over_pod_measured_basis"][0], 1.0)
+        self.assertGreater(raw["tube_over_pod_measured_basis"][1], 1.0)  # ahead only of the 2013 spin-glass rate
+
+    def test_frustrated_ising_row(self):
+        row = self.result["tasks"]["ising_equilibrium_scaffold"]
+        self.assertAlmostEqual(row["adjacent_enrichment_cap_at_yield_floor"], math.exp(0.1), places=12)
+        self.assertLess(max(row["usable_bits_by_read_depth"]), 30)
+        self.assertLess(row["pod_seconds_to_match_usable_bits"][1], 1.0)
+
+    def test_stated_discrimination_cannot_meet_the_proposed_threshold(self):
+        closure = self.result["closure_frontier"]
+        self.assertLess(closure["best_single_pass_at_stated_discrimination"], closure["proposed_enrichment_threshold"])
+        self.assertGreaterEqual(closure["smallest_discrimination_meeting_threshold"], 1e5)
+
+    def test_written_results_are_current(self):
+        self.assertEqual(ledger.main(["--check"]), 0)
+
+
+if __name__ == "__main__":
+    unittest.main()

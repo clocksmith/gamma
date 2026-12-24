@@ -1,0 +1,56 @@
+{
+  "schema": "gamma.chemical_inference.ledger-parameters/v1",
+  "recorded": "2026-12-24",
+  "statuses": {
+    "exact": "Arithmetic or a definition.",
+    "reported": "Stated by the cited source. Read in this project from the source's abstract or an indexed summary, not reproduced.",
+    "secondary": "Stated about the primary source by another source.",
+    "extrapolated": "Scaled from a reported number. Not measured.",
+    "assumed": "A modelling choice. No source was checked.",
+    "unverified": "Asserted in the discussion among AI assistants that the owner relayed on December 24, 2026. We looked and could not confirm it."
+  },
+  "parameters": {
+    "tube_volume_litre": {"value": 0.01, "unit": "L", "status": "assumed", "source": "Relayed discussion's comparison unit (10 mL)."},
+    "scaffold_concentration_molar": {"value": 1e-6, "unit": "mol/L", "status": "assumed", "source": "Relayed discussion's comparison unit (1 uM)."},
+    "chemical_event_rate_hz": {"low": 0.1, "high": 1.0, "unit": "1/s per replica", "status": "assumed", "source": "Order of magnitude for DNA binding and conformational switching. No measurement cited."},
+
+    "gpu_spin_glass_ps_per_flip": {"value": 33.5, "unit": "ps", "status": "reported", "source": "arXiv:1311.5582, 3D Edwards-Anderson spin glass, parallel tempering, one GPU (2013)."},
+    "gpu_v100_flips_per_ns": {"value": 420.8, "unit": "flips/ns", "status": "reported", "source": "NETL and Cerebras write-up of arXiv:2404.16990, optimized CUDA, 2D Ising, one Tesla V100.", "note": "The relayed discussion gives 459 flips/ns from arXiv:1906.06297. Not confirmed here."},
+    "gpu_h100_flips_per_ns": {"value": 880.6, "unit": "flips/ns", "status": "reported", "source": "NETL and Cerebras write-up of arXiv:2404.16990, optimized CUDA, 2D Ising, one H100."},
+    "wse_flips_per_ns": {"value": 61854, "unit": "flips/ns", "status": "reported", "source": "arXiv:2404.16990, one Cerebras CS-2, summed over 754 simultaneous 2D Ising simulations."},
+    "gpu_b200_flips_per_ns": {"low": 2000, "high": 5000, "unit": "flips/ns", "status": "extrapolated", "source": "Relayed discussion: 2e16 to 5e16 flips/s for a 10,000-GPU B200 pod. No measurement found.", "note": "arXiv:2502.18624 covers GB200 systems and may hold a measured figure. 6B to check."},
+    "pod_gpus": {"value": 10000, "unit": "GPUs", "status": "assumed", "source": "The owner's comparison is a GPU datacenter. 10,000 is the discussion's unit."},
+    "gpu_hour_usd": {"low": 6, "high": 16, "unit": "USD per GPU-hour", "status": "unverified", "source": "Relayed discussion, late-2026 market rates."},
+    "ising_flips_per_independent_sample": {"low": 6400, "high": 640000, "unit": "flips", "status": "assumed", "source": "64 spins times 100 to 10,000 sweeps."},
+    "csp_ops_per_candidate": {"low": 100, "high": 1000, "unit": "bit operations", "status": "assumed", "source": "Clause checks for 30 to 80 variables at ratio 4.26, word-parallel."},
+    "inner_product_917_seconds": {"value": 1e-6, "unit": "s", "status": "assumed", "source": "One 917-dimensional inner product per class on one CPU core."},
+    "fep_gpu_seconds_per_state": {"low": 10, "high": 10000, "unit": "GPU-s", "status": "unverified", "source": "Relayed discussion: all-atom free-energy or molecular-dynamics scoring per state."},
+    "learned_affinity_gpu_seconds_per_state": {"low": 0.001, "high": 20, "unit": "GPU-s", "status": "assumed", "source": "Range from a fast scoring network to a structure-prediction model.", "note": "Boltz-2's authors report it over 1000 times faster than free-energy perturbation (bioRxiv 10.1101/2025.06.14.659707). An independent test found no significant correlation with physics-based free energies on its top 100 compounds (arXiv:2603.05532)."},
+
+    "origami_cost_eur_per_mg": {"low": 0.18, "high": 23, "unit": "EUR/mg", "status": "secondary", "source": "Nature commentary (doi:10.1038/laban.1410) on Praetorius et al. 2017 (doi:10.1038/nature24650): 23 by the published protocol, 0.18 projected at industrial scale."},
+    "origami_megadalton": {"value": 4.8, "unit": "MDa", "status": "exact", "source": "7,249-nucleotide scaffold, fully stapled, 330 Da per nucleotide."},
+    "linear_scaffold_kilodalton": {"low": 300, "high": 600, "unit": "kDa", "status": "unverified", "source": "Relayed discussion's figure for a linear scaffolded-DNA-computer scaffold."},
+    "reagents_usd_per_run": {"low": 100, "high": 500, "unit": "USD", "status": "unverified", "source": "Relayed discussion."},
+    "sequencing_usd_per_run": {"low": 50, "high": 150, "unit": "USD", "status": "unverified", "source": "Relayed discussion."},
+
+    "closure_sites": {"value": 8, "unit": "sites", "status": "assumed", "source": "Relayed discussion's bench design (8 bridge domains)."},
+    "ligase_discrimination": {"low": 1000, "high": 10000, "unit": "matched rate over mismatched rate", "status": "unverified", "source": "Relayed discussion: mismatch sealing 1e-3 to 1e-4 of the matched rate.", "note": "No quantitative source found. Lohman et al. 2016 (Nucleic Acids Res. 44:e14, doi:10.1093/nar/gkv898) reports that T4 DNA ligase is promiscuous across mismatches."},
+    "linear_leak": {"low": 1e-6, "high": 1e-3, "unit": "fraction of unclosed molecules surviving digestion", "status": "assumed", "source": "Vendor notes on Exonuclease V are qualitative. No measured residual found."},
+    "circle_recovery": {"value": 1.0, "unit": "fraction", "status": "assumed", "source": "Upper bound. Real recovery is lower."},
+    "bench_target_yield": {"value": 0.2, "unit": "fraction", "status": "assumed", "source": "Relayed discussion's proposed pass threshold."},
+    "bench_target_enrichment": {"value": 100000, "unit": "odds ratio", "status": "assumed", "source": "Relayed discussion's proposed pass threshold against a single mismatch."},
+    "frustrated_target_exposed_sites": {"value": 20, "unit": "sites", "status": "assumed", "source": "Relayed discussion's example: 64 spins, 128 edges, 20 unsatisfied in the ground state."},
+    "yield_floor": {"value": 0.1353352832366127, "unit": "fraction", "status": "assumed", "source": "exp(-2), the discussion's example floor."},
+    "reads": {"low": 50000, "high": 1e9, "unit": "reads", "status": "assumed", "source": "A small amplicon order to one large sequencing run."},
+    "miss_probability": {"value": 0.001, "unit": "probability", "status": "assumed", "source": "Chosen for this ledger."},
+    "library_diversity": {"low": 1e14, "high": 1e15, "unit": "distinct sequences", "status": "assumed", "source": "Usual size quoted for in vitro selection libraries. Not checked in this project."},
+    "selection_enrichment_per_round": {"low": 1000, "high": 100000, "unit": "odds ratio", "status": "unverified", "source": "Relayed discussion."},
+
+    "evans_tiles": {"value": 917, "unit": "species", "status": "reported", "source": "Evans et al., Nature 625, 500 (2024), doi:10.1038/s41586-023-06890-z."},
+    "evans_anneal_hours": {"value": 150, "unit": "h", "status": "reported", "source": "Same. 18 trained images in three classes."},
+    "sdc_programs": {"value": 10, "unit": "programs", "status": "secondary", "source": "Coverage of Sterin et al., Nature 657, 646 (2026), doi:10.1038/s41586-026-10996-5. Reuse up to 25 times; fastest runs about one minute; one 25-bit addition up to 14 hours."},
+    "braich_variables": {"value": 20, "unit": "variables", "status": "reported", "source": "Braich et al., Science 296, 499 (2002): all 2^20 assignments searched."},
+    "agostini_femtojoule_per_oscillation": {"value": 17, "unit": "fJ", "status": "unverified", "source": "Relayed discussion, about doi:10.1021/acsami.6c17789. The paper exists; the figure was not confirmed."},
+    "agiza_minutes_per_image": {"low": 16, "high": 237, "unit": "min", "status": "unverified", "source": "Relayed discussion cites Table 5 of doi:10.1038/s41467-023-36206-8. An earlier message in the discussion said 174. Neither confirmed."}
+  }
+}
