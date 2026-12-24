@@ -81,6 +81,8 @@ Six habits in five sentences, 151 tokens. Each comes from counts over the traini
 
 **On the GPU, if the runner is qualified by 12:00 ET on 2026-12-24. If not, on the CPU.** This is decided once, before the run. A run that stops is set aside unmarked, and the whole round starts again. No round mixes the two.
 
+**Decided on 2026-12-24, before any answer of this round: the CPU.** The check of whole answers failed one of its rules on the GPU, on the last set, so the two blanks below stay empty. We had decided beforehand that a failure there sends the round to the CPU. [QUICK.md](../../QUICK.md) has the numbers. The round starts when the test of [finding wrong queries](../../../error_signals/PLAN.md) leaves the computer free, because the two do not fit in its memory together.
+
 ### On the GPU
 
 **All seven arms run there together, in one process:** `stock`, `few`, `told`, `best`, `both`, `fast` and `lora`. None of round 1's answers is used.
