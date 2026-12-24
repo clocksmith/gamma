@@ -234,37 +234,45 @@ class Ledger(unittest.TestCase):
         # Dearest digital instance over cheapest chemistry run: 93.8 s at 0.1 USD per core-hour, against 150 USD.
         self.assertAlmostEqual(search["factor_one_instance_per_run"], 93.8 * 0.1 / 3600 / 150, places=12)
         self.assertFalse(search["survives_one_instance_per_run"])
-        self.assertIn("open only for a way to share species", search["survives_pooled"])
+        self.assertIn("larger sizes are not measured", search["survives_pooled"])
         self.assertAlmostEqual(search["core_years_per_instance_for_a_ten_fold_win_one_instance_per_run"], 15000 / 8766, places=9)
-        # Study B1 at matched size, with every number below reproduced by b1/verify_b1.py.
+        # Study B1 at matched size. Pooled bounds are at one read an instance, the end that favours chemistry.
         sizes = search["matched_size"]
         self.assertEqual(sorted(map(int, sizes)), [16, 24, 32, 48, 64, 96, 128, 145])
         self.assertTrue(all(row["proven"] == row["instances"] for row in sizes.values()))
-        self.assertAlmostEqual(search["instances_one_run_can_read_out"], (1e9 - math.log(1e3)) / math.log(1e3), places=3)
-        self.assertAlmostEqual(sizes["64"]["factor_bound_from_read_count"], 7.64, places=2)
-        self.assertLess(sizes["64"]["factor_bound_from_read_count"], 10.0)        # stops on read count alone
-        self.assertIn("read count alone", sizes["64"]["reading"])
+        self.assertEqual(search["instances_one_run_can_read_out"], 1e9)
+        self.assertAlmostEqual(search["instances_one_run_can_read_out_at_stated_miss_probability"], (1e9 - math.log(1e3)) / math.log(1e3), places=3)
+        for n, row in sizes.items():
+            seconds = row["solver_seconds"][1]
+            self.assertAlmostEqual(row["factor_bound_from_read_count"], seconds * 0.1 / 3600.0 / (250.0 / 1e9), places=9)
+            self.assertAlmostEqual(row["factor_bound_from_read_count"] / row["factor_bound_from_read_count_at_stated_miss_probability"], math.log(1e3), places=6)
+            # An instance's own species, two an edge and two edges a spin, one base each at 1e-5 USD a base.
+            self.assertEqual(row["bridge_species_per_instance"], 4 * int(n))
+            self.assertAlmostEqual(row["factor_bound_if_species_are_made_new"], seconds * 0.1 / 3600.0 / (4 * int(n) * 1e-5), places=9)
+            self.assertAlmostEqual(row["largest_usd_per_species_for_a_ten_fold_win"], seconds * 0.1 / 3600.0 / 10.0 / (4 * int(n)), places=15)
+            self.assertLess(row["factor_bound_if_species_are_made_new"], 10.0)
+        # Read count alone stops 32 spins and below, and no more than that.
+        self.assertAlmostEqual(sizes["32"]["factor_bound_from_read_count"], 7.99, places=2)
+        self.assertAlmostEqual(sizes["48"]["factor_bound_from_read_count"], 19.1, places=1)
+        self.assertAlmostEqual(sizes["64"]["factor_bound_from_read_count"], 52.8, places=1)
+        self.assertAlmostEqual(sizes["64"]["factor_bound_from_read_count_at_stated_miss_probability"], 7.64, places=2)
+        for n in ("16", "24", "32"):
+            self.assertEqual(sizes[n]["reading"], "stops on read count alone")
+        for n in ("48", "64", "96", "128", "145"):
+            self.assertIn("open if a made set is dosed again", sizes[n]["reading"])
         low, high = sizes["64"]["factor_one_pass_pooled"]
-        self.assertAlmostEqual(low, 0.038, places=3)
-        self.assertAlmostEqual(high, 0.148, places=2)
+        self.assertAlmostEqual(low, 0.263, places=2)
+        self.assertAlmostEqual(high, 1.02, places=2)
+        self.assertIn("one pass stops;", sizes["64"]["reading"])
         self.assertEqual(sizes["96"]["pooled_instances_known"], 3)
         self.assertLess(sizes["96"]["factor_one_pass_pooled"][1], 10.0)
-        self.assertGreater(sizes["96"]["factor_bound_from_read_count"], 10.0)        # so copying leaves it open
         self.assertIn("one pass stops on the 3 of 5", sizes["96"]["reading"])
         self.assertIsNone(sizes["128"]["prior_bits"])
-        self.assertIn("share is not known", sizes["145"]["reading"])
-        # An instance's own species, two an edge, one base each at 1e-5 USD a base, against the solver's cost.
-        self.assertNotIn("factor_bound_from_synthesis", sizes["64"])
-        self.assertAlmostEqual(sizes["96"]["factor_bound_from_synthesis"], 5.28 * 0.1 / 3600.0 / (384 * 1e-5), places=2)
-        worst = sizes["145"]["solver_seconds"][1]
-        self.assertAlmostEqual(sizes["145"]["factor_bound_from_synthesis"], worst * 0.1 / 3600.0 / (580 * 1e-5), places=9)
-        self.assertAlmostEqual(sizes["145"]["factor_bound_from_synthesis"], 2.71, places=2)
-        for n in ("96", "128", "145"):
-            self.assertLess(sizes[n]["factor_bound_from_synthesis"], 10.0)
-            self.assertIn("stops if each instance needs its own species", sizes[n]["reading"])
-        self.assertFalse(search["survives_pooled_with_own_synthesised_species"])
+        self.assertIn("one pass: not computed", sizes["145"]["reading"])
+        self.assertAlmostEqual(sizes["145"]["factor_bound_if_species_are_made_new"], 2.71, places=2)
+        self.assertFalse(search["survives_pooled_if_species_are_made_new"])
         best = search["best_single_pass_on_a_uniform_pool"]
-        self.assertAlmostEqual(best["bits"], 42.1, places=1)
+        self.assertAlmostEqual(best["bits"], 44.9, places=1)
         self.assertLess(best["bits"], search["bits_a_uniform_pool_needs"])
         self.assertGreater(best["bits"], self.result["tasks"]["ising_equilibrium_scaffold"]["usable_bits_by_read_depth"][1])
         # Sampling: 250 USD over 1e9 reads against 640,000 flips at 16 USD per GPU-hour and 33.5 ps a flip.
@@ -279,6 +287,9 @@ class Ledger(unittest.TestCase):
         self.assertAlmostEqual(days[0], sampling["flips_per_independent_sample_for_a_ten_fold_win"] / 86400.0, places=6)
         self.assertAlmostEqual(days[1], 10.0 * days[0], places=6)
         self.assertGreater(days[0], 190.0)
+        per_site = sampling["chemistry_days_per_sample_if_every_site_flips_at_that_rate"]
+        self.assertAlmostEqual(per_site["64"], days[0] / 64, places=9)
+        self.assertAlmostEqual(per_site["145"], days[0] / 145, places=9)
 
     def test_native_rounds_state_what_copying_buys(self):
         rounds = self.result["tasks"]["native_free_energy_selection"]["rounds"]
@@ -300,9 +311,9 @@ class Ledger(unittest.TestCase):
         cells = decision["cells"]
         self.assertEqual([(cell["variables"], cell["clauses_per_variable"]) for cell in cells], [(30, 3.5), (30, 4.26), (50, 3.5), (50, 4.26), (80, 3.5), (80, 4.26)])
         self.assertTrue(all(cell["decided"] == cell["instances"] == 20 for cell in cells))
-        # 250 USD over (1e9 - L) / L instances is 1.727e-6 USD each; ten times that at 0.1 USD a core-hour is 0.622 core-seconds.
-        self.assertAlmostEqual(decision["core_seconds_per_instance_for_a_ten_fold_win_at_the_read_count_bound"], 0.622, places=3)
-        self.assertAlmostEqual(max(cell["factor_bound_from_read_count"] for cell in cells), 0.130, places=3)
+        # At one read an instance, 250 USD over 1e9 instances is 2.5e-7 USD each; ten times that at 0.1 USD a core-hour is 0.09 core-seconds.
+        self.assertAlmostEqual(decision["core_seconds_per_instance_for_a_ten_fold_win_at_the_read_count_bound"], 0.09, places=9)
+        self.assertAlmostEqual(max(cell["factor_bound_from_read_count"] for cell in cells), 0.90, places=2)
         self.assertFalse(decision["survives"])
         self.assertEqual(decision["instances_with_no_solution"], [28, 120])
         self.assertIn("Stops on read count alone", decision["reading"])
@@ -311,7 +322,7 @@ class Ledger(unittest.TestCase):
     def test_pooled_cross_talk_limits(self):
         search = self.result["tasks"]["ising_equilibrium_scaffold"]["decision"]["ground_state_search"]
         rows = {(row["spins"], row["largest_magnitude"]): row for row in search["pooled_crosstalk"]}
-        self.assertEqual(sorted(rows), [(64, 1.2), (96, 1.2), (128, 0.98), (128, 1.2), (145, 0.98), (145, 1.2)])
+        self.assertEqual(sorted(rows), [(48, 1.2), (64, 1.2), (96, 1.2), (128, 0.98), (128, 1.2), (145, 0.98), (145, 1.2)])
         # Largest foreign load at |J| = 1.2 and K2 = 100: sqrt(100 / (exp(2.4) - 1)) - 2.
         top = math.sqrt(100.0 / math.expm1(2.4)) - 2.0
         limit = ledger.pooled_crosstalk_limit(100.0, 0.5, 1.2)
@@ -319,9 +330,9 @@ class Ledger(unittest.TestCase):
         self.assertAlmostEqual(top, 1.1586, places=3)
         self.assertAlmostEqual(limit["with_filler"], top / 4.0, places=12)
         self.assertGreater(limit["without_filler"], limit["with_filler"])
-        # 64 spins: a ten-fold win needs more instances than one run can read out.
-        self.assertFalse(rows[(64, 1.2)]["within_read_count"])
-        self.assertNotIn("largest_crosstalk", rows[(64, 1.2)])
+        # 64 spins: a ten-fold win needs 1.89e8 instances, which one read an instance allows.
+        self.assertTrue(rows[(64, 1.2)]["within_read_count"])
+        self.assertAlmostEqual(rows[(64, 1.2)]["largest_crosstalk"]["filler"] / 1.19e-11, 1.0, places=2)
         self.assertEqual(rows[(64, 1.2)]["instances_that_fit_at_assumed_crosstalk"], {"filler": 2, "no_filler": 14})
         # 96 spins by hand: 2500 USD over 5.28 s at 0.1 USD a core-hour is 1.70e7 instances of 192 edges.
         needed = 2500.0 / (rows[(96, 1.2)]["worst_solver_seconds"] * 0.1 / 3600.0)

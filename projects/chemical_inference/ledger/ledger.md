@@ -66,7 +66,7 @@ How well a DNA binding free energy is known, as a standard deviation in kcal/mol
 
 | Task | Usable bits | Digital time for the same count | Reading |
 | --- | --- | --- | --- |
-| Sparse frustrated Ising, equilibrium scaffold, 64 spins | 18.9 to 33.2 | 3.65e-7 to 21.5 s on one pod | The tube's raw rate is 0.0684 to 20.2 pods. Against a random pool one depletion pass keeps 33.2 bits at the assumed yield, 42.1 at its best yield, and 46.7 if survivors could be copied; a random pool of 64 spins needs 64. Only a programmed pool is worth pricing, and an exact solver finds the ground state outright: see Decision arithmetic. |
+| Sparse frustrated Ising, equilibrium scaffold, 64 spins | 18.9 to 33.2 | 3.65e-7 to 21.5 s on one pod | The tube's raw rate is 0.0684 to 20.2 pods. Against a random pool one depletion pass keeps 33.2 bits at the assumed yield, 44.9 at its best yield and one read an instance, and 46.7 if survivors could be copied; a random pool of 64 spins needs 64. Only a programmed pool is worth pricing, and an exact solver finds the ground state outright: see Decision arithmetic. |
 | Zero-defect constraint problem on a scaffold, 30 to 80 sites, closure selection | 19.6 to 38.7 | 9.17e-9 to 1.53 s on one pod by enumeration | The funnel can work on paper against one-defect decoys, but a complete solver decides these instances in milliseconds, so the row stops: see Decision arithmetic. |
 | Concentration-programmed nucleation classifier, 917 tile species | not a search | 1e-6 s against 5.4e5 s | No room: one classification is a few inner products. |
 | Selection from a 1e14 to 1e15 member switch library on a binding and folding free energy | 32.8 to 47.3 | 2.29e-5 to 11100 pod-years if a learned model scores every state; 0.229 to 5.53e6 if each is simulated | Room on paper, and only here. The objective is fixed by physics instead of learned, the funnel numbers are unverified, and a matched digital baseline is not defined yet. |
@@ -93,7 +93,7 @@ How well a DNA binding free energy is known, as a standard deviation in kcal/mol
 
 ## Decision arithmetic
 
-Every unsettled input sits at the end of its range that favours chemistry. A candidate survives at a factor of ten or more. Nothing here is a gate result.
+Every unsettled input sits at the end of its range that favours chemistry. A candidate survives at a factor of ten or more. Nothing here is a gate result. Pooled bounds are taken at one read an instance, not at the ledger's miss probability.
 
 ### Frustrated Ising, ground-state search
 
@@ -101,43 +101,46 @@ Every unsettled input sits at the end of its range that favours chemistry. A can
 - Chemistry: 150 USD a run with shallow reads, 250 with deep reads (unverified prices).
 - One instance per run: factor 1.74e-5. A ten-fold win would need an exact solver to take 1.71 core-years an instance.
 
-Measured baseline at matched size (study B1 in b1/: plain Python on one core, random four-regular instances with fields, every ground state proven). One run reads out at most 1.45e8 instances, so the bound is what a pooled run would reach if every read were a ground state.
+Measured baseline at matched size (study B1 in b1/: plain Python on one core, random four-regular instances with fields, every ground state proven; wall times on a shared laptop, which bound the solver's own time from above). One run reads out at most 1e9 instances, so the bound is what a pooled run would reach if every read were the ground state of a different instance.
+One read an instance: every read solves a different instance and a missed one is run again. That favours chemistry. The ledger's miss probability of 0.001 asks for 6.9 reads an instance and lowers every pooled bound by that factor.
 
-| Spins | Instances proven | Solver seconds | -log2 p*(G) | One instance a run | Bound from read count | One pass, pooled | Bound from synthesis | Reading |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 16 | 5 of 5 | 0.0152 to 0.0182 | 2.49 to 4.9 | 3.38e-9 | 0.293 | not computed | not needed | stops on read count alone, with or without copying |
-| 24 | 5 of 5 | 0.0354 to 0.0371 | 2.48 to 6.63 | 6.86e-9 | 0.596 | not computed | not needed | stops on read count alone, with or without copying |
-| 32 | 5 of 5 | 0.0649 to 0.0719 | 1.42 to 6.66 | 1.33e-8 | 1.16 | not computed | not needed | stops on read count alone, with or without copying |
-| 48 | 5 of 5 | 0.161 to 0.172 | 3.95 to 8.87 | 3.18e-8 | 2.76 | not computed | not needed | stops on read count alone, with or without copying |
-| 64 | 5 of 5 | 0.392 to 0.475 | 9.13 to 11.2 | 8.8e-8 | 7.64 | 0.0381 to 0.148 | not needed | stops on read count alone, with or without copying |
-| 96 | 5 of 5 | 3.76 to 5.28 | 12.3 to 14.4 (3 known) | 9.77e-7 | 84.9 | 0.0086 to 0.101 | 0.0382 | one pass stops on the 3 of 5 instances whose share is known; any pooled run stops if each instance needs its own species |
-| 128 | 10 of 10 | 8.26 to 14.1 | unknown | 2.61e-6 | 227 | not computed | 0.0766 | one pass: the ground state's share is not known; any pooled run stops if each instance needs its own species |
-| 145 | 10 of 10 | 10.3 to 567 | unknown | 1.05e-4 | 9120 | not computed | 2.71 | one pass: the ground state's share is not known; any pooled run stops if each instance needs its own species |
+| Spins | Instances proven | Solver seconds | -log2 p*(G) | One instance a run | Bound from read count | One pass, pooled | Species an instance | Largest USD a species | Bound if species are made new | Reading |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 16 | 5 of 5 | 0.0152 to 0.0182 | 2.49 to 4.9 | 3.38e-9 | 2.03 | not computed | 64 | 7.92e-10 | 7.92e-4 | stops on read count alone |
+| 24 | 5 of 5 | 0.0354 to 0.0371 | 2.48 to 6.63 | 6.86e-9 | 4.12 | not computed | 96 | 1.07e-9 | 0.00107 | stops on read count alone |
+| 32 | 5 of 5 | 0.0649 to 0.0719 | 1.42 to 6.66 | 1.33e-8 | 7.99 | not computed | 128 | 1.56e-9 | 0.00156 | stops on read count alone |
+| 48 | 5 of 5 | 0.161 to 0.172 | 3.95 to 8.87 | 3.18e-8 | 19.1 | not computed | 192 | 2.48e-9 | 0.00248 | one pass: not computed; copied survivors: stops if species are made new for each run, open if a made set is dosed again |
+| 64 | 5 of 5 | 0.392 to 0.475 | 9.13 to 11.2 | 8.8e-8 | 52.8 | 0.263 to 1.02 | 256 | 5.15e-9 | 0.00515 | one pass stops; copied survivors: stops if species are made new for each run, open if a made set is dosed again |
+| 96 | 5 of 5 | 3.76 to 5.28 | 12.3 to 14.4 (3 known) | 9.77e-7 | 586 | 0.0594 to 0.696 | 384 | 3.82e-8 | 0.0382 | one pass stops on the 3 of 5 instances whose share is known; copied survivors: stops if species are made new for each run, open if a made set is dosed again |
+| 128 | 10 of 10 | 8.26 to 14.1 | unknown | 2.61e-6 | 1570 | not computed | 512 | 7.66e-8 | 0.0766 | one pass: not computed; copied survivors: stops if species are made new for each run, open if a made set is dosed again |
+| 145 | 10 of 10 | 10.3 to 567 | unknown | 1.05e-4 | 63000 | not computed | 580 | 2.71e-6 | 2.71 | one pass: not computed; copied survivors: stops if species are made new for each run, open if a made set is dosed again |
 
 - One pass, pooled: removing a fraction per open edge is the same as raising every coupling, so its effect on a programmed pool is exact. The pass is the best found on a grid.
-- Bound from synthesis: the solver's cost over the cost of an instance's own species, two an edge, at one base each and the lowest reported array price. It holds at any pool size, with or without copying.
-- A uniformly random pool would need 64 bits at 64 spins. The best single pass keeps 42.1 (per-site survival 0.77, yield 0.00542).
-- The read-count bound prices programming at zero. Two things then decide a pooled run: what a species costs to make or dose, and cross-talk among the pooled species. Both tables assume each instance has its own species. A way to program many instances from shared species is not in this model. No measured cross-talk was looked for.
+- Bound if species are made new: the solver's cost over the cost of an instance's own species, two an edge, at one base each and the lowest reported array price. It holds at any pool size, with or without copying.
+- Largest USD a species: what a species may cost, to make or to dose, before a ten-fold win is out of reach at any pool size.
+- A uniformly random pool would need 64 bits at 64 spins. At one read an instance the best single pass keeps 44.9 (per-site survival 0.77, yield 0.00542).
+- The read-count bound prices programming at zero and lets survivors be copied for nothing. Against this baseline it does not stop a pooled run of 48 spins or more. What then decides: what a species costs to make or dose, cross-talk among the pooled species, and how fast a stronger digital solver is. Both tables assume each instance has its own species. No measured cross-talk and no price for a dose was looked for.
 
-What a pooled run would need, in Model A. Arithmetic on a model; nothing was measured.
+Cross-talk a pooled run could tolerate, in Model A, at the sizes read count does not stop. Arithmetic on a model; nothing was measured.
 
-| Spins | Largest coupling | Worst solver seconds | Instances a ten-fold win needs in one run | Largest cross-talk, filler | Largest cross-talk, no filler | Instances that fit at the assumed cross-talk, filler | No filler | Species an instance | Largest USD a species | Factor bound at one synthesised base a species |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 64 | 1.2 | 0.475 | 1.89e8 | no win possible: over the read count | no win possible | 2 | 14 | 256 | 5.15e-9 | 0.00515 |
-| 96 | 1.2 | 5.28 | 1.71e7 | 8.85e-11 | 5.74e-10 | 1 | 9 | 384 | 3.82e-8 | 0.0382 |
-| 128 | 1.2 | 10.2 | 8.85e6 | 1.28e-10 | 8.3e-10 | 1 | 7 | 512 | 5.52e-8 | 0.0552 |
-| 128 | 0.98 | 14.1 | 6.38e6 | 3.14e-10 | 1.8e-9 | 2 | 11 | 512 | 7.66e-8 | 0.0766 |
-| 145 | 1.2 | 206 | 4.36e5 | 2.29e-9 | 1.49e-8 | 0 | 6 | 580 | 9.88e-7 | 0.988 |
-| 145 | 0.98 | 567 | 1.59e5 | 1.11e-8 | 6.37e-8 | 1 | 10 | 580 | 2.71e-6 | 2.71 |
+| Spins | Largest coupling | Worst solver seconds | Instances a ten-fold win needs in one run | Largest cross-talk, filler | Largest cross-talk, no filler | Instances that fit at the assumed cross-talk, filler | No filler |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 48 | 1.2 | 0.172 | 5.24e8 | 5.76e-12 | 3.74e-11 | 3 | 19 |
+| 64 | 1.2 | 0.475 | 1.89e8 | 1.19e-11 | 7.75e-11 | 2 | 14 |
+| 96 | 1.2 | 5.28 | 1.71e7 | 8.85e-11 | 5.74e-10 | 1 | 9 |
+| 128 | 1.2 | 10.2 | 8.85e6 | 1.28e-10 | 8.3e-10 | 1 | 7 |
+| 128 | 0.98 | 14.1 | 6.38e6 | 3.14e-10 | 1.8e-9 | 2 | 11 |
+| 145 | 1.2 | 206 | 4.36e5 | 2.29e-9 | 1.49e-8 | 0 | 6 |
+| 145 | 0.98 | 567 | 1.59e5 | 1.11e-8 | 6.37e-8 | 1 | 10 |
 
 - Each pooled instance is programmed by its own bridge species, four an edge, none shared between instances. Filler is the protocol's rule: inert arms hold the bath's load at four an edge. No filler counts only the loads the couplings need.
-- A pooled instance costs at least its own species. With two species an edge, each no shorter than one base, at the lowest reported price of array synthesis (1e-5 USD a base), the factor is at most 2.71 at any pool size. Real species are tens of bases.
+- A pooled instance needs its own species, two an edge. Made new for each run, each no shorter than one base, at the lowest reported price of array synthesis (1e-5 USD a base), the factor is at most 2.71 at any pool size. Real species are tens of bases. A set made once and dosed again for each run costs a dose a species instead, and this ledger has no price for a dose: the column of largest USD a species is then the limit on a dose.
 
 ### Frustrated Ising, sampling
 
 - Chemistry: 2.5e-7 USD a sample. Digital: 1.21e-11 to 9.53e-8 USD a sample (single-spin-flip Monte Carlo on one GPU, reported flip rates).
 - Factor 0.381. A ten-fold win would need a digital sample to cost 1.68e7 flips.
-- A molecule flips no faster than the digital chain it is compared with. At that many flips it needs 194 to 1940 days for one independent sample, before any kinetic price.
+- A molecule flips no faster than the digital chain it is compared with. At that many flips it needs 194 to 1940 days for one independent sample if it makes one flip at a time at the stated rate. If every site flips at that rate it needs 3.04 days at 64 spins and 1.34 days at 145 spins. Both are before any kinetic price.
 - Against the exact sampler of study B1: factor 0.00539 at 64 spins (5 of 5 fit), factor 0.0101 at 96 spins (3 of 5 fit).
 - Counts every read as an independent sample of the right law. The flips a Monte Carlo sample needs are assumed. The exact sampler of study B1 fits in memory up to 96 spins; above that the row is open.
 
@@ -147,12 +150,12 @@ What a pooled run would need, in Model A. Arithmetic on a model; nothing was mea
 
 | Variables | Clauses a variable | Instances decided | Satisfiable | Worst seconds | Bound from read count |
 | --- | --- | --- | --- | --- | --- |
-| 30 | 3.5 | 20 of 20 | 19 | 6.02e-4 | 0.00969 |
-| 30 | 4.26 | 20 of 20 | 13 | 5.49e-4 | 0.00882 |
-| 50 | 3.5 | 20 of 20 | 20 | 0.00165 | 0.0266 |
-| 50 | 4.26 | 20 of 20 | 11 | 0.00139 | 0.0223 |
-| 80 | 3.5 | 20 of 20 | 20 | 0.00405 | 0.0652 |
-| 80 | 4.26 | 20 of 20 | 9 | 0.0081 | 0.13 |
+| 30 | 3.5 | 20 of 20 | 19 | 6.02e-4 | 0.0669 |
+| 30 | 4.26 | 20 of 20 | 13 | 5.49e-4 | 0.0609 |
+| 50 | 3.5 | 20 of 20 | 20 | 0.00165 | 0.184 |
+| 50 | 4.26 | 20 of 20 | 11 | 0.00139 | 0.154 |
+| 80 | 3.5 | 20 of 20 | 20 | 0.00405 | 0.45 |
+| 80 | 4.26 | 20 of 20 | 9 | 0.0081 | 0.9 |
 
-- Stops on read count alone, with or without copying: the slowest instance took 0.0081 s, 76.8 times under the 0.622 core-seconds a ten-fold win needs even if every read were a solution. The solver also proves that 28 of the 120 instances have no solution. A selection run that finds nothing proves nothing.
+- Stops on read count alone, with or without copying: the slowest instance took 0.0081 s, 11.1 times under the 0.09 core-seconds a ten-fold win needs even if every read were the solution of a different instance. The solver also proves that 28 of the 120 instances have no solution. A selection run that finds nothing proves nothing.
 - One family, uniform random 3-SAT. A site is read as a variable; if a site is a clause the instances are smaller. Times of a few milliseconds from single runs.

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """6C's own check of study B2 and of the pooled cross-talk limit. Standard library only; 6A's file is used only to rebuild the instances.
 
-    python3 verify_b2.py [--count30]      run from this folder; --count30 also counts solutions at 30 variables (about nine minutes)
+    python3 verify_b2.py [--count30]      run from this folder; --count30 also counts solutions at 30 variables
 """
 import json, math, sys
 from pathlib import Path
@@ -16,12 +16,17 @@ def holds(clauses, model):
 
 
 def count(n, clauses, stop_at=None):
-    """Own complete search. Variables in order of first appearance; a branch ends at the first clause with every literal false.
+    """Own complete search. A branch ends at the first clause with every literal false. The order is fixed before the search:
+    next comes the variable that closes the most clauses, then the one in the most clauses already begun.
     Returns the number of satisfying assignments, or stops once it reaches `stop_at`."""
-    order, seen = [], set()
-    for c in clauses:
-        for x in c:
-            if x >> 1 not in seen: seen.add(x >> 1); order.append(x >> 1)
+    used = sorted({x >> 1 for c in clauses for x in c}); placed, order = set(), []
+    while len(order) < len(used):
+        def rank(v):
+            mine = [c for c in clauses if any(x >> 1 == v for x in c)]
+            closes = sum(all(x >> 1 == v or x >> 1 in placed for x in c) for c in mine)
+            begun = sum(any(x >> 1 in placed for x in c) for c in mine)
+            return (closes, begun, len(mine), -v)
+        v = max((u for u in used if u not in placed), key=rank); placed.add(v); order.append(v)
     free = n - len(order); place = {v: k for k, v in enumerate(order)}; by_last = [[] for _ in order]
     for c in clauses: by_last[max(place[x >> 1] for x in c)].append(c)
     value = [None] * n; depth = len(order)
