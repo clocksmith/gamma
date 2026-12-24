@@ -33,6 +33,8 @@ Three independent claims. Each needs its own evidence.
 
 ## Finish line
 
+The finish line moves forward in this order.
+
 - **First, digital.** Two independent implementations agree on frozen, hashed cases about what the reference chemistry samples (M1) and what a selection funnel can recover (M2); every ledger number is sourced or flagged; and the decision in step 5 is written.
 - **Then, physical.** A qualified laboratory measures enrichment and yield, then programmed sampling.
 - **Next.** A statistically credible improvement in total cost, energy or elapsed time per verified answer, at matched quality and reliability, against the strongest applicable digital baseline (M3).
