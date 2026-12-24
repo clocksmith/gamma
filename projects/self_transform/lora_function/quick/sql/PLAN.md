@@ -51,3 +51,5 @@ These are the [quick round's](../../QUICK.md#the-round) numbers for 128 question
 - **Not changed.** The code that answers the questions, the questions, the arms and the rule. No answer had been written.
 
 A reviewer from another model family read both changes before the last start. [The pins](PINS.sha256) differ from the first ones in `shared.py` and `quick.py` alone.
+
+**The run, 2026-12-24.** All 128 questions in all three arms. [The hashes of the answer files](ANSWERS.sha256) were pushed before any answer was marked or read. One thing was already known from the runner's counts: stock wrote about 296 tokens a question, stock with examples 298, and the LoRA 33. So the rule's remark that no arm thinks at length was wrong, and a tie would save more than it says. The rule does not change for that. The cost is reported beside the score.
