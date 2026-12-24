@@ -19,6 +19,8 @@ remains unchanged.
 
 [Do Inkling's internal signals find wrong queries that its confidence misses?](error_signals/RESULT.md) No gain worth using: 221 of 349 wrong queries found against 220, where the rule asked for a lead of 8. The fresh questions stay unopened.
 
+[Tests of G2 and G3 that we planned and did not run](NOT_RUN.md), and why.
+
 ## Learning from corrections
 
 [Can Inkling skip a read without changing an answer?](coda_skip/RESULT.md) Skipping 134 Coda reads saved 142 seconds and preserved all 480 decisions. The policy scored 369 with 120 consultations. A local rewrite scored 370 with none. [Inspect both wordings](coda_skip/view/README.md) or [read the regime audit](coda_skip/AUDIT.md).
