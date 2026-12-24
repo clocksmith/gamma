@@ -52,3 +52,5 @@ If there is room, the training plan also has to beat a cheap rival that this scr
 **Pinned.** [Everything that runs](PINS.sha256) and [everything that marks](GRADER.sha256), with Reploid's parser. The six answer files are hashed and pushed before any is marked.
 
 **Checked before any answer.** One reviewer broke the first checker and runner in several ways, and the question author found more in the tool table. All of it was fixed before the first of the 48 questions was asked. 304 answers broken on purpose are all marked wrong.
+
+**The run, 2026-12-23.** A first run of the same files was killed with 36 of 48 done in each arm, when another of our jobs used up the computer's memory. It was started again from the beginning and finished. Nothing in either run was marked before [the hashes of the six answer files](ANSWERS.sha256) were pushed, and only the finished run counts. The seconds come from a computer that was also running our GPU tests.
