@@ -1,5 +1,5 @@
 {
- "schema": "gamma.chemical_inference.case/v1",
+ "schema": "gamma.chemical_inference.case/v2",
  "id": "dev-cube4-noise",
  "n": 16,
  "edges": [
@@ -165,24 +165,25 @@
   ]
  ],
  "fields": [
-  0.0,
-  0.0,
-  0.0,
-  0.0,
-  0.0,
-  0.0,
-  0.0,
-  0.0,
-  0.0,
-  0.0,
-  0.0,
-  0.0,
-  0.0,
-  0.0,
-  0.0,
-  0.0
+  -0.077,
+  0.1,
+  0.123,
+  0.122,
+  0.09,
+  0.154,
+  -0.151,
+  -0.18,
+  0.085,
+  -0.16,
+  -0.08,
+  -0.181,
+  0.082,
+  -0.051,
+  -0.083,
+  -0.131
  ],
  "K2": 100.0,
+ "crosstalk": 0.001,
  "kinetics": {
   "k_off": 1.0,
   "k_h": 1.0,
@@ -192,9 +193,22 @@
  "perturbation": {
   "dose_sigma": 0.02,
   "energy_sigma_kcal": 0.25,
-  "crosstalk": 0.001,
-  "draws": 200,
-  "seed": 6
+  "draws": 500,
+  "seed": 6,
+  "calibration_error_kcal": [
+   0.05,
+   0.1
+  ],
+  "sigma_grid": [
+   0.05,
+   0.1,
+   0.15,
+   0.2,
+   0.25,
+   0.3,
+   0.35,
+   0.4
+  ]
  },
  "stochastic": null
 }

@@ -10,7 +10,7 @@ As of 2026-12-24. No laboratory work has been done or approved.
 
 | Claim | State | Evidence |
 | --- | --- | --- |
-| M1, programmable search | Reference model defined. Not yet reproduced independently. | [PROTOCOL](PROTOCOL.md), Model A |
+| M1, programmable search | In the model the design is exact, and fragile: two seats separately reproduced it on development cases, and both found that binding-energy spread breaks it. Holdout not run. | [PROTOCOL](PROTOCOL.md), Model A; [development findings](#development-findings) |
 | M2, physical enrichment | Closed forms and their checks. No measured input. | [`ledger/funnel.py`](ledger/funnel.py), [`ledger/test_ledger.py`](ledger/test_ledger.py) |
 | M3, whole-system advantage | Not shown. On stated numbers, three of four candidate tasks leave no room. | [`ledger/ledger.md`](ledger/ledger.md) |
 | Physical evidence | None. | |
@@ -27,6 +27,19 @@ Arithmetic on stated numbers, most of them assumed or unverified. Each line is a
 - **The one task with room on paper** is selection from a library of 1e14 to 1e15 molecules on a binding objective that physics evaluates. Its inputs are unverified, laboratories already do this, and the objective is not learned. Whether that counts as inference is the owner's call.
 
 "The relayed discussion" is the exchange among several AI assistants that the owner passed to this project on December 24, 2026. Nothing in it counts as evidence here until checked.
+
+## Development findings
+
+From the open development cases, so none of this is a gate result. Seat 6A's simulator and seat 6B's checks are in their own clones and reach `main` only after the freeze. Where two or three of us got a number separately, it says so.
+
+- **Exact in the model.** With the compiled doses the scaffold's law equals the target to rounding (total variation at most 2e-15) on every development instance, and the reaction network satisfies detailed balance (residual at most 2.4e-16, one communicating class, up to 23,328 microstates). 6A and 6B each found this; 6C's own check agrees on the single edge.
+- **Binding-energy spread is nearly the whole error.** On the K3,3 case at the assumed 0.25 kcal/mol, uncalibrated, the 95th percentile is 3.7 to 3.9 bits lost and the most probable state is a ground state in 26 percent of designs (6A and 6C separately; 6B's shorter runs give 3.0 to 4.2). Spread alone gives 3.74 bits; dosing error alone 0.07; cross-talk alone 0.04.
+- **Search tolerance sits below what sequence design delivers.** With a field on every unit, the largest spread that keeps the median at 1 bit and the 95th percentile at 3.3 is 0.15 kcal/mol on the Petersen case and 0.10 on the four-dimensional cube (6B; 150 draws on the cube, so that one is borderline). The best published model predicts a hairpin's free energy to about 0.24 ([ledger](ledger/ledger.md#how-well-a-binding-energy-is-known)).
+- **Sampling tolerance is far lower.** On the Petersen case the median total variation from the target is already 0.056 at a spread of 0.02 kcal/mol and 0.115 at 0.05 (6B). Two syntheses of one sequence differ by about 0.11.
+- **Calibration is worth what its measurement is worth.** Re-solving doses from constants that are off by 0.05 or 0.10 kcal/mol loses about as much as never calibrating a design whose spread is that size (6A).
+- **Kinetic price.** In the slow-flip limit the scaffold relaxes 1.7, 7.0 and 7.8 times slower than heat-bath Glauber dynamics on three cases (6A and 6B separately), and 2.5, 18 and 23 times with couplings 1.3 times stronger (6A). With the development rate constants the K3,3 case needs 253 events per independent sample against 13.8 Glauber updates (6A).
+- **Size ceiling.** With cross-talk of 0.001 per unit of foreign load, the largest coupling the compiler can reach falls from 1.61 at 9 edges to 0.98 at 512. A coupling of 1.2 stops being reachable near 290 edges (6A).
+- **Left out of the model.** A bridge that closes with one right arm and one wrong arm. 6B estimates it could weigh as much as an empty pocket on the cube. Nothing above includes it.
 
 ## Run
 
@@ -47,8 +60,8 @@ python3 cases/make_dev.py       # rebuild cases/dev
 | `ledger/` | 6C | Sourced parameters, closed-form funnel, candidate-task ledger and its results |
 | `cases/dev/` | 6C | Development cases, open to all seats |
 | `cases/holdout/` | 6B | Holdout cases. Arrive after 6A's freeze. |
-| `sim/` | 6A | Simulators for Model A and Model F. Not written yet. |
-| `checks/` | 6B | Independent oracle and source checks. Not written yet. |
+| `sim/` | 6A | Simulators for Model A and Model F. In 6A's clone until the freeze. |
+| `checks/` | 6B | Independent oracle and source checks. In 6B's clone until the freeze. |
 | `score/` | 6C | Scorer for the gates. Not written yet. |
 
 ## Triangle 6
@@ -71,10 +84,11 @@ Nothing is frozen.
 | 6B holdout manifest | | | |
 | 6A simulator | | | |
 | 6B oracle | | | |
+| Scorer | | | |
 
 ## Sources
 
-Read in this project from each source's abstract or an indexed summary, not reproduced.
+Read in this project from each source's abstract or an indexed summary, not reproduced, unless marked as read in full text.
 
 - Poole et al., [Chemical Boltzmann machines](https://arxiv.org/abs/1707.06221), 2017.
 - [Detailed balanced chemical reaction networks as generalized Boltzmann machines](https://arxiv.org/abs/2205.06313), 2022.
@@ -83,6 +97,8 @@ Read in this project from each source's abstract or an indexed summary, not repr
 - Petrack, Evans, Cervera Roldan, Enayati and Woods, [Scaling up thermodynamically favoured scaffolded DNA computing by sculpting the energy landscape](https://doi.org/10.4230/LIPIcs.DNA.32.7), DNA 32.
 - Braich et al., [Solution of a 20-variable 3-SAT problem on a DNA computer](https://authors.library.caltech.edu/records/8zqx6-qrc91), Science 296, 499 (2002).
 - [Record acceleration of the two-dimensional Ising model using high-performance wafer scale engine](https://arxiv.org/abs/2404.16990), 2024.
+- Ke et al., [High-throughput DNA melt measurements enable improved models of DNA folding thermodynamics](https://doi.org/10.1038/s41467-025-60455-4), Nature Communications 16, 5572 (2025). Table 1 and the quoted uncertainty read in the open full text.
+- Wang, Bae and Zhang, [Native characterization of nucleic acid motif thermodynamics via non-covalent catalysis](https://doi.org/10.1038/ncomms10319), Nature Communications 7, 10319 (2016). The quoted sentence read in the open full text.
 - Lohman et al., [A high-throughput assay for the comprehensive profiling of DNA ligase fidelity](https://doi.org/10.1093/nar/gkv898), Nucleic Acids Research 44, e14 (2016). Read for its finding that T4 DNA ligase is promiscuous across mismatches; no per-mismatch rate was taken from it.
 
 Not confirmed and so not used as evidence: the energy per oscillation and the minutes per image attributed to two chemical reservoir papers, the single-pass digestion factors, and the cost and throughput figures for newer GPUs. [`parameters.json`](ledger/parameters.json) lists them as unverified or extrapolated.

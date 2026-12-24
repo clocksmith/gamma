@@ -197,6 +197,16 @@ def build(data: dict) -> dict:
         "inputs": statuses(p, "library_diversity", "selection_enrichment_per_round", "reads", "fep_gpu_seconds_per_state", "learned_affinity_gpu_seconds_per_state", "gpu_hour_usd", "reagents_usd_per_run", "sequencing_usd_per_run"),
     }
 
+    ratio = p["sigma_per_mean_absolute_error"]["value"]
+    predicted = p["binding_energy_prediction_error_kcal"]
+    knowledge = {
+        "note": "How well a DNA binding free energy is known, as a standard deviation in kcal/mol. From free strands in solution. Carrying it to a pocket on a scaffold is an extrapolation, so it can fail a design but cannot pass one.",
+        "designed_from_sequence_sigma_kcal": [ratio * predicted["low"], ratio * predicted["high"]],
+        "measured_sigma_kcal": ratio * p["binding_energy_measurement_uncertainty_kcal"]["value"],
+        "between_syntheses_sigma_kcal": ratio * p["binding_energy_between_syntheses_kcal"]["value"],
+        "inputs": statuses(p, "binding_energy_prediction_error_kcal", "binding_energy_measurement_uncertainty_kcal", "binding_energy_between_syntheses_kcal", "sigma_per_mean_absolute_error"),
+    }
+
     counts = {status: sum(1 for entry in p.values() if entry["status"] == status) for status in STATUSES}
     return {
         "schema": "gamma.chemical_inference.ledger/v1",
@@ -207,6 +217,7 @@ def build(data: dict) -> dict:
         "minimum_expected_count": need,
         "raw_rate": raw,
         "closure_frontier": closure,
+        "binding_energy_knowledge": knowledge,
         "tasks": {"ising_equilibrium_scaffold": ising, "zero_defect_constraint_problem": csp, "nucleation_classifier": classifier, "native_free_energy_selection": native},
     }
 
@@ -274,6 +285,18 @@ def render(result: dict) -> str:
         f"- In this grid the threshold needs discrimination of at least {sig(closure['smallest_discrimination_meeting_threshold'])} and a digestion leak of at most {sig(closure['largest_leak_meeting_threshold'])}.",
         "- A second digestion alone only removes unclosed molecules. A decoy sealed by mistake is a covalent circle and survives again.",
         "- Enrichment multiplies across passes only when the decoy is challenged again, and the yield multiplies too.",
+        "",
+        "## How well a binding energy is known",
+        "",
+        result["binding_energy_knowledge"]["note"],
+        "",
+        "| Route to the number | Standard deviation, kcal/mol |",
+        "| --- | --- |",
+        f"| Designed from sequence, best to standard published model | {pair(result['binding_energy_knowledge']['designed_from_sequence_sigma_kcal'])} |",
+        f"| Measured, one construct at a time | {sig(result['binding_energy_knowledge']['measured_sigma_kcal'])} |",
+        f"| Same sequence, a second synthesis | {sig(result['binding_energy_knowledge']['between_syntheses_sigma_kcal'])} |",
+        "",
+        "Mean absolute errors as reported, times 1.25, which assumes Gaussian errors. Gate G1 noise compares a design's tolerance with these.",
         "",
         "## Tasks",
         "",

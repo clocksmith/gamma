@@ -101,6 +101,51 @@ class ClosureSelection(unittest.TestCase):
             sigma = math.sqrt(exact * (1 - exact) / 200_000)
             self.assertLess(abs(estimate - exact), 5 * sigma, case)
 
+    def test_open_target_loses_to_a_decoy_that_can_close(self):
+        c = self.closure(linear_leak=1e-4)
+        target = c.survival(matched=6, open_sites=2)
+        self.assertLess(target / c.survival(matched=8), 1.0)           # at most 1 against a decoy with no open site
+        self.assertLess(target / c.survival(matched=7, mismatched=1), 1.0)
+
+    def test_finite_open_discrimination_lets_an_open_target_close(self):
+        c = funnel.Closure(seal_exposure=1.2, discrimination=5.0, open_discrimination=40.0, linear_leak=0.0)
+        self.assertGreater(c.survival(matched=6, open_sites=2), 0.0)
+
+    def test_rechallenges_raise_the_bound_to_a_power(self):
+        c = self.closure(linear_leak=0.0)
+        one = c.survival(8) / c.survival(7, 1, 0)
+        self.assertLessEqual(one, c.discrimination)
+        self.assertLessEqual(one ** 3, c.discrimination ** 3)
+        self.assertGreater(one ** 3, c.discrimination)
+
+    def test_a_route_that_ignores_the_sites_caps_enrichment(self):
+        for anyway in (1e-6, 1e-4, 1e-2):
+            c = self.closure(linear_leak=0.0, closed_anyway=anyway)
+            target, decoy = c.survival(8), c.survival(7, 1, 0)
+            self.assertLessEqual(target / decoy, target / (c.circle_recovery * anyway) * (1 + 1e-12))
+            self.assertLessEqual(target / decoy, c.discrimination)
+        # The discussed mark of 1e5 at 20 percent yield needs that route below 2e-6.
+        exposure = funnel.exposure_for_yield(8, 0.2)
+        ok = funnel.Closure(exposure, 1e9, closed_anyway=1e-6)
+        bad = funnel.Closure(exposure, 1e9, closed_anyway=4e-6)
+        self.assertGreater(ok.survival(8) / ok.survival(7, 1, 0), 1e5)
+        self.assertLess(bad.survival(8) / bad.survival(7, 1, 0), 1e5)
+
+    def test_bad_settings_are_refused(self):
+        with self.assertRaises(ValueError):
+            funnel.Closure(1.0, 0.5)
+        with self.assertRaises(ValueError):
+            funnel.Closure(1.0, 10.0, circle_recovery=0.1, linear_leak=0.2)
+
+    def test_binding_energy_ranges_come_from_reported_inputs(self):
+        found = ledger.build(ledger.load_parameters())["binding_energy_knowledge"]
+        low, high = found["designed_from_sequence_sigma_kcal"]
+        self.assertAlmostEqual(low, 0.238, places=3)
+        self.assertAlmostEqual(high, 1.090, places=3)
+        self.assertAlmostEqual(found["between_syntheses_sigma_kcal"], 0.113, places=3)
+        self.assertLess(found["between_syntheses_sigma_kcal"], found["measured_sigma_kcal"])
+        self.assertEqual(found["inputs"]["binding_energy_prediction_error_kcal"], "reported")
+
     def test_odds_enrichment_matches_posterior_over_prior_odds(self):
         prior_target, decoys = 1e-6, [(0.7, 1e-4), (0.3 - 1e-6, 2e-3)]
         target = 0.2

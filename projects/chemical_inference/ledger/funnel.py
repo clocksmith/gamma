@@ -17,7 +17,8 @@ probability base_recovery * per_site_survival ** u.
 
 Closure: every site must be sealed for the molecule to become a closed
 circle. Closed circles survive digestion with probability circle_recovery,
-everything else with probability linear_leak.
+everything else with probability linear_leak. A molecule may also close by a
+route that ignores its sites, with probability closed_anyway.
 """
 from __future__ import annotations
 
@@ -73,6 +74,15 @@ class Closure:
     open_discrimination: float = math.inf
     circle_recovery: float = 1.0
     linear_leak: float = 0.0
+    closed_anyway: float = 0.0
+
+    def __post_init__(self) -> None:
+        if self.discrimination < 1.0 or self.open_discrimination < 1.0:
+            raise ValueError("a discrimination below 1 would favour the wrong site")
+        if not 0.0 <= self.linear_leak <= self.circle_recovery <= 1.0:
+            raise ValueError("need 0 <= linear_leak <= circle_recovery <= 1")
+        if not 0.0 <= self.closed_anyway <= 1.0:
+            raise ValueError("closed_anyway is a probability")
 
     def q_match(self) -> float:
         return -math.expm1(-self.seal_exposure)
@@ -86,7 +96,8 @@ class Closure:
         return -math.expm1(-self.seal_exposure / self.open_discrimination)
 
     def closed_probability(self, matched: int, mismatched: int = 0, open_sites: int = 0) -> float:
-        return self.q_match() ** matched * self.q_mismatch() ** mismatched * self.q_open() ** open_sites
+        by_sites = self.q_match() ** matched * self.q_mismatch() ** mismatched * self.q_open() ** open_sites
+        return self.closed_anyway + (1.0 - self.closed_anyway) * by_sites
 
     def survival(self, matched: int, mismatched: int = 0, open_sites: int = 0, digest_passes: int = 1) -> float:
         """Survival after one sealing step and digest_passes digestions.

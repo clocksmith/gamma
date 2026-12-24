@@ -39,14 +39,58 @@ class DevelopmentCases(unittest.TestCase):
         self.assertFalse(is_planar_by_edge_count(16, 32, bipartite=True))
 
     def test_every_coupling_is_realisable(self):
-        for case in self.cases.values():
-            if case["schema"].endswith("funnel-case/v1"):
-                continue
-            ceiling = 0.5 * math.log(1 + case["K2"] / 4)
+        instances = [c for c in self.cases.values() if c["schema"].endswith(".case/v2")]
+        instances += [c["ising"] for c in self.cases.values() if c["schema"].endswith("readout-case/v1")]
+        self.assertEqual(len(instances), 9)
+        for case in instances:
+            ceiling = make_dev.ceiling(case["K2"], case["crosstalk"], len(case["edges"]))
+            self.assertLessEqual(ceiling, 0.5 * math.log(1 + case["K2"] / 4), case["id"])
             self.assertEqual(len(case["fields"]), case["n"], case["id"])
             for i, j, coupling in case["edges"]:
                 self.assertTrue(0 <= i < j < case["n"], case["id"])
                 self.assertLess(abs(coupling), ceiling, case["id"])
+
+    def test_ceiling_falls_as_edges_are_added(self):
+        values = [make_dev.ceiling(100.0, 0.001, edges) for edges in (9, 32, 128, 512)]
+        self.assertEqual(values, sorted(values, reverse=True))
+        self.assertAlmostEqual(values[0], 1.612, places=3)
+        self.assertAlmostEqual(values[3], 0.980, places=3)
+
+    def test_gated_shape_cases(self):
+        """A field on every unit, one ground state, couplings in range, and a blank that loses 7 bits or more."""
+        for name in ("dev-petersen-noise", "dev-cube4-noise"):
+            case = self.cases[name]
+            found = make_dev.summary(case)
+            self.assertTrue(all(h != 0 for h in case["fields"]), name)
+            self.assertEqual(len(found["ground_states"]), 1, name)
+            self.assertGreaterEqual(found["blank_bits_lost"], 7.0, name)
+            self.assertTrue(all(0.5 <= abs(c) <= 1.2 for _, _, c in case["edges"]), name)
+            self.assertEqual(case["K2"], 100.0, name)
+        self.assertLess(make_dev.summary(self.cases["dev-k33-noise"])["blank_bits_lost"], 7.0)
+
+    def test_perturbations_follow_the_protocol(self):
+        for case in self.cases.values():
+            block = case.get("perturbation")
+            if block:
+                self.assertEqual(block["draws"], 2000 if case["n"] <= 10 else 500, case["id"])
+                self.assertEqual(block["sigma_grid"], sorted(block["sigma_grid"]), case["id"])
+                self.assertIn(block["energy_sigma_kcal"], block["sigma_grid"], case["id"])
+                self.assertEqual(block["calibration_error_kcal"], [0.05, 0.1], case["id"])
+
+    def test_readout_cases(self):
+        readouts = [c for c in self.cases.values() if c["schema"].endswith("readout-case/v1")]
+        self.assertEqual(len(readouts), 3)
+        unsatisfied = {}
+        for case in readouts:
+            instance = case["ising"]
+            self.assertIsNone(instance["perturbation"], case["id"])
+            self.assertIn(case["operator"], case, case["id"])
+            unsatisfied[case["id"]] = min(
+                sum(1 for i, j, c in instance["edges"] if c * s[i] * s[j] < 0)
+                for s in itertools.product((1, -1), repeat=instance["n"])
+            )
+        self.assertEqual(unsatisfied["dev-readout-ferromagnet-closure"], 0)
+        self.assertGreater(unsatisfied["dev-readout-k33-closure"], 0)
 
     def test_stochastic_cases_stay_small_and_weak(self):
         for case in self.cases.values():

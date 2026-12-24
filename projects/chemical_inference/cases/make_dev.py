@@ -18,7 +18,16 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 KINETICS = {"k_off": 1.0, "k_h": 1.0, "k_close": 10.0, "k_flip": 1.0}
-STANDARD = {"dose_sigma": 0.02, "energy_sigma_kcal": 0.25, "crosstalk": 0.001, "draws": 200}
+PETERSEN_FIELD_SEED = 16
+CUBE_FIELD_SEED = 18
+CROSSTALK = 0.001
+SIGMA_GRID = [0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4]
+
+
+def standard(draws: int, seed: int) -> dict:
+    """The development perturbation. 0.25 kcal/mol is an assumed spread; it decides nothing."""
+    return {"dose_sigma": 0.02, "energy_sigma_kcal": 0.25, "draws": draws, "seed": seed,
+            "calibration_error_kcal": [0.05, 0.1], "sigma_grid": SIGMA_GRID}
 
 
 def k33() -> list[tuple[int, int]]:
@@ -52,12 +61,54 @@ def fields(n: int, seed: int, scale: float) -> list[float]:
     return [round(scale * (2 * rng.random() - 1), 3) for _ in range(n)]
 
 
-def ising(case_id: str, n: int, edges: list[list], h: list[float], k2: float, perturbation: dict | None, stochastic: dict | None) -> dict:
-    ceiling = 0.5 * math.log(1 + k2 / 4)
-    if any(abs(j) > ceiling for _, _, j in edges):
-        raise ValueError(f"{case_id}: a coupling exceeds the ceiling {ceiling:.3f} for K2 = {k2}")
-    return {"schema": "gamma.chemical_inference.case/v1", "id": case_id, "n": n, "edges": edges, "fields": h, "K2": k2,
+def nonzero_fields(n: int, seed: int, low: float = 0.05, high: float = 0.2) -> list[float]:
+    """A field on every unit: random sign, magnitude uniform in [low, high]."""
+    rng = random.Random(seed)
+    out = []
+    for _ in range(n):
+        magnitude = round(low + (high - low) * rng.random(), 3)
+        out.append(magnitude if rng.random() < 0.5 else -magnitude)
+    return out
+
+
+def ceiling(k2: float, crosstalk: float, edge_count: int) -> float:
+    """Largest coupling the compiler can reach: 1/2 ln(1 + K2 / (2 + c)^2), c = crosstalk * 4 |E|."""
+    return 0.5 * math.log(1 + k2 / (2 + crosstalk * 4 * edge_count) ** 2)
+
+
+def log_weights(case: dict) -> list[float]:
+    """Log weight of every state under the target; bit i of the index is set when s_i = +1."""
+    n = case["n"]
+    out = []
+    for index in range(1 << n):
+        s = [1 if index >> i & 1 else -1 for i in range(n)]
+        out.append(sum(c * s[i] * s[j] for i, j, c in case["edges"]) + sum(h * v for h, v in zip(case["fields"], s)))
+    return out
+
+
+def summary(case: dict) -> dict:
+    """Ground states (ties within 1e-9), gap to the next level, and bits lost by the uniform blank."""
+    weights = log_weights(case)
+    top = max(weights)
+    ground = [k for k, w in enumerate(weights) if w > top - 1e-9]
+    rest = [w for w in weights if w <= top - 1e-9]
+    log_z = top + math.log(sum(math.exp(w - top) for w in weights))
+    p_ground = len(ground) * math.exp(top - log_z)
+    return {"ground_states": ground, "gap": top - max(rest), "p_ground": p_ground,
+            "blank_bits_lost": -math.log2(len(ground) / len(weights) / p_ground)}
+
+
+def ising(case_id: str, n: int, edges: list[list], h: list[float], k2: float, crosstalk: float, perturbation: dict | None, stochastic: dict | None) -> dict:
+    limit = ceiling(k2, crosstalk, len(edges))
+    if any(abs(j) > limit for _, _, j in edges):
+        raise ValueError(f"{case_id}: a coupling exceeds the ceiling {limit:.3f} for K2 = {k2}")
+    return {"schema": "gamma.chemical_inference.case/v2", "id": case_id, "n": n, "edges": edges, "fields": h, "K2": k2, "crosstalk": crosstalk,
             "kinetics": KINETICS, "perturbation": perturbation, "stochastic": stochastic}
+
+
+def readout(case_id: str, instance: dict, operator: str, settings: dict) -> dict:
+    return {"schema": "gamma.chemical_inference.readout-case/v1", "id": case_id, "ising": instance, "operator": operator, operator: settings,
+            "passes": {"digestions": 1, "rechallenges": 1}, "replicas": 1e12, "reads": [1e6, 1e9], "miss_probability": 1e-3}
 
 
 def funnel(case_id: str, operator: str, sites: int, classes: list[dict], settings: dict, digestions: int = 1, rechallenges: int = 1) -> dict:
@@ -74,19 +125,27 @@ def build() -> dict[str, dict]:
     leaky = dict(closure, linear_leak=1e-3)
     soft = {"seal_exposure": 1.2, "discrimination": 5, "open_discrimination": 40, "circle_recovery": 0.9, "linear_leak": 0.05}
     eight = [klass("target", 8, 0, 0, 1e-6), klass("one-mismatch", 7, 1, 0, 0.5), klass("one-open", 7, 0, 1, 0.499999)]
+    frustrated = ising("readout-k33-frustrated", 6, couplings(k33(), 13, 0.5, 1.2), fields(6, 14, 0.2), 100.0, 0.0, None, None)
+    ferromagnet = ising("readout-k33-ferromagnet", 6, [[i, j, 0.9] for i, j in k33()], nonzero_fields(6, 21), 100.0, 0.0, None, None)
     cases = [
-        ising("dev-edge", 2, [[0, 1, 0.8]], [0.3, -0.2], 100.0, None, {"samples": 20000, "seed": 1}),
-        ising("dev-triangle-frustrated", 3, [[0, 1, -0.5], [1, 2, -0.5], [0, 2, -0.5]], [0.0, 0.0, 0.0], 100.0, None, {"samples": 20000, "seed": 2}),
-        ising("dev-k33", 6, couplings(k33(), 11, 0.2, 0.6), fields(6, 12, 0.2), 100.0, None, {"samples": 20000, "seed": 3}),
-        ising("dev-k33-noise", 6, couplings(k33(), 13, 0.5, 1.2), fields(6, 14, 0.2), 100.0, dict(STANDARD, seed=4), None),
-        ising("dev-petersen-noise", 10, couplings(petersen(), 15, 0.5, 1.2), [0.0] * 10, 100.0, dict(STANDARD, seed=5), None),
-        ising("dev-cube4-noise", 16, couplings(cube(4), 17, 0.5, 1.2), [0.0] * 16, 100.0, dict(STANDARD, seed=6), None),
+        ising("dev-edge", 2, [[0, 1, 0.8]], [0.3, -0.2], 100.0, 0.0, None, {"samples": 20000, "seed": 1}),
+        ising("dev-triangle-frustrated", 3, [[0, 1, -0.5], [1, 2, -0.5], [0, 2, -0.5]], [0.0, 0.0, 0.0], 100.0, 0.0, None, {"samples": 20000, "seed": 2}),
+        ising("dev-k33", 6, couplings(k33(), 11, 0.2, 0.6), fields(6, 12, 0.2), 100.0, 0.0, None, {"samples": 20000, "seed": 3}),
+        # Too small to be gated: the blank loses under 7 bits. Kept as the weakest development case.
+        ising("dev-k33-noise", 6, couplings(k33(), 13, 0.5, 1.2), fields(6, 14, 0.2), 100.0, CROSSTALK, standard(2000, 4), None),
+        # Shaped like gated holdout cases: a field on every unit, one ground state, a blank that loses 7 bits or more.
+        ising("dev-petersen-noise", 10, couplings(petersen(), 15, 0.5, 1.2), nonzero_fields(10, PETERSEN_FIELD_SEED), 100.0, CROSSTALK, standard(2000, 5), None),
+        ising("dev-cube4-noise", 16, couplings(cube(4), 17, 0.5, 1.2), nonzero_fields(16, CUBE_FIELD_SEED), 100.0, CROSSTALK, standard(500, 6), None),
         funnel("dev-closure-8", "closure", 8, eight, closure),
         funnel("dev-closure-8-leaky-two-digestions", "closure", 8, eight, leaky, digestions=2),
         funnel("dev-closure-8-rechallenged", "closure", 8, eight, leaky, rechallenges=2),
         funnel("dev-closure-soft", "closure", 6, [klass("target", 6, 0, 0, 0.01), klass("one-mismatch", 5, 1, 0, 0.5), klass("mismatch-and-open", 4, 1, 1, 0.49)], soft),
         funnel("dev-closure-frustrated-target", "closure", 8, [klass("target", 6, 0, 2, 1e-3), klass("three-open", 5, 0, 3, 0.5), klass("mismatch-two-open", 5, 1, 2, 0.499)], leaky),
         funnel("dev-depletion-frustrated-target", "depletion", 32, [klass("target", 28, 0, 4, 1e-3), klass("five-exposed", 27, 0, 5, 0.3), klass("eight-exposed", 24, 0, 8, 0.699)], {"per_site_survival": 0.5, "base_recovery": 1.0}),
+        funnel("dev-closure-8-wrong-route", "closure", 8, eight, dict(closure, closed_anyway=1e-5)),
+        readout("dev-readout-k33-depletion", frustrated, "depletion", {"per_site_survival": 0.5, "base_recovery": 1.0}),
+        readout("dev-readout-k33-closure", frustrated, "closure", closure),
+        readout("dev-readout-ferromagnet-closure", ferromagnet, "closure", closure),
     ]
     return {case["id"]: case for case in cases}
 
