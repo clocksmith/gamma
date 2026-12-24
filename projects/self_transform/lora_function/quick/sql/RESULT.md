@@ -19,7 +19,7 @@ This is not yet a skill for [G4](../../../GOALS.md#replace-one-specialist). Noth
 
 **It is also much cheaper.** It writes 33 tokens a question, against 298 for `few`. Effort "none" did not stop stock from thinking: both stock arms thought before all 128 answers, and the LoRA never did. The plan had expected that no arm would think at length. The rule was left as it was, and the cost is reported here instead.
 
-**What round 2 has to answer.** Can stock learn the form from better examples, or from being told the rules of the key? If it can, the LoRA's remaining gain is its cost.
+**What [round 2](ROUND2.md) has to answer.** Can stock learn the form from better examples, or from being told the rules of the key? If it can, the LoRA's remaining gain is its cost.
 
 **Checks.** [The answer files](ANSWERS.sha256) were hashed and pushed before any was marked, in commit efd0095c5. All arms ran with [the published files](PINS.sha256) and were marked with [the published grader](GRADER.sha256). The author's own mark gives the same three totals.
 
