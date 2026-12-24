@@ -17,7 +17,6 @@ from common import check
 from long import Long
 
 TOGETHER = 8  # experts unpacked at a time
-GROW = 128  # positions added to every lane when one is full
 
 
 def unpack(data, scale, outer):
@@ -246,10 +245,11 @@ class Reader(passes.Folded):
 
 
 class Wide(Long):
-    """The long cache for any number of lanes, with room added as the lanes grow.
+    """The long cache for any number of lanes, with its whole window taken at once.
 
-    The CPU's limit of twelve lanes is its own. There, memory that is never written costs nothing. On a GPU all of it is taken at once, and
-    a lane of 3,782 positions is 1.4 GB.
+    The CPU's limit of twelve lanes is its own. There, memory that is never written costs nothing. On a GPU all of it is taken, and a lane of
+    3,782 positions is 1.4 GB. The cache used to grow with the answers. Then a batch could run out in the middle of them, and the pieces it left
+    behind were too small for the next size. Now a batch that does not fit stops before its first answer.
     """
 
     def __init__(self, starts, maximum):
@@ -257,17 +257,8 @@ class Wide(Long):
         super().__init__(1, maximum)
         self.n, self.rows = len(starts), torch.arange(len(starts))
         self.length = torch.tensor([x.length for x in starts])
-        self.room = min(maximum, max(x.length for x in starts) + GROW)
         for s, one in starts[0].kv.items():
-            self.kv[s] = one.new_zeros((2, self.n, 8, self.room, 128))
+            self.kv[s] = one.new_zeros((2, self.n, 8, maximum, 128))
             for j, x in enumerate(starts):
                 self.kv[s][:, j, :, :x.length] = x.kv[s][:, 0, :, :x.length]
         self.history = {c: torch.cat([x.history[c] for x in starts]) for c in starts[0].history}
-
-    def step(self, rows):
-        super().step(rows)
-        if self.current > self.room:
-            more = min(self.limit, self.room + GROW) - self.room
-            for s, kv in self.kv.items():
-                self.kv[s] = torch.nn.functional.pad(kv, (0, 0, 0, more))
-            self.room += more

@@ -189,12 +189,13 @@ class Shared(unittest.TestCase):
         with torch.inference_mode():
             self.assertLess(shared.warm(model, shared.Shelf(ready, {i: n % 3 for n, (i, _) in enumerate(ready)}), ready[:3]), 1e-2)
 
-    def test_the_growing_cache_reads_as_the_plain_one_for_any_number_of_lanes(self):
+    def test_the_gpus_cache_reads_as_the_plain_one_for_any_number_of_lanes(self):
         model, make = Toy(8), torch.Generator().manual_seed(8)
-        with torch.inference_mode(), mock.patch.object(device, 'GROW', 3):
+        with torch.inference_mode():
             starts = [shared.Opening(model, torch.randint(5, 24, (n,), generator=make).tolist()) for n in (4, 1022, 9, 30)]
             few, many = shared.lanes(starts, 1040), device.Wide([starts[j % 4] for j in range(30)], 1040)
-            self.assertEqual(many.kv[0].shape[3], 1025)
+            taken = {s: (x.shape, x.data_ptr()) for s, x in many.kv.items()}
+            self.assertEqual({shape for shape, _ in taken.values()}, {(2, 30, 8, 1040, 128)})
             for k in range(12):
                 live = [j for j in range(30) if j % 4 != 2 or k < 5]  # one kind of lane stops early
                 few.step([j for j in live if j < 4])
@@ -203,7 +204,7 @@ class Shared(unittest.TestCase):
                 got = model.read([5 + (k + j % 4) % 19 for j in live], many)
                 place = {j: n for n, j in enumerate(j for j in live if j < 4)}
                 self.assertLess(max(float((got[n] - want[place[j % 4]]).abs().max()) for n, j in enumerate(live)), 1e-4)
-            self.assertEqual(many.kv[0].shape[3], 1034)
+            self.assertEqual({s: (x.shape, x.data_ptr()) for s, x in many.kv.items()}, taken)  # nothing is taken later
 
     def test_the_shared_part_leaves_a_token_and_groups_stand_together(self):
         self.assertEqual([shared.common(x) for x in ([[5, 6, 7]], [[5, 6, 7], [5, 6, 7]], [[5, 6, 7], [5, 8, 7]], [[5, 6], [5, 6, 7]], [[5, 6], [7, 6]])], [2, 2, 1, 1, 0])

@@ -11,10 +11,10 @@ the CPU also saves its picks, and the GPU has to pass all of these:
    CPU too: adding the same eight experts in the opposite order moved the CPU's own lead there from 1.6e-4 to 2.4e-4, and the GPU rounds about
    three times as coarsely. The broken readers that change picks part by 0.06 and more, and in 2 of 100 picks and more.
 3. Left to itself, the reader repeats exactly, picks as it does when watched, and is as near to the CPU up to the first token it picks for differently.
-4. Twelve different prompts side by side, some passing position 1,024 and with the cache growing, give what each gives alone, picks followed.
+4. Twelve different prompts side by side, some passing position 1,024, give what each gives alone, picks followed.
    Three of them, one past 1,024, are compared with the CPU itself and follow its picks.
 5. Readers broken on purpose fail: the router's bias, a 4-bit and an 8-bit expert, a convolution, the output
-   head, the unwatched pick and the growing cache.
+   head, the unwatched pick and a cache whose old positions move.
 The prompts are the shortest and the longest of quick.py's requests, with and without the examples.
 """
 import argparse
@@ -172,11 +172,10 @@ def abreast(model, asks, cuts, wide, known):
         whole.append({k: one[k][cut:] for k in ('state', 'top', 'second', 'lead')})
         picks.append(one['picks'].to(model.device).long())
         starts.append(watched(model, ids[:cut], picks[-1][:, :cut])[0][1])
-    grow, device.GROW = device.GROW, 8
     try:
         cache = wide(starts, max(map(len, asks)) + 1)
         del starts
-        room, seen, at = cache.room, [[] for _ in asks], list(cuts)
+        seen, at = [[] for _ in asks], list(cuts)
 
         def follow(visit, mine, score):
             given = torch.stack([picks[j][visit, at[j]] for j in live])
@@ -189,9 +188,8 @@ def abreast(model, asks, cuts, wide, known):
             for j, h in zip(live, model.read([asks[j][at[j]] for j in live], cache)):
                 seen[j].append(h)
                 at[j] += 1
-        check(cache.room > room, 'the cache never grew')
     finally:
-        device.GROW, model.follow = grow, None
+        model.follow = None
     seen, by_cpu = [torch.stack(x) for x in seen], [tuple(ids) in known for ids in asks]
     tokens = [apart(model.top(h), one) for h, one in zip(seen, whole)]
     return dict(lanes=len(asks), lengths=[len(x) for x in asks], by_cpu=by_cpu, gaps=[round(float((h.cpu() - one['state'].cpu()).abs().max()), 5) for h, one in zip(seen, whole)],
@@ -228,12 +226,13 @@ def broken(model, ids, one, lanes, known):
         return x
 
     class Shifted(device.Wide):
-        """A cache whose old positions move by one when it grows."""
+        """A cache whose old positions move by one at every eighth step."""
+        taken = 0
 
         def step(self, rows):
-            room = self.room
             super().step(rows)
-            if self.room > room:
+            self.taken += 1
+            if self.taken % 8 == 0:
                 for s in list(self.kv):  # one at a time, because a second copy of the cache would not fit
                     self.kv[s] = self.kv.pop(s).roll(1, 3)
     for name, w, key, make in (('router_bias', four, bias, torch.zeros_like), ('four_bit_expert', four, scale, dead), ('eight_bit_expert', eight, scale, double),
@@ -254,7 +253,7 @@ def broken(model, ids, one, lanes, known):
         del model.choose
     yield 'unwatched_pick', steady(seen), seen
     seen = abreast(model, *lanes, Shifted, known)
-    yield 'growing_cache', level(seen), seen
+    yield 'moving_cache', level(seen), seen
 
 
 @torch.inference_mode()

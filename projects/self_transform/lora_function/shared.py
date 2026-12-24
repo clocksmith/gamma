@@ -4,6 +4,7 @@ A server with a prompt cache does the same. Every prompt keeps exactly the token
 that all questions of a group have in common, and the rest of each prompt is read one token at a time beside the other questions of its batch.
 The record of a batch has the fields of generate.serve. Its `steps` count only what is written, as there, so runs of both kinds compare.
 """
+from contextlib import contextmanager
 from hashlib import sha256
 
 import torch
@@ -54,6 +55,14 @@ def lanes(starts, window):
     return cache
 
 
+def room(model, starts, window):
+    """lanes(), or for the GPU's reader its own cache for any number of lanes. Only that reader has `follow`."""
+    if not hasattr(model, 'follow'):
+        return lanes(starts, window)
+    from device import Wide
+    return Wide(starts, window)
+
+
 class Shelf:
     """The openings of one arm. An opening is read when a batch first needs it and dropped when a batch no longer does."""
 
@@ -99,6 +108,21 @@ class Picks:
         self.behind.append(score.gather(1, order[:, 7:8])[:, 0] - score.gather(1, given).min(1).values)
         return given
 
+    @contextmanager
+    def watch(self, model):
+        """Every choice of experts goes through `argsort` above. The GPU's reader has a hook for that. In cpu.py this object takes torch's place."""
+        gpu, kept = hasattr(model, 'follow'), cpu.t
+        if gpu:
+            model.follow = lambda visit, own, score: self.argsort(score, descending=True, stable=True)[:, :8]
+        else:
+            cpu.t = self
+        try:
+            yield self
+        finally:
+            cpu.t = kept
+            if gpu:
+                model.follow = None
+
     def reading(self, read, given=None):
         """What `read` returns, and the picks it made if it was given none."""
         self.seen, self.given = [], None if given is None else list(given)
@@ -123,13 +147,15 @@ def judge(name, model, picks, before, got, wants, last=0):
 
 
 def qualify(model, tok, rows):
-    """passes.qualify with judge's rule: three passes must equal the pinned reader, and two prompts read in pieces must equal a whole reading."""
+    """passes.qualify with judge's rule: three passes must equal the pinned reader, and two prompts read in pieces must equal a whole reading.
+
+    The pinned reader is C code for the CPU. A GPU's reader is held against the CPU's saved readings instead (quick.py's `reads`).
+    """
     base = [encode(tok, r)[0] for r in rows[:2]]
-    three = max(float((model.read(ids) - model.pinned(ids)).abs().max()) for ids in base)
-    check(model.passes == 3 and three < 1e-4, f'three passes {three}')
-    picks, kept = Picks(), cpu.t
-    cpu.t = picks
-    try:
+    three = None if hasattr(model, 'follow') else max(float((model.read(ids) - model.pinned(ids)).abs().max()) for ids in base)
+    check(model.passes == 3 and (three is None or three < 1e-4), f'three passes {three}')
+    picks = Picks()
+    with picks.watch(model):
         wants, plain = zip(*(picks.reading(lambda: model.read(ids)) for ids in base))
         cache, seen = Cache(len(base), max(map(len, base)) + 1), []
         for j, ids in enumerate(base):
@@ -141,16 +167,13 @@ def qualify(model, tok, rows):
             given = [torch.stack([x[-k] for x in visit]) for visit in zip(*plain)]
             for j, h in enumerate(picks.reading(lambda: model.read([ids[-k] for ids in base], cache), given)[0]):
                 seen[j].append(h[None])
-    finally:
-        cpu.t = kept
     return dict(three_pass=three, cached=judge('cached', model, picks, before, [torch.cat(x) for x in seen], wants, last=6), positions=6, lanes=len(base))
 
 
 def warm(model, shelf, batch):
     """Two prompts read from copied openings must give the next tokens of a plain reading of each, by judge's rule."""
-    picks, kept, starts, wants, plain = Picks(), cpu.t, [], [], []
-    cpu.t = picks
-    try:
+    picks, starts, wants, plain = Picks(), [], [], []
+    with picks.watch(model):
         for i, ids in batch:
             cache = Long(1, len(ids))
             cache.prefill(0, len(ids))
@@ -160,15 +183,13 @@ def warm(model, shelf, batch):
             wants.append(whole[start.length:])
             plain.append(seen)
         before = len(picks.behind)
-        cache, got, at = lanes(starts, max(len(ids) for _, ids in batch) + 1), [[] for _ in batch], [x.length for x in starts]
+        cache, got, at = room(model, starts, max(len(ids) for _, ids in batch) + 1), [[] for _ in batch], [x.length for x in starts]
         while live := [j for j, (_, ids) in enumerate(batch) if at[j] < len(ids)]:
             cache.step(live)
             given = [torch.stack([x[at[j]] for j, x in zip(live, visit)]) for visit in zip(*(plain[j] for j in live))]
             for j, h in zip(live, picks.reading(lambda: model.read([batch[j][1][at[j]] for j in live], cache), given)[0]):
                 got[j].append(h)
                 at[j] += 1
-    finally:
-        cpu.t = kept
     return judge('shared', model, picks, before, [torch.stack(x) for x in got], wants)
 
 
@@ -176,7 +197,7 @@ def serve(model, tok, batch, shelf, special, out):
     opener, end, reply, text, stop = special
     begin, most = clock(), generate.ANSWER
     starts = shelf.take(model, batch)
-    cache, rows = lanes(starts, generate.WINDOW), []
+    cache, rows = room(model, starts, generate.WINDOW), []
     for start, (rid, ids) in zip(starts, batch):
         rows.append(dict(id=rid, ids=ids, thought=[], answer=[], closed=None, ended=None, steps=0, stage='ask', feed=list(ids[start.length:]),
                          asked=len(ids) - start.length, room=generate.WINDOW - len(ids) - most - 6))
