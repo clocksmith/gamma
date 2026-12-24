@@ -15,6 +15,10 @@ versions. Each version owns its operator, tests and protocol.
 forks to the weight-edit studies. Its [v1 snapshot](../../docs/papers/self-transform-matched-state/README.md)
 remains unchanged.
 
+## Finding its own errors
+
+[Do Inkling's internal signals find wrong queries that its confidence misses?](error_signals/PLAN.md) A plan with its rule fixed in advance. No answer has been written yet.
+
 ## Learning from corrections
 
 [Can Inkling skip a read without changing an answer?](coda_skip/RESULT.md) Skipping 134 Coda reads saved 142 seconds and preserved all 480 decisions. The policy scored 369 with 120 consultations. A local rewrite scored 370 with none. [Inspect both wordings](coda_skip/view/README.md) or [read the regime audit](coda_skip/AUDIT.md).
