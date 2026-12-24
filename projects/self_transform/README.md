@@ -21,6 +21,8 @@ remains unchanged.
 
 [Tests of G2 and G3 that we planned and did not run](NOT_RUN.md), and why.
 
+[Another model answers too](second_model/PLAN.md) measures how often Gemma repairs and spoils Inkling's queries. The rule is fixed. No answer exists yet.
+
 ## Learning from corrections
 
 [Can Inkling skip a read without changing an answer?](coda_skip/RESULT.md) Skipping 134 Coda reads saved 142 seconds and preserved all 480 decisions. The policy scored 369 with 120 consultations. A local rewrite scored 370 with none. [Inspect both wordings](coda_skip/view/README.md) or [read the regime audit](coda_skip/AUDIT.md).
