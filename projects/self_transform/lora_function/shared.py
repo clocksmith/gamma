@@ -11,6 +11,8 @@ import torch
 import cpu
 import generate
 from common import check, clock, log
+from incremental import Cache
+from inkling import encode
 from long import Long
 
 
@@ -105,12 +107,47 @@ class Picks:
         return out, self.seen
 
 
-def warm(model, shelf, batch):
-    """Two prompts read from copied openings must give the next tokens of a plain reading of each.
+def judge(name, model, picks, before, got, wants, last=0):
+    """Two readings of the same prompts, one whole and one in pieces that was given the whole one's experts.
 
-    Two experts can score so nearly alike that rounding decides between them, and one such pick can move every later token. So the copied
-    reading uses the plain one's experts. Its own choice may differ from them only between experts that score within TIE, and seldom.
+    Two experts can score so nearly alike that rounding decides between them, and one such pick can move every later token. So the pieces use
+    the whole reading's experts. Their own choice may differ only between experts that score within TIE, and seldom. `before` is how many of
+    the picks came before the first single token. They are counted apart, because they are far more. `last` limits the next tokens compared.
     """
+    gap = max(float((a - b).abs().max()) for a, b in zip(got, wants))
+    parts = [torch.cat([x.flatten() for x in part] or [torch.zeros(1)]) for part in (picks.behind[:before], picks.behind[before:])]
+    widest, share = max(float(x.max()) for x in parts), [float((x > 0).float().mean()) for x in parts]
+    print(name, 'gap', gap, 'picks that differ', [f'{int((x > 0).sum())} of {len(x)}' for x in parts], 'widest', widest, flush=True)
+    check(gap < 1e-2 and widest < TIE and max(share) <= SHARE and all(model.top(a[-last:]) == model.top(b[-last:]) for a, b in zip(got, wants)), f'{name} parity {gap} {widest} {share}')
+    return gap
+
+
+def qualify(model, tok, rows):
+    """passes.qualify with judge's rule: three passes must equal the pinned reader, and two prompts read in pieces must equal a whole reading."""
+    base = [encode(tok, r)[0] for r in rows[:2]]
+    three = max(float((model.read(ids) - model.pinned(ids)).abs().max()) for ids in base)
+    check(model.passes == 3 and three < 1e-4, f'three passes {three}')
+    picks, kept = Picks(), cpu.t
+    cpu.t = picks
+    try:
+        wants, plain = zip(*(picks.reading(lambda: model.read(ids)) for ids in base))
+        cache, seen = Cache(len(base), max(map(len, base)) + 1), []
+        for j, ids in enumerate(base):
+            cache.prefill(j, len(ids) - 6)
+            seen.append([picks.reading(lambda: model.read(ids[:-6], cache), [x[:-6] for x in plain[j]])[0]])
+        before = len(picks.behind)
+        for k in range(6, 0, -1):
+            cache.step(list(range(len(base))))
+            given = [torch.stack([x[-k] for x in visit]) for visit in zip(*plain)]
+            for j, h in enumerate(picks.reading(lambda: model.read([ids[-k] for ids in base], cache), given)[0]):
+                seen[j].append(h[None])
+    finally:
+        cpu.t = kept
+    return dict(three_pass=three, cached=judge('cached', model, picks, before, [torch.cat(x) for x in seen], wants, last=6), positions=6, lanes=len(base))
+
+
+def warm(model, shelf, batch):
+    """Two prompts read from copied openings must give the next tokens of a plain reading of each, by judge's rule."""
     picks, kept, starts, wants, plain = Picks(), cpu.t, [], [], []
     cpu.t = picks
     try:
@@ -132,13 +169,7 @@ def warm(model, shelf, batch):
                 at[j] += 1
     finally:
         cpu.t = kept
-    got = [torch.stack(x) for x in got]
-    gap = max(float((a - b).abs().max()) for a, b in zip(got, wants))
-    parts = [torch.cat([x.flatten() for x in part] or [torch.zeros(1)]) for part in (picks.behind[:before], picks.behind[before:])]
-    widest, share = max(float(x.max()) for x in parts), [float((x > 0).float().mean()) for x in parts]  # apart, because the opening has far more picks
-    print('picks that differ', [f'{int((x > 0).sum())} of {len(x)}' for x in parts], 'widest', widest, flush=True)
-    check(gap < 1e-2 and widest < TIE and max(share) <= SHARE and all(model.top(a) == model.top(b) for a, b in zip(got, wants)), f'shared parity {gap} {widest} {share}')
-    return gap
+    return judge('shared', model, picks, before, [torch.stack(x) for x in got], wants)
 
 
 def serve(model, tok, batch, shelf, special, out):

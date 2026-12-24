@@ -170,7 +170,7 @@ def execute(args):
     for a in arms:
         (args.output/a).mkdir(mode=0o700)
         with on(a):
-            parity[a] = passes.qualify(model, tok, checks)
+            parity[a] = shared.qualify(model, tok, checks)
             if args.share:
                 gaps[a] = shared.warm(model, shared.Shelf(ready[a], group), shared.ends(ready[a], group))
                 print(a, 'shared gap', gaps[a], flush=True)

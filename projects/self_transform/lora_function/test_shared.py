@@ -25,7 +25,7 @@ if torch:
     def note(file, row):
         with open(file, 'a') as f:
             f.write(json.dumps(row) + '\n')
-    sys.modules.update(cpu=types.SimpleNamespace(t=torch), passes=types.SimpleNamespace(Folded=object, qualify=None), think=types.SimpleNamespace(**WORDS), inkling=types.SimpleNamespace(TOKENIZER=None),
+    sys.modules.update(cpu=types.SimpleNamespace(t=torch), passes=types.SimpleNamespace(Folded=object, qualify=None), think=types.SimpleNamespace(**WORDS), inkling=types.SimpleNamespace(TOKENIZER=None, encode=lambda tok, row: (row,)),
                        common=types.SimpleNamespace(check=refuse, clock=lambda: 0, log=note, sha=None, write=None), read_cases=types.SimpleNamespace(need=refuse))
     import device
     import generate
@@ -51,13 +51,18 @@ class Toy:
         self.proj, self.bias = rand(6, 16, 1024), rand(6, 128, 24 * 16) / 11
         self.out[:, [OPENER, END, STOP]] *= 1.3  # so that some prompts think and some answers end
 
-    def read(self, ids, cache):
+    def read(self, ids, cache=None):
+        if cache is None:
+            cache = shared.Long(1, len(ids))
+            cache.prefill(0, len(ids))
         h, n = self.embed[ids], len(ids)
         for b in range(6):
             h = cache.conv(h, self.w[b])
             thrice = [(h @ m[b]).view(n, 8, 128).repeat_interleave(3, 1) for m in (self.k, self.v)]
             h = torch.nn.functional.normalize(h + cache.mix((h @ self.q[b]).view(n, 24, 128), *thrice, (h @ self.bias[b]).view(n, 24, 16), self.proj[b], torch.zeros(n, 24)) @ self.back[b], dim=1) * 11
         return h
+
+    passes, pinned = 3, read
 
     def top(self, h):
         return (h @ self.out).argmax(1).tolist()
@@ -71,7 +76,7 @@ class Tied(Toy):
         super().__init__(seed)
         self.apart, self.words, self.sure, self.push = apart, torch.tensor(words), sure, torch.randn(10, 128, generator=torch.Generator().manual_seed(seed))
 
-    def read(self, ids, cache):
+    def read(self, ids, cache=None):
         score = torch.arange(10, 0, -1.).repeat(len(ids), 1)
         score[:, 8] = score[:, 7] - 1
         score[torch.isin(torch.tensor(ids), self.words), 8] += 1 + (self.apart if ids[-1] == REPLY and len(ids) > 2 else -self.apart)
@@ -147,6 +152,27 @@ class Shared(unittest.TestCase):
                     warm(apart, sure)
             with mock.patch.object(shared.Picks, 'argsort', lambda self, score, **how: torch.argsort(score, **how)), mock.patch.object(shared, 'check', lambda ok, why: None):
                 self.assertGreater(warm(1e-6, 0), 1)  # without the plain reading's experts, one such pick is a large gap
+
+    def test_the_check_of_the_cache_forgives_only_a_rare_pick_between_equal_experts_too(self):
+        make = torch.Generator().manual_seed(4)
+        rows = [torch.randint(6, 24, (n,), generator=make).tolist() + [5] + torch.randint(6, 24, (6,), generator=make).tolist() + [REPLY] for n in (90, 110)]
+        with torch.inference_mode():
+            plain, tied = Toy(4), Tied(4, 1e-6, [5], 99)  # one tied word in each prompt, read before the last six
+            tied.pinned = tied.read
+            for model in (plain, tied):
+                got = shared.qualify(model, None, rows)
+                self.assertEqual((got['three_pass'], got['positions'], got['lanes']), (0., 6, 2))
+                self.assertTrue(0 < got['cached'] < 1e-2)
+            for change in (dict(apart=1e-2), dict(words=torch.tensor([REPLY])), dict(pinned=Toy(5).read), dict(passes=2)):  # a wide lead, 2 ties in 1,200 late picks, another reader, fewer passes
+                model = Tied(4, 1e-6, [5], 99)
+                model.pinned = model.read
+                vars(model).update(change)
+                with self.assertRaises(ValueError):
+                    shared.qualify(model, None, rows)
+                self.assertIs(shared.cpu.t, torch)
+            real, wrong = shared.Cache.step, Toy(4)
+            with mock.patch.object(shared.Cache, 'step', lambda self, live: (real(self, live), self.pos.sub_(1))), self.assertRaises(ValueError):  # one place too early
+                shared.qualify(wrong, None, rows)
 
     def test_the_check_before_a_run_takes_the_shortest_and_the_longest_group(self):
         ready, group = self.prompts(5)
