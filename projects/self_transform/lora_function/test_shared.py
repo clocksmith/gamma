@@ -5,6 +5,7 @@ import sys
 import tempfile
 import types
 import unittest
+from unittest import mock
 
 HERE = Path(__file__).resolve().parent
 try:
@@ -13,7 +14,7 @@ except ImportError:
     torch = None
 if torch:
     WORDS = dict(THINK='<|content_thinking|>', END='<|end_message|>', MODEL='<|message_model|>', TEXT='<|content_text|>')
-    names = 'cpu', 'passes', 'think', 'inkling', 'common', 'generate', 'long', 'incremental', 'read_cases', 'shared'
+    names = 'cpu', 'passes', 'think', 'inkling', 'common', 'generate', 'long', 'incremental', 'read_cases', 'shared', 'device'
     real, path = {n: sys.modules.pop(n, None) for n in names}, list(sys.path)
     sys.path[:0] = [str(HERE.parent/x) for x in ('wgsl', 'inkling_warp_v12/turns', 'inkling_warp_v14')]
 
@@ -24,8 +25,9 @@ if torch:
     def note(file, row):
         with open(file, 'a') as f:
             f.write(json.dumps(row) + '\n')
-    sys.modules.update(cpu=types.SimpleNamespace(), passes=types.SimpleNamespace(Folded=None, qualify=None), think=types.SimpleNamespace(**WORDS), inkling=types.SimpleNamespace(TOKENIZER=None),
+    sys.modules.update(cpu=types.SimpleNamespace(), passes=types.SimpleNamespace(Folded=object, qualify=None), think=types.SimpleNamespace(**WORDS), inkling=types.SimpleNamespace(TOKENIZER=None),
                        common=types.SimpleNamespace(check=refuse, clock=lambda: 0, log=note, sha=None, write=None), read_cases=types.SimpleNamespace(need=refuse))
+    import device
     import generate
     import shared
     for n in names:
@@ -124,6 +126,22 @@ class Shared(unittest.TestCase):
         ready = [(f'q{n}', opens[n % 3] + [5 + n, 6, REPLY]) for n in range(6)]
         with torch.inference_mode():
             self.assertLess(shared.warm(model, shared.Shelf(ready, {i: n % 3 for n, (i, _) in enumerate(ready)}), ready[:3]), 1e-2)
+
+    def test_the_growing_cache_reads_as_the_plain_one_for_any_number_of_lanes(self):
+        model, make = Toy(8), torch.Generator().manual_seed(8)
+        with torch.inference_mode(), mock.patch.object(device, 'GROW', 3):
+            starts = [shared.Opening(model, torch.randint(5, 24, (n,), generator=make).tolist()) for n in (4, 1022, 9, 30)]
+            few, many = shared.lanes(starts, 1040), device.Wide([starts[j % 4] for j in range(30)], 1040)
+            self.assertEqual(many.kv[0].shape[3], 1025)
+            for k in range(12):
+                live = [j for j in range(30) if j % 4 != 2 or k < 5]  # one kind of lane stops early
+                few.step([j for j in live if j < 4])
+                many.step(live)
+                want = model.read([5 + (k + j) % 19 for j in live if j < 4], few)
+                got = model.read([5 + (k + j % 4) % 19 for j in live], many)
+                place = {j: n for n, j in enumerate(j for j in live if j < 4)}
+                self.assertLess(max(float((got[n] - want[place[j % 4]]).abs().max()) for n, j in enumerate(live)), 1e-4)
+            self.assertEqual(many.kv[0].shape[3], 1034)
 
     def test_the_shared_part_leaves_a_token_and_groups_stand_together(self):
         self.assertEqual([shared.common(x) for x in ([[5, 6, 7]], [[5, 6, 7], [5, 6, 7]], [[5, 6, 7], [5, 8, 7]], [[5, 6], [5, 6, 7]], [[5, 6], [7, 6]])], [2, 2, 1, 1, 0])
