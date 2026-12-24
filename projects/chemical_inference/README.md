@@ -47,6 +47,10 @@ From the open development cases, so none of this is a gate result. Seat 6A's sim
 - **Two corrections on December 24.** A measured binding energy is known to 0.14 kcal/mol, not 0.175: the source's figure is already a standard error (6A asked, 6C re-read the source). The scorer now reports a deceptive case without gating it, as the protocol says (found by 6A).
 - **Left out of the model.** A bridge that closes with one right arm and one wrong arm. 6B estimates it could weigh as much as an empty pocket on the cube. Nothing above includes it.
 
+## Page
+
+[simulatte.world/chemical-inference](https://simulatte.world/chemical-inference) runs three of the development cases in the browser and plays back their recorded development runs against binding-energy spread. Simulated, development cases, no gate scored.
+
 ## Run
 
 Python 3.12 or later, standard library only.
