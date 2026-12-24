@@ -16,10 +16,17 @@ on one resident Inkling 2 Mini. Stock Inkling supplies the control.
 ### What done means
 
 **The first result is one useful skill, held by a change to Inkling's stored
-weights.** With the LoRA removed, the change gets at least as many unseen
-questions right as the LoRA did. Undoing it restores every weight exactly.
+weights.** With the LoRA removed, the change matches or beats the LoRA on
+unseen questions. Undoing it restores every weight exactly.
 Examples in the prompt must not already give the skill, so Hemlock is practice.
 Then replace a second useful skill.
+
+**“Match” means at most 2 fewer right in 120 questions.** Set the margin for
+any other test size before the test starts. The owner approved this on
+2026-12-23 for the LoRA and for stock Inkling, in future tests only: results
+already graded stand. If two equally good models each miss about 1% of
+questions, luck alone puts one behind 36% of the time and more than 2 behind
+5% of the time.
 
 | Needed to | Checks |
 | --- | --- |
