@@ -1,0 +1,138 @@
+"""shared.py against generate.py with the real cache and a small random model: the same prompts must give the same answers and steps."""
+import json
+from pathlib import Path
+import sys
+import tempfile
+import types
+import unittest
+
+HERE = Path(__file__).resolve().parent
+try:
+    import torch
+except ImportError:
+    torch = None
+if torch:
+    WORDS = dict(THINK='<|content_thinking|>', END='<|end_message|>', MODEL='<|message_model|>', TEXT='<|content_text|>')
+    names = 'cpu', 'passes', 'think', 'inkling', 'common', 'generate', 'long', 'incremental', 'read_cases', 'shared'
+    real, path = {n: sys.modules.pop(n, None) for n in names}, list(sys.path)
+    sys.path[:0] = [str(HERE.parent/x) for x in ('wgsl', 'inkling_warp_v12/turns', 'inkling_warp_v14')]
+
+    def refuse(ok, why):
+        if not ok:
+            raise ValueError(why)
+
+    def note(file, row):
+        with open(file, 'a') as f:
+            f.write(json.dumps(row) + '\n')
+    sys.modules.update(cpu=types.SimpleNamespace(), passes=types.SimpleNamespace(Folded=None, qualify=None), think=types.SimpleNamespace(**WORDS), inkling=types.SimpleNamespace(TOKENIZER=None),
+                       common=types.SimpleNamespace(check=refuse, clock=lambda: 0, log=note, sha=None, write=None), read_cases=types.SimpleNamespace(need=refuse))
+    import generate
+    import shared
+    for n in names:
+        sys.modules.pop(n, None)
+        if real[n]:
+            sys.modules[n] = real[n]
+    sys.path[:] = path
+    SPECIAL = OPENER, END, REPLY, TEXT, STOP = 0, 1, 2, 3, 4
+
+
+class Toy:
+    """Six blocks of the real cache's attention and convolution with random weights. It is not a language model, only a reader with a memory."""
+
+    def __init__(self, seed, words=24):
+        make = torch.Generator().manual_seed(seed)
+
+        def rand(*shape):
+            return torch.randn(*shape, generator=make)
+        self.embed, self.out, self.w = rand(words, 128), rand(128, words) + 0, rand(6, 128, 1, 4) / 4
+        self.q, self.k, self.v, self.back = rand(6, 128, 3072) / 11, rand(6, 128, 1024) / 11, rand(6, 128, 1024) / 11, rand(6, 3072, 128) / 55
+        self.proj, self.bias = rand(6, 16, 1024), rand(6, 128, 24 * 16) / 11
+        self.out[:, [OPENER, END, STOP]] *= 1.3  # so that some prompts think and some answers end
+
+    def read(self, ids, cache):
+        h, n = self.embed[ids], len(ids)
+        for b in range(6):
+            h = cache.conv(h, self.w[b])
+            thrice = [(h @ m[b]).view(n, 8, 128).repeat_interleave(3, 1) for m in (self.k, self.v)]
+            h = torch.nn.functional.normalize(h + cache.mix((h @ self.q[b]).view(n, 24, 128), *thrice, (h @ self.bias[b]).view(n, 24, 16), self.proj[b], torch.zeros(n, 24)) @ self.back[b], dim=1) * 11
+        return h
+
+    def top(self, h):
+        return (h @ self.out).argmax(1).tolist()
+
+
+@unittest.skipUnless(torch, 'needs torch')
+class Shared(unittest.TestCase):
+    def prompts(self, seed):
+        """Three openings of different lengths, five questions each, in mixed order."""
+        make = torch.Generator().manual_seed(seed)
+
+        def ids(n):
+            return torch.randint(5, 24, (n,), generator=make).tolist()
+        opens = [ids(n) for n in (9, 31, 2)]
+        ready = [(f'q{n}', opens[n % 3] + ids(2 + n % 4) + [REPLY]) for n in range(15)]
+        return ready, {i: n % 3 for n, (i, _) in enumerate(ready)}
+
+    def both(self, seed):
+        model, (ready, group) = Toy(seed), self.prompts(seed)
+        out, tok = [], types.SimpleNamespace(decode=lambda ids, skip_special_tokens: ' '.join(map(str, ids)))
+        generate.WINDOW, generate.ANSWER = 90, 9
+        shelf = shared.Shelf(ready, group)
+        for serve in (lambda b, o: generate.serve(model, tok, b, SPECIAL, o), lambda b, o: shared.serve(model, tok, b, shelf, SPECIAL, o)):
+            with tempfile.TemporaryDirectory() as folder:
+                records = [serve(ready[n:n + 12], Path(folder)) for n in (0, 12)]
+                rows = [json.loads(x) for name in ('answers.jsonl', 'private.jsonl') for x in (Path(folder)/name).read_text().splitlines()]
+                out.append(([r['steps'] for r in records], [{k: v for k, v in r.items() if k not in ('wall_ns', 'shared_tokens')} for r in rows]))
+        return out, shelf
+
+    def test_the_same_prompts_give_the_same_answers_thoughts_and_steps(self):
+        thought = ended = 0
+        with torch.inference_mode():
+            for seed in range(12):
+                (plain, copied), _ = self.both(seed)
+                self.assertEqual(plain, copied)
+                thought += sum(r['think']['started'] for r in plain[1][:15])
+                ended += sum(r['ended'] for r in plain[1][:15])
+        self.assertTrue(0 < thought < 180 and 0 < ended < 180, (thought, ended))  # both roads were taken
+
+    def test_an_opening_is_read_again_only_when_a_batch_in_between_did_not_need_it(self):
+        with torch.inference_mode():
+            _, shelf = self.both(1)
+        self.assertEqual(shelf.read_tokens, sum(shelf.cut.values()))
+        self.assertTrue(all(shelf.cut[g] >= n for g, n in enumerate((9, 31, 2))))
+
+    def test_the_check_before_a_run_sees_a_wrong_copy(self):
+        ready, group = self.prompts(3)
+        with torch.inference_mode():
+            self.assertLess(shared.warm(Toy(3), shared.Shelf(ready, group), ready[:2]), 1e-2)
+            shelf = shared.Shelf(ready, group)
+            shelf.take(Toy(4), ready[:2])  # the opening as another model reads it
+            with self.assertRaisesRegex(ValueError, 'shared parity'):
+                shared.warm(Toy(3), shelf, ready[:2])
+
+    def test_the_check_before_a_run_takes_the_shortest_and_the_longest_group(self):
+        ready, group = self.prompts(5)
+        self.assertEqual([group[i] for i, _ in shared.ends(ready, group)], [2, 1])
+        self.assertEqual(shared.ends(ready[:1], group), ready[:1])
+        with self.assertRaises(ValueError):
+            shared.Shelf([('a', [5, 6]), ('b', [7, 6])], dict(a=0, b=0))
+
+    def test_openings_on_both_sides_of_the_window_give_the_same_answers(self):
+        """Most blocks see only the latest 1,024 positions."""
+        model, make = Toy(7), torch.Generator().manual_seed(7)
+        opens = [torch.randint(5, 24, (n,), generator=make).tolist() for n in (40, 1015, 1100)]
+        ready = [(f'q{n}', opens[n % 3] + [5 + n, 6, REPLY]) for n in range(6)]
+        with torch.inference_mode():
+            self.assertLess(shared.warm(model, shared.Shelf(ready, {i: n % 3 for n, (i, _) in enumerate(ready)}), ready[:3]), 1e-2)
+
+    def test_the_shared_part_leaves_a_token_and_groups_stand_together(self):
+        self.assertEqual([shared.common(x) for x in ([[5, 6, 7]], [[5, 6, 7], [5, 6, 7]], [[5, 6, 7], [5, 8, 7]], [[5, 6], [5, 6, 7]], [[5, 6], [7, 6]])], [2, 2, 1, 1, 0])
+        rows = [dict(id=i, messages=[dict(role='user', content=c)]) for i, c in zip('abcd', ('T1 Q: x', 'T2 Q: y', 'T1 Q: z', 'T2 Q: Q: w'))]
+        got, group = shared.grouped(rows, ' Q: ')
+        self.assertEqual(([r['id'] for r in got], group), (list('acbd'), dict(a=0, b=1, c=0, d=2)))
+        with self.assertRaises(ValueError):
+            shared.grouped([*rows, dict(id='e', messages=[dict(role='user', content='none')])], ' Q: ')
+
+
+if __name__ == '__main__':
+    unittest.main()

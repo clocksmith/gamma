@@ -18,7 +18,7 @@ except ImportError:
 if torch:
     sys.path.insert(0, str(HERE/'char'))
     import adapter
-    NAMES = dict(ask=(), cpu=(), generate=(), passes=(), common=('check', 'clock', 'log', 'sha', 'write'), inkling=('TOKENIZER',))
+    NAMES = dict(ask=(), cpu=(), generate=(), passes=(), shared=(), common=('check', 'clock', 'log', 'sha', 'write'), inkling=('TOKENIZER',))
     real = {n: sys.modules.get(n) for n in (*NAMES, 'think')}
     sys.modules.update({n: types.SimpleNamespace(**dict.fromkeys(x)) for n, x in NAMES.items()})
     sys.modules['think'] = types.SimpleNamespace(THINK='<|content_thinking|>', END='<|end_message|>', MODEL='<|message_model|>', TEXT='<|content_text|>')
@@ -161,7 +161,8 @@ GOOD = dict(prompts='p', weights='w', level='0.2', prefill=False, window=3072, a
             orders=[['stock', 'strong', 'lora'], ['strong', 'lora', 'stock'], ['lora', 'stock', 'strong']], parity=dict(three_pass=0., cached=1e-4, lanes=2, positions=6), switch_ns=1,
             **{k: quick_read.LOCKED[k] for k in ('model', 'tokenizer', 'torch')})
 OWN = dict(stock=dict(adapter=None, adapter_config=None, examples=None), strong=dict(adapter=None, adapter_config=None, examples='x', level='0.7', prompts='longer', window=4000),
-           lora=dict(adapter='l', adapter_config='c', examples=None))
+           few=dict(adapter=None, adapter_config=None, examples='x', prompts='shown', window=3900), lora=dict(adapter='l', adapter_config='c', examples=None))
+THREE = 'stock', 'strong', 'lora'
 
 
 class Read(unittest.TestCase):
@@ -184,7 +185,7 @@ class Read(unittest.TestCase):
 
     def read(self, stock, strong, lora, marks=None):
         """Each number is how many of the first questions that arm gets right."""
-        return quick_read.read(self.round, marks or {a: {i: n < right for n, i in enumerate(self.ids)} for a, right in zip(quick_read.ARMS, (stock, strong, lora))}, PINS)
+        return quick_read.read(self.round, marks or {a: {i: n < right for n, i in enumerate(self.ids)} for a, right in zip(THREE, (stock, strong, lora))}, PINS)
 
     def test_a_large_gain_over_strong_stock_is_kept(self):
         self.arms(lora=500)
@@ -226,7 +227,7 @@ class Read(unittest.TestCase):
     def test_a_missing_mark_or_one_that_is_not_true_or_false_is_refused(self):
         self.arms()
         for change in (lambda m: m['lora'].pop('q00'), lambda m: m['stock'].update(q00=1), lambda m: m.pop('strong')):
-            marks = {a: dict.fromkeys(self.ids, True) for a in quick_read.ARMS}
+            marks = {a: dict.fromkeys(self.ids, True) for a in THREE}
             change(marks)
             with self.assertRaises(ValueError):
                 self.read(0, 0, 0, marks)
@@ -248,6 +249,49 @@ class Read(unittest.TestCase):
             self.arm('strong', 400, **bad)
             with self.subTest(bad), self.assertRaises(ValueError):
                 self.read(3, 3, 3)
+
+    def cheap(self, arms, right, few=150, lora=200, **bad):
+        """A round with the cheap arm, stock at the LoRA's effort with the examples."""
+        turns = [arms[n % len(arms):] + arms[:n % len(arms)] for n in range(3)]
+        for a in arms:
+            self.arm(a, dict(stock=300, strong=400, few=few, lora=lora)[a], orders=turns, **(bad if a == 'few' else {}))
+        return self.read(0, 0, 0, {a: {i: n < k for n, i in enumerate(self.ids)} for a, k in zip(arms, right)})
+
+    def test_a_lora_that_costs_more_than_the_cheap_arm_is_dropped(self):
+        four = ['stock', 'strong', 'few', 'lora']
+        self.assertEqual(self.cheap(four, (12, 31, 30, 31))['verdict'], 'drop')
+        self.assertEqual(self.cheap(four, (12, 31, 30, 31), few=250)['verdict'], 'keep, for cost')
+        self.assertEqual(self.cheap(four, (12, 31, 20, 31))['verdict'], 'keep, for cost')
+
+    def test_a_round_can_leave_out_strong_stock(self):
+        out = self.cheap(['stock', 'few', 'lora'], (10, 14, 22))
+        self.assertEqual((out['verdict'], out['rival'], set(out['against'])), ('keep', 'few', {'stock', 'few'}))
+        self.assertEqual(self.cheap(['stock', 'few', 'lora'], (10, 22, 22))['verdict'], 'drop')
+
+    def test_the_cheap_arm_runs_at_the_authors_setting_with_the_examples(self):
+        for bad in (dict(level='0.7'), dict(prefill=True), dict(examples=None), dict(prompts='p'), dict(window=3072), dict(adapter='l')):
+            with self.subTest(bad), self.assertRaises(ValueError):
+                self.cheap(['stock', 'few', 'lora'], (3, 3, 3), **bad)
+
+    def test_shared_openings_must_be_checked_and_the_same_in_every_arm(self):
+        whole = dict(share='Q: ', shared_gap=1e-5, shared_tokens=900)
+        marks = {a: dict.fromkeys(self.ids, True) for a in THREE}
+
+        def arms(lora):
+            for a in THREE:
+                self.arm(a, 200, **(lora if a == 'lora' else whole))
+            return self.read(0, 0, 0, marks)
+        self.assertEqual(arms(whole)['verdict'], 'drop')
+        for bad in (dict(share='A: '), dict(share=None), dict(share=None, shared_gap=None, shared_tokens=None), dict(shared_gap=None), dict(shared_gap=1e-2), dict(shared_gap=-1.), dict(shared_gap=float('nan')),
+                    dict(shared_gap=0), dict(shared_tokens=0), dict(shared_tokens=None), dict(shared_tokens=True)):
+            with self.subTest(bad), self.assertRaises(ValueError):
+                arms(whole | bad)
+
+    def test_an_arm_that_ran_cannot_be_left_out_of_the_marks(self):
+        self.cheap(['stock', 'strong', 'few', 'lora'], (12, 31, 30, 31))
+        for left in (THREE, ('stock', 'few', 'lora'), ('stock', 'lora'), ('few', 'lora')):
+            with self.subTest(left), self.assertRaises(ValueError):
+                self.read(0, 0, 0, {a: dict.fromkeys(self.ids, True) for a in left})
 
     def test_a_repeated_answer_is_refused(self):
         self.arms()

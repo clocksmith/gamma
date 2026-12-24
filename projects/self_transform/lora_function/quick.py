@@ -1,11 +1,12 @@
 """QUICK.md's round: two stock arms and one public LoRA answer the same questions, taking turns batch by batch in one process.
 
-usage: quick.py OUT REQUESTS.jsonl EXAMPLES.jsonl --adapter FOLDER --level LEVEL [--strong LEVEL] --window N --answer N [--arms ARM...] [--prefill] [--count]
+usage: quick.py OUT REQUESTS.jsonl EXAMPLES.jsonl --adapter FOLDER --level LEVEL [--strong LEVEL] --window N --answer N [--arms ARM...] [--share TEXT] [--prefill] [--count]
 `stock` and `lora` run at the author's setting. `strong` is stock at a higher effort with solved examples as earlier turns of the chat, and
 `few` is stock at the author's setting with the same examples. Row 14's pins name this file as it was before `few` and --arms were added.
 Each request is an id and its messages, system turns before the user's. Each example is a question, a thought or null, and an answer. The
 prompt is what the model's own chat template renders. --prefill opens the answer for every arm but `strong`, as some authors do, so they cannot
-think first. Without it even level "none" leaves that to the model. The windows of `strong` and `few` grow by what the examples add. Runs from the folder that holds cost.py and ceam/ask.py. No answer key enters this process.
+think first. Without it even level "none" leaves that to the model. The windows of `strong` and `few` grow by what the examples add.
+--share reads what questions with the same text before the last TEXT have in common once for each arm (shared.py). Runs from the folder that holds cost.py and ceam/ask.py. No answer key enters this process.
 """
 import argparse
 from hashlib import sha256
@@ -28,6 +29,7 @@ import think
 from common import check, clock, log, sha, write
 from cost import marks, rotation
 from inkling import TOKENIZER
+import shared
 
 ARMS = ('stock', 'strong', 'few', 'lora')
 SHOWN = ('strong', 'few')  # stock with the solved examples
@@ -128,8 +130,10 @@ def execute(args):
     check(rows and len({r['id'] for r in rows}) == len(rows) and all(set(r) == {'id', 'messages'} for r in rows), 'requests hold an id and messages')
     shown = [json.loads(x) for x in args.examples.read_text().splitlines()]
     check(shown and not {x['question'] for x in shown} & {r['messages'][-1]['content'] for r in rows}, 'an example is one of the questions')
-    arms, efforts = args.arms, list(LEVELS)
-    check(len(set(arms)) == len(arms) > 1, 'arms')
+    if args.share:
+        rows, group = shared.grouped(rows, args.share)
+    arms, efforts = [a for a in ARMS if a in args.arms], list(LEVELS)
+    check(len(arms) == len(args.arms) and {'stock', 'lora'} <= set(arms) and len(arms) > 2, 'a round needs stock, the LoRA and an arm with examples')
     check('strong' not in arms or args.strong and efforts.index(args.strong) > efforts.index(args.level), 'strong stock needs more effort')
     plain = [(r['id'], prompt(tok, r, LEVELS[args.level], args.window, args.answer)) for r in rows]
     ready, level, window = {}, {}, {}
@@ -140,6 +144,9 @@ def execute(args):
             window[a] += max(len(b) - len(p) for (_, p), (_, b) in zip(plain, ready[a]))
     check(max(window.values()) <= 8192, 'window')
     print(len(rows), 'questions, longest prompt', {a: max(len(p) for _, p in ready[a]) for a in arms}, 'windows', window, flush=True)
+    shelf = {a: shared.Shelf(ready[a], group) for a in arms} if args.share else None
+    if args.share:
+        print('tokens read once', {a: sum(x.cut.values()) for a, x in shelf.items()}, 'of', {a: sum(len(p) for _, p in ready[a]) for a in arms}, flush=True)
     if args.count:
         return
     lora, image = pairs(args.adapter)
@@ -158,12 +165,15 @@ def execute(args):
     def restored():
         check(all(x[k] is stock[i][k] for i, x in enumerate(model.layers) for k in x), 'undo')
 
-    parity, spent, switch, steps, orders = {}, dict.fromkeys(arms, 0), dict.fromkeys(arms, 0), dict.fromkeys(arms, 0), []
+    parity, gaps, spent, switch, steps, orders = {}, {}, dict.fromkeys(arms, 0), dict.fromkeys(arms, 0), dict.fromkeys(arms, 0), []
     forced = marks(special, '0')
     for a in arms:
         (args.output/a).mkdir(mode=0o700)
         with on(a):
             parity[a] = passes.qualify(model, tok, checks)
+            if args.share:
+                gaps[a] = shared.warm(model, shared.Shelf(ready[a], group), shared.ends(ready[a], group))
+                print(a, 'shared gap', gaps[a], flush=True)
         restored()
     for n in range(0, len(rows), generate.LANES):
         orders.append(rotation(arms, n // generate.LANES))
@@ -172,7 +182,8 @@ def execute(args):
             begin = clock()
             with on(a):
                 put = clock()
-                record = generate.serve(model, tok, ready[a][n:n + generate.LANES], forced if args.prefill and a != 'strong' else special, args.output/a)
+                batch, marked = ready[a][n:n + generate.LANES], forced if args.prefill and a != 'strong' else special
+                record = shared.serve(model, tok, batch, shelf[a], marked, args.output/a) if args.share else generate.serve(model, tok, batch, marked, args.output/a)
                 done = clock()
             restored()
             end = clock()
@@ -191,7 +202,7 @@ def execute(args):
             count=len(rows), data=data, adapter=sha(args.adapter/'adapter_model.safetensors') if a == 'lora' else None,
             adapter_config=sha(args.adapter/'adapter_config.json') if a == 'lora' else None,
             sites=sorted({s for _, s in lora}) if a == 'lora' else None, image_weights_skipped=image if a == 'lora' else None, weights=start,
-            answers=sha(out/'answers.jsonl'), batches=sha(out/'batches.jsonl'), steps=steps[a], serve_ns=spent[a], switch_ns=switch[a], orders=orders, parity=parity[a], lanes=generate.LANES, threads=6,
+            answers=sha(out/'answers.jsonl'), batches=sha(out/'batches.jsonl'), steps=steps[a], serve_ns=spent[a], switch_ns=switch[a], orders=orders, share=args.share, shared_tokens=shelf[a].read_tokens if args.share else None, shared_gap=gaps.get(a), parity=parity[a], lanes=generate.LANES, threads=6,
             modules=loaded, cpu_seconds=time.process_time(),
             prompts=sha256(''.join(str(p) for _, p in ready[a]).encode()).hexdigest()))
 
@@ -204,6 +215,7 @@ if __name__ == '__main__':
     p.add_argument('--adapter', type=Path, required=True)
     p.add_argument('--level', choices=LEVELS, required=True)
     p.add_argument('--strong', choices=LEVELS)
+    p.add_argument('--share', metavar='TEXT', help='read what questions have in common before the last TEXT once for each arm')
     p.add_argument('--arms', nargs='+', choices=ARMS, default=['stock', 'strong', 'lora'])
     p.add_argument('--window', type=int, required=True)
     p.add_argument('--answer', type=int, required=True)

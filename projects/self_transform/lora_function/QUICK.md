@@ -48,7 +48,7 @@ Row 10 was the other hope, for a fault in 12% of replies. The fault all but goes
 
 Row 14's run was interrupted after 12 questions in each arm. Those answers stay unmarked, and it has not been restarted.
 
-Row 49 needs more than 32 questions. If its whole gain survives, 32 questions would show it 17% of the time and 128 would 74% of the time, by a reviewer's count from the author's fixed and broken answers. Its round also needs an arm that this page forgot: stock at the LoRA's own effort with the three examples. On [#3](state/examples/RESULT.md) that cheap arm gave most of the saving.
+[Row 49](quick/sql/PLAN.md) needs more than 32 questions. If its whole gain survives, 32 questions would show it 17% of the time and 128 would 74% of the time, by a reviewer's count from the author's fixed and broken answers. Its round also needs an arm that this page forgot: stock at the LoRA's own effort with the three examples. On [#3](state/examples/RESULT.md) that cheap arm gave most of the saving.
 
 Beside it we screen a skill that we would [teach ourselves](calls/PLAN.md).
 
