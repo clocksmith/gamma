@@ -42,7 +42,7 @@ Two reviewers read the authors' published replies, tables and weight headers for
 | 23 | The scorer wants six exact keys. The prompt calls four of them optional | Dropped |
 | 28 | By meaning the LoRA is 8 of 1,302 worse on answerable questions and 4 of 441 better at abstaining. The rest is one fixed sentence and citing every sentence | Dropped |
 | 11 | A renamed copy of the given function passes, and the author cut stock off at 1,024 tokens | Dropped unless the checker also measures speed |
-| 49 | Better queries, or habits of the key. The author never tried examples or thinking | Next, on 128 questions |
+| 49 | Better queries, or habits of the key. The author never tried examples or thinking | [Kept for round 2](quick/sql/RESULT.md): 109 of 128 right against 97, but 115 against 111 when the form of the result is forgiven |
 
 Row 10 was the other hope, for a fault in 12% of replies. The fault all but goes away when replies are not sampled at random: 1 of 40 for stock and 2 of 40 for the LoRA. That is free, and we already do it.
 
@@ -50,7 +50,7 @@ Row 14's run was interrupted after 12 questions in each arm. Those answers stay 
 
 [Row 49](quick/sql/PLAN.md) needs more than 32 questions. If its whole gain survives, 32 questions would show it 17% of the time and 128 would 74% of the time, by a reviewer's count from the author's fixed and broken answers. Its round also needs an arm that this page forgot: stock at the LoRA's own effort with the three examples. On [#3](state/examples/RESULT.md) that cheap arm gave most of the saving.
 
-Beside it we screen a skill that we would [teach ourselves](calls/PLAN.md).
+Beside it we screened a skill that we would have taught ourselves, calling Reploid's tools. [Stock can already do it](calls/RESULT.md) once it is shown how.
 
 ## The skills, in order
 
