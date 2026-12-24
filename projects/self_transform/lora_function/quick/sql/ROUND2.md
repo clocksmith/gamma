@@ -105,6 +105,8 @@ Fixed before the run:
 
 ### On the CPU
 
+[PINS2.sha256](PINS2.sha256) names every file of the round's folder. `quick.py`, `shared.py` and `quick.sh` are newer than in round 1. With them, a practice round of eight made-up questions ran through all five arms on the CPU on 2026-12-24. The LoRA's eight answers were the same as with the older files.
+
 **`stock` and `few` are not run again, if the LoRA repeats itself.** Their prompts, settings, batches and weights would be the same, and the decoding is greedy. But two experts can score so alike that rounding picks between them, so sameness has to be seen. The LoRA runs again for 20 minutes. If all 128 of its answers are the same as before, round 1's answers for `few` and `stock` stand. If one differs, `few`, `stock` and the LoRA are run again before any mark, and that LoRA has to match this round's. If it does not either, all seven arms run in one process.
 
 [rule2.py](rule2.py) refuses to read round 1's arms unless the LoRA's answers and its weights are the same in both runs. The seconds of the two runs are not compared.
