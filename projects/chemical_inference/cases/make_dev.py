@@ -21,7 +21,7 @@ KINETICS = {"k_off": 1.0, "k_h": 1.0, "k_close": 10.0, "k_flip": 1.0}
 PETERSEN_FIELD_SEED = 16
 CUBE_FIELD_SEED = 18
 CROSSTALK = 0.001
-SIGMA_GRID = [0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4]
+SIGMA_GRID = [0.01, 0.02, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4]
 
 
 def standard(draws: int, seed: int) -> dict:

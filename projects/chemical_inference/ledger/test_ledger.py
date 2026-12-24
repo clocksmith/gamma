@@ -124,6 +124,11 @@ class ClosureSelection(unittest.TestCase):
             target, decoy = c.survival(8), c.survival(7, 1, 0)
             self.assertLessEqual(target / decoy, target / (c.circle_recovery * anyway) * (1 + 1e-12))
             self.assertLessEqual(target / decoy, c.discrimination)
+        # With repeated digestion the cap uses the circle's survival over all digestions.
+        worn = funnel.Closure(1.7, 1e9, circle_recovery=0.8, linear_leak=0.0, closed_anyway=1e-3)
+        ratio = worn.survival(8, digest_passes=2) / worn.survival(7, 1, 0, digest_passes=2)
+        self.assertLessEqual(ratio, worn.survival(8, digest_passes=2) / (0.8 ** 2 * 1e-3) * (1 + 1e-12))
+        self.assertGreater(ratio, worn.survival(8, digest_passes=2) / (0.8 * 1e-3))
         # The discussed mark of 1e5 at 20 percent yield needs that route below 2e-6.
         exposure = funnel.exposure_for_yield(8, 0.2)
         ok = funnel.Closure(exposure, 1e9, closed_anyway=1e-6)

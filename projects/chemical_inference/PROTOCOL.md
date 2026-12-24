@@ -2,7 +2,7 @@
 
 [INTENT](INTENT.md) · [GOALS](GOALS.md) · [README](README.md)
 
-**Status: draft 1. Nothing is frozen.** Draft 1 takes in seat 6A's 24 comments on draft 0, seat 6B's 19 challenges and the rulings that followed. Thresholds marked *choice* were set after looking at development cases. They are choices, not findings. Seat 6C freezes the text by recording the commit and SHA-256 in the README's freeze record. A change after a freeze is a new freeze.
+**Status: draft 2. Nothing is frozen.** It takes in seat 6A's 24 comments on draft 0, seat 6B's 19 challenges, the rulings that followed, and 6A's five points on draft 1. Thresholds marked *choice* were set after looking at development cases. They are choices, not findings. Seat 6C freezes the text by recording the commit and SHA-256 in the README's freeze record. A change after a freeze is a new freeze.
 
 This file is the whole contract between the seats. It defines two models, the cases, the gates and the file formats. Everything here is a statement about a model. None of it is a statement about a laboratory.
 
@@ -119,7 +119,7 @@ Each is an assumption of the model, not a fact about any chemistry: a buffered b
 
 A perturbed system keeps the form above with other loads and factors, so A1, A2 and A4 still hold. A3 does not, and that gap is what the noise gate measures.
 
-- **P1, dosing.** Each bridge and field load is multiplied by `exp(dose_sigma * g)`, `g` standard normal.
+- **P1, dosing.** Each bridge and field load is multiplied by `exp(dose_sigma * g)`, `g` standard normal. A dosed load may pass 1. It is not clipped.
 - **P2, binding-energy spread.** Each factor `d_i`, `d_j`, `d_c` and each field factor `d` is `exp(g * sigma / RT)`, `RT = 0.593` kcal/mol, independently.
 - **Draw order.** `random.Random(seed)` and `gauss(0, 1)`. For each draw: the P1 block, for each edge in case order over `(a, b)` = `++, +-, -+, --`, then for each unit `y(+)`, `y(-)`; then the P2 block in the same order, with `d_i`, `d_j`, `d_c` for each species and `d` for each field ligand. Every number is drawn, also for zero loads. Measurement errors come from a second stream, `random.Random(seed + 1000000)`: one block for each draw, in P2's order.
 - **Sweep.** The same P2 block is reused at each `sigma` in the case's `sigma_grid`, scaled by that `sigma`. P1 and `c` stay at the case's values.
@@ -138,7 +138,7 @@ Calibration and filler are costs per scaffold design and belong in the ledger.
 - **Bits lost** `= -log2( p_A(G) / p*(G) )`, signed. One bit lost is half the correct molecules. This measures **search**, and can be negative for a design that samples badly. It is never called exactness. The blank's bits lost is printed beside it.
 - **Mode share**: the share of draws whose most probable state under `p_A` is in `G`.
 - **Percentiles** are nearest rank: of `N` values sorted upward, quantile `q` is the value at position `ceil(q N)`. The median is `q = 0.5`.
-- **Tolerance**, uncalibrated, at each `sigma` of the grid: median and 95th percentile of total variation and of bits lost, and the mode share. The sampling tolerance is the largest grid `sigma` at which, and below which, total variation has median at most 0.05 and 95th percentile at most 0.10 (*choice*). The search tolerance is the same with bits lost at most 1 and 3.3 (*choice*). Zero when the smallest grid value fails.
+- **Tolerance**, uncalibrated, at each `sigma` of the grid: median and 95th percentile of total variation and of bits lost, and the mode share. The sampling tolerance is the largest grid `sigma` at which, and below which, total variation has median at most 0.05 and 95th percentile at most 0.10 (*choice*). The search tolerance is the same with bits lost at most 1 and 3.3 (*choice*). Zero means below the grid's first value.
 - From exact stochastic simulation, sampled at fixed spacing in simulated **time**, never every so many events: events per flip; the integrated autocorrelation time `tau = 1 + 2 * sum of autocorrelations`, taken as the largest among the energy, every spin and every edge product, in time and in events (`tau` in time times mean events per unit time); events per independent sample; and events to first reach `G` from random spins and empty pockets over 1,000 runs, a start inside `G` counting as zero.
 
 ## Model F: selection funnel
@@ -148,17 +148,17 @@ Calibration and filler are costs per scaffold design and belong in the ledger.
 - A molecule has `N` sites, each matched, mismatched or open.
 - **Per-site depletion.** Every site that is not matched is exposed: `u = mismatched + open`. A molecule survives one pass with probability `r * s^u`. Enrichment between neighbouring counts is `E = 1/s`.
 - **Closure.** Each site seals independently with probability `q = 1 - exp(-a / D)`, where `a` is the seal exposure and `D` is 1 for a matched site, the discrimination for a mismatched site and the open discrimination for an open site, each at least 1. A null open discrimination means an open site never seals. A molecule is closed with probability `closed_anyway + (1 - closed_anyway) * (product of q over its sites)`: `closed_anyway`, default 0, is a route to a closed circle that ignores the sites. Closed molecules survive digestion with probability `c`, all others with probability `l`, and `l <= c`.
-- **Passes.** `digestions` repeats digestion after one sealing step: `c` and `l` are raised to that power. `rechallenges` is the total number of challenges, so 1 means one round. Each challenge repeats the whole pass on a fresh copy of each survivor, which needs a heritable record of the state, and survival is the one-challenge survival to that power. For depletion `digestions` must be 1.
+- **Passes.** `digestions` repeats digestion after one sealing step: `c` and `l` are raised to that power. `rechallenges` is the total number of challenges, so 1 means one round. Each challenge repeats the whole pass on a fresh copy of each survivor, which needs a heritable record of the molecule's site pattern, and survival is the one-challenge survival to that power. For depletion `digestions` must be 1.
 - **Odds enrichment** of the class named `target`: its survival over the prior-weighted mean survival of all other classes.
 - **Search budget.** With `N_rep` replicas, miss probability `delta` and `L = ln(1/delta)`: a target with prior `2^-b`, survival `Y` and odds enrichment `E_tot` against the whole pool is found with `R` reads when `N_rep 2^-b Y >= L` and `2^-b E_tot (R - L) / L >= 1`.
 
 ### Claims to prove or refute
 
-- **F1.** In one challenge, enrichment over a decoy with one mismatched site never exceeds the discrimination, for any exposure, leak and site count. Over `R` challenges the bound is the discrimination to the power `R`. With `closed_anyway > 0` it also never exceeds the target's survival over `c * closed_anyway`.
+- **F1.** In one challenge, enrichment over a decoy with one mismatched site never exceeds the discrimination, for any exposure, leak and site count. Over `R` challenges the bound is the discrimination to the power `R`. With `closed_anyway > 0` it also never exceeds the target's survival over `(c^digestions * closed_anyway)^rechallenges`.
 - **F2.** With a null open discrimination, a target with one or more open sites gets enrichment 1 over decoys that also have an open site and at most 1 over any other decoy. With a finite open discrimination it can close, and the claim does not hold.
 - **F3.** Repeating digestion alone does not multiply enrichment against decoys that sealed.
 - **F4.** Under per-site depletion a target with `u` exposed sites keeps `r * E^-u` per pass.
-- **F5, readout of a Model A instance.** Take the states from `p_A`. Each edge is one site. In the **ideal quench** variant a satisfied edge is matched and an unsatisfied edge is open; this assumes some step bridges every satisfied edge before selection. In the **snapshot** variant an edge is matched only if bridged at that instant, with probability `K2 x d_i d_j d_c / Z_e(s_i, s_j)` for the species `B(e, s_i, s_j)` under the case's loads, independently over edges, and open otherwise. For both variants report, by exact enumeration: `p_A(G)`; the survival of `G`; the share of `G` among survivors; the expected number of surviving `G` molecules for the case's `replicas`; and for each read depth the expected `G` reads and whether both search-budget conditions hold. With unequal couplings the state with fewest open sites need not be a ground state. The report shows what the operator selects, not what we wish it selected.
+- **F5, readout of a Model A instance.** Take the states from `p_A`. Each edge is one site. In the **ideal quench** variant a satisfied edge is matched and an unsatisfied edge is open; this assumes some step bridges every satisfied edge before selection. In the **snapshot** variant an edge is matched only if bridged at that instant, with probability `K2 x d_i d_j d_c / Z_e(s_i, s_j)` for the species `B(e, s_i, s_j)` under the case's loads, independently over edges, and open otherwise. That pattern is drawn once and inherited: with re-challenges a molecule's survival is its pattern's one-challenge survival to that power, averaged over patterns. For both variants report, by exact enumeration: `p_A(G)`; the survival of `G`, weighted by `p_A` over its states; the share of `G` among survivors; the expected number of surviving `G` molecules for the case's `replicas`; and for each read depth `R`, drawn with replacement, the expected `G` reads `R * share`, and `found`: true when `replicas * p_A(G) * survival of G >= L` and `R * share >= L`. With unequal couplings the state with fewest open sites need not be a ground state. The report shows what the operator selects, not what we wish it selected.
 
 ## Cases
 
@@ -167,7 +167,8 @@ Calibration and filler are costs per scaffold design and belong in the ledger.
   - at least twelve Model A cases: two or more with one to three edges, so the microstate chain can be built; the rest on K3,3, the Petersen graph, the four-dimensional cube and one graph of 6B's choosing;
   - eight or more with a perturbation, at 2,000 draws for `n <= 10` and 500 for `n = 16`. Six or more of those are **gated**: `n >= 10`, a non-zero field on every unit, one ground state, `|J|` between 0.5 and 1.2, `K2 = 100`, and a blank that loses at least 7 bits (*choice*);
   - three or more **deceptive**: fields non-zero, and no sequence of strictly downhill single flips from the field-aligned state reaches a ground state. They are reported, not gated;
-  - stochastic checks only with `n <= 6`, `|J|` between 0.4 and 0.6 and at most 20,000 samples, so a run finishes and a wrong coupling is detectable;
+  - stochastic checks only on cases with at most three edges and `|J|` between 0.4 and 0.8, or frustrated cases with `n <= 6` and `|J|` between 0.4 and 0.6; at most 20,000 samples. A run then finishes and a wrong coupling is detectable;
+  - no zero coupling, no instance whose every state is a ground state, and no Model F case in which no decoy survives;
   - at least twelve Model F cases, two or more with `closed_anyway > 0`. For each operator and each kind of pass (one digestion, repeated digestion, re-challenge) one or more cases where every class expects 1,000 survivors or more, so the simulation check has power;
   - at least four readout cases, one or more on an instance with no frustration.
 - 6B sends 6C the SHA-256 of the holdout manifest before 6A freezes. The cases themselves stay with 6B until then.
@@ -192,15 +193,15 @@ Model A case, schema `gamma.chemical_inference.case/v2`:
  "stochastic": {"samples": 20000, "seed": 1}}
 ```
 
-`perturbation` is `null` or `{"dose_sigma": 0.02, "energy_sigma_kcal": 0.25, "draws": 2000, "seed": 1, "calibration_error_kcal": [0.05, 0.1], "sigma_grid": [0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4]}`. `stochastic` is `null` when a case is exact only. `crosstalk` is a property of the design and applies with or without a perturbation.
+`perturbation` is `null` or `{"dose_sigma": 0.02, "energy_sigma_kcal": 0.25, "draws": 2000, "seed": 1, "calibration_error_kcal": [0.05, 0.1], "sigma_grid": [0.01, 0.02, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4]}`. `stochastic` is `null` when a case is exact only. `crosstalk` is a property of the design and applies with or without a perturbation.
 
 Model A result, from both seats unless marked:
 
 - `exact_marginal` and `target_marginal`: lists of `2^n` probabilities; bit `i` of the index is set when `s_i = +1`. `exact_marginal` is the system with A3 doses and the case's `c`.
-- `tv`, `bits_lost`, `ground_states` (sorted state indices), `gap`, `blank_bits_lost`, `mode_in_ground_states`, `effective_J`, `effective_h`, `coupling_ceiling`.
-- `chain`, for cases with at most three edges: `states`, `transitions`, `unpaired`, `detailed_balance_residual`, `communicating_classes`, `marginal_max_error`.
-- `relaxation`, for `n <= 10`: the A5 chain's relaxation time and heat-bath Glauber's.
-- `perturbed`, when asked: `uncalibrated`, `calibrated` and `calibrated_with_error` (keyed by the error written as a number, such as `"0.05"`), each with `tv`, `bits_lost` and `mode_in_ground_states` as lists over draws; `couplings_out_of_reach`; and `tolerance` with `sigma`, `median_tv`, `p95_tv`, `median_bits_lost`, `p95_bits_lost` and `mode_share` as lists over the grid, plus `sampling_tolerance` and `search_tolerance`.
+- `tv`, `bits_lost`, `ground_states` (sorted state indices), `gap` (null if every state is a ground state), `blank_bits_lost`, `mode_in_ground_states`, `effective_J` (a list in case edge order), `effective_h` (a list over units), `coupling_ceiling`.
+- `chain`, for cases with at most three edges: `states`, `transitions` (directed moves), `unpaired`, `detailed_balance_residual`, `communicating_classes`, `marginal_max_error`.
+- `relaxation`, for `n <= 10`: `slow_flip.relaxation_time` for the A5 chain and `glauber.relaxation_time` for heat-bath Glauber.
+- `perturbed`, when asked: `uncalibrated`, `calibrated` and `calibrated_with_error` (keyed by the error written as a number, such as `"0.05"`), each with `tv`, `bits_lost` and `mode_in_ground_states` as lists over draws; `couplings_out_of_reach`, a list over draws, at the top of `perturbed` for perfect calibration and inside each `calibrated_with_error` block; and `tolerance` with `sigma`, `median_tv`, `p95_tv`, `median_bits_lost`, `p95_bits_lost` and `mode_share` as lists over the grid, plus `sampling_tolerance` and `search_tolerance`.
 - `stochastic`, 6A only, when asked: `samples`, `sample_spacing_time`, `events`, `events_per_flip`, `tau_time`, `tau_events`, `state_counts` (`2^n` counts), `first_passage_events`.
 
 Model F case, schema `gamma.chemical_inference.funnel-case/v1`:
@@ -215,7 +216,7 @@ Model F case, schema `gamma.chemical_inference.funnel-case/v1`:
  "molecules": 1000000, "seed": 1}
 ```
 
-`closure` may carry `closed_anyway`. For `"operator": "depletion"` replace `closure` with `{"per_site_survival": 0.5, "base_recovery": 1.0}`. `molecules` is simulated for each class. Model F result: `classes`, a list in case order of `{"name", "survival_exact"}`, with `survivors` and `molecules` added by 6A; plus `odds_enrichment`.
+`closure` may carry `closed_anyway`. For `"operator": "depletion"` replace `closure` with `{"per_site_survival": 0.5, "base_recovery": 1.0}`. `molecules` is simulated for each class. Model F result: `classes`, a list in case order of `{"name", "survival_exact"}`, with `survivors` and `molecules` added by 6A; plus `odds_enrichment` (null if no other class survives).
 
 Readout case, schema `gamma.chemical_inference.readout-case/v1`: `id`; `ising`, a whole Model A case whose perturbation is null; `operator` with its settings and `passes` as in a Model F case; `replicas`; `reads`, a list; `miss_probability`. The result holds `snapshot` and `ideal_quench`, each with `p_ground`, `ground_survival`, `ground_share_after`, `expected_ground_survivors`, and `reads` as a list of `{"reads", "expected_ground_reads", "found"}`.
 
@@ -227,8 +228,9 @@ A seat may propose a change to these formats on the bus before the freeze.
 
 1. 6A's and 6B's exact marginals agree to `1e-12` in every entry, and both are within `1e-10` total variation of `p*`.
 2. For cases with at most three edges, both seats' microstate chains have the same number of states and transitions, every transition paired, a detailed-balance residual below `1e-12`, and one communicating class.
-3. Where the case asks for it, 6A's stochastic run matches 6B's exact marginal: a chi-square test on the histogram over all `2^n` states (states pooled to an expected count of five) with `p >= 0.001` divided by the number of such cases, and every spin mean and edge correlation within 4.5 standard errors. As a control, the same test must reject the target law of the same case with every coupling multiplied by 1.2, and, when a field is non-zero, with every field's sign flipped. The scorer computes both.
-4. For perturbed cases, 6A's and 6B's total variation and bits lost agree draw by draw to `1e-9`, for every kind of dosing.
+3. Where the case asks for it, 6A's stochastic run, with samples at least three `tau` apart in time (*choice*: one decaying mode then keeps a correlation near 0.25 percent), matches 6B's exact marginal: a chi-square test on the histogram over all `2^n` states (states pooled to an expected count of five) with `p >= 0.001` divided by the number of such cases, and every spin mean and edge correlation within 4.5 standard errors. As a control, the same test must reject the target law of the same case with every coupling multiplied by 1.2, and, when a field is non-zero, with every field's sign flipped. The scorer computes both.
+4. For perturbed cases, 6A's and 6B's total variation and bits lost agree draw by draw to `1e-9`, for every kind of dosing, and so do the tolerance sweep and the edges out of reach.
+5. The seats agree to `1e-9` on the effective couplings and fields, and with the scorer on the ground states, the gap, the blank's bits lost and the coupling ceiling.
 
 **G1 noise.** Two results, sampling and search, from the gated cases. Each compares the worst case's tolerance with the ledger's sourced figures for how well a binding energy is known: designed from sequence, measured pair by pair, and between two syntheses of one sequence. Those figures come from free strands in solution. Carrying them to a pocket on a scaffold is an extrapolation, so by INTENT they can fail a design but cannot pass one. The result is one of:
 

@@ -29,6 +29,7 @@ RESIDUAL = 1e-12          # detailed balance
 PER_DRAW = 1e-9           # perturbed values, draw by draw
 RELATIVE = 1e-9           # funnel and readout values
 Z_LIMIT = 4.5             # spin means and edge correlations
+SPACING_TAU = 3.0         # samples at least this many autocorrelation times apart (choice)
 FAMILY_ALPHA = 0.001      # chi-square, divided by the number of stochastic cases
 BINOMIAL_TAIL = 1e-6
 MIN_EXPECTED_SURVIVORS = 400
@@ -64,6 +65,19 @@ def total_variation(p: list[float], q: list[float]) -> float:
 
 def close(a: float, b: float, relative: float = RELATIVE) -> bool:
     return a == b or abs(a - b) <= relative * max(abs(a), abs(b))
+
+
+def same(x, y, tolerance: float = PER_DRAW) -> bool:
+    """Two results agree: numbers to the tolerance, lists and dicts entry by entry, null only with null."""
+    if x is None or y is None:
+        return x is None and y is None
+    if isinstance(x, dict) and isinstance(y, dict):
+        return x.keys() == y.keys() and all(same(x[k], y[k], tolerance) for k in x)
+    if isinstance(x, list) and isinstance(y, list):
+        return len(x) == len(y) and all(same(a, b, tolerance) for a, b in zip(x, y))
+    if isinstance(x, (int, float)) and isinstance(y, (int, float)):
+        return abs(x - y) <= tolerance * max(1.0, abs(x), abs(y))
+    return x == y
 
 
 def quantile(values: list[float], q: float) -> float:
@@ -197,6 +211,21 @@ def score_ising(case: dict, builder: dict, oracle: dict, alpha: float) -> dict:
             problems.append(f"{seat} marginal is {distance:.3g} total variation from the target")
     out: dict = {"largest_marginal_difference": worst_entry}
 
+    ground = ground_states(law)
+    inside = set(ground)
+    rest = [p for k, p in enumerate(law) if k not in inside]
+    mine = {"ground_states": ground,
+            "gap": math.log(law[ground[0]]) - math.log(max(rest)) if rest else None,
+            "blank_bits_lost": -math.log2(len(ground) / len(law) / sum(law[k] for k in ground)),
+            "coupling_ceiling": 0.5 * math.log(1 + case["K2"] / (2 + case["crosstalk"] * 4 * len(case["edges"])) ** 2)}
+    for key, value in mine.items():
+        for seat, result in (("builder", builder), ("oracle", oracle)):
+            if not same(result.get(key), value):
+                problems.append(f"{seat} {key} is {result.get(key)}, the scorer gets {value}")
+    for key in ("effective_J", "effective_h"):
+        if builder.get(key) is None or not same(builder.get(key), oracle.get(key)):
+            problems.append(f"seats differ on {key}")
+
     if len(case["edges"]) <= 3:
         chains = [seat.get("chain") for seat in (builder, oracle)]
         if not all(chains):
@@ -206,7 +235,7 @@ def score_ising(case: dict, builder: dict, oracle: dict, alpha: float) -> dict:
                 if chains[0][key] != chains[1][key]:
                     problems.append(f"chains differ in {key}: {chains[0][key]} against {chains[1][key]}")
             for seat, chain in zip(("builder", "oracle"), chains):
-                if chain["unpaired"] != 0 or chain["communicating_classes"] != 1 or not chain["detailed_balance_residual"] < RESIDUAL:
+                if chain["unpaired"] != 0 or chain["communicating_classes"] != 1 or not chain["detailed_balance_residual"] < RESIDUAL or not chain["marginal_max_error"] < ABSOLUTE:
                     problems.append(f"{seat} chain: unpaired {chain['unpaired']}, classes {chain['communicating_classes']}, residual {chain['detailed_balance_residual']:.3g}")
 
     if case.get("stochastic"):
@@ -214,6 +243,10 @@ def score_ising(case: dict, builder: dict, oracle: dict, alpha: float) -> dict:
         if not run:
             problems.append("the builder reported no stochastic run")
         else:
+            if sum(run["state_counts"]) != case["stochastic"]["samples"]:
+                problems.append(f"state_counts add up to {sum(run['state_counts'])}, the case asks for {case['stochastic']['samples']} samples")
+            if not run["sample_spacing_time"] >= SPACING_TAU * run["tau_time"] * (1 - 1e-12):
+                problems.append(f"samples are {run['sample_spacing_time']:.4g} apart, under {SPACING_TAU:g} times tau ({run['tau_time']:.4g})")
             real = state_test(run["state_counts"], b, case, alpha)
             out["stochastic"] = real
             if not real["ok"]:
@@ -239,10 +272,14 @@ def score_ising(case: dict, builder: dict, oracle: dict, alpha: float) -> dict:
                 key_a = next((k for k in pa.get("calibrated_with_error", {}) if float(k) == float(error)), None)
                 blocks.append((f"calibrated_with_error {error}", pa.get("calibrated_with_error", {}).get(key_a), pb.get("calibrated_with_error", {}).get(key)))
             summary = {}
+            if "couplings_out_of_reach" not in pa or not same(pa.get("couplings_out_of_reach"), pb.get("couplings_out_of_reach")):
+                problems.append("calibrated: seats differ on couplings_out_of_reach")
             for name, block_a, block_b in blocks:
                 if not block_a or not block_b:
                     problems.append(f"{name}: missing from a seat")
                     continue
+                if name.startswith("calibrated_with_error") and ("couplings_out_of_reach" not in block_a or not same(block_a.get("couplings_out_of_reach"), block_b.get("couplings_out_of_reach"))):
+                    problems.append(f"{name}: seats differ on couplings_out_of_reach")
                 for measure in ("tv", "bits_lost"):
                     xs, ys = block_a[measure], block_b[measure]
                     if len(xs) != case["perturbation"]["draws"] or len(ys) != len(xs):
@@ -320,10 +357,11 @@ def score_funnel(case: dict, builder: dict, oracle: dict) -> dict:
             tails[name] = binomial_two_sided(survivors, molecules, exact)
             if tails[name] < BINOMIAL_TAIL:
                 problems.append(f"builder simulation of {name}: {survivors} of {molecules} survived, tail {tails[name]:.3g}")
+    expected = None if math.isinf(reference["odds_enrichment"]) else reference["odds_enrichment"]
     for seat, result in (("builder", builder), ("oracle", oracle)):
         value = result.get("odds_enrichment")
-        if value is None or not close(value, reference["odds_enrichment"]):
-            problems.append(f"{seat} odds enrichment is {value}, the closed form gives {reference['odds_enrichment']:.12g}")
+        if (value is None) != (expected is None) or (expected is not None and not close(value, expected)):
+            problems.append(f"{seat} odds enrichment is {value}, the closed form gives {expected}")
     return {"problems": problems, "binomial_tails": tails, "simulated_classes_tested": len(tails)}
 
 
@@ -406,7 +444,8 @@ def render(result: dict) -> str:
              f"- **G1, exactness:** {gates['G1']}", f"- **G2, funnel:** {gates['G2']}"]
     for name in ("sampling", "search"):
         block = noise[name]
-        tolerance = "none" if block["worst_tolerance_kcal"] is None else f"{block['worst_tolerance_kcal']:g} kcal/mol on {block['worst_case']}"
+        worst = block["worst_tolerance_kcal"]
+        tolerance = "none" if worst is None else (f"below the sweep's first value on {block['worst_case']}" if worst == 0 else f"{worst:g} kcal/mol on {block['worst_case']}")
         lines.append(f"- **G1 noise, {name}:** {block['outcome']}. Worst gated tolerance: {tolerance}. A design made from sequence has a spread of at least {noise['designed_from_sequence_low_end_kcal']:.2f}.")
     lines += ["", "| Case | Kind | Result |", "| --- | --- | --- |"]
     for name, case in result["cases"].items():

@@ -13,11 +13,14 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parent / "cases"))
+import make_dev  # noqa: E402
 import score  # noqa: E402
 
 DEV = HERE.parent / "cases" / "dev"
 LEDGER = HERE.parent / "ledger" / "ledger.json"
 CHAIN = {"states": 40, "transitions": 164, "unpaired": 0, "detailed_balance_residual": 2e-16, "communicating_classes": 1, "marginal_max_error": 1e-16}
+GRID = make_dev.SIGMA_GRID
 
 
 def load(name: str) -> dict:
@@ -34,11 +37,15 @@ def sample_counts(law: list[float], samples: int, seed: int) -> list[int]:
 
 def ising_result(case: dict, seed: int = 7) -> dict:
     law = score.target_law(case)
-    out = {"exact_marginal": law}
+    found = make_dev.summary(case)      # written separately from the scorer's own arithmetic
+    out = {"exact_marginal": law, "ground_states": found["ground_states"], "gap": found["gap"], "blank_bits_lost": found["blank_bits_lost"],
+           "coupling_ceiling": make_dev.ceiling(case["K2"], case["crosstalk"], len(case["edges"])),
+           "effective_J": [c for _, _, c in case["edges"]], "effective_h": list(case["fields"])}
     if len(case["edges"]) <= 3:
         out["chain"] = dict(CHAIN)
     if case.get("stochastic"):
-        out["stochastic"] = {"state_counts": sample_counts(law, case["stochastic"]["samples"], seed)}
+        samples = case["stochastic"]["samples"]
+        out["stochastic"] = {"samples": samples, "state_counts": sample_counts(law, samples, seed), "tau_time": 2.0, "sample_spacing_time": 6.0}
     return out
 
 
@@ -52,13 +59,15 @@ def funnel_result(case: dict) -> dict:
 def perturbed_block(draws: int, grid: list[float], tv: float, bits: float) -> dict:
     def dosing(scale: float) -> dict:
         return {"tv": [tv * scale] * draws, "bits_lost": [bits * scale] * draws, "mode_in_ground_states": [True] * draws}
-    steps = [s / grid[0] for s in grid]
+    steps = [s / 0.05 for s in grid]
     tolerance = {"sigma": grid, "median_tv": [0.02 * k for k in steps], "p95_tv": [0.04 * k for k in steps],
                  "median_bits_lost": [0.2 * k for k in steps], "p95_bits_lost": [0.8 * k for k in steps], "mode_share": [1.0] * len(grid)}
     tolerance["sampling_tolerance"] = score.largest_passing(grid, tolerance["median_tv"], tolerance["p95_tv"], score.SAMPLING_LIMITS)
     tolerance["search_tolerance"] = score.largest_passing(grid, tolerance["median_bits_lost"], tolerance["p95_bits_lost"], score.SEARCH_LIMITS)
-    return {"uncalibrated": dosing(1.0), "calibrated": dosing(0.01), "calibrated_with_error": {"0.05": dosing(0.2), "0.1": dosing(0.4)},
-            "couplings_out_of_reach": 0, "tolerance": tolerance}
+    missed = [0] * draws
+    return {"uncalibrated": dosing(1.0), "calibrated": dosing(0.01),
+            "calibrated_with_error": {"0.05": dict(dosing(0.2), couplings_out_of_reach=missed), "0.1": dict(dosing(0.4), couplings_out_of_reach=missed)},
+            "couplings_out_of_reach": missed, "tolerance": tolerance}
 
 
 class Numerics(unittest.TestCase):
@@ -126,6 +135,18 @@ class ModelA(unittest.TestCase):
         found = score.score_ising(case, builder, ising_result(case), self.alpha)
         self.assertTrue(any("no power" in p for p in found["problems"]))
 
+    def test_summary_values_are_checked_three_ways(self):
+        case = load("dev-k33")
+        builder, oracle = ising_result(case), ising_result(case)
+        builder["gap"] += 1e-6
+        oracle["effective_J"][2] *= 1.001
+        builder["stochastic"]["sample_spacing_time"] = 5.0
+        builder["stochastic"]["state_counts"][0] += 1
+        problems = score.score_ising(case, builder, oracle, self.alpha)["problems"]
+        for words in ("builder gap", "seats differ on effective_J", "under 3 times tau", "state_counts add up"):
+            self.assertTrue(any(words in p for p in problems), words)
+        self.assertEqual(len(problems), 4)
+
     def test_a_bad_chain_fails(self):
         case = load("dev-edge")
         builder = ising_result(case)
@@ -149,7 +170,9 @@ class ModelA(unittest.TestCase):
         moved = copy.deepcopy(seats[0])
         moved["perturbed"]["calibrated"]["bits_lost"][17] += 1e-6
         moved["perturbed"]["tolerance"]["search_tolerance"] = 0.4
+        moved["perturbed"]["calibrated_with_error"]["0.1"]["couplings_out_of_reach"][3] = 1
         problems = score.score_ising(case, moved, seats[1], self.alpha)["problems"]
+        self.assertTrue(any("calibrated_with_error 0.1: seats differ on couplings_out_of_reach" in p for p in problems))
         self.assertTrue(any(p.startswith("calibrated bits_lost") for p in problems))
         self.assertTrue(any("builder search_tolerance" in p for p in problems))
 
@@ -188,6 +211,16 @@ class ModelF(unittest.TestCase):
         off = funnel_result(case)
         off["classes"][0]["survivors"] = int(off["classes"][0]["survivors"] * 1.02)
         self.assertTrue(any("simulation of target" in p for p in score.score_funnel(case, off, funnel_result(case))["problems"]))
+
+    def test_no_surviving_decoy_means_a_null_enrichment(self):
+        case = load("dev-closure-8")
+        case["closure"]["linear_leak"] = 0.0
+        case["classes"] = [k for k in case["classes"] if k["name"] != "one-mismatch"]
+        result = funnel_result(case)
+        self.assertTrue(math.isinf(result["odds_enrichment"]))
+        self.assertTrue(any("odds enrichment" in p for p in score.score_funnel(case, result, result)["problems"]))
+        result["odds_enrichment"] = None
+        self.assertEqual(score.score_funnel(case, result, result)["problems"], [])
 
     def test_readout_differences_fail(self):
         case = load("dev-readout-k33-depletion")
