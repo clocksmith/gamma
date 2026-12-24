@@ -52,9 +52,44 @@ def load_study(folder: Path = HERE / "b1") -> dict:
             "ground_seconds": [min(g["ground_seconds"] for g in ground), max(g["ground_seconds"] for g in ground)],
             "prior_bits": [min(bits), max(bits)] if bits else None, "prior_bits_known": len(bits),
             "sampler_seconds_per_thousand": max(sampled) if sampled else None, "sampler_fits": len(sampled),
+            "worst_seconds_by_range": {tuple(m): max(g["ground_seconds"] for g in ground if tuple(g["magnitudes"]) == tuple(m)) for m in sorted({tuple(g["magnitudes"]) for g in ground}, reverse=True)},
         }
     pools = {n: [json.loads(line) for line in (folder / f"pool{n}.jsonl").read_text().splitlines() if line.strip()] for n in (64, 96)}
     return {"sizes": sizes, "pools": pools}
+
+
+def load_sat_study(folder: Path = HERE / "b2") -> list[dict]:
+    """Study B2: a complete 3-SAT solver on uniform random instances, one entry per cell of 30 to 80 variables."""
+    rows = [json.loads(line) for line in (folder / "b2.jsonl").read_text().splitlines() if line.strip()]
+    cells = []
+    for n, ratio in sorted({(row["n"], row["ratio"]) for row in rows if row["n"] >= 30}):
+        cell = [row for row in rows if (row["n"], row["ratio"]) == (n, ratio)]
+        cells.append({
+            "variables": n, "clauses_per_variable": ratio, "instances": len(cell), "decided": sum(row["satisfiable"] is not None for row in cell),
+            "satisfiable": sum(bool(row["satisfiable"]) for row in cell), "worst_seconds": max(row["seconds"] for row in cell),
+        })
+    return cells
+
+
+def pooled_crosstalk_limit(k2: float, low: float, high: float, steps: int = 400) -> dict:
+    """Largest value of crosstalk times edges in the bath at which Model A still reaches a coupling of size `high`.
+
+    PROTOCOL.md, Model A: a load x gives exp(2|J|) - 1 = K2 x / (1 + c + x)**2 with x at most 1, and the foreign load is
+    c = crosstalk * (arm load in the bath). With filler the bath holds a load of 4 an edge. Without it, only the two loads
+    each coupling needs, for couplings uniform between `low` and `high`; those grow with c, so the limit is searched for.
+    """
+    def needed(j: float) -> float:
+        return math.expm1(2.0 * j)
+
+    def load(j: float, c: float) -> float:
+        eta, base = needed(j), 1.0 + c
+        b = k2 - 2.0 * eta * base
+        return 2.0 * eta * base * base / (b + math.sqrt(b * b - 4.0 * eta * eta * base * base))
+
+    top = math.sqrt(k2 / needed(high)) - 2.0
+    couplings = [low + (high - low) * (i + 0.5) / steps for i in range(steps)]
+    loose = max(c / (2.0 * sum(load(j, c) for j in couplings) / steps) for c in (top * k / steps for k in range(1, steps + 1)))
+    return {"largest_foreign_load": top, "with_filler": top / 4.0, "without_filler": loose}
 
 
 def best_uniform_pass(replica_count: float, exposed: int, edges: int, reads: float, need: float) -> dict:
@@ -189,6 +224,22 @@ def build(data: dict) -> dict:
         else:
             row["reading"] = "open: the ground state's share of the pool is not known at this size"
         matched[str(n)] = row
+    k2, assumed_crosstalk = p["gated_case_cooperativity"]["value"], p["crosstalk_per_species"]["value"]
+    pooled_crosstalk = []
+    for n, size in study["sizes"].items():
+        for (low, high), seconds in size["worst_seconds_by_range"].items():
+            if n < 64:
+                continue
+            limit, bath_edges = pooled_crosstalk_limit(k2, low, high), 2 * n          # four-regular: two edges a spin
+            instances = win * run_usd["deep_reads"] / (seconds * cpu[1] / 3600.0)
+            row = {
+                "spins": n, "largest_magnitude": high, "worst_solver_seconds": seconds, "instances_a_ten_fold_win_needs_in_one_run": instances,
+                "within_read_count": instances <= read_out,
+                "instances_that_fit_at_assumed_crosstalk": {"filler": math.floor(limit["with_filler"] / (assumed_crosstalk * bath_edges)), "no_filler": math.floor(limit["without_filler"] / (assumed_crosstalk * bath_edges))},
+            }
+            if instances <= read_out:
+                row["largest_crosstalk"] = {"filler": limit["with_filler"] / (instances * bath_edges), "no_filler": limit["without_filler"] / (instances * bath_edges)}
+            pooled_crosstalk.append(row)
     search = {
         "measure": "USD for the ground state of one instance",
         "digital_baseline": f"exact solver, {p['exact_solver_chimera_nodes']['value']}-spin instances with fields, one core",
@@ -203,8 +254,10 @@ def build(data: dict) -> dict:
         "matched_size": matched,
         "matched_size_baseline": "study B1 in b1/: plain Python on one core, random four-regular instances with fields, every ground state proven",
         "survives_pooled": "open above 64 spins",
-        "open_input": "Programming each pooled instance is priced at zero. If survivors are copied between passes only the read-count bound remains, and the row then turns on programming and on cross-talk among the pooled species, neither of which is in this ledger.",
-        "inputs": statuses(p, "exact_baseline_study_instances", "exact_solver_chimera_seconds", "exact_solver_chimera_nodes", "cpu_core_hour_usd", "reagents_usd_per_run", "sequencing_usd_per_run", "frustrated_target_exposed_sites", "frustrated_example_edges", "yield_floor", *budget),
+        "pooled_crosstalk": pooled_crosstalk,
+        "pooled_crosstalk_assumption": "Each pooled instance is programmed by its own bridge species, four an edge, none shared between instances. Filler is the protocol's rule: inert arms hold the bath's load at four an edge. No filler counts only the loads the couplings need.",
+        "open_input": "Programming each pooled instance is priced at zero. If survivors are copied between passes only the read-count bound remains, and the row then turns on cross-talk among the pooled species and on whether species can be shared between instances. No measured cross-talk was looked for.",
+        "inputs": statuses(p, "exact_baseline_study_instances", "gated_case_cooperativity", "crosstalk_per_species", "exact_solver_chimera_seconds", "exact_solver_chimera_nodes", "cpu_core_hour_usd", "reagents_usd_per_run", "sequencing_usd_per_run", "frustrated_target_exposed_sites", "frustrated_example_edges", "yield_floor", *budget),
     }
     gpu_usd = ends(p, "gpu_hour_usd")
     gpu_flips = [1.0 / (p["gpu_spin_glass_ps_per_flip"]["value"] * 1e-12), p["gpu_h100_flips_per_ns"]["value"] * 1e9]
@@ -255,15 +308,33 @@ def build(data: dict) -> dict:
                 csp_rows.append({"sites": variables, "discrimination": discrimination, "linear_leak": leak, "reads": r, "enrichment_vs_one_mismatch": enrichment, **bits})
     csp_bits = [min(row["bits"] for row in csp_rows), max(row["bits"] for row in csp_rows)]
     ops = ends(p, "csp_ops_per_candidate")
+    sat_cells = [dict(cell, factor_bound_from_read_count=cell["worst_seconds"] * cpu[1] / 3600.0 / (run_usd["deep_reads"] / read_out)) for cell in load_sat_study()]
+    sat_worst = max(cell["worst_seconds"] for cell in sat_cells)
+    sat_needed = win * run_usd["deep_reads"] / read_out / (cpu[1] / 3600.0)
+    sat_survives = any(cell["factor_bound_from_read_count"] >= win for cell in sat_cells)
+    undecidable = sum(cell["instances"] - cell["satisfiable"] for cell in sat_cells)
+    csp_decision = {
+        "measure": "USD to decide one instance",
+        "digital_baseline": "study B2 in b2/: a complete solver in plain Python on one core, uniform random 3-SAT at 3.5 and 4.26 clauses a variable, every instance decided",
+        "core_seconds_per_instance_for_a_ten_fold_win_at_the_read_count_bound": sat_needed,
+        "worst_solver_seconds": sat_worst,
+        "cells": sat_cells,
+        "instances_with_no_solution": [undecidable, sum(cell["instances"] for cell in sat_cells)],
+        "survives": sat_survives,
+        "reading": ("Open." if sat_survives else f"Stops on read count alone, with or without copying: the slowest instance took {sig(sat_worst)} s, {sig(sat_needed / sat_worst)} times under the {sig(sat_needed)} core-seconds a ten-fold win needs even if every read were a solution.")
+                   + f" The solver also proves that {undecidable} of the {sum(cell['instances'] for cell in sat_cells)} instances have no solution. A selection run that finds nothing proves nothing.",
+        "limits": "One family, uniform random 3-SAT. A site is read as a variable; if a site is a clause the instances are smaller. Times of a few milliseconds from single runs.",
+    }
     csp = {
         "task": "Zero-defect constraint problem on a scaffold, 30 to 80 sites, closure selection",
         "selection": "all-or-nothing closure, then digestion, then sequencing",
         "cases": csp_rows,
         "usable_bits": csp_bits,
         "pod_seconds_to_enumerate_usable_bits": [funnel.digital_seconds(csp_bits[0], ops[0], pod_measured[1]), funnel.digital_seconds(csp_bits[1], ops[1], pod_measured[0])],
-        "stronger_digital_methods": "Conflict-driven SAT solvers decide 30 to 80 variable instances without enumerating.",
-        "reading": "The funnel can work on paper, but only against one-defect decoys as well as the sealing step discriminates, and a digital solver has a shortcut the chemistry lacks.",
-        "inputs": statuses(p, "ligase_discrimination", "linear_leak", "circle_recovery", "csp_ops_per_candidate", "bench_target_yield", *budget, *pod_inputs),
+        "stronger_digital_methods": "A complete solver decides 30 to 80 variable instances without enumerating (study B2).",
+        "reading": "The funnel can work on paper against one-defect decoys, but a complete solver decides these instances in milliseconds, so the row stops: see Decision arithmetic.",
+        "decision": csp_decision,
+        "inputs": statuses(p, "sat_baseline_study_instances", "cpu_core_hour_usd", "reagents_usd_per_run", "sequencing_usd_per_run", "ligase_discrimination", "linear_leak", "circle_recovery", "csp_ops_per_candidate", "bench_target_yield", *budget, *pod_inputs),
     }
 
     # ---- row 3: concentration-programmed nucleation classifier ------------------
@@ -374,8 +445,20 @@ def matched_lines(search: dict) -> list[str]:
     return out
 
 
-def decision_lines(ising: dict) -> list[str]:
-    search, sampling = ising["decision"]["ground_state_search"], ising["decision"]["sampling"]
+def crosstalk_lines(search: dict) -> list[str]:
+    out = []
+    for row in search["pooled_crosstalk"]:
+        fits = row["instances_that_fit_at_assumed_crosstalk"]
+        if row["within_read_count"]:
+            limit = f"{sig(row['largest_crosstalk']['filler'])} | {sig(row['largest_crosstalk']['no_filler'])}"
+        else:
+            limit = "no win possible: over the read count | no win possible"
+        out.append(f"| {row['spins']} | {row['largest_magnitude']} | {sig(row['worst_solver_seconds'])} | {sig(row['instances_a_ten_fold_win_needs_in_one_run'])} | {limit} | {fits['filler']} | {fits['no_filler']} |")
+    return out
+
+
+def decision_lines(ising: dict, csp: dict) -> list[str]:
+    search, sampling, constraint = ising["decision"]["ground_state_search"], ising["decision"]["sampling"], csp["decision"]
     usd = search["chemistry_usd_per_run"]
     return [
         "## Decision arithmetic",
@@ -398,12 +481,31 @@ def decision_lines(ising: dict) -> list[str]:
         f"- A uniformly random pool would need {search['bits_a_uniform_pool_needs']} bits at 64 spins. The best single pass keeps {sig(search['best_single_pass_on_a_uniform_pool']['bits'])} (per-site survival {sig(search['best_single_pass_on_a_uniform_pool']['per_site_survival'])}, yield {sig(search['best_single_pass_on_a_uniform_pool']['ground_yield'])}).",
         f"- {search['open_input']}",
         "",
+        "Cross-talk a pooled run could tolerate, in Model A. Arithmetic on a model; nothing was measured.",
+        "",
+        "| Spins | Largest coupling | Worst solver seconds | Instances a ten-fold win needs in one run | Largest cross-talk, filler | Largest cross-talk, no filler | Instances that fit at the assumed cross-talk, filler | No filler |",
+        "| --- | --- | --- | --- | --- | --- | --- | --- |",
+        *crosstalk_lines(search),
+        "",
+        f"- {search['pooled_crosstalk_assumption']}",
+        "",
         "### Frustrated Ising, sampling",
         "",
         f"- Chemistry: {sig(sampling['chemistry_usd_per_sample'])} USD a sample. Digital: {pair(sampling['digital_usd_per_sample'])} USD a sample ({sampling['digital_baseline']}).",
         f"- Factor {sig(sampling['factor'])}. A ten-fold win would need a digital sample to cost {sig(sampling['flips_per_independent_sample_for_a_ten_fold_win'])} flips.",
         "- Against the exact sampler of study B1: " + ", ".join(f"factor {sig(value)} at {n} spins ({sampling['exact_sampler_fits'][n][0]} of {sampling['exact_sampler_fits'][n][1]} fit)" for n, value in sampling["factor_against_exact_sampler"].items() if int(n) >= 64) + ".",
         f"- {sampling['open_input']}",
+        "",
+        "### Zero-defect constraint problem",
+        "",
+        f"- Digital baseline: {constraint['digital_baseline']}.",
+        "",
+        "| Variables | Clauses a variable | Instances decided | Satisfiable | Worst seconds | Bound from read count |",
+        "| --- | --- | --- | --- | --- | --- |",
+        *[f"| {cell['variables']} | {cell['clauses_per_variable']} | {cell['decided']} of {cell['instances']} | {cell['satisfiable']} | {sig(cell['worst_seconds'])} | {sig(cell['factor_bound_from_read_count'])} |" for cell in constraint["cells"]],
+        "",
+        f"- {constraint['reading']}",
+        f"- {constraint['limits']}",
         "",
     ]
 
@@ -497,7 +599,7 @@ def render(result: dict) -> str:
         f"- Chemistry per run: {pair(native['chemistry_usd_per_run'])} USD (unverified). A pod scoring every state with a learned model: {pair(native['pod_usd_if_every_state_is_scored_by_a_learned_model'])} USD.",
         f"- {native['stronger_digital_methods']}",
         "",
-        *decision_lines(ising),
+        *decision_lines(ising, csp),
     ]
     return "\n".join(lines)
 

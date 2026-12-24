@@ -324,6 +324,24 @@
    "unit": "instances",
    "status": "measured",
    "source": "Study B1, files in ledger/b1/. Seat 6A ran b1/exact_ising.py (SHA-256 cd9ac1418f0d...) in plain Python on one core of an Apple laptop on 2026-12-24, with the method fixed before the first study run: random four-regular graphs with couplings of magnitude 0.5 to 1.2 (and 0.5 to 0.98 at 128 and 145 spins), fields of magnitude 0.05 to 0.2, five seeds per size. Every ground state was found and proven by branch and bound; b1/b1.jsonl holds every row. Wall times, taken while the machine was heavily loaded. Seat 6C checked it with its own code (b1/verify_b1.py): the scorer's enumeration agrees on all five 16-spin instances, and a separate elimination agrees on the ground energy, log Z and pooled factors of all five 64-spin instances. The 96-, 128- and 145-spin rows rest on 6A's solver alone."
+  },
+  "sat_baseline_study_instances": {
+   "value": 160,
+   "unit": "instances",
+   "status": "measured",
+   "source": "Study B2, files in ledger/b2/. Seat 6A ran b2/sat.py (SHA-256 8489c8407730...) in plain Python on one core of an Apple laptop on 2026-12-24. Seat 6C fixed the instances and the report before any run and copied the solver, with that hash, before reading results. Uniform random 3-SAT with 20, 30, 50 and 80 variables at 3.5 and 4.26 clauses a variable, seeds 1 to 20; the 20-variable cells are a check only. Every instance decided, none cut off. 6A's checks: every model satisfies its clauses, enumeration agrees at 20 and 30 variables, and a second solver agrees on all 160. Seat 6C's own check (b2/verify_b2.py): every model satisfies its clauses, a separate search agrees on all 120 instances up to 50 variables, and a separate enumeration agrees at 20 variables. The unsatisfiable answers at 80 variables rest on 6A's two solvers."
+  },
+  "gated_case_cooperativity": {
+   "value": 100.0,
+   "unit": "dimensionless",
+   "status": "exact",
+   "source": "PROTOCOL.md: gated cases use K2 = 100. A definition of the test, not a property of any chemistry."
+  },
+  "crosstalk_per_species": {
+   "value": 0.001,
+   "unit": "fraction of an arm's load",
+   "status": "assumed",
+   "source": "The value the development cases use (cases/make_dev.py). No source was checked and no measured value was looked for."
   }
  }
 }

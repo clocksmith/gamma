@@ -325,10 +325,10 @@
   "minimum_expected_count": 6.907755278982137,
   "miss_probability": 0.001,
   "parameter_status_counts": {
-    "assumed": 21,
-    "exact": 1,
+    "assumed": 22,
+    "exact": 2,
     "extrapolated": 1,
-    "measured": 1,
+    "measured": 2,
     "reported": 13,
     "secondary": 2,
     "unverified": 9
@@ -393,11 +393,13 @@
           "factor_one_instance_per_run": 1.737037037037037e-05,
           "inputs": {
             "cpu_core_hour_usd": "assumed",
+            "crosstalk_per_species": "assumed",
             "exact_baseline_study_instances": "measured",
             "exact_solver_chimera_nodes": "reported",
             "exact_solver_chimera_seconds": "reported",
             "frustrated_example_edges": "assumed",
             "frustrated_target_exposed_sites": "assumed",
+            "gated_case_cooperativity": "exact",
             "miss_probability": "assumed",
             "reads": "assumed",
             "reagents_usd_per_run": "unverified",
@@ -543,7 +545,96 @@
           },
           "matched_size_baseline": "study B1 in b1/: plain Python on one core, random four-regular instances with fields, every ground state proven",
           "measure": "USD for the ground state of one instance",
-          "open_input": "Programming each pooled instance is priced at zero. If survivors are copied between passes only the read-count bound remains, and the row then turns on programming and on cross-talk among the pooled species, neither of which is in this ledger.",
+          "open_input": "Programming each pooled instance is priced at zero. If survivors are copied between passes only the read-count bound remains, and the row then turns on cross-talk among the pooled species and on whether species can be shared between instances. No measured cross-talk was looked for.",
+          "pooled_crosstalk": [
+            {
+              "instances_a_ten_fold_win_needs_in_one_run": 189455735.77270877,
+              "instances_that_fit_at_assumed_crosstalk": {
+                "filler": 2,
+                "no_filler": 14
+              },
+              "largest_magnitude": 1.2,
+              "spins": 64,
+              "within_read_count": false,
+              "worst_solver_seconds": 0.475044999999227
+            },
+            {
+              "instances_a_ten_fold_win_needs_in_one_run": 17054422.519839264,
+              "instances_that_fit_at_assumed_crosstalk": {
+                "filler": 1,
+                "no_filler": 9
+              },
+              "largest_crosstalk": {
+                "filler": 8.845911680843581e-11,
+                "no_filler": 5.741558192988315e-10
+              },
+              "largest_magnitude": 1.2,
+              "spins": 96,
+              "within_read_count": true,
+              "worst_solver_seconds": 5.277223541008425
+            },
+            {
+              "instances_a_ten_fold_win_needs_in_one_run": 8850987.866132885,
+              "instances_that_fit_at_assumed_crosstalk": {
+                "filler": 1,
+                "no_filler": 7
+              },
+              "largest_crosstalk": {
+                "filler": 1.2783481148658626e-10,
+                "no_filler": 8.297290722779765e-10
+              },
+              "largest_magnitude": 1.2,
+              "spins": 128,
+              "within_read_count": true,
+              "worst_solver_seconds": 10.168356499998481
+            },
+            {
+              "instances_a_ten_fold_win_needs_in_one_run": 6377792.488908937,
+              "instances_that_fit_at_assumed_crosstalk": {
+                "filler": 2,
+                "no_filler": 11
+              },
+              "largest_crosstalk": {
+                "filler": 3.137573235621518e-10,
+                "no_filler": 1.7958701409987579e-09
+              },
+              "largest_magnitude": 0.98,
+              "spins": 128,
+              "within_read_count": true,
+              "worst_solver_seconds": 14.11146570800338
+            },
+            {
+              "instances_a_ten_fold_win_needs_in_one_run": 436208.40274714597,
+              "instances_that_fit_at_assumed_crosstalk": {
+                "filler": 0,
+                "no_filler": 6
+              },
+              "largest_crosstalk": {
+                "filler": 2.289753971299587e-09,
+                "no_filler": 1.4861956741341723e-08
+              },
+              "largest_magnitude": 1.2,
+              "spins": 145,
+              "within_read_count": true,
+              "worst_solver_seconds": 206.32339825000963
+            },
+            {
+              "instances_a_ten_fold_win_needs_in_one_run": 158760.85880771096,
+              "instances_that_fit_at_assumed_crosstalk": {
+                "filler": 1,
+                "no_filler": 10
+              },
+              "largest_crosstalk": {
+                "filler": 1.112660791107832e-08,
+                "no_filler": 6.36859809079418e-08
+              },
+              "largest_magnitude": 0.98,
+              "spins": 145,
+              "within_read_count": true,
+              "worst_solver_seconds": 566.8903574589931
+            }
+          ],
+          "pooled_crosstalk_assumption": "Each pooled instance is programmed by its own bridge species, four an edge, none shared between instances. Filler is the protocol's rule: inert arms hold the bath's load at four an edge. No filler counts only the loads the couplings need.",
           "survives_one_instance_per_run": false,
           "survives_pooled": "open above 64 spins"
         },
@@ -903,9 +994,79 @@
           "sites": 80
         }
       ],
+      "decision": {
+        "cells": [
+          {
+            "clauses_per_variable": 3.5,
+            "decided": 20,
+            "factor_bound_from_read_count": 0.009686504140263388,
+            "instances": 20,
+            "satisfiable": 19,
+            "variables": 30,
+            "worst_seconds": 0.0006022080051479861
+          },
+          {
+            "clauses_per_variable": 4.26,
+            "decided": 20,
+            "factor_bound_from_read_count": 0.008822611916427891,
+            "instances": 20,
+            "satisfiable": 13,
+            "variables": 30,
+            "worst_seconds": 0.0005485000001499429
+          },
+          {
+            "clauses_per_variable": 3.5,
+            "decided": 20,
+            "factor_bound_from_read_count": 0.026592494362652586,
+            "instances": 20,
+            "satisfiable": 20,
+            "variables": 50,
+            "worst_seconds": 0.0016532500012544915
+          },
+          {
+            "clauses_per_variable": 4.26,
+            "decided": 20,
+            "factor_bound_from_read_count": 0.02231791072815825,
+            "instances": 20,
+            "satisfiable": 11,
+            "variables": 50,
+            "worst_seconds": 0.0013875000004190952
+          },
+          {
+            "clauses_per_variable": 3.5,
+            "decided": 20,
+            "factor_bound_from_read_count": 0.06519310248042273,
+            "instances": 20,
+            "satisfiable": 20,
+            "variables": 80,
+            "worst_seconds": 0.004053042008308694
+          },
+          {
+            "clauses_per_variable": 4.26,
+            "decided": 20,
+            "factor_bound_from_read_count": 0.1302675618764594,
+            "instances": 20,
+            "satisfiable": 9,
+            "variables": 80,
+            "worst_seconds": 0.008098708000034094
+          }
+        ],
+        "core_seconds_per_instance_for_a_ten_fold_win_at_the_read_count_bound": 0.6216979794029298,
+        "digital_baseline": "study B2 in b2/: a complete solver in plain Python on one core, uniform random 3-SAT at 3.5 and 4.26 clauses a variable, every instance decided",
+        "instances_with_no_solution": [
+          28,
+          120
+        ],
+        "limits": "One family, uniform random 3-SAT. A site is read as a variable; if a site is a clause the instances are smaller. Times of a few milliseconds from single runs.",
+        "measure": "USD to decide one instance",
+        "reading": "Stops on read count alone, with or without copying: the slowest instance took 0.0081 s, 76.8 times under the 0.622 core-seconds a ten-fold win needs even if every read were a solution. The solver also proves that 28 of the 120 instances have no solution. A selection run that finds nothing proves nothing.",
+        "survives": false,
+        "worst_solver_seconds": 0.008098708000034094
+      },
       "inputs": {
         "bench_target_yield": "assumed",
         "circle_recovery": "assumed",
+        "cpu_core_hour_usd": "assumed",
         "csp_ops_per_candidate": "assumed",
         "gpu_h100_flips_per_ns": "reported",
         "gpu_spin_glass_ps_per_flip": "reported",
@@ -914,16 +1075,19 @@
         "miss_probability": "assumed",
         "pod_gpus": "assumed",
         "reads": "assumed",
+        "reagents_usd_per_run": "unverified",
+        "sat_baseline_study_instances": "measured",
         "scaffold_concentration_molar": "assumed",
+        "sequencing_usd_per_run": "unverified",
         "tube_volume_litre": "assumed"
       },
       "pod_seconds_to_enumerate_usable_bits": [
         9.166619427143467e-09,
         1.5326370082776988
       ],
-      "reading": "The funnel can work on paper, but only against one-defect decoys as well as the sealing step discriminates, and a digital solver has a shortcut the chemistry lacks.",
+      "reading": "The funnel can work on paper against one-defect decoys, but a complete solver decides these instances in milliseconds, so the row stops: see Decision arithmetic.",
       "selection": "all-or-nothing closure, then digestion, then sequencing",
-      "stronger_digital_methods": "Conflict-driven SAT solvers decide 30 to 80 variable instances without enumerating.",
+      "stronger_digital_methods": "A complete solver decides 30 to 80 variable instances without enumerating (study B2).",
       "task": "Zero-defect constraint problem on a scaffold, 30 to 80 sites, closure selection",
       "usable_bits": [
         19.622589001820327,

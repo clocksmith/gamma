@@ -280,6 +280,46 @@ class Ledger(unittest.TestCase):
         self.assertIn("circle_recovery", tasks["zero_defect_constraint_problem"]["inputs"])
         self.assertIn("bench_target_yield", tasks["native_free_energy_selection"]["inputs"])
 
+    def test_constraint_row_stops_on_read_count(self):
+        decision = self.result["tasks"]["zero_defect_constraint_problem"]["decision"]
+        cells = decision["cells"]
+        self.assertEqual([(cell["variables"], cell["clauses_per_variable"]) for cell in cells], [(30, 3.5), (30, 4.26), (50, 3.5), (50, 4.26), (80, 3.5), (80, 4.26)])
+        self.assertTrue(all(cell["decided"] == cell["instances"] == 20 for cell in cells))
+        # 250 USD over (1e9 - L) / L instances is 1.727e-6 USD each; ten times that at 0.1 USD a core-hour is 0.622 core-seconds.
+        self.assertAlmostEqual(decision["core_seconds_per_instance_for_a_ten_fold_win_at_the_read_count_bound"], 0.622, places=3)
+        self.assertAlmostEqual(max(cell["factor_bound_from_read_count"] for cell in cells), 0.130, places=3)
+        self.assertFalse(decision["survives"])
+        self.assertEqual(decision["instances_with_no_solution"], [28, 120])
+        self.assertIn("Stops on read count alone", decision["reading"])
+        self.assertIn("sat_baseline_study_instances", self.result["tasks"]["zero_defect_constraint_problem"]["inputs"])
+
+    def test_pooled_cross_talk_limits(self):
+        search = self.result["tasks"]["ising_equilibrium_scaffold"]["decision"]["ground_state_search"]
+        rows = {(row["spins"], row["largest_magnitude"]): row for row in search["pooled_crosstalk"]}
+        self.assertEqual(sorted(rows), [(64, 1.2), (96, 1.2), (128, 0.98), (128, 1.2), (145, 0.98), (145, 1.2)])
+        # Largest foreign load at |J| = 1.2 and K2 = 100: sqrt(100 / (exp(2.4) - 1)) - 2.
+        top = math.sqrt(100.0 / math.expm1(2.4)) - 2.0
+        limit = ledger.pooled_crosstalk_limit(100.0, 0.5, 1.2)
+        self.assertAlmostEqual(limit["largest_foreign_load"], top, places=12)
+        self.assertAlmostEqual(top, 1.1586, places=3)
+        self.assertAlmostEqual(limit["with_filler"], top / 4.0, places=12)
+        self.assertGreater(limit["without_filler"], limit["with_filler"])
+        # 64 spins: a ten-fold win needs more instances than one run can read out.
+        self.assertFalse(rows[(64, 1.2)]["within_read_count"])
+        self.assertNotIn("largest_crosstalk", rows[(64, 1.2)])
+        self.assertEqual(rows[(64, 1.2)]["instances_that_fit_at_assumed_crosstalk"], {"filler": 2, "no_filler": 14})
+        # 96 spins by hand: 2500 USD over 5.28 s at 0.1 USD a core-hour is 1.70e7 instances of 192 edges.
+        needed = 2500.0 / (rows[(96, 1.2)]["worst_solver_seconds"] * 0.1 / 3600.0)
+        self.assertAlmostEqual(rows[(96, 1.2)]["instances_a_ten_fold_win_needs_in_one_run"], needed, places=3)
+        self.assertAlmostEqual(rows[(96, 1.2)]["largest_crosstalk"]["filler"], top / 4.0 / (needed * 192), places=18)
+        self.assertAlmostEqual(rows[(96, 1.2)]["largest_crosstalk"]["filler"] / 8.85e-11, 1.0, places=2)
+        self.assertAlmostEqual(rows[(96, 1.2)]["largest_crosstalk"]["no_filler"] / 5.74e-10, 1.0, places=2)
+        # Every limit is at least four orders of magnitude below the assumed cross-talk.
+        assumed = self.data["parameters"]["crosstalk_per_species"]["value"]
+        for row in rows.values():
+            if row["within_read_count"]:
+                self.assertLess(row["largest_crosstalk"]["no_filler"], assumed * 1e-4)
+
     def test_stated_discrimination_cannot_meet_the_proposed_threshold(self):
         closure = self.result["closure_frontier"]
         self.assertLess(closure["best_single_pass_at_stated_discrimination"], closure["proposed_enrichment_threshold"])
