@@ -21,12 +21,13 @@ unseen questions. Undoing it restores every weight exactly.
 Examples in the prompt must not already give the skill, so Hemlock is practice.
 Then replace a second useful skill.
 
-**“Match” means at most 2 fewer right in 120 questions.** Set the margin for
-any other test size before the test starts. The owner approved this on
-2026-12-23 for the LoRA and for stock Inkling, in future tests only: results
-already graded stand. If two equally good models each miss about 1% of
-questions, luck alone puts one behind 36% of the time and more than 2 behind
-5% of the time.
+**“Match” means at most 2 fewer right, checked at 32, 64 and then 128
+questions.** Each step adds new questions to the ones before. Stop as soon as
+the change is more than 2 behind. Only the full 128 can show a match. The owner
+set the steps and approved the margin on 2026-12-23, for the LoRA and for stock
+Inkling, in future tests only: results already graded stand. If two equally
+good models each miss about 1% of questions, one passes against the other 94%
+of the time. A change that misses 5% passes 15% of the time.
 
 | Needed to | Checks |
 | --- | --- |
