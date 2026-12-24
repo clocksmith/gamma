@@ -32,6 +32,26 @@ The lines grow with the round. At 64 questions 8 more is kept and 4 more is a ti
 
 [quick.py](quick.py) runs a round. [quick_read.py](quick_read.py) applies this table to the marks that each skill's own grader gives. Seconds count the reading of the examples. A server that keeps a fixed opening would pay for that once, so a LoRA kept for cost must show its saving that way too in its own plan.
 
+## On paper, four of the six are out (2026-12-23)
+
+Two reviewers read the authors' published replies, tables and weight headers for all 64 rows, without running a model. They agree on this:
+
+| Row | What the gain is | Now |
+| ---: | --- | --- |
+| 26 | All 28 documents that stock failed have one cause: the text says "zero data breach fines", stock writes 0 and the key wants null. Count 0 as right and stock gets 40 of 40 | Dropped |
+| 23 | The scorer wants six exact keys. The prompt calls four of them optional | Dropped |
+| 28 | By meaning the LoRA is 8 of 1,302 worse on answerable questions and 4 of 441 better at abstaining. The rest is one fixed sentence and citing every sentence | Dropped |
+| 11 | A renamed copy of the given function passes, and the author cut stock off at 1,024 tokens | Dropped unless the checker also measures speed |
+| 49 | Better queries, or habits of the key. The author never tried examples or thinking | Next, on 128 questions |
+
+Row 10 was the other hope, for a fault in 12% of replies. The fault all but goes away when replies are not sampled at random: 1 of 40 for stock and 2 of 40 for the LoRA. That is free, and we already do it.
+
+Row 14's run was interrupted after 12 questions in each arm. Those answers stay unmarked, and it has not been restarted.
+
+Row 49 needs more than 32 questions. If its whole gain survives, 32 questions would show it 17% of the time and 128 would 74% of the time, by a reviewer's count from the author's fixed and broken answers. Its round also needs an arm that this page forgot: stock at the LoRA's own effort with the three examples. On [#3](state/examples/RESULT.md) that cheap arm gave most of the saving.
+
+Beside it we screen a skill that we would [teach ourselves](calls/PLAN.md).
+
 ## The skills, in order
 
 Numbers are the authors' own, against stock at their setting. "Expected" is that gain scaled to 32 questions. Against strong stock we expect less, and we do not know how much.
@@ -48,7 +68,7 @@ Numbers are the authors' own, against stock at their setting. "Expected" is that
 **What each row still needs:**
 
 - **14** is ready: [its plan](quick/policy/PLAN.md). Its author ran both at low effort and says stock tends to give a short answer there, so more thought may close the gap.
-- **26** also changes the image part of the model. Our loader refuses such a file today. These questions are text only, so the loader will skip those weights and say so.
+- **26** also changes the image part of the model. These questions are text only, so the loader skips those weights and counts them.
 - **11** is graded for right answers only, since speed needs a GPU. Triton can run a kernel on a CPU in its interpreter mode, which we have not tried. The author tested 32 kernels. Two published files hold 20 of them, and the other 12 still have to be found. The author also says stock ran out of room at 1,024 tokens, so our round gives both more.
 - **23** may only teach a format, strict JSON with six keys. Stock scores zero, and the examples are likely to settle it.
 - **28 and 49** are the thinnest gains here, so they go last. They are kept for variety. For 28, what counts as right has to be fixed first, since its author scores in points and says most of the lead is the form of the reply. 49 needs the public Spider databases.

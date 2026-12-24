@@ -1,10 +1,11 @@
 """QUICK.md's round: two stock arms and one public LoRA answer the same questions, taking turns batch by batch in one process.
 
-usage: quick.py OUT REQUESTS.jsonl EXAMPLES.jsonl --adapter FOLDER --level LEVEL --strong LEVEL --window N --answer N [--prefill] [--count]
-`stock` and `lora` run at the author's setting. `strong` is stock at a higher effort with solved examples as earlier turns of the chat.
+usage: quick.py OUT REQUESTS.jsonl EXAMPLES.jsonl --adapter FOLDER --level LEVEL [--strong LEVEL] --window N --answer N [--arms ARM...] [--prefill] [--count]
+`stock` and `lora` run at the author's setting. `strong` is stock at a higher effort with solved examples as earlier turns of the chat, and
+`few` is stock at the author's setting with the same examples. Row 14's pins name this file as it was before `few` and --arms were added.
 Each request is an id and its messages, system turns before the user's. Each example is a question, a thought or null, and an answer. The
-prompt is what the model's own chat template renders. --prefill opens the answer for `stock` and `lora`, as some authors do, so they cannot
-think first. Without it even level "none" leaves that to the model. The window of `strong` grows by what its examples add. Runs from the folder that holds cost.py and ceam/ask.py. No answer key enters this process.
+prompt is what the model's own chat template renders. --prefill opens the answer for every arm but `strong`, as some authors do, so they cannot
+think first. Without it even level "none" leaves that to the model. The windows of `strong` and `few` grow by what the examples add. Runs from the folder that holds cost.py and ceam/ask.py. No answer key enters this process.
 """
 import argparse
 from hashlib import sha256
@@ -28,7 +29,8 @@ from common import check, clock, log, sha, write
 from cost import marks, rotation
 from inkling import TOKENIZER
 
-ARMS = ('stock', 'strong', 'lora')
+ARMS = ('stock', 'strong', 'few', 'lora')
+SHOWN = ('strong', 'few')  # stock with the solved examples
 LEVELS = {'none': '0', 'minimal': '0.1', 'low': '0.2', 'medium': '0.7', 'high': '0.9'}
 STOP = '<|content_model_end_sampling|>'
 IMAGE = ('vision_tower.', 'multi_modal_projector.')
@@ -126,16 +128,18 @@ def execute(args):
     check(rows and len({r['id'] for r in rows}) == len(rows) and all(set(r) == {'id', 'messages'} for r in rows), 'requests hold an id and messages')
     shown = [json.loads(x) for x in args.examples.read_text().splitlines()]
     check(shown and not {x['question'] for x in shown} & {r['messages'][-1]['content'] for r in rows}, 'an example is one of the questions')
-    efforts = list(LEVELS)
-    check(efforts.index(args.strong) > efforts.index(args.level), 'strong stock needs more effort')
+    arms, efforts = args.arms, list(LEVELS)
+    check(len(set(arms)) == len(arms) > 1, 'arms')
+    check('strong' not in arms or args.strong and efforts.index(args.strong) > efforts.index(args.level), 'strong stock needs more effort')
     plain = [(r['id'], prompt(tok, r, LEVELS[args.level], args.window, args.answer)) for r in rows]
-    longer = [(r['id'], prompt(tok, r, LEVELS[args.strong], 8192, args.answer, shown)) for r in rows]
-    more = max(len(b) - len(a) for (_, a), (_, b) in zip(plain, longer))
-    ready = dict(stock=plain, strong=longer, lora=plain)
-    level = dict(stock=LEVELS[args.level], strong=LEVELS[args.strong], lora=LEVELS[args.level])
-    window = dict(stock=args.window, strong=args.window + more, lora=args.window)
+    ready, level, window = {}, {}, {}
+    for a in arms:
+        level[a], ready[a], window[a] = LEVELS[args.strong if a == 'strong' else args.level], plain, args.window
+        if a in SHOWN:
+            ready[a] = [(r['id'], prompt(tok, r, level[a], 8192, args.answer, shown)) for r in rows]
+            window[a] += max(len(b) - len(p) for (_, p), (_, b) in zip(plain, ready[a]))
     check(max(window.values()) <= 8192, 'window')
-    print(len(rows), 'questions, longest prompt', {a: max(len(p) for _, p in ready[a]) for a in ARMS}, 'windows', window, flush=True)
+    print(len(rows), 'questions, longest prompt', {a: max(len(p) for _, p in ready[a]) for a in arms}, 'windows', window, flush=True)
     if args.count:
         return
     lora, image = pairs(args.adapter)
@@ -154,15 +158,15 @@ def execute(args):
     def restored():
         check(all(x[k] is stock[i][k] for i, x in enumerate(model.layers) for k in x), 'undo')
 
-    parity, spent, switch, steps, orders = {}, dict.fromkeys(ARMS, 0), dict.fromkeys(ARMS, 0), dict.fromkeys(ARMS, 0), []
+    parity, spent, switch, steps, orders = {}, dict.fromkeys(arms, 0), dict.fromkeys(arms, 0), dict.fromkeys(arms, 0), []
     forced = marks(special, '0')
-    for a in ARMS:
+    for a in arms:
         (args.output/a).mkdir(mode=0o700)
         with on(a):
             parity[a] = passes.qualify(model, tok, checks)
         restored()
     for n in range(0, len(rows), generate.LANES):
-        orders.append(rotation(ARMS, n // generate.LANES))
+        orders.append(rotation(arms, n // generate.LANES))
         for a in orders[-1]:
             generate.WINDOW = window[a]
             begin = clock()
@@ -180,10 +184,10 @@ def execute(args):
     check(every(model.layers) == start, 'bytes after undo')
     loaded = engine()
     check((data, examples) == (sha(args.requests), sha(args.examples)) and modules.items() <= loaded.items(), 'a file changed during the run')
-    for a in ARMS:
+    for a in arms:
         out = args.output/a
         write(out/'receipt.json', dict(
-            model=cpu.PIN, tokenizer=TOKENIZER, torch=torch.__version__, arm=a, level=level[a], prefill=args.prefill and a != 'strong', window=window[a], examples=examples if a == 'strong' else None, answer_cap=args.answer,
+            model=cpu.PIN, tokenizer=TOKENIZER, torch=torch.__version__, arm=a, level=level[a], prefill=args.prefill and a != 'strong', window=window[a], examples=examples if a in SHOWN else None, answer_cap=args.answer,
             count=len(rows), data=data, adapter=sha(args.adapter/'adapter_model.safetensors') if a == 'lora' else None,
             adapter_config=sha(args.adapter/'adapter_config.json') if a == 'lora' else None,
             sites=sorted({s for _, s in lora}) if a == 'lora' else None, image_weights_skipped=image if a == 'lora' else None, weights=start,
@@ -199,9 +203,10 @@ if __name__ == '__main__':
     p.add_argument('examples', type=Path)
     p.add_argument('--adapter', type=Path, required=True)
     p.add_argument('--level', choices=LEVELS, required=True)
-    p.add_argument('--strong', choices=LEVELS, required=True)
+    p.add_argument('--strong', choices=LEVELS)
+    p.add_argument('--arms', nargs='+', choices=ARMS, default=['stock', 'strong', 'lora'])
     p.add_argument('--window', type=int, required=True)
     p.add_argument('--answer', type=int, required=True)
-    p.add_argument('--prefill', action='store_true', help='open the answer for stock and lora, so they cannot think first')
+    p.add_argument('--prefill', action='store_true', help='open the answer for every arm but strong, so it cannot think first')
     p.add_argument('--count', action='store_true', help='print the prompt sizes and stop before the model loads')
     execute(p.parse_args())

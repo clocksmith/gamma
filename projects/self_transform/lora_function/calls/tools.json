@@ -1,0 +1,653 @@
+{
+ "source": "f293d3efdab1d8b623f36f3b3ba4f10c759daecf",
+ "tools": {
+  "ReadFile": {
+   "path": {
+    "kind": "text",
+    "required": true,
+    "default": null,
+    "also": [
+     "file"
+    ],
+    "path": true
+   },
+   "backend": {
+    "kind": "text",
+    "required": false,
+    "default": "vfs",
+    "also": [],
+    "path": false
+   },
+   "mode": {
+    "kind": "text",
+    "required": false,
+    "default": "text",
+    "also": [],
+    "path": false
+   },
+   "maxBytes": {
+    "kind": "number",
+    "required": false,
+    "default": null,
+    "also": [],
+    "path": false
+   },
+   "offset": {
+    "kind": "number",
+    "required": false,
+    "default": null,
+    "also": [],
+    "path": false
+   },
+   "length": {
+    "kind": "number",
+    "required": false,
+    "default": null,
+    "also": [],
+    "path": false
+   },
+   "startLine": {
+    "kind": "number",
+    "required": false,
+    "default": null,
+    "also": [],
+    "path": false
+   },
+   "endLine": {
+    "kind": "number",
+    "required": false,
+    "default": null,
+    "also": [],
+    "path": false
+   },
+   "binary": {
+    "kind": "true/false",
+    "required": false,
+    "default": false,
+    "also": [],
+    "path": false
+   }
+  },
+  "WriteFile": {
+   "path": {
+    "kind": "text",
+    "required": true,
+    "default": null,
+    "also": [
+     "file"
+    ],
+    "path": true
+   },
+   "content": {
+    "kind": "text",
+    "required": true,
+    "default": null,
+    "also": [],
+    "path": false
+   },
+   "backend": {
+    "kind": "text",
+    "required": false,
+    "default": "vfs",
+    "also": [],
+    "path": false
+   },
+   "overwrite": {
+    "kind": "true/false",
+    "required": false,
+    "default": true,
+    "also": [],
+    "path": false
+   },
+   "mode": {
+    "kind": "text",
+    "required": false,
+    "default": "text",
+    "also": [],
+    "path": false
+   },
+   "create": {
+    "kind": "true/false",
+    "required": false,
+    "default": true,
+    "also": [],
+    "path": false
+   }
+  },
+  "EditFile": {
+   "path": {
+    "kind": "text",
+    "required": true,
+    "default": null,
+    "also": [
+     "file"
+    ],
+    "path": true
+   },
+   "patch": {
+    "kind": "list",
+    "required": false,
+    "default": null,
+    "also": [],
+    "path": false
+   },
+   "content": {
+    "kind": "text",
+    "required": false,
+    "default": null,
+    "also": [],
+    "path": false
+   },
+   "backend": {
+    "kind": "text",
+    "required": false,
+    "default": "vfs",
+    "also": [],
+    "path": false
+   },
+   "create": {
+    "kind": "true/false",
+    "required": false,
+    "default": false,
+    "also": [],
+    "path": false
+   }
+  },
+  "ListFiles": {
+   "path": {
+    "kind": "text",
+    "required": false,
+    "default": "/",
+    "also": [
+     "directory",
+     "dir"
+    ],
+    "path": true
+   },
+   "long": {
+    "kind": "true/false",
+    "required": false,
+    "default": false,
+    "also": [],
+    "path": false
+   },
+   "recursive": {
+    "kind": "true/false",
+    "required": false,
+    "default": false,
+    "also": [],
+    "path": false
+   }
+  },
+  "Grep": {
+   "pattern": {
+    "kind": "text",
+    "required": true,
+    "default": null,
+    "also": [],
+    "path": false
+   },
+   "path": {
+    "kind": "text",
+    "required": false,
+    "default": "/",
+    "also": [],
+    "path": true
+   },
+   "recursive": {
+    "kind": "true/false",
+    "required": false,
+    "default": true,
+    "also": [],
+    "path": false
+   },
+   "ignoreCase": {
+    "kind": "true/false",
+    "required": false,
+    "default": false,
+    "also": [],
+    "path": false
+   }
+  },
+  "Find": {
+   "path": {
+    "kind": "text",
+    "required": false,
+    "default": "/",
+    "also": [],
+    "path": true
+   },
+   "name": {
+    "kind": "text",
+    "required": false,
+    "default": null,
+    "also": [],
+    "path": false
+   }
+  },
+  "Head": {
+   "path": {
+    "kind": "text",
+    "required": true,
+    "default": null,
+    "also": [],
+    "path": true
+   },
+   "lines": {
+    "kind": "number",
+    "required": false,
+    "default": 10,
+    "also": [],
+    "path": false
+   }
+  },
+  "Tail": {
+   "path": {
+    "kind": "text",
+    "required": true,
+    "default": null,
+    "also": [],
+    "path": true
+   },
+   "lines": {
+    "kind": "number",
+    "required": false,
+    "default": 10,
+    "also": [],
+    "path": false
+   }
+  },
+  "FileOutline": {
+   "path": {
+    "kind": "text",
+    "required": true,
+    "default": null,
+    "also": [],
+    "path": true
+   }
+  },
+  "MakeDirectory": {
+   "path": {
+    "kind": "text",
+    "required": true,
+    "default": null,
+    "also": [
+     "directory",
+     "dir"
+    ],
+    "path": true
+   },
+   "overwrite": {
+    "kind": "true/false",
+    "required": false,
+    "default": false,
+    "also": [],
+    "path": false
+   }
+  },
+  "CopyFile": {
+   "source": {
+    "kind": "text",
+    "required": true,
+    "default": null,
+    "also": [
+     "from",
+     "src"
+    ],
+    "path": true
+   },
+   "target": {
+    "kind": "text",
+    "required": true,
+    "default": null,
+    "also": [
+     "to",
+     "dest",
+     "path"
+    ],
+    "path": true
+   },
+   "overwrite": {
+    "kind": "true/false",
+    "required": false,
+    "default": true,
+    "also": [],
+    "path": false
+   }
+  },
+  "MoveFile": {
+   "source": {
+    "kind": "text",
+    "required": true,
+    "default": null,
+    "also": [
+     "from",
+     "src"
+    ],
+    "path": true
+   },
+   "target": {
+    "kind": "text",
+    "required": true,
+    "default": null,
+    "also": [
+     "to",
+     "dest",
+     "path"
+    ],
+    "path": true
+   },
+   "overwrite": {
+    "kind": "true/false",
+    "required": false,
+    "default": true,
+    "also": [],
+    "path": false
+   }
+  },
+  "DeleteFile": {
+   "path": {
+    "kind": "text",
+    "required": true,
+    "default": null,
+    "also": [
+     "file"
+    ],
+    "path": true
+   },
+   "recursive": {
+    "kind": "true/false",
+    "required": false,
+    "default": false,
+    "also": [],
+    "path": false
+   }
+  },
+  "Promote": {
+   "candidatePath": {
+    "kind": "text",
+    "required": true,
+    "default": null,
+    "also": [
+     "source",
+     "sourcePath",
+     "from",
+     "src",
+     "candidate",
+     "path"
+    ],
+    "path": true
+   },
+   "targetPath": {
+    "kind": "text",
+    "required": true,
+    "default": null,
+    "also": [
+     "target",
+     "destination",
+     "dest",
+     "to"
+    ],
+    "path": true
+   },
+   "evidencePath": {
+    "kind": "text",
+    "required": true,
+    "default": null,
+    "also": [
+     "evidence",
+     "proofPath",
+     "tracePath"
+    ],
+    "path": true
+   }
+  },
+  "LoadModule": {
+   "path": {
+    "kind": "text",
+    "required": true,
+    "default": null,
+    "also": [],
+    "path": true
+   },
+   "timeoutMs": {
+    "kind": "number",
+    "required": false,
+    "default": 10000,
+    "also": [],
+    "path": false
+   },
+   "force": {
+    "kind": "true/false",
+    "required": false,
+    "default": false,
+    "also": [],
+    "path": false
+   },
+   "maxRetries": {
+    "kind": "number",
+    "required": false,
+    "default": 1,
+    "also": [],
+    "path": false
+   }
+  },
+  "Git": {
+   "command": {
+    "kind": "text",
+    "required": true,
+    "default": null,
+    "also": [],
+    "path": false
+   },
+   "path": {
+    "kind": "text",
+    "required": false,
+    "default": null,
+    "also": [],
+    "path": true
+   },
+   "message": {
+    "kind": "text",
+    "required": false,
+    "default": null,
+    "also": [],
+    "path": false
+   },
+   "limit": {
+    "kind": "number",
+    "required": false,
+    "default": 10,
+    "also": [],
+    "path": false
+   }
+  },
+  "ListTools": {},
+  "ListMemories": {
+   "query": {
+    "kind": "text",
+    "required": false,
+    "default": null,
+    "also": [],
+    "path": false
+   },
+   "domain": {
+    "kind": "text",
+    "required": false,
+    "default": null,
+    "also": [],
+    "path": false
+   },
+   "limit": {
+    "kind": "number",
+    "required": false,
+    "default": 10,
+    "also": [],
+    "path": false
+   }
+  },
+  "ListKnowledge": {
+   "entity": {
+    "kind": "text",
+    "required": false,
+    "default": null,
+    "also": [],
+    "path": false
+   },
+   "subject": {
+    "kind": "text",
+    "required": false,
+    "default": null,
+    "also": [],
+    "path": false
+   },
+   "predicate": {
+    "kind": "text",
+    "required": false,
+    "default": null,
+    "also": [],
+    "path": false
+   },
+   "object": {
+    "kind": "text",
+    "required": false,
+    "default": null,
+    "also": [],
+    "path": false
+   },
+   "limit": {
+    "kind": "number",
+    "required": false,
+    "default": 50,
+    "also": [],
+    "path": false
+   }
+  },
+  "SpawnWorker": {
+   "task": {
+    "kind": "text",
+    "required": true,
+    "default": null,
+    "also": [],
+    "path": false
+   },
+   "type": {
+    "kind": "text",
+    "required": false,
+    "default": "explore",
+    "also": [],
+    "path": false
+   },
+   "model": {
+    "kind": "text",
+    "required": false,
+    "default": null,
+    "also": [],
+    "path": false
+   },
+   "maxIterations": {
+    "kind": "number",
+    "required": false,
+    "default": null,
+    "also": [],
+    "path": false
+   },
+   "spawnTimeoutMs": {
+    "kind": "number",
+    "required": false,
+    "default": 30000,
+    "also": [],
+    "path": false
+   },
+   "maxRetries": {
+    "kind": "number",
+    "required": false,
+    "default": 2,
+    "also": [],
+    "path": false
+   }
+  },
+  "ListWorkers": {
+   "includeCompleted": {
+    "kind": "true/false",
+    "required": false,
+    "default": false,
+    "also": [],
+    "path": false
+   }
+  },
+  "AwaitWorkers": {
+   "workerIds": {
+    "kind": "list",
+    "required": false,
+    "default": null,
+    "also": [],
+    "path": false
+   },
+   "all": {
+    "kind": "true/false",
+    "required": false,
+    "default": false,
+    "also": [],
+    "path": false
+   },
+   "timeoutMs": {
+    "kind": "number",
+    "required": false,
+    "default": 300000,
+    "also": [],
+    "path": false
+   }
+  },
+  "SwarmListPeers": {},
+  "SwarmGetStatus": {},
+  "SwarmShareFile": {
+   "path": {
+    "kind": "text",
+    "required": true,
+    "default": null,
+    "also": [],
+    "path": true
+   }
+  },
+  "SwarmRequestFile": {
+   "peerId": {
+    "kind": "text",
+    "required": true,
+    "default": null,
+    "also": [],
+    "path": false
+   },
+   "path": {
+    "kind": "text",
+    "required": true,
+    "default": null,
+    "also": [],
+    "path": true
+   }
+  },
+  "DopplerOptimize": {
+   "action": {
+    "kind": "text",
+    "required": true,
+    "default": null,
+    "also": [],
+    "path": false
+   },
+   "runId": {
+    "kind": "text",
+    "required": false,
+    "default": null,
+    "also": [],
+    "path": false
+   },
+   "candidateId": {
+    "kind": "text",
+    "required": false,
+    "default": null,
+    "also": [],
+    "path": false
+   }
+  }
+ }
+}
