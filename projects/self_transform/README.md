@@ -1,7 +1,8 @@
 # Self-transform studies
 
-**Can a compact, reversible function on Inkling 2 Mini’s weights replace a
-working LoRA?** [Start with one skill](GOALS.md#g4-specialization). Find
+**Can Inkling improve its own decisions and adapt its weights reversibly?**
+Follow the [ordered research goals](GOALS.md#execution-order). For G4,
+[qualify one specialist](GOALS.md#g4-specialization). Find
 the updates that produce it, fit several functions to their layer responses,
 then remove the adapter and test the transformed model on fresh requests.
 

@@ -11,7 +11,9 @@ Remove the LoRA and show that Inkling still solves fresh requests.
 function that reproduces the useful behavior of a larger learned weight update:
 "YES THATS THE GOAL AND THE INTENT TO START WITH" -->
 
-Start with [one specialty](GOALS.md#g4-specialization). Test several
+Follow the [ordered research goals](GOALS.md#execution-order), starting with
+self-awareness. For [specialization](GOALS.md#g4-specialization), qualify one
+skill before scaling. Test several
 transcendental functions and their compositions against simpler edits.
 Stock Inkling is the control. A smaller function earns its place only if
 the specialist’s advantage survives and the full cost comparison favors it.

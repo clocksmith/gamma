@@ -1,114 +1,104 @@
 # Inkling goals
 
-**First, qualify compact, reversible self-transformations on Inkling’s weights
-—not merely compress LoRAs.** Then teach Inkling to discover those functions
-itself.
+Pursue these hypotheses from most immediately plausible to most ambitious:
+**G1 → G2 → G3 → G4 → G5 → G6.**
 
 [Intent and evidence requirements](INTENT.md) · [Current evidence](#where-the-evidence-stands) · [Study index](README.md)
+
+## Execution order
+
+Prioritize the earliest unresolved goal. Parallelize independent work where
+resources and evidence contracts permit; complete already-frozen experiments
+without changing their criteria. Start with the cheapest decisive test,
+compare the strongest fair rivals, and redirect after two misses without a new
+idea. Report elapsed time, the measured gap to the goal and the remaining
+blocker. For a running experiment, prepare the next independent test without
+competing for its resources.
+
+## G1. Self-awareness
+
+**Hypothesis:** Inkling's internal signals can identify its errors better than
+ordinary confidence alone.
+
+**Goal:** Catch more wrong answers at the same review budget on fresh requests
+than [simple confidence](coda_skip/RESULT.md). Count missed errors and false
+alarms; compare calibrated alternatives using only information available when
+the decision is made.
+
+## G2. Intervention
+
+**Hypothesis:** Inkling can predict when outside help improves its work and
+whether to adopt a reply.
+
+**Goal:** Beat [local fallback and confidence routing](consultation/RESULT.md)
+on matched requests by choosing whether to consult and whether to use the
+answer. Include skipped requests, rejected replies, every call, context shared
+and [extra computation](readouts/RESULT.md) in the full cost.
+
+## G3. Learning
+
+**Hypothesis:** Selecting verified corrections, confirmations and external
+answers for retention improves future performance beyond ordinary example
+retrieval.
+
+**Goal:** Beat [keeping or retrieving examples](lesson_choice/RESULT.md) at
+matched feedback and full cost on new requests. Test retained lessons alone
+and together, measure their effects by removal, and verify exact undo.
 
 <a name="current-owner-priority-2026-12-18"></a>
 
 ## G4. Specialization
 
-**Active priority, 2026-12-19.** Prepare the function offline. Use it live
-on one resident Inkling 2 Mini. Stock Inkling supplies the control.
+**Hypothesis:** A compact, reversible transformation of stored weights can
+hold a useful specialist capability more efficiently than an ordinary adapter.
 
 ### What done means
 
-**The first result is one useful skill, held by a change to Inkling's stored
-weights.** With the LoRA removed, the change matches or beats the LoRA on
-unseen questions. Undoing it restores every weight exactly.
-Examples in the prompt must not already give the skill, so Hemlock is practice.
-Then replace a second useful skill.
-
-**“Match” means at most 2 fewer right, checked at 32, 64 and then 128
-questions.** Each step adds new questions to the ones before. Stop as soon as
-the change is more than 2 behind. Only the full 128 can show a match. The owner
-set the steps and approved the margin on 2026-12-23, for the LoRA and for stock
-Inkling, in future tests only: results already graded stand. If two equally
-good models each miss about 1% of questions, one passes against the other 94%
-of the time. A change that misses 5% passes 15% of the time.
+Prepare the function offline, remove the LoRA, and activate the change on
+one resident Inkling 2 Mini. Match or beat the source LoRA on sealed unseen
+questions without losing nearby abilities; undo must restore every weight
+and runtime setting exactly.
 
 | Needed to | Checks |
 | --- | --- |
 | Start fitting | The LoRA clearly beats stock Inkling (including strong stock with thinking and solved examples) on pinned screening questions. |
-| Prove G4 (claim a qualified skill) | Sealed unseen questions; right answers gained and lost against the source LoRA, **equal-size ordinary LoRA, unmerged adapters, stronger prompting/examples, and stock**; nearby abilities; total latency, memory, install/remove cost, and byte-for-byte exact undo; independent review. |
-| Scale beyond G4 | Activation, switching, removal, and composition in one resident model (1 -> 2 -> 20 skills), expanding the skill library only as skills qualify. |
+| Qualify a skill | Beat equal-size ordinary LoRA, unmerged adapters, stronger prompting/examples and stock on quality at equal full cost or cost at equal quality. Charge bytes, RAM, latency and install/remove; independently review. |
 
-After two misses without a new idea, change the approach. Stop experiments that
-cannot change a decision. Every update reports elapsed time, measured evidence
-(what the LoRA improved, whether the replacement beat equal-size rivals and
-prompting, and whether exact undo held), and the single remaining blocker.
-
-**Owner, 2026-12-21.** Asked why we had not “failed faster” and clarified
-that “redirection is fine from human and agent”.
-
-**Execution.** Reassess new evidence immediately. Change the approach inside the
-assignment while preserving the goal, controls and permissions. Before a costly
-run, freeze the cheapest decisive comparison and its exact stopping bound.
-For new bin studies [screen the replacement first](lora_function/SCREEN.md).
-Keep other teacher searches separate. While a timed run holds the machine,
-prepare the next independent fit on development evidence without competing for
-resources. Skip work that cannot change any pending decision. Record why.
-Keep frozen runs intact and qualify survivors independently.
+Match means at most two fewer right at cumulative 32, 64 and 128 questions
+against the LoRA and stock. Stop if more than two behind; only the full 128
+can establish a match. The December 23 rule applies prospectively.
 
 ### Replace one specialist
 
-Pick a behavior from the [capability shortlist](lora_function/ADAPTER_RANKING.md#capabilities-we-are-after),
-then pick its teacher from the [64-adapter inventory](lora_function/ADAPTER_RANKING.md#ranked-candidates).
-A useful capability can be better task performance or the same quality at lower cost.
-Adapter ranks estimate ease of distillation, not verified benefit. Variants and controls do not count as separate capabilities.
-
-1. **Locate the skill.** Start with a LoRA that fixes real mistakes.
-   Compare the full adapter, the suspected updates alone, and the adapter
-   without them. Remove and restore groups of updates to find which ones
-   carry the repairs.
-2. **Measure what changes.** Feed the same input tensor to the original
-   and adapted layer. Record the difference in outputs for each recurrent
-   visit. This is the target for the function.
-3. **Fit several reversible functions.** For example, pair two integer
-   weight codes. Keep `x` fixed, add `round(a × sin(b × x))` to `y` and
-   subtract the same integer to undo. Reject overflow. Try cosine, tanh,
-   arctangent and compositions too. Allow row and column coefficients.
-   Compare with translation, rotation and quantized low-rank edits at
-   the same storage budget. Remove the nonlinear term and refit to
-   measure its contribution.
-4. **Take the LoRA out.** Apply the function to stock weights. Measure
-   layer error on held-out inputs, then let Inkling generate complete
-   answers on fresh blinded requests. Count which LoRA repairs survive
-   and which correct answers break. Match prompts and thinking budgets.
-5. **Decide whether to keep it.** Compare with the source LoRA and the
-   [full rival set](INTENT.md#standard-rival-table), including warm examples.
-   Require better quality at equal total cost or equal quality at lower
-   total cost. Report the function’s size alongside the LoRA’s, counting
-   every coefficient, index, lookup table and undo record.
-   Report quality and cost together for each capability. Set a minimum
-   savings cutoff only if a deployment budget, break-even calculation, or
-   measurement uncertainty justifies it before fresh answers are opened.
-   The Swift screen's 25% cutoff is historical, not a stop rule for Swift
-   or a requirement for other G4 capabilities (owner, 2026-12-20).
+Find a useful skill not already supplied by examples. Compare several
+reversible functions with simpler controls at matched budgets using the
+[specialization method](SPECIALIZATION.md#replace-one-specialist). Qualify one
+skill, then a second.
 
 ### Switch, combine and scale
 
-- **One skill.** Activate it mid-chat, switch jobs, return to a fresh
-  request and remove the skill.
-  Test unrelated abilities while active. Verify byte-for-byte recovery of
-  the deployed weights, including quantization scales, and restore runtime
-  settings. Check conversation continuity against a clean replay.
-- **Two skills.** Qualify each alone. In both installation orders, test
-  each skill again. Require a new request that needs both in one answer, with
-  no solved joint example. Remove either and compare the survivor with
-  a clean installation.
-- **Twenty skills.** Interleave the jobs in live conversations under the
-  [Rung 3 criteria](INTENT.md#rung-3-reversible-multi-task-specialization-pareto-tradeoff).
-  The long-term target is [1,000 specialties](SPECIALTIES.md) available on
-  demand. Catalog entries count only once qualified.
+Demonstrate mid-chat activation, switching, removal and composition of two
+individually qualified skills, then at least twenty interleaved jobs. Aim for
+[1,000 specialties](SPECIALTIES.md) on demand; count only qualified skills.
+Follow the [composition checks](SPECIALIZATION.md#switch-combine-and-scale).
 
-[Nonlinear layer folding](FOLDING.md) asks how operations interact within
-a layer, across layers or diagonally across recurrent passes. Examples
-include mixing a layer’s own expert buffers and skipping or reusing layers.
-For a proposed fold, compare unchanged, weights only, execution only and
-both together. Trace what connects, which weights change and when.
+## G5. Independence
+
+**Hypothesis:** Verified skills, retained lessons and selective intervention
+can progressively reduce reliance on outside assistance.
+
+**Goal:** Across matched periods of task difficulty and mix, sustain fewer
+external calls per request at equal or better quality. Track human corrections,
+credits, context shared and total learning and serving costs.
+
+## G6. Recursive improvement
+
+**Hypothesis:** Experience can teach Inkling where to edit, which function to
+fit and when to leave weights unchanged.
+
+**Goal:** Show that a learned strategy reaches fixed quality on unfamiliar
+specialties with less feedback, time or compute than frozen and reset
+strategies under the [Rung 4 controls](INTENT.md#rung-4-recursive-learning-improvement).
 
 ## Where the evidence stands
 
@@ -133,42 +123,9 @@ best setting were cut short. On [48 new tasks](wgsl/sealed/RESULT.md),
 thinking repaired 44 and answering at once 27, so an edit could aim to reach
 thinking's answers without the thought.
 
-## Other goals
-
-### G1. Self-awareness
-
-Catch more wrong answers than [simple confidence](coda_skip/RESULT.md)
-at the same review budget. Count missed errors and false alarms.
-
-### G2. Intervention
-
-Before consulting, predict whether help is worth buying. After a reply,
-decide whether to use it. Score each decision using only information then
-available. Compare all alternatives on the same teaching sample, including
-skipped requests. Beat [local fallback and confidence routing](consultation/RESULT.md)
-after charging for every call and any [extra computation](readouts/RESULT.md).
-
-### G3. Learning
-
-After verification, decide which corrections, confirmations or external
-answers to retain. Test lessons alone and together on later requests,
-with and without each lesson. Match feedback counts, check undo and
-beat [keeping or retrieving examples](lesson_choice/RESULT.md) at full cost.
-
-### G5. Recursive improvement
-
-Can experience teach Inkling where to edit, which function to fit and
-when to leave the weights alone? Show that the strategy itself reduces
-feedback, time or compute to reach fixed quality on new specialties under
-the [Rung 4 controls](INTENT.md#rung-4-recursive-learning-improvement).
-
-### G6. Independence
-
-Across periods of matched difficulty and task mix, sustain fewer external
-calls per request at equal or better quality. Track human corrections,
-credits, context shared and total learning and serving costs.
-
-<!-- Owner decisions. G4 took priority over G2 on 2026-12-18.
+<!-- Owner decisions.
+2026-12-24: "try to achieve them in order parlallizing as necessary" and
+"clearly define the hypothesis and goal in GOALS.md".
 2026-12-18: "find the best possible usage of inkling 2"
 "inkling 2 vs other inkling 2"
 "no topology is layer folding, non linear neural net"

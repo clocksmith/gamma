@@ -8,7 +8,8 @@ test commands.
 
 - Read [INTENT](INTENT.md) for the research question and evidence requirements,
   [GOALS](GOALS.md) for the owner's priorities and gaps, and the relevant
-  strategy and study records. When direction changes, record the dated owner
+  strategy and study records. Follow the [execution order](GOALS.md#execution-order);
+  parallelize independent work and preserve frozen runs. When direction changes, record the dated owner
   wording in the document that owns the decision. Label interpretations and
   proposed implementations separately. Link back to that source in summaries.
 - Preserve what a new idea changes, which constraints it keeps, what would
@@ -36,6 +37,6 @@ test commands.
 
 1. **Separate invariants from disposable knobs:** Keep evidence invariants permanent (fresh blinded eval, full lifecycle cost ledger, reversible undo preserving chat and unrelated abilities, fair strong rivals, independent replay). Treat byte caps (`16 KiB`), task counts (`N = 1–2`), single-call speed bars (`5%`), and fixed draft-count jumps (`+7` / `+10`) as disposable per-experiment parameters — never carry them forward as permanent Rung 3 prerequisites.
 2. **2-Miss Mandatory Regime Audit:** After two consecutive misses or near-misses in the same experimental regime, stop micro-tuning inside that regime and write a short Regime Audit (checking task count `N`, headroom below ceiling, and byte-cap starvation) before launching a 3rd run.
-3. **Define Rung 3 as a Pareto win across real tradeoffs:** Follow the [G4 execution order](GOALS.md#current-owner-priority-2026-12-18): qualify useful transformations first, then test live switching and composition, then scale to `N >= 20`. A prepared transformation is eligible; use live user corrections only in the separate learning studies. Prefer size-vs-quality-vs-speed comparisons with matched controls over single-point cliff tests.
+3. **Define Rung 3 as a Pareto win across real tradeoffs:** Within specialization, follow the [G4 qualification order](GOALS.md#g4-specialization): qualify useful transformations first, then test live switching and composition, then scale to `N >= 20`. A prepared transformation is eligible; use live user corrections only in the separate learning studies. Prefer size-vs-quality-vs-speed comparisons with matched controls over single-point cliff tests.
 4. **Include a larger generic model in the standard rival table:** Compare self-adapted Inkling not only against itself (prompting, retrieval, calibration, matched Activated LoRA) but also against an unspecialized larger general model (e.g. Qwen 27B/35B on the same hardware) to measure the real product win.
 5. **Require a 2-line Goal & Headroom Check at the top of every frozen `PLAN.md`:** State (a) how a win advances the named goal, such as prepared-transform specialization in G4 or learning from corrections in G3, and (b) explicit headroom math proving the target margin fits cleanly below `100%` against calibrated baselines before spending GPU compute.

@@ -48,16 +48,14 @@ old results. JavaScript and Python qualify independently.
    under existing M5 gates. Neither a proposed target nor internal readiness
    guarantees novelty, venue acceptance or permission to submit.
 
-## Current owner priority (2026-12-23)
+## Current owner priority (2026-12-24)
 
-**G4 (Self-Transform / Inkling reversible weight specialization)** in
-[projects/self_transform/GOALS.md](projects/self_transform/GOALS.md) is Gamma's
-active research priority. The goal is to qualify compact, reversible
-self-transformations on one resident model—not merely compress LoRAs—by beating
-equal-size ordinary LoRA, unmerged adapters, stronger prompting/examples, and
-stock on sealed unseen questions while preserving nearby abilities and exact
-weight restoration. BITS and `algorithm_solver` remain archived/historical
-evidence tracks unless separately reopened.
+[Inkling / Self-Transform](projects/self_transform/GOALS.md) is Gamma's
+active research priority. Pursue G1 self-awareness, G2 intervention, G3
+learning, G4 specialization, G5 independence and G6 recursive improvement
+in that order, parallelizing independent work without changing frozen tests.
+BITS and `algorithm_solver` remain archived/historical evidence tracks
+unless separately reopened.
 
 ## Historical owner priority (2026-10-25)
 
