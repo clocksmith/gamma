@@ -17,7 +17,7 @@ remains unchanged.
 
 ## Finding its own errors
 
-[Do Inkling's internal signals find wrong queries that its confidence misses?](error_signals/PLAN.md) A plan with its rule fixed in advance. No answer has been written yet.
+[Do Inkling's internal signals find wrong queries that its confidence misses?](error_signals/RESULT.md) No gain worth using: 221 of 349 wrong queries found against 220, where the rule asked for a lead of 8. The fresh questions stay unopened.
 
 ## Learning from corrections
 
