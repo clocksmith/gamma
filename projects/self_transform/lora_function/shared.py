@@ -8,6 +8,7 @@ from hashlib import sha256
 
 import torch
 
+import cpu
 import generate
 from common import check, clock, log
 from long import Long
@@ -75,22 +76,68 @@ def ends(ready, group):
     return [first[0], first[-1]] if len(first) > 1 else first
 
 
+TIE, SHARE = 1e-3, 1e-3  # as in device_check.py: how far behind another expert may score, and how many of the picks may differ
+
+
+class Picks:
+    """Stands in for torch inside cpu.py. It writes down the eight experts of every token, or hands out given ones and how far behind they score."""
+
+    def __init__(self):
+        self.seen, self.given, self.behind = [], None, []
+
+    def __getattr__(self, name):
+        return getattr(torch, name)
+
+    def argsort(self, score, **how):
+        order = torch.argsort(score, **how)
+        if self.given is None:
+            self.seen.append(order[:, :8])
+            return order
+        given = self.given.pop(0)
+        self.behind.append(score.gather(1, order[:, 7:8])[:, 0] - score.gather(1, given).min(1).values)
+        return given
+
+    def reading(self, read, given=None):
+        """What `read` returns, and the picks it made if it was given none."""
+        self.seen, self.given = [], None if given is None else list(given)
+        out = read()
+        check(not self.given, 'a reading that skipped experts')
+        return out, self.seen
+
+
 def warm(model, shelf, batch):
-    """Two prompts read from copied openings must give the next tokens of a plain reading of each."""
-    starts, wants = shelf.take(model, batch), []
-    for start, (_, ids) in zip(starts, batch):
-        cache = Long(1, len(ids))
-        cache.prefill(0, len(ids))
-        wants.append(model.read(ids, cache)[start.length:])
-    cache, got = lanes(starts, max(len(ids) for _, ids in batch) + 1), [[] for _ in batch]
-    rests = [list(ids[x.length:]) for x, (_, ids) in zip(starts, batch)]
-    while live := [j for j, rest in enumerate(rests) if rest]:
-        cache.step(live)
-        for j, h in zip(live, model.read([rests[j].pop(0) for j in live], cache)):
-            got[j].append(h)
+    """Two prompts read from copied openings must give the next tokens of a plain reading of each.
+
+    Two experts can score so nearly alike that rounding decides between them, and one such pick can move every later token. So the copied
+    reading uses the plain one's experts. Its own choice may differ from them only between experts that score within TIE, and seldom.
+    """
+    picks, kept, starts, wants, plain = Picks(), cpu.t, [], [], []
+    cpu.t = picks
+    try:
+        for i, ids in batch:
+            cache = Long(1, len(ids))
+            cache.prefill(0, len(ids))
+            whole, seen = picks.reading(lambda: model.read(ids, cache))
+            start = picks.reading(lambda: shelf.take(model, [(i, ids)])[0], [x[:shelf.cut[shelf.group[i]]] for x in seen])[0]
+            starts.append(start)
+            wants.append(whole[start.length:])
+            plain.append(seen)
+        before = len(picks.behind)
+        cache, got, at = lanes(starts, max(len(ids) for _, ids in batch) + 1), [[] for _ in batch], [x.length for x in starts]
+        while live := [j for j, (_, ids) in enumerate(batch) if at[j] < len(ids)]:
+            cache.step(live)
+            given = [torch.stack([x[at[j]] for j, x in zip(live, visit)]) for visit in zip(*(plain[j] for j in live))]
+            for j, h in zip(live, picks.reading(lambda: model.read([batch[j][1][at[j]] for j in live], cache), given)[0]):
+                got[j].append(h)
+                at[j] += 1
+    finally:
+        cpu.t = kept
     got = [torch.stack(x) for x in got]
     gap = max(float((a - b).abs().max()) for a, b in zip(got, wants))
-    check(gap < 1e-2 and all(model.top(a) == model.top(b) for a, b in zip(got, wants)), f'shared parity {gap}')
+    parts = [torch.cat([x.flatten() for x in part] or [torch.zeros(1)]) for part in (picks.behind[:before], picks.behind[before:])]
+    widest, share = max(float(x.max()) for x in parts), [float((x > 0).float().mean()) for x in parts]  # apart, because the opening has far more picks
+    print('picks that differ', [f'{int((x > 0).sum())} of {len(x)}' for x in parts], 'widest', widest, flush=True)
+    check(gap < 1e-2 and widest < TIE and max(share) <= SHARE and all(model.top(a) == model.top(b) for a, b in zip(got, wants)), f'shared parity {gap} {widest} {share}')
     return gap
 
 

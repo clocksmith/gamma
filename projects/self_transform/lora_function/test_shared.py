@@ -25,7 +25,7 @@ if torch:
     def note(file, row):
         with open(file, 'a') as f:
             f.write(json.dumps(row) + '\n')
-    sys.modules.update(cpu=types.SimpleNamespace(), passes=types.SimpleNamespace(Folded=object, qualify=None), think=types.SimpleNamespace(**WORDS), inkling=types.SimpleNamespace(TOKENIZER=None),
+    sys.modules.update(cpu=types.SimpleNamespace(t=torch), passes=types.SimpleNamespace(Folded=object, qualify=None), think=types.SimpleNamespace(**WORDS), inkling=types.SimpleNamespace(TOKENIZER=None),
                        common=types.SimpleNamespace(check=refuse, clock=lambda: 0, log=note, sha=None, write=None), read_cases=types.SimpleNamespace(need=refuse))
     import device
     import generate
@@ -61,6 +61,23 @@ class Toy:
 
     def top(self, h):
         return (h @ self.out).argmax(1).tolist()
+
+
+class Tied(Toy):
+    """A reader that also picks eight of ten experts. For the tied words, a whole reading and a copied one differ in the eighth by `apart`.
+    Each token also gets `sure` picks without a tie."""
+
+    def __init__(self, seed, apart, words, sure):
+        super().__init__(seed)
+        self.apart, self.words, self.sure, self.push = apart, torch.tensor(words), sure, torch.randn(10, 128, generator=torch.Generator().manual_seed(seed))
+
+    def read(self, ids, cache):
+        score = torch.arange(10, 0, -1.).repeat(len(ids), 1)
+        score[:, 8] = score[:, 7] - 1
+        score[torch.isin(torch.tensor(ids), self.words), 8] += 1 + (self.apart if ids[-1] == REPLY and len(ids) > 2 else -self.apart)
+        for _ in range(self.sure):
+            shared.cpu.t.argsort(torch.arange(10, 0, -1.).repeat(len(ids), 1), descending=True, stable=True)
+        return super().read(ids, cache) + self.push[shared.cpu.t.argsort(score, descending=True, stable=True)[:, :8]].sum(1)
 
 
 @unittest.skipUnless(torch, 'needs torch')
@@ -111,6 +128,25 @@ class Shared(unittest.TestCase):
             shelf.take(Toy(4), ready[:2])  # the opening as another model reads it
             with self.assertRaisesRegex(ValueError, 'shared parity'):
                 shared.warm(Toy(3), shelf, ready[:2])
+
+    def test_the_check_before_a_run_forgives_only_a_rare_pick_between_equal_experts(self):
+        make = torch.Generator().manual_seed(9)
+        ready = [(f'q{n}', torch.randint(5, 24, (size,), generator=make).tolist() + [REPLY]) for n, size in enumerate((1200, 1300))]
+        longer = [(i + 'b', ids[:-2] + [ids[-2] % 19 + 5, REPLY]) for i, ids in ready]  # so that each group has two questions
+        group = {i: int(i[1]) for i, _ in ready + longer}
+
+        def warm(apart, sure):
+            try:
+                return shared.warm(Tied(9, apart, [REPLY], sure), shared.Shelf(ready + longer, group), ready)
+            finally:
+                self.assertIs(shared.cpu.t, torch)
+        with torch.inference_mode():
+            self.assertLess(warm(1e-6, 999), 1e-2)  # 2 ties in 4,000 picks after the copy
+            for apart, sure in ((1e-2, 999), (1e-6, 99)):  # a wide lead, and 2 ties in 400 after the copy with none in 249,800 before it
+                with self.assertRaisesRegex(ValueError, 'shared parity'):
+                    warm(apart, sure)
+            with mock.patch.object(shared.Picks, 'argsort', lambda self, score, **how: torch.argsort(score, **how)), mock.patch.object(shared, 'check', lambda ok, why: None):
+                self.assertGreater(warm(1e-6, 0), 1)  # without the plain reading's experts, one such pick is a large gap
 
     def test_the_check_before_a_run_takes_the_shortest_and_the_longest_group(self):
         ready, group = self.prompts(5)
