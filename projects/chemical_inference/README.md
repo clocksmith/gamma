@@ -38,6 +38,7 @@ From the open development cases, so none of this is a gate result. Seat 6A's sim
 - **Sampling tolerance is far lower.** On the Petersen case the median total variation from the target is already 0.056 at a spread of 0.02 kcal/mol and 0.115 at 0.05 (6B). Two syntheses of one sequence differ by about 0.11.
 - **Calibration is worth what its measurement is worth.** Re-solving doses from constants that are off by 0.05 or 0.10 kcal/mol loses about as much as never calibrating a design whose spread is that size (6A).
 - **Kinetic price.** In the slow-flip limit the scaffold relaxes 1.7, 7.0 and 7.8 times slower than heat-bath Glauber dynamics on three cases (6A and 6B separately), and 2.5, 18 and 23 times with couplings 1.3 times stronger (6A). With the development rate constants the K3,3 case needs 253 events per independent sample against 13.8 Glauber updates (6A).
+- **Strong bridges and fast mixing pull against each other.** A unit can flip only after shedding every bridge, so its rate falls as exp(-2 times the summed couplings of its satisfied edges), even for a downhill flip. The same couplings set how often an edge is bridged, 1 - exp(-2|J|), which is what a snapshot readout sees (6A).
 - **Size ceiling.** With cross-talk of 0.001 per unit of foreign load, the largest coupling the compiler can reach falls from 1.61 at 9 edges to 0.98 at 512. A coupling of 1.2 stops being reachable near 290 edges (6A).
 - **Left out of the model.** A bridge that closes with one right arm and one wrong arm. 6B estimates it could weigh as much as an empty pocket on the cube. Nothing above includes it.
 
@@ -50,6 +51,7 @@ cd projects/chemical_inference
 python3 run_checks.py           # every unit check
 python3 ledger/ledger.py        # rebuild ledger/ledger.md and ledger/ledger.json
 python3 cases/make_dev.py       # rebuild cases/dev
+python3 score/score.py --cases DIR --builder DIR --oracle DIR   # score the gates from two seats' results
 ```
 
 ## Layout
@@ -62,7 +64,7 @@ python3 cases/make_dev.py       # rebuild cases/dev
 | `cases/holdout/` | 6B | Holdout cases. Arrive after 6A's freeze. |
 | `sim/` | 6A | Simulators for Model A and Model F. In 6A's clone until the freeze. |
 | `checks/` | 6B | Independent oracle and source checks. In 6B's clone until the freeze. |
-| `score/` | 6C | Scorer for the gates. Not written yet. |
+| `score/` | 6C | Scorer for gates G1, G1 noise and G2. It computes the target law and the funnel closed forms itself and reads no seat's code. |
 
 ## Triangle 6
 

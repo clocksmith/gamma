@@ -168,7 +168,8 @@ Calibration and filler are costs per scaffold design and belong in the ledger.
   - eight or more with a perturbation, at 2,000 draws for `n <= 10` and 500 for `n = 16`. Six or more of those are **gated**: `n >= 10`, a non-zero field on every unit, one ground state, `|J|` between 0.5 and 1.2, `K2 = 100`, and a blank that loses at least 7 bits (*choice*);
   - three or more **deceptive**: fields non-zero, and no sequence of strictly downhill single flips from the field-aligned state reaches a ground state. They are reported, not gated;
   - stochastic checks only with `n <= 6`, `|J|` between 0.4 and 0.6 and at most 20,000 samples, so a run finishes and a wrong coupling is detectable;
-  - at least twelve Model F cases, two or more with `closed_anyway > 0`, and at least four readout cases, one or more on an instance with no frustration.
+  - at least twelve Model F cases, two or more with `closed_anyway > 0`. For each operator and each kind of pass (one digestion, repeated digestion, re-challenge) one or more cases where every class expects 1,000 survivors or more, so the simulation check has power;
+  - at least four readout cases, one or more on an instance with no frustration.
 - 6B sends 6C the SHA-256 of the holdout manifest before 6A freezes. The cases themselves stay with 6B until then.
 
 ### Files
@@ -199,7 +200,7 @@ Model A result, from both seats unless marked:
 - `tv`, `bits_lost`, `ground_states` (sorted state indices), `gap`, `blank_bits_lost`, `mode_in_ground_states`, `effective_J`, `effective_h`, `coupling_ceiling`.
 - `chain`, for cases with at most three edges: `states`, `transitions`, `unpaired`, `detailed_balance_residual`, `communicating_classes`, `marginal_max_error`.
 - `relaxation`, for `n <= 10`: the A5 chain's relaxation time and heat-bath Glauber's.
-- `perturbed`, when asked: `uncalibrated`, `calibrated` and `calibrated_with_error` (keyed by the error), each with `tv`, `bits_lost` and `mode_in_ground_states` as lists over draws; `couplings_out_of_reach`; and `tolerance` with `sigma`, `median_tv`, `p95_tv`, `median_bits_lost`, `p95_bits_lost` and `mode_share` as lists over the grid, plus `sampling_tolerance` and `search_tolerance`.
+- `perturbed`, when asked: `uncalibrated`, `calibrated` and `calibrated_with_error` (keyed by the error written as a number, such as `"0.05"`), each with `tv`, `bits_lost` and `mode_in_ground_states` as lists over draws; `couplings_out_of_reach`; and `tolerance` with `sigma`, `median_tv`, `p95_tv`, `median_bits_lost`, `p95_bits_lost` and `mode_share` as lists over the grid, plus `sampling_tolerance` and `search_tolerance`.
 - `stochastic`, 6A only, when asked: `samples`, `sample_spacing_time`, `events`, `events_per_flip`, `tau_time`, `tau_events`, `state_counts` (`2^n` counts), `first_passage_events`.
 
 Model F case, schema `gamma.chemical_inference.funnel-case/v1`:
@@ -214,7 +215,7 @@ Model F case, schema `gamma.chemical_inference.funnel-case/v1`:
  "molecules": 1000000, "seed": 1}
 ```
 
-`closure` may carry `closed_anyway`. For `"operator": "depletion"` replace `closure` with `{"per_site_survival": 0.5, "base_recovery": 1.0}`. `molecules` is simulated for each class. Model F result: for each class `survival_exact`, and from 6A also `survivors` and `molecules`; plus `odds_enrichment`.
+`closure` may carry `closed_anyway`. For `"operator": "depletion"` replace `closure` with `{"per_site_survival": 0.5, "base_recovery": 1.0}`. `molecules` is simulated for each class. Model F result: `classes`, a list in case order of `{"name", "survival_exact"}`, with `survivors` and `molecules` added by 6A; plus `odds_enrichment`.
 
 Readout case, schema `gamma.chemical_inference.readout-case/v1`: `id`; `ising`, a whole Model A case whose perturbation is null; `operator` with its settings and `passes` as in a Model F case; `replicas`; `reads`, a list; `miss_probability`. The result holds `snapshot` and `ideal_quench`, each with `p_ground`, `ground_survival`, `ground_share_after`, `expected_ground_survivors`, and `reads` as a list of `{"reads", "expected_ground_reads", "found"}`.
 
@@ -226,7 +227,7 @@ A seat may propose a change to these formats on the bus before the freeze.
 
 1. 6A's and 6B's exact marginals agree to `1e-12` in every entry, and both are within `1e-10` total variation of `p*`.
 2. For cases with at most three edges, both seats' microstate chains have the same number of states and transitions, every transition paired, a detailed-balance residual below `1e-12`, and one communicating class.
-3. Where the case asks for it, 6A's stochastic run matches 6B's exact marginal: a chi-square test on the histogram over all `2^n` states (states pooled to an expected count of five) with `p >= 0.001` divided by the number of such cases, and every spin mean and edge correlation within 4.5 standard errors. As a control, the same test must reject 6B's exact marginal for the same case with every coupling multiplied by 1.2, and, when a field is non-zero, with every field's sign flipped.
+3. Where the case asks for it, 6A's stochastic run matches 6B's exact marginal: a chi-square test on the histogram over all `2^n` states (states pooled to an expected count of five) with `p >= 0.001` divided by the number of such cases, and every spin mean and edge correlation within 4.5 standard errors. As a control, the same test must reject the target law of the same case with every coupling multiplied by 1.2, and, when a field is non-zero, with every field's sign flipped. The scorer computes both.
 4. For perturbed cases, 6A's and 6B's total variation and bits lost agree draw by draw to `1e-9`, for every kind of dosing.
 
 **G1 noise.** Two results, sampling and search, from the gated cases. Each compares the worst case's tolerance with the ledger's sourced figures for how well a binding energy is known: designed from sequence, measured pair by pair, and between two syntheses of one sequence. Those figures come from free strands in solution. Carrying them to a pocket on a scaffold is an extrapolation, so by INTENT they can fail a design but cannot pass one. The result is one of:
