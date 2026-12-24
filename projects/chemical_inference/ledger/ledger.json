@@ -1,18 +1,29 @@
 {
   "binding_energy_knowledge": {
+    "between_syntheses_as_reported_kcal": 0.09,
     "between_syntheses_sigma_kcal": 0.11279700000000001,
-    "designed_from_sequence_sigma_kcal": [
+    "designed_from_sequence_adjusted_sigma_kcal": [
       0.238127,
       1.090371
+    ],
+    "designed_from_sequence_raw_sigma_kcal": [
+      0.22559400000000002,
+      1.341031
+    ],
+    "designed_from_sequence_sigma_kcal": [
+      0.22559400000000002,
+      1.341031
     ],
     "inputs": {
       "binding_energy_between_syntheses_kcal": "reported",
       "binding_energy_measurement_uncertainty_kcal": "reported",
       "binding_energy_prediction_error_kcal": "reported",
+      "binding_energy_prediction_error_raw_kcal": "reported",
       "sigma_per_mean_absolute_error": "assumed"
     },
-    "measured_sigma_kcal": 0.17546200000000003,
-    "note": "How well a DNA binding free energy is known, as a standard deviation in kcal/mol. From free strands in solution. Carrying it to a pocket on a scaffold is an extrapolation, so it can fail a design but cannot pass one."
+    "measured_sigma_kcal": 0.14,
+    "note": "How well a DNA binding free energy is known, as a standard deviation in kcal/mol. From free strands in solution. Carrying it to a pocket on a scaffold is an extrapolation, so it can fail a design but cannot pass one.",
+    "one_synthesis_sigma_kcal": 0.07975952359749901
   },
   "closure_frontier": {
     "best_single_pass_at_stated_discrimination": 4792.333246996634,
@@ -314,10 +325,10 @@
   "minimum_expected_count": 6.907755278982137,
   "miss_probability": 0.001,
   "parameter_status_counts": {
-    "assumed": 19,
+    "assumed": 21,
     "exact": 1,
     "extrapolated": 1,
-    "reported": 10,
+    "reported": 13,
     "secondary": 2,
     "unverified": 9
   },
@@ -360,12 +371,82 @@
     "ising_equilibrium_scaffold": {
       "adjacent_enrichment_cap_at_yield_floor": 1.1051709180756477,
       "closure_enrichment_for_frustrated_target": 1.0,
+      "decision": {
+        "ground_state_search": {
+          "chemistry_usd_per_run": {
+            "deep_reads": 250,
+            "shallow_reads": 150
+          },
+          "core_years_per_instance_for_a_ten_fold_win_one_instance_per_run": 1.7111567419575633,
+          "digital_baseline": "exact solver, 439-spin instances with fields, one core",
+          "digital_usd_per_instance": [
+            2.1416666666666668e-05,
+            0.002605555555555556
+          ],
+          "factor_one_instance_per_run": 1.737037037037037e-05,
+          "inputs": {
+            "cpu_core_hour_usd": "assumed",
+            "exact_solver_chimera_nodes": "reported",
+            "exact_solver_chimera_seconds": "reported",
+            "frustrated_example_edges": "assumed",
+            "frustrated_target_exposed_sites": "assumed",
+            "miss_probability": "assumed",
+            "reads": "assumed",
+            "reagents_usd_per_run": "unverified",
+            "scaffold_concentration_molar": "assumed",
+            "sequencing_usd_per_run": "unverified",
+            "tube_volume_litre": "assumed",
+            "yield_floor": "assumed"
+          },
+          "instances_one_run_must_solve_for_a_ten_fold_win": {
+            "deep_reads": 959488.2729211086,
+            "shallow_reads": 575692.9637526652
+          },
+          "largest_prior_bits_per_instance_for_a_ten_fold_win": {
+            "deep_reads": 13.354353311541214,
+            "deep_reads_if_survivors_are_copied": 26.873685149732683,
+            "shallow_reads": -0.19659279333145108
+          },
+          "measure": "USD for the ground state of one instance",
+          "open_input": "With many instances pooled in one tube the row turns on the ground state's share of the programmed pool at the size compared, which is not in this ledger. Programming each pooled instance is priced at zero here.",
+          "survives_one_instance_per_run": false,
+          "survives_pooled": "open"
+        },
+        "sampling": {
+          "chemistry_usd_per_sample": 2.5e-07,
+          "digital_baseline": "single-spin-flip Monte Carlo on one GPU, reported flip rates",
+          "digital_usd_per_sample": [
+            1.2112953289423878e-11,
+            9.52888888888889e-08
+          ],
+          "factor": 0.38115555555555564,
+          "flips_per_independent_sample_for_a_ten_fold_win": 16791044.7761194,
+          "inputs": {
+            "gpu_h100_flips_per_ns": "reported",
+            "gpu_hour_usd": "unverified",
+            "gpu_spin_glass_ps_per_flip": "reported",
+            "ising_flips_per_independent_sample": "assumed",
+            "reads": "assumed",
+            "reagents_usd_per_run": "unverified",
+            "sequencing_usd_per_run": "unverified"
+          },
+          "measure": "USD for one independent sample of the target law",
+          "open_input": "Counts every read as an independent sample of the right law. The flips a digital sample needs are assumed; an exact sampler would bound them.",
+          "survives": false
+        }
+      },
+      "edges": 128,
       "inputs": {
+        "frustrated_example_edges": "assumed",
         "frustrated_target_exposed_sites": "assumed",
         "gpu_h100_flips_per_ns": "reported",
         "gpu_spin_glass_ps_per_flip": "reported",
         "ising_flips_per_independent_sample": "assumed",
+        "miss_probability": "assumed",
+        "pod_gpus": "assumed",
         "reads": "assumed",
+        "scaffold_concentration_molar": "assumed",
+        "tube_volume_litre": "assumed",
         "yield_floor": "assumed"
       },
       "molecule_bits": 46.74559079775852,
@@ -374,19 +455,21 @@
         252958.7905743392
       ],
       "pod_seconds_to_match_usable_bits": [
-        5.8130465110166714e-09,
-        0.34301829411876616
+        3.651000450856932e-07,
+        21.54395193821979
       ],
-      "reading": "No room on these numbers: raw rate is at or below one pod, and readout keeps only a few tens of bits.",
+      "pool_enrichment_at_yield_floor": 69.41247610046152,
+      "reading": "The tube's raw rate is 0.0684 to 20.2 pods. One depletion pass enriches the ground state 69.4-fold over a random pool, so readout keeps at most 33.2 bits, or 46.7 if survivors could be copied and selected again. An exact solver finds the ground state outright, so the row is decided under Decision arithmetic.",
       "selection": "per-site depletion; closure cannot work because the target itself has open sites",
       "stronger_digital_methods": "Parallel tempering, exact branch-and-cut. Exact enumeration below about 30 spins.",
       "target_exposed_sites": 20,
       "target_yield_if_ten_fold_adjacent_enrichment": 1e-20,
       "task": "Sparse frustrated Ising, equilibrium scaffold, 64 spins",
       "usable_bits_by_read_depth": [
-        12.965493675649629,
-        27.253405374688494
-      ]
+        18.93834726052818,
+        33.22625895956705
+      ],
+      "usable_bits_if_survivors_are_copied": 46.74559079775852
     },
     "native_free_energy_selection": {
       "chemistry_usd_per_run": [
@@ -397,15 +480,21 @@
         6.02214076,
         60.2214076
       ],
+      "copying": "Survivors are copied between rounds, so yield is charged once and enrichment multiplies. The low price pairs the low read depth with the low reagent price, the high price the high ones.",
       "inputs": {
+        "bench_target_yield": "assumed",
         "fep_gpu_seconds_per_state": "unverified",
         "gpu_hour_usd": "unverified",
         "learned_affinity_gpu_seconds_per_state": "assumed",
         "library_diversity": "assumed",
+        "miss_probability": "assumed",
+        "pod_gpus": "assumed",
         "reads": "assumed",
         "reagents_usd_per_run": "unverified",
+        "scaffold_concentration_molar": "assumed",
         "selection_enrichment_per_round": "unverified",
-        "sequencing_usd_per_run": "unverified"
+        "sequencing_usd_per_run": "unverified",
+        "tube_volume_litre": "assumed"
       },
       "library_bits": [
         46.50699332842307,
@@ -427,6 +516,7 @@
       "rounds": [
         {
           "molecule_bits": 47.30905278464908,
+          "molecule_bits_without_copying": 47.30905278464908,
           "rounds_with_amplification": 1,
           "usable_bits": [
             22.78700845622282,
@@ -435,6 +525,7 @@
         },
         {
           "molecule_bits": 47.30905278464908,
+          "molecule_bits_without_copying": 44.98712468976172,
           "rounds_with_amplification": 2,
           "usable_bits": [
             32.75279274088491,
@@ -443,6 +534,7 @@
         },
         {
           "molecule_bits": 47.30905278464908,
+          "molecule_bits_without_copying": 42.66519659487436,
           "rounds_with_amplification": 3,
           "usable_bits": [
             42.71857702554699,
@@ -636,10 +728,17 @@
       ],
       "inputs": {
         "bench_target_yield": "assumed",
+        "circle_recovery": "assumed",
         "csp_ops_per_candidate": "assumed",
+        "gpu_h100_flips_per_ns": "reported",
+        "gpu_spin_glass_ps_per_flip": "reported",
         "ligase_discrimination": "unverified",
         "linear_leak": "assumed",
-        "reads": "assumed"
+        "miss_probability": "assumed",
+        "pod_gpus": "assumed",
+        "reads": "assumed",
+        "scaffold_concentration_molar": "assumed",
+        "tube_volume_litre": "assumed"
       },
       "pod_seconds_to_enumerate_usable_bits": [
         9.166619427143467e-09,

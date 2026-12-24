@@ -142,7 +142,8 @@
    "high": 150,
    "unit": "USD",
    "status": "unverified",
-   "source": "Relayed discussion."
+   "source": "Relayed discussion.",
+   "note": "Paired with read depth: the low price buys the low end of reads and the high price the high end. The pairing is this ledger's choice."
   },
   "closure_sites": {
    "value": 8,
@@ -264,25 +265,58 @@
    "high": 0.87,
    "unit": "kcal/mol, mean absolute error",
    "status": "reported",
-   "source": "Ke et al., High-throughput DNA melt measurements enable improved models of DNA folding thermodynamics, Nature Communications 16, 5572 (2025), doi:10.1038/s41467-025-60455-4, Table 1, adjusted mean absolute error of the folding free energy at 37 C on held-out DNA hairpins: graph neural network 0.19, rich-parameter model 0.34, refitted nearest-neighbour set (dna24) 0.59, standard set (dna04) 0.87. Free hairpins in solution, not an arm in a pocket on a scaffold. Found by seat 6B; table read in the open full text by seat 6C."
+   "source": "Ke et al., High-throughput DNA melt measurements enable improved models of DNA folding thermodynamics, Nature Communications 16, 5572 (2025), doi:10.1038/s41467-025-60455-4, Table 1, adjusted mean absolute error of the folding free energy at 37 C on held-out DNA hairpins: graph neural network 0.19, rich-parameter model 0.34, refitted nearest-neighbour set (dna24) 0.59, standard set (dna04) 0.87. The paper says the adjusted figure \"specifically accounts for relative \u0394\u0394G errors\" and gives no formula. Free hairpins in solution, not an arm in a pocket on a scaffold. Found by seat 6B; table read in the open full text by seat 6C."
   },
   "binding_energy_measurement_uncertainty_kcal": {
    "value": 0.14,
-   "unit": "kcal/mol",
+   "unit": "kcal/mol, standard error",
    "status": "reported",
-   "source": "Ke et al., High-throughput DNA melt measurements enable improved models of DNA folding thermodynamics, Nature Communications 16, 5572 (2025), doi:10.1038/s41467-025-60455-4: \"mean uncertainty of 0.14 kcal/mol\" for the free energy at 37 C, from bootstrapped measurements. Found by seat 6B; sentence read in the open full text by seat 6C."
+   "source": "Ke et al., High-throughput DNA melt measurements enable improved models of DNA folding thermodynamics, Nature Communications 16, 5572 (2025), doi:10.1038/s41467-025-60455-4: \"mean uncertainty of 0.14 kcal/mol\" for the free energy at 37 C. Table 1's footnote calls these \"means of bootstrapped uncertainties from measurement\", and the Methods call the per-variant figure \"bootstrapped standard errors in each replicate\". It is a standard error already, so no conversion from a mean absolute error applies. Found by seat 6B; read in the open full text by seat 6C."
   },
   "binding_energy_between_syntheses_kcal": {
    "value": 0.09,
-   "unit": "kcal/mol",
+   "unit": "kcal/mol, average difference between preparations",
    "status": "reported",
-   "source": "Wang, Bae and Zhang, Native characterization of nucleic acid motif thermodynamics via non-covalent catalysis, Nature Communications 7, 10319 (2016), doi:10.1038/ncomms10319: free energies \"measured using different synthesis preps agreed with each other to within 0.09 kcal mol-1, on average.\" Found by seat 6B; sentence read in the open full text by seat 6C."
+   "source": "Wang, Bae and Zhang, Native characterization of nucleic acid motif thermodynamics via non-covalent catalysis, Nature Communications 7, 10319 (2016), doi:10.1038/ncomms10319: free energies \"measured using different synthesis preps agreed with each other to within 0.09 kcal mol-1, on average.\" The paper names no statistic and does not say how many preparations were compared. Found by seat 6B; sentence read in the open full text by seat 6C."
   },
   "sigma_per_mean_absolute_error": {
    "value": 1.2533,
    "unit": "ratio",
    "status": "assumed",
-   "source": "For a Gaussian error the standard deviation is sqrt(pi/2) times the mean absolute error. The errors are not known to be Gaussian."
+   "source": "For a Gaussian error the standard deviation is sqrt(pi/2) times the mean absolute error. The errors are not known to be Gaussian. Applied to mean absolute errors only."
+  },
+  "binding_energy_prediction_error_raw_kcal": {
+   "low": 0.18,
+   "high": 1.07,
+   "unit": "kcal/mol, mean absolute error",
+   "status": "reported",
+   "source": "Ke et al., High-throughput DNA melt measurements enable improved models of DNA folding thermodynamics, Nature Communications 16, 5572 (2025), doi:10.1038/s41467-025-60455-4, Table 1, mean absolute error (not adjusted) of the same models on the same hairpins: graph neural network 0.18, rich-parameter model 0.35, dna24 0.67, dna04 1.07. Read in the open full text by seat 6C on 2026-12-24."
+  },
+  "frustrated_example_edges": {
+   "value": 128,
+   "unit": "edges",
+   "status": "assumed",
+   "source": "Relayed discussion's example: 64 spins, 128 edges, 20 unsatisfied in the ground state."
+  },
+  "cpu_core_hour_usd": {
+   "low": 0.01,
+   "high": 0.1,
+   "unit": "USD per core-hour",
+   "status": "assumed",
+   "source": "Order of magnitude for rented general-purpose compute. No price list was checked."
+  },
+  "exact_solver_chimera_seconds": {
+   "low": 7.71,
+   "high": 93.8,
+   "unit": "s on one core",
+   "status": "reported",
+   "source": "Dash, A note on QUBO instances defined on Chimera graphs, arXiv:1306.1202v2 (2013), Optima 98 (2015): CPLEX 12.3 solved each of 600 Ising instances with fields \"to guaranteed optimality\" in at most \"about 94 seconds on a single core of a 2.2 GHz Intel Core i7 CPU\". The hardest group has 439 nodes and 1,119 edges: mean 25.58 s, minimum 7.71 s, maximum 93.80 s. Weights are +1 or -1 on a Chimera subgraph, not this ledger's instances. The note calls the zero-field variants \"very hard for CPLEX\". Full text read through ar5iv by seat 6C on 2026-12-24."
+  },
+  "exact_solver_chimera_nodes": {
+   "value": 439,
+   "unit": "spins",
+   "status": "reported",
+   "source": "Same. Six groups of 100 instances: 32, 119, 184, 261, 349 and 439 nodes."
   }
  }
 }

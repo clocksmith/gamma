@@ -145,9 +145,13 @@ class ClosureSelection(unittest.TestCase):
     def test_binding_energy_ranges_come_from_reported_inputs(self):
         found = ledger.build(ledger.load_parameters())["binding_energy_knowledge"]
         low, high = found["designed_from_sequence_sigma_kcal"]
-        self.assertAlmostEqual(low, 0.238, places=3)
-        self.assertAlmostEqual(high, 1.090, places=3)
+        self.assertAlmostEqual(low, 1.2533 * 0.18, places=9)             # best model, error as published
+        self.assertAlmostEqual(high, 1.2533 * 1.07, places=9)            # standard model, error as published
+        self.assertAlmostEqual(found["designed_from_sequence_adjusted_sigma_kcal"][0], 0.238, places=3)
+        self.assertAlmostEqual(found["designed_from_sequence_adjusted_sigma_kcal"][1], 1.090, places=3)
+        self.assertEqual(found["measured_sigma_kcal"], 0.14)             # a standard error already: no conversion
         self.assertAlmostEqual(found["between_syntheses_sigma_kcal"], 0.113, places=3)
+        self.assertAlmostEqual(found["one_synthesis_sigma_kcal"], 0.113 / math.sqrt(2), places=3)
         self.assertLess(found["between_syntheses_sigma_kcal"], found["measured_sigma_kcal"])
         self.assertEqual(found["inputs"]["binding_energy_prediction_error_kcal"], "reported")
 
@@ -216,8 +220,44 @@ class Ledger(unittest.TestCase):
     def test_frustrated_ising_row(self):
         row = self.result["tasks"]["ising_equilibrium_scaffold"]
         self.assertAlmostEqual(row["adjacent_enrichment_cap_at_yield_floor"], math.exp(0.1), places=12)
-        self.assertLess(max(row["usable_bits_by_read_depth"]), 30)
-        self.assertLess(row["pod_seconds_to_match_usable_bits"][1], 1.0)
+        # One pass against a uniformly random pool, by hand: exp(-2) / ((1 + exp(-0.1)) / 2) ** 128.
+        by_hand = math.exp(-2) / ((1 + math.exp(-0.1)) / 2) ** 128
+        self.assertAlmostEqual(row["pool_enrichment_at_yield_floor"] / by_hand, 1.0, places=12)
+        self.assertAlmostEqual(row["usable_bits_by_read_depth"][1], math.log2(by_hand * (1e9 - math.log(1e3)) / math.log(1e3)), places=9)
+        self.assertLess(row["usable_bits_by_read_depth"][1], row["usable_bits_if_survivors_are_copied"])
+        self.assertAlmostEqual(row["usable_bits_if_survivors_are_copied"], math.log2(6.02214076e15 * math.exp(-2) / math.log(1e3)), places=9)
+        self.assertLess(row["pod_seconds_to_match_usable_bits"][1], 60.0)
+
+    def test_ising_decision_arithmetic(self):
+        decision = self.result["tasks"]["ising_equilibrium_scaffold"]["decision"]
+        search, sampling = decision["ground_state_search"], decision["sampling"]
+        # Dearest digital instance over cheapest chemistry run: 93.8 s at 0.1 USD per core-hour, against 150 USD.
+        self.assertAlmostEqual(search["factor_one_instance_per_run"], 93.8 * 0.1 / 3600 / 150, places=12)
+        self.assertFalse(search["survives_one_instance_per_run"])
+        self.assertEqual(search["survives_pooled"], "open")
+        self.assertAlmostEqual(search["core_years_per_instance_for_a_ten_fold_win_one_instance_per_run"], 15000 / 8766, places=9)
+        bits = search["largest_prior_bits_per_instance_for_a_ten_fold_win"]
+        self.assertLess(bits["shallow_reads"], 0.0)                      # shallow reads cannot carry a pooled win
+        self.assertLess(bits["deep_reads"], bits["deep_reads_if_survivors_are_copied"])
+        # Sampling: 250 USD over 1e9 reads against 640,000 flips at 16 USD per GPU-hour and 33.5 ps a flip.
+        self.assertAlmostEqual(sampling["chemistry_usd_per_sample"], 2.5e-7, places=15)
+        self.assertAlmostEqual(sampling["factor"], 640000 * 16 / 3600 * 33.5e-12 / 2.5e-7, places=9)
+        self.assertFalse(sampling["survives"])
+
+    def test_native_rounds_state_what_copying_buys(self):
+        rounds = self.result["tasks"]["native_free_energy_selection"]["rounds"]
+        self.assertAlmostEqual(rounds[1]["molecule_bits_without_copying"], 45.0, places=1)
+        self.assertAlmostEqual(rounds[2]["molecule_bits_without_copying"], 42.7, places=1)
+        self.assertLess(rounds[2]["molecule_bits_without_copying"], rounds[2]["molecule_bits"])
+
+    def test_every_row_names_the_inputs_its_numbers_use(self):
+        tasks = self.result["tasks"]
+        for name in ("ising_equilibrium_scaffold", "zero_defect_constraint_problem", "native_free_energy_selection"):
+            for needed in ("tube_volume_litre", "scaffold_concentration_molar", "miss_probability", "reads"):
+                self.assertIn(needed, tasks[name]["inputs"], name)
+        self.assertIn("frustrated_example_edges", tasks["ising_equilibrium_scaffold"]["inputs"])
+        self.assertIn("circle_recovery", tasks["zero_defect_constraint_problem"]["inputs"])
+        self.assertIn("bench_target_yield", tasks["native_free_energy_selection"]["inputs"])
 
     def test_stated_discrimination_cannot_meet_the_proposed_threshold(self):
         closure = self.result["closure_frontier"]

@@ -36,6 +36,7 @@ MIN_EXPECTED_SURVIVORS = 400
 SAMPLING_LIMITS = (0.05, 0.10)   # median and 95th percentile of total variation (choice)
 SEARCH_LIMITS = (1.0, 3.3)       # median and 95th percentile of bits lost (choice)
 GATED_BLANK_BITS = 7.0
+DOWNHILL_STEP = 1e-12     # a single flip is downhill only if the log weight rises by more than this
 DOSINGS = ("uncalibrated", "calibrated")
 
 
@@ -189,11 +190,36 @@ def largest_passing(sigma: list[float], median: list[float], p95: list[float], l
     return best
 
 
+def is_deceptive(case: dict, law: list[float]) -> bool:
+    """Every field non-zero, and no chain of strictly downhill single flips from the field-aligned state reaches a ground state.
+
+    Downhill in energy is uphill in probability. A step counts only if the log weight rises by more than DOWNHILL_STEP.
+    """
+    if any(h == 0 for h in case["fields"]):
+        return False
+    ground = set(ground_states(law))
+    start = sum(1 << i for i, h in enumerate(case["fields"]) if h > 0)
+    logs = [math.log(p) for p in law]
+    seen, stack = {start}, [start]
+    while stack:
+        state = stack.pop()
+        if state in ground:
+            return False
+        for i in range(case["n"]):
+            step = state ^ (1 << i)
+            if step not in seen and logs[step] > logs[state] + DOWNHILL_STEP:
+                seen.add(step)
+                stack.append(step)
+    return True
+
+
 def is_gated(case: dict, law: list[float]) -> bool:
+    """The protocol's gated cases. A deceptive case is reported, never gated."""
     ground = ground_states(law)
     blank = -math.log2(len(ground) / len(law) / sum(law[k] for k in ground))
     return (bool(case.get("perturbation")) and case["n"] >= 10 and all(h != 0 for h in case["fields"]) and len(ground) == 1
-            and all(0.5 <= abs(c) <= 1.2 for _, _, c in case["edges"]) and case["K2"] == 100.0 and blank >= GATED_BLANK_BITS)
+            and all(0.5 <= abs(c) <= 1.2 for _, _, c in case["edges"]) and case["K2"] == 100.0 and blank >= GATED_BLANK_BITS
+            and not is_deceptive(case, law))
 
 
 def score_ising(case: dict, builder: dict, oracle: dict, alpha: float) -> dict:
@@ -261,6 +287,7 @@ def score_ising(case: dict, builder: dict, oracle: dict, alpha: float) -> dict:
                     problems.append(f"control {name} was not rejected, so the stochastic test has no power on this case")
 
     gated = False
+    out["deceptive"] = is_deceptive(case, law)
     if case.get("perturbation"):
         pa, pb = builder.get("perturbed"), oracle.get("perturbed")
         if not pa or not pb:
@@ -392,7 +419,8 @@ def noise_gate(cases: dict, ledger: dict) -> dict:
     sourced = any(status in ("measured", "reported") for status in knowledge["inputs"].values())
     low_end = knowledge["designed_from_sequence_sigma_kcal"][0]
     gated = {name: c for name, c in cases.items() if c.get("gated") and "search_tolerance" in c}
-    out = {"gated_cases": sorted(gated), "designed_from_sequence_low_end_kcal": low_end,
+    out = {"gated_cases": sorted(gated), "deceptive_cases": sorted(name for name, c in cases.items() if c.get("deceptive")),
+           "designed_from_sequence_low_end_kcal": low_end,
            "measured_sigma_kcal": knowledge["measured_sigma_kcal"], "between_syntheses_sigma_kcal": knowledge["between_syntheses_sigma_kcal"]}
     for result in ("sampling", "search"):
         if not gated:
@@ -447,6 +475,12 @@ def render(result: dict) -> str:
         worst = block["worst_tolerance_kcal"]
         tolerance = "none" if worst is None else (f"below the sweep's first value on {block['worst_case']}" if worst == 0 else f"{worst:g} kcal/mol on {block['worst_case']}")
         lines.append(f"- **G1 noise, {name}:** {block['outcome']}. Worst gated tolerance: {tolerance}. A design made from sequence has a spread of at least {noise['designed_from_sequence_low_end_kcal']:.2f}.")
+    for name in noise["deceptive_cases"]:
+        case = result["cases"][name]
+        if "search_tolerance" in case:
+            lines.append(f"- Deceptive, reported and not gated: {name}, sampling tolerance {case['sampling_tolerance']:g}, search tolerance {case['search_tolerance']:g} kcal/mol.")
+        else:
+            lines.append(f"- Deceptive, reported and not gated: {name}.")
     lines += ["", "| Case | Kind | Result |", "| --- | --- | --- |"]
     for name, case in result["cases"].items():
         lines.append(f"| {name} | {case['kind']} | {'ok' if not case['problems'] else '; '.join(case['problems'])} |")

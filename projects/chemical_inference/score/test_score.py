@@ -49,6 +49,28 @@ def ising_result(case: dict, seed: int = 7) -> dict:
     return out
 
 
+def deceptive_petersen() -> tuple[dict, dict]:
+    """A gated-shaped Petersen case whose fields point at a local minimum that is not the ground state, and its honest twin."""
+    template = load("dev-petersen-noise")
+    for seed in range(1, 400):
+        edges = make_dev.couplings(make_dev.petersen(), seed, 0.5, 1.2)
+        bare = dict(template, edges=edges, fields=[0.0] * 10)
+        logs = make_dev.log_weights(bare)
+        top = max(logs)
+        minima = [k for k, v in enumerate(logs) if v < top - 0.5 and all(logs[k ^ (1 << i)] < v - 0.3 for i in range(10))]
+        for state in sorted(minima, key=lambda k: -logs[k]):
+            fields = [0.05 if state >> i & 1 else -0.05 for i in range(10)]
+            case = dict(template, id="synthetic-deceptive", edges=edges, fields=fields)
+            law = score.target_law(case)
+            ground = score.ground_states(law)
+            if len(ground) != 1 or not score.is_deceptive(case, law):
+                continue
+            honest = dict(case, id="synthetic-honest", fields=[0.05 if ground[0] >> i & 1 else -0.05 for i in range(10)])
+            if score.is_gated(honest, score.target_law(honest)):
+                return case, honest
+    raise AssertionError("no deceptive Petersen case found")
+
+
 def funnel_result(case: dict) -> dict:
     reference = score.funnel_reference(case)
     classes = [{"name": name, "survival_exact": value, "molecules": case["molecules"], "survivors": round(case["molecules"] * value)}
@@ -181,6 +203,35 @@ class ModelA(unittest.TestCase):
         block = case["perturbation"]
         seats = [dict(ising_result(case), perturbed=perturbed_block(block["draws"], block["sigma_grid"], 0.3, 1.0)) for _ in range(2)]
         self.assertFalse(score.score_ising(case, seats[0], seats[1], self.alpha)["gated"])
+
+    def test_downhill_test_on_a_hand_checked_ring(self):
+        # Four spins in a ferromagnetic ring. Fields point three up and one down, and the all-down state is the ground state.
+        # The only downhill flip from the field-aligned state leads to all-up, which is a local minimum and not the ground state.
+        ring = {"n": 4, "edges": [[0, 1, 1.0], [1, 2, 1.0], [2, 3, 1.0], [0, 3, 1.0]], "fields": [0.1, 0.1, 0.1, -0.35]}
+        law = score.target_law(ring)
+        self.assertEqual(score.ground_states(law), [0])
+        self.assertTrue(score.is_deceptive(ring, law))
+        aligned = dict(ring, fields=[-0.1, -0.1, -0.1, -0.35])
+        self.assertFalse(score.is_deceptive(aligned, score.target_law(aligned)))
+        no_field = dict(ring, fields=[0.1, 0.0, 0.1, -0.35])
+        self.assertFalse(score.is_deceptive(no_field, score.target_law(no_field)), "a zero field means the case is not deceptive by definition")
+
+    def test_a_deceptive_case_is_reported_and_never_gated(self):
+        case, honest = deceptive_petersen()
+        block = case["perturbation"]
+        for candidate, deceptive in ((case, True), (honest, False)):
+            law = score.target_law(candidate)
+            self.assertEqual(score.is_deceptive(candidate, law), deceptive)
+            seats = [dict(ising_result(candidate), perturbed=perturbed_block(block["draws"], block["sigma_grid"], 0.3, 1.0)) for _ in range(2)]
+            found = score.score_ising(candidate, seats[0], seats[1], self.alpha)
+            self.assertEqual(found["problems"], [])
+            self.assertEqual(found["deceptive"], deceptive)
+            self.assertEqual(found["gated"], not deceptive)
+        noise = score.noise_gate({"d": {"gated": False, "deceptive": True, "sampling_tolerance": 0.0, "search_tolerance": 0.01},
+                                  "g": {"gated": True, "deceptive": False, "sampling_tolerance": 0.02, "search_tolerance": 0.15}}, json.loads(LEDGER.read_text()))
+        self.assertEqual(noise["gated_cases"], ["g"])
+        self.assertEqual(noise["deceptive_cases"], ["d"])
+        self.assertEqual(noise["search"]["worst_tolerance_kcal"], 0.15, "a deceptive case cannot set the worst tolerance")
 
 
 class ModelF(unittest.TestCase):
