@@ -225,6 +225,7 @@ def build(data: dict) -> dict:
             row["reading"] = "open: the ground state's share of the pool is not known at this size"
         matched[str(n)] = row
     k2, assumed_crosstalk = p["gated_case_cooperativity"]["value"], p["crosstalk_per_species"]["value"]
+    oligo_usd_per_base = ends(p, "array_oligo_usd_per_base")
     pooled_crosstalk = []
     for n, size in study["sizes"].items():
         for (low, high), seconds in size["worst_seconds_by_range"].items():
@@ -232,14 +233,24 @@ def build(data: dict) -> dict:
                 continue
             limit, bath_edges = pooled_crosstalk_limit(k2, low, high), 2 * n          # four-regular: two edges a spin
             instances = win * run_usd["deep_reads"] / (seconds * cpu[1] / 3600.0)
+            species, digital = 2 * bath_edges, seconds * cpu[1] / 3600.0              # the two loads each coupling needs
             row = {
                 "spins": n, "largest_magnitude": high, "worst_solver_seconds": seconds, "instances_a_ten_fold_win_needs_in_one_run": instances,
+                "bridge_species_per_instance": species,
+                "largest_usd_per_species_for_a_ten_fold_win": digital / win / species,
+                "factor_bound_if_each_species_is_one_synthesised_base": digital / (species * oligo_usd_per_base[0]),
                 "within_read_count": instances <= read_out,
                 "instances_that_fit_at_assumed_crosstalk": {"filler": math.floor(limit["with_filler"] / (assumed_crosstalk * bath_edges)), "no_filler": math.floor(limit["without_filler"] / (assumed_crosstalk * bath_edges))},
             }
             if instances <= read_out:
                 row["largest_crosstalk"] = {"filler": limit["with_filler"] / (instances * bath_edges), "no_filler": limit["without_filler"] / (instances * bath_edges)}
             pooled_crosstalk.append(row)
+    for n, row in matched.items():
+        synthesis = [r["factor_bound_if_each_species_is_one_synthesised_base"] for r in pooled_crosstalk if r["spins"] == int(n)]
+        if synthesis and row["factor_bound_from_read_count"] >= win:
+            row["factor_bound_from_synthesis"] = max(synthesis)
+            one_pass = f"one pass stops on the {row['pooled_instances_known']} of {row['instances']} instances whose share is known" if "factor_one_pass_pooled" in row else "one pass: the ground state's share is not known"
+            row["reading"] = one_pass + ("; any pooled run stops if each instance needs its own species" if max(synthesis) < win else "; open")
     search = {
         "measure": "USD for the ground state of one instance",
         "digital_baseline": f"exact solver, {p['exact_solver_chimera_nodes']['value']}-spin instances with fields, one core",
@@ -253,11 +264,13 @@ def build(data: dict) -> dict:
         "bits_a_uniform_pool_needs": 64,
         "matched_size": matched,
         "matched_size_baseline": "study B1 in b1/: plain Python on one core, random four-regular instances with fields, every ground state proven",
-        "survives_pooled": "open above 64 spins",
+        "survives_pooled": "stops at every measured size if each instance needs its own synthesised species; open only for a way to share species",
         "pooled_crosstalk": pooled_crosstalk,
         "pooled_crosstalk_assumption": "Each pooled instance is programmed by its own bridge species, four an edge, none shared between instances. Filler is the protocol's rule: inert arms hold the bath's load at four an edge. No filler counts only the loads the couplings need.",
-        "open_input": "Programming each pooled instance is priced at zero. If survivors are copied between passes only the read-count bound remains, and the row then turns on cross-talk among the pooled species and on whether species can be shared between instances. No measured cross-talk was looked for.",
-        "inputs": statuses(p, "exact_baseline_study_instances", "gated_case_cooperativity", "crosstalk_per_species", "exact_solver_chimera_seconds", "exact_solver_chimera_nodes", "cpu_core_hour_usd", "reagents_usd_per_run", "sequencing_usd_per_run", "frustrated_target_exposed_sites", "frustrated_example_edges", "yield_floor", *budget),
+        "pooled_programming": f"A pooled instance costs at least its own species. With two species an edge, each no shorter than one base, at the lowest reported price of array synthesis ({sig(oligo_usd_per_base[0])} USD a base), the factor is at most {sig(max(row['factor_bound_if_each_species_is_one_synthesised_base'] for row in pooled_crosstalk))} at any pool size. Real species are tens of bases.",
+        "survives_pooled_with_own_synthesised_species": max(row["factor_bound_if_each_species_is_one_synthesised_base"] for row in pooled_crosstalk) >= win,
+        "open_input": "The read-count bound prices programming at zero. Two things then decide a pooled run: what a species costs to make or dose, and cross-talk among the pooled species. Both tables assume each instance has its own species. A way to program many instances from shared species is not in this model. No measured cross-talk was looked for.",
+        "inputs": statuses(p, "exact_baseline_study_instances", "gated_case_cooperativity", "crosstalk_per_species", "array_oligo_usd_per_base", "exact_solver_chimera_seconds", "exact_solver_chimera_nodes", "cpu_core_hour_usd", "reagents_usd_per_run", "sequencing_usd_per_run", "frustrated_target_exposed_sites", "frustrated_example_edges", "yield_floor", *budget),
     }
     gpu_usd = ends(p, "gpu_hour_usd")
     gpu_flips = [1.0 / (p["gpu_spin_glass_ps_per_flip"]["value"] * 1e-12), p["gpu_h100_flips_per_ns"]["value"] * 1e9]
@@ -271,10 +284,11 @@ def build(data: dict) -> dict:
         "factor": flips[1] * usd_per_flip[1] / sample_usd,
         "flips_per_independent_sample_for_a_ten_fold_win": win * sample_usd / usd_per_flip[1],
         "survives": flips[1] * usd_per_flip[1] / sample_usd >= win,
+        "chemistry_days_per_sample_at_the_win_threshold": [win * sample_usd / usd_per_flip[1] / hz / 86400.0 for hz in reversed(ends(p, "chemical_event_rate_hz"))],
         "factor_against_exact_sampler": {str(n): size["sampler_seconds_per_thousand"] / 1000.0 * cpu[1] / 3600.0 / sample_usd for n, size in study["sizes"].items() if size["sampler_fits"]},
         "exact_sampler_fits": {str(n): [size["sampler_fits"], size["instances"]] for n, size in study["sizes"].items()},
         "open_input": "Counts every read as an independent sample of the right law. The flips a Monte Carlo sample needs are assumed. The exact sampler of study B1 fits in memory up to 96 spins; above that the row is open.",
-        "inputs": statuses(p, "reads", "reagents_usd_per_run", "sequencing_usd_per_run", "ising_flips_per_independent_sample", "gpu_hour_usd", "gpu_spin_glass_ps_per_flip", "gpu_h100_flips_per_ns"),
+        "inputs": statuses(p, "reads", "reagents_usd_per_run", "sequencing_usd_per_run", "ising_flips_per_independent_sample", "gpu_hour_usd", "gpu_spin_glass_ps_per_flip", "gpu_h100_flips_per_ns", "chemical_event_rate_hz", "cpu_core_hour_usd", "exact_baseline_study_instances"),
     }
     ising = {
         "task": "Sparse frustrated Ising, equilibrium scaffold, 64 spins",
@@ -441,7 +455,8 @@ def matched_lines(search: dict) -> list[str]:
         else:
             share = "unknown"
         pooled = pair(row["factor_one_pass_pooled"]) if "factor_one_pass_pooled" in row else "not computed"
-        out.append(f"| {n} | {row['proven']} of {row['instances']} | {pair(row['solver_seconds'])} | {share} | {sig(row['factor_one_instance_per_run'])} | {sig(row['factor_bound_from_read_count'])} | {pooled} | {row['reading']} |")
+        synthesis = sig(row["factor_bound_from_synthesis"]) if "factor_bound_from_synthesis" in row else "not needed"
+        out.append(f"| {n} | {row['proven']} of {row['instances']} | {pair(row['solver_seconds'])} | {share} | {sig(row['factor_one_instance_per_run'])} | {sig(row['factor_bound_from_read_count'])} | {pooled} | {synthesis} | {row['reading']} |")
     return out
 
 
@@ -453,7 +468,7 @@ def crosstalk_lines(search: dict) -> list[str]:
             limit = f"{sig(row['largest_crosstalk']['filler'])} | {sig(row['largest_crosstalk']['no_filler'])}"
         else:
             limit = "no win possible: over the read count | no win possible"
-        out.append(f"| {row['spins']} | {row['largest_magnitude']} | {sig(row['worst_solver_seconds'])} | {sig(row['instances_a_ten_fold_win_needs_in_one_run'])} | {limit} | {fits['filler']} | {fits['no_filler']} |")
+        out.append(f"| {row['spins']} | {row['largest_magnitude']} | {sig(row['worst_solver_seconds'])} | {sig(row['instances_a_ten_fold_win_needs_in_one_run'])} | {limit} | {fits['filler']} | {fits['no_filler']} | {row['bridge_species_per_instance']} | {sig(row['largest_usd_per_species_for_a_ten_fold_win'])} | {sig(row['factor_bound_if_each_species_is_one_synthesised_base'])} |")
     return out
 
 
@@ -473,26 +488,29 @@ def decision_lines(ising: dict, csp: dict) -> list[str]:
         "",
         f"Measured baseline at matched size ({search['matched_size_baseline']}). One run reads out at most {sig(search['instances_one_run_can_read_out'])} instances, so the bound is what a pooled run would reach if every read were a ground state.",
         "",
-        "| Spins | Instances proven | Solver seconds | -log2 p*(G) | One instance a run | Bound from read count | One pass, pooled | Reading |",
-        "| --- | --- | --- | --- | --- | --- | --- | --- |",
+        "| Spins | Instances proven | Solver seconds | -log2 p*(G) | One instance a run | Bound from read count | One pass, pooled | Bound from synthesis | Reading |",
+        "| --- | --- | --- | --- | --- | --- | --- | --- | --- |",
         *matched_lines(search),
         "",
         "- One pass, pooled: removing a fraction per open edge is the same as raising every coupling, so its effect on a programmed pool is exact. The pass is the best found on a grid.",
+        "- Bound from synthesis: the solver's cost over the cost of an instance's own species, two an edge, at one base each and the lowest reported array price. It holds at any pool size, with or without copying.",
         f"- A uniformly random pool would need {search['bits_a_uniform_pool_needs']} bits at 64 spins. The best single pass keeps {sig(search['best_single_pass_on_a_uniform_pool']['bits'])} (per-site survival {sig(search['best_single_pass_on_a_uniform_pool']['per_site_survival'])}, yield {sig(search['best_single_pass_on_a_uniform_pool']['ground_yield'])}).",
         f"- {search['open_input']}",
         "",
-        "Cross-talk a pooled run could tolerate, in Model A. Arithmetic on a model; nothing was measured.",
+        "What a pooled run would need, in Model A. Arithmetic on a model; nothing was measured.",
         "",
-        "| Spins | Largest coupling | Worst solver seconds | Instances a ten-fold win needs in one run | Largest cross-talk, filler | Largest cross-talk, no filler | Instances that fit at the assumed cross-talk, filler | No filler |",
-        "| --- | --- | --- | --- | --- | --- | --- | --- |",
+        "| Spins | Largest coupling | Worst solver seconds | Instances a ten-fold win needs in one run | Largest cross-talk, filler | Largest cross-talk, no filler | Instances that fit at the assumed cross-talk, filler | No filler | Species an instance | Largest USD a species | Factor bound at one synthesised base a species |",
+        "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |",
         *crosstalk_lines(search),
         "",
         f"- {search['pooled_crosstalk_assumption']}",
+        f"- {search['pooled_programming']}",
         "",
         "### Frustrated Ising, sampling",
         "",
         f"- Chemistry: {sig(sampling['chemistry_usd_per_sample'])} USD a sample. Digital: {pair(sampling['digital_usd_per_sample'])} USD a sample ({sampling['digital_baseline']}).",
         f"- Factor {sig(sampling['factor'])}. A ten-fold win would need a digital sample to cost {sig(sampling['flips_per_independent_sample_for_a_ten_fold_win'])} flips.",
+        f"- A molecule flips no faster than the digital chain it is compared with. At that many flips it needs {pair(sampling['chemistry_days_per_sample_at_the_win_threshold'])} days for one independent sample, before any kinetic price.",
         "- Against the exact sampler of study B1: " + ", ".join(f"factor {sig(value)} at {n} spins ({sampling['exact_sampler_fits'][n][0]} of {sampling['exact_sampler_fits'][n][1]} fit)" for n, value in sampling["factor_against_exact_sampler"].items() if int(n) >= 64) + ".",
         f"- {sampling['open_input']}",
         "",

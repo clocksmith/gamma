@@ -234,7 +234,7 @@ class Ledger(unittest.TestCase):
         # Dearest digital instance over cheapest chemistry run: 93.8 s at 0.1 USD per core-hour, against 150 USD.
         self.assertAlmostEqual(search["factor_one_instance_per_run"], 93.8 * 0.1 / 3600 / 150, places=12)
         self.assertFalse(search["survives_one_instance_per_run"])
-        self.assertEqual(search["survives_pooled"], "open above 64 spins")
+        self.assertIn("open only for a way to share species", search["survives_pooled"])
         self.assertAlmostEqual(search["core_years_per_instance_for_a_ten_fold_win_one_instance_per_run"], 15000 / 8766, places=9)
         # Study B1 at matched size, with every number below reproduced by b1/verify_b1.py.
         sizes = search["matched_size"]
@@ -250,9 +250,19 @@ class Ledger(unittest.TestCase):
         self.assertEqual(sizes["96"]["pooled_instances_known"], 3)
         self.assertLess(sizes["96"]["factor_one_pass_pooled"][1], 10.0)
         self.assertGreater(sizes["96"]["factor_bound_from_read_count"], 10.0)        # so copying leaves it open
-        self.assertIn("open", sizes["96"]["reading"])
+        self.assertIn("one pass stops on the 3 of 5", sizes["96"]["reading"])
         self.assertIsNone(sizes["128"]["prior_bits"])
-        self.assertIn("open", sizes["145"]["reading"])
+        self.assertIn("share is not known", sizes["145"]["reading"])
+        # An instance's own species, two an edge, one base each at 1e-5 USD a base, against the solver's cost.
+        self.assertNotIn("factor_bound_from_synthesis", sizes["64"])
+        self.assertAlmostEqual(sizes["96"]["factor_bound_from_synthesis"], 5.28 * 0.1 / 3600.0 / (384 * 1e-5), places=2)
+        worst = sizes["145"]["solver_seconds"][1]
+        self.assertAlmostEqual(sizes["145"]["factor_bound_from_synthesis"], worst * 0.1 / 3600.0 / (580 * 1e-5), places=9)
+        self.assertAlmostEqual(sizes["145"]["factor_bound_from_synthesis"], 2.71, places=2)
+        for n in ("96", "128", "145"):
+            self.assertLess(sizes[n]["factor_bound_from_synthesis"], 10.0)
+            self.assertIn("stops if each instance needs its own species", sizes[n]["reading"])
+        self.assertFalse(search["survives_pooled_with_own_synthesised_species"])
         best = search["best_single_pass_on_a_uniform_pool"]
         self.assertAlmostEqual(best["bits"], 42.1, places=1)
         self.assertLess(best["bits"], search["bits_a_uniform_pool_needs"])
@@ -264,6 +274,11 @@ class Ledger(unittest.TestCase):
         self.assertAlmostEqual(sampling["factor_against_exact_sampler"]["64"], 0.0054, places=4)
         self.assertAlmostEqual(sampling["factor_against_exact_sampler"]["96"], 0.0101, places=4)
         self.assertEqual(sampling["exact_sampler_fits"]["128"], [0, 10])
+        # At the win threshold a molecule at one event a second needs that many seconds for one sample.
+        days = sampling["chemistry_days_per_sample_at_the_win_threshold"]
+        self.assertAlmostEqual(days[0], sampling["flips_per_independent_sample_for_a_ten_fold_win"] / 86400.0, places=6)
+        self.assertAlmostEqual(days[1], 10.0 * days[0], places=6)
+        self.assertGreater(days[0], 190.0)
 
     def test_native_rounds_state_what_copying_buys(self):
         rounds = self.result["tasks"]["native_free_energy_selection"]["rounds"]

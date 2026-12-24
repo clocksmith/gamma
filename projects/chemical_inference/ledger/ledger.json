@@ -329,7 +329,7 @@
     "exact": 2,
     "extrapolated": 1,
     "measured": 2,
-    "reported": 13,
+    "reported": 14,
     "secondary": 2,
     "unverified": 9
   },
@@ -392,6 +392,7 @@
           ],
           "factor_one_instance_per_run": 1.737037037037037e-05,
           "inputs": {
+            "array_oligo_usd_per_base": "reported",
             "cpu_core_hour_usd": "assumed",
             "crosstalk_per_species": "assumed",
             "exact_baseline_study_instances": "measured",
@@ -412,12 +413,13 @@
           "matched_size": {
             "128": {
               "factor_bound_from_read_count": 226.9826535636458,
+              "factor_bound_from_synthesis": 0.07655960128040028,
               "factor_one_instance_per_run": 2.6132343903709965e-06,
               "instances": 10,
               "prior_bits": null,
               "prior_bits_known": 0,
               "proven": 10,
-              "reading": "open: the ground state's share of the pool is not known at this size",
+              "reading": "one pass: the ground state's share is not known; any pooled run stops if each instance needs its own species",
               "solver_seconds": [
                 8.261257582998951,
                 14.11146570800338
@@ -425,12 +427,13 @@
             },
             "145": {
               "factor_bound_from_read_count": 9118.420458812281,
+              "factor_bound_from_synthesis": 2.714992133424296,
               "factor_one_instance_per_run": 0.00010497969582573946,
               "instances": 10,
               "prior_bits": null,
               "prior_bits_known": 0,
               "proven": 10,
-              "reading": "open: the ground state's share of the pool is not known at this size",
+              "reading": "one pass: the ground state's share is not known; any pooled run stops if each instance needs its own species",
               "solver_seconds": [
                 10.29267858399544,
                 566.8903574589931
@@ -523,6 +526,7 @@
             },
             "96": {
               "factor_bound_from_read_count": 84.88403880734177,
+              "factor_bound_from_synthesis": 0.03817436010567437,
               "factor_one_instance_per_run": 9.77263618705264e-07,
               "factor_one_pass_pooled": [
                 0.008600590321925438,
@@ -536,7 +540,7 @@
               ],
               "prior_bits_known": 3,
               "proven": 5,
-              "reading": "one pass stops on the 3 of 5 instances whose share is known; open if survivors are copied",
+              "reading": "one pass stops on the 3 of 5 instances whose share is known; any pooled run stops if each instance needs its own species",
               "solver_seconds": [
                 3.7627167499886127,
                 5.277223541008425
@@ -545,20 +549,25 @@
           },
           "matched_size_baseline": "study B1 in b1/: plain Python on one core, random four-regular instances with fields, every ground state proven",
           "measure": "USD for the ground state of one instance",
-          "open_input": "Programming each pooled instance is priced at zero. If survivors are copied between passes only the read-count bound remains, and the row then turns on cross-talk among the pooled species and on whether species can be shared between instances. No measured cross-talk was looked for.",
+          "open_input": "The read-count bound prices programming at zero. Two things then decide a pooled run: what a species costs to make or dose, and cross-talk among the pooled species. Both tables assume each instance has its own species. A way to program many instances from shared species is not in this model. No measured cross-talk was looked for.",
           "pooled_crosstalk": [
             {
+              "bridge_species_per_instance": 256,
+              "factor_bound_if_each_species_is_one_synthesised_base": 0.005154568142352723,
               "instances_a_ten_fold_win_needs_in_one_run": 189455735.77270877,
               "instances_that_fit_at_assumed_crosstalk": {
                 "filler": 2,
                 "no_filler": 14
               },
               "largest_magnitude": 1.2,
+              "largest_usd_per_species_for_a_ten_fold_win": 5.154568142352724e-09,
               "spins": 64,
               "within_read_count": false,
               "worst_solver_seconds": 0.475044999999227
             },
             {
+              "bridge_species_per_instance": 384,
+              "factor_bound_if_each_species_is_one_synthesised_base": 0.03817436010567437,
               "instances_a_ten_fold_win_needs_in_one_run": 17054422.519839264,
               "instances_that_fit_at_assumed_crosstalk": {
                 "filler": 1,
@@ -569,11 +578,14 @@
                 "no_filler": 5.741558192988315e-10
               },
               "largest_magnitude": 1.2,
+              "largest_usd_per_species_for_a_ten_fold_win": 3.817436010567437e-08,
               "spins": 96,
               "within_read_count": true,
               "worst_solver_seconds": 5.277223541008425
             },
             {
+              "bridge_species_per_instance": 512,
+              "factor_bound_if_each_species_is_one_synthesised_base": 0.055166864691832025,
               "instances_a_ten_fold_win_needs_in_one_run": 8850987.866132885,
               "instances_that_fit_at_assumed_crosstalk": {
                 "filler": 1,
@@ -584,11 +596,14 @@
                 "no_filler": 8.297290722779765e-10
               },
               "largest_magnitude": 1.2,
+              "largest_usd_per_species_for_a_ten_fold_win": 5.516686469183203e-08,
               "spins": 128,
               "within_read_count": true,
               "worst_solver_seconds": 10.168356499998481
             },
             {
+              "bridge_species_per_instance": 512,
+              "factor_bound_if_each_species_is_one_synthesised_base": 0.07655960128040028,
               "instances_a_ten_fold_win_needs_in_one_run": 6377792.488908937,
               "instances_that_fit_at_assumed_crosstalk": {
                 "filler": 2,
@@ -599,11 +614,14 @@
                 "no_filler": 1.7958701409987579e-09
               },
               "largest_magnitude": 0.98,
+              "largest_usd_per_species_for_a_ten_fold_win": 7.655960128040029e-08,
               "spins": 128,
               "within_read_count": true,
               "worst_solver_seconds": 14.11146570800338
             },
             {
+              "bridge_species_per_instance": 580,
+              "factor_bound_if_each_species_is_one_synthesised_base": 0.9881388805077089,
               "instances_a_ten_fold_win_needs_in_one_run": 436208.40274714597,
               "instances_that_fit_at_assumed_crosstalk": {
                 "filler": 0,
@@ -614,11 +632,14 @@
                 "no_filler": 1.4861956741341723e-08
               },
               "largest_magnitude": 1.2,
+              "largest_usd_per_species_for_a_ten_fold_win": 9.881388805077091e-07,
               "spins": 145,
               "within_read_count": true,
               "worst_solver_seconds": 206.32339825000963
             },
             {
+              "bridge_species_per_instance": 580,
+              "factor_bound_if_each_species_is_one_synthesised_base": 2.714992133424296,
               "instances_a_ten_fold_win_needs_in_one_run": 158760.85880771096,
               "instances_that_fit_at_assumed_crosstalk": {
                 "filler": 1,
@@ -629,16 +650,23 @@
                 "no_filler": 6.36859809079418e-08
               },
               "largest_magnitude": 0.98,
+              "largest_usd_per_species_for_a_ten_fold_win": 2.714992133424296e-06,
               "spins": 145,
               "within_read_count": true,
               "worst_solver_seconds": 566.8903574589931
             }
           ],
           "pooled_crosstalk_assumption": "Each pooled instance is programmed by its own bridge species, four an edge, none shared between instances. Filler is the protocol's rule: inert arms hold the bath's load at four an edge. No filler counts only the loads the couplings need.",
+          "pooled_programming": "A pooled instance costs at least its own species. With two species an edge, each no shorter than one base, at the lowest reported price of array synthesis (1e-5 USD a base), the factor is at most 2.71 at any pool size. Real species are tens of bases.",
           "survives_one_instance_per_run": false,
-          "survives_pooled": "open above 64 spins"
+          "survives_pooled": "stops at every measured size if each instance needs its own synthesised species; open only for a way to share species",
+          "survives_pooled_with_own_synthesised_species": false
         },
         "sampling": {
+          "chemistry_days_per_sample_at_the_win_threshold": [
+            194.34079601990047,
+            1943.4079601990045
+          ],
           "chemistry_usd_per_sample": 2.5e-07,
           "digital_baseline": "single-spin-flip Monte Carlo on one GPU, reported flip rates",
           "digital_usd_per_sample": [
@@ -690,6 +718,9 @@
           },
           "flips_per_independent_sample_for_a_ten_fold_win": 16791044.7761194,
           "inputs": {
+            "chemical_event_rate_hz": "assumed",
+            "cpu_core_hour_usd": "assumed",
+            "exact_baseline_study_instances": "measured",
             "gpu_h100_flips_per_ns": "reported",
             "gpu_hour_usd": "unverified",
             "gpu_spin_glass_ps_per_flip": "reported",
