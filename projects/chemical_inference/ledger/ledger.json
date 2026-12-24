@@ -328,6 +328,7 @@
     "assumed": 21,
     "exact": 1,
     "extrapolated": 1,
+    "measured": 1,
     "reported": 13,
     "secondary": 2,
     "unverified": 9
@@ -373,6 +374,12 @@
       "closure_enrichment_for_frustrated_target": 1.0,
       "decision": {
         "ground_state_search": {
+          "best_single_pass_on_a_uniform_pool": {
+            "bits": 42.10108243627984,
+            "ground_yield": 0.005424072456334991,
+            "per_site_survival": 0.7704
+          },
+          "bits_a_uniform_pool_needs": 64,
           "chemistry_usd_per_run": {
             "deep_reads": 250,
             "shallow_reads": 150
@@ -386,6 +393,7 @@
           "factor_one_instance_per_run": 1.737037037037037e-05,
           "inputs": {
             "cpu_core_hour_usd": "assumed",
+            "exact_baseline_study_instances": "measured",
             "exact_solver_chimera_nodes": "reported",
             "exact_solver_chimera_seconds": "reported",
             "frustrated_example_edges": "assumed",
@@ -398,19 +406,146 @@
             "tube_volume_litre": "assumed",
             "yield_floor": "assumed"
           },
-          "instances_one_run_must_solve_for_a_ten_fold_win": {
-            "deep_reads": 959488.2729211086,
-            "shallow_reads": 575692.9637526652
+          "instances_one_run_can_read_out": 144764826.30108395,
+          "matched_size": {
+            "128": {
+              "factor_bound_from_read_count": 226.9826535636458,
+              "factor_one_instance_per_run": 2.6132343903709965e-06,
+              "instances": 10,
+              "prior_bits": null,
+              "prior_bits_known": 0,
+              "proven": 10,
+              "reading": "open: the ground state's share of the pool is not known at this size",
+              "solver_seconds": [
+                8.261257582998951,
+                14.11146570800338
+              ]
+            },
+            "145": {
+              "factor_bound_from_read_count": 9118.420458812281,
+              "factor_one_instance_per_run": 0.00010497969582573946,
+              "instances": 10,
+              "prior_bits": null,
+              "prior_bits_known": 0,
+              "proven": 10,
+              "reading": "open: the ground state's share of the pool is not known at this size",
+              "solver_seconds": [
+                10.29267858399544,
+                566.8903574589931
+              ]
+            },
+            "16": {
+              "factor_bound_from_read_count": 0.2934966111550534,
+              "factor_one_instance_per_run": 3.379004631790816e-09,
+              "instances": 5,
+              "prior_bits": [
+                2.487720579279627,
+                4.895403143478622
+              ],
+              "prior_bits_known": 5,
+              "proven": 5,
+              "reading": "stops on read count alone, with or without copying",
+              "solver_seconds": [
+                0.015157415997236967,
+                0.018246625011670403
+              ]
+            },
+            "24": {
+              "factor_bound_from_read_count": 0.5961985276682537,
+              "factor_one_instance_per_run": 6.863989258784353e-09,
+              "instances": 5,
+              "prior_bits": [
+                2.476662262594634,
+                6.634886612768077
+              ],
+              "prior_bits_known": 5,
+              "proven": 5,
+              "reading": "stops on read count alone, with or without copying",
+              "solver_seconds": [
+                0.03543445900140796,
+                0.0370655419974355
+              ]
+            },
+            "32": {
+              "factor_bound_from_read_count": 1.1569309919093274,
+              "factor_one_instance_per_run": 1.3319660369975113e-08,
+              "instances": 5,
+              "prior_bits": [
+                1.4193061602878518,
+                6.664143629092207
+              ],
+              "prior_bits_known": 5,
+              "proven": 5,
+              "reading": "stops on read count alone, with or without copying",
+              "solver_seconds": [
+                0.06487233299412765,
+                0.07192616599786561
+              ]
+            },
+            "48": {
+              "factor_bound_from_read_count": 2.762252953764213,
+              "factor_one_instance_per_run": 3.180161259175899e-08,
+              "instances": 5,
+              "prior_bits": [
+                3.945057883163629,
+                8.86501097545572
+              ],
+              "prior_bits_known": 5,
+              "proven": 5,
+              "reading": "stops on read count alone, with or without copying",
+              "solver_seconds": [
+                0.1611317089991644,
+                0.17172870799549855
+              ]
+            },
+            "64": {
+              "factor_bound_from_read_count": 7.6410896566762805,
+              "factor_one_instance_per_run": 8.797129629615315e-08,
+              "factor_one_pass_pooled": [
+                0.038137341154387154,
+                0.14837789421985936
+              ],
+              "instances": 5,
+              "pooled_instances_known": 5,
+              "prior_bits": [
+                9.129390753320857,
+                11.246821573609497
+              ],
+              "prior_bits_known": 5,
+              "proven": 5,
+              "reading": "stops on read count alone, with or without copying",
+              "solver_seconds": [
+                0.3917412919981871,
+                0.475044999999227
+              ]
+            },
+            "96": {
+              "factor_bound_from_read_count": 84.88403880734177,
+              "factor_one_instance_per_run": 9.77263618705264e-07,
+              "factor_one_pass_pooled": [
+                0.008600590321925438,
+                0.10070477610070229
+              ],
+              "instances": 5,
+              "pooled_instances_known": 3,
+              "prior_bits": [
+                12.34483900984986,
+                14.374665524423168
+              ],
+              "prior_bits_known": 3,
+              "proven": 5,
+              "reading": "one pass stops on the 3 of 5 instances whose share is known; open if survivors are copied",
+              "solver_seconds": [
+                3.7627167499886127,
+                5.277223541008425
+              ]
+            }
           },
-          "largest_prior_bits_per_instance_for_a_ten_fold_win": {
-            "deep_reads": 13.354353311541214,
-            "deep_reads_if_survivors_are_copied": 26.873685149732683,
-            "shallow_reads": -0.19659279333145108
-          },
+          "matched_size_baseline": "study B1 in b1/: plain Python on one core, random four-regular instances with fields, every ground state proven",
           "measure": "USD for the ground state of one instance",
-          "open_input": "With many instances pooled in one tube the row turns on the ground state's share of the programmed pool at the size compared, which is not in this ledger. Programming each pooled instance is priced at zero here.",
+          "open_input": "Programming each pooled instance is priced at zero. If survivors are copied between passes only the read-count bound remains, and the row then turns on programming and on cross-talk among the pooled species, neither of which is in this ledger.",
           "survives_one_instance_per_run": false,
-          "survives_pooled": "open"
+          "survives_pooled": "open above 64 spins"
         },
         "sampling": {
           "chemistry_usd_per_sample": 2.5e-07,
@@ -419,7 +554,49 @@
             1.2112953289423878e-11,
             9.52888888888889e-08
           ],
+          "exact_sampler_fits": {
+            "128": [
+              0,
+              10
+            ],
+            "145": [
+              0,
+              10
+            ],
+            "16": [
+              5,
+              5
+            ],
+            "24": [
+              5,
+              5
+            ],
+            "32": [
+              5,
+              5
+            ],
+            "48": [
+              5,
+              5
+            ],
+            "64": [
+              5,
+              5
+            ],
+            "96": [
+              3,
+              5
+            ]
+          },
           "factor": 0.38115555555555564,
+          "factor_against_exact_sampler": {
+            "16": 0.0009096018879467415,
+            "24": 0.0014727871101866995,
+            "32": 0.002035763889176047,
+            "48": 0.003595370445206451,
+            "64": 0.005386523223326852,
+            "96": 0.010120546222121144
+          },
           "flips_per_independent_sample_for_a_ten_fold_win": 16791044.7761194,
           "inputs": {
             "gpu_h100_flips_per_ns": "reported",
@@ -431,7 +608,7 @@
             "sequencing_usd_per_run": "unverified"
           },
           "measure": "USD for one independent sample of the target law",
-          "open_input": "Counts every read as an independent sample of the right law. The flips a digital sample needs are assumed; an exact sampler would bound them.",
+          "open_input": "Counts every read as an independent sample of the right law. The flips a Monte Carlo sample needs are assumed. The exact sampler of study B1 fits in memory up to 96 spins; above that the row is open.",
           "survives": false
         }
       },
@@ -459,7 +636,7 @@
         21.54395193821979
       ],
       "pool_enrichment_at_yield_floor": 69.41247610046152,
-      "reading": "The tube's raw rate is 0.0684 to 20.2 pods. One depletion pass enriches the ground state 69.4-fold over a random pool, so readout keeps at most 33.2 bits, or 46.7 if survivors could be copied and selected again. An exact solver finds the ground state outright, so the row is decided under Decision arithmetic.",
+      "reading": "The tube's raw rate is 0.0684 to 20.2 pods. Against a random pool one depletion pass keeps 33.2 bits at the assumed yield, 42.1 at its best yield, and 46.7 if survivors could be copied; a random pool of 64 spins needs 64. Only a programmed pool is worth pricing, and an exact solver finds the ground state outright: see Decision arithmetic.",
       "selection": "per-site depletion; closure cannot work because the target itself has open sites",
       "stronger_digital_methods": "Parallel tempering, exact branch-and-cut. Exact enumeration below about 30 spins.",
       "target_exposed_sites": 20,

@@ -22,7 +22,7 @@ sys.path.insert(0, str(HERE))
 
 import funnel  # noqa: E402
 
-STATUSES = ("exact", "reported", "secondary", "extrapolated", "assumed", "unverified")
+STATUSES = ("exact", "measured", "reported", "secondary", "extrapolated", "assumed", "unverified")
 YEAR_SECONDS = 365.25 * 24 * 3600
 
 
@@ -36,6 +36,37 @@ def load_parameters(path: Path = HERE / "parameters.json") -> dict:
         if "value" not in entry and not ("low" in entry and "high" in entry):
             raise ValueError(f"{name}: give value, or low and high")
     return data
+
+
+def load_study(folder: Path = HERE / "b1") -> dict:
+    """Study B1: an exact digital solver on random four-regular instances with fields, summarised by size."""
+    rows = [json.loads(line) for line in (folder / "b1.jsonl").read_text().splitlines() if line.strip()]
+    sizes = {}
+    for n in sorted({row["n"] for row in rows}):
+        ground = [row for row in rows if row["job"] == "ground" and row["n"] == n]
+        sums = {(row["seed"], row["magnitudes"][1]): row for row in rows if row["job"] == "sum" and row["n"] == n and "log_z" in row}
+        bits = [(sums[key]["log_z"] - g["log_weight"]) / math.log(2) - math.log2(g["ground_count"]) for g in ground if (key := (g["seed"], g["magnitudes"][1])) in sums]
+        sampled = [row["sample_seconds"] for row in sums.values() if "sample_seconds" in row]
+        sizes[n] = {
+            "instances": len(ground), "proven": sum(1 for g in ground if "ground_count" in g),
+            "ground_seconds": [min(g["ground_seconds"] for g in ground), max(g["ground_seconds"] for g in ground)],
+            "prior_bits": [min(bits), max(bits)] if bits else None, "prior_bits_known": len(bits),
+            "sampler_seconds_per_thousand": max(sampled) if sampled else None, "sampler_fits": len(sampled),
+        }
+    pools = {n: [json.loads(line) for line in (folder / f"pool{n}.jsonl").read_text().splitlines() if line.strip()] for n in (64, 96)}
+    return {"sizes": sizes, "pools": pools}
+
+
+def best_uniform_pass(replica_count: float, exposed: int, edges: int, reads: float, need: float) -> dict:
+    """The single depletion pass that keeps the most bits against a uniformly random pool.
+
+    Per-site survival s trades molecules, N * s**exposed, against enrichment, s**exposed / ((1 + s) / 2)**edges.
+    """
+    def bits(s: float) -> float:
+        kept = s ** exposed
+        return min(math.log2(replica_count * kept / need), math.log2(kept / ((1.0 + s) / 2.0) ** edges * (reads - need) / need))
+    s = max((k / 10000.0 for k in range(1, 10000)), key=bits)
+    return {"per_site_survival": s, "ground_yield": s ** exposed, "bits": bits(s)}
 
 
 def ends(parameters: dict, name: str) -> tuple[float, float]:
@@ -131,7 +162,33 @@ def build(data: dict) -> dict:
     cpu, solver = ends(p, "cpu_core_hour_usd"), ends(p, "exact_solver_chimera_seconds")
     solver_usd = [solver[0] * cpu[0] / 3600.0, solver[1] * cpu[1] / 3600.0]
     win = 10.0
-    pooled_needed = {depth: win * usd / solver_usd[1] for depth, usd in run_usd.items()}
+    study = load_study()
+    read_out = (reads[1] - need) / need                  # instances one run can read out, one ground-state read each
+    best_pass = best_uniform_pass(tube, exposed, edges, reads[1], need)
+    matched = {}
+    for n, size in study["sizes"].items():
+        digital = size["ground_seconds"][1] * cpu[1] / 3600.0
+        row = {
+            "instances": size["instances"], "proven": size["proven"], "solver_seconds": size["ground_seconds"],
+            "prior_bits": size["prior_bits"], "prior_bits_known": size["prior_bits_known"],
+            "factor_one_instance_per_run": digital / run_usd["shallow_reads"],
+            "factor_bound_from_read_count": digital / (run_usd["deep_reads"] / read_out),
+        }
+        if n in study["pools"]:
+            factors = []
+            for item in study["pools"][n]:
+                solved = min(reads[1] * 2.0 ** -item["bits_after"] / need, tube * 2.0 ** -item["bits_before"] * item["ground_yield"] / need)
+                factors.append(item["digital_seconds"] * cpu[1] / 3600.0 / (run_usd["deep_reads"] / solved))
+            row["factor_one_pass_pooled"] = [min(factors), max(factors)]
+            row["pooled_instances_known"] = len(factors)
+        bound = row["factor_bound_from_read_count"]
+        if bound < win:
+            row["reading"] = "stops on read count alone, with or without copying"
+        elif "factor_one_pass_pooled" in row and row["factor_one_pass_pooled"][1] < win:
+            row["reading"] = f"one pass stops on the {row['pooled_instances_known']} of {size['instances']} instances whose share is known; open if survivors are copied"
+        else:
+            row["reading"] = "open: the ground state's share of the pool is not known at this size"
+        matched[str(n)] = row
     search = {
         "measure": "USD for the ground state of one instance",
         "digital_baseline": f"exact solver, {p['exact_solver_chimera_nodes']['value']}-spin instances with fields, one core",
@@ -139,16 +196,15 @@ def build(data: dict) -> dict:
         "chemistry_usd_per_run": run_usd,
         "factor_one_instance_per_run": solver_usd[1] / run_usd["shallow_reads"],
         "core_years_per_instance_for_a_ten_fold_win_one_instance_per_run": win * run_usd["shallow_reads"] / cpu[1] / (YEAR_SECONDS / 3600.0),
-        "instances_one_run_must_solve_for_a_ten_fold_win": pooled_needed,
-        "largest_prior_bits_per_instance_for_a_ten_fold_win": {
-            "shallow_reads": usable[0] - math.log2(pooled_needed["shallow_reads"]),
-            "deep_reads": usable[1] - math.log2(pooled_needed["deep_reads"]),
-            "deep_reads_if_survivors_are_copied": molecule_bits - math.log2(pooled_needed["deep_reads"]),
-        },
         "survives_one_instance_per_run": solver_usd[1] / run_usd["shallow_reads"] >= win,
-        "survives_pooled": "open",
-        "open_input": "With many instances pooled in one tube the row turns on the ground state's share of the programmed pool at the size compared, which is not in this ledger. Programming each pooled instance is priced at zero here.",
-        "inputs": statuses(p, "exact_solver_chimera_seconds", "exact_solver_chimera_nodes", "cpu_core_hour_usd", "reagents_usd_per_run", "sequencing_usd_per_run", "frustrated_target_exposed_sites", "frustrated_example_edges", "yield_floor", *budget),
+        "instances_one_run_can_read_out": read_out,
+        "best_single_pass_on_a_uniform_pool": best_pass,
+        "bits_a_uniform_pool_needs": 64,
+        "matched_size": matched,
+        "matched_size_baseline": "study B1 in b1/: plain Python on one core, random four-regular instances with fields, every ground state proven",
+        "survives_pooled": "open above 64 spins",
+        "open_input": "Programming each pooled instance is priced at zero. If survivors are copied between passes only the read-count bound remains, and the row then turns on programming and on cross-talk among the pooled species, neither of which is in this ledger.",
+        "inputs": statuses(p, "exact_baseline_study_instances", "exact_solver_chimera_seconds", "exact_solver_chimera_nodes", "cpu_core_hour_usd", "reagents_usd_per_run", "sequencing_usd_per_run", "frustrated_target_exposed_sites", "frustrated_example_edges", "yield_floor", *budget),
     }
     gpu_usd = ends(p, "gpu_hour_usd")
     gpu_flips = [1.0 / (p["gpu_spin_glass_ps_per_flip"]["value"] * 1e-12), p["gpu_h100_flips_per_ns"]["value"] * 1e9]
@@ -162,7 +218,9 @@ def build(data: dict) -> dict:
         "factor": flips[1] * usd_per_flip[1] / sample_usd,
         "flips_per_independent_sample_for_a_ten_fold_win": win * sample_usd / usd_per_flip[1],
         "survives": flips[1] * usd_per_flip[1] / sample_usd >= win,
-        "open_input": "Counts every read as an independent sample of the right law. The flips a digital sample needs are assumed; an exact sampler would bound them.",
+        "factor_against_exact_sampler": {str(n): size["sampler_seconds_per_thousand"] / 1000.0 * cpu[1] / 3600.0 / sample_usd for n, size in study["sizes"].items() if size["sampler_fits"]},
+        "exact_sampler_fits": {str(n): [size["sampler_fits"], size["instances"]] for n, size in study["sizes"].items()},
+        "open_input": "Counts every read as an independent sample of the right law. The flips a Monte Carlo sample needs are assumed. The exact sampler of study B1 fits in memory up to 96 spins; above that the row is open.",
         "inputs": statuses(p, "reads", "reagents_usd_per_run", "sequencing_usd_per_run", "ising_flips_per_independent_sample", "gpu_hour_usd", "gpu_spin_glass_ps_per_flip", "gpu_h100_flips_per_ns"),
     }
     ising = {
@@ -180,7 +238,7 @@ def build(data: dict) -> dict:
         "pod_seconds_to_match_usable_bits": [funnel.digital_seconds(usable[0], flips[0], pod_measured[1]), funnel.digital_seconds(usable[1], flips[1], pod_measured[0])],
         "pod_seconds_to_match_every_surviving_replica": [funnel.digital_seconds(molecule_bits, flips[0], pod_measured[1]), funnel.digital_seconds(molecule_bits, flips[1], pod_measured[0])],
         "stronger_digital_methods": "Parallel tempering, exact branch-and-cut. Exact enumeration below about 30 spins.",
-        "reading": f"The tube's raw rate is {pair(tube_over_pod)} pods. One depletion pass enriches the ground state {sig(pool)}-fold over a random pool, so readout keeps at most {sig(usable[1])} bits, or {sig(molecule_bits)} if survivors could be copied and selected again. An exact solver finds the ground state outright, so the row is decided under Decision arithmetic.",
+        "reading": f"The tube's raw rate is {pair(tube_over_pod)} pods. Against a random pool one depletion pass keeps {sig(usable[1])} bits at the assumed yield, {sig(best_pass['bits'])} at its best yield, and {sig(molecule_bits)} if survivors could be copied; a random pool of 64 spins needs 64. Only a programmed pool is worth pricing, and an exact solver finds the ground state outright: see Decision arithmetic.",
         "decision": {"ground_state_search": search, "sampling": sampling},
         "inputs": statuses(p, "frustrated_target_exposed_sites", "frustrated_example_edges", "yield_floor", "ising_flips_per_independent_sample", *budget, *pod_inputs),
     }
@@ -304,9 +362,21 @@ def pair(values: list[float]) -> str:
     return sig(values[0]) if values[0] == values[1] else f"{sig(values[0])} to {sig(values[1])}"
 
 
+def matched_lines(search: dict) -> list[str]:
+    out = []
+    for n, row in search["matched_size"].items():
+        if row["prior_bits"]:
+            share = pair(row["prior_bits"]) + ("" if row["prior_bits_known"] == row["instances"] else f" ({row['prior_bits_known']} known)")
+        else:
+            share = "unknown"
+        pooled = pair(row["factor_one_pass_pooled"]) if "factor_one_pass_pooled" in row else "not computed"
+        out.append(f"| {n} | {row['proven']} of {row['instances']} | {pair(row['solver_seconds'])} | {share} | {sig(row['factor_one_instance_per_run'])} | {sig(row['factor_bound_from_read_count'])} | {pooled} | {row['reading']} |")
+    return out
+
+
 def decision_lines(ising: dict) -> list[str]:
     search, sampling = ising["decision"]["ground_state_search"], ising["decision"]["sampling"]
-    usd, bits = search["chemistry_usd_per_run"], search["largest_prior_bits_per_instance_for_a_ten_fold_win"]
+    usd = search["chemistry_usd_per_run"]
     return [
         "## Decision arithmetic",
         "",
@@ -317,13 +387,22 @@ def decision_lines(ising: dict) -> list[str]:
         f"- Digital baseline: {search['digital_baseline']}, {pair(search['digital_usd_per_instance'])} USD an instance (reported times, assumed core price).",
         f"- Chemistry: {sig(usd['shallow_reads'])} USD a run with shallow reads, {sig(usd['deep_reads'])} with deep reads (unverified prices).",
         f"- One instance per run: factor {sig(search['factor_one_instance_per_run'])}. A ten-fold win would need an exact solver to take {sig(search['core_years_per_instance_for_a_ten_fold_win_one_instance_per_run'])} core-years an instance.",
-        f"- Many instances pooled in one tube: a ten-fold win needs {sig(search['instances_one_run_must_solve_for_a_ten_fold_win']['deep_reads'])} instances solved in one run. That leaves {sig(bits['deep_reads'])} bits of prior for each, or {sig(bits['deep_reads_if_survivors_are_copied'])} if survivors are copied. Shallow reads leave {sig(bits['shallow_reads']) if bits['shallow_reads'] > 0 else 'none'}.",
+        "",
+        f"Measured baseline at matched size ({search['matched_size_baseline']}). One run reads out at most {sig(search['instances_one_run_can_read_out'])} instances, so the bound is what a pooled run would reach if every read were a ground state.",
+        "",
+        "| Spins | Instances proven | Solver seconds | -log2 p*(G) | One instance a run | Bound from read count | One pass, pooled | Reading |",
+        "| --- | --- | --- | --- | --- | --- | --- | --- |",
+        *matched_lines(search),
+        "",
+        "- One pass, pooled: removing a fraction per open edge is the same as raising every coupling, so its effect on a programmed pool is exact. The pass is the best found on a grid.",
+        f"- A uniformly random pool would need {search['bits_a_uniform_pool_needs']} bits at 64 spins. The best single pass keeps {sig(search['best_single_pass_on_a_uniform_pool']['bits'])} (per-site survival {sig(search['best_single_pass_on_a_uniform_pool']['per_site_survival'])}, yield {sig(search['best_single_pass_on_a_uniform_pool']['ground_yield'])}).",
         f"- {search['open_input']}",
         "",
         "### Frustrated Ising, sampling",
         "",
         f"- Chemistry: {sig(sampling['chemistry_usd_per_sample'])} USD a sample. Digital: {pair(sampling['digital_usd_per_sample'])} USD a sample ({sampling['digital_baseline']}).",
         f"- Factor {sig(sampling['factor'])}. A ten-fold win would need a digital sample to cost {sig(sampling['flips_per_independent_sample_for_a_ten_fold_win'])} flips.",
+        "- Against the exact sampler of study B1: " + ", ".join(f"factor {sig(value)} at {n} spins ({sampling['exact_sampler_fits'][n][0]} of {sampling['exact_sampler_fits'][n][1]} fit)" for n, value in sampling["factor_against_exact_sampler"].items() if int(n) >= 64) + ".",
         f"- {sampling['open_input']}",
         "",
     ]

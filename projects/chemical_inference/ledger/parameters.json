@@ -3,6 +3,7 @@
  "recorded": "2026-12-24",
  "statuses": {
   "exact": "Arithmetic or a definition.",
+  "measured": "Measured in this project by a study whose files are in the repository. A development result, not a gate.",
   "reported": "Stated by the cited source. Read in this project from the source's abstract or an indexed summary, not reproduced.",
   "secondary": "Stated about the primary source by another source.",
   "extrapolated": "Scaled from a reported number. Not measured.",
@@ -265,7 +266,7 @@
    "high": 0.87,
    "unit": "kcal/mol, mean absolute error",
    "status": "reported",
-   "source": "Ke et al., High-throughput DNA melt measurements enable improved models of DNA folding thermodynamics, Nature Communications 16, 5572 (2025), doi:10.1038/s41467-025-60455-4, Table 1, adjusted mean absolute error of the folding free energy at 37 C on held-out DNA hairpins: graph neural network 0.19, rich-parameter model 0.34, refitted nearest-neighbour set (dna24) 0.59, standard set (dna04) 0.87. The paper says the adjusted figure \"specifically accounts for relative \u0394\u0394G errors\" and gives no formula. Free hairpins in solution, not an arm in a pocket on a scaffold. Found by seat 6B; table read in the open full text by seat 6C."
+   "source": "Ke et al., High-throughput DNA melt measurements enable improved models of DNA folding thermodynamics, Nature Communications 16, 5572 (2025), doi:10.1038/s41467-025-60455-4, Table 1, adjusted mean absolute error of the folding free energy at 37 C on held-out DNA hairpins: graph neural network 0.19, rich-parameter model 0.34, refitted nearest-neighbour set (dna24) 0.59, standard set (dna04) 0.87. The paper says the adjusted figure \"specifically accounts for relative ΔΔG errors\" and gives no formula. Free hairpins in solution, not an arm in a pocket on a scaffold. Found by seat 6B; table read in the open full text by seat 6C."
   },
   "binding_energy_measurement_uncertainty_kcal": {
    "value": 0.14,
@@ -317,6 +318,12 @@
    "unit": "spins",
    "status": "reported",
    "source": "Same. Six groups of 100 instances: 32, 119, 184, 261, 349 and 439 nodes."
+  },
+  "exact_baseline_study_instances": {
+   "value": 50,
+   "unit": "instances",
+   "status": "measured",
+   "source": "Study B1, files in ledger/b1/. Seat 6A ran b1/exact_ising.py (SHA-256 cd9ac1418f0d...) in plain Python on one core of an Apple laptop on 2026-12-24, with the method fixed before the first study run: random four-regular graphs with couplings of magnitude 0.5 to 1.2 (and 0.5 to 0.98 at 128 and 145 spins), fields of magnitude 0.05 to 0.2, five seeds per size. Every ground state was found and proven by branch and bound; b1/b1.jsonl holds every row. Wall times, taken while the machine was heavily loaded. Seat 6C checked it with its own code (b1/verify_b1.py): the scorer's enumeration agrees on all five 16-spin instances, and a separate elimination agrees on the ground energy, log Z and pooled factors of all five 64-spin instances. The 96-, 128- and 145-spin rows rest on 6A's solver alone."
   }
  }
 }

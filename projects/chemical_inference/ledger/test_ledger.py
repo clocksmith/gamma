@@ -234,15 +234,36 @@ class Ledger(unittest.TestCase):
         # Dearest digital instance over cheapest chemistry run: 93.8 s at 0.1 USD per core-hour, against 150 USD.
         self.assertAlmostEqual(search["factor_one_instance_per_run"], 93.8 * 0.1 / 3600 / 150, places=12)
         self.assertFalse(search["survives_one_instance_per_run"])
-        self.assertEqual(search["survives_pooled"], "open")
+        self.assertEqual(search["survives_pooled"], "open above 64 spins")
         self.assertAlmostEqual(search["core_years_per_instance_for_a_ten_fold_win_one_instance_per_run"], 15000 / 8766, places=9)
-        bits = search["largest_prior_bits_per_instance_for_a_ten_fold_win"]
-        self.assertLess(bits["shallow_reads"], 0.0)                      # shallow reads cannot carry a pooled win
-        self.assertLess(bits["deep_reads"], bits["deep_reads_if_survivors_are_copied"])
+        # Study B1 at matched size, with every number below reproduced by b1/verify_b1.py.
+        sizes = search["matched_size"]
+        self.assertEqual(sorted(map(int, sizes)), [16, 24, 32, 48, 64, 96, 128, 145])
+        self.assertTrue(all(row["proven"] == row["instances"] for row in sizes.values()))
+        self.assertAlmostEqual(search["instances_one_run_can_read_out"], (1e9 - math.log(1e3)) / math.log(1e3), places=3)
+        self.assertAlmostEqual(sizes["64"]["factor_bound_from_read_count"], 7.64, places=2)
+        self.assertLess(sizes["64"]["factor_bound_from_read_count"], 10.0)        # stops on read count alone
+        self.assertIn("read count alone", sizes["64"]["reading"])
+        low, high = sizes["64"]["factor_one_pass_pooled"]
+        self.assertAlmostEqual(low, 0.038, places=3)
+        self.assertAlmostEqual(high, 0.148, places=2)
+        self.assertEqual(sizes["96"]["pooled_instances_known"], 3)
+        self.assertLess(sizes["96"]["factor_one_pass_pooled"][1], 10.0)
+        self.assertGreater(sizes["96"]["factor_bound_from_read_count"], 10.0)        # so copying leaves it open
+        self.assertIn("open", sizes["96"]["reading"])
+        self.assertIsNone(sizes["128"]["prior_bits"])
+        self.assertIn("open", sizes["145"]["reading"])
+        best = search["best_single_pass_on_a_uniform_pool"]
+        self.assertAlmostEqual(best["bits"], 42.1, places=1)
+        self.assertLess(best["bits"], search["bits_a_uniform_pool_needs"])
+        self.assertGreater(best["bits"], self.result["tasks"]["ising_equilibrium_scaffold"]["usable_bits_by_read_depth"][1])
         # Sampling: 250 USD over 1e9 reads against 640,000 flips at 16 USD per GPU-hour and 33.5 ps a flip.
         self.assertAlmostEqual(sampling["chemistry_usd_per_sample"], 2.5e-7, places=15)
         self.assertAlmostEqual(sampling["factor"], 640000 * 16 / 3600 * 33.5e-12 / 2.5e-7, places=9)
         self.assertFalse(sampling["survives"])
+        self.assertAlmostEqual(sampling["factor_against_exact_sampler"]["64"], 0.0054, places=4)
+        self.assertAlmostEqual(sampling["factor_against_exact_sampler"]["96"], 0.0101, places=4)
+        self.assertEqual(sampling["exact_sampler_fits"]["128"], [0, 10])
 
     def test_native_rounds_state_what_copying_buys(self):
         rounds = self.result["tasks"]["native_free_energy_selection"]["rounds"]
