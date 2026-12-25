@@ -1,6 +1,7 @@
 // Draws PLAN.md's questions from the two authors' tasks. usage: node draw.mjs OUT
 import { createHash } from 'crypto';
 import { mkdirSync, writeFileSync } from 'fs';
+import { pathToFileURL } from 'url';
 import { tasks as numeric } from './numeric.mjs';
 import { tasks as structure } from './structure.mjs';
 
@@ -18,7 +19,7 @@ export const closest = t => { const own = words(t); return left.map((x, i) => [x
   .filter(([x]) => x.name !== t.name).sort((a, b) => b[1] - a[1] || (a[0].name < b[0].name ? -1 : 1)).slice(0, SHOWN).map(x => x[0]).reverse(); };
 const row = t => ({ id: t.name, spec: t.spec, code: t.interface, shown: closest(t).map(x => ({ spec: x.spec, code: x.interface, answer: x.good })) });
 
-if (process.argv[2]) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) { // not when run.mjs loads the tasks from here
   mkdirSync(process.argv[2], { recursive: true });
   for (const [name, list] of [['questions.jsonl', asked], ['warmup.jsonl', practice]]) {
     const text = [...list].sort((a, b) => rank(a) < rank(b) ? -1 : 1).map(t => JSON.stringify(row(t)) + '\n').join('');
