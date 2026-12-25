@@ -21,6 +21,8 @@ Doubtful right answers count as spoiled 2.8 times as often as others, as in [rea
 
 **What is left.** Choosing **whom** to ask has more room. Confidence puts 189 of 349 wrong answers on its list. *Simulated*, a list with 250 would pass 56 times in 100, if the helper repairs 60% and spoils 10% and a thought of Inkling's repairs 30%. So the next test asks Inkling twice, as G1's plan says.
 
+*Added the same evening:* that test isn't run either. [Agreement with a second, stronger model](second_model/RESULT.md) improved the list by 25, not enough for a fair chance in a later test.
+
 ## G3: choose which lessons to keep
 **First plan.** Lessons are checked answers on the same database, shown in the prompt. Inkling keeps the ones that help it on other checked answers.
 

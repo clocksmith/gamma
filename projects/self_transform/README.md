@@ -21,7 +21,7 @@ remains unchanged.
 
 [Tests of G2 and G3 that we planned and did not run](NOT_RUN.md), and why.
 
-[Another model answers too](second_model/PLAN.md) measures how often Gemma repairs and spoils Inkling's queries. The rule is fixed. No answer exists yet.
+[Does a second model's answer show when to ask a third?](second_model/RESULT.md) Not here: 993 of 1,217 right are expected, against 1,016 for asking the third by confidence and words. Gemma alone got 936 and Inkling 868. [The audit](second_model/AUDIT.md) stops this kind of test.
 
 ## Learning from corrections
 
