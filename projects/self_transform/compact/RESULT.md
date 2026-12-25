@@ -5,7 +5,7 @@ Headroom check: four changes would take [18.88 GB to 14.75 GB](PLAN.md#what-coul
 
 **With everything at 4 bits, Inkling gets 106 of 128 database questions right, without a thought. The original gets 107.** [The rule](PLAN.md#the-trial), fixed beforehand, lets a version be at most 2 behind after 32, 64 and 128 questions. All four versions pass at each point.
 
-**No gain in speed, memory or time was measured.** There is no converted model yet. The trial unpacked the 4-bit weights and ran them in the processor's 32-bit arithmetic.
+**No gain in speed, memory or time was measured.** The trial used no converted model. It unpacked the 4-bit weights and ran them in the processor's 32-bit arithmetic.
 
 | Version | Saves | Right of 128 | Lead after 32, 64, 128 | Won, lost | Same query as the original | Tokens written |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -51,4 +51,8 @@ The planted fault read 12 of the chats and crossed the line, as it had to.
 
 ## Next
 
-A separate converted copy with its own name and hashes, then speed, memory and answers on the GPU against the original, as the plan says. Doppler's owners have the runtime side. Nothing runs on Jupiter's graphics card until it is cleared for Inkling.
+The converted copy now exists, with its own name and hashes. Triangle 2 made it on 2026-12-25: 14.75 GB, with the original untouched. It opens and answers in Chrome on a Mac's graphics card, with Doppler unchanged.
+
+**A first look, not a score.** Triangle 2 asked it 13 of the 128 questions. All 13 are ones where the 4-bit answer had differed from the original's here. On 11 the copy wrote the same text as the 4-bit weights had on the processor. Nine answers were saved, and each got the same mark as on the processor.
+
+Speed and memory against the original come next, by a [plan of their own](TAB.md). Nothing runs on Jupiter's graphics card until it is cleared for Inkling.

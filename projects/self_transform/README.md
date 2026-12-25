@@ -25,7 +25,7 @@ remains unchanged.
 
 ## A smaller model
 
-[Can Inkling's weights shrink without changing its answers?](compact/RESULT.md) Not without changing them, but about as many stayed right in a first check on the processor. With everything at 4 bits it got 106 of 128 database questions right and the original 107. Converted, the model would take 14.75 GB instead of 18.88 GB. That copy doesn't exist yet, so its answers, memory and speed on the GPU are unknown.
+[Can Inkling's weights shrink without changing its answers?](compact/RESULT.md) Not without changing them, but about as many stayed right in a first check on the processor. With everything at 4 bits it got 106 of 128 database questions right and the original 107. Converted, the model would take 14.75 GB instead of 18.88 GB. That copy now exists beside the untouched original and answers in Chrome. Whether it is faster is still open: the [plan for that comparison](compact/TAB.md) is locked and hasn't run.
 
 ## Learning from corrections
 
