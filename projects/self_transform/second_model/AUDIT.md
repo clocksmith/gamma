@@ -8,9 +8,25 @@
 - **Rivals.** The plain larger model, which G1 didn't compare, beats Inkling by 68. A method that keeps Inkling in the middle has to make up for that first.
 - **The key.** On 106 requests both models are marked wrong and return the same rows in the same order. Some of these may be mistakes of the key or questions with two readings. We haven't checked. If so, they are lost for every method.
 
+## How much room do earlier tasks have?
+We counted this on answers that exist already, without running a model. [The script](room.py) and [its output](evidence/room.txt) cover the yes-or-no and counting tasks. "Simple" is the best of: always one model, or the helper wherever Inkling is most in doubt, with the best number picked in hindsight. "Room" is what a perfect choice between the two answers would add.
+
+| Task and helper | Requests | Simple | Perfect | Room |
+| --- | ---: | ---: | ---: | ---: |
+| Counting, Inkling directly, Qwen 35B directly | 480 | 233 | 293 | 12.5% |
+| **The same, but Inkling thinks first** | 480 | 477 | 477 | **0.0%** |
+| Counting, Inkling directly, Qwen 27B directly | 480 | 288 | 334 | 9.6% |
+| **The same, but Inkling thinks first** | 480 | 477 | 479 | **0.4%** |
+| [Yes or no](../readouts/RESULT.md), both directly | 240 | 179 | 204 | 10.4% |
+| [Yes or no, second set](../coda_skip/RESULT.md), both directly | 480 | 370 | 405 | 7.3% |
+| Spider SQL, both directly, Gemma | 1,217 | 959 | 1,005 | 3.8% |
+| [Twenty jobs with local rules](../consultation/RESULT.md), Qwen 35B | 160 | 141 | 147 | 3.8% |
+
+**Room of 5% or more, 60 in 1,217, shows only where Inkling had to answer without thinking.** Where its thoughts were measured, on the counting tasks, the room is gone. On the yes-or-no sets nobody has measured them. So no earlier task is ready for a G2 test.
+
 ## What a next G2 test needs, before anything is run
 1. **Work where neither model is simply better.** Each must be right on many requests where the other is wrong. Count that first, on answers that exist already.
-2. **Room for the choice itself.** The best simple rule and a perfect choice must lie at least twice as far apart as the lead that the test asks for.
+2. **Room for the choice itself.** The best simple rule and a perfect choice must lie at least twice as far apart as the lead that the test asks for. That is a rule of thumb for picking a task and changes no fixed rule. Count it with Inkling's own thought as one of the simple ways.
 3. **A helper that costs clearly more than a thought of Inkling's own.** Otherwise thinking for itself, or asking always, is the rival to beat.
 
 SQL round 2 of [G4](../lora_function/quick/sql/PLAN.md) is running. It shows what a thought of Inkling's own is worth on such questions, and point 3 needs that number.
