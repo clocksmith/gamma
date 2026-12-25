@@ -25,7 +25,7 @@ remains unchanged.
 
 ## A smaller model
 
-[Can Inkling's weights shrink without changing its answers?](compact/PLAN.md) Planned, not run. Four changes would take 18.88 GB to 14.75 GB. The encoder for the first one repacks 24 of the makers' own expert matrices byte for byte.
+[Can Inkling's weights shrink without changing its answers?](compact/PLAN.md) Locked, not run yet. Four changes would take 18.88 GB to 14.75 GB. The encoder for the first one repacks 24 of the makers' own expert matrices byte for byte.
 
 ## Learning from corrections
 
