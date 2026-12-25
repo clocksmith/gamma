@@ -25,7 +25,7 @@ remains unchanged.
 
 ## A smaller model
 
-[Can Inkling's weights shrink without changing its answers?](compact/PLAN.md) Locked, not run yet. Four changes would take 18.88 GB to 14.75 GB. The encoder for the first one repacks 24 of the makers' own expert matrices byte for byte.
+[Can Inkling's weights shrink without changing its answers?](compact/RESULT.md) Not without changing them, but about as many stayed right in a first check on the processor. With everything at 4 bits it got 106 of 128 database questions right and the original 107. Converted, the model would take 14.75 GB instead of 18.88 GB. That copy doesn't exist yet, so its answers, memory and speed on the GPU are unknown.
 
 ## Learning from corrections
 
