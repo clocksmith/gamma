@@ -23,6 +23,10 @@ remains unchanged.
 
 [Does a second model's answer show when to ask a third?](second_model/RESULT.md) Not here: 993 of 1,217 right are expected, against 1,016 for asking the third by confidence and words. Gemma alone got 936 and Inkling 868. [The audit](second_model/AUDIT.md) stops this kind of test.
 
+## A smaller model
+
+[Can Inkling's weights shrink without changing its answers?](compact/PLAN.md) Planned, not run. Four changes would take 18.88 GB to 14.75 GB. The encoder for the first one repacks 24 of the makers' own expert matrices byte for byte.
+
 ## Learning from corrections
 
 [Can Inkling skip a read without changing an answer?](coda_skip/RESULT.md) Skipping 134 Coda reads saved 142 seconds and preserved all 480 decisions. The policy scored 369 with 120 consultations. A local rewrite scored 370 with none. [Inspect both wordings](coda_skip/view/README.md) or [read the regime audit](coda_skip/AUDIT.md).
