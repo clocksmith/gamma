@@ -1,5 +1,7 @@
 # Result: the SQL LoRA goes to round 2
 
+**Round 2 has since [dropped it](RESULT2.md).**
+
 **Keep, for round 2.** The LoRA writes 109 of 128 queries that return the right rows. Stock Inkling with three examples writes 97. [The rule](PLAN.md), fixed beforehand, asks for at least 12 more and at most a 1 in 20 chance that a coin toss does as well. The lead is exactly 12, and the chance is 0.6 in 100.
 
 This is not yet a skill for [G4](../../../GOALS.md#replace-one-specialist). Nothing has been put into the weights, and stock has not had its best try.

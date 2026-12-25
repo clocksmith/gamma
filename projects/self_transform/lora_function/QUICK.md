@@ -42,7 +42,7 @@ Two reviewers read the authors' published replies, tables and weight headers for
 | 23 | The scorer wants six exact keys. The prompt calls four of them optional | Dropped |
 | 28 | By meaning the LoRA is 8 of 1,302 worse on answerable questions and 4 of 441 better at abstaining. The rest is one fixed sentence and citing every sentence | Dropped |
 | 11 | A renamed copy of the given function passes, and the author cut stock off at 1,024 tokens | Dropped unless the checker also measures speed |
-| 49 | Better queries, or habits of the key. The author never tried examples or thinking | [Kept for round 2](quick/sql/RESULT.md): 109 of 128 right against 97, but 115 against 111 when the form of the result is forgiven |
+| 49 | Better queries, or habits of the key. The author never tried examples or thinking | [Kept for round 2](quick/sql/RESULT.md), then [dropped](quick/sql/RESULT2.md): 109 of 128 right, but stock gets 104 with better examples and writes as little |
 
 Row 10 was the other hope, for a fault in 12% of replies. The fault all but goes away when replies are not sampled at random: 1 of 40 for stock and 2 of 40 for the LoRA. That is free, and we already do it.
 

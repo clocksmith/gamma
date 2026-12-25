@@ -85,6 +85,10 @@ remains unchanged.
 
 ## Reversible Inkling specialization
 
+[Does a public LoRA write database queries better than stock Inkling at its best?](lora_function/quick/sql/RESULT2.md)
+Not clearly: 109 of 128 right against 104, writing about as much. Stock got there
+with three looked-up examples, five sentences on the form and no thought. The LoRA is dropped.
+
 [Qwen checkpoint anchors](anchor_lifting_v2/README.md) fixed both earlier
 synthetic counterexamples and restored overlapping edits exactly on CPU.
 They scored 1/16 and 0/16 on fresh generation, behind four demonstrations

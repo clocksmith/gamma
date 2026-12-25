@@ -115,6 +115,7 @@ strategies under the [Rung 4 controls](INTENT.md#rung-4-recursive-learning-impro
 | [State tracking #3 blind](lora_function/state/fresh/RESULT.md) | On the blind draw, full #3 scored 118/120 with 44% fewer steps (28,340 vs. 50,494), the 524 KB file scored 118/120 with 42% fewer steps (29,455), and stock scored 119/120—missing its frozen bar by one (the earlier draw was #3 120/120, 46% fewer steps). G4 remains at zero qualified skills. |
 | [Solved examples on #3](lora_function/state/examples/RESULT.md) | On 36 open questions, three solved examples in the prompt gave stock Inkling 89% of the custom file's step saving without editing weights. |
 | [Equal-size r2b4 on #3](lora_function/state/even/RESULT.md) | An ordinary equal-size quantized low-rank cut (`r2b4`) tied `#3`'s custom file and was smaller—confirming equal-size ordinary LoRA and unmerged adapters must gate G4 directly. |
+| [SQL LoRA, round 2](lora_function/quick/sql/RESULT2.md) | The LoRA got 109 of 128 queries right. Stock with looked-up examples and no thought got 104 and wrote as little, but read 3 times as much. The LoRA is dropped. Thinking gave no net gain with those examples. |
 
 The owner’s [shortlist](SPECIALTIES.md) from 2026-12-18 includes rhyming
 poetry, odd-one-out word puzzles and WGSL writing or repair. The [WGSL repair

@@ -29,4 +29,4 @@ We counted this on answers that exist already, without running a model. [The scr
 2. **Room for the choice itself.** The best simple rule and a perfect choice must lie at least twice as far apart as the lead that the test asks for. That is a rule of thumb for picking a task and changes no fixed rule. Count it with Inkling's own thought as one of the simple ways.
 3. **A helper that costs clearly more than a thought of Inkling's own.** Otherwise thinking for itself, or asking always, is the rival to beat.
 
-SQL round 2 of [G4](../lora_function/quick/sql/PLAN.md) is running. It shows what a thought of Inkling's own is worth on such questions, and point 3 needs that number.
+**What a thought is worth on SQL, added on 2026-12-25.** With looked-up examples there was no net gain: 104 of 128 right with it and 104 without, for 11 times the tokens written ([round 2 of the SQL skill](../lora_function/quick/sql/RESULT2.md)). Each way is right on 7 questions where the other is wrong, so a perfect choice between them could gain 5.5%. That is an upper limit, and part of it is luck.
