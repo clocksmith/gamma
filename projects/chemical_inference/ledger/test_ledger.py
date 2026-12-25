@@ -261,20 +261,26 @@ class Ledger(unittest.TestCase):
         for n in ("48", "64", "96", "128", "145"):
             self.assertIn("open if a made set is dosed again", sizes[n]["reading"])
         low, high = sizes["64"]["factor_one_pass_pooled"]
-        self.assertAlmostEqual(low, 0.263, places=2)
-        self.assertAlmostEqual(high, 1.02, places=2)
+        self.assertAlmostEqual(low, 0.265, places=2)
+        self.assertAlmostEqual(high, 1.04, places=2)
         self.assertIn("one pass stops;", sizes["64"]["reading"])
         self.assertEqual(sizes["96"]["pooled_instances_known"], 3)
         self.assertLess(sizes["96"]["factor_one_pass_pooled"][1], 10.0)
         self.assertIsNone(sizes["128"]["prior_bits"])
         # Study B4: a proven bound on one pass where the whole sum does not fit, restated at one read an instance.
-        self.assertEqual([sizes[n]["one_pass_instances_covered"] for n in ("48", "64", "96", "128", "145")], [0, 5, 5, 10, 10])
+        self.assertEqual([sizes[n]["one_pass_instances_covered"] for n in ("16", "24", "32", "48", "64", "96", "128", "145")], [5, 5, 5, 5, 5, 5, 10, 10])
         self.assertAlmostEqual(sizes["96"]["factor_one_pass_pooled_at_most"], 0.5314 * math.log(1e3), places=2)
         self.assertAlmostEqual(sizes["128"]["factor_one_pass_pooled_at_most"], 0.1469 * math.log(1e3), places=2)
         self.assertLess(sizes["145"]["factor_one_pass_pooled_at_most"], 10.0)
         for n in ("64", "96", "128", "145"):
             self.assertIn("one pass stops;", sizes[n]["reading"])
-        self.assertIn("one pass: not computed", sizes["48"]["reading"])
+        # 48 spins, the instance with the largest share: 1e9 reads at 0.8 bits after the pass, 0.1672 s for the solver, 250 USD a run.
+        self.assertAlmostEqual(sizes["48"]["factor_one_pass_pooled"][1], 0.1672 * 0.1 / 3600.0 / (250.0 / (1e9 * 2.0 ** -0.8)), places=1)
+        self.assertGreaterEqual(sizes["48"]["factor_one_pass_pooled"][1], 10.0)
+        self.assertEqual(sizes["48"]["one_pass_instances_at_or_over_ten"], 1)
+        self.assertIn("one pass reaches ten on 1 of 5 instances; one pass and copied survivors: stops if species are made new", sizes["48"]["reading"])
+        self.assertAlmostEqual(sizes["32"]["factor_one_pass_pooled"][1], 7.05, places=1)
+        self.assertTrue(all(sizes[n]["one_pass_instances_at_or_over_ten"] == 0 for n in ("16", "24", "32", "64", "96")))
         self.assertEqual(ledger.load_bound_study()["inputs"]["reads_per_instance"], math.log(1e3))
         self.assertAlmostEqual(sizes["145"]["factor_bound_if_species_are_made_new"], 2.71, places=2)
         self.assertFalse(search["survives_pooled_if_species_are_made_new"])

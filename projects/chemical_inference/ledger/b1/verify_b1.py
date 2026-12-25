@@ -85,18 +85,35 @@ law2 = scorer.target_law(dict(case, edges=[[i, j, c + math.copysign(math.log(1 /
 ok = abs(share - law2[best]) < 1e-9; wrong += not ok
 print("share after depletion", round(share, 9), "| share under raised couplings", round(law2[best], 9), "| same", ok)
 
-print("== 64 spins: own elimination against 6A (ground log weight, log Z, bits before, bits after and factor at 6A's best pass)")
-pool = {r["seed"]: r for r in map(json.loads, open(HERE / "pool64.jsonl"))}
+print("== 16 to 64 spins: own elimination against 6A (ground log weight, log Z, bits before, bits after and factor at 6A's best pass); own search for the best pass where the factor is over 5")
 R, N, L, RUN, CORE = 1e9, 6.02214076e15, math.log(1000), 250.0, 0.1 / 3600
-for seed in range(1, 6):
-    edges, fields = theirs.instance(64, seed, 0.5, 1.2); g, z, pl = ground[(64, seed, 1.2)], sums[(64, seed, 1.2)], pool[seed]
-    top, log_z = eliminate(64, edges, fields, "max"), eliminate(64, edges, fields, "sum")
-    state = int(g["ground_states"][0]); w = log_weight(64, edges, fields, state)
-    x = pl["best_delta"]; raised = [[i, j, c + math.copysign(x, c)] for i, j, c in edges]
-    after = log_weight(64, raised, fields, state) - eliminate(64, raised, fields, "sum"); base = w - log_z; u = g["unsatisfied"][0]
-    instances = min(R * math.exp(after) / L, N * math.exp(base - 2 * x * u) / L); factor = g["ground_seconds"] * CORE / (RUN / instances)
-    ok = abs(top - g["log_weight"]) < 1e-6 and abs(w - top) < 1e-6 and abs(log_z - z["log_z"]) < 1e-6 and abs(-after / LN2 - pl["bits_after"]) < 0.006 and abs(factor - pl["factor"]) < 0.006; wrong += not ok
-    print(seed, "agree" if ok else "DIFFER", "max", round(top, 3), "log Z", round(log_z, 4), "bits before", round(-base / LN2, 2), "after", round(-after / LN2, 2), "instances", f"{instances:.3g}", "factor", round(factor, 3))
+for n in (16, 24, 32, 48, 64):
+    pool = {r["seed"]: r for r in map(json.loads, open(HERE / f"pool{n}.jsonl"))}
+    for seed in range(1, 6):
+        edges, fields = theirs.instance(n, seed, 0.5, 1.2); g, z, pl = ground[(n, seed, 1.2)], sums[(n, seed, 1.2)], pool[seed]
+        top, log_z = eliminate(n, edges, fields, "max"), eliminate(n, edges, fields, "sum")
+        state = int(g["ground_states"][0]); w = log_weight(n, edges, fields, state); base = w - log_z; u = g["unsatisfied"][0]; money = g["ground_seconds"] * CORE / RUN
+
+        def branches(x):
+            """Logs of the two limits on instances solved in one run, at the stated miss probability: reads, then molecules."""
+            raised = [[i, j, c + math.copysign(x, c)] for i, j, c in edges]
+            return log_weight(n, raised, fields, state) - eliminate(n, raised, fields, "sum") + math.log(R / L), base - 2 * x * u + math.log(N / L)
+
+        reads, molecules = branches(pl["best_delta"]); factor = math.exp(min(reads, molecules)) * money
+        ok = (abs(top - g["log_weight"]) < 1e-6 and abs(w - top) < 1e-6 and abs(log_z - z["log_z"]) < 1e-6 and abs(-base / LN2 - pl["bits_before"]) < 0.006
+              and abs(-(reads - math.log(R / L)) / LN2 - pl["bits_after"]) < 0.006 and abs(factor - pl["factor"]) < 0.006)
+        line = f"{n} {seed} max {top:.3f} log Z {log_z:.4f} bits before {-base / LN2:.2f} after {-(reads - math.log(R / L)) / LN2:.2f} factor {factor:.3f}, at one read an instance {factor * L:.2f}"
+        if factor * L >= 5:
+            # The reads limit rises with the pass and the molecule limit falls, so the best pass is where they cross.
+            low, high = 0.0, 4.0
+            for _ in range(40):
+                x = (low + high) / 2; a, b = branches(x)
+                if a < b: low = x
+                else: high = x
+            a, b = branches(low); later, _ = branches(low + 0.01); best = math.exp(min(a, b)) * money
+            ok = ok and later >= a and factor <= best * (1 + 1e-6) and best <= factor * 1.03
+            line += f" | own search: best pass raises couplings by {low:.4f}, factor at one read an instance {best * L:.2f}"
+        wrong += not ok; print("agree" if ok else "DIFFER", line)
 
 print("== best single pass on a uniformly random pool, 64 spins, 128 edges, 20 open in the ground state")
 bits, s = max((min(math.log2(N * s ** 20 / L), math.log2(s ** 20 / ((1 + s) / 2) ** 128 * (R - L) / L)), s) for s in [k / 10000 for k in range(1, 10000)])

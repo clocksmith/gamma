@@ -106,16 +106,16 @@ One read an instance: every read solves a different instance and a missed one is
 
 | Spins | Instances proven | Solver seconds | -log2 p*(G) | One instance a run | Bound from read count | One pass, pooled | Species an instance | Largest USD a species | Bound if species are made new | Reading |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 16 | 5 of 5 | 0.0152 to 0.0182 | 2.49 to 4.9 | 3.38e-9 | 2.03 | not computed | 64 | 7.92e-10 | 7.92e-4 | stops on read count alone |
-| 24 | 5 of 5 | 0.0354 to 0.0371 | 2.48 to 6.63 | 6.86e-9 | 4.12 | not computed | 96 | 1.07e-9 | 0.00107 | stops on read count alone |
-| 32 | 5 of 5 | 0.0649 to 0.0719 | 1.42 to 6.66 | 1.33e-8 | 7.99 | not computed | 128 | 1.56e-9 | 0.00156 | stops on read count alone |
-| 48 | 5 of 5 | 0.161 to 0.172 | 3.95 to 8.87 | 3.18e-8 | 19.1 | not computed | 192 | 2.48e-9 | 0.00248 | one pass: not computed; copied survivors: stops if species are made new for each run, open if a made set is dosed again |
-| 64 | 5 of 5 | 0.392 to 0.475 | 9.13 to 11.2 | 8.8e-8 | 52.8 | 0.263 to 1.02 | 256 | 5.15e-9 | 0.00515 | one pass stops; copied survivors: stops if species are made new for each run, open if a made set is dosed again |
-| 96 | 5 of 5 | 3.76 to 5.28 | 12.3 to 14.4 (3 known) | 9.77e-7 | 586 | 0.0594 to 0.696 (3 exact); at most 3.67 (2 bounded) | 384 | 3.82e-8 | 0.0382 | one pass stops; copied survivors: stops if species are made new for each run, open if a made set is dosed again |
+| 16 | 5 of 5 | 0.0152 to 0.0182 | 2.49 to 4.9 | 3.38e-9 | 2.03 | 0.0829 to 1.5 | 64 | 7.92e-10 | 7.92e-4 | stops on read count alone |
+| 24 | 5 of 5 | 0.0354 to 0.0371 | 2.48 to 6.63 | 6.86e-9 | 4.12 | 0.0641 to 3.18 | 96 | 1.07e-9 | 0.00107 | stops on read count alone |
+| 32 | 5 of 5 | 0.0649 to 0.0719 | 1.42 to 6.66 | 1.33e-8 | 7.99 | 0.231 to 7.05 | 128 | 1.56e-9 | 0.00156 | stops on read count alone |
+| 48 | 5 of 5 | 0.161 to 0.172 | 3.95 to 8.87 | 3.18e-8 | 19.1 | 0.227 to 10.7 | 192 | 2.48e-9 | 0.00248 | one pass reaches ten on 1 of 5 instances; one pass and copied survivors: stops if species are made new for each run, open if a made set is dosed again |
+| 64 | 5 of 5 | 0.392 to 0.475 | 9.13 to 11.2 | 8.8e-8 | 52.8 | 0.265 to 1.04 | 256 | 5.15e-9 | 0.00515 | one pass stops; copied survivors: stops if species are made new for each run, open if a made set is dosed again |
+| 96 | 5 of 5 | 3.76 to 5.28 | 12.3 to 14.4 (3 known) | 9.77e-7 | 586 | 0.06 to 0.681 (3 exact); at most 3.67 (2 bounded) | 384 | 3.82e-8 | 0.0382 | one pass stops; copied survivors: stops if species are made new for each run, open if a made set is dosed again |
 | 128 | 10 of 10 | 8.26 to 14.1 | unknown | 2.61e-6 | 1570 | at most 1.01 (10 bounded) | 512 | 7.66e-8 | 0.0766 | one pass stops; copied survivors: stops if species are made new for each run, open if a made set is dosed again |
 | 145 | 10 of 10 | 10.3 to 567 | unknown | 1.05e-4 | 63000 | at most 2.19 (10 bounded) | 580 | 2.71e-6 | 2.71 | one pass stops; copied survivors: stops if species are made new for each run, open if a made set is dosed again |
 
-- One pass, pooled: removing a fraction per open edge is the same as raising every coupling, so its effect on a programmed pool is exact. The pass is the best found on a grid.
+- One pass, pooled: removing a fraction per open edge is the same as raising every coupling, so its effect on a programmed pool is exact. The pass is the best found on a grid, with programming and cross-talk priced at zero. The range is over the instances of a size, each against its own solver time. Instances with couplings up to 1.2.
 - Bounded: where the whole sum does not fit, study B4 sums exact weights over part of the states, which bounds the ground state's share from above. The bound holds for any strength of pass; the true factor is no higher.
 - Bound if species are made new: the solver's cost over the cost of an instance's own species, two an edge, at one base each and the lowest reported array price. It holds at any pool size, with or without copying.
 - Largest USD a species: what a species may cost, to make or to dose, before a ten-fold win is out of reach at any pool size.

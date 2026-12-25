@@ -53,8 +53,10 @@ def load_study(folder: Path = HERE / "b1") -> dict:
             "prior_bits": [min(bits), max(bits)] if bits else None, "prior_bits_known": len(bits),
             "sampler_seconds_per_thousand": max(sampled) if sampled else None, "sampler_fits": len(sampled),
             "worst_seconds_by_range": {tuple(m): max(g["ground_seconds"] for g in ground if tuple(g["magnitudes"]) == tuple(m)) for m in sorted({tuple(g["magnitudes"]) for g in ground}, reverse=True)},
+            "seconds_by_seed": {g["seed"]: g["ground_seconds"] for g in ground if g["magnitudes"][1] == 1.2},
         }
-    pools = {n: [json.loads(line) for line in (folder / f"pool{n}.jsonl").read_text().splitlines() if line.strip()] for n in (64, 96)}
+    # One selection pass on a programmed pool, where the whole sum fits. Couplings up to 1.2 only.
+    pools = {n: [json.loads(line) for line in (folder / f"pool{n}.jsonl").read_text().splitlines() if line.strip()] for n in sizes if (folder / f"pool{n}.jsonl").exists()}
     return {"sizes": sizes, "pools": pools}
 
 
@@ -237,10 +239,13 @@ def build(data: dict) -> dict:
         if n in study["pools"]:
             factors = []
             for item in study["pools"][n]:
-                solved = min(reads[1] * 2.0 ** -item["bits_after"], tube * 2.0 ** -item["bits_before"] * item["ground_yield"])
-                factors.append(item["digital_seconds"] * cpu[1] / 3600.0 / (run_usd["deep_reads"] / solved))
+                # The file rounds the share to 0.01 bits. The yield and the solver's time are taken unrounded.
+                kept = math.exp(-2.0 * item["best_delta"] * item["unsatisfied"])
+                solved = min(reads[1] * 2.0 ** -item["bits_after"], tube * 2.0 ** -item["bits_before"] * kept)
+                factors.append(size["seconds_by_seed"][item["seed"]] * cpu[1] / 3600.0 / (run_usd["deep_reads"] / solved))
             row["factor_one_pass_pooled"] = [min(factors), max(factors)]
             row["pooled_instances_known"] = len(factors)
+            row["one_pass_instances_at_or_over_ten"] = sum(1 for factor in factors if factor >= win)
         if n in bounds["sizes"]:
             # Restated at one read an instance: both branches of the study's bound scale with the reads an instance.
             row["factor_one_pass_pooled_at_most"] = bounds["sizes"][n]["factor_at_most_at_stated_miss_probability"] * bounds["inputs"]["reads_per_instance"]
@@ -256,9 +261,9 @@ def build(data: dict) -> dict:
             elif largest < win:
                 one_pass = "one pass stops" + ("" if covered == size["instances"] else f" on the {covered} of {size['instances']} instances computed")
             else:
-                one_pass = "one pass: open"
+                one_pass = f"one pass reaches ten on {row.get('one_pass_instances_at_or_over_ten', 0)} of {covered} instances"
             copied = "stops if species are made new for each run, open if a made set is dosed again" if row["factor_bound_if_species_are_made_new"] < win else "open"
-            row["reading"] = f"{one_pass}; copied survivors: {copied}"
+            row["reading"] = f"{one_pass}; {'copied survivors' if largest < win else 'one pass and copied survivors'}: {copied}"
             for (low, high), seconds in size["worst_seconds_by_range"].items():
                 limit, bath_edges = pooled_crosstalk_limit(k2, low, high), 2 * n
                 instances = win * run_usd["deep_reads"] / (seconds * cpu[1] / 3600.0)
@@ -287,7 +292,7 @@ def build(data: dict) -> dict:
         "bits_a_uniform_pool_needs": 64,
         "matched_size": matched,
         "matched_size_baseline": "study B1 in b1/: plain Python on one core, random four-regular instances with fields, every ground state proven; wall times on a shared laptop, which bound the solver's own time from above",
-        "survives_pooled": "stops on read count up to 32 spins; from 48 to 145 spins it stops if species are made new for each run and is open if a made set is dosed again; larger sizes are not measured",
+        "survives_pooled": "stops on read count up to 32 spins; from 48 to 145 spins it stops if species are made new for each run and is open if a made set is dosed again; one selection pass alone stops from 64 to 145 spins and reaches ten on one instance at 48; larger sizes are not measured",
         "pooled_crosstalk": pooled_crosstalk,
         "pooled_crosstalk_assumption": "Each pooled instance is programmed by its own bridge species, four an edge, none shared between instances. Filler is the protocol's rule: inert arms hold the bath's load at four an edge. No filler counts only the loads the couplings need.",
         "pooled_programming": f"A pooled instance needs its own species, two an edge. Made new for each run, each no shorter than one base, at the lowest reported price of array synthesis ({sig(oligo_usd_per_base[0])} USD a base), the factor is at most {sig(max(row['factor_bound_if_species_are_made_new'] for row in unstopped))} at any pool size. Real species are tens of bases. A set made once and dosed again for each run costs a dose a species instead, and this ledger has no price for a dose: the column of largest USD a species is then the limit on a dose.",
@@ -521,7 +526,7 @@ def decision_lines(ising: dict, csp: dict) -> list[str]:
         "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |",
         *matched_lines(search),
         "",
-        "- One pass, pooled: removing a fraction per open edge is the same as raising every coupling, so its effect on a programmed pool is exact. The pass is the best found on a grid.",
+        "- One pass, pooled: removing a fraction per open edge is the same as raising every coupling, so its effect on a programmed pool is exact. The pass is the best found on a grid, with programming and cross-talk priced at zero. The range is over the instances of a size, each against its own solver time. Instances with couplings up to 1.2.",
         "- Bounded: where the whole sum does not fit, study B4 sums exact weights over part of the states, which bounds the ground state's share from above. The bound holds for any strength of pass; the true factor is no higher.",
         "- Bound if species are made new: the solver's cost over the cost of an instance's own species, two an edge, at one base each and the lowest reported array price. It holds at any pool size, with or without copying.",
         "- Largest USD a species: what a species may cost, to make or to dose, before a ten-fold win is out of reach at any pool size.",
