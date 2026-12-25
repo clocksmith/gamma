@@ -1,0 +1,12 @@
+WGSL reminders:
+- Scalars are i32, u32, f32 and bool, with no implicit conversion: write 1u for a u32, or convert with u32(x), i32(x), f32(x). bitcast<T>(x) keeps the bits.
+- Shift amounts are u32. Shifting a u32 right fills with zeros, shifting an i32 right keeps the sign.
+- let and parameters are read-only. Use var for what changes. You cannot assign to a swizzle like v.xy.
+- No ?: operator. select(a, b, cond) returns b when cond is true, and works out both.
+- Integer / cuts towards zero, and % takes the sign of the left side. round() sends ties to the even number.
+- if, for, while and loop bodies need braces. No recursion.
+- var<workgroup> stands outside functions, is shared by one workgroup and starts at zero. workgroupBarrier() makes writes to it visible to the others.
+- A barrier may only stand where every invocation of the workgroup surely arrives: not after an early return, and not inside an if or a loop that depends on the invocation or on a storage buffer that can be written.
+- atomic<u32> and atomic<i32> are read and changed only with atomicLoad, atomicStore, atomicAdd, atomicMin, atomicMax, atomicAnd, atomicOr, atomicXor, atomicExchange and atomicCompareExchangeWeak(&a, old, new).exchanged.
+- arrayLength(&buffer) gives the length of a runtime-sized array. Uniforms and read buffers cannot be written.
+- Builtins of the entry point: global_invocation_id, local_invocation_id, workgroup_id and num_workgroups are vec3<u32>. local_invocation_index is u32.

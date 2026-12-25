@@ -85,7 +85,7 @@ remains unchanged.
 
 ## Reversible Inkling specialization
 
-[Can a prompt close the gap in shader repair?](wgsl/prompts/PLAN.md) Locked, not run yet.
+[Can a prompt close the gap in shader repair?](wgsl/prompts/PLAN.md) Running. The first 32 of 64 questions didn't settle it. [Can stock Inkling write whole compute shaders?](wgsl/programs/PLAN.md) Locked, not run yet.
 Thinking repaired 44 of 48 and answering at once 27. No LoRA is trained until solved examples and a short thought have been tried.
 
 [Does a public LoRA write database queries better than stock Inkling at its best?](lora_function/quick/sql/RESULT2.md)
