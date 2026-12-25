@@ -266,9 +266,16 @@ class Ledger(unittest.TestCase):
         self.assertIn("one pass stops;", sizes["64"]["reading"])
         self.assertEqual(sizes["96"]["pooled_instances_known"], 3)
         self.assertLess(sizes["96"]["factor_one_pass_pooled"][1], 10.0)
-        self.assertIn("one pass stops on the 3 of 5", sizes["96"]["reading"])
         self.assertIsNone(sizes["128"]["prior_bits"])
-        self.assertIn("one pass: not computed", sizes["145"]["reading"])
+        # Study B4: a proven bound on one pass where the whole sum does not fit, restated at one read an instance.
+        self.assertEqual([sizes[n]["one_pass_instances_covered"] for n in ("48", "64", "96", "128", "145")], [0, 5, 5, 10, 10])
+        self.assertAlmostEqual(sizes["96"]["factor_one_pass_pooled_at_most"], 0.5314 * math.log(1e3), places=2)
+        self.assertAlmostEqual(sizes["128"]["factor_one_pass_pooled_at_most"], 0.1469 * math.log(1e3), places=2)
+        self.assertLess(sizes["145"]["factor_one_pass_pooled_at_most"], 10.0)
+        for n in ("64", "96", "128", "145"):
+            self.assertIn("one pass stops;", sizes[n]["reading"])
+        self.assertIn("one pass: not computed", sizes["48"]["reading"])
+        self.assertEqual(ledger.load_bound_study()["inputs"]["reads_per_instance"], math.log(1e3))
         self.assertAlmostEqual(sizes["145"]["factor_bound_if_species_are_made_new"], 2.71, places=2)
         self.assertFalse(search["survives_pooled_if_species_are_made_new"])
         best = search["best_single_pass_on_a_uniform_pool"]

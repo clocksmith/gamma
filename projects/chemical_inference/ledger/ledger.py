@@ -58,6 +58,20 @@ def load_study(folder: Path = HERE / "b1") -> dict:
     return {"sizes": sizes, "pools": pools}
 
 
+def load_bound_study(folder: Path = HERE / "b4") -> dict:
+    """Study B4: a proven upper bound on one selection pass where the exact sum does not fit, by size.
+
+    Each row's factor holds for any strength of pass, at the study's inputs: 1e9 reads, 6.02214076e15 replicas, 250 USD a run,
+    0.1 USD a core-hour and ln(1000) reads an instance. Both of its branches scale with the reads an instance.
+    """
+    rows = [json.loads(line) for name in ("b4.jsonl", "b4_rest.jsonl") for line in (folder / name).read_text().splitlines() if line.strip()]
+    sizes = {}
+    for n in sorted({row["n"] for row in rows}):
+        part = [row for row in rows if row["n"] == n]
+        sizes[n] = {"instances": len(part), "factor_at_most_at_stated_miss_probability": max(row["factor_at_most_any_delta"] for row in part)}
+    return {"sizes": sizes, "inputs": {"reads": 1e9, "replicas": 6.02214076e15, "usd_per_run": 250.0, "usd_per_core_hour": 0.1, "reads_per_instance": math.log(1000.0)}}
+
+
 def load_sat_study(folder: Path = HERE / "b2") -> list[dict]:
     """Study B2: a complete 3-SAT solver on uniform random instances, one entry per cell of 30 to 80 variables."""
     rows = [json.loads(line) for line in (folder / "b2.jsonl").read_text().splitlines() if line.strip()]
@@ -197,7 +211,9 @@ def build(data: dict) -> dict:
     cpu, solver = ends(p, "cpu_core_hour_usd"), ends(p, "exact_solver_chimera_seconds")
     solver_usd = [solver[0] * cpu[0] / 3600.0, solver[1] * cpu[1] / 3600.0]
     win = 10.0
-    study = load_study()
+    study, bounds = load_study(), load_bound_study()
+    if (reads[1], run_usd["deep_reads"], cpu[1]) != (bounds["inputs"]["reads"], bounds["inputs"]["usd_per_run"], bounds["inputs"]["usd_per_core_hour"]) or tube > bounds["inputs"]["replicas"] * 1.001:
+        raise ValueError("study B4 was run at other inputs than this ledger's; its bound does not carry over")
     # One read an instance is the end that favours chemistry: every read solves a different instance and a missed one is run again.
     # The ledger's miss probability of 0.001 asks for ln(1000) = 6.9 expected reads an instance instead.
     read_out = reads[1]
@@ -225,13 +241,20 @@ def build(data: dict) -> dict:
                 factors.append(item["digital_seconds"] * cpu[1] / 3600.0 / (run_usd["deep_reads"] / solved))
             row["factor_one_pass_pooled"] = [min(factors), max(factors)]
             row["pooled_instances_known"] = len(factors)
+        if n in bounds["sizes"]:
+            # Restated at one read an instance: both branches of the study's bound scale with the reads an instance.
+            row["factor_one_pass_pooled_at_most"] = bounds["sizes"][n]["factor_at_most_at_stated_miss_probability"] * bounds["inputs"]["reads_per_instance"]
+            row["pooled_instances_bounded"] = bounds["sizes"][n]["instances"]
+        covered = row.get("pooled_instances_known", 0) + row.get("pooled_instances_bounded", 0)
+        row["one_pass_instances_covered"] = covered
         if row["factor_bound_from_read_count"] < win:
             row["reading"] = "stops on read count alone"
         else:
-            if "factor_one_pass_pooled" not in row:
+            largest = max(row.get("factor_one_pass_pooled", [0.0, 0.0])[1], row.get("factor_one_pass_pooled_at_most", 0.0))
+            if not covered:
                 one_pass = "one pass: not computed"
-            elif row["factor_one_pass_pooled"][1] < win:
-                one_pass = "one pass stops" + ("" if row["pooled_instances_known"] == size["instances"] else f" on the {row['pooled_instances_known']} of {size['instances']} instances whose share is known")
+            elif largest < win:
+                one_pass = "one pass stops" + ("" if covered == size["instances"] else f" on the {covered} of {size['instances']} instances computed")
             else:
                 one_pass = "one pass: open"
             copied = "stops if species are made new for each run, open if a made set is dosed again" if row["factor_bound_if_species_are_made_new"] < win else "open"
@@ -455,7 +478,12 @@ def matched_lines(search: dict) -> list[str]:
             share = pair(row["prior_bits"]) + ("" if row["prior_bits_known"] == row["instances"] else f" ({row['prior_bits_known']} known)")
         else:
             share = "unknown"
-        pooled = pair(row["factor_one_pass_pooled"]) if "factor_one_pass_pooled" in row else "not computed"
+        cells = []
+        if "factor_one_pass_pooled" in row:
+            cells.append(pair(row["factor_one_pass_pooled"]) + (f" ({row['pooled_instances_known']} exact)" if "factor_one_pass_pooled_at_most" in row else ""))
+        if "factor_one_pass_pooled_at_most" in row:
+            cells.append(f"at most {sig(row['factor_one_pass_pooled_at_most'])} ({row['pooled_instances_bounded']} bounded)")
+        pooled = "; ".join(cells) if cells else "not computed"
         out.append(f"| {n} | {row['proven']} of {row['instances']} | {pair(row['solver_seconds'])} | {share} | {sig(row['factor_one_instance_per_run'])} | {sig(row['factor_bound_from_read_count'])} | {pooled} | {row['bridge_species_per_instance']} | {sig(row['largest_usd_per_species_for_a_ten_fold_win'])} | {sig(row['factor_bound_if_species_are_made_new'])} | {row['reading']} |")
     return out
 
@@ -494,6 +522,7 @@ def decision_lines(ising: dict, csp: dict) -> list[str]:
         *matched_lines(search),
         "",
         "- One pass, pooled: removing a fraction per open edge is the same as raising every coupling, so its effect on a programmed pool is exact. The pass is the best found on a grid.",
+        "- Bounded: where the whole sum does not fit, study B4 sums exact weights over part of the states, which bounds the ground state's share from above. The bound holds for any strength of pass; the true factor is no higher.",
         "- Bound if species are made new: the solver's cost over the cost of an instance's own species, two an edge, at one base each and the lowest reported array price. It holds at any pool size, with or without copying.",
         "- Largest USD a species: what a species may cost, to make or to dose, before a ten-fold win is out of reach at any pool size.",
         f"- A uniformly random pool would need {search['bits_a_uniform_pool_needs']} bits at 64 spins. At one read an instance the best single pass keeps {sig(search['best_single_pass_on_a_uniform_pool']['bits'])} (per-site survival {sig(search['best_single_pass_on_a_uniform_pool']['per_site_survival'])}, yield {sig(search['best_single_pass_on_a_uniform_pool']['ground_yield'])}).",
