@@ -47,7 +47,7 @@ The planted fault read 12 of the chats and crossed the line, as it had to.
 
 - One kind of question, answered without a thought in short queries. The 24 chats are the only look at long thoughts, and there each version read the original's thought and never wrote its own.
 - Spider's databases have been public since 2018, so the model may have seen the questions.
-- Doppler's own 4-bit code for the GPU hasn't run these weights. It can round differently. Right answers there have to be counted again.
+- Doppler's own 4-bit code for the GPU can round differently. It has answered only 13 of these questions so far (see below), so right answers there have to be counted again.
 
 ## Next
 
