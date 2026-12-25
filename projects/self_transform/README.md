@@ -85,6 +85,9 @@ remains unchanged.
 
 ## Reversible Inkling specialization
 
+[Can a prompt close the gap in shader repair?](wgsl/prompts/PLAN.md) Locked, not run yet.
+Thinking repaired 44 of 48 and answering at once 27. No LoRA is trained until solved examples and a short thought have been tried.
+
 [Does a public LoRA write database queries better than stock Inkling at its best?](lora_function/quick/sql/RESULT2.md)
 Not clearly: 109 of 128 right against 104, writing about as much. Stock got there
 with three looked-up examples, five sentences on the form and no thought. The LoRA is dropped.
