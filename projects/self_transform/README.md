@@ -90,7 +90,10 @@ Nearly. With three solved repairs in the prompt, stock got 52 of 64 right at onc
 thought got 59. It wrote 8 times as much, and the prompt read 5 times as much. The lead of 7
 misses the 8 the rule asks for, so no LoRA is trained.
 
-[Can stock Inkling write whole compute shaders?](wgsl/programs/PLAN.md) Locked, not run yet.
+[Can stock Inkling write whole compute shaders?](wgsl/programs/PLAN.md) Running.
+
+[When a shader fails, does it help more to say what failed, or to try again side by side?](wgsl/second_try/PLAN.md)
+Locked. It runs if at least 8 of the 32 shaders fail one small test.
 
 [Does a public LoRA write database queries better than stock Inkling at its best?](lora_function/quick/sql/RESULT2.md)
 Not clearly: 109 of 128 right against 104, writing about as much. Stock got there
