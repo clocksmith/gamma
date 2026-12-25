@@ -25,7 +25,7 @@ The check passes all 40 good shaders of that test and catches 80 of its 120 know
 
 **What a way hands in** is its first attempt that passes the check, or else its second. It counts as mended only if it is right on all cases.
 
-Thought and answer have the same limits in both ways: 3,000 and 1,000 tokens, at effort 0.2. The window is 8,192. The first attempt could think for between 2,000 and 3,700 tokens, depending on its prompt. The model, the notes, the solved example and the processor engine are the whole-shader test's.
+Thought and answer have the same limits in both ways: 3,000 and 1,000 tokens, at effort 0.2. The window is 8,192. The first attempt may think for over 5,000. A second one can't, because `told` also has to hold the failed answer and the message. So both ways stop at 3,000. The model, the notes, the solved example and the processor engine are the whole-shader test's.
 
 ## The rule
 
@@ -68,6 +68,7 @@ By our estimate steps 3 and 4 take four to six hours for 14 failed shaders. [SEC
 
 ## Limits
 
+- The limit of 3,000 tokens may cost `branches` more than `told`, because a fresh start has more to think through. The result counts the thoughts that were cut in each way.
 - `told` doesn't see its earlier thought, only its answer and the message. It decodes greedily, so its second attempt differs only through the new failure.
 - One temperature is tried, which is our guess. The makers' files that we hold name none.
 - `told` reads more: the failed answer and the message, on top of the first prompt. The result shows tokens read and written for each way.

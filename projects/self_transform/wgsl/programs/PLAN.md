@@ -3,9 +3,9 @@ Headroom check: unknown, and that is the question. On [single functions](../RESU
 
 # Can stock Inkling write whole compute shaders?
 
-**Published before any answer exists.** Stock Inkling writes 32 shaders with a strong prompt: [a page of WGSL notes](notes.txt), one solved task, and a free thought at effort 0.2. Then its mistakes are sorted by kind.
+**Published before any graded answer exists.** Stock Inkling writes 32 shaders with a strong prompt: [a page of WGSL notes](notes.txt), one solved task, and a free thought at effort 0.2. Then its mistakes are sorted by kind.
 
-Prompt, thought and answer share 5,120 tokens, and an answer may take 1,000. That leaves every thought at least 2,000. The longest of the good shaders shown takes 662. Decoding is greedy, on Jupiter's processor, with the engine of the [last test](../prompts/PLAN.md).
+Prompt, thought and answer share 8,192 tokens, and an answer may take 1,000. That leaves every thought at least 5,000. The longest of the good shaders shown takes 662. Decoding is greedy, on Jupiter's processor, with the engine of the [last test](../prompts/PLAN.md).
 
 **The tasks.** Two separate agents wrote 24 each under [one contract](CONTRACT.md): [numbers and images](numeric.mjs), and [sorting, text, graphs and grids](structure.mjs). They knew neither the model nor its mistakes. Each task has a reference in JavaScript, a good shader, three wrong ones, and at least four sets of inputs. The [runner](run.mjs) passes every good shader and fails every wrong one. Both authors wrote a task called `unpack_delta_blocks`, and one of the two is left out.
 
@@ -27,6 +27,8 @@ A miss is **cut** if its thought or answer hit a limit, **broken** if it doesn't
 The two kinds of room can both hold. The table is read from the top, and the numbers are our judgement: a LoRA that repairs a third of 10 misses would lead by 3, too few to show on 32 questions.
 
 **A sorting test claims nothing.** It has no rival model and no LoRA. Whatever follows gets its own plan and new tasks.
+
+**Changed after the practice run, before the first of the 32 questions was asked (2026-12-25).** The window was 5,120 tokens, which left a thought about 2,100 to 3,700. In the practice run 3 of 8 thoughts filled it, two of them on shaders that then failed. At that rate this test would mostly have measured the window. It is now 8,192, the most that the engine can hold, with 8 questions side by side instead of 12. The questions, the prompt, the rule and its numbers are the same. The practice run marked 5 of 8 right.
 
 ## The order
 

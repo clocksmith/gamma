@@ -5,7 +5,7 @@ from pathlib import Path
 import sys
 
 COUNT, DROP, ROOM, TEACH, CHOOSE, CUT = 32, 26, 22, 6, 8, 8
-PLANNED = dict(arm='think', level='0.2', window=5120, answer_cap=1000, count=COUNT, shown=True, opened=False, thought_cap=5120, lanes=12, threads=6)
+PLANNED = dict(arm='think', level='0.2', window=8192, answer_cap=1000, count=COUNT, shown=True, opened=False, thought_cap=8192, lanes=8, threads=6)
 
 
 def kind(mark, said):
