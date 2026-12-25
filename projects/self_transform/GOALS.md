@@ -125,6 +125,9 @@ best setting were cut short. On [48 new tasks](wgsl/sealed/RESULT.md),
 thinking repaired 44 and answering at once 27. [On 64 more](wgsl/prompts/RESULT.md)
 answering at once got 45, with solved repairs in the prompt 52, and thinking
 59. Its lead of 7 is one short of what we ask for before training a LoRA.
+Writing [whole compute shaders](wgsl/programs/RESULT.md) is the next candidate:
+21 of 32 right, and 7 of the 11 misses don't compile. A [second try](wgsl/second_try/PLAN.md)
+with the failure message comes before any training.
 
 <!-- Owner decisions.
 2026-12-24: "try to achieve them in order parlallizing as necessary" and
