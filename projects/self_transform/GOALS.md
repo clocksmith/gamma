@@ -116,13 +116,15 @@ strategies under the [Rung 4 controls](INTENT.md#rung-4-recursive-learning-impro
 | [Solved examples on #3](lora_function/state/examples/RESULT.md) | On 36 open questions, three solved examples in the prompt gave stock Inkling 89% of the custom file's step saving without editing weights. |
 | [Equal-size r2b4 on #3](lora_function/state/even/RESULT.md) | An ordinary equal-size quantized low-rank cut (`r2b4`) tied `#3`'s custom file and was smaller—confirming equal-size ordinary LoRA and unmerged adapters must gate G4 directly. |
 | [SQL LoRA, round 2](lora_function/quick/sql/RESULT2.md) | The LoRA got 109 of 128 queries right. Stock with looked-up examples and no thought got 104 and wrote as little, but read 3 times as much. The LoRA is dropped. Thinking gave no net gain with those examples. |
+| [Shader repair by prompt](wgsl/prompts/RESULT.md) | Stock with three solved repairs and no thought got 52 of 64 right, a free thought 59. The lead of 7 missed the 8 that the rule asks for, so no LoRA is trained. |
 
 The owner’s [shortlist](SPECIALTIES.md) from 2026-12-18 includes rhyming
 poetry, odd-one-out word puzzles and WGSL writing or repair. The [WGSL repair
 set](wgsl/RESULT.md) missed its quality gate. Four of six misses in the
 best setting were cut short. On [48 new tasks](wgsl/sealed/RESULT.md),
-thinking repaired 44 and answering at once 27, so an edit could aim to reach
-thinking's answers without the thought.
+thinking repaired 44 and answering at once 27. [On 64 more](wgsl/prompts/RESULT.md)
+answering at once got 45, with solved repairs in the prompt 52, and thinking
+59. Its lead of 7 is one short of what we ask for before training a LoRA.
 
 <!-- Owner decisions.
 2026-12-24: "try to achieve them in order parlallizing as necessary" and
