@@ -80,4 +80,4 @@ The copy wrote the recorded text on 4 of its 5 counted questions, the original o
 
 **This run isn't repeated,** although the plan says that a broken run starts again. Another 40 minutes on the owner's computer would very likely end in "no difference in speed that shows", because of the settings and not of the models. A better test would give both the same limit for the peak of graphics memory and let each keep as many experts as fit under it. Seconds on an idle computer would decide, with the gigabytes read beside them. It needs a plan of its own, and first we have to find out why the copy's memory grows and why the request failed.
 
-**That test has [its own plan](FAIR.md).** The copy's memory grew because Doppler keeps used work buffers until the limit is near. Why the request failed is still unknown.
+**That test [has been run](FAIR.md): the copy needed 25% less time.** The copy's memory grew because Doppler keeps used work buffers until the limit is near. Why the request failed is still unknown.

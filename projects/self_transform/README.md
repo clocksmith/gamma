@@ -25,7 +25,7 @@ remains unchanged.
 
 ## A smaller model
 
-[Can Inkling's weights shrink without changing its answers?](compact/RESULT.md) Not without changing them, but about as many stayed right in a first check on the processor. With everything at 4 bits it got 106 of 128 database questions right and the original 107. Converted, the model would take 14.75 GB instead of 18.88 GB. That copy now exists beside the untouched original and answers in Chrome. Whether it is faster is still open: a [first timing](compact/TAB.md#what-happened) broke off, and its settings could hardly have shown a gain.
+[Can Inkling's weights shrink without changing its answers?](compact/RESULT.md) Not without changing them, but about as many stayed right in a first check on the processor. With everything at 4 bits it got 106 of 128 database questions right and the original 107. Converted, the model takes 14.75 GB instead of 18.88 GB. That copy now exists beside the untouched original and answers in Chrome. With the same graphics memory it is also faster there: [25% less time](compact/FAIR.md#what-happened) on eight questions that both answer at the same length, on a computer that can't hold the whole model.
 
 ## Learning from corrections
 
