@@ -82,7 +82,7 @@ This is the idea of [speculative decoding](https://arxiv.org/abs/2211.17192). Th
 ## 7. What stands against it
 
 1. **The simple version is too easy for a GPU.** Drawing exactly from the chain in section 4 takes about `(k - 1) * m * m` multiply-adds for `m` candidates a position. For four positions and 16 candidates that is 768. **Arithmetic.**
-2. **The real rivals see more.** Draft heads and small draft models read the whole hidden row, which is already in the GPU's memory. They also know their own `q`, so the better test applies. For the surface, a tiny network on the same 64 numbers, or a simulation of the film, needs no light, camera or reset. Chips that sample with physical noise are a third rival ([INTENT](INTENT.md#alternatives)). **Known** as methods. None has been measured here.
+2. **The real rivals see more.** Draft heads read the model's whole hidden row, which is already in the GPU's memory. Small draft models read the whole prompt themselves. Both also know their own `q`, so the better test applies. For the surface, a tiny network on the same 64 numbers, or a simulation of the film, needs no light, camera or reset. Chips that sample with physical noise are a third rival ([INTENT](INTENT.md#alternatives)). **Known** as methods. None has been measured here.
 3. **Rounds are slow.** One round gives at most `k + 1` tokens. At four slots, 1,000 tokens need at least 200 rounds. At an assumed hour of mixing and sequencing each, that is over eight days. **Arithmetic.**
 4. **Drafting helps least where the GPU is busiest.** On one setup the speedup fell from 1.73 to 1.21 as the batch grew from 1 to 128 ([study](https://arxiv.org/abs/2601.11580)). Slow chemistry would need large batches. **Known.**
 5. **Binding energies are not precise enough for faithful sampling.** The table below puts the project's own figures in score units. **Arithmetic.**
@@ -110,7 +110,7 @@ Drafting forgives errors that sampling does not, since the GPU checks. How much 
 
 ## 9. Cheapest tests, in order
 
-1. **Price one round.** [PREFILL's own condition](PREFILL.md#decide-whether-to-continue) comes first. If checking, writing, reading and resetting alone take longer than the tokens they save, stop there.
+1. **Price one round.** [PREFILL's own condition](PREFILL.md#decide-whether-to-continue) comes first. If checking, writing, reading and resetting together take longer than the GPU needs for the tokens the round commits, at most five for four slots, one request at a time will not get faster. Many requests at once need their own count.
 2. **Try to rule the surface out.** No chemistry needed. Take a small open model and the 64 numbers from [PREFILL](PREFILL.md#write-the-prompt-state), about 250 bits. Fit the linear readout on them directly, then a well-tuned nonlinear one. Compare the accepted tokens per draft.
    - **A tie rules it out** for that model. A surface that is reset each round cannot add information about the prompt. It can only make it easier to read.
    - **A win for the nonlinear readout does not rule it in.** A film cannot learn as a network can, and the network is itself a cheap rival. The film must then beat it.
@@ -130,4 +130,4 @@ None of these has run.
 - Gates G1, G1 noise and G2 have not run on held-out cases, and nobody has attacked the [G3 decision](G3.md) yet.
 - [simulatte.world/chemistry](https://simulatte.world/chemistry) solves concentrations on a GPU. It is deterministic, draws no samples and drafts no tokens.
 
-An independent reviewer from another model family read the first version of this page and found eight faults. They are corrected here.
+An independent reviewer from another model family read the first version of this page and found eight faults, and two more in the second. All ten are corrected here.
