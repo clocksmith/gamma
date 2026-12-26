@@ -55,4 +55,4 @@ The converted copy now exists, with its own name and hashes. Triangle 2 made it 
 
 **A first look, not a score.** Triangle 2 asked it 13 of the 128 questions. All 13 are ones where the 4-bit answer had differed from the original's here. On 11 the copy wrote the same text as the 4-bit weights had on the processor. Nine answers were saved, and each got the same mark as on the processor.
 
-Speed and memory against the original come next, by a [plan of their own](TAB.md). Nothing runs on Jupiter's graphics card until it is cleared for Inkling.
+A [first timing against the original](TAB.md#what-happened) broke off and has no verdict. Nothing runs on Jupiter's graphics card until it is cleared for Inkling.
