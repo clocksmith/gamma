@@ -1,6 +1,7 @@
 // PLAN.md's test: the original and the 4-bit copy answer the same new questions in Chrome, and a program marks them.
-// usage: WORK=… WEIGHTS=… node ask.mjs OUT.jsonl      asks all. PRACTICE=NAME asks 16 others, of the original only. See ../browser.mjs for WORK and WEIGHTS.
-//        node ask.mjs --read OUT.jsonl                marks the answers again and prints the result
+// usage: WORK=… WEIGHTS=… node ask.mjs OUT.jsonl      asks all. PRACTICE=NAME asks 16 others, of the original only. FROM=4 starts at the fifth group and doesn't stop early.
+//        See ../browser.mjs for WORK and WEIGHTS.
+//        node ask.mjs --read OUT.jsonl [MORE.jsonl]   marks all answers again and prints the result
 import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os'; import { spawnSync } from 'node:child_process'; import { fileURLToPath } from 'node:url';
 import { browser } from '../browser.mjs'; import { PROGRAMS } from './programs.mjs'; import { KINDS, checkFacts, checkSum, programOf, questions } from './questions.mjs';
 
@@ -10,7 +11,7 @@ export const FIRST = ['original', 'small', 'small', 'original', 'original', 'sma
 
 // A program is tried in a process of its own, which may not touch files or start others and gets 10 seconds.
 export function tryProgram(text, [name, what, right, inputs, banned]) {
-  if (banned?.test(programOf(text))) return false;
+  if (banned?.test(programOf(text).replace(/\/\/.*|\/\*[^]*?\*\//g, ''))) return false; // a comment may name what is banned
   const f = name.slice(0, name.indexOf('(')), want = inputs.map(x => JSON.stringify(right(...structuredClone(x))));
   const code = `${programOf(text)}\n;const __in = ${JSON.stringify(inputs)}, __copy = JSON.stringify(__in); const __f = ${f}; const __out = __in.map(x => JSON.stringify(__f(...x)) ?? 'undefined'); process.stdout.write('\\u0001' + JSON.stringify([__out, JSON.stringify(__in) === __copy]));`;
   const r = spawnSync(process.execPath, ['--permission', '--no-warnings', '--max-old-space-size=256', '--input-type=commonjs', '-e', code], { timeout: 10000, encoding: 'utf8', env: {}, maxBuffer: 1 << 22 });
@@ -35,9 +36,9 @@ export function summary(all) {
 }
 
 async function main(out) {
-  const practice = process.env.PRACTICE ?? '', qs = questions(practice), tabs = await browser(path.resolve(process.env.WORK), path.resolve(process.env.WEIGHTS)), rows = []; if (fs.existsSync(out)) throw Error('a new file');
+  const practice = process.env.PRACTICE ?? '', qs = questions(practice), tabs = await browser(path.resolve(process.env.WORK), path.resolve(process.env.WEIGHTS)), rows = [], from = +(process.env.FROM ?? 0); if (fs.existsSync(out)) throw Error('a new file');
   const note = x => { fs.appendFileSync(out, JSON.stringify(x) + '\n'); return x; };
-  try { for (let g = 0; g * GROUP < qs.length; g++) {
+  try { for (let g = from; g * GROUP < qs.length; g++) {
     for (const version of practice ? ['original'] : FIRST[g] === 'original' ? ['original', 'small'] : ['small', 'original']) {
       const tab = await tabs.open(version); note({ group: g, version, ...tab.facts });
       try { for (const q of qs.slice(g * GROUP, g * GROUP + GROUP)) {
@@ -45,13 +46,14 @@ async function main(out) {
         rows.push(note({ group: g, version, id: q.id, right, ended: r.ended, ...r.row, load: os.loadavg()[0], answer: r.text })); console.log(`${new Date().toTimeString().slice(0, 8)} ${version} ${rows.length}${practice ? ` ${q.id} ${right} ${r.row.tokens} tokens ${r.row.ms} ms` : ''}`);
       } } finally { await tab.close(); }
     }
-    const n = (g + 1) * GROUP; if (!practice && TIERS.includes(n)) { const s = note(step(rows, n)); if (s.said === 'worse' && n < 128) break; }
+    const n = (g + 1) * GROUP; if (!practice && !from && TIERS.includes(n)) { const s = note(step(rows, n)); if (s.said === 'worse' && n < 128) break; }
   } note({ done: true }); } finally { tabs.close(); }
 }
 
 if (process.argv[1] && fs.realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
   if (process.argv[2] === '--read') {
-    const all = fs.readFileSync(process.argv[3], 'utf8').trim().split('\n').map(x => JSON.parse(x)), qs = new Map(questions(process.env.PRACTICE).map(q => [q.id, q]));
-    if (!all.at(-1).done) throw Error('not a whole run'); for (const r of all) if (r.id && mark(qs.get(r.id), r.answer) !== r.right) throw Error('marked differently now: ' + r.id); console.log(JSON.stringify(summary(all), null, 1));
+    const files = process.argv.slice(3).map(f => fs.readFileSync(f, 'utf8').trim().split('\n').map(x => JSON.parse(x))), qs = new Map(questions(process.env.PRACTICE).map(q => [q.id, q])), changed = []; if (!files.every(x => x.at(-1).done)) throw Error('not a whole run');
+    const all = files.flat().filter(r => !r.said && !r.done).map(r => { if (!r.id) return r; const right = mark(qs.get(r.id), r.answer); if (right !== r.right) changed.push([r.version, r.id, right]); return { ...r, right }; }), rows = all.filter(r => r.id);
+    const steps = TIERS.filter(n => rows.filter(r => r.group < n / GROUP).length === 2 * n).map(n => step(rows.filter(r => r.group < n / GROUP), n)); console.log(JSON.stringify({ ...summary([...all, ...steps]), marked_differently_now: changed }, null, 1));
   } else await main(process.argv[2]);
 }
