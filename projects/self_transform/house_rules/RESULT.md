@@ -29,4 +29,4 @@ One answer can be wrong in several ways. Two answers of `short` held no decision
 
 ## Next
 
-Training runs since 2026-12-26, 16:33 ET. [Step 2](PLAN.md#step-2-the-bar) runs beside it if the memory allows, or after it.
+Training runs since 2026-12-26, 16:54 ET. A first start at 16:33 stopped itself after 13 of 253 updates. [Step 2](PLAN.md#step-2-the-bar) ran beside it, and the engine wants 32 GB free at every update. So the two run one after the other: the training, the LoRA's first 32 answers, then stock with a thought. Nothing of the stopped runs was marked.
