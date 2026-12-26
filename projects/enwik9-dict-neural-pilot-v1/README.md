@@ -13,7 +13,13 @@ at `a593f2bcb`. The report SHA-256 is
 `45f8f7d7b1e449e490a7a3e5233e4c404e2cf25623e553207e9cd4b076fc1635`.
 Run `python3 audit.py` for a standard-library check of the grid, source
 hashes, matched vocabulary and rank tables, asset sizes and decision.
-Independent outcome verification is pending.
+
+Independent review of `c25e19386` passed on 2026-12-26. Reviewer 5C
+rebuilt the helper on x86-64 and reproduced all 39 conventional tuning
+streams, roundtrips and asset hashes, including all four vocabularies.
+The review checked the arithmetic of all 46 rows and confirmed the stop
+before evaluation. It used the recorded neural losses without retraining.
+All three byte models beat all four dictionary models on this projection.
 
 Each arm minimizes seven times its 1 MB tuning payload plus one copy of
 its assets. Neural payloads use ideal float cross-entropy rounded up to
@@ -57,14 +63,15 @@ or evaluation.
 Use Linux x86-64 with two CPU cores, Python 3.12, NumPy, CPU PyTorch,
 zstd 1.5.5 and xz 5.4.5.
 The recorded build used GCC 13.3.0, Python 3.12.3, NumPy 1.26.4 and
-PyTorch 2.13.0+cpu. Run from this directory with a fresh scratch output. The default input is
-the adjacent archived public corpus. Use `--corpus PATH` for an identical
-copy. Verification hashes every slice, then exposes only train and tune.
+PyTorch 2.13.0+cpu. Run from this directory with a fresh scratch output.
+The default input is the adjacent archived public corpus. Use
+`--corpus PATH` for an identical copy. Verification hashes every slice, then
+exposes only train and tune.
 
 ```sh
 g++ -std=c++17 -O3 -Wall -Wextra -Werror -pedantic learn.cpp -o learn
 python screen.py verify
-python -m unittest -v test_screen test_classical
+python -m unittest -v test_screen test_classical test_audit
 out=$(mktemp -d)
 python screen.py neural "$out"
 python screen.py classical "$out"
@@ -92,4 +99,6 @@ the tuning bytes. C5 includes the eight-byte flush. The reference inverse
 uses the known token count under the screen's zero-framing convention.
 
 The report checks the runtime and source digests in the worker receipts.
+Use the in-directory `learn` binary for every step. The report command
+checks that binary even if the workers used a different `--builder` path.
 Run it before changing the environment or rebuilding the helper.
