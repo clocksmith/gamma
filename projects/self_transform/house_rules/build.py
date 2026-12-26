@@ -38,7 +38,7 @@ def main(author, seed, out):
     solved, tested = draw('solved', 'A', SOLVED, spread=True), draw('test', 'B', sum(STEPS))
     rules, short = (f'{BARE}\n\n{(HERE/name).read_text().strip()}' for name in ('RULES.md', 'SHORT.md'))
     shown = lambda what: '\n\nSolved messages:' + ''.join(f"\n\nReceived: {c['message']}\nAnswer: {line(c[what])}" for c in solved)
-    openings = dict(requests=BARE, rules=rules, short=short, rules_shown=rules + shown('right'), short_shown=short + shown('right'), facts=(HERE/'FACTS.md').read_text().strip() + shown('facts'))
+    openings = dict(requests=BARE, rules=rules, short=short, rules_shown=rules + shown('right'), short_shown=short + shown('right'), facts=f"{BARE}\n\n{(HERE/'FACTS.md').read_text().strip()}" + shown('facts'))
     arms = {a: dict(requests=a + '.jsonl', level='none', examples=False, prefill=True, room=0) for a in openings if a != 'requests'}
     arms |= {a: dict(requests=a.removesuffix('_thinks') + '.jsonl', level=level, examples=False, prefill=False, room=room) for a, level, room in (('short_shown_thinks', 'low', 1500), ('rules_shown_thinks', 'high', 3500))}
     out.mkdir()

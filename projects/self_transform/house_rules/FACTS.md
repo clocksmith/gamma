@@ -1,4 +1,4 @@
-Read a message about one return and write down its facts as one JSON object with exactly these nine keys. Use null for a fact that the message doesn't give or says is unknown. Never infer one fact from another.
+A program applies the rules for you. Your part is to read the message about one return and write down its facts as one JSON object with exactly these nine keys. Use null for a fact that the message doesn't give or says is unknown. Never infer one fact from another.
 
 - "days": the whole number of days since the purchase
 - "channel": "store" for a purchase in person at a shop, "online" for the website or app
