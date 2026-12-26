@@ -24,6 +24,6 @@
 3. **Answers that code can mark**, and training cases without limit.
 4. **All cheap rivals first**, at once and on the same questions: the full text, a short text, both with solved cases, and code that does the work once the model has read the message.
 
-[A shop's rulebook](../house_rules/PLAN.md) is the first target of this kind. Its own first step can close it: if any prompt gets 30 of 32 at once, no LoRA is trained.
+[A shop's rulebook](../house_rules/PLAN.md) is the first target of this kind. Its own first step can close it: if any prompt gets 30 of 32 at once, no LoRA is trained. [None did](../house_rules/RESULT.md): the best got 13.
 
 **If that misses too,** G4 in its present form has no target left that we know of. Then the goal itself goes to the owner, not another LoRA.
