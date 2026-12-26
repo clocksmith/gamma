@@ -1,0 +1,171 @@
+{
+  "schema": "gamma.enwik9-dict-neural-pilot.v1",
+  "status": "draft-pending-gate-0-review",
+  "corpus": {
+    "path": "../enwiki9/data/enwik9_10000000.bin",
+    "bytes": 10000000,
+    "splits": {
+      "train": {
+        "start": 0,
+        "end": 2000000,
+        "sha256": "f35c97c117cef50d6650f334befce5415f727139e28d2ff6524e05f1d90bbc68"
+      },
+      "tune": {
+        "start": 2000000,
+        "end": 3000000,
+        "sha256": "6afaf6e59882da65a7c0cf55509af11cc78808a123af3b7bb6aee790338105bc"
+      },
+      "eval": {
+        "start": 3000000,
+        "end": 10000000,
+        "sha256": "f8a7eaa646dbcbd1c9825d9d477e3934062eb6badac2459292440617be67bb46"
+      },
+      "full": {
+        "start": 0,
+        "end": 10000000,
+        "sha256": "5985c81c39d927ae0e169625790ca4d9e7d1531270c8b09ad73176a375bb3d97"
+      }
+    }
+  },
+  "controls": {
+    "C1": "zstd -19 -T1 -q",
+    "C2": {
+      "backend": "zstd -19 -T1 -D",
+      "train": "zstd --train contiguous nonoverlapping chunks, include final partial chunk if nonempty",
+      "chunkBytes": [
+        4000,
+        16000,
+        64000
+      ],
+      "maxdictBytes": [
+        16384,
+        65536,
+        114688
+      ]
+    },
+    "C3": "xz -9e -T1 -c",
+    "C4a": "learned dictionary, train token ranks, zstd -19 -T1",
+    "C4b": "same rank transform + xz -9e -T1",
+    "C5": "train-count order-0 static Q16 CDF + same range coder (reference implementation early screen)",
+    "C6": {
+      "v": 256,
+      "grid": [
+        {
+          "l": 8,
+          "h": 256
+        },
+        {
+          "l": 16,
+          "h": 192
+        },
+        {
+          "l": 24,
+          "h": 144
+        }
+      ]
+    }
+  },
+  "dictionary": {
+    "builder": "Greenfield byte-pair vocabulary builder in this pilot, inspired by BITS greedy-byte-gain, not reproduction of frozen BITS engine",
+    "modes": [
+      "bpe-occurrence",
+      "bits-inspired-gain-per-byte"
+    ],
+    "maxFragmentBytes": 16,
+    "algorithm": "Start with byte IDs 0..255. At each step count nonoverlapping adjacent token pairs in current training token sequence (equal-ID runs contribute floor(run/2)); candidate concatenated byte strings length 2..16, skip already present. BPE chooses maximum occurrence count; BITS-inspired chooses maximum occurrence count/(1+new literal byte length) by exact integer cross multiplication (token gain per stored dictionary byte). Ties lexicographic literal bytes then smallest pair IDs. Assign next ID and replace chosen pair left-to-right nonoverlapping. Repeat until V-256 unique additions; failure to fill or cap failure is explicitly nonqualification. Fixed typed token and pair-count arrays (V<=1024); no all-substring materialization.",
+    "parse": "longest matching dictionary token; ties lowest ID; byte fallback",
+    "idOrder": "singletons 0..255; unique multibyte entries in learned order; require exactly V",
+    "wire": "u16 LE V, V-256 entries: u8 byte length + literal bytes; rank table u16 LE token ID per rank, train frequency descending then token ID ascending",
+    "rankK1": [
+      128,
+      192,
+      224
+    ],
+    "rankWire": "rank<K1: one byte rank; else prefix K1+floor((rank-K1)/256), then (rank-K1)%256; decoder rejects invalid or incomplete rank",
+    "builderTimeSeconds": 600
+  },
+  "candidate": {
+    "v": [
+      512,
+      1024
+    ],
+    "grid": [
+      {
+        "v": 512,
+        "l": 8,
+        "h": 256
+      },
+      {
+        "v": 1024,
+        "l": 8,
+        "h": 192
+      }
+    ],
+    "embedding": 32,
+    "padId": 0
+  },
+  "train": {
+    "seed": 20261225,
+    "device": "cpu",
+    "threads": 2,
+    "deterministicAlgorithms": true,
+    "optimizer": "AdamW",
+    "lr": {
+      "start": 0.001,
+      "end": 0.0001,
+      "schedule": "cosine across all 4*3907 updates"
+    },
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-8,
+    "weightDecay": 0.01,
+    "batch": "3907 balanced batches per raw-byte pass; split shuffled n-target examples into 3907 consecutive batches of floor(n/3907) or ceil(n/3907) (first remainder batches larger); C6 roughly 512 targets/batch; all compared models have identical update counts and four full data passes",
+    "passesOverRawTrain": 4,
+    "order": "shuffle target indices deterministically using torch.Generator seed=20261225+epoch; context windows always taken from chronological training stream, never shuffled context itself; reset slice boundary; no eval tuning",
+    "loss": {
+      "training": "torch CrossEntropyLoss mean over batch targets in nats",
+      "tuning": "sum negative log2 probabilities on tune bytes/token sequence"
+    },
+    "model": "tied VxE embedding, L concatenated tokens, affine W1, ReLU, affine W2 to E, tied output E transpose plus bias"
+  },
+  "quantization": {
+    "scheme": "PTQ, fit scales and activation maxima on train only; no float inference in C11",
+    "weight": "symmetric int8 -127..127 per tensor; e=ceil(log2(maxAbs/127)), zero tensor e=0; q=roundHalfAwayFromZero(x/2^e), clip",
+    "bias": "int32 LE biases in accumulator units; int64 W1/W2/output full sum and addition to bias; reject malformed scale or checked shift overflow",
+    "activations": "train-only activation exponents e=ceil(log2(maxAbs/32767)), zero maxima e=0; integer rescale saturates ReLU [0,32767] and W2 signed [-32767,32767], including unseen contexts, with half-away-from-zero rounding; int64 checked shift; reject invalid dimensions/shifts/scales, not ordinary saturation",
+    "logits": "output tied int8 dot projected int16 + int32 bias, explicitly shift to Q8.8 signed logits; fail on overflow",
+    "scaleWire": "signed exponent bytes for each tensor and activation; int32 LE biases; deterministic config/shape in framing"
+  },
+  "coder": {
+    "q": 16,
+    "total": 65536,
+    "exp2Lut": "256-entry Q0.24 uint32, round-half-away-from-zero 2^(-f/256)*2^24, one counted 1024-byte LUT; d=logits[s]-max_logit<=0=-k*256-f with f in [0,255], w=0 if k>=24 else LUT[f]>>k",
+    "freq": "1 + floor(w*(TOT-V)/sum_w); remainder to highest logit, ties lowest ID",
+    "range": "56-bit low, TOP 2^48, carry/cache/ff_count, uint64, 8 byte flush, exact consumption",
+    "framing": "versioned LE magic, arm/shape/config, original byte count, token count, counted asset and stream lengths, output SHA256 32 bytes; all serialized bytes charged"
+  },
+  "limits": {
+    "cpuCores": 2,
+    "peakRssBytes": 2147483648,
+    "trainSeconds": 600,
+    "encodeSeconds": 600,
+    "decodeSeconds": 600,
+    "assetsBytes": 131072
+  },
+  "selection": {
+    "objective": "7*tune_payload + one-copy assets+framing+custom_decoder_source",
+    "earlyStop": "zero custom decoder source and framing uniformly across C4/C5/C6/candidate during pre-C11 screen; neural tune payload=ceil(float cross entropy bits/8), C1/C2/C3/C4/C5 actual reference payload; exact fixed assets once; STOP before C11 if frozen candidate projected total > floor(99*min(C1..C6 projected totals)/100), no compression claim",
+    "final": "eval_7m complete bytes <= floor(99 * min(C1..C6 actual complete bytes)/100); all controls exact and independently decoded; full10m correctness only",
+    "tieBreak": "lexicographic arm configuration",
+    "headroomXZ": 1942080,
+    "headroomCeiling": 1922659
+  },
+  "arch": {
+    "suby": "gcc 13.3.0 x86_64",
+    "mars": "Apple clang 17.0.0 arm64",
+    "zstd": "1.5.5",
+    "xz": "5.4.5"
+  }
+}
