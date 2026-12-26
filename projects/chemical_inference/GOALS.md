@@ -52,6 +52,7 @@ Measure complete input encoding, materials, equipment amortization, energy, para
 - 2026-12-24: "create this project in the right place in deco as the most imoprtant project youve ever worked on". It lives here as its own Gamma lane.
 - 2026-12-24: "start triangle 6 with 2 oipus suub agent sin the deco mesh you can be C and the subagents can be A and B, on the deco mesh". The [README](README.md#triangle-6) records the seats.
 - 2026-12-26: "yes we need to define how we get the prefill from the silicon to the chemical phsyical surface, and then how we map back out the chemiscal and phsyical properties of the reaction to do the decode". See the [proposed interface](PREFILL.md).
+- 2026-12-26: "publish the simulators and all your ideas orgsanized concepts". See the [freeze record](README.md#freeze-record) for what that ended, and the [concepts](CONCEPTS.md).
 
 Waiting on the owner:
 

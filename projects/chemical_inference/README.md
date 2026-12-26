@@ -10,6 +10,25 @@ Can a chemical system do useful inference more cheaply than silicon? **Nothing h
 four-token draft from one exposure and one image. The boundary arithmetic has
 synthetic checks. The material response and trained decoder remain untested.
 
+[Concepts](CONCEPTS.md) collects the ideas around it: why molecules and token
+scores follow the same formula, a second route with DNA strands, what stands
+against both, and the cheapest tests. Nothing in it has been tested.
+
+## For an outside reviewer
+
+Everything needed is in this folder. Read in this order.
+
+| Step | Read | Question to attack |
+| --- | --- | --- |
+| 1 | [PREFILL](PREFILL.md), then [`interface/`](interface/surface.py) | Can one exposure and one image yield a useful draft? |
+| 2 | [CONCEPTS](CONCEPTS.md) | Which idea is wrong, or already done? Is the first test in section 9 the right one? |
+| 3 | [G3](G3.md) and the [ledger](ledger/ledger.md) | Which input or missing rival changes the decision? |
+| 4 | [PROTOCOL](PROTOCOL.md), then [`sim/`](sim/README.md) | Do the simulators do what the protocol says? |
+
+- **To check the simulators independently,** write your own oracle from [PROTOCOL](PROTOCOL.md) before you open `sim/` or `checks/`. The protocol names `checks/oracle.py`. It has not been written.
+- **Not public:** Hatch, which holds PICK #128, and the source of the two Simulatte pages. Nothing here depends on them, and the [data generator](#page) for one page is in `page/`.
+- **Sources:** some publisher pages refuse scripts, so open them in a browser. The nucleation paper has an [open copy](https://arxiv.org/abs/2207.06399).
+
 ## Where it stands
 
 As of 2026-12-24. No laboratory work has been done or approved.
@@ -37,7 +56,7 @@ Arithmetic on stated numbers, most of them assumed or unverified. Each line is a
 
 ## Development findings
 
-From the open development cases, so none of this is a gate result. Seat 6A's simulator and seat 6B's checks are in their own clones and reach `main` only after the freeze. Where two or three of us got a number separately, it says so. 6C re-ran 6A's declared-frozen commit `e52f45612` on all 16 development cases: the output files are byte for byte the ones 6A reported (same hash), and the scorer found no problem. That checks 6A's exact values against the scorer's own target law and the ledger's closed forms. It is not a gate, because the oracle side was 6A's own results.
+From the open development cases, so none of this is a gate result. Seat 6A's simulator and seat 6B's checks were kept in their own clones until the [owner had them published](#freeze-record) on 2026-12-26. Where two or three of us got a number separately, it says so. 6C re-ran 6A's declared-frozen commit `e52f45612` on all 16 development cases: the output files are byte for byte the ones 6A reported (same hash), and the scorer found no problem. That checks 6A's exact values against the scorer's own target law and the ledger's closed forms. It is not a gate, because the oracle side was 6A's own results.
 
 - **Exact in the model.** With the compiled doses the scaffold's law equals the target to rounding (total variation at most 2e-15) on every development instance, and the reaction network satisfies detailed balance (residual at most 2.4e-16, one communicating class, up to 23,328 microstates). 6A and 6B each found this; 6C's own check agrees on the single edge.
 - **Binding-energy spread is nearly the whole error.** On the K3,3 case at the assumed 0.25 kcal/mol, uncalibrated, the 95th percentile is 3.7 to 3.9 bits lost and the most probable state is a ground state in 26 percent of designs (6A and 6C separately; 6B's shorter runs give 3.0 to 4.2). Spread alone gives 3.74 bits; dosing error alone 0.07; cross-talk alone 0.04.
@@ -63,6 +82,16 @@ From the open development cases, so none of this is a gate result. Seat 6A's sim
 
 [simulatte.world/chemical-inference](https://simulatte.world/chemical-inference) runs three of the development cases in the browser and plays back their recorded development runs against binding-energy spread. Simulated, development cases, no gate scored.
 
+[`page/make_data.py`](page/make_data.py) wrote the page's data from the simulator's output. To rebuild it, run these from the project folder and compare with [`page/OUTPUTS.sha256`](page/OUTPUTS.sha256). The third case is the slowest, a little over two minutes on a laptop.
+
+```bash
+mkdir -p out
+for c in dev-k33-noise dev-petersen-noise dev-cube4-noise; do python3 sim/run.py ising cases/dev/$c.json out/$c.json; done
+python3 page/make_data.py . out out/data.js
+```
+
+On 2026-12-26 all three outputs came out byte for byte as recorded two days earlier, and the data file equals the live page's.
+
 ## Run
 
 Python 3.12 or later, standard library only.
@@ -72,6 +101,7 @@ cd projects/chemical_inference
 python3 run_checks.py           # every unit check
 python3 ledger/ledger.py        # rebuild ledger/ledger.md and ledger/ledger.json
 python3 cases/make_dev.py       # rebuild cases/dev
+python3 checks/contract_check.py   # 6B's checks of the protocol; contract_check2.py and contract_check3.py go further
 python3 score/score.py --cases DIR --builder DIR --oracle DIR   # score the gates from two seats' results
 ```
 
@@ -80,12 +110,15 @@ python3 score/score.py --cases DIR --builder DIR --oracle DIR   # score the gate
 | Path | Owner | Holds |
 | --- | --- | --- |
 | `INTENT.md`, `GOALS.md`, `PROTOCOL.md`, `README.md`, `CATSCAN.md`, `G3.md` | 6C | Purpose, plan, contract, state, and the draft decision |
+| `PREFILL.md`, `interface/` | 6C | The proposed interface between a language model and a surface, and its arithmetic |
+| `CONCEPTS.md` | 1A, a seat of another project | The ideas, objections and cheapest tests |
 | `ledger/` | 6C | Sourced parameters, closed-form funnel, candidate-task ledger and its results |
 | `ledger/b1/`, `ledger/b2/`, `ledger/b3/`, `ledger/b4/` | 6A | Digital baseline studies B1 (exact Ising) and B2 (3-SAT), the pooled cross-talk script and the one-pass bound of study B4, each with 6C's own check. Development results. |
 | `cases/dev/` | 6C | Development cases, open to all seats |
 | `cases/holdout/` | 6B | Holdout cases. Arrive after 6A's freeze. |
-| `sim/` | 6A | Simulators for Model A and Model F. In 6A's clone until the freeze. |
-| `checks/` | 6B | Independent oracle and source checks. In 6B's clone until the freeze. |
+| `sim/` | 6A | Simulators for Model A and Model F, with 63 tests |
+| `checks/` | 6B | Checks of protocol drafts 0 and 1, written from the text alone. The oracle is not written. |
+| `page/` | 6C | Data generator for the public page, and the hashes of its inputs and output |
 | `score/` | 6C | Scorer for gates G1, G1 noise and G2. It computes the target law and the funnel closed forms itself and reads no seat's code. |
 
 ## Triangle 6
@@ -107,9 +140,13 @@ The protocol, the scorer, the oracle and the holdout cases are not frozen. They 
 | --- | --- | --- | --- |
 | Protocol | | | |
 | 6B holdout manifest | | | |
-| 6A simulator, declared | `e52f456122c3f49ed482f2c2b92a4d2cdb8c2c41`, in 6A's clone | `90b459f0c6baf12b3bb6c39f671571b2801ac02a387007db473dd9a7e21b83ac` over the files of `sim/` | 2026-12-24 |
+| 6A simulator, declared | `e52f456122c3f49ed482f2c2b92a4d2cdb8c2c41` in 6A's clone; the same files on `main` since 2026-12-26 | `90b459f0c6baf12b3bb6c39f671571b2801ac02a387007db473dd9a7e21b83ac` over the files of `sim/` | 2026-12-24 |
 | 6B oracle | | | |
 | Scorer | | | |
+
+To check the simulator's hash, run `find sim -type f | sort | xargs shasum -a 256 | shasum -a 256` in the project folder of a fresh clone, before running any code.
+
+**Published before the freeze, on 2026-12-26.** The owner asked whether a third party could review everything and was told that publishing the simulators would end 6B's blind check. Their answer: "publish the simulators and all your ideas orgsanized concepts". So the protocol's rule that nothing of 6A's reaches `main` before 6B's oracle is frozen no longer holds. Its text is left as it was, because the simulator's freeze points at its hash. From here on, an oracle counts as blind only if its author worked from the protocol and had not opened `sim/` or `checks/`. Otherwise the round is labelled development.
 
 ## Sources
 
