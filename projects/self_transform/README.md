@@ -19,8 +19,10 @@ remains unchanged.
 
 [Do Inkling's internal signals find wrong queries that its confidence misses?](error_signals/RESULT.md) No gain worth using: 221 of 349 wrong queries found against 220, where the rule asked for a lead of 8. The fresh questions stay unopened.
 
-[Tests that we planned and did not run](NOT_RUN.md), and why. The latest: the SQL LoRA at full cost, and
-switching between two skills. Prompts read more, but on a graphics chip reading is cheap.
+[Tests that we planned and did not run](NOT_RUN.md), and why. The latest: switching
+between two skills. Prompts read more, but on a graphics chip reading is cheap.
+
+[Is the SQL LoRA worth it once reading is charged?](lora_function/quick/sql/cost/RESULT.md) No: 52 of 64 right, and three fixed examples in the prompt got 52 for the same price. [The audit](lora_function/AUDIT-2.md) stops LoRAs of this kind.
 
 [Does a second model's answer show when to ask a third?](second_model/RESULT.md) Not here: 993 of 1,217 right are expected, against 1,016 for asking the third by confidence and words. Gemma alone got 936 and Inkling 868. [The audit](second_model/AUDIT.md) stops this kind of test.
 

@@ -57,6 +57,6 @@ Doubtful right answers count as spoiled 2.8 times as often as others, as in [rea
 
 **What is left for an adapter.** Not reading, but **a thought it makes needless** or **answers that a prompt can't get**. A thought of 106 tokens costs about 26 seconds there, and eight solved puzzles read afresh about 10. [Odd-one-out](odd_one_out/CHEAP.md) tests exactly that.
 
-*Corrected the same day:* the 25% was our own cutoff, and [the method for G4](SPECIALIZATION.md#replace-one-specialist) says that it is no requirement. Odd-one-out and [verse](verse/lora/RESULT.md) have also missed since. So [the SQL LoRA is asked after all](lora_function/quick/sql/cost/PLAN.md), with one looked-up example among its rivals. Switching stays unrun.
+*Corrected the same day:* the 25% was our own cutoff, and [the method for G4](SPECIALIZATION.md#replace-one-specialist) says that it is no requirement. Odd-one-out and [verse](verse/lora/RESULT.md) have also missed since. So [the SQL LoRA is asked after all](lora_function/quick/sql/cost/PLAN.md), with one looked-up example among its rivals. *And answered:* [three fixed examples do as well for the same price](lora_function/quick/sql/cost/RESULT.md). Switching stays unrun.
 
 *Limits.* The prices on the graphics chip come from 153 prompts of 61 to 321 tokens on a Mac with 16 GB, where the experts are read from the disk. A larger graphics card reads much faster, which helps prompts. An independent reviewer found two faults in our first count and asked for this price check. It hasn't read this page.
