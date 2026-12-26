@@ -112,7 +112,7 @@ strategies under the [Rung 4 controls](INTENT.md#rung-4-recursive-learning-impro
 | G1 | [Missed](error_signals/RESULT.md): internal signals found 221 of 349 wrong queries, ordinary signals 220. The rule asked for a lead of 8. Third miss of this kind | Work with many wrong answers left after a thought. No test has covered that | [The search for weak spots](weak_spots/PLAN.md) shows where such work is |
 | G2 | [Missed](second_model/RESULT.md): 993 of 1,217 right expected, against 1,016 for the best rival | [Work where neither model is simply better](second_model/AUDIT.md#what-a-next-g2-test-needs-before-anything-is-run), counted first | The same search |
 | G3 | [Missed](lesson_choice/RESULT.md): chosen lessons 86 of 120, always keeping a confirmation 88, showing all six examples 92. [Two later designs](NOT_RUN.md) were too weak to run | A job with hundreds of checked answers whose rules depend on meaning | None ready |
-| G4 | No qualified skill. [Odd-one-out](odd_one_out/RESULT.md) leaves room in cost: 219 of 236 right with a thought, 191 at once | A skill that cheaper help doesn't supply | [Solved puzzles in the prompt](odd_one_out/CHEAP.md), queued. If they aren't enough, a LoRA with new puzzles |
+| G4 | No qualified skill. [Odd-one-out](odd_one_out/RESULT.md) leaves room in cost: 219 of 236 right with a thought, 191 at once | A skill that cheaper help doesn't supply | [Solved puzzles in the prompt weren't enough](odd_one_out/CHEAP-RESULT.md): 199. [One LoRA](odd_one_out/lora/PLAN.md) learns from new puzzles. [Rhyming verse](verse/SECOND.md) is screened as a second skill |
 | G5 | Not tested | A qualified skill, and a gain in G2 or G3 | Waits for these |
 | G6 | Not tested on Inkling | Several qualified skills to learn from | Waits for G4 |
 

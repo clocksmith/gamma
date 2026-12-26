@@ -100,10 +100,11 @@ No difference that shows: the message mended 4 of the 11 failed shaders, two fre
 Either is cheaper than training, so no LoRA is planned.
 
 [Does odd-one-out leave room above plain Inkling?](odd_one_out/RESULT.md) In cost, not in quality: 219 of 236 puzzles
-with a short thought and 191 at once. Next, [solved puzzles in the prompt](odd_one_out/CHEAP.md) try to replace the thought.
+with a short thought and 191 at once. [Solved puzzles in the prompt](odd_one_out/CHEAP-RESULT.md) got only 199.
+Next, [one LoRA](odd_one_out/lora/PLAN.md) tries to replace the thought.
 
-[Does Inkling write rhyming verse to order?](verse/PLAN.md) A screen of at most an hour for each
-of two stages, on a second machine. The first 12 poems can end it.
+[Does Inkling write rhyming verse to order?](verse/SECOND.md) The first 12 poems ran out of time, so
+there is no verdict. A second stage asks 12 others.
 
 [Where does Inkling stay weak, even after a thought?](weak_spots/PLAN.md) Locked. Twelve kinds of
 work, eight requests each. The last seven skills we looked at one by one didn't need training.
