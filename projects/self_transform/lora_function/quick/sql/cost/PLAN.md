@@ -20,7 +20,7 @@ Headroom check: in round 2 the LoRA got 109 of 128 right and looked-up examples 
 
 The LoRA's saving against each prompt is counted in six ways: at the prices of this run, at those of a graphics chip (0.032 s for a token read, 0.25 s for one written), and there also with the 3.6 s that an answer needs to start; each with the tables read once for each database, or again for each question. Installing the LoRA once for each database is charged. The five sentences are charged to nobody, because a server could read them once.
 
-**A prompt that costs less than a tenth more than the LoRA in any of the six ways counts as the same price.** The prices themselves vary by more than that. `fixed` always counts so.
+**A prompt counts as the same price if the LoRA saves less than 10% against it in any of the six ways.** The prices themselves vary by more than that. `fixed` always counts so.
 
 | After | Closed if |
 | ---: | --- |
@@ -28,7 +28,7 @@ The LoRA's saving against each prompt is counted in six ways: at the prices of t
 | 64 | it is also fewer than 2 ahead of a prompt of the same price |
 | 128 | it is also not clearly ahead of each prompt of the same price: at least 8 more right, where a coin toss does as well at most 1 time in 20 |
 
-If it isn't closed at 128, the LoRA is a **teacher for cost**. That isn't a skill for G4 yet. Then a compact file is cut from it, which has to match it on further new questions, against an ordinary LoRA of the same size.
+If it isn't closed at 128, one more prompt is asked on the same 128: **the five sentences alone**, without a solved question or a thought. It costs what the LoRA costs, and the LoRA needs the same clear lead over it. Only then is the LoRA a **teacher for cost**. That isn't a skill for G4 yet. Then a compact file is cut from it, which has to match it on further new questions, against an ordinary LoRA of the same size.
 
 ## The run
 
@@ -38,6 +38,10 @@ If it isn't closed at 128, the LoRA is a **teacher for cost**. That isn't a skil
 
 ## Limits
 
+- **The rule was mended after the first run began, before any answer was marked or read.** An independent reviewer found that [read.py](read.py) could drop `fixed` from the same-price list, charged a database again in each step, and checked too little of each run. The five sentences alone were added then too.
+- The prices on the graphics chip come from a Mac with 16 GB that reads the experts from its disk. A larger card reads much faster, and the saving shrinks. The processor's prices are for 12 questions at once.
+- Asking again when SQLite reports an error isn't tested. It would help every arm.
+- About 20 databases are shared by the 128 questions, so they are not 128 independent draws.
 - **We expect it to fail more often than not.** If the LoRA's true lead over a prompt of the same price is 8 of 128, the last rule passes about half the time, and there may be two such prompts.
 - The LoRA's author trained it on Spider's training part, and these questions come from the same collection. Spider has been public since 2018, so every arm may have seen them.
 - Without looked-up examples nobody needs the 6,929 solved questions at hand. We don't charge for keeping them.
