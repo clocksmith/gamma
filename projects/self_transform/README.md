@@ -98,6 +98,9 @@ teach, unless cheaper help than training mends enough. It does, as the next line
 No difference that shows: the message mended 4 of the 11 failed shaders, two fresh starts 6.
 Either is cheaper than training, so no LoRA is planned.
 
+[Where does Inkling stay weak, even after a thought?](weak_spots/PLAN.md) Locked. Twelve kinds of
+work, eight requests each. The last seven skills we looked at one by one didn't need training.
+
 [Does a public LoRA write database queries better than stock Inkling at its best?](lora_function/quick/sql/RESULT2.md)
 Not clearly: 109 of 128 right against 104, writing about as much. Stock got there
 with three looked-up examples, five sentences on the form and no thought. The LoRA is dropped.
