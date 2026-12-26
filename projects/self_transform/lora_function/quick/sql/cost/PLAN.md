@@ -41,6 +41,7 @@ If it isn't closed at 128, one more prompt is asked on the same 128: **the five 
 - **The rule was mended after the first run began, before any answer was marked or read.** An independent reviewer found that [read.py](read.py) could drop `fixed` from the same-price list, charged a database again in each step, and checked too little of each run. The five sentences alone were added then too.
 - The prices on the graphics chip come from a Mac with 16 GB that reads the experts from its disk. A larger card reads much faster, and the saving shrinks. The processor's prices are for 12 questions at once.
 - Asking again when SQLite reports an error isn't tested. It would help every arm.
+- **One database was missing from the grader's list.** Round 1 never used `real_estate_properties`, so the grader refused step 2 before it made any mark. Its hash was added to [DATABASES.sha256](../DATABASES.sha256) from Spider's original download, whose copy equals the unpacked file. The grader's code is unchanged.
 - About 20 databases are shared by the 128 questions, so they are not 128 independent draws.
 - **We expect it to fail more often than not.** If the LoRA's true lead over a prompt of the same price is 8 of 128, the last rule passes about half the time, and there may be two such prompts.
 - The LoRA's author trained it on Spider's training part, and these questions come from the same collection. Spider has been public since 2018, so every arm may have seen them.
