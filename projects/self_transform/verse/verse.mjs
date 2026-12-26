@@ -2,7 +2,7 @@
 // usage: CMU=cmudict.dict node verse.mjs --check                        every good poem must pass and every bad one fail
 //        node verse.mjs --make ROWS.jsonl                                the requests with their arms, for prompts.py
 //        CMU=… WORK=… WEIGHTS=… node verse.mjs OUT.jsonl READY.jsonl STAGE   asks one stage in Chrome. See ../compact/browser.mjs for WORK and WEIGHTS
-//        CMU=… node verse.mjs --read OUT.jsonl…                          marks the answers and applies the rule
+//        CMU=… node verse.mjs --read 1|2 STAGE-1.jsonl [STAGE-2.jsonl]   marks the answers and applies the rule
 //        TRY=1 asks one request that is not in the test, with a thought, to see that asking works
 import fs from 'node:fs'; import { createHash } from 'node:crypto';
 
@@ -43,15 +43,24 @@ export function fault(q, reply) {
   return null;
 }
 
-// The rule. rows hold { arm, right } for the first n requests.
+// The rule. rows hold { arm, id, right } for the first n requests. It decides only whole stages: each way that was asked has exactly the first n requests, once each.
 export function verdict(rows, n) {
+  if (n !== STAGE && n !== 2 * STAGE) throw Error('not a stage');
+  const need = REQUESTS.slice(0, n).map(q => q.id).join(), has = a => rows.filter(r => r.arm === a).map(r => r.id).sort().join();
+  if (rows.some(r => !ARMS.includes(r.arm)) || ['once', 'shown'].some(a => has(a) !== need) || has('thought') && has('thought') !== need) throw Error('not a whole stage');
   const right = Object.fromEntries(ARMS.map(a => [a, rows.filter(r => r.arm === a && r.right).length])), asked = a => rows.filter(r => r.arm === a).length === n, cheap = Math.max(right.once, right.shown);
-  if (!asked('once') || !asked('shown')) throw Error('not a whole stage');
   if (cheap >= n * 10 / 12) return { n, right, said: 'closed: Inkling does it at once, or with two examples' };
-  if (rows.some(r => r.arm === 'thought') && !asked('thought')) throw Error('not a whole stage');
   if (!asked('thought')) return { n, right, said: 'ask for the thought' };
   const cost = right.thought - cheap >= n / 4, weak = right.thought <= n / 2 && cheap <= n / 2;
   return { n, right, said: n === STAGE ? (cost || weak ? 'go on to the second stage' : 'closed: no clear room') : cost ? 'room in cost' : weak ? 'room in quality' : 'closed: no clear room' };
+}
+
+// The time limit and answers that Inkling cut short are different things: the first leaves the stage undecided, the second counts as wrong.
+export function decide(files, rows, n) {
+  const stopped = files.flat().find(r => r.stopped)?.stopped;
+  if (stopped) return { n, said: 'undecided: ' + stopped }; if (!files.length || files.some(f => !f.at(-1)?.done)) return { n, said: 'undecided: a run has no end' };
+  let v; try { v = verdict(rows, n); } catch (e) { return { n, said: 'undecided: ' + e.message }; }
+  return v.said === 'ask for the thought' ? { ...v, said: 'undecided: the thought was not asked' } : v;
 }
 
 const read = f => fs.readFileSync(f, 'utf8').trim().split('\n').map(x => JSON.parse(x));
@@ -81,10 +90,20 @@ else if (first === '--check') {
   let faults = 0; for (const s of SHOWN) if (fault(s, s.good)) { faults++; console.log(fault(s, s.good), '\n' + s.good); } for (const [q, x, why] of bad) if (!fault(q, x)?.startsWith(why)) { faults++; console.log('expected', why, 'got', fault(q, x)); }
   for (const [a, b, want] of [['night', 'light', 1], ['tree', 'memory', 1], ['rain', "train's", 0], ['caught', 'hot', 1], ['door', 'car', 0], ['door', 'floor', 1], ["desk's", 'desks', 1], ["bus's", 'buses', 1], ['sea', 'tea', 1], ['love', 'move', 0], ['orange', 'door', 0], ['showers', 'flowers', 1], ['walking', 'talking', 1], ['walking', 'ring', 0], ['away', 'day', 1]]) if (rhyme(a, b) !== !!want) { faults++; console.log(a, b, 'rhyme', !want); }
   if (new Set(REQUESTS.map(q => q.id)).size !== 24 || REQUESTS.some(q => q.scheme.length !== q.lines || !say(q.word))) { faults++; console.log('a request'); }
-  const v = (o, s, t, n = 12) => verdict([['once', o], ['shown', s], ...t === undefined ? [] : [['thought', t]]].flatMap(([arm, r]) => Array.from({ length: n }, (_, i) => ({ arm, right: i < r }))), n).said;
+  const v = (o, s, t, n = 12) => verdict([['once', o], ['shown', s], ...t === undefined ? [] : [['thought', t]]].flatMap(([arm, r]) => Array.from({ length: n }, (_, i) => ({ arm, id: REQUESTS[i].id, right: i < r }))), n).said;
   for (const [got, want] of [[v(10, 2), 'closed'], [v(9, 9), 'ask'], [v(5, 6, 9), 'go on'], [v(5, 6, 8), 'closed'], [v(2, 6, 6), 'go on'], [v(9, 4, 7), 'closed'], [v(10, 12, 18, 24), 'room in cost'], [v(9, 12, 12, 24), 'room in quality'], [v(20, 3, 24, 24), 'closed'], [v(10, 13, 18, 24), 'closed']]) if (!got.startsWith(want)) { faults++; console.log('rule', got, 'instead of', want); }
+  const some = (arm, r, n = 12) => Array.from({ length: n }, (_, i) => ({ arm, id: REQUESTS[i].id, right: i < r })), end = { done: true }, late = { stopped: '60 minutes are over' }, d = (rows, last, n = 12) => decide([[...rows, ...last ? [last] : []]], rows, n).said, whole = [...some('once', 5), ...some('shown', 6)];
+  for (const [what, got, want] of [
+    ['nothing asked', d([], end), 'undecided'], ['an empty run that timed out', d([], late), 'undecided'], ['no end', d(whole, null), 'undecided'], ['a file without a line', decide([[]], [], 12).said, 'undecided'],
+    ['the thought cut off by the time limit', d([...whole, ...some('thought', 5, 5)], late), 'undecided'], ['a part of the thought', d([...whole, ...some('thought', 5, 5)], end), 'undecided'], ['the thought never asked', d(whole, end), 'undecided'],
+    ['a request twice', d([...whole.slice(0, -1), whole[12]], end), 'undecided'], ['a request of the other stage', d([...whole.slice(0, -1), { arm: 'shown', id: REQUESTS[12].id, right: true }], end), 'undecided'], ['one stage read as two', d([...whole, ...some('thought', 9)], end, 24), 'undecided'],
+    ['closed early, 10 of 12 at once', d([...some('once', 10), ...some('shown', 2)], end), 'closed: Inkling does it at once'], ['whole, with the thought', d([...whole, ...some('thought', 9)], end), 'go on'], ['whole, no room', d([...whole, ...some('thought', 8)], end), 'closed: no clear room'],
+  ]) if (!got.startsWith(want)) { faults++; console.log(what, 'gives', got, 'instead of', want); }
+  try { verdict([], 0); faults++; console.log('no answers get a verdict'); } catch {}
   console.log(faults ? faults + ' faults' : 'all right'); process.exitCode = faults ? 1 : 0;
 } else if (first === '--read') {
-  const rows = rest.flatMap(read).filter(r => r.arm).map(mark), n = Math.floor(rows.filter(r => r.arm === 'shown').length / STAGE) * STAGE, why = {}; for (const r of rows) if (r.said) { const k = r.said.split(':')[0]; (why[r.arm] ??= {})[k] = (why[r.arm][k] ?? 0) + 1; }
-  console.log(JSON.stringify({ ...verdict(rows, n), why, tokens: Object.fromEntries(ARMS.map(a => [a, rows.filter(r => r.arm === a).reduce((s, r) => s + r.tokens, 0)])), minutes: Math.round(rows.reduce((s, r) => s + r.ms, 0) / 6e4), wrong: rows.filter(r => r.said).map(r => [r.arm, r.id, r.said]) }, null, 1));
+  // STAGE is 1 or 2: the last stage that the files are meant to hold. A run that stopped, or lacks a request, is undecided and gets no verdict.
+  const stage = +rest[0], files = rest.slice(1).map(read), rows = files.flat().filter(r => r.arm).map(mark), n = stage * STAGE, why = {}; if (![1, 2].includes(stage) || files.length !== stage) throw Error('usage');
+  for (const r of rows) if (r.said) { const k = r.said.split(':')[0]; (why[r.arm] ??= {})[k] = (why[r.arm][k] ?? 0) + 1; }
+  console.log(JSON.stringify({ ...decide(files, rows, n), why, answers: Object.fromEntries(ARMS.map(a => [a, rows.filter(r => r.arm === a).length])), tokens: Object.fromEntries(ARMS.map(a => [a, rows.filter(r => r.arm === a).reduce((s, r) => s + r.tokens, 0)])), minutes: Math.round(rows.reduce((s, r) => s + r.ms, 0) / 6e4), wrong: rows.filter(r => r.said).map(r => [r.arm, r.id, r.said]) }, null, 1));
 } else await run(first, rest[0], +rest[1]);

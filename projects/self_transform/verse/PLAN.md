@@ -29,6 +29,8 @@ A poem is right if it has the lines, the word, line ends that differ, the syllab
 
 On Mercury's graphics chip, in Chrome, with the original weights. So it runs beside the tests on Jupiter's processor and takes nothing from them. This path isn't checked against the processor's answers, so the result only picks the next step. One request from outside the 24, with a thought, was asked first to see that asking works. It took 673 tokens and 163 seconds. The limit was 700 tokens then, so it was raised.
 
+**Added while stage 1 ran, before anyone looked at a mark:** the reader was repaired. As first published it would have called a run without answers "closed", and it ignored the time limit. Now only whole stages get a verdict, with each request once for each way, and everything else is undecided. A stage that ran out of time is reported apart from replies that were cut. The requests, the marking and the rule are the same. [MADE.sha256](MADE.sha256) names the version that asks.
+
 ## Limits
 
 - Twelve requests are few. If Inkling's true share is 80%, one way alone reaches 10 of 12 a little more than half the time.
