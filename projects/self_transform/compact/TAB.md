@@ -53,5 +53,6 @@ If both are equally fast and each question is a coin toss, one of them gets 7 of
 - The weights come from a small server on the same Mac, not from browser storage as in the real tab.
 - Both versions wrote the same text for these questions. Over all 128 the copy's kind of weights wrote about 8% more tokens, which this test leaves out in the copy's favour.
 - The copy also needs less graphics memory for the parts that always stay on the card. The fixed 4 GiB for experts leaves that unused, which is to its disadvantage.
+- **Added before the first timing:** on this disk the two models share 171 files of weights that are the same in both, 11.4 GB. So a file that one has just read can help the other. Each model has one counted block after a long block of the other and one after a single question, so both get the same chance of that help. A computer that holds only one of them wouldn't have it.
 - Other sessions work on this Mac. The turns spread that over both models, and the load is written down.
 - The card can round differently from the processor, so a few other texts are no fault. That is why the first row asks for a gap of 2.
