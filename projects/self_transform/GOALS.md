@@ -11,7 +11,10 @@ Prioritize the earliest unresolved goal. Parallelize independent work where
 resources and evidence contracts permit; complete already-frozen experiments
 without changing their criteria. Start with the cheapest decisive test,
 compare the strongest fair rivals, and redirect after two misses without a new
-idea. Report elapsed time, the measured gap to the goal and the remaining
+idea. Fail fast: a new hypothesis first gets the smallest screen that can end
+it, usually within 30 to 60 minutes, with its stop rule fixed beforehand. Only
+a screen that shows room earns a larger test. Run independent screens at the
+same time on different machines. Report elapsed time, the measured gap to the goal and the remaining
 blocker. For a running experiment, prepare the next independent test without
 competing for its resources.
 
@@ -141,6 +144,8 @@ On [whole compute shaders](wgsl/programs/RESULT.md) it got 21 of 32 right. A
 cheaper than training, so no LoRA is planned there either.
 
 <!-- Owner decisions.
+2026-12-26, relayed: "it cannot spend days on a task that end up in failure if a
+39 min or 60 mm in test can show that same failure" and "parllaizing in the fleet".
 2026-12-24: "try to achieve them in order parlallizing as necessary" and
 "clearly define the hypothesis and goal in GOALS.md".
 2026-12-18: "find the best possible usage of inkling 2"

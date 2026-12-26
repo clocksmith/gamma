@@ -41,14 +41,15 @@ export async function browser(work, weights) {
         return { ms: performance.now() - t, slots: window.store.getStats().groups.map(g => g.slots), ...window.gpu() };
       }, { id: MODELS[version].id, config: over(structuredClone(config), { loading: { expertCache: { inkling2Pool: { cacheBytes: MODELS[version].cacheBytes } } } }), home });
       const facts = { opened_ms: Math.round(opened.ms), served_gb: gb(), now_gb: opened.now_gb, slots: opened.slots };
-      // input is { ids } or { messages }. Messages go through the model's own chat template, without a thought, as in the tab.
+      // input is { ids } or { messages }. With ids it may name its own stop tokens, and with `after` and `end` the text is what stands between the first `after` and the next `end`, such as an answer after its thought.
+      // Messages go through the model's own chat template, without a thought, as in the tab.
       const ask = async (input, maxTokens) => { served = 0; const r = await page.evaluate(async ([input, maxTokens]) => {
         const ids = input.ids ?? [...window.pipe.generator._resolvePromptOrInputIds({ messages: input.messages }, true, 'ask', null, undefined)];
-        const tk = window.pipe.tokenizer, stop = ['<|end_message|>', '<|content_model_end_sampling|>'].map(t => [...tk.encode(t)].at(-1)), at = [], before = window.store.getStats().bytesRead, t0 = performance.now(); window.pipe.reset?.();
+        const tk = window.pipe.tokenizer, stop = input.stop ?? ['<|end_message|>', '<|content_model_end_sampling|>'].map(t => [...tk.encode(t)].at(-1)), at = [], before = window.store.getStats().bytesRead, t0 = performance.now(); window.pipe.reset?.();
         const r = await window.pipe.generateTokenIds('', { inputIds: [...ids], useChatTemplate: false, temperature: 0, topK: 1, topP: 1, repetitionPenalty: 1, maxTokens, stopTokens: stop, onToken: () => at.push(performance.now() - t0) });
-        const got = [...(r.tokenIds ?? r)], ms = performance.now() - t0; let ended = false; while (stop.includes(got.at(-1))) { got.pop(); ended = true; } return { text: tk.decode(got), ended, asked: ids.length, tokens: got.length, given: at.length, first_ms: at[0], last_ms: at.at(-1), ms, read: window.store.getStats().bytesRead - before, ...window.gpu() };
+        const got = [...(r.tokenIds ?? r)], ms = performance.now() - t0; let ended = false; while (stop.includes(got.at(-1))) { got.pop(); ended = true; } const closed = input.after === undefined ? undefined : got.includes(input.after); return { text: tk.decode(closed ? (x => x.includes(input.end) ? x.slice(0, x.indexOf(input.end)) : x)(got.slice(got.indexOf(input.after) + 1)) : got), closed, ended, asked: ids.length, tokens: got.length, given: at.length, first_ms: at[0], last_ms: at.at(-1), ms, read: window.store.getStats().bytesRead - before, ...window.gpu() };
       }, [input, maxTokens]);
-        return { text: r.text, ended: r.ended, row: { asked: r.asked, tokens: r.tokens, given: r.given, first_ms: Math.round(r.first_ms), last_ms: Math.round(r.last_ms), ms: Math.round(r.ms), read_gb: r.read / 1e9, served_gb: gb(), peak_gb: r.peak_gb, asked_again: r.asked_again } }; };
+        return { text: r.text, ended: r.ended, closed: r.closed, row: { asked: r.asked, tokens: r.tokens, given: r.given, first_ms: Math.round(r.first_ms), last_ms: Math.round(r.last_ms), ms: Math.round(r.ms), read_gb: r.read / 1e9, served_gb: gb(), peak_gb: r.peak_gb, asked_again: r.asked_again } }; };
       return { facts, ask, close: () => ctx.close() };
     } catch (e) { await ctx.close(); throw e; }
   } };
