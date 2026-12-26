@@ -9,7 +9,13 @@ from pathlib import Path
 import shared
 import smaller
 
-smaller.ARMS = dict(stock=(), attention=('attention',), middle=('experts', 'head', 'words'), all=('experts', 'attention', 'head', 'words'))
+
+class Arms(dict):
+    def __missing__(self, arm):  # the planted fault of smaller.py sits in the experts alone, which answer no question here
+        return dict(experts=('experts',))[arm]
+
+
+smaller.ARMS = Arms(stock=(), attention=('attention',), middle=('experts', 'head', 'words'), all=('experts', 'attention', 'head', 'words'))
 shared.grouped = lambda rows, mark: (rows, {r['id']: 0 for r in rows})  # these questions share only the chat's first tokens
 
 if __name__ == '__main__':
