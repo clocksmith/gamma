@@ -104,7 +104,7 @@ with a short thought and 191 at once. [Solved puzzles in the prompt](odd_one_out
 [One LoRA](odd_one_out/lora/RESULT.md) got 204, so this is closed.
 
 [Does Inkling write rhyming verse to order?](verse/RESULT.md) After a thought, 8 of 12 poems were right. The best of
-three cheap ways got 1. [One LoRA](verse/lora/PLAN.md) tries to write them at once.
+three cheap ways got 1. [One LoRA](verse/lora/RESULT.md) that writes them at once got 2 of 24, so this is closed.
 
 [Where does Inkling stay weak, even after a thought?](weak_spots/RESULT.md) Nowhere that we found in
 twelve kinds of work: 49 of 60 right. So the search for a missing skill ends on this route, and G4 looks for the same answers at less cost.

@@ -27,4 +27,4 @@ The first 12 requests, which don't count, agree: 1, 1 and, with a thought, 6 of 
 
 ## Next
 
-[A LoRA that writes them at once](lora/PLAN.md).
+[A LoRA that writes them at once](lora/PLAN.md) got [2 of 24](lora/RESULT.md). Verse is closed.
