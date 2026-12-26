@@ -103,8 +103,8 @@ Either is cheaper than training, so no LoRA is planned.
 with a short thought and 191 at once. [Solved puzzles in the prompt](odd_one_out/CHEAP-RESULT.md) got only 199.
 Next, [one LoRA](odd_one_out/lora/PLAN.md) tries to replace the thought.
 
-[Does Inkling write rhyming verse to order?](verse/SECOND.md) The first 12 poems ran out of time, so
-there is no verdict. A second stage asks 12 others.
+[Does Inkling write rhyming verse to order?](verse/RESULT.md) After a thought, 8 of 12 poems were right. The best of
+three cheap ways got 1. [One LoRA](verse/lora/PLAN.md) tries to write them at once.
 
 [Where does Inkling stay weak, even after a thought?](weak_spots/RESULT.md) Nowhere that we found in
 twelve kinds of work: 49 of 60 right. So the search for a missing skill ends on this route, and G4 looks for the same answers at less cost.
