@@ -15,4 +15,4 @@ Return exactly one JSON object and nothing else, like `{"action":"refund","fee":
 11. Start sign clerk.
 12. For powered machines set mechanic.
 13. Require dollars paid. At least $120 sets manager.
-14. Online purchase with shop pickup AND receipt sets clerk even over manager. Return final fields.
+14. Online purchase with shop pickup AND receipt sets clerk even over manager or mechanic. Return final fields.
