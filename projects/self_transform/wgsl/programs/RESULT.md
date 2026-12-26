@@ -1,5 +1,5 @@
 North-star link: [G4, replace one specialist](../../GOALS.md#replace-one-specialist) needs a skill that a prompt can't give stock Inkling. Whole compute shaders are the first candidate that passes our sorting test.
-Headroom check: 11 of 32 shaders failed. Whether a cheaper help than training mends them is [the next test](../second_try/PLAN.md).
+Headroom check: 11 of 32 shaders failed. A cheaper help than training [mends 4 to 6 of them](../second_try/RESULT.md).
 
 # Result: stock Inkling writes 21 of 32 whole compute shaders right
 
@@ -47,3 +47,5 @@ It wrote 87,811 tokens, 68,133 of them thought, and read 57,977. That took 5 hou
 ## Next
 
 [Second try](../second_try/PLAN.md) takes the 11 shaders that fail one small visible test. It compares two ways, each with two attempts and thoughts of at most 3,000 tokens. In one, Inkling gets its failed shader back with the failure message, and a second time if it fails again. In the other it starts afresh twice, with some chance in its choice of words. A practice run comes first. A LoRA may be planned only if neither way mends at least 4 of the 11, and then with new tasks.
+
+**What came of it:** [both ways mend enough](../second_try/RESULT.md), 4 and 6 of the 11. So no LoRA is planned for whole shaders.

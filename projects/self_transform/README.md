@@ -92,10 +92,11 @@ misses the 8 the rule asks for, so no LoRA is trained.
 
 [Can stock Inkling write whole compute shaders?](wgsl/programs/RESULT.md) 21 of 32. Seven
 of the 11 misses don't compile and four were cut off. By the plan's rule that is a skill to
-teach, but cheaper help than training is tried first.
+teach, unless cheaper help than training mends enough. It does, as the next line says.
 
-[When a shader fails, does it help more to say what failed, or to try again side by side?](wgsl/second_try/PLAN.md)
-Locked. It runs on the 11 shaders that failed. A practice run comes first.
+[When a shader fails, does it help more to say what failed, or to try again side by side?](wgsl/second_try/RESULT.md)
+No difference that shows: the message mended 4 of the 11 failed shaders, two fresh starts 6.
+Either is cheaper than training, so no LoRA is planned.
 
 [Does a public LoRA write database queries better than stock Inkling at its best?](lora_function/quick/sql/RESULT2.md)
 Not clearly: 109 of 128 right against 104, writing about as much. Stock got there
