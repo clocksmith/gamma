@@ -121,6 +121,9 @@ else if (first === '--check') {
   const stage = +rest[0], files = rest.slice(1).map(read), rows = files.flat().filter(r => r.arm).map(mark), n = stage * STAGE, why = {}; if (![1, 2].includes(stage) || files.length !== stage) throw Error('usage');
   for (const r of rows) if (r.said) { const k = r.said.split(':')[0]; (why[r.arm] ??= {})[k] = (why[r.arm][k] ?? 0) + 1; }
   console.log(JSON.stringify({ ...decide(files, rows, n), why, answers: Object.fromEntries(ARMS.map(a => [a, rows.filter(r => r.arm === a).length])), tokens: Object.fromEntries(ARMS.map(a => [a, rows.filter(r => r.arm === a).reduce((s, r) => s + r.tokens, 0)])), minutes: Math.round(rows.reduce((s, r) => s + r.ms, 0) / 6e4), wrong: rows.filter(r => r.said).map(r => [r.arm, r.id, r.said]) }, null, 1));
+} else if (first === '--mark') {
+  // Prints { id: null or what is wrong } for one reply to each request, as lora/read.py and lora/retry.py read it.
+  console.log(JSON.stringify(Object.fromEntries(read(rest[0]).map(r => [r.id, !r.ended ? 'cut: the answer has no end' : fault(byId.get(r.id), r.answer)]))));
 } else if (first === '--poems') {
   // Training poems of lora/WRITE.md: { lines, about, scheme, low, high, word, poem }. Prints what is wrong with each, or OK.
   const { poems } = JSON.parse(fs.readFileSync(rest[0])), wrong = poems.flatMap((p, i) => { const { ask, ...q } = task(p.lines, p.about, p.scheme, p.low, p.high, p.word), bad = p.scheme.length !== p.lines ? 'the scheme and the lines' : !say(p.word) ? 'a word that the dictionary lacks' : fault(q, p.poem); return bad ? [`poem ${i + 1}: ${bad}`] : []; });
