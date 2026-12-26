@@ -1,0 +1,19 @@
+# Orders: write a rulebook, its judge, and people's messages about it
+
+You are the independent author of a test. Work only in this folder. No network, no installs, Python 3 standard library only. Somebody else will train and test a language model with what you write, and you will not see that. So make it fair and exact, not easy or hard on purpose.
+
+**The job that the model will do.** A clerk at the returns desk of an invented shop for tools and garden machines gets one message about one return. The clerk answers with one JSON object and nothing else. The right answer follows from the shop's rulebook alone. Nobody could guess the rulebook without reading it: where shops usually do one thing, this shop often does another, for a stated reason.
+
+Write these files.
+
+1. `RULES.md`: the rulebook, 900 to 1,300 words, plain English, 14 to 18 numbered rules that are applied in order. Some rules decide at once. Some set a value that a later rule may change. Several have exceptions that depend on two facts together. Comparing a number of days or a price with a limit is allowed, other arithmetic is not. It says exactly what a clerk does when a needed fact is missing, and which facts are needed when. It gives the exact form of the answer: `{"action": ..., "fee": ..., "sign": ...}`, with 5 or 6 possible actions (one of them asks for a missing fact), 3 or 4 possible fees, and 2 or 3 people who may have to sign. For actions where fee or sign make no sense, the rulebook fixes their value, so there is always exactly one right object. No contradictions, no judgement calls.
+2. `SHORT.md`: the same rules in at most 260 words. It must lead to the same answer in every case. This is the best cheap instruction we can give a model, so do it well.
+3. `desk.py` with
+   - `draw(rng)`: returns a dict of facts. 9 to 12 facts, each can also be missing (None) where the rulebook speaks of missing facts, and some facts are often simply not mentioned because they don't apply (say so in the facts).
+   - `decide(facts)`: the right object. Also `why(facts)`: the number of the rule that settled the action.
+   - `write(facts, rng, bank)`: the message, 40 to 110 words, as a real person would write it, in the voice of a customer or a colleague. `bank` is 'A' or 'B'. The two banks share no sentence pattern, and they differ in style, order and vocabulary. Within a bank every fact has at least 12 quite different wordings, the order of the facts varies, and each message has one or two details that don't matter. A message never says or hints what the decision is, never quotes a rule, and mentions every fact that isn't missing in a way that a careful reader can't misread. When a needed fact is missing, the message doesn't touch it, or says openly that it isn't known.
+   - `read(reply)`: finds the object in a model's reply (also inside a code fence) and returns it, or None if there is no single valid one.
+4. `test_desk.py`: with 20,000 seeded draws checks that every rule settles or changes at least 2% of cases, no single right object is more than 20% of cases, no action is more than 35%, at least 25 different right objects occur, `read(json.dumps(decide(f)))` returns the same object, every message has 40 to 110 words, and the facts of a message can be found again: write `find(message)` for this in the test file, by your own patterns, for both banks, and check that it returns the facts on 2,000 messages of each bank.
+5. `SCHEMA.md`: every fact with its possible values and what each means, without saying anything about the decision. Another person will write a second judge from `RULES.md` and `SCHEMA.md` alone, and it must agree with yours on every draw. So the rulebook has to be complete.
+
+Run your tests until they pass. End with a list of the files, the results of the checks, and anything you could not do. Do not write anything about language models into the files.
