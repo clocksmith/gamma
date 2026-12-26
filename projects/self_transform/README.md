@@ -101,7 +101,7 @@ Either is cheaper than training, so no LoRA is planned.
 
 [Does odd-one-out leave room above plain Inkling?](odd_one_out/RESULT.md) In cost, not in quality: 219 of 236 puzzles
 with a short thought and 191 at once. [Solved puzzles in the prompt](odd_one_out/CHEAP-RESULT.md) got only 199.
-Next, [one LoRA](odd_one_out/lora/PLAN.md) tries to replace the thought.
+[One LoRA](odd_one_out/lora/RESULT.md) got 204, so this is closed.
 
 [Does Inkling write rhyming verse to order?](verse/RESULT.md) After a thought, 8 of 12 poems were right. The best of
 three cheap ways got 1. [One LoRA](verse/lora/PLAN.md) tries to write them at once.

@@ -25,4 +25,4 @@ Headroom check: this was the check of cheaper help. A thought gets 219 of 236 an
 
 ## Next
 
-[A LoRA that answers at once](lora/PLAN.md), trained on new puzzles.
+[A LoRA that answers at once](lora/PLAN.md), trained on new puzzles. [It got 204](lora/RESULT.md), too few.
