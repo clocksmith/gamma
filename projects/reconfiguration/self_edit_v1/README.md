@@ -1,11 +1,13 @@
 # Self-edit v1: does a model's choice of weight edit beat a fixed search?
 
-Status: **plan only, 2026-12-10.** Nothing has run. The placebo, finishing,
-trained-comparator, noise, budget-unit, exposure and checkpoint items were
-proposed by agent sessions the same day; they are not owner direction. No protocol is frozen, no GPU
-is reserved and no study is registered in
-[EXPERIMENTS.md](../../distillation/wgsl/EXPERIMENTS.md) yet. This file holds the
-goal, the plan and the audit of the paper we are answering. It follows the
+**Current Lane 2 research:** [Inkling 2 Mini recurrent Self-Edit](inkling_2_mini/README.md).
+This page preserves the earlier study record.
+
+Status: **Stage 1 audit and Stage 2 mechanical checks complete, 2026-12-10.**
+The [Stage 2 receipt](stage2/README.md) records checkpoint identity, state reset
+and fresh-process reload. The paired math replication and the matched-budget
+edit-selection study are pending. The latter still needs a protocol freeze.
+This file holds the goal, the plan and the audit of the paper we are answering. It follows the
 [experiment standard](../../distillation/wgsl/EXPERIMENT-PROTOCOL.md) and sits at
 [roadmap](../../distillation/wgsl/RECONFIGURATION-ROADMAP.md) rung 6, with one
 difference the roadmap calls out as a separate intervention: the base weights change.
@@ -38,11 +40,11 @@ need a second read before they are cited.
 
 | Fact | Where |
 | --- | --- |
-| 27B base 57.2%, edited 63.8%, +6.6 [5.0, 8.1], 490 problems, 8 answers each, same seeds | Tab. 13, App. D.3 |
+| 27B base 57.2%, edited 63.8%, +6.6 [5.0, 8.1], 490 problems, 8 answers each, same seeds | Tab. 13, App. E.9 |
 | The edit: time-step bias +0.5 in all 48 linear-attention layers. Tensor names are not given | Sec. 3.6, Tab. 13 |
 | Cap 16,384 new tokens on the 490-problem test; the session's own tests used 4,096 | App. D.3, E.9 |
 | Answers that ran out of tokens: base 33.6%, edited 26.1% | App. E.9 |
-| Answer-level pairs: 439 right only with the edit, 182 right only without | Tab. 13 |
+| Answer-level pairs: 439 right only with the edit, 182 right only without | App. E.9 |
 | It is the best of eight second-protocol sessions (seeds 0 to 7). Three submitted, five withdrew. The others that were scored: +0.5 (not significant) and +4.0 | Tab. 13 |
 | Two sessions under an earlier version of the protocol, and three stopped sessions, are not counted | App. E.9, D.3 |
 | The first protocol's edit gained +1.1 (p 0.038) | Tab. 8 |
@@ -50,17 +52,33 @@ need a second read before they are cited.
 | No random-edit, fixed-sweep, concise-prompt, larger-cap or regression control was found | whole paper |
 | No code, checkpoint, patch or per-problem output was found. No checkpoint revision is stated | whole paper |
 
-Derived from those numbers, not stated in the paper: of 3,920 answers per model,
-the edit nets about 257 more correct (439 minus 182) and about 294 fewer capped
-(7.5 points). The gain in correct answers is no larger than the drop in capped
-answers. That is consistent with the whole gain being answers that now finish; it
-does not prove it, because the paper gives no table of correct, wrong and capped
-transitions.
+**The published counts leave the source of the 257 net gains undetermined.**
+Treating correct, completed wrong and capped as disjoint outcomes, exact tables
+with identical overall accuracy, cap counts and paired gains and losses allow
+both of these explanations for session 8:
 
-**Consequence for the first stage.** With no per-problem outputs released, a
-zero-GPU replay of their paired outcomes is not possible. The zero-GPU stage is
-limited to this audit, a check for artifacts released since, and the audit of our
-own receipts below.
+- All 257 net gains cross the cap boundary, and completed pairs contribute zero.
+- All 257 net gains come from pairs where both answers complete, and cap
+  crossings contribute zero net correctness.
+
+The sharp range of net gains among completed pairs is `−182 to +360` for
+session 8 and `−246 to +360` for session 2. These are feasible counts under the
+reported margins, using nearest-tenth rounding, and are not confidence
+intervals. The paper does provide part of the paired breakdown for its earlier,
+different edit. For that edit, 41 of the 42 net correct answers crossed the cap
+boundary. [Appendix E.9](https://arxiv.org/html/2611.21885v2#A5.SS9),
+[Appendix E.4](https://arxiv.org/html/2611.21885v2#A5.SS4).
+
+The [audit script](stage2/audit_published_margins.py) generates both witness
+tables. If `G` is the number of new correct answers, the number of completed
+wrong answers that turn correct is at least `max(0, G - base capped)` and at
+most `min(G, base completed wrong)`. Apply the same calculation in reverse to
+the lost correct answers. The two independent ranges give the bounds on their
+difference. After allocating these transitions and correct-to-correct pairs,
+the remaining wrong/capped rows and columns can always be filled in as a
+nonnegative 2×2 table with equal remaining totals. A fresh replication can
+report the actual pair table at each cap and compare against the finishing
+controls.
 
 ## What we already have
 
@@ -116,8 +134,16 @@ Verified in this repository:
     `before_after` and iteration-matched `ablation_iter` inflated spurious
     extra-compute controls (`+0.48` to `+0.70` and `+0.05` to `+0.39`), while
     `fork4` kept null/spurious medians near `0`. The frozen promotion rule
-    passed in `digits` and `huber`, and failed in `mlp`
-    (`c_no_size_worse.ablation_compute.real_lam0.004: false`).
+    passed in `digits` and `huber`. On the smallest MLP planted effect
+    (+2.54%), fork4 detected 0.5% of cases against 4.2% for the
+    compute-matched rerun. The shortfall of 3.7 percentage points exceeded
+    the frozen two-standard-error limit of 2.8 points. The shared-stream
+    compute-matched rerun also led on that effect (4.6%) and on mean detection
+    across the four digits effects (45.3% versus 42.9%) in the secondary
+    comparisons. The score replay matched the archived JSON byte for byte
+    (SHA-256 `d4822b5c4632ea2a798a7c984c292298811ae40b343e2a18110bacdbf9fc0ec5`).
+    The frozen method missed Rung 3, so the dependent Rung 4 external
+    replication was gated off.
   - `self_transform_transfer_audit_v1` (development only, nothing sealed;
     [README](../../self_transform/self_transform_transfer_audit_v1/README.md#L11-L14),
     [lab record](../../self_transform/self_transform_transfer_audit_v1/lab/RECORD.md#L55-L79)):
@@ -128,16 +154,13 @@ Verified in this repository:
     (`0.422` vs `0.532`, `-0.110` BA, CI `[-0.272, -0.042]`), and real lineages
     yielded only 1 genuine transfer in 24 (claim gate required >=5).
 
-Not yet re-read for this plan, and so not cited as evidence here: the Inkling
-adapter result.
-
 ## Doppler gap (verified against Doppler `5c897c1e8`, 2026-12-10)
 
 | Surface | Verified in Doppler `5c897c1e8` | Stage 2 implication |
 | --- | --- | --- |
 | Public entrypoint (`src/index.js`) | Exports `DOPPLER_VERSION`, `GENERATION_CONTRACT`, `GenerationError`, `resolveGenerationOptions`, `validateGenerationInput`, `doppler` (`dr`), `generate`, `load`, `open`, `openCapsule`, `createDopplerProvider`, `createCapsuleStreamAccumulator`, `capsuleOperationSnapshots`. No `createSession()` or `{ Rig, Run }`. | `smoke_draft/stage1_doppler_bridge.mjs` fails at startup; any Doppler bridge must target `doppler`/`openCapsule` or a new session export. |
 | Qwen3.5 conversion configs (`src/config/conversion/qwen3/`) | Present for Qwen3.5 at `0.8B`, `2B`, `9B`, and for `27B` at Qwen3.6 / Qwen3.8 only. **None for Qwen3.5-27B.** | Patched HF shards cannot be converted into a Doppler Capsule until a Qwen3.5-27B config is added and reference-checked. |
-| Scoring / logits contract (`src/config/target-sequence-scoring.{json,js}`, `src/inference/target-sequence-scoring.js`) | `scoreTargetSequence` (`doppler.target-sequence-scoring-contract/v1`) accepts `prompt`/`messages` text + `target` string, sets `chatTemplateThinking: false`, caps `maxTargetTokens: 32`, and returns `tokenLogProbs` (not full float32 logits). `returnFullLogits`, `logitsF32`, `applyOverlay`, `clearOverlay`, `dtypePolicy`, `preserveFp32Gates` do not exist in `src/`. | **Claim boundary:** PyTorch-first Stage 2 (`--backend pytorch`) runs Checks 1, 3, 4, and 5 directly on HF shards (with owner approval) to support the research result **only**; it does **not** qualify Doppler. Qwen3.5-27B conversion and Doppler's full-logits scorer interface remain hard gates for any Doppler claim (`--backend doppler`), not prerequisites for the PyTorch reference. |
+| Scoring / logits contract (`src/inference/target-sequence-scoring.js`, `src/client/model-host/model-session.js`) | `scoreTargetSequence` accepts text and returns per-token log probabilities for up to 32 target tokens with thinking disabled. The advanced model session exposes `prefillWithLogits` and `decodeStepLogits` when raw access is available. | Use the advanced methods for a forced-token replay after converting the checkpoint. The Doppler route still needs conversion and numerical parity on Qwen3.5-27B. |
 
 ## Stages
 
