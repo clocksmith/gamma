@@ -98,6 +98,9 @@ teach, unless cheaper help than training mends enough. It does, as the next line
 No difference that shows: the message mended 4 of the 11 failed shaders, two fresh starts 6.
 Either is cheaper than training, so no LoRA is planned.
 
+[Does odd-one-out leave room above plain Inkling?](odd_one_out/RESULT.md) In cost, not in quality: 219 of 236 puzzles
+with a short thought and 191 at once. Next, [solved puzzles in the prompt](odd_one_out/CHEAP.md) try to replace the thought.
+
 [Where does Inkling stay weak, even after a thought?](weak_spots/PLAN.md) Locked. Twelve kinds of
 work, eight requests each. The last seven skills we looked at one by one didn't need training.
 
