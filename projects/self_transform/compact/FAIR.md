@@ -19,7 +19,7 @@ Outside the expert store, the [4-bit copy](RESULT.md) needs 2.84 GB less graphic
 | Experts that fit into the store | 841 | 1,318 |
 | Everything else | as in Reploid's browser tab | the same |
 
-**The questions** are the eight of the first timing, drawn by a hash ([tab.mjs](tab.mjs)). On the processor both versions wrote the same 15 to 40 tokens on each. They get no thought.
+**The questions** are the eight of the first timing, drawn by a hash ([tab.mjs as it was then](https://github.com/clocksmith/gamma/blob/52b7f5095/projects/self_transform/compact/tab.mjs)). On the processor both versions wrote the same 15 to 40 tokens on each. They get no thought.
 
 **The order.** Every question comes twice for each version, in two rounds. Each block opens a fresh browser and model.
 
