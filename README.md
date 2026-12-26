@@ -1,125 +1,92 @@
 # Gamma
 
-Gamma is a collection of research projects and apps for studying model and
-algorithm behavior. Algorithm Solver builds a catalogue of qualified JavaScript
-and Python programs. BITS studies how compact vocabularies encode and compose
-them. The shared Python toolkit inspects token probabilities, compares model
-runtimes, and runs controlled experiments.
+Gamma is a Python workbench for controlled experiments on model behavior.
+Compare two models on the same passage, route tokens between them with
+Mind Meld, or study whether a weight edit teaches a skill. Studies cover
+distillation, reversible specialization, program composition and compression. The toolkit runs independently of Doppler, Fawn and Reploid.
 
-[Start here](docs/SURFACES.md) to **compare models**, **edit the web game**
-or **check an Inkling claim**. The [repository layout](docs/REPOSITORY_LAYOUT.md)
-covers installation and recovery. [Architecture](docs/ARCHITECTURE.md) maps
-ownership and dependencies.
+[Start here](docs/SURFACES.md) · [Intent](INTENT.md) · [Goals](GOALS.md) · [Component map](CATSCAN.md)
 
-[Glossary](docs/GLOSSARY.md) · [Documentation](docs/README.md) ·
-[Research goals](GOALS.md) · [Catalogue roadmap](projects/algorithm_solver/catalogue/ROADMAP-v1.md)
+## Quickstart: Toolkit and Multi-Engine Comparison
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/qwen-b1-development-card-dark.svg">
-  <img src="assets/readme/qwen-b1-development-card-light.svg" alt="The adapter beat warm KV. The plain classifier beat both. Qwen 3.5 0.8B development run (seed 1103, 48 tables, 768 questions): plain classifier 747/768 (97.3%, +1.0 pt vs adapter, inside 5-pt margin, 187 ms/q), readout adapter 739/768 (96.2%, +5.1 pts vs warm KV, 255 ms/q, 92-184 KB), warm KV 700/768 (91.1%, 246 ms/q, 32.4 MB median)." width="100%">
-</picture>
+From the repository root, install `gamma-core` and `gamma-toolkit` in a
+Python 3.10 or newer virtual environment. Help works without model weights.
 
-## Try it
-
-- **BITS (program composition):** pick a vocabulary and compose a program at [256.one/labs/two-button](https://256.one/labs/two-button/).
-- **Browser token game** — [Play online](https://gamma-web-game.web.app/) or
-  [serve the static app locally](apps/web/README.md#development-static-only).
-- **Python CLI** — [Install both packages](docs/REPOSITORY_LAYOUT.md#install-the-python-toolkit),
-  then run `gamma help comparison` or `python -m gamma help comparison`.
-  Help needs no model. Comparing predictions requires two provisioned models
-  whose backends expose logits. See the [comparison example](gamma/comparison/README.md).
-
-## What is verified
-
-- **Completed:**
-  - **BITS promotion (80 qualified JavaScript programs):** reduced selections from `10,155` to `9,910` (`-2.41%`) and size from `13,002` to `12,798` bytes ([promotion receipt](projects/algorithm_solver/literals/guides-joint80-v2/README.md) · [promotion rules](projects/algorithm_solver/literals/BITS_PROMOTION.md)).
-  - **Qwen 3.5 0.8B B1 development run (seed 1103, 48 tables, 768 questions; exploratory split, not a confirmation):** the plain classifier (`probe_bare`) scored `747/768` (`97.3%`, `+1.0 pt` vs adapter, `90% CI +0.1 to +2.1`, inside the 5-point margin; `187 ms/q` median; retained bytes not reported in receipt), the readout adapter (`ra_bare`) scored `739/768` (`96.2%`, `+5.1 pts` vs warm KV; `255 ms/q`, `+9 ms` slower than warm KV; `92-184 KB`), and warm KV (`kv_ctx`) scored `700/768` (`91.1%`; `246 ms/q`; `32.4 MB` median) ([results](projects/reconfiguration/query_swiglu_fastweight_v5/RESULTS.md) · [development protocol](projects/reconfiguration/query_swiglu_fastweight_v5/protocol_v5_draft.json) · [tracked receipt JSON](.work/query-swiglu-fastweight-v5/qwen35_08b_dev1103_k20_readout_adapter.json)).
-- **Closed / Open:**
-  - **Closed:** Track B2 (self-improving proposer) closed after tying trained constants `4-4`; `enwiki9` compression is retired and archived.
-  - **Open:** locked MiniCPM4 B1 confirmation run is in progress (separate from the Qwen 3.5 0.8B development run above); original compact-library `M1` remains unmet.
-
-## Python CLI
-
-Use the installed `gamma` command or `python -m gamma`. Both call
-[`gamma.cli.main`](gamma/cli.py). The root [`gamma.py`](gamma.py) is kept for
-[compatibility](docs/REPOSITORY_LAYOUT.md#compatibility-launchers).
-
-| Surface | Command or link | Use |
-| --- | --- | --- |
-| Game and chat | `gamma game` | Explore next-token prediction and model choices. |
-| Comparison | `gamma comparison` | [Compare next-token predictions](gamma/comparison/README.md). |
-| Benchmarking | `gamma benchmark` | Measure throughput, latency, output quality, or code generation. |
-| Mind Meld | `gamma mind-meld` | Coordinate and route across active model engines. |
-| State-log context | `python -m gamma.core.state_context events.txt --query 'READ REG_03 =>'` | Keep the requested state's source dependencies while discarding irrelevant events. |
-| Integrations | [`integration guide`](docs/integration-guide.md) | Connect APIs, MCP, and external backends. |
-
-For workload options, ask the installed command for help.
-
-```bash
-gamma help benchmark
-gamma help codegen
-gamma comparison --help
-gamma mind-meld --help
+```sh
+python3 -m pip install ./gamma-core .
+export GAMMA_WORKSPACE="$PWD"
+python3 -m gamma help comparison
+python3 -m gamma help mind-meld
+python3 -m gamma help game
 ```
 
-The [state-log compiler](gamma/core/state_context.py) runs on CPU without a model.
-It supports explicit `SET`, `UPDATE`, `COPY` and integer `ADD` records, retaining
-original lines and source hashes for the requested `READ`. Its JSON output
-contains the compacted prompt and evidence references; `--prompt-only` prints
-the prompt, while `--read-state` also returns an exact symbolic answer. Unknown
-operations, inconsistent examples and unsupported queries fall back to the
-original prompt; exact-answer mode rejects them. This is structured context
-preprocessing, not a learned transformation or general-language interpreter.
+Set `GAMMA_WORKSPACE` to locate models and checkout tools. Provision
+two models and install their backends separately. PyTorch, MLX, llama.cpp
+and vLLM have engine adapters. Comparison requires raw next-token scores
+called logits. Text-only HTTP wrappers cannot supply them.
 
-## Evidence and method
+```sh
+python3 -m gamma comparison
+```
 
-SAME-R means **Swappable Approaches under Matched Evaluation and Replication**.
-It changes the approach while holding the evaluation benchmark, success metric,
-objective, control environment, and replication contract fixed. The method
-helps attribute a measured change to the approach; it does not make a weak
-benchmark or an incomplete replication valid.
+[Installation](docs/REPOSITORY_LAYOUT.md) · [Engine setup](gamma/engines/README.md) · [Comparison example](gamma/comparison/README.md) · [Mind Meld](gamma/mind_meld/README.md)
 
-Fix the dataset, budget and baseline before a run. Keep results separate from
-the protocol and preserve failures alongside gains.
+## Architecture: Toolkit, Research Contracts, and Evidence
 
-For each experiment, record the named baseline, changed inputs, evaluation set,
-metric, runtime, and replication result. The [SAME-R protocol](projects/samer/README.md)
-defines the experiment contracts. The [benchmarking guide](docs/BENCHMARKING.md)
-defines the comparison and performance workflow.
+The CLI and shared Python libraries support experiments.
+Applications have their own entry points. Each study fixes its dataset,
+metric, budget and baseline before evaluation. Preserve run receipts,
+including failures, so readers can trace each scoreboard result to its
+original conditions.
 
-## Long-term vision
+Gamma maintains Gammatron, a standalone JavaScript service for workspace
+coordination and recovery. It runs on stock Chromium by default. Fawn owns
+the optional browser build and Doe handles GPU execution when selected.
+The workspace imports no research code.
 
-Gamma is intended to become a shared workbench for model and algorithm behavior
-research: interactive experiments for inspection, repeatable benchmarks for
-comparison, and controlled training, routing, or algorithm trials for capability
-changes. Results should remain tied to the exact model or algorithm, prompt or
-dataset, runtime, metric, and replay needed to inspect them.
+```mermaid
+flowchart TB
+    accTitle: Workbench authority and evidence flow
+    subgraph R["Contracted research"]
+        C["Pinned contract and dataset"] --> S["Study in projects/"]
+    end
+    subgraph T["Supported toolkit and apps"]
+        A["gamma · gamma-core · apps/"]
+    end
+    C --> A
+    subgraph E["Retained evidence and archives"]
+        B["Append-only receipts"] --> Q["Qualification tables"]
+        H["Retired studies · enwiki9"]
+    end
+    A --> B
+    S --> B
+    subgraph P["Independent runtimes · No study imports"]
+        W["Gammatron workspace"] -->|Optional| F["Fawn and Doe"]
+        N["Reploid"] -->|Model adapter| D["Doppler"]
+    end
+```
 
-## Limits and current status
+[Architecture](docs/ARCHITECTURE.md) · [Toolkit](gamma/) · [Core primitives](gamma-core/README.md) · [Applications](apps/README.md) · [Research projects](projects/README.md) · [Workspace](projects/workspace/README.md)
 
-Gamma does not turn a benchmark result into a general model claim. Distillation,
-RLVR, routing, custom kernels, and prompt changes remain separate experiment
-variables unless a study explicitly combines them. Engine-specific setup may
-require local GPU, API, or backend configuration; see
-[`gamma/engines/README.md`](gamma/engines/README.md). Model weights are not
-installed automatically.
+## Research Tracks: Verified Findings vs. Open Hypotheses
 
-## Projects, applications and shared code
+**Active.** Inkling studies reversible weight edits. Rung 2 results include
+compact edits and exact rollback of quantized weights. Goals G1–G6 remain
+open. Rung 3 requires a reproducible advantage over strong alternatives,
+including prompting and separate adapters, at matched quality or cost.
 
-- [Research projects](projects/README.md) indexes the maintained studies, their tools and retained evidence.
-- [Applications](apps/README.md) lists each independently runnable app.
-- [Gamma](gamma/) provides the Python CLI, engines and model tools. [Gamma Core](gamma-core/README.md) supplies primitives shared by Gamma and Flux.
-- [Repository layout](docs/REPOSITORY_LAYOUT.md) covers installation, compatibility commands and the path history. [Developer tools](tools/README.md) lists operator commands.
+**Archived.** Algorithm Solver explored BITS vocabularies from 4 to 12 bits.
+After `3525aea16`, composition paused. D1–D3 prioritized solutions, independent
+qualification and retrieval. Gamma archived enwiki9 on 2026-10-08 and
+formally retired it on 2026-11-26. Lower loss or a smaller encoding alone cannot establish
+a new capability.
 
-## Read next
+[Inkling findings](projects/self_transform/GOALS.md) · [Rollback experiment](projects/self_transform/inkling_warp_v8/README.md) · [Research milestones](projects/self_transform/INTENT.md) · [Algorithm Solver contract](projects/algorithm_solver/contracts/algorithm_solver_goals_v2.json) · [BITS checkpoint](GOALS.md#historical-owner-priority-2026-10-25) · [Archive](projects/enwiki9/workbench/README.md) · [Retirement record](projects/enwiki9/operations/runtime/project_status.json)
 
-- [Documentation index](docs/README.md)
-- [Architecture](docs/ARCHITECTURE.md)
-- [Benchmarking guide](docs/BENCHMARKING.md)
-- [SAME-R protocol](projects/samer/README.md)
-- [Verifier-guided learning](docs/VERIFIER_GUIDED_LEARNING.md)
-- [Integration guide](docs/integration-guide.md)
+## Component Index and Guides
 
-## License
+Use the generated index to find the charter for the component you plan
+to change. The integration guide covers engines and MCP. Each standalone
+application documents its own setup.
 
-[MIT License](LICENSE)
+[Component index](docs/COMPONENT_INDEX.md) · [Integration guide](docs/integration-guide.md) · [Token game](gamma/game/README.md) · [Mandate 2038](apps/mandate-2038/README.md) · [Contributing](AGENTS.md) · [MIT license](LICENSE)
