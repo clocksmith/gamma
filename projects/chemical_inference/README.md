@@ -21,7 +21,7 @@ Everything needed is in this folder. Read in this order.
 | Step | Read | Question to attack |
 | --- | --- | --- |
 | 1 | [PREFILL](PREFILL.md), then [`interface/`](interface/surface.py) | Can one exposure and one image yield a useful draft? |
-| 2 | [CONCEPTS](CONCEPTS.md) | Which idea is wrong, or already done? Is the first test in section 9 the right one? |
+| 2 | [CONCEPTS](CONCEPTS.md) | Which idea is wrong, or already done? Are the tests in section 9 the right ones, in the right order? |
 | 3 | [G3](G3.md) and the [ledger](ledger/ledger.md) | Which input or missing rival changes the decision? |
 | 4 | [PROTOCOL](PROTOCOL.md), then [`sim/`](sim/README.md) | Do the simulators do what the protocol says? |
 
