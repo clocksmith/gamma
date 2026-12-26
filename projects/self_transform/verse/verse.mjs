@@ -6,7 +6,7 @@
 //        TRY=1 asks one request that is not in the test, with a thought, to see that asking works
 import fs from 'node:fs'; import { createHash } from 'node:crypto';
 
-export const ARMS = ['once', 'shown', 'thought'], LIMIT = 1200, STAGE = 12, MINUTES = 60;
+export const ARMS = ['once', 'shown', 'thought'], LIMIT = 1200, STAGE = 12, MINUTES = +(process.env.MINUTES ?? 60);
 const DICTIONARY = '81917843c7f44ce2b094ac63873c2c7a4cf802040792c455ba3ca406891c3d22';
 const task = (lines, about, scheme, low, high, word) => ({ lines, scheme, low, high, word, ask: `Write a poem of ${lines} lines ${about}. The rhyme scheme is ${scheme}. Each line has ${low} to ${high} syllables. Use the word "${word}" in it. No two lines end in the same word. Reply with the poem only.` });
 // [lines, what about, scheme, syllables from, to, a word it must hold]
@@ -63,8 +63,19 @@ export function decide(files, rows, n) {
   return v.said === 'ask for the thought' ? { ...v, said: 'undecided: the thought was not asked' } : v;
 }
 
+// SECOND.md: the other 12 requests on their own, by a rule fixed after the first stage ran out of time and before any of these was asked.
+// `ends` is the reviewer's idea: two examples again, but the last word of each line is listed before the poem.
+export const SECOND = ['once', 'shown', 'ends', 'thought'], LIST = ask => ask.replace('Reply with the poem only.', 'First list the last word of each line, in order, in one line with commas. Then leave a line empty and write the poem, and nothing after it.');
+const listed = good => good.split('\n').map(x => of(x).at(-1)).join(', ') + '\n\n' + good, poem = (arm, answer) => arm === 'ends' ? answer.trim().split('\n').slice(1).join('\n') : answer;
+export function second(file, rows) {
+  const ids = REQUESTS.slice(STAGE).map(q => q.id), stopped = file.find(r => r.stopped)?.stopped, has = arm => rows.filter(r => r.arm === arm).map(r => r.id).sort().join(), right = Object.fromEntries(SECOND.map(a => [a, rows.filter(r => r.arm === a && r.right).length]));
+  if (stopped || !file.at(-1)?.done || rows.length !== SECOND.length * STAGE || SECOND.some(a => has(a) !== [...ids].sort().join())) return { n: STAGE, right, said: 'undecided: ' + (stopped ?? 'not a whole stage') };
+  const cheap = Math.max(right.once, right.shown, right.ends);
+  return { n: STAGE, right, said: cheap >= 10 ? 'closed: cheap help is enough' : right.thought >= cheap + 3 ? 'room for a LoRA: only the thought helps' : Math.max(cheap, right.thought) <= 6 ? 'room for a LoRA: nothing helps' : 'closed: no clear room' };
+}
+
 const read = f => fs.readFileSync(f, 'utf8').trim().split('\n').map(x => JSON.parse(x));
-const byId = new Map(REQUESTS.map(q => [q.id, q])), mark = r => { const said = r.closed === false ? 'cut: the thought has no end' : !r.ended ? 'cut: the answer has no end' : fault(byId.get(r.id), r.answer); return { ...r, right: said === null, said }; };
+const byId = new Map(REQUESTS.map(q => [q.id, q])), mark = r => { const said = r.closed === false ? 'cut: the thought has no end' : !r.ended ? 'cut: the answer has no end' : fault(byId.get(r.id), poem(r.arm, r.answer)); return { ...r, right: said === null, said }; };
 
 async function run(out, ready, stage) {
   if (fs.existsSync(out)) throw Error('a new file');
@@ -72,7 +83,7 @@ async function run(out, ready, stage) {
   const mine = process.env.TRY ? [] : REQUESTS.slice((stage - 1) * STAGE, stage * STAGE), start = Date.now(), note = x => { fs.appendFileSync(out, JSON.stringify(x) + '\n'); return x; };
   try { const tab = await tabs.open('original'); note({ stage, ...tab.facts });
     if (process.env.TRY) for (const ids of [asks.get('thoughttry')]) { const r = await tab.ask({ ids, stop: [stop], after, end }, LIMIT); note({ answer: r.text, ended: r.ended, closed: r.closed, ...r.row }); }
-    try { for (const arm of process.env.TRY ? [] : ARMS) {
+    try { for (const arm of process.env.TRY ? [] : stage === 2 ? SECOND : ARMS) {
       if (arm === 'thought' && stage === 1 && verdict(rows, STAGE).said.startsWith('closed')) break;
       for (const q of mine) {
         if (Date.now() - start > MINUTES * 60e3) { note({ stopped: `${MINUTES} minutes are over` }); return; }
@@ -85,10 +96,12 @@ async function run(out, ready, stage) {
 
 const [first, ...rest] = process.argv.slice(2);
 if (first === '--make') fs.writeFileSync(rest[0], ARMS.flatMap(arm => REQUESTS.map(q => JSON.stringify({ arm, id: q.id, ask: q.ask, shown: arm === 'shown' ? SHOWN.map(s => ({ question: s.ask, thought: null, answer: s.good })) : [] }) + '\n')).join('') + JSON.stringify({ arm: 'thought', id: 'try', ask: SHOWN[0].ask, shown: [] }) + '\n');
+else if (first === '--make-second') fs.writeFileSync(rest[0], REQUESTS.slice(STAGE).map(q => JSON.stringify({ arm: 'ends', id: q.id, ask: LIST(q.ask), shown: SHOWN.map(s => ({ question: LIST(s.ask), thought: null, answer: listed(s.good) })) }) + '\n').join(''));
 else if (first === '--check') {
   const [k, t] = SHOWN, bad = [[k, k.good.replace('song', 'tune'), 'rhyme'], [k, k.good.replace('ring', 'sing'), 'same'], [k, k.good.replace('kitchen', 'table'), 'word'], [k, k.good.replace('The kitchen shakes, ', 'The whole of the old kitchen shakes, '), 'syllables'], [k, k.good + '\nThe end', 'form'], [t, k.good, 'form'], [t, t.good.replace('gain', 'grow'), 'rhyme'], [k, k.good.replace('song', 'zxqong'), 'unknown'], [k, '', 'form']];
   let faults = 0; for (const s of SHOWN) if (fault(s, s.good)) { faults++; console.log(fault(s, s.good), '\n' + s.good); } for (const [q, x, why] of bad) if (!fault(q, x)?.startsWith(why)) { faults++; console.log('expected', why, 'got', fault(q, x)); }
   for (const [a, b, want] of [['night', 'light', 1], ['tree', 'memory', 1], ['rain', "train's", 0], ['caught', 'hot', 1], ['door', 'car', 0], ['door', 'floor', 1], ["desk's", 'desks', 1], ["bus's", 'buses', 1], ['sea', 'tea', 1], ['love', 'move', 0], ['orange', 'door', 0], ['showers', 'flowers', 1], ['walking', 'talking', 1], ['walking', 'ring', 0], ['away', 'day', 1]]) if (rhyme(a, b) !== !!want) { faults++; console.log(a, b, 'rhyme', !want); }
+  for (const q of SHOWN) if (fault(q, poem('ends', listed(q.good))) || LIST(q.ask) === q.ask) { faults++; console.log('ends', q.ask); }
   if (new Set(REQUESTS.map(q => q.id)).size !== 24 || REQUESTS.some(q => q.scheme.length !== q.lines || !say(q.word))) { faults++; console.log('a request'); }
   const v = (o, s, t, n = 12) => verdict([['once', o], ['shown', s], ...t === undefined ? [] : [['thought', t]]].flatMap(([arm, r]) => Array.from({ length: n }, (_, i) => ({ arm, id: REQUESTS[i].id, right: i < r }))), n).said;
   for (const [got, want] of [[v(10, 2), 'closed'], [v(9, 9), 'ask'], [v(5, 6, 9), 'go on'], [v(5, 6, 8), 'closed'], [v(2, 6, 6), 'go on'], [v(9, 4, 7), 'closed'], [v(10, 12, 18, 24), 'room in cost'], [v(9, 12, 12, 24), 'room in quality'], [v(20, 3, 24, 24), 'closed'], [v(10, 13, 18, 24), 'closed']]) if (!got.startsWith(want)) { faults++; console.log('rule', got, 'instead of', want); }
@@ -99,6 +112,8 @@ else if (first === '--check') {
     ['a request twice', d([...whole.slice(0, -1), whole[12]], end), 'undecided'], ['a request of the other stage', d([...whole.slice(0, -1), { arm: 'shown', id: REQUESTS[12].id, right: true }], end), 'undecided'], ['one stage read as two', d([...whole, ...some('thought', 9)], end, 24), 'undecided'],
     ['closed early, 10 of 12 at once', d([...some('once', 10), ...some('shown', 2)], end), 'closed: Inkling does it at once'], ['whole, with the thought', d([...whole, ...some('thought', 9)], end), 'go on'], ['whole, no room', d([...whole, ...some('thought', 8)], end), 'closed: no clear room'],
   ]) if (!got.startsWith(want)) { faults++; console.log(what, 'gives', got, 'instead of', want); }
+  const other = (o, s, t, last = end, e = 0) => { const rows = [['once', o], ['shown', s], ['ends', e], ['thought', t]].flatMap(([arm, r]) => Array.from({ length: 12 }, (_, i) => ({ arm, id: REQUESTS[12 + i].id, right: i < r }))); return second([...rows, last], rows).said; };
+  for (const [got, want] of [[other(1, 2, 6), 'room for a LoRA: only'], [other(10, 2, 12), 'closed: cheap'], [other(5, 6, 8), 'closed: no'], [other(5, 6, 6), 'room for a LoRA: nothing'], [other(1, 1, 9, late), 'undecided'], [other(1, 1, 9, end, 7), 'closed: no'], [other(1, 1, 9, end, 6), 'room for a LoRA: only'], [other(1, 1, 12, end, 10), 'closed: cheap'], [second([...whole, end], whole).said, 'undecided'], [second([], []).said, 'undecided']]) if (!got.startsWith(want)) { faults++; console.log('second rule', got, 'instead of', want); }
   try { verdict([], 0); faults++; console.log('no answers get a verdict'); } catch {}
   console.log(faults ? faults + ' faults' : 'all right'); process.exitCode = faults ? 1 : 0;
 } else if (first === '--read') {
@@ -106,4 +121,7 @@ else if (first === '--check') {
   const stage = +rest[0], files = rest.slice(1).map(read), rows = files.flat().filter(r => r.arm).map(mark), n = stage * STAGE, why = {}; if (![1, 2].includes(stage) || files.length !== stage) throw Error('usage');
   for (const r of rows) if (r.said) { const k = r.said.split(':')[0]; (why[r.arm] ??= {})[k] = (why[r.arm][k] ?? 0) + 1; }
   console.log(JSON.stringify({ ...decide(files, rows, n), why, answers: Object.fromEntries(ARMS.map(a => [a, rows.filter(r => r.arm === a).length])), tokens: Object.fromEntries(ARMS.map(a => [a, rows.filter(r => r.arm === a).reduce((s, r) => s + r.tokens, 0)])), minutes: Math.round(rows.reduce((s, r) => s + r.ms, 0) / 6e4), wrong: rows.filter(r => r.said).map(r => [r.arm, r.id, r.said]) }, null, 1));
+} else if (first === '--read-second') {
+  const file = read(rest[0]), rows = file.filter(r => r.arm).map(mark);
+  console.log(JSON.stringify({ ...second(file, rows), tokens: Object.fromEntries(SECOND.map(a => [a, rows.filter(r => r.arm === a).reduce((n, r) => n + r.tokens, 0)])), wrong: rows.filter(r => r.said).map(r => [r.arm, r.id, r.said]) }, null, 1));
 } else await run(first, rest[0], +rest[1]);
