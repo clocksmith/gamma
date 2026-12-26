@@ -106,8 +106,8 @@ Next, [one LoRA](odd_one_out/lora/PLAN.md) tries to replace the thought.
 [Does Inkling write rhyming verse to order?](verse/SECOND.md) The first 12 poems ran out of time, so
 there is no verdict. A second stage asks 12 others.
 
-[Where does Inkling stay weak, even after a thought?](weak_spots/PLAN.md) Locked. Twelve kinds of
-work, eight requests each. The last seven skills we looked at one by one didn't need training.
+[Where does Inkling stay weak, even after a thought?](weak_spots/RESULT.md) Nowhere that we found in
+twelve kinds of work: 49 of 60 right. So the search for a missing skill ends on this route, and G4 looks for the same answers at less cost.
 
 [Does a public LoRA write database queries better than stock Inkling at its best?](lora_function/quick/sql/RESULT2.md)
 Not clearly: 109 of 128 right against 104, writing about as much. Stock got there
