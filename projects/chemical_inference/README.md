@@ -4,6 +4,12 @@ Can a chemical system do useful inference more cheaply than silicon? **Nothing h
 
 [INTENT](INTENT.md) holds the owner's challenge and the rules. [GOALS](GOALS.md) holds the three milestones and the finish line. [PROTOCOL](PROTOCOL.md) is the contract between the seats. PICK #128 in Hatch points here.
 
+## Language model interface
+
+[Prefill, physical readout and token verification](PREFILL.md) defines a proposed
+four-token draft from one exposure and one image. The boundary arithmetic has
+synthetic checks. The material response and trained decoder remain untested.
+
 ## Where it stands
 
 As of 2026-12-24. No laboratory work has been done or approved.
