@@ -9,7 +9,7 @@ Triangle 2 has turned the weights that [passed on the processor](RESULT.md) into
 
 **What is timed.** Both run with the settings of Reploid's browser tab, which were made for the original. They keep 4 GiB of experts on the card and read the others from the disk when they are needed. So the times are about a computer that doesn't hold the whole model. They say nothing about Jupiter, which can hold it.
 
-**The questions.** They come from [the trial](RESULT.md) and get no thought. Both versions wrote the same 15 to 40 tokens on all of them on the processor, so both have the same work. A hash draws eight of the 32 such questions ([tab.mjs](tab.mjs)). They have 381 to 703 tokens. A second count of right answers isn't needed for this, and isn't made.
+**The questions.** They come from [the trial](RESULT.md) and get no thought. Both versions wrote the same 15 to 40 tokens on all of them on the processor, so both have the same work. A hash draws eight of the 32 such questions ([tab.mjs as it was then](https://github.com/clocksmith/gamma/blob/707520a5e/projects/self_transform/compact/tab.mjs)). They have 381 to 703 tokens. A second count of right answers isn't needed for this, and isn't made.
 
 **The order.** Six blocks, each with a freshly opened browser and model:
 
@@ -79,3 +79,5 @@ If both are equally fast and each question is a coin toss, one of them gets 7 of
 The copy wrote the recorded text on 4 of its 5 counted questions, the original on 4 of 4.
 
 **This run isn't repeated,** although the plan says that a broken run starts again. Another 40 minutes on the owner's computer would very likely end in "no difference in speed that shows", because of the settings and not of the models. A better test would give both the same limit for the peak of graphics memory and let each keep as many experts as fit under it. Seconds on an idle computer would decide, with the gigabytes read beside them. It needs a plan of its own, and first we have to find out why the copy's memory grows and why the request failed.
+
+**That test has [its own plan](FAIR.md).** The copy's memory grew because Doppler keeps used work buffers until the limit is near. Why the request failed is still unknown.
