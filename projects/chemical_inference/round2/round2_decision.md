@@ -27,6 +27,7 @@ The earlier canonical C_verified work prices exact silicon-verified state IDs in
 | [81](#wave-81-results) | Timed the trained Gemma head through 262,144 native IDs. The K4096 and K16384 8-bit models lose target support. | Measured CPU budgets grow with K. No tested staged model qualifies for a matched physical comparison. |
 | [82](#wave-82-results) | Three range and drive repairs pass the four fixed-prefix model screens at both widths and all three sampled reference errors. Measured the checked RAM bank selector. | Complete physical delivery and wall energy remain unmeasured. |
 | [83](#wave-83-results) | Floor-clamped 8-bit passed the full 262,144-token head model and completed all six eight-position own-prefix traces. Widened 9-bit hit its lower converter guard at full vocabulary. | Measured the 4,096-bank RAM selector and bracketed the modeled dark wall. Physical gates remain open. |
+| [84](#wave-84-results) | Tested programmed magnitude precision and paired conductance, score, and bank error on the full native floor8 model. Repriced head timing against a stronger exact one-core CPU rival. | Desk-model noise brackets and loaded clock budgets. Physical gates remain open. |
 
 The matched physical test combines the [Wave 47 observation protocol](#wave-47-desk-requirements) with the [Wave 72 reference witness](#wave-72-results-and-wave-73-scope) for the K1024 head. The receiver needs independent source, arrival, ADC, guard, and checked-RAM receipts, including failed offers, reset, latency and wall-plug energy. Measured task accuracy, token-law fidelity, and exact verified state-ID yield each retain their own output and cost boundary.
 
@@ -1538,3 +1539,49 @@ The resident codebooks took 2.159 ms to prepare for 8-bit and 7.021 ms for 9-bit
 The fresh K4096 and K262144 hybrid leaf models were tested at per-site dark exposure of 0.00025, 0.001, 0.0025, 0.005, 0.01, and 0.02 per race window. Conditional KL4 limits the worst-signed numerical wall to 0.007427 for K4096 floor-clamped 8-bit, 0.007609 for K4096 widened 9-bit, and 0.006277 for full-menu floor-clamped 8-bit. These are bracketed by the 0.005 and 0.01 sweep points and computed from the flat repaired light and guard model with the actual finite bank law, across the three signed points. The full-menu widened 9-bit converter has no qualified dark wall because range aborts already remove support. The signal-only four-step yield is reported separately from acceptance that includes dark-origin marks.
 
 With one site per resident native leaf token, a context consumes 1, 4, 16, or 64 4,096-site dies at K4096, K16384, K65536, or K262144. A reused 64-site leaf still needs every bank summary before selection and must retrieve, program, and settle the selected bank's scores. The model prices one fully active context in B32. Physical Wx, code capture and transfer, leaf programming and timing, and wall energy remain unmeasured. Physical Gate A, Gate B, and canonical `C_verified` retain their previous evidence status.
+
+## Wave 84 results
+
+### Programmed rails and bank summaries
+Eight fresh contexts supplied 32 fixed teacher prefixes for the unrestricted 262,144-token Gemma 3 270M head. The exact FP16 digital reference used 640 hidden features. The floor-clamped hybrid used the inherited dual-rail Wx model, exact retained-score bank LSE before its added bank error, and the previously qualified modeled leaf at baseline dark exposure. Programming bits count magnitude bits with a separate sign.
+
+| Control | Nominal accepted P4 | Nominal conditional / all-attempt KL4, nat | All three signed points pass |
+|---|---:|---|---|
+| 8-bit magnitude anchor | 0.983331 | 0.098132 / 0.114942 | Yes |
+| 6-bit magnitude | 0.983331 | 0.157219 / 0.174029 | Yes |
+| 4-bit magnitude | 0.983331 | 1.563197 / 1.580006 | No |
+| 8-bit with unconverted bank LSE | 0.983331 | 0.092317 / 0.109126 | No |
+
+The unconverted bank control had 9 analytically positive banks that the finite midpoint sampler could not select. The maximum missing digital target mass was 2.51e-17 per offer. Its analytical KL values in the table are finite. KL against the executed finite law is infinite, so it fails the support screen.
+
+The device mismatch applies a fixed signed conductance scale per programmed weight and sign rail. Each offer has its own normalized thermal score field. A fixed bank offset and an independent per-read bank error enter before floor8. The relative conductance scale and the score or bank RMS in nat describe different modeled errors.
+
+| Synthetic mechanism | Last passing / first failing tested dose across signed points | First failing screen |
+|---|---|---|
+| Quenched conductance mismatch | 0.0578125 / 0.059375 | Conditional KL4 |
+| Per-offer score noise | 0.3125 / 0.321875 | Conditional KL4 |
+| Static bank LSE offset | 0.35 / 0.359375 | Conditional KL4 |
+| Per-read bank LSE error | 0.359375 / 0.36875 | Conditional KL4 |
+| Joint static and read bank LSE | 0.2375 / 0.246875 | Conditional KL4 |
+| 6-bit combined noise path | 0.2875 / 0.3 | Conditional KL4 |
+
+Doses are relative RMS for conductance, nat RMS for direct score or one bank-noise source, and a dimensionless multiplier for the combined path. Combined dose one applies 5% conductance mismatch and 0.50 nat each to score, static bank, and read bank perturbations on 6-bit rails. The table reports fixed realizations and sampled biases −0.25, 0, +0.25 nat. A bracket gives the first witnessed failure interval on that path.
+
+The quenched bracket corresponds to mean post-rail score errors of 0.298–0.306 nat RMS. The paired bank bracket corresponds to 0.336–0.349 nat for the mean per-head RMS of the summed LSE perturbation. The independent B audit reconciled all 24 refinement points with the frozen scores.
+
+C independently checked 1,536 signed held-out witness offers, restoring the exact programmed-wave rail sample and all CDF choices and finite midpoint support on the exported banks. The maximum per-offer race probability or KL discrepancy was 3.7e-15.
+
+### Checked-RAM benchmark and revised time budget
+
+| K | One-core B1 median, ms | One-core B32 group median, ms | B32 amortized, ms/token | B1 / B32 10× budget, µs/token |
+|---:|---:|---:|---:|---:|
+| 4,096 | 1.249461 | 15.400900 | 0.481278 | 124.946 / 48.128 |
+| 16,384 | 4.989459 | 61.815295 | 1.931728 | 498.946 / 193.173 |
+| 65,536 | 19.701341 | 240.355885 | 7.511121 | 1970.134 / 751.112 |
+| 262,144 | 78.337115 | 960.125056 | 30.003908 | 7833.712 / 3000.391 |
+
+The timed cohort had 312 groups, 4,776 native receipts, and 333,373,440 exact FP16 logit checks. The B1 winner accumulates FP16 storage in FP64 with NEON. B32 converts compact FP16 panels within the timed group and applies FP64 DGEMM. The full matrix is exactly 335,544,320 bytes, or 320 MiB. An ideal shared B32 read amortizes to 10,485,760 bytes per request, with the floor conditional on weights making one full transit and on an attained bandwidth.
+
+The measured digital rival also uses a finite 52-bit sampler. At full vocabulary it makes 83,667 positive token-prefix outcomes unreachable across the 41 timing inputs, with maximum missing analytical mass of 4.23×10⁻¹³ per input. Exact sums of the binary64 exponential weights confirm that all 1,620 paid outputs for the selected kernels stay fixed under any refinement of their realized uniform buckets. The full-support version has no measured runtime.
+
+At the full vocabulary the paid signal-only model clock drops to 57.607 ms B1 and 21.975 ms per fully active B32 context. These prices use the measured selector and the prior illustrative 8 µs upstream allowance. Multi-core timing remains pending under the original single-core resource limit. Noise and clock results remain desk-model evidence. Physical Gate A, Gate B and canonical `C_verified` retain their previous evidence status.
