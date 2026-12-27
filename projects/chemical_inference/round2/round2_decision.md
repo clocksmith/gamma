@@ -928,3 +928,29 @@ All four cross-cohort nominal intervals intersect for the corresponding method a
 ## Wave 58 scope
 
 The next bounded CPU test compares direct seam tempering with an auxiliary bulk-temperature exchange path. It will keep the same target slice and exact controls, charge every auxiliary replica and test joint seam and energy movement at matched CPU cost.
+
+
+## Wave 58 results
+
+The finite K6 target and its 17 seam amplitudes stay at g=2.02. The rival adds two complete auxiliary slices at g=0.70 and 1.40 for 51 active replicas per ladder. Samples from either auxiliary slice contribute no terms to the target ratio. Signed product-ensemble exchange passed independent small-state balance, archive and purity checks. Both cohorts met the registered exact-control launch criteria. The largest pooled point error over ten exact-control rows was 0.05927 nats in A and below 0.018 in B. Nominal exact-value containment was nine of ten in A and ten of ten in B.
+
+Each method uses 16 ladders at 2.4 trajectory CPU seconds per ladder and pays the target reduction. A uses a fixed 400-cycle burn and individual-ladder jackknife intervals. B uses a 20% timed burn and four-batch jackknife intervals. The cohorts are compared within their respective designs.
+
+| Cohort | Square side | Method | Log ratio (nats) | Nominal 95% half-width (nats) | Retained target cycles per knot | CPU s including reduction |
+|---|---:|---|---:|---:|---:|---:|
+| A fixed burn | 12 | Direct seam | -4.45860 | 0.03577 | 215,712 | 38.506 |
+| A fixed burn | 12 | Bulk + seam | -4.47709 | 0.06439 | 49,914 | 38.455 |
+| A fixed burn | 13 | Direct seam | 3.21054 | 0.03057 | 179,520 | 38.491 |
+| A fixed burn | 13 | Bulk + seam | 3.11940 | 0.06851 | 41,370 | 38.450 |
+| B timed burn | 12 | Direct seam | -4.42284 | 0.04086 | 117,219 | 38.452 |
+| B timed burn | 12 | Bulk + seam | -4.50436 | 0.16620 | 39,137 | 38.449 |
+| B timed burn | 13 | Direct seam | 3.20511 | 0.06446 | 98,777 | 38.442 |
+| B timed burn | 13 | Bulk + seam | 3.16562 | 0.07176 | 33,249 | 38.451 |
+
+The rival widens nominal intervals at both sizes in both cohorts while retaining 23% to 34% as many target cycles. It yields real exchanges with lower couplings, but completes only 7 and 0 cold–hot–cold trips in A and 6 and 1 in B at sizes 12 and 13. In the B square runs, 0.70↔1.40 exchanges accept on 113 of 332,639 retained attempts at side 12 and 37 of 282,608 at side 13. The A and B nominal intervals intersect for all four corresponding square comparisons, with different burn and uncertainty conventions. Neither tolerable bias nor verified square coverage has been established for either accuracy band. Neither gate advances.
+
+The tracked report records cohort metrics and hashes for the full archives. The independent host reductions replayed 224 ladders from each cohort, including their exact controls. The checked archive retains detailed target traces, exchange counts, reduction times, and distinct estimator and exploratory diagnostics.
+
+## Wave 59 scope
+
+The next bounded CPU falsifier keeps the 17 target knots and gives only three of those knots auxiliary bulk-temperature paths with closer coupling steps. This compares a 29-slot sparse product ensemble with direct seam tempering. It charges all replica work and checks whether target-slice sample yield and precision improve under the same total CPU budget.
