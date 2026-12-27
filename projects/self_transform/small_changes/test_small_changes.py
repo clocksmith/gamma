@@ -59,6 +59,7 @@ class Rule(unittest.TestCase):
         go = [w for w in range(13) if rule.verdict(12 - w, w, 0).startswith('go on')]
         self.assertEqual(go, list(range(3, 10)))
         self.assertEqual([rule.verdict(12 - 3 - c, 3, c)[:2] for c in range(5)], ['go', 'go', 'go', 'go', 'no'])
+        self.assertEqual([rule.verdict(r, 5, 2)[:4] for r in (2, 3)], ['stop', 'go o'])  # some right only after a cut
 
     def test_counts(self):
         def read(kinds, marks=None):
@@ -72,7 +73,7 @@ class Rule(unittest.TestCase):
                 return out
         kinds = [('whole', True)]*5 + [('whole', False)]*2 + [('none', False)] + [('thought cut', False), ('answer cut', False), ('thought cut', True), ('none', True)]
         out = read(kinds)
-        self.assertEqual({k: v for k, v in out.items() if k != 'said'}, dict(right=7, wrong=3, cut=2, right_after_a_cut=1, without_a_thought=2))
+        self.assertEqual({k: v for k, v in out.items() if k != 'said'}, dict(right=6, wrong=3, cut=2, right_after_a_cut=1, without_a_thought=2))
         self.assertTrue(out['said'].startswith('go on'))
         for bad in (kinds[:11], kinds + kinds[:1]):
             with self.assertRaises(SystemExit):
