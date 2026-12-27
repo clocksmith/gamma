@@ -1095,7 +1095,7 @@
     "track3_fixed_hardware.py": "74b810471a1b453e0667b69bfabd41e1784fad74913a1ac51f1190202e498e0e",
     "track_a_notes.md": "653b339a0eaa8ad44a524512034b16f139b1c82ef3ff06534141441c4fd4c7e8"
   },
-  "status": "wave40_fixed_bias_CPU_checks_complete_wave41_long_rollout_active",
+  "status": "wave41_long_rollout_CPU_checks_complete_wave42_detector_attribution_active",
   "test_scorer_sha256": "eec26f6aadf0fa4fbf51eec50f9b5075a0fe2b558e3b6526cc8b878d64c4066c",
   "verification": {
     "project_tests_passed": 242,
@@ -144513,7 +144513,386 @@
     "wave39_published_commit": "7e23f2f1575c91bffd3af9efbfe945da92aec93b"
   },
   "wave41": {
+    "consolidated_pins": {
+      "/mnt/storage/scratch/tri6-a-counters.4mvpBq/wave41_long_rollout/kinetic_worker_wave41.py": "5fb5b4d2284675a8c647d7883e4039e0bc2f53a92bede4e602abb3eaca9a33c3",
+      "/mnt/storage/scratch/tri6-a-counters.4mvpBq/wave41_long_rollout/prepare_wave41_tokens.py": "d9590e20d1f167ee67684fce9af2cda8141cb6de1c054ce3af95f4f48bf57b98",
+      "/mnt/storage/scratch/tri6-a-counters.4mvpBq/wave41_long_rollout/run_wave41_native_prefixes.py": "15e1765563a73305cb3fa1f94b99d791b827d462b45940e7ceff862e11b70e7f",
+      "/mnt/storage/scratch/tri6-a-counters.4mvpBq/wave41_long_rollout/verify_wave41_archive.py": "b3d778db2d04f55209d4e8d8fd7f0f1090b37db48fbe61ea8b5da09401bd9cb2",
+      "/mnt/storage/scratch/tri6-a-counters.4mvpBq/wave41_long_rollout/wave41_6a_report.md": "c55801dc4802e199ae84befe8c1e7db9d4cf1d807eee1f45c543701e7252e89a",
+      "/mnt/storage/scratch/tri6-a-counters.4mvpBq/wave41_long_rollout/wave41_eight_token_design.json": "bae90a14dec1954d2b45a33e7ea5b903c5693e0045f6151b69013a93e31b9238",
+      "/mnt/storage/scratch/tri6-a-counters.4mvpBq/wave41_long_rollout/wave41_native_prefix_bank.npz": "dc0172ea641537de80bbe6c470adb7a6b9543774da70c4c033882190c748f5be",
+      "/mnt/storage/scratch/tri6-a-counters.4mvpBq/wave41_long_rollout/wave41_rollout_replay.json.gz": "2ac1d6fe1bd156f4513a48d6802ce019850b57b7d9c2c0f0bc34b0572b6cb61c",
+      "/mnt/storage/scratch/tri6-a-counters.4mvpBq/wave41_long_rollout/wave41_rollout_results.json": "4c69b4611ce7cfdadc811593978e7b0e68c80135de519fbeec3628efe8ec021e",
+      "/mnt/storage/scratch/tri6-a-counters.4mvpBq/wave41_long_rollout/wave41_token_lock.json": "451c01baa2a4ffcfbbb905aceb8323fc58e7a1f69ee20a4e279a0f3147a651bb",
+      "/mnt/storage/scratch/tri6-b-wave41-long-rollout.aG51RF/eight_step_kinetic.py": "6743e7d692fc2d19393efdfbc1756d33250397b8fe4531ae5fec6993d857ecf6",
+      "/mnt/storage/scratch/tri6-b-wave41-long-rollout.aG51RF/eight_step_kinetic_prereg.json": "07044bb66535023292a6f44d567bcc1ad49d42004d53d21851f2e31cebc6ccd7",
+      "/mnt/storage/scratch/tri6-b-wave41-long-rollout.aG51RF/eight_step_replay_checks.json": "9618fd653e2becb4143dd0cfe24a6f943fceb1e460457d3ac48de086a1769ea9",
+      "/mnt/storage/scratch/tri6-b-wave41-long-rollout.aG51RF/test_eight_step_replay.py": "e2f8c05d667e8807404a248e967125e73d97bfed65837a392154aed0fc27a038",
+      "/mnt/storage/scratch/tri6-b-wave41-long-rollout.aG51RF/verify_eight_step.py": "83caa75e9d114ffae9fa75845aea73c3b9e7c40d0efd535b3e937114272e6bc1",
+      "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave41_archive_verify.json": "e25a133b7d223bf07f093841527265731818f04a5d2024aab913bd77741f26ad",
+      "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave41_backbone_replay.json": "d0437a3f3fccb167c8244b7ec8368d8b098ce4088905be6d7f653f4868062080",
+      "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave41_backbone_replay.py": "230cc9b412b3bf81a4114c9aa2040c2c11f8398ffaa0b17add23530936031518",
+      "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave41_eight_step_rollout_scope.json": "19ce723b2960b6f0c7416585a049c36985170d8963714431840046659af914bd",
+      "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave41_lock_structural_replay.json": "14fae6c786f5cb34130eaa9043ef22e4751a8c96ed1f084d6ecfa58a433d6061",
+      "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave41_lock_structural_replay.py": "838eaf5ed10f125ec05aef57a4235c6da28847225ba1e2736250c0bc9eb77168"
+    },
     "evidence_qualified_gate_pass": false,
+    "gate_status": "All eight tokens were generated at matched restricted K64 support. The nominal fidelity comparison is conditional and CPU modeled. This provides neither physical state identification nor a measured matched C_verified cost ratio.",
+    "independent_archive_offer_and_metrology_replay": {
+      "categorical_samples": 768,
+      "distinct_prefixes": 386,
+      "finite_KL_terms": 512,
+      "free_regulated_acquisition_accuracy_pass_failed": 0,
+      "free_regulated_metrology_failed": 0,
+      "free_regulated_metrology_offers": 256,
+      "free_regulated_output_range_pass_failed": 0,
+      "free_regulated_reset_accuracy_pass_failed": 0,
+      "free_regulated_source_compliance_pass_failed": 0,
+      "gold_witnesses": 8,
+      "offers": 1280,
+      "reference_prefix_regulated_acquisition_accuracy_pass_failed": 0,
+      "reference_prefix_regulated_metrology_failed": 0,
+      "reference_prefix_regulated_metrology_offers": 256,
+      "reference_prefix_regulated_output_range_pass_failed": 0,
+      "reference_prefix_regulated_reset_accuracy_pass_failed": 0,
+      "reference_prefix_regulated_source_compliance_pass_failed": 0,
+      "trials_each_arm": 32,
+      "unique_read_receipts": 440
+    },
+    "independent_checkpoint_subsample_replay": {
+      "bank_sha256": "dc0172ea641537de80bbe6c470adb7a6b9543774da70c4c033882190c748f5be",
+      "exact_FP16_gather_score_disagreements": 0,
+      "exact_FP16_hidden_disagreements": 0,
+      "max_hidden_absolute_difference": 0.0,
+      "max_logit_absolute_difference": 0.0,
+      "max_retained_menu_mass_absolute_difference": 3.841071904986393e-11,
+      "sampling_scope": "All valid depth-zero and depth-seven states, plus the gold and one alternate where available at each intermediate case and depth, using independently grouped checkpoint forwards.",
+      "verified": {
+        "depth_seven_rows": 65,
+        "literal_continuations_including_gold": 520,
+        "replayed_rows": 163,
+        "scores": 10432,
+        "source_weight_rows": 64
+      }
+    },
+    "independent_native_device_and_cost_replay": {
+      "arm_counts": {
+        "fixed_bias_arithmetic": {
+          "complete_sequence_agreement_with_reference": 13,
+          "completed": 32,
+          "emitted_tokens": 256,
+          "gold_prefix_2": 9,
+          "gold_prefix_4": 6,
+          "gold_prefix_8": 6,
+          "native_reference_prefix_tokens_before_divergence": 124,
+          "scheduled": 32
+        },
+        "reference_fp16": {
+          "complete_sequence_agreement_with_reference": 32,
+          "completed": 32,
+          "emitted_tokens": 256,
+          "gold_prefix_2": 8,
+          "gold_prefix_4": 6,
+          "gold_prefix_8": 6,
+          "native_reference_prefix_tokens_before_divergence": 256,
+          "scheduled": 32
+        },
+        "regulated_fixed_bias": {
+          "complete_sequence_agreement_with_reference": 13,
+          "completed": 32,
+          "emitted_tokens": 256,
+          "gold_prefix_2": 9,
+          "gold_prefix_4": 6,
+          "gold_prefix_8": 6,
+          "native_reference_prefix_tokens_before_divergence": 120,
+          "scheduled": 32
+        }
+      },
+      "arm_paid_cost": {
+        "fixed_bias_arithmetic": {
+          "arithmetic_preclip_values_accessed": 16384,
+          "candidate_read_us": 0,
+          "effective_read_counts": 0,
+          "reference_abs_source_charge_fC": 0.0,
+          "reference_stage_us": 0,
+          "reference_voltage_observations": 0,
+          "total_stage_us": 0
+        },
+        "reference_fp16": {
+          "arithmetic_preclip_values_accessed": 0.0,
+          "candidate_read_us": 0.0,
+          "effective_read_counts": 0.0,
+          "reference_abs_source_charge_fC": 0.0,
+          "reference_stage_us": 0.0,
+          "reference_voltage_observations": 0.0,
+          "total_stage_us": 0.0
+        },
+        "regulated_fixed_bias": {
+          "arithmetic_preclip_values_accessed": 0,
+          "candidate_read_us": 17408,
+          "effective_read_counts": 67108864,
+          "reference_abs_source_charge_fC": 44731.287421003224,
+          "reference_stage_us": 8192,
+          "reference_voltage_observations": 512,
+          "total_stage_us": 25600
+        }
+      },
+      "checked_bank_native_visits": 1792,
+      "diagnostic_modeled_cost": {
+        "fixed_bias_arithmetic": {
+          "arithmetic_preclip_values_accessed": 16384,
+          "candidate_read_us": 0,
+          "effective_read_counts": 0,
+          "reference_abs_source_charge_fC": 0.0,
+          "reference_stage_us": 0,
+          "reference_voltage_observations": 0,
+          "total_stage_us": 0
+        },
+        "regulated_fixed_bias": {
+          "arithmetic_preclip_values_accessed": 0,
+          "candidate_read_us": 17408,
+          "effective_read_counts": 67108864,
+          "reference_abs_source_charge_fC": 44731.287421003115,
+          "reference_stage_us": 8192,
+          "reference_voltage_observations": 512,
+          "total_stage_us": 25600
+        }
+      },
+      "ever_clipped_candidate_slots_by_offer_type": {
+        "free": {
+          "fixed_bias_arithmetic": 4,
+          "regulated_fixed_bias": 4
+        },
+        "reference_prefix": {
+          "fixed_bias_arithmetic": 4,
+          "regulated_fixed_bias": 4
+        }
+      },
+      "exact_prefix_match_FP16_by_depth": {
+        "fixed_bias_arithmetic": {
+          "2": 18,
+          "4": 15,
+          "8": 13
+        },
+        "reference_fp16": {
+          "2": 32,
+          "4": 32,
+          "8": 32
+        },
+        "regulated_fixed_bias": {
+          "2": 18,
+          "4": 14,
+          "8": 13
+        }
+      },
+      "gold_prefix_teacher_probability": {
+        "w41-00": 0.7130882860624138,
+        "w41-01": 0.48687427488498203,
+        "w41-02": 1.5916017801276214e-11,
+        "w41-03": 3.41041592017037e-11,
+        "w41-04": 2.5880761216301283e-08,
+        "w41-05": 4.330490597005986e-11,
+        "w41-06": 0.23172777568920708,
+        "w41-07": 0.04412468774143048
+      },
+      "hypothetical_static_reference_prefix_mean_summed_KL_nats": 0.09367361034984048,
+      "independent_device_calls": 440,
+      "individual_signed_rail_balances": 56320,
+      "mean_teacher_probability": 0.18447688129401496,
+      "metrology_failures_free_offers": {
+        "fixed_bias_arithmetic": 0,
+        "reference_fp16": 0,
+        "regulated_fixed_bias": 0
+      },
+      "metrology_failures_reference_prefix_offers": {
+        "fixed_bias_arithmetic": 0,
+        "regulated_fixed_bias": 0
+      },
+      "offline_static_to_regulated_same_prefix_mean_KL_nats": 7.041927386135238e-07,
+      "paired_gold": {
+        "fixed_bias_arithmetic:False:False": 25,
+        "fixed_bias_arithmetic:False:True": 1,
+        "fixed_bias_arithmetic:True:False": 1,
+        "fixed_bias_arithmetic:True:True": 5,
+        "reference_fp16:False:False": 26,
+        "reference_fp16:True:True": 6,
+        "regulated_fixed_bias:False:False": 25,
+        "regulated_fixed_bias:False:True": 1,
+        "regulated_fixed_bias:True:False": 1,
+        "regulated_fixed_bias:True:True": 5
+      },
+      "pins": {
+        "bank": "dc0172ea641537de80bbe6c470adb7a6b9543774da70c4c033882190c748f5be",
+        "design": "bae90a14dec1954d2b45a33e7ea5b903c5693e0045f6151b69013a93e31b9238",
+        "replay": "2ac1d6fe1bd156f4513a48d6802ce019850b57b7d9c2c0f0bc34b0572b6cb61c",
+        "result": "4c69b4611ce7cfdadc811593978e7b0e68c80135de519fbeec3628efe8ec021e",
+        "token_lock": "451c01baa2a4ffcfbbb905aceb8323fc58e7a1f69ee20a4e279a0f3147a651bb"
+      },
+      "reference_operand_witness": {
+        "active_logits": 24704,
+        "differences_of_one_FP16_ulp": 7,
+        "independent_restricted_fp32_to_fp16_differences": 7,
+        "maximum_abs_difference_nats": 0.0078125,
+        "maximum_exact_operand_dot_gap_nats": 0.007811621035216376
+      },
+      "reference_prefix_conditional": {
+        "fixed_bias_arithmetic": {
+          "by_step": [
+            {
+              "finite": 32,
+              "infinite": 0,
+              "mean_finite_KL_nats": 0.009329050749189844,
+              "step": 0,
+              "upstream_unavailable": 0
+            },
+            {
+              "finite": 32,
+              "infinite": 0,
+              "mean_finite_KL_nats": 0.00873251054426704,
+              "step": 1,
+              "upstream_unavailable": 0
+            },
+            {
+              "finite": 32,
+              "infinite": 0,
+              "mean_finite_KL_nats": 0.008254226611252004,
+              "step": 2,
+              "upstream_unavailable": 0
+            },
+            {
+              "finite": 32,
+              "infinite": 0,
+              "mean_finite_KL_nats": 0.00827238428119898,
+              "step": 3,
+              "upstream_unavailable": 0
+            },
+            {
+              "finite": 32,
+              "infinite": 0,
+              "mean_finite_KL_nats": 0.008194642079715599,
+              "step": 4,
+              "upstream_unavailable": 0
+            },
+            {
+              "finite": 32,
+              "infinite": 0,
+              "mean_finite_KL_nats": 0.007253410175328011,
+              "step": 5,
+              "upstream_unavailable": 0
+            },
+            {
+              "finite": 32,
+              "infinite": 0,
+              "mean_finite_KL_nats": 0.0064770175273134965,
+              "step": 6,
+              "upstream_unavailable": 0
+            },
+            {
+              "finite": 32,
+              "infinite": 0,
+              "mean_finite_KL_nats": 0.007954340923558739,
+              "step": 7,
+              "upstream_unavailable": 0
+            }
+          ],
+          "full_finite_paths": 32,
+          "incomplete_or_upstream_ineligible_paths": 0,
+          "known_infinite_paths": 0,
+          "summed_reference_path_eligible_only_mean": 0.06446758289182371
+        },
+        "regulated_fixed_bias": {
+          "by_step": [
+            {
+              "finite": 32,
+              "infinite": 0,
+              "mean_finite_KL_nats": 0.014202808555802426,
+              "step": 0,
+              "upstream_unavailable": 0
+            },
+            {
+              "finite": 32,
+              "infinite": 0,
+              "mean_finite_KL_nats": 0.011523446533269734,
+              "step": 1,
+              "upstream_unavailable": 0
+            },
+            {
+              "finite": 32,
+              "infinite": 0,
+              "mean_finite_KL_nats": 0.010927007550618137,
+              "step": 2,
+              "upstream_unavailable": 0
+            },
+            {
+              "finite": 32,
+              "infinite": 0,
+              "mean_finite_KL_nats": 0.012071320721593181,
+              "step": 3,
+              "upstream_unavailable": 0
+            },
+            {
+              "finite": 32,
+              "infinite": 0,
+              "mean_finite_KL_nats": 0.012149069736212381,
+              "step": 4,
+              "upstream_unavailable": 0
+            },
+            {
+              "finite": 32,
+              "infinite": 0,
+              "mean_finite_KL_nats": 0.010353374150418055,
+              "step": 5,
+              "upstream_unavailable": 0
+            },
+            {
+              "finite": 32,
+              "infinite": 0,
+              "mean_finite_KL_nats": 0.010901419329443255,
+              "step": 6,
+              "upstream_unavailable": 0
+            },
+            {
+              "finite": 32,
+              "infinite": 0,
+              "mean_finite_KL_nats": 0.011728411247993894,
+              "step": 7,
+              "upstream_unavailable": 0
+            }
+          ],
+          "full_finite_paths": 32,
+          "incomplete_or_upstream_ineligible_paths": 0,
+          "known_infinite_paths": 0,
+          "summed_reference_path_eligible_only_mean": 0.09385685782535105
+        }
+      },
+      "reference_sampled_mean_menu_mass_by_step": [
+        0.10198659548100297,
+        0.48451279109317646,
+        0.5973288755682664,
+        0.7025855187146679,
+        0.6685635103629823,
+        0.7116815314373107,
+        0.6934273585469815,
+        0.6755127428310096
+      ],
+      "reference_sampled_root_menu_mass_mean": 0.10198659548100297,
+      "simulator_receipts": 440,
+      "strict_modeled_offer_cost_checks": 1024,
+      "unique_native_states": 386,
+      "valid_native_states": 386
+    },
+    "independent_pre_forward_fixture_check": {
+      "fresh_distinct_locked_prompt_id_sequences": 8,
+      "matched_gold_token_positions": 64,
+      "ordered_candidate_token_ids": 64,
+      "pins": {
+        "wave40_fixed_bias/wave40_autoregressive_token_lock.json": "819dc4979ba82ffbb2c3dd482d2443a50faef96bb0ce561434fc6e8a9dc1210f",
+        "wave41_long_rollout/wave41_eight_token_design.json": "bae90a14dec1954d2b45a33e7ea5b903c5693e0045f6151b69013a93e31b9238",
+        "wave41_long_rollout/wave41_token_lock.json": "451c01baa2a4ffcfbbb905aceb8323fc58e7a1f69ee20a4e279a0f3147a651bb"
+      },
+      "planned_primary_attempts_per_arm": 32,
+      "scope": "Prospective fixture integrity and previous-menu byte digest; no tokenizer or checkpoint execution."
+    },
     "kinetic_arm_preregistration": {
       "cost": "Candidate stage 8 us drive plus 60 us state read, 64*4096 effective counts. Regulated adds 16 us precharge and 16 us recovery, signed source/load/kick charge and two logged reference observation slots. Preserve inherited Wave40 gain selection and reference calibration setup ledger once; no fresh fits. Window estimates and metrology concern only this simulated node. Keep all failures and skipped opportunities explicit.",
       "key": "Immutable SHA256/PCG64 Wave37 evaluation count key includes case ID, step and arm-shared per-step read seed, with fresh Wave41 case IDs, plus frozen physical order. Caller owns independent categorical key and own-prefix branch logic. Receipt reuse requires exact prefix operands and count key. No teacher forcing on free rollouts.",
@@ -144526,6 +144905,7 @@
       "wave40_gain_lock_sha256": "5fd24e47b664ed7d6d0a016c5b91b958495e0da3a2575a7d5c06e56e8ad3d087",
       "wave41_scope_sha256": "19ce723b2960b6f0c7416585a049c36985170d8963714431840046659af914bd"
     },
+    "metrology_contract_observation": "The driver records reference flags and follows the modeled eligibility. The independent strict replay additionally rejects failed acquisition or reset. Both yielded all 256 free and 256 diagnostic regulated offers because every nominal reference check passed. This does not test the driver's behavior on stressed failures.",
     "next_falsifier": {
       "freeze_before_forward": [
         "Eight-token task format, primary prompts and token IDs, candidate support and normalized score order",
@@ -144548,12 +144928,772 @@
       "scope": "CPU modeled fidelity and controlled scale-up only. The bench desk preregistration stays separate. Measured hardware and any Gate B comparison require their own evidence.",
       "status": "prospective_closed_loop_CPU_scale_test"
     },
+    "pre_forward_design": {
+      "K": 64,
+      "arithmetic": "B callable arithmetic after learned signed rails, frozen affine clamp inverse gain. No candidate or reference physical counts for an arithmetic control. No other primary arm.",
+      "batch": 8,
+      "cases": [
+        {
+          "family": "copy",
+          "gold_words": [
+            "red",
+            "fox",
+            "gold",
+            "oak",
+            "blue",
+            "eagle",
+            "white",
+            "snow"
+          ],
+          "id": "w41-00",
+          "prompt": "Copy the following eight words exactly, in order.\nWords: red fox gold oak blue eagle white snow\nAnswer:"
+        },
+        {
+          "family": "copy",
+          "gold_words": [
+            "green",
+            "cedar",
+            "black",
+            "bear",
+            "pink",
+            "lily",
+            "brown",
+            "horse"
+          ],
+          "id": "w41-01",
+          "prompt": "Repeat each word in the list in the same order.\nWords: green cedar black bear pink lily brown horse\nAnswer:"
+        },
+        {
+          "family": "reversal",
+          "gold_words": [
+            "gray",
+            "storm",
+            "apple",
+            "tiger",
+            "swan",
+            "north",
+            "pear",
+            "cloud"
+          ],
+          "id": "w41-02",
+          "prompt": "Reverse the full eight-word list.\nWords: cloud pear north swan tiger apple storm gray\nAnswer:"
+        },
+        {
+          "family": "reversal",
+          "gold_words": [
+            "cedar",
+            "south",
+            "pear",
+            "duck",
+            "mouse",
+            "rain",
+            "milk",
+            "salt"
+          ],
+          "id": "w41-03",
+          "prompt": "Reverse these words, from the last word to the first.\nWords: salt milk rain mouse duck pear south cedar\nAnswer:"
+        },
+        {
+          "family": "sort",
+          "gold_words": [
+            "apple",
+            "blue",
+            "cat",
+            "fox",
+            "oak",
+            "plum",
+            "sun",
+            "tiger"
+          ],
+          "id": "w41-04",
+          "prompt": "Arrange these eight words in ascending alphabetical order.\nWords: fox apple oak tiger blue sun cat plum\nAnswer:"
+        },
+        {
+          "family": "sort",
+          "gold_words": [
+            "bear",
+            "copper",
+            "duck",
+            "lemon",
+            "rain",
+            "storm",
+            "white",
+            "yellow"
+          ],
+          "id": "w41-05",
+          "prompt": "Sort the words alphabetically, A to Z.\nWords: storm white bear yellow lemon copper rain duck\nAnswer:"
+        },
+        {
+          "family": "lookup",
+          "gold_words": [
+            "yellow",
+            "dog",
+            "west",
+            "peach",
+            "milk",
+            "rose",
+            "tiger",
+            "gold"
+          ],
+          "id": "w41-06",
+          "prompt": "Copy the code for the selected item exactly.\nPaper: red fog pear lime gray iron storm bear\nBadge: yellow dog west peach milk rose tiger gold\nSelected item: Badge\nAnswer:"
+        },
+        {
+          "family": "lookup",
+          "gold_words": [
+            "iron",
+            "fox",
+            "brown",
+            "daisy",
+            "black",
+            "horse",
+            "red",
+            "salt"
+          ],
+          "id": "w41-07",
+          "prompt": "Return the exact eight-word code for the named item.\nMarker: iron fox brown daisy black horse red salt\nSpacer: summer gold black bird pink yellow tea storm\nNamed item: Marker\nAnswer:"
+        }
+      ],
+      "contract": "Wave41 bounded original autoregressive CPU check on eight fresh benign K64 tasks.",
+      "horizon": 8,
+      "max_kinetic_simulator_calls": 768,
+      "max_model_and_driver_process_CPU_s": 180,
+      "max_unique_backbone_prefixes": 768,
+      "menu_source": "Wave40 exact fixed tokenizer lock in the same order, recheck all literal BOS/root suffixes and full 8-token gold; no candidate filtering after inference.",
+      "primary_arms": [
+        "reference_fp16",
+        "fixed_bias_arithmetic",
+        "regulated_fixed_bias"
+      ],
+      "repetitions_per_prompt": 4,
+      "rng": "Separate SHA256 keyed by case ID, replicate 0..3 and step 0..7. Categorical uses an interior 52-bit dyadic; device read seed common across arms and distinct from categorical key. Per-arm chronology follows its own native token IDs.",
+      "rng_domain": "tri6a/wave41/v1/ordinary-real-autoregressive",
+      "scope": "Exact path observations from 32 shared draws on eight tasks, not a population estimate or enumerated eight-token KL. CPU simulation, no GPU or device work.",
+      "snapshot": "Pin Wave40 g/b and B nominal regulated callable. No Wave41 calibration fit. Report separately inherited gain selection, once-modeled fixed device trim and per-offer charged reference cycle.",
+      "stop": "Strict absorbing abort on bad fixture, metrology, score, observation or work cap, no retries. Driver proves each emitted prefix, model/cache I/O work one CPU core, no exhaustive enumeration.",
+      "upstream": "Evaluate backbone only on reached distinct (case, tuple of emitted token IDs); retain cached canonical FP16 logits/hidden/actual full vocabulary retained mass. Condition reference-path KL on reference-only sampled prefixes, plus independent gold-prefix teacher witness."
+    },
+    "rollout_results": {
+      "gold_prefix_witness_probabilities": [
+        {
+          "case_id": "w41-00",
+          "full_vocab_menu_mass_at_gold_prefix": [
+            0.1010520761748253,
+            0.8016742106138008,
+            0.795055911423513,
+            0.9788571652939356,
+            0.9484894171730733,
+            0.9863167776878956,
+            0.8487287775875997,
+            0.9456401365468758
+          ],
+          "gold_token_probability_full": 0.03375570528146698,
+          "gold_token_probability_restricted": 0.713088286062414,
+          "scored_prefixes": 8
+        },
+        {
+          "case_id": "w41-01",
+          "full_vocab_menu_mass_at_gold_prefix": [
+            0.11220785320055528,
+            0.8521502648858957,
+            0.5818074373455125,
+            0.9725434687988725,
+            0.8567321710772008,
+            0.9945651370847417,
+            0.9630397462220021,
+            0.8581503029565528
+          ],
+          "gold_token_probability_full": 0.018549424235119776,
+          "gold_token_probability_restricted": 0.486874274884982,
+          "scored_prefixes": 8
+        },
+        {
+          "case_id": "w41-02",
+          "full_vocab_menu_mass_at_gold_prefix": [
+            0.08127844213177168,
+            0.06406569185716113,
+            0.2307020506978592,
+            0.3496808425201243,
+            0.4002288058397648,
+            0.37022889570084405,
+            0.40611871828654816,
+            0.5870275497166053
+          ],
+          "gold_token_probability_full": 2.3618306139184504e-16,
+          "gold_token_probability_restricted": 1.5916017801276272e-11,
+          "scored_prefixes": 8
+        },
+        {
+          "case_id": "w41-03",
+          "full_vocab_menu_mass_at_gold_prefix": [
+            0.08765188475524453,
+            0.12042437156767666,
+            0.34658343786984486,
+            0.41966161333029994,
+            0.44684515011082265,
+            0.39036952935973473,
+            0.2856870966399214,
+            0.24575979628660802
+          ],
+          "gold_token_probability_full": 6.412457051490002e-16,
+          "gold_token_probability_restricted": 3.41041592017037e-11,
+          "scored_prefixes": 8
+        },
+        {
+          "case_id": "w41-04",
+          "full_vocab_menu_mass_at_gold_prefix": [
+            0.09773858416918484,
+            0.33230109919698747,
+            0.5773749051912835,
+            0.8125130806994797,
+            0.6171008674839896,
+            0.7732654153738314,
+            0.47047648103424583,
+            0.4958839990377679
+          ],
+          "gold_token_probability_full": 4.390013837584149e-11,
+          "gold_token_probability_restricted": 2.5880761216301283e-08,
+          "scored_prefixes": 8
+        },
+        {
+          "case_id": "w41-05",
+          "full_vocab_menu_mass_at_gold_prefix": [
+            0.13127904842532226,
+            0.27162119868867735,
+            0.7648863122509906,
+            0.6579116382670399,
+            0.8250010256893257,
+            0.4783944823473767,
+            0.7724837438762339,
+            0.23422341870347682
+          ],
+          "gold_token_probability_full": 5.54907960036094e-14,
+          "gold_token_probability_restricted": 4.330490597005986e-11,
+          "scored_prefixes": 8
+        },
+        {
+          "case_id": "w41-06",
+          "full_vocab_menu_mass_at_gold_prefix": [
+            0.11582499004270451,
+            0.7550221027483871,
+            0.5617494575611095,
+            0.9596214103865727,
+            0.9104165061428732,
+            0.9962984138787491,
+            0.9656641182614312,
+            0.9753427090807605
+          ],
+          "gold_token_probability_full": 0.00933244671506042,
+          "gold_token_probability_restricted": 0.23172777568920716,
+          "scored_prefixes": 8
+        },
+        {
+          "case_id": "w41-07",
+          "full_vocab_menu_mass_at_gold_prefix": [
+            0.08885988494841537,
+            0.9487275204203254,
+            0.9114308518561227,
+            0.9664190470156526,
+            0.9197697878570796,
+            0.9732265028359784,
+            0.9676856733559224,
+            0.964411951608605
+          ],
+          "gold_token_probability_full": 0.0027372096260536087,
+          "gold_token_probability_restricted": 0.04412468774143058,
+          "scored_prefixes": 8
+        }
+      ],
+      "input_pins": {
+        "/mnt/storage/scratch/tri6-a-counters.4mvpBq/wave35_gemma/build_gemma_head_wave35.py": "e744cc8bf6e86cf81ba378185918730ca19261f5dd68a5587466e4078974aacf",
+        "/mnt/storage/scratch/tri6-a-counters.4mvpBq/wave35_gemma/wave35_checkpoint_pins.json": "ca24d64fc0f23ebe743aa4eb85021d22b560682d080a691a28cd8e81087be3d1",
+        "/mnt/storage/scratch/tri6-a-counters.4mvpBq/wave41_long_rollout/kinetic_worker_wave41.py": "5fb5b4d2284675a8c647d7883e4039e0bc2f53a92bede4e602abb3eaca9a33c3",
+        "/mnt/storage/scratch/tri6-a-counters.4mvpBq/wave41_long_rollout/wave41_eight_token_design.json": "bae90a14dec1954d2b45a33e7ea5b903c5693e0045f6151b69013a93e31b9238",
+        "/mnt/storage/scratch/tri6-a-counters.4mvpBq/wave41_long_rollout/wave41_token_lock.json": "451c01baa2a4ffcfbbb905aceb8323fc58e7a1f69ee20a4e279a0f3147a651bb",
+        "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave41_eight_step_rollout_scope.json": "19ce723b2960b6f0c7416585a049c36985170d8963714431840046659af914bd"
+      },
+      "locked_case_count": 8,
+      "native_bank_sha256": "dc0172ea641537de80bbe6c470adb7a6b9543774da70c4c033882190c748f5be",
+      "native_head": {
+        "bias": null,
+        "canonical_reference": "FP16 operands \u2192 explicit FP32 CPU linear \u2192 IEEE FP16 output, no transforms",
+        "class": "Gemma3ForCausalLM",
+        "final_logit_softcapping": null,
+        "final_rms_epsilon": 1e-06,
+        "implementation_file_sha256": "c09c26b868051cad52b812dfaa2ba14e3cbfdc487663c919a01e43fde8b3c35d",
+        "is_tied": true,
+        "kernel_input": "model.model(...).last_hidden_state at last active input position after model.norm",
+        "source_dtype": "BF16",
+        "source_tensor": "model.embed_tokens.weight"
+      },
+      "paid_parent_phases": {
+        "bank_and_ledger_write": {
+          "CPU_s": 1.144296799999978,
+          "wall_s": 1.1727097900002263
+        },
+        "checkpoint_and_matched_head": {
+          "CPU_s": 1.6180854719999989,
+          "wall_s": 1.665328410002985
+        },
+        "eight_true_native_rollout_steps": {
+          "CPU_s": 126.84403433599999,
+          "wall_s": 134.59804438400897
+        },
+        "immutable_checkpoint_rehash": {
+          "CPU_s": 0.557218176000001,
+          "wall_s": 0.5691738290042849
+        },
+        "imports": {
+          "CPU_s": 11.946386496,
+          "wall_s": 12.254793794010766
+        },
+        "initialize_read_worker": {
+          "CPU_s": 0.02183600000000041,
+          "wall_s": 0.5549912160058739
+        }
+      },
+      "paired_free_paths_and_reference_path_KL": {
+        "fixed_bias_arithmetic": {
+          "FP16_paired_exact_gold_neither_FP16_only_model_only_both": [
+            25,
+            1,
+            1,
+            5
+          ],
+          "all_offered_steps_statuses": {
+            "released": 256
+          },
+          "attempted_trajectories": 32,
+          "correct_gold_prefix_by_depth": {
+            "2": 9,
+            "4": 6,
+            "8": 6
+          },
+          "mean_FP16_full_vocabulary_menu_mass_on_own_prefix_by_step": [
+            0.10198659548100297,
+            0.4886462837726326,
+            0.5896305567028561,
+            0.714248699853228,
+            0.6959849479594262,
+            0.7439863710930711,
+            0.699235651771154,
+            0.6178806456282862
+          ],
+          "metrology_flag_failed_ref_offers": 0,
+          "modeled_free_arm_costs": {
+            "arithmetic_preclip_values_accessed": 16384,
+            "candidate_read_us": 0,
+            "effective_read_counts": 0,
+            "reference_abs_source_charge_fC": 0.0,
+            "reference_stage_us": 0,
+            "reference_voltage_observations": 0,
+            "total_stage_us": 0
+          },
+          "native_prefix_survival_by_depth": {
+            "2": 32,
+            "4": 32,
+            "8": 32
+          },
+          "real_gold_exact": 6,
+          "same_native_FP16_prefix_by_depth": {
+            "2": 18,
+            "4": 15,
+            "8": 13
+          },
+          "sampled_reference_prefix_KL": {
+            "by_step": [
+              {
+                "actual_modeled_abort_infinite_terms": 0,
+                "eligible_mean_KL_nats": 0.009329050749189879,
+                "finite": 32,
+                "offered": 32,
+                "step": 0
+              },
+              {
+                "actual_modeled_abort_infinite_terms": 0,
+                "eligible_mean_KL_nats": 0.008732510544267073,
+                "finite": 32,
+                "offered": 32,
+                "step": 1
+              },
+              {
+                "actual_modeled_abort_infinite_terms": 0,
+                "eligible_mean_KL_nats": 0.008254226611251955,
+                "finite": 32,
+                "offered": 32,
+                "step": 2
+              },
+              {
+                "actual_modeled_abort_infinite_terms": 0,
+                "eligible_mean_KL_nats": 0.008272384281199054,
+                "finite": 32,
+                "offered": 32,
+                "step": 3
+              },
+              {
+                "actual_modeled_abort_infinite_terms": 0,
+                "eligible_mean_KL_nats": 0.008194642079715667,
+                "finite": 32,
+                "offered": 32,
+                "step": 4
+              },
+              {
+                "actual_modeled_abort_infinite_terms": 0,
+                "eligible_mean_KL_nats": 0.007253410175327979,
+                "finite": 32,
+                "offered": 32,
+                "step": 5
+              },
+              {
+                "actual_modeled_abort_infinite_terms": 0,
+                "eligible_mean_KL_nats": 0.00647701752731359,
+                "finite": 32,
+                "offered": 32,
+                "step": 6
+              },
+              {
+                "actual_modeled_abort_infinite_terms": 0,
+                "eligible_mean_KL_nats": 0.007954340923558678,
+                "finite": 32,
+                "offered": 32,
+                "step": 7
+              }
+            ],
+            "complete_finite_reference_paths": 32,
+            "mean_sum_over_complete_finite_paths_nats": 0.06446758289182387,
+            "separate_diagnostic_cost": {
+              "arithmetic_preclip_values_accessed": 16384,
+              "candidate_read_us": 0,
+              "effective_read_counts": 0,
+              "reference_abs_source_charge_fC": 0.0,
+              "reference_stage_us": 0,
+              "reference_voltage_observations": 0,
+              "total_stage_us": 0
+            }
+          },
+          "unoffered_later_steps_due_to_abort": 0
+        },
+        "reference_fp16": {
+          "FP16_paired_exact_gold_neither_FP16_only_model_only_both": [
+            26,
+            0,
+            0,
+            6
+          ],
+          "all_offered_steps_statuses": {
+            "released": 256
+          },
+          "attempted_trajectories": 32,
+          "correct_gold_prefix_by_depth": {
+            "2": 8,
+            "4": 6,
+            "8": 6
+          },
+          "mean_FP16_full_vocabulary_menu_mass_on_own_prefix_by_step": [
+            0.10198659548100297,
+            0.48451279109317646,
+            0.5973288755682664,
+            0.7025855187146679,
+            0.6685635103629823,
+            0.7116815314373107,
+            0.6934273585469815,
+            0.6755127428310096
+          ],
+          "metrology_flag_failed_ref_offers": 0,
+          "modeled_free_arm_costs": {
+            "arithmetic_preclip_values_accessed": 0,
+            "candidate_read_us": 0,
+            "effective_read_counts": 0,
+            "reference_abs_source_charge_fC": 0,
+            "reference_stage_us": 0,
+            "reference_voltage_observations": 0,
+            "total_stage_us": 0
+          },
+          "native_prefix_survival_by_depth": {
+            "2": 32,
+            "4": 32,
+            "8": 32
+          },
+          "real_gold_exact": 6,
+          "same_native_FP16_prefix_by_depth": {
+            "2": 32,
+            "4": 32,
+            "8": 32
+          },
+          "unoffered_later_steps_due_to_abort": 0
+        },
+        "regulated_fixed_bias": {
+          "FP16_paired_exact_gold_neither_FP16_only_model_only_both": [
+            25,
+            1,
+            1,
+            5
+          ],
+          "all_offered_steps_statuses": {
+            "released": 256
+          },
+          "attempted_trajectories": 32,
+          "correct_gold_prefix_by_depth": {
+            "2": 9,
+            "4": 6,
+            "8": 6
+          },
+          "mean_FP16_full_vocabulary_menu_mass_on_own_prefix_by_step": [
+            0.10198659548100297,
+            0.48949015823697845,
+            0.5716587262726326,
+            0.7073668964444625,
+            0.6614621493584156,
+            0.6828635623717372,
+            0.655055475109324,
+            0.6606506974799353
+          ],
+          "metrology_flag_failed_ref_offers": 0,
+          "modeled_free_arm_costs": {
+            "arithmetic_preclip_values_accessed": 0,
+            "candidate_read_us": 17408,
+            "effective_read_counts": 67108864,
+            "reference_abs_source_charge_fC": 44731.287421003246,
+            "reference_stage_us": 8192,
+            "reference_voltage_observations": 512,
+            "total_stage_us": 25600
+          },
+          "native_prefix_survival_by_depth": {
+            "2": 32,
+            "4": 32,
+            "8": 32
+          },
+          "real_gold_exact": 6,
+          "same_native_FP16_prefix_by_depth": {
+            "2": 18,
+            "4": 14,
+            "8": 13
+          },
+          "sampled_reference_prefix_KL": {
+            "by_step": [
+              {
+                "actual_modeled_abort_infinite_terms": 0,
+                "eligible_mean_KL_nats": 0.01420280855580249,
+                "finite": 32,
+                "offered": 32,
+                "step": 0
+              },
+              {
+                "actual_modeled_abort_infinite_terms": 0,
+                "eligible_mean_KL_nats": 0.011523446533269751,
+                "finite": 32,
+                "offered": 32,
+                "step": 1
+              },
+              {
+                "actual_modeled_abort_infinite_terms": 0,
+                "eligible_mean_KL_nats": 0.010927007550618041,
+                "finite": 32,
+                "offered": 32,
+                "step": 2
+              },
+              {
+                "actual_modeled_abort_infinite_terms": 0,
+                "eligible_mean_KL_nats": 0.012071320721593212,
+                "finite": 32,
+                "offered": 32,
+                "step": 3
+              },
+              {
+                "actual_modeled_abort_infinite_terms": 0,
+                "eligible_mean_KL_nats": 0.012149069736212489,
+                "finite": 32,
+                "offered": 32,
+                "step": 4
+              },
+              {
+                "actual_modeled_abort_infinite_terms": 0,
+                "eligible_mean_KL_nats": 0.010353374150418038,
+                "finite": 32,
+                "offered": 32,
+                "step": 5
+              },
+              {
+                "actual_modeled_abort_infinite_terms": 0,
+                "eligible_mean_KL_nats": 0.010901419329443336,
+                "finite": 32,
+                "offered": 32,
+                "step": 6
+              },
+              {
+                "actual_modeled_abort_infinite_terms": 0,
+                "eligible_mean_KL_nats": 0.011728411247993814,
+                "finite": 32,
+                "offered": 32,
+                "step": 7
+              }
+            ],
+            "complete_finite_reference_paths": 32,
+            "mean_sum_over_complete_finite_paths_nats": 0.09385685782535116,
+            "separate_diagnostic_cost": {
+              "arithmetic_preclip_values_accessed": 0,
+              "candidate_read_us": 17408,
+              "effective_read_counts": 67108864,
+              "reference_abs_source_charge_fC": 44731.287421003246,
+              "reference_stage_us": 8192,
+              "reference_voltage_observations": 512,
+              "total_stage_us": 25600
+            }
+          },
+          "unoffered_later_steps_due_to_abort": 0
+        }
+      },
+      "parent_total_CPU_s_after_imports": 130.192402592,
+      "process_max_RSS_KiB": 2874176,
+      "read_worker_setup_and_previous_calibration": {
+        "init_CPU_s": 0.355954176,
+        "init_wall_s": 0.3684867769916309,
+        "pin": "6743e7d692fc2d19393efdfbc1756d33250397b8fe4531ae5fec6993d857ecf6",
+        "ready": true,
+        "runtime": {
+          "CPython": "3.10.12",
+          "NumPy": "1.21.5",
+          "SciPy": "1.8.0"
+        },
+        "setup_ledger": {
+          "actual_fresh_fit_observations": 0,
+          "additive_bias_u": -0.5506101933488516,
+          "gain": 0.35,
+          "inherited_two_point_reference_trim": {
+            "count": 2,
+            "modeled_stages_us": 184.0,
+            "observations": [
+              {
+                "active": {
+                  "duration_us": 76.0,
+                  "equilibrium_mV": -75.09999999999998,
+                  "load_signed_Q_fC": 19.0,
+                  "peak_source_abs_nA": 149.94999999999996,
+                  "phase_source_mV": -74.97499999999998,
+                  "source_Q_fC": -281.3999999999999,
+                  "source_abs_Q_fC": 312.00173789955005,
+                  "start_mV": 0.0,
+                  "stop_mV": -75.09999999999998,
+                  "stored_step_Q_fC": -300.3999999999999,
+                  "time_constant_us": 2.0
+                },
+                "command_mV": -75.0,
+                "recovery": {
+                  "duration_us": 16.0,
+                  "equilibrium_mV": 0.0,
+                  "load_signed_Q_fC": 0.0,
+                  "peak_source_abs_nA": 150.19999999999996,
+                  "phase_source_mV": 0.0,
+                  "source_Q_fC": 300.299227026578,
+                  "source_abs_Q_fC": 300.299227026578,
+                  "start_mV": -75.09999999999998,
+                  "stop_mV": -0.025193243355478633,
+                  "stored_step_Q_fC": 300.299227026578,
+                  "time_constant_us": 2.0
+                },
+                "sensed_mV": -75.0,
+                "source_abs_Q_fC": 612.300964926128
+              },
+              {
+                "active": {
+                  "duration_us": 76.0,
+                  "equilibrium_mV": 75.64999999999999,
+                  "load_signed_Q_fC": 19.0,
+                  "peak_source_abs_nA": 151.54999999999998,
+                  "phase_source_mV": 75.77499999999999,
+                  "source_Q_fC": 321.59999999999997,
+                  "source_abs_Q_fC": 321.59999999999997,
+                  "start_mV": 0.0,
+                  "stop_mV": 75.64999999999999,
+                  "stored_step_Q_fC": 302.59999999999997,
+                  "time_constant_us": 2.0
+                },
+                "command_mV": 75.0,
+                "recovery": {
+                  "duration_us": 16.0,
+                  "equilibrium_mV": 0.0,
+                  "load_signed_Q_fC": 0.0,
+                  "peak_source_abs_nA": 151.29999999999998,
+                  "phase_source_mV": 0.0,
+                  "source_Q_fC": -302.49848900879664,
+                  "source_abs_Q_fC": 302.49848900879664,
+                  "start_mV": 75.64999999999999,
+                  "stop_mV": 0.02537774780082502,
+                  "stored_step_Q_fC": -302.49848900879664,
+                  "time_constant_us": 2.0
+                },
+                "sensed_mV": 75.7,
+                "source_abs_Q_fC": 624.0984890087966
+              }
+            ],
+            "source_abs_Q_fC": 1236.3994539349246,
+            "transfer_gain": 1.0046666666666666,
+            "transfer_intercept_mV": 0.3499999999999943
+          },
+          "inherited_unpriced_preclip_count": 1024,
+          "inherited_wave40_bias_search": {
+            "modeled_effective_counts": 20971520,
+            "modeled_serial_stage_us": 5440,
+            "scheduled_modeled_reads": 80
+          },
+          "prereg_sha256": "07044bb66535023292a6f44d567bcc1ad49d42004d53d21851f2e31cebc6ccd7"
+        }
+      },
+      "reference_numerics": {
+        "fp16_compares": 24704,
+        "fp16_numerical_disagreements": 0,
+        "vocabulary_dot_product_rows": 386
+      },
+      "replay_gzip_sha256": "2ac1d6fe1bd156f4513a48d6802ce019850b57b7d9c2c0f0bc34b0572b6cb61c",
+      "scope": "32 paired trajectories per arm across eight fixed prompts. KL is per-receipt and sampled-reference-prefix, not eight-token exhaustive or marginal over read noise. CPU/pinned modeled reference only; no hardware fidelity, wall-plug or C_verified result.",
+      "trial_count_across_each_arm": 32,
+      "unique_native_prefixes": 386,
+      "unique_simulator_receipts": 440,
+      "valid_native_prefixes": 386,
+      "wall_s_after_imports": 138.5825873559952,
+      "worker_actual_CPU_stage_costs": {
+        "device_exceptions": 0,
+        "device_offers": 440,
+        "worker_CPU_s_after_import_and_init": 4.4434051199999995,
+        "worker_CPU_s_all_measured": 4.79954576
+      }
+    },
     "source_pins": {
       "/mnt/storage/scratch/tri6-b-wave41-long-rollout.aG51RF/eight_step_kinetic.py": "6743e7d692fc2d19393efdfbc1756d33250397b8fe4531ae5fec6993d857ecf6",
       "/mnt/storage/scratch/tri6-b-wave41-long-rollout.aG51RF/eight_step_kinetic_prereg.json": "07044bb66535023292a6f44d567bcc1ad49d42004d53d21851f2e31cebc6ccd7",
       "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave41_eight_step_rollout_scope.json": "19ce723b2960b6f0c7416585a049c36985170d8963714431840046659af914bd"
     },
-    "status": "eight_token_CPU_rollout_active"
+    "status": "eight_token_CPU_closed_loop_and_fixed_prefix_diagnostics_independently_verified",
+    "wave40_published_commit": "ed44c850420d2a557dccba817b3fc58b07af5106"
+  },
+  "wave42": {
+    "evidence_qualified_gate_pass": false,
+    "next_falsifier": {
+      "component_replay": [
+        "Restricted FP16, signed-rail arithmetic, equilibrium occupancy with frozen raw decoder, ideal-static and nominal RC finite-settling occupancy before detection, nominal RC mean detector response before counts, and the observed 4096-count model. Use finite log-odds on strict open support and track all invalid and clipped states.",
+        "Compare group means of conditional KL on identical reference prefixes and the sums along the 32 reference paths. List signed differences across successive controls together with direct KL between adjacent conditional distributions. Differences in KL to FP16 do not imply independent or additive physical causes."
+      ],
+      "declared_count_sensitivity": {
+        "count_ledger": "Charge 64*n modeled effective counts per attempted read, with the reference and candidate time/charge from the pinned model shown separately. A count budget other than 4096 has no established physical acquisition time, mapping to physical population, wall-plug energy or cost.",
+        "effective_trials_per_candidate": [
+          1024,
+          4096,
+          16384
+        ],
+        "immutable_fields": "Inherited primary field plus three new deterministic SHA-256-derived fields, fixed before sensitivity outputs. Reuse the same binomial uniforms within a field across count budgets.",
+        "primary_diagnostic": "Conditional KL, endpoint/guard abort and gold-path-adjacent behavior on the fixed reference prefixes. Reproduce inherited 4096 counts exactly. Mark each full path finite, known infinite for a modeled abort, or incomplete for missing evidence. No free-trajectory or hardware generalization."
+      },
+      "fixture": "All 256 Wave41 FP16 reference-prefix receipt opportunities, with their original case, replicate, chronological native prefix, 64-token menu, count key, gain and bias. Keep repeated branches as separate scheduled opportunities. No new forward, fitted coefficient, free-rollout experiment or expanded support in this wave.",
+      "reason": "The regulated and ideal static-voltage redox models yield nearly the same sampled-reference-prefix KL. The larger residual relative to signed-rail arithmetic warrants attribution through settling, detector transfer and finite effective-count sampling. The restricted K64 menu also retains little full-vocabulary mass at the prompt root and remains a separate task constraint.",
+      "scope": "CPU only with fixed cores and the locked nominal model. No GPU, bench work, measured-fidelity claim or Gate B advancement.",
+      "source_bank_sha256": "dc0172ea641537de80bbe6c470adb7a6b9543774da70c4c033882190c748f5be",
+      "source_receipts_sha256": "2ac1d6fe1bd156f4513a48d6802ce019850b57b7d9c2c0f0bc34b0572b6cb61c",
+      "status": "prospective_bounded_CPU_detector_attribution"
+    },
+    "source_pins": {
+      "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave42_detector_attribution_scope.json": "2672c22434d1ff3000dd60202608b96252bf61acd8d167a44a0c81605ba01a62"
+    },
+    "status": "frozen_prefix_bias_and_detector_count_CPU_attribution_active"
   },
   "wave5": {
     "cached_field_perturbation_control": {

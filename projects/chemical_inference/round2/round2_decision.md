@@ -545,3 +545,23 @@ The nominal reference modeled a +14.1507 mV subtractive target at a +13.75 mV DA
 ## Wave 41 started
 
 The bounded CPU scale test uses eight fresh prompts with eight-token continuations, the inherited K64 head, and paired random draws. Each arm advances with its own sampled tokens and terminates explicitly on an abort. The frozen arms are restricted FP16, ideal fixed-bias arithmetic and nominal regulated fixed bias with modeled read, settling and reset costs. Analysis reports sampled divergence and conditional KL on reference prefixes, along with paired output survival. The Wave 38 device protocol remains at the desk stage pending separate authorization.
+
+
+## Wave 41 results
+
+Eight fresh Gemma 3 270M prompts each ran four paired eight-token draws on the same K64 head. Each arm conditioned on its own emitted tokens. The bank captured 386 distinct native prefixes and 440 modeled read receipts. A separate checkpoint replay reproduced all 10,432 gathered FP16 values in 163 states, including every state entering the eighth token. The independent device replay reproduced the categorical paths, signed rail balances and model charges.
+
+| Outcome over 32 paired draws | Restricted FP16 | Fixed-bias arithmetic | Nominal regulated |
+|---|---:|---:|---:|
+| Completed eight-token continuation | 32 | 32 | 32 |
+| Correct gold prefix at depths 2 / 4 / 8 | 8 / 6 / 6 | 9 / 6 / 6 | 9 / 6 / 6 |
+| Same entire continuation as paired FP16 | 32 | 13 | 13 |
+| Mean summed KL on sampled FP16 prefixes, nats | 0 | 0.06447 | 0.09386 |
+
+Each modeled arm shared five exact gold passes with FP16 and had one gold pass in each direction of discordance. The digitized FP16 root assigned the K64 menu 10.20% of full-vocabulary probability on average. On teacher-forced gold prefixes, the eight-token gold sequence averaged 18.45% probability within the restricted head and 0.80% at full vocabulary on the same tasks. The four draws per prompt characterize this cohort. The estimated KL sums use sampled reference prefixes and the recorded count fields.
+
+The offline ideal static-voltage redox diagnostic gave 0.09367 nats on the same sampled prefixes. Mean conditional KL from that static arm to the regulated arm was 7.04 × 10⁻⁷ nats per receipt. All 256 regulated free offers and 256 diagnostic regulated offers met the modeled acquisition, compliance and reset checks. This cohort gives identical outcomes when the verifier enforces metrology as an additional release guard. The 256 nominal regulated free offers cost 25.6 ms of modeled serial stages, 67,108,864 effective counts, 44.73 pC of reference source charge and 512 reference voltage observation slots. Diagnostic charges are separate. Neither gate advances.
+
+## Wave 42 started
+
+The fixed-prefix follow-up uses the 256 Wave 41 reference-prefix offers to compare equilibrium occupancy, finite settling, detector transfer and finite effective-count sampling. It holds the menu, gain, bias and decoder fixed. The preregistered sensitivity tests 1,024, 4,096 and 16,384 effective trials per candidate under paired fields, with explicit endpoint abort and work accounts. These count budgets are model inputs. Physical acquisition time at alternate counts and matched wall-plug costs require measurements.
