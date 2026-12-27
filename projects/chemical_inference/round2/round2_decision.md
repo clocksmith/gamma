@@ -597,3 +597,24 @@ The compensated zero-guard D=8 cell monitored 3.70 events per attempted offer an
 ## Wave 44 started
 
 The CPU follow-up tests a shared, open-loop time envelope that starts with lower rate multipliers and raises them in later clock bins. It holds integrated offered signal exposure fixed against each stationary comparator, leaves modeled dark rates independent, and keeps timeout, same-bin events and full guard activity in the ledger. It tests whether a preregistered waveform can reduce the exposure tradeoff in the model without per-prefix normalization. The required peak drive, slew, observation and reset remain explicit feasibility constraints.
+
+
+## Wave 44 results
+
+The open-loop waveform multiplies each candidate's signal rate by the same scheduled factor while leaving dark rates constant. Across 48 waveform panels and eight separately normalized FP16 controls, the test retained the same 256 matched prefixes and the same offered integrated signal exposure for each matched waveform. Eight stationary panels reproduced Wave 43. Two independent replays checked 14,336 modeled offers and 917,504 conditional candidate probabilities.
+
+The dark-free, zero-guard comparison at neutral exposure D=8 and 1,024 clock bins gave the following means over the fixed reference routes and offers.
+
+| Waveform peak to initial ratio | Eight valid offers, % | All-attempt path KL, nats | Mean monitoring time / T | Modeled events per offer |
+|---|---:|---:|---:|---:|
+| 1 | 51.15 | 4.07951 | 0.06377 | 1.57452 |
+| 64 | 81.51 | 0.29567 | 0.23829 | 1.02702 |
+| 4,096 | 95.24 | 0.11344 | 0.45805 | 1.00350 |
+
+Conditional path KL stayed at 0.06447 nats in these three cells. At 4,096, a 0.01T guard lowered eight-valid availability from 95.24% to 43.61%. Constant dark intensity of 0.02 relative to the neutral rate without the extra guard raised conditional path KL from 0.08744 at ratio 1 to 0.35249 at ratio 4,096. Low early signal intensity changes the fraction of accepted dark events, even though the controlled full-duration signal dose is the same.
+
+The high-ratio profile started at 0.002025 and peaked at 8.294 times the unit-rate signal. If implemented as the stipulated exponential voltage response and illustrated with T=60 µs, the requested shift is −55.79 to +19.03 mV with 58.59 ns bins and about 1.25 mV/µs inter-bin slew. Under a separate stress at ratio 4,096, 1,024 bins, 0.02 dark and 0.01T guard, 10%-of-swing starting carry reduced eight-valid availability from 45.42% to 22.59% and increased all-attempt path KL from 1.17674 to 48.47 nats. A shared 0.05T lag integrated 70.61% of the commanded dose, and an unequal half-site lag increased conditional KL to 0.49216 nats. The fixed rail stress integrated 96.64% of the matched dose and clipped an additional 175.6 candidate-bin slots per offer on average. These are model sensitivities. Hardware driving, monitoring, reset and address delivery remain unmeasured, so neither gate advances.
+
+## Wave 45 started
+
+The next bounded CPU test examines a physical signal-rate quench after the first singleton bin while the full guard and constant-background monitoring continue. Registered delay and residual-signal settings measure how much of the Wave 44 guard loss comes from later signal activity. The model still pays same-bin ambiguity, the full guard, actuation, pulse transit, reset and digital handoff obligations.
