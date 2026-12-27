@@ -87,6 +87,8 @@ By [the plan's measured rates](PLAN.md#cost), and if answers are as long as the 
 | sha256 of the answers file | `c61a5943ad68f642c584188b26c3627b34eceb2c1b8eb1d18a8ca53393369e33` |
 | Time | 1 hour 44 minutes 2 seconds. Reading took 0.0525 seconds a token. Writing took 0.183 with six side by side and 0.262 with four |
 | Memory at the peak | 46.7 GB |
+| sha256 of the host's own reading of the ten replies, made before the marker's verdicts were opened | `8ef13b60ffa5eda39a83408a9eec521cf2f47a95372dfb938d4887149bcf0979` |
+| sha256 of the marker's verdicts, pushed before the two were compared | `f2856581472b5a24909e85999078a788aa66f06e5ec29b8cbbf85b13b842c739` |
 
 What the first arm found, and how a gain with a thought will be read, is in [the result's frame](RESULT.md). It was published before any answer of the second arm was marked.
 
