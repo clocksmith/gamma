@@ -44,20 +44,20 @@ Everything needed is in this folder. Read in this order.
 | 3 | [G3](G3.md) and the [ledger](ledger/ledger.md) | Which input or missing rival changes the decision? |
 | 4 | [PROTOCOL](PROTOCOL.md), then [`sim/`](sim/README.md) | Do the simulators do what the protocol says? |
 
-- **To check the simulators independently,** write your own oracle from [PROTOCOL](PROTOCOL.md) before you open `sim/` or `checks/`. The protocol names `checks/oracle.py`. It has not been written.
+- **To check the simulators independently,** write your own oracle from [PROTOCOL](PROTOCOL.md) before you open `sim/` or `checks/`. Afterwards compare the [reference implementation](checks/oracle.py) and [draft 2 review](checks/blind_review.md).
 - **Not public:** Hatch, which holds PICK #128, and the source of the two Simulatte pages. Nothing here depends on them, and the [data generator](#page) for one page is in `page/`.
 - **Sources:** some publisher pages refuse scripts, so open them in a browser. The nucleation paper has an [open copy](https://arxiv.org/abs/2207.06399).
 
 ## Where it stands
 
-As of 2026-12-24. No laboratory work has been done or approved.
+Updated 2026-12-26. No laboratory work has been done or approved.
 
 | Claim | State | Evidence |
 | --- | --- | --- |
 | M1, programmable search | In the model the design is exact, and fragile: two seats separately reproduced it on development cases, and both found that binding-energy spread breaks it. Holdout not run. | [PROTOCOL](PROTOCOL.md), Model A; [development findings](#development-findings) |
 | M2, physical enrichment | Closed forms and their checks. No measured input. | [`ledger/funnel.py`](ledger/funnel.py), [`ledger/test_ledger.py`](ledger/test_ledger.py) |
-| M3, whole-system advantage | Not shown. No candidate survives on any measured or sourced input. Measured digital baselines stop pooled Ising search up to 32 spins and constraint problems of 30 to 80 variables outright. One selection pass stops from 64 to 145 spins; at 48 spins it reaches ten on one instance of five. From 48 to 145 spins pooled Ising search is not decided: it turns on what a species costs to make or dose, on cross-talk, and on a stronger digital solver. | [`ledger/ledger.md`](ledger/ledger.md#decision-arithmetic), [development findings](#development-findings) |
-| G3, decision | Draft 4: measure first. Two candidates are not decided: pooled Ising search from 48 spins up, and selection on a binding free energy. Not attacked by 6B yet. | [G3](G3.md) |
+| M3, whole-system advantage | No advantage demonstrated. The tested batched digital baseline rules out a tenfold win under the read-count assumptions through 64 spins. Larger pooled runs with copied survivors remain open. | [B5](ledger/b5/decision.md), [cost arithmetic](G3.md#what-decides-pooled-ising-search-from-48-spins-up) |
+| G3, decision | Draft 5 calls for measurement first. Pooled search with reuse at larger sizes and the eligibility of physical binding objectives remain open. An independent challenge is due. | [G3](G3.md) |
 | Physical evidence | None. | |
 
 ## What the ledger says
@@ -75,7 +75,9 @@ Arithmetic on stated numbers, most of them assumed or unverified. Each line is a
 
 ## Development findings
 
-From the open development cases, so none of this is a gate result. Seat 6A's simulator and seat 6B's checks were kept in their own clones until the [owner had them published](#freeze-record) on 2026-12-26. Where two or three of us got a number separately, it says so. 6C re-ran 6A's declared-frozen commit `e52f45612` on all 16 development cases: the output files are byte for byte the ones 6A reported (same hash), and the scorer found no problem. That checks 6A's exact values against the scorer's own target law and the ledger's closed forms. It is not a gate, because the oracle side was 6A's own results.
+**The simulator and the independent reference passed the comparison checks on all 16 public cases.** The largest per-state probability difference across the six Ising cases was below 7 × 10⁻¹⁶. The [results](checks/development.json) also record a failed uncalibrated noise screen. On the tested grid the worst sampling and search tolerances were 0.01 and 0.10 kcal/mol. The sweep includes dosing error. The ledger’s lower estimate for design spread was about 0.23 kcal/mol.
+
+The reference author on Mercury reports working from [draft 2](PROTOCOL.md) without consulting the simulator or earlier checks. The coordinator ran both implementations on Mars with Python 3.12.8 after receiving the source hashes. The [33 reference tests](checks/test_oracle.py) passed there. The Mercury checkout was shared, the cases public and the protocol unfrozen. This is development evidence only. The [review](checks/blind_review.md) lists the outstanding issues. The earlier check used the simulator's output on both sides and established reproducibility only.
 
 - **Exact in the model.** With the compiled doses the scaffold's law equals the target to rounding (total variation at most 2e-15) on every development instance, and the reaction network satisfies detailed balance (residual at most 2.4e-16, one communicating class, up to 23,328 microstates). 6A and 6B each found this; 6C's own check agrees on the single edge.
 - **Binding-energy spread is nearly the whole error.** On the K3,3 case at the assumed 0.25 kcal/mol, uncalibrated, the 95th percentile is 3.7 to 3.9 bits lost and the most probable state is a ground state in 26 percent of designs (6A and 6C separately; 6B's shorter runs give 3.0 to 4.2). Spread alone gives 3.74 bits; dosing error alone 0.07; cross-talk alone 0.04.
@@ -88,9 +90,9 @@ From the open development cases, so none of this is a gate result. Seat 6A's sim
 - **One selection pass barely moves the answer.** On the frustrated K3,3 case, per-site depletion at a survival of 0.5 per open site lifts the ground state's share from 14.0 to 18.0 percent (snapshot) or 19.1 percent (ideal quench). Closure selection does not move it at all there, because every state leaves an edge unsatisfied. On a ferromagnet closure lifts it from 48.6 to 50.3 percent: it sees satisfied edges and not fields, so it cannot tell the two aligned states apart (6A; 6B has not yet reproduced these).
 - **Size ceiling.** With cross-talk of 0.001 per unit of foreign load, the largest coupling the compiler can reach falls from 1.61 at 9 edges to 0.98 at 512. A coupling of 1.2 stops being reachable near 290 edges (6A).
 - **What a plain exact solver already does.** Study B1 (6A, [files](ledger/b1/)) solved 50 random four-regular instances with fields exactly in plain Python on one core, every ground state proven: at most 0.48 s at 64 spins, 5.3 s at 96, 14 s at 128 and 567 s at 145. Those are wall times on a shared laptop. 6C's own elimination code agrees with 6A at 16 and 64 spins; the larger sizes rest on 6A's solver alone. One family of problems only, and a compiled or heuristic solver would be faster ([ledger](ledger/ledger.md#decision-arithmetic)).
-- **Where pooled search stops, and where it does not.** Taken at one read an instance, which favours chemistry, one run reads out at most 1e9 instances. That alone stops pooled search up to 32 spins, at a factor of 8 where ten is needed. One selection pass on a programmed pool reaches at most 1.0 at 64 spins and 0.7 on the three 96-spin instances whose share is exact. With survivors copied for nothing and programming priced at zero, the read count allows 19 at 48 spins, 53 at 64 and far more above. Against a plain-Python solver that is not a stop. 6C first claimed it was, using the ledger's miss probability of 0.001; 6A showed that is not the end that favours chemistry.
-- **One selection pass stops from 64 to 145 spins, and not at 48.** At 48 spins the whole sum fits, and the best pass reaches 10.7 on one instance of five, where ten is needed; the other four reach 0.23 to 1.7. That instance's ground state already holds 6.5 percent of its pool before the pass and 57 percent after. The figure prices programming and cross-talk at zero and rests on a plain-Python solver taking 0.17 s, so a solver 7 percent faster would stop it (6A's script as landed, run by 6C; 6C's own elimination and its own search for the best pass agree). At 32 spins the best is 7.1. Where the whole sum does not fit, study B4 (6A, [files](ledger/b4/)) sums exact weights over part of the states, which bounds the ground state's share, and so the pass, from above at any strength of pass. At one read an instance the factor is at most 3.7 on the other two 96-spin instances, 1.0 at 128 spins and 2.2 at 145, on every instance, where ten is needed. The true factors are no higher. 6A's seat stopped at a model-choice prompt after 16 of the 22 instances; 6C ran the last six, all at 145 spins, from 6A's two scripts as hashed before the study. 6C's own elimination agrees with 6A's slice sums on the largest row at 128 and at 145 spins, and at 64 spins the bound never passes 6C's exact share.
-- **What a pooled run must then pay for.** Each instance needs its own species, two an edge. Made new for each run, at one base each and the lowest published price of array synthesis (1e-5 USD a base, a 2014 figure), they cap the factor at 0.005 at 64 spins and 2.7 at 145, at any pool size. A set made once and dosed again costs a dose a species: a win is out of reach above 5e-9 USD a dose at 64 spins and 2.7e-6 at 145, and the ledger has no price for a dose. Cross-talk is a second wall: in Model A a ten-fold win at 96 spins needs 1.7e7 instances in one tube and cross-talk of at most 5.7e-10 per species (8.9e-11 under the protocol's filler rule); the loosest case, 145 spins, needs 1.6e5 instances and at most 6.4e-8 (1.1e-8 with filler). The development cases assume 0.001, at which a tube holds 6 to 19 instances without filler and 0 to 3 with it. No measured cross-talk was looked for (6A's script, [ledger/b3](ledger/b3/); 6C reproduced the numbers). A way to program many instances from shared species is not in the model.
+- **A faster digital baseline changes the comparison.** [Study B5](ledger/b5/decision.md) measured 3,840 seeded starts on 15 public graphs. A second Orin build reproduced every assignment. At the modeled miss target of 0.001 per graph, the slowest observed batched times at 48 and 64 spins were 17.01 and 44.08 ms. The [read-count calculation](G3.md#what-decides-pooled-ising-search-from-48-spins-up) requires 90 ms to leave room for a tenfold win at the assumed prices. These results depend on independent restarts and the tested instances. They do not establish a laboratory result.
+- **Earlier comparison against the B1 Python solver.** At 48 spins the whole sum fits, and the best pass reaches 10.7 on one instance of five, where ten is needed; the other four reach 0.23 to 1.7. That instance's ground state already holds 6.5 percent of its pool before the pass and 57 percent after. The figure prices programming and cross-talk at zero and rests on a plain-Python solver taking 0.17 s, so a solver 7 percent faster would stop it (6A's script as landed, run by 6C; 6C's own elimination and its own search for the best pass agree). At 32 spins the best is 7.1. Where the whole sum does not fit, study B4 (6A, [files](ledger/b4/)) sums exact weights over part of the states, which bounds the ground state's share, and so the pass, from above at any strength of pass. At one read an instance the factor is at most 3.7 on the other two 96-spin instances, 1.0 at 128 spins and 2.2 at 145, on every instance, where ten is needed. The true factors are no higher. 6A's seat stopped at a model-choice prompt after 16 of the 22 instances; 6C ran the last six, all at 145 spins, from 6A's two scripts as hashed before the study. 6C's own elimination agrees with 6A's slice sums on the largest row at 128 and at 145 spins, and at 64 spins the bound never passes 6C's exact share.
+- **Additional costs under the B1 assumptions.** Each instance needs its own species, two an edge. Made new for each run, at one base each and the lowest published price of array synthesis (1e-5 USD a base, a 2014 figure), they cap the factor at 0.005 at 64 spins and 2.7 at 145, at any pool size. A set made once and dosed again costs a dose a species: a win is out of reach above 5e-9 USD a dose at 64 spins and 2.7e-6 at 145, and the ledger has no price for a dose. Cross-talk is a second wall: in Model A a ten-fold win at 96 spins needs 1.7e7 instances in one tube and cross-talk of at most 5.7e-10 per species (8.9e-11 under the protocol's filler rule); the loosest case, 145 spins, needs 1.6e5 instances and at most 6.4e-8 (1.1e-8 with filler). The development cases assume 0.001, at which a tube holds 6 to 19 instances without filler and 0 to 3 with it. No measured cross-talk was looked for (6A's script, [ledger/b3](ledger/b3/); 6C reproduced the numbers). A way to program many instances from shared species is not in the model.
 - **The constraint row stops.** Study B2 (6A, [files](ledger/b2/)) decided 120 uniform random 3-SAT instances of 30 to 80 variables with a complete solver in plain Python: the slowest took 0.0081 s. At one read an instance a ten-fold win needs an instance to cost 0.09 core-seconds, so the best factor is 0.90. The solver also proved that 28 instances have no solution, which a selection run that finds nothing cannot do. 6C fixed the instances before any run; its own search agrees up to 50 variables, and the unsatisfiable answers at 80 rest on 6A's two solvers. One family only.
 - **Sampling has no room up to 96 spins.** Counting every read as a good sample, chemistry costs 2.5e-7 USD a sample. An exact digital sampler costs 0.005 of that at 64 spins and 0.010 at 96; it does not fit in memory at 128. Against single-spin-flip Monte Carlo with an assumed mixing cost the factor is 0.38. A ten-fold win would need a digital sample to cost 1.7e7 flips. A molecule would then need 194 days for a sample at one flip a second, or 1.3 days at 145 spins if every site flips once a second.
 - **A selection pass is a stronger coupling.** Removing a fraction per open edge is exactly the same as raising every coupling by a fixed amount, so one pass on a programmed pool gains 3.2 to 3.6 bits at 64 spins at its best, not the 6.1 a random pool would suggest (6A; 6C confirmed the identity by brute force at 16 spins). The ledger's earlier 33.2-bit limit used an assumed yield; at one read an instance the best single pass keeps 44.9 bits against a random pool, which needs 64.
@@ -113,11 +115,12 @@ On 2026-12-26 all three outputs came out byte for byte as recorded two days earl
 
 ## Run
 
-Python 3.12 or later, standard library only.
+The Python checks use Python 3.12 or later and the standard library. [Study B5](ledger/b5/decision.md) separately requires a C++17 compiler.
 
 ```bash
 cd projects/chemical_inference
 python3 run_checks.py           # every unit check
+python3 -B checks/replay_dev.py  # compare both implementations on all 16 public cases
 python3 ledger/ledger.py        # rebuild ledger/ledger.md and ledger/ledger.json
 python3 cases/make_dev.py       # rebuild cases/dev
 python3 checks/contract_check.py   # 6B's checks of the protocol; contract_check2.py and contract_check3.py go further
@@ -127,6 +130,26 @@ python3 score/score.py --cases DIR --builder DIR --oracle DIR   # score the gate
 The ledger check keeps the Markdown exact. In the JSON it allows at most two
 binary64 steps on four derived quantities that use powers and exponentials
 and differ across math libraries. Inputs and decisions remain exact.
+
+### Reproduce the B5 primary campaign
+
+On Linux with Python 3.12 and g++, run the following from this project folder.
+A new build has its own manifest. Compare the hit counts and assignment masks
+with [the saved report](ledger/b5/report.json). Timings vary. The separate
+cold-start challenge is described in [the B5 decision](ledger/b5/decision.md).
+
+```bash
+cd ledger/b5
+out=$(mktemp -d)
+python3 -B test_solver.py
+python3 -B -m unittest test_benchmark
+g++ -std=c++17 -O3 solver.cpp -o "$out/solver"
+args=(--solver-source solver.cpp --executable "$out/solver"
+      --source-sha256 0b0d0ed40fb4099116c49035e94dcff5a11a92cc4982691d75110e109d00c2cd)
+python3 -B benchmark.py freeze "${args[@]}" > "$out/manifest.json"
+python3 -B benchmark.py run "${args[@]}" --frozen "$out/manifest.json" > "$out/report.json"
+echo "$out/report.json"
+```
 
 ## Layout
 
@@ -138,10 +161,11 @@ and differ across math libraries. Inputs and decisions remain exact.
 | `CONCEPTS.md` | 1A, a seat of another project | The ideas, objections and cheapest tests |
 | `ledger/` | 6C | Sourced parameters, closed-form funnel, candidate-task ledger and its results |
 | `ledger/b1/`, `ledger/b2/`, `ledger/b3/`, `ledger/b4/` | 6A | Digital baseline studies B1 (exact Ising) and B2 (3-SAT), the pooled cross-talk script and the one-pass bound of study B4, each with 6C's own check. Development results. |
+| [`ledger/b5/`](ledger/b5/decision.md) | 6A, 6C | Compiled heuristic, matched digital comparison and 3,840 recorded outputs |
 | `cases/dev/` | 6C | Development cases, open to all seats |
 | `cases/holdout/` | 6B | Holdout cases. Arrive after 6A's freeze. |
 | `sim/` | 6A | Simulators for Model A and Model F, with 63 tests |
-| `checks/` | 6B | Checks of protocol drafts 0 and 1, written from the text alone. The oracle is not written. |
+| `checks/` | 6B | Independent review, reference implementation, 33 tests and public development replay. |
 | `page/` | 6C | Data generator for the public page, and the hashes of its inputs and output |
 | `score/` | 6C | Scorer for gates G1, G1 noise and G2. It computes the target law and the funnel closed forms itself and reads no seat's code. |
 
@@ -151,24 +175,28 @@ The owner started Triangle 6 on 2026-12-24 ([GOALS](GOALS.md#owner-decisions)).
 
 - **Goal.** The digital stage of PICK #128: decide whether any chemical design for inference is worth a qualified laboratory's bench test, and name that test.
 - **Finish line.** The first item of the [finish line](GOALS.md#finish-line): gates G1 and G2 passed or failed on frozen, hashed cases, every ledger number sourced or flagged, and the G3 decision written and attacked.
-- **Digital work on 2026-12-26.** The [two Orin pilots](autonomous/README.md) are complete. For the whole-answer screen, 6A built the solver and 6C scored it on Orin. The coordinator supplied the cases and reproduced the results. Separately, 6B works from the protocol alone on Mercury to check the original mathematics and build an independent reference implementation.
+- **Digital work on 2026-12-26.** The [two Orin pilots](autonomous/README.md) are complete. For the whole-answer screen, 6A built the solver and 6C scored it on Orin. The coordinator supplied the cases and reproduced the results. Separately, 6B implemented a reference from the protocol on Mercury. Study B5 tested a compiled digital baseline on Orin.
 - **Inputs for the screen.** From [the pilot commit](https://github.com/clocksmith/gamma/tree/0d03f1a3f945f2ce99466fe16978c3d7eeddfdf5/projects/chemical_inference/autonomous), take 456 Python crops for training and 111 JavaScript and Markdown crops for evaluation. Cover two different rectangles in each evaluation crop for 222 paired tasks. Cells in one document are related. Only offline evaluation sees the hidden truth. Run `python3 autonomous/layout_cases.py` here to reproduce the input digest `6bab78e048f482c6913b771f73ef84a22304cd6ee00c942246825e3dd861aaaf`. The [input tests](autonomous/test_layout_cases.py) pin that digest and check for overlap.
-- **Independence.** The pilot shares a checkout and uses open development examples. It cannot pass the earlier gates. Study B5, the independent Model A/F oracle, holdout cases and the G3 challenge remain open. Keep those evaluations isolated under [the protocol](PROTOCOL.md).
+- **Independence.** The pilot shares a checkout and uses open development examples. It cannot pass the earlier gates. Protocol revisions, holdout cases and the G3 challenge remain open. Keep those evaluations isolated under [the protocol](PROTOCOL.md).
 - **Limits.** Digital experiments only. No laboratory work, purchases, paid services, model downloads or deployments.
 
 ### Freeze record
 
-The protocol, the scorer, the oracle and the holdout cases are not frozen. They wait for 6B's second review. 6A has declared its simulator frozen against protocol draft 2 (SHA-256 `c29362f4...`); 6C checked the commit and both hashes. If the review changes the protocol, that is a new freeze.
+The protocol, scorer, reference implementation and holdout cases remain unfrozen. The [second review](checks/blind_review.md) found six issues to resolve first. For example, draft 2 requires a test combination it also forbids. It also leaves the sampling interval check without a separate estimate of correlation time. 6A has declared its simulator frozen against protocol draft 2 (SHA-256 `c29362f4...`); 6C checked the commit and both hashes. If the review changes the protocol, that is a new freeze.
 
 | What | Commit | SHA-256 | Date |
 | --- | --- | --- | --- |
 | Protocol | | | |
 | 6B holdout manifest | | | |
 | 6A simulator, declared | `e52f456122c3f49ed482f2c2b92a4d2cdb8c2c41` in 6A's clone; the same files on `main` since 2026-12-26 | `90b459f0c6baf12b3bb6c39f671571b2801ac02a387007db473dd9a7e21b83ac` over the files of `sim/` | 2026-12-24 |
-| 6B oracle | | | |
+| 6B oracle, development only | [Source](checks/oracle.py) | `0658f057ae3d1c5c7a2f3904cb58b948433c758099797e33c7f603141fe1e0ef` | 2026-12-27 UTC |
 | Scorer | | | |
 
-To check the simulator's hash, run `find sim -type f | sort | xargs shasum -a 256 | shasum -a 256` in the project folder of a fresh clone, before running any code.
+To reproduce the simulator hash above from the project folder, use the tracked files in case-insensitive filename order. The original default sort depended on the locale. Sorting bytewise instead places `README.md` first and gives a different digest.
+
+```sh
+git ls-files sim | LC_ALL=C sort -f | xargs shasum -a 256 | shasum -a 256
+```
 
 **Published before the freeze, on 2026-12-26.** The owner asked whether a third party could review everything and was told that publishing the simulators would end 6B's blind check. Their answer: "publish the simulators and all your ideas orgsanized concepts". So the protocol's rule that nothing of 6A's reaches `main` before 6B's oracle is frozen no longer holds. Its text is left as it was, because the simulator's freeze points at its hash. From here on, an oracle counts as blind only if its author worked from the protocol and had not opened `sim/` or `checks/`. Otherwise the round is labelled development.
 
