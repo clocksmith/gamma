@@ -101,7 +101,7 @@ def unrank(data, order, k):
 
 def restore(ids, words):
     data = bytearray()
-    for start, end in intervals:
+    for token in ids:
         data.extend(words[token])
     return data
 

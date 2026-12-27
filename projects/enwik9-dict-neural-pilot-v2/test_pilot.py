@@ -98,6 +98,17 @@ class Pilot(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     list(controls.unrank(bad,order,k))
 
+    def test_ranked_backends(self):
+        import tempfile
+        from pathlib import Path
+        raw = b"".join(self.v.words[i] for i in self.ids)
+        train = (raw*(2000000//len(raw)+1))[:2000000]
+        with tempfile.TemporaryDirectory() as root:
+            rows = list(controls.ranked(train, raw, Path(root), self.v,
+                                        self.v.tokenize(train), self.ids))
+        self.assertEqual(len(rows), 6)
+        self.assertTrue(all(0 < r["factor"][0] <= r["factor"][1] for r in rows))
+
     def test_range(self):
         ids = [0,1]*128
         cdf = [0,1,65536]
