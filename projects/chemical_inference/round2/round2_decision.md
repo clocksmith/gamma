@@ -2081,3 +2081,44 @@ All 25 aged samples failed at least one gate. The paired Gaussian amplitude snap
 At the assumed 20 million program pulses per second per die, the largest 183-bank die gives a modeled full-write service floor of **11.993 s** before dispatch or verification overhead. The existing economic and endurance assumptions require a minimum spacing of **21.2, 27.2 and 36.2 minutes** at prior baseline rates for the B4, B8 and B16 cases to reach their $100 lifetime counts. The B32 count already exceeds the prior calendar ceiling. These are conditional accounting limits. No observed tolerance can be converted to a validated refresh schedule.
 
 A follow-up gain or retention qualification requires a passing frozen zero control on a fresh cohort before evaluating positive doses, with independent time-dependent device data for any conversion to calendar time. This simulation advances no physical gate and adds zero canonical C_verified credit.
+
+## Wave 96 results
+
+### Shared 128-offer statistical margin audit
+
+Thirty-two blind contexts supplied four teacher-forced offers each. The three whole-model alternatives used the frozen Wave 92 converter ranges. The clean-body attribution used direct checkpoint hidden states with the same physical head and signed readout.
+
+| Zero-stress setting | Worst signed conditional KL4 | Context-cluster upper 95% | Per-arm upper 98.75% | Qualified |
+| --- | ---: | ---: | ---: | --- |
+| Exact body, 1% head | 0.188440 | 0.217634 | 0.229330 | Yes |
+| 0.5% body, 0.5% head | 0.319481 | 0.350763 | 0.363189 | No |
+| 0.5% body, 1% head | 0.325614 | 0.356824 | 0.369009 | No |
+| 0.75% body, 1% head | 0.315552 | 0.344237 | 0.354961 | No |
+
+All four offers and three signs stayed paired within each resampled context. The head-only and whole-model shared exact references, raw outputs, signed witnesses and paid receipts matched between lanes after the arithmetic-order correction. The conditional limit was 0.277745 nat.
+
+### Clean-head die gain and correction
+
+| Sampled gain direction | Adjacent pass and fail at upper 95% | Quantized pilot upper 95% at first failure |
+| --- | --- | ---: |
+| 1 | 0.25% pass to 1% fail | 0.215344 |
+| 2 | 1% pass to 3% fail | 0.215607 |
+
+Both modeled pilots passed at the corresponding first failed dose. Each requires 23 isolated scalar drives, 23 fixed 14-bit captures, 23 coefficient words and one read-domain multiplication per native score. The model used no weight rewrites. Whole-body and joint gain arms were censored by the whole-model zero.
+
+### Retention on the qualified clean-head control
+
+| Stress law | Sampled crossing at upper 95% | Sensitivity at upper 98.75% |
+| --- | --- | --- |
+| Symmetric multiplicative decay | 2% pass to 5% fail | 1% pass to 2% fail |
+| Full-scale additive variation | 0.25% pass to 1% fail | 0.25% pass to 1% fail |
+| Weight-relative Gaussian variation | passes through 1% sampled | passes through 1% sampled |
+| Centered relative rail asymmetry | passes through 1% sampled | passes through 1% sampled |
+
+The CPU run completed 22 of 22 registered retention cases. The whole-model retention arms are descriptive because their zero control failed. The stricter bound is a sensitivity check at the per-arm confidence level used for the four anchor settings.
+
+At a nominal 1% dose, the 95% upper bound was 0.629116 nat for full-scale additive variation, 0.220252 for weight-relative Gaussian variation, and 0.204549 for centered rail asymmetry. These doses use different amplitude references.
+
+The clean-head 2% symmetric point has a stricter upper bound of 0.278482 nat, just above the gate. None of the 11 whole-model stress cases passed the signed point screen.
+
+The sampled brackets apply to these model fields and the fixed cohort. Device kinetics are needed to convert the doses to time. A next physical validation would measure matched output fidelity, isolated pilot overhead and rail drift under a separately authorized protocol. This wave advances no physical gate and adds zero canonical C_verified credit.
