@@ -1095,7 +1095,7 @@
     "track3_fixed_hardware.py": "74b810471a1b453e0667b69bfabd41e1784fad74913a1ac51f1190202e498e0e",
     "track_a_notes.md": "653b339a0eaa8ad44a524512034b16f139b1c82ef3ff06534141441c4fd4c7e8"
   },
-  "status": "wave76_pinning_steady_state_bias_small_coupled_kinetics_unresolved",
+  "status": "wave77_shallow_pinning_stationary_bias_compatible_coupled_precision_unresolved",
   "test_scorer_sha256": "eec26f6aadf0fa4fbf51eec50f9b5075a0fe2b558e3b6526cc8b878d64c4066c",
   "verification": {
     "project_tests_passed": 242,
@@ -348946,6 +348946,1597 @@
     ],
     "iid_draw_rate_after_5ms_overhead_per_s": 31978.22970390607,
     "gate_status": "Separate stationary comparisons are compatible with the bias allocation. No size/depth passes the coupled time-dependent uncertainty and mixing criteria across both integration steps. Physical mobility and detector transfer remain unmeasured.",
+    "evidence_qualified_gate_pass": false,
+    "canonical_C_verified_credit": 0
+  },
+  "wave77": {
+    "status": "wave77_shallow_pinning_stationary_bias_compatible_coupled_precision_unresolved",
+    "scope": {
+      "status": "bounded_CPU_zero_and_shallow_pinning_dynamics_and_jitter_falsifier",
+      "steering_message": "m_my5vka7k6f13de47c0f6",
+      "wave76_published_commit": "9b064d387e7d07e2aec59f6e73d460095e2b91cc",
+      "wave76_scope_sha256": "651c1f89d3437031427fbec8a01f46da243e5972236e8ecf8210125722b4ff0e",
+      "wave76_precision_diagnostic_sha256": "27c58f55dea1209b6aaa3f97249fa9a5e49e5c42c36ab61c98569b1f8d15512f",
+      "target": "Same antiferromagnetic periodic triangular K6 fixed pair ((0,0),(1,0)), at g=0.35 and L=3 then L=13. Scalar F=log(1-(1-exp(-1))*q), with separate 0.020-nat ensemble and 0.020-nat receiver bias allocations. Hard labels use fixed laboratory axes and nearest of six centers. Compare against exact discrete L3 and the independently verified Wave76 L13 discrete reference, with its full uncertainty.",
+      "stationary_arm": "Compare v=0,0.5,1,2 continuous stationary hard-label q. At v=0 use the true unpinned continuous torus, not the discrete Gibbs sentinel. Use bounded independently initialized equilibrium sampling or justified exact-clock importance control at L3 and a separately checked continuous Gibbs estimator at L13. Record pinning and angular support. Equilibrium sampler updates do not contribute Langevin time. A rotation-averaged readout at v=0 may check stationary expectation under rotational symmetry, and cannot replace fixed-sector trajectory autocorrelation.",
+      "dynamic_arm": "Use the Wave76 signed unit-diffusion Langevin equation with v=0,0.5,1,2. Use a staggered pair of Heun or equivalently validated higher-accuracy additive-noise timesteps. Reuse Brownian increments correctly in each pair (coarse increment is the sum of two fine increments) under identical initial conditions. Keep independent chain starts across pairs. Freeze integrator, steps, burn, observation stride, seeds, and data-dependent stop/censor interpretation before scored runs. Aim for at least 424 effective retained L13 draws per tested resolution within the fixed CPU cap and record any shortfall. Prioritize comparable timestep evidence at v=2 and all four stationary depths. Use paired error and duration checks, mixed starts, hard-indicator autocorrelation, and per-endpoint committed transitions. Do not equate synthetic sector changes with activated hops at v=0. Distinguish observed finite timestep discrepancy and uncertainty in physical rate.",
+      "receiver_jitter": "Using saved phase samples, report per-endpoint and any-pair fraction within 0.01,0.05,0.10 rad of a fixed-sector boundary. Evaluate independently added wrapped Gaussian phase error with sigma=0.05 and 0.10 rad per measured endpoint as stipulated desk sensitivities. Prefer analytic or variance-controlled conditional averaging and report hard-label flip/confusion, antipodal-event false positive, missed positive, and scalar bias separately, charging all offers. Keep actual sensor noise, drift, coupling error and detector cost unmeasured.",
+      "timing_and_decision": "Retain Wave61's 424 stationary independent draw and 18.2590204 ms whole-wall contracts. Reserve 5 ms non-dynamics overhead, charge burn, autocorrelation, and observation grid in dimensionless s=gamma*t. Report gamma screens only for observed mixing with uncertainty. ESS ≥424 alone supplies neither the 0.020-nat bias check nor exact IID coverage. Select any shallow minimum only if both resolution, bias and mixing checks and separately stated receiver evidence support it. Report near-boundary and simulated jitter as limited controls, not hardware qualification.",
+      "caps": "At most 240 single-core CPU seconds and 360 seconds wall for A dynamic collection, 120 single-core CPU seconds for B independent stationary/replay controls. C short exact-lattice stationary jitter replay only. No GPU, device or laboratory work. Freeze and report censored/unmeasured retained cells without extra adaptive runs."
+    },
+    "scope_sha256": "13e2409d0f3780f92f1befaf6464d866d282f215222ef9a7d7bfdeea49815ce5",
+    "wave76_published_commit": "9b064d387e7d07e2aec59f6e73d460095e2b91cc",
+    "source_pins": {
+      "/mnt/storage/scratch/tri6-a-counters.4mvpBq/wave77_shallow_pinning/wave77_6a_analysis.json": "07dd7668863ccffaf577e2f4be18ec5dfa74a89a48f76d5d08eb599a11eadc48",
+      "/mnt/storage/scratch/tri6-b-wave77-shallow.MV1w34/wave77_b_paired_replay.json": "1918f19a64fdc0efe6c622ac704f74dcb8a069031b5e7c9aec4c959454031c32",
+      "/mnt/storage/scratch/tri6-b-wave77-shallow.MV1w34/wave77_b_stationary_jitter.json": "a41776c5b9372f805b2d28e479d146fae207f72ddeeb7980b32a7ecfe6ce9b73",
+      "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave77_host_paired_dynamic_replay.json": "085f7a7b27cb104b8cce5df8635ff1ba3872f7ff52e6b554bb3ac4a329b2208d",
+      "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave77_host_replay_B_stationary.json": "e215b608d38facf9a4ee60bc74dc69ac2271397324c01550caa7487bd897f4df",
+      "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave77_host_L3_jitter.json": "d0412f71332d4bfd585327a9c5f2bc2e250703492f43787e9ffb74034cd9283e",
+      "/mnt/storage/scratch/tri6-a-counters.4mvpBq/wave77_shallow_pinning/wave77_6a_prereg.json": "477e45c53361bd82daeefbf3426127449c1d20da7a5516b2d83f71a32e51b299",
+      "/mnt/storage/scratch/tri6-a-counters.4mvpBq/wave77_shallow_pinning/SHA256SUMS.preflight": "a0acec54d43fd3a615284adb72d5c32834a0d72eec5a73c4031417d24ba1c71b",
+      "/mnt/storage/scratch/tri6-a-counters.4mvpBq/wave77_shallow_pinning/SHA256SUMS.raw": "563e923988976255b856ac748ab9000bb46cfaa38ed8bdad43be86db502bae0e",
+      "/mnt/storage/scratch/tri6-a-counters.4mvpBq/wave77_shallow_pinning/SHA256SUMS": "f782d1c8ce11fad51b50077584d8bb097e60688054c263e32287babbcc843fb0",
+      "/mnt/storage/scratch/tri6-b-wave77-shallow.MV1w34/SHA256SUMS": "9fc15272a781ac80195f483ff6c254980f541d0023a04a092eafc27ede12f665",
+      "/mnt/storage/scratch/tri6-b-wave77-shallow.MV1w34/wave77_b_reconciliation.json": "c31f2aa621a361355d29be76608c8ae12cf9c642cc6190deeff9531cef249432",
+      "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave76_primary_source_boundary.md": "0aac89c6a25700c45415d0770edd81b86bab2c434d56c99da36c389acbccab71"
+    },
+    "cross_checks": {
+      "A_analysis_pin": "07dd7668863ccffaf577e2f4be18ec5dfa74a89a48f76d5d08eb599a11eadc48",
+      "A_final_manifest_sha256": "f782d1c8ce11fad51b50077584d8bb097e60688054c263e32287babbcc843fb0",
+      "B_paired_receipt_sha256": "1918f19a64fdc0efe6c622ac704f74dcb8a069031b5e7c9aec4c959454031c32",
+      "B_stationary_receipt_sha256": "a41776c5b9372f805b2d28e479d146fae207f72ddeeb7980b32a7ecfe6ce9b73",
+      "C_dynamic_pin": "085f7a7b27cb104b8cce5df8635ff1ba3872f7ff52e6b554bb3ac4a329b2208d",
+      "C_independent_B_stationary_replay_pin": "e215b608d38facf9a4ee60bc74dc69ac2271397324c01550caa7487bd897f4df",
+      "C_independent_L3_importance_pin": "d0412f71332d4bfd585327a9c5f2bc2e250703492f43787e9ffb74034cd9283e",
+      "L3_independent_stationary_intervals_with_overlap": [
+        "L3_v0",
+        "L3_v0.5",
+        "L3_v1",
+        "L3_v2"
+      ],
+      "common_scalar_checks": 464,
+      "max_A_B_vs_C_paired_t_interval_endpoint_difference_nat": 0.0008711611000543767,
+      "max_scalar_discrepancy_in_checks": 2.6147972675971687e-12,
+      "no_finite_model_cell_passed": true
+    },
+    "collection": {
+      "stop": "completed",
+      "committed_blocks": 1600,
+      "cpu_seconds": 94.431778,
+      "wall_seconds": 96.238821163
+    },
+    "common_time_rows": 204832,
+    "post_burn_rows_per_resolution": 180224,
+    "independent_stationary_phase_pairs": 1024000,
+    "independent_L3_stationary_control": [
+      {
+        "v": 0.0,
+        "hard_q": 0.20723250992036737,
+        "hard_scalar_nat": -0.1404074701584462,
+        "stationary_bias_nat": 0.004409391038620231,
+        "diagnostic_stationary_bias_interval_nat": [
+          0.0021422293340072063,
+          0.006671424345753074
+        ],
+        "weight_ESS": 320097.64448084234,
+        "any_pair_near_boundary": {
+          "0.01": 0.03735148320132558,
+          "0.05": 0.17958010518933928,
+          "0.1": 0.3432928490525175
+        },
+        "jitter": {
+          "0.05": {
+            "jitter_q": 0.2070800212511813,
+            "paired_scalar_shift_nat": 0.00011091533466003889,
+            "diagnostic_paired_shift_interval_nat": [
+              -0.0003749268097382291,
+              0.0005967574790583069
+            ],
+            "any_endpoint_label_flip_probability": 0.07406431060451865,
+            "false_positive_given_nonantipodal": 0.018649409397793908,
+            "missed_positive_given_antipodal": 0.07208712438069485
+          },
+          "0.1": {
+            "jitter_q": 0.20675515870404038,
+            "paired_scalar_shift_nat": 0.0003471688488989877,
+            "diagnostic_paired_shift_interval_nat": [
+              -0.00022318884524628868,
+              0.0009175265430442641
+            ],
+            "any_endpoint_label_flip_probability": 0.14572692638085863,
+            "false_positive_given_nonantipodal": 0.03625177018731186,
+            "missed_positive_given_antipodal": 0.14099475190760374
+          }
+        },
+        "rotation_averaged_equilibrium_q": 0.20753465793031708
+      },
+      {
+        "v": 0.5,
+        "hard_q": 0.2094508863144629,
+        "hard_scalar_nat": -0.14202243837206277,
+        "stationary_bias_nat": 0.0027944228250036673,
+        "diagnostic_stationary_bias_interval_nat": [
+          7.287017884632929e-05,
+          0.005508588721237023
+        ],
+        "weight_ESS": 340284.21273862314,
+        "any_pair_near_boundary": {
+          "0.01": 0.021435688809637997,
+          "0.05": 0.10674049146869469,
+          "0.1": 0.21197970378492875
+        },
+        "jitter": {
+          "0.05": {
+            "jitter_q": 0.20928279806691968,
+            "paired_scalar_shift_nat": 0.00012245886619258184,
+            "diagnostic_paired_shift_interval_nat": [
+              -0.0001932891590547421,
+              0.0004382068914399058
+            ],
+            "any_endpoint_label_flip_probability": 0.043629075116895344,
+            "false_positive_given_nonantipodal": 0.011077295458687112,
+            "missed_positive_given_antipodal": 0.04261376116177957
+          },
+          "0.1": {
+            "jitter_q": 0.20892404557604705,
+            "paired_scalar_shift_nat": 0.00038377394663105524,
+            "diagnostic_paired_shift_interval_nat": [
+              -0.00012585226881741784,
+              0.0008934001620795283
+            ],
+            "any_endpoint_label_flip_probability": 0.0900501062553879,
+            "false_positive_given_nonantipodal": 0.022644279532411455,
+            "missed_positive_given_antipodal": 0.08798258211471076
+          }
+        }
+      },
+      {
+        "v": 1.0,
+        "hard_q": 0.21194985413942852,
+        "hard_scalar_nat": -0.14384480520636408,
+        "stationary_bias_nat": 0.0009720559907023529,
+        "diagnostic_stationary_bias_interval_nat": [
+          -0.001531882896589759,
+          0.0034697408245513706
+        ],
+        "weight_ESS": 358129.04487573105,
+        "any_pair_near_boundary": {
+          "0.01": 0.011224049549911422,
+          "0.05": 0.05518524772254115,
+          "0.1": 0.11397585122431299
+        },
+        "jitter": {
+          "0.05": {
+            "jitter_q": 0.2120369340957424,
+            "paired_scalar_shift_nat": -6.356278615415878e-05,
+            "diagnostic_paired_shift_interval_nat": [
+              -0.0005415011743691691,
+              0.0004143756020608515
+            ],
+            "any_endpoint_label_flip_probability": 0.022603774093033272,
+            "false_positive_given_nonantipodal": 0.005950928864678795,
+            "missed_positive_given_antipodal": 0.021716473226553238
+          },
+          "0.1": {
+            "jitter_q": 0.21192249362769114,
+            "paired_scalar_shift_nat": 1.997058559916054e-05,
+            "diagnostic_paired_shift_interval_nat": [
+              -0.0006325670847756131,
+              0.0006725082559739342
+            ],
+            "any_endpoint_label_flip_probability": 0.049532745865665535,
+            "false_positive_given_nonantipodal": 0.012842522646985892,
+            "missed_positive_given_antipodal": 0.04788066183256768
+          }
+        }
+      },
+      {
+        "v": 2.0,
+        "hard_q": 0.21258839187578019,
+        "hard_scalar_nat": -0.14431099065750672,
+        "stationary_bias_nat": 0.0005058705395597218,
+        "diagnostic_stationary_bias_interval_nat": [
+          -0.0011297340223829777,
+          0.0021388042670539287
+        ],
+        "weight_ESS": 379551.3421852458,
+        "any_pair_near_boundary": {
+          "0.01": 0.0021744065541226486,
+          "0.05": 0.011479636780658347,
+          "0.1": 0.025249017275095275
+        },
+        "jitter": {
+          "0.05": {
+            "jitter_q": 0.21258881407791752,
+            "paired_scalar_shift_nat": -3.083144479720801e-07,
+            "diagnostic_paired_shift_interval_nat": [
+              -0.00015615776682469782,
+              0.00015554113792875366
+            ],
+            "any_endpoint_label_flip_probability": 0.004709715245906168,
+            "false_positive_given_nonantipodal": 0.0012727661540433432,
+            "missed_positive_given_antipodal": 0.004712184090310402
+          },
+          "0.1": {
+            "jitter_q": 0.21256480226670632,
+            "paired_scalar_shift_nat": 1.7226235711292892e-05,
+            "diagnostic_paired_shift_interval_nat": [
+              -0.00015273591700046122,
+              0.000187188388423047
+            ],
+            "any_endpoint_label_flip_probability": 0.012136956495423597,
+            "false_positive_given_nonantipodal": 0.003190550814466908,
+            "missed_positive_given_antipodal": 0.011929599980325466
+          }
+        }
+      }
+    ],
+    "statistical_independent_draw_rate_floor_s_inv": 31978.229703906065,
+    "cells": {
+      "L3_v0": {
+        "terminal_normalized_exposure_each_pair": [
+          192.0,
+          192.0,
+          192.0,
+          192.0
+        ],
+        "resolutions": {
+          "coarse": {
+            "q": 0.2044735863095238,
+            "ESS": 1996.6532694597836,
+            "conditional_gamma_s_inv": 16073.394173847286
+          },
+          "fine": {
+            "q": 0.1987072172619048,
+            "ESS": 1819.8182886031395,
+            "conditional_gamma_s_inv": 17165.25722152396
+          }
+        },
+        "stationary_q": 0.20778125,
+        "stationary_bias_interval_nat": [
+          0.0016667582734401498,
+          0.006348069863650885
+        ],
+        "stationary_synthetic_jitter": {
+          "0.05": {
+            "q": 0.20785135136801558,
+            "scalar_shift": -5.101396293710758e-05,
+            "any_label_flip": 0.07461876626362834,
+            "event_positive_error_all_offers": 0.01523712348766019,
+            "event_negative_error_all_offers": 0.015167022119644604
+          },
+          "0.1": {
+            "q": 0.20748244954080775,
+            "scalar_shift": 0.0002174130159732779,
+            "any_label_flip": 0.14656301783483244,
+            "event_positive_error_all_offers": 0.029233194263860226,
+            "event_negative_error_all_offers": 0.029531994723052457
+          }
+        },
+        "independent_stationary_compatible": true,
+        "fine_dynamic_clock_bias_interval_nat": [
+          -0.011406350918047453,
+          0.03211605479532588
+        ],
+        "paired_coarse_minus_fine_nat": -0.004177364996902633,
+        "paired_coarse_minus_fine_interval_nat": [
+          -0.02975261653133178,
+          0.021397886537526514
+        ],
+        "host_paired_interval_nat": [
+          -0.029799868347737863,
+          0.021445138353932598
+        ],
+        "paired_indicator_disagreement_fraction_by_pair": [
+          0.0546875,
+          0.22972470238095238,
+          0.2379092261904762,
+          0.19270833333333334
+        ],
+        "paired_duration_diagnostic": [
+          {
+            "retained_normalized_exposure": 8,
+            "F_coarse_minus_fine_nat": 0.0007228336937969426,
+            "independent_pair_differences_nat": [
+              0.0,
+              0.0027663603444902235,
+              0.0,
+              0.0
+            ],
+            "indicator_disagreement_by_pair": [
+              0.0,
+              0.00390625,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "retained_normalized_exposure": 16,
+            "F_coarse_minus_fine_nat": 0.00323812540986701,
+            "independent_pair_differences_nat": [
+              0.0,
+              0.010929487504663507,
+              0.0,
+              0.001405536775494487
+            ],
+            "indicator_disagreement_by_pair": [
+              0.0078125,
+              0.08203125,
+              0.0,
+              0.001953125
+            ]
+          },
+          {
+            "retained_normalized_exposure": 32,
+            "F_coarse_minus_fine_nat": 0.017481127119671036,
+            "independent_pair_differences_nat": [
+              -0.0007399492218969073,
+              0.04319426293711841,
+              0.02351417174667636,
+              0.0029262372282184423
+            ],
+            "indicator_disagreement_by_pair": [
+              0.0087890625,
+              0.1650390625,
+              0.076171875,
+              0.015625
+            ]
+          },
+          {
+            "retained_normalized_exposure": 64,
+            "F_coarse_minus_fine_nat": -0.0011637220998344522,
+            "independent_pair_differences_nat": [
+              -0.003218439936508971,
+              0.012647472203058813,
+              -0.004687415686851326,
+              -0.00917473791060136
+            ],
+            "indicator_disagreement_by_pair": [
+              0.01123046875,
+              0.19775390625,
+              0.16455078125,
+              0.1142578125
+            ]
+          },
+          {
+            "retained_normalized_exposure": 104,
+            "F_coarse_minus_fine_nat": -5.46753614627804e-05,
+            "independent_pair_differences_nat": [
+              -0.00219499614786986,
+              -0.016257596874477337,
+              0.02006541626134639,
+              -0.0017216084530943532
+            ],
+            "indicator_disagreement_by_pair": [
+              0.010817307692307692,
+              0.2283653846153846,
+              0.22325721153846154,
+              0.17668269230769232
+            ]
+          },
+          {
+            "retained_normalized_exposure": 168,
+            "F_coarse_minus_fine_nat": -0.004177364996902633,
+            "independent_pair_differences_nat": [
+              -0.011387318249788364,
+              -0.0030954748714827063,
+              0.017607492419320747,
+              -0.019901939056951798
+            ],
+            "indicator_disagreement_by_pair": [
+              0.0546875,
+              0.22972470238095238,
+              0.2379092261904762,
+              0.19270833333333334
+            ]
+          }
+        ],
+        "combined_dynamic_envelope_nat": 0.06186867132665766,
+        "both_resolutions_at_least_424_ESS": true,
+        "synthetic_dynamic_jitter_intervals_nat": {
+          "0.05": [
+            -0.0016043891675515073,
+            0.001263997616922747
+          ],
+          "0.1": [
+            -0.0018824165275510025,
+            0.0014023326631494876
+          ]
+        },
+        "finite_kinetic_window_pass": false
+      },
+      "L3_v0.5": {
+        "terminal_normalized_exposure_each_pair": [
+          192.0,
+          192.0,
+          192.0,
+          192.0
+        ],
+        "resolutions": {
+          "coarse": {
+            "q": 0.2203311011904762,
+            "ESS": 1443.2720112032746,
+            "conditional_gamma_s_inv": 18604.41005305914
+          },
+          "fine": {
+            "q": 0.21419270833333331,
+            "ESS": 1334.3663238351396,
+            "conditional_gamma_s_inv": 23178.038223377444
+          }
+        },
+        "stationary_q": 0.2094140625,
+        "stationary_bias_interval_nat": [
+          0.0003023107622570076,
+          0.00533386350902984
+        ],
+        "stationary_synthetic_jitter": {
+          "0.05": {
+            "q": 0.20950968489237567,
+            "scalar_shift": -6.966947832054426e-05,
+            "any_label_flip": 0.04371580143714972,
+            "event_positive_error_all_offers": 0.009025826113383257,
+            "event_negative_error_all_offers": 0.008930203721007588
+          },
+          "0.1": {
+            "q": 0.20942162755118005,
+            "scalar_shift": -5.511640622790637e-06,
+            "any_label_flip": 0.08993584426116229,
+            "event_positive_error_all_offers": 0.018267879456308034,
+            "event_negative_error_all_offers": 0.01826031440512798
+          }
+        },
+        "independent_stationary_compatible": true,
+        "fine_dynamic_clock_bias_interval_nat": [
+          -0.027357678430925625,
+          0.02533098826758122
+        ],
+        "paired_coarse_minus_fine_nat": -0.004497938467956514,
+        "paired_coarse_minus_fine_interval_nat": [
+          -0.04006747998858376,
+          0.031071603052670732
+        ],
+        "host_paired_interval_nat": [
+          -0.040067479988583767,
+          0.03107160305267074
+        ],
+        "paired_indicator_disagreement_fraction_by_pair": [
+          0.32235863095238093,
+          0.3078497023809524,
+          0.31994047619047616,
+          0.3404017857142857
+        ],
+        "paired_duration_diagnostic": [
+          {
+            "retained_normalized_exposure": 8,
+            "F_coarse_minus_fine_nat": 0.054528937318646165,
+            "independent_pair_differences_nat": [
+              0.0026703281178188376,
+              0.10941930851658668,
+              0.160127032562855,
+              -0.05648094907929277
+            ],
+            "indicator_disagreement_by_pair": [
+              0.00390625,
+              0.32421875,
+              0.2734375,
+              0.26171875
+            ]
+          },
+          {
+            "retained_normalized_exposure": 16,
+            "F_coarse_minus_fine_nat": 0.03737559522279721,
+            "independent_pair_differences_nat": [
+              -0.0014782578921749001,
+              0.031795869019080714,
+              0.11682639598767705,
+              -0.004428234045082913
+            ],
+            "indicator_disagreement_by_pair": [
+              0.091796875,
+              0.328125,
+              0.2578125,
+              0.259765625
+            ]
+          },
+          {
+            "retained_normalized_exposure": 32,
+            "F_coarse_minus_fine_nat": 0.037121316283488484,
+            "independent_pair_differences_nat": [
+              -0.038962793770927096,
+              0.04729855247193793,
+              0.10902641484005268,
+              0.026800967176067933
+            ],
+            "indicator_disagreement_by_pair": [
+              0.1826171875,
+              0.2734375,
+              0.2451171875,
+              0.244140625
+            ]
+          },
+          {
+            "retained_normalized_exposure": 64,
+            "F_coarse_minus_fine_nat": 0.005602478153036439,
+            "independent_pair_differences_nat": [
+              -0.035406507139388754,
+              0.03420490931977163,
+              0.017768098419827363,
+              0.0054124630034237675
+            ],
+            "indicator_disagreement_by_pair": [
+              0.23193359375,
+              0.248046875,
+              0.29736328125,
+              0.32861328125
+            ]
+          },
+          {
+            "retained_normalized_exposure": 104,
+            "F_coarse_minus_fine_nat": -0.018673317110583842,
+            "independent_pair_differences_nat": [
+              -0.047849370864844254,
+              -0.009150752530919903,
+              -0.02562116928093336,
+              0.0075441603438415605
+            ],
+            "indicator_disagreement_by_pair": [
+              0.2959735576923077,
+              0.28365384615384615,
+              0.3082932692307692,
+              0.33533653846153844
+            ]
+          },
+          {
+            "retained_normalized_exposure": 168,
+            "F_coarse_minus_fine_nat": -0.004497938467956514,
+            "independent_pair_differences_nat": [
+              -0.01613782100112604,
+              0.010960560828120913,
+              -0.024520585885296653,
+              0.011807312095991312
+            ],
+            "indicator_disagreement_by_pair": [
+              0.32235863095238093,
+              0.3078497023809524,
+              0.31994047619047616,
+              0.3404017857142857
+            ]
+          }
+        ],
+        "combined_dynamic_envelope_nat": 0.06742515841950938,
+        "both_resolutions_at_least_424_ESS": true,
+        "synthetic_dynamic_jitter_intervals_nat": {
+          "0.05": [
+            -0.0013728034946139654,
+            0.0012234546836934188
+          ],
+          "0.1": [
+            -0.0020151839837835427,
+            0.001837574869699222
+          ]
+        },
+        "finite_kinetic_window_pass": false
+      },
+      "L3_v1": {
+        "terminal_normalized_exposure_each_pair": [
+          192.0,
+          192.0,
+          192.0,
+          192.0
+        ],
+        "resolutions": {
+          "coarse": {
+            "q": 0.2054966517857143,
+            "ESS": 739.9142317085499,
+            "conditional_gamma_s_inv": 46632.07218451448
+          },
+          "fine": {
+            "q": 0.22112165178571427,
+            "ESS": 782.0678139425662,
+            "conditional_gamma_s_inv": 31691.43932236132
+          }
+        },
+        "stationary_q": 0.2107421875,
+        "stationary_bias_interval_nat": [
+          -0.0005759803317386125,
+          0.0042764117576982175
+        ],
+        "stationary_synthetic_jitter": {
+          "0.05": {
+            "q": 0.21079374319739955,
+            "scalar_shift": -3.75987228234953e-05,
+            "any_label_flip": 0.022779206849108707,
+            "event_positive_error_all_offers": 0.004727606108783621,
+            "event_negative_error_all_offers": 0.0046760504113840685
+          },
+          "0.1": {
+            "q": 0.21059081328697024,
+            "scalar_shift": 0.00011038655766482108,
+            "any_label_flip": 0.04969755971154309,
+            "event_positive_error_all_offers": 0.010091259946884486,
+            "event_negative_error_all_offers": 0.010242634159914256
+          }
+        },
+        "independent_stationary_compatible": true,
+        "fine_dynamic_clock_bias_interval_nat": [
+          -0.041285370589991155,
+          0.028575358214643506
+        ],
+        "paired_coarse_minus_fine_nat": 0.011416336747144928,
+        "paired_coarse_minus_fine_interval_nat": [
+          -0.04145536002899197,
+          0.06428803352328183
+        ],
+        "host_paired_interval_nat": [
+          -0.04145536002899196,
+          0.06428803352328182
+        ],
+        "paired_indicator_disagreement_fraction_by_pair": [
+          0.4095982142857143,
+          0.3411458333333333,
+          0.32254464285714285,
+          0.31547619047619047
+        ],
+        "paired_duration_diagnostic": [
+          {
+            "retained_normalized_exposure": 8,
+            "F_coarse_minus_fine_nat": -0.025370861623715463,
+            "independent_pair_differences_nat": [
+              0.0129708202666982,
+              0.05100457283132877,
+              -0.0892714571678144,
+              -0.0778946294374219
+            ],
+            "indicator_disagreement_by_pair": [
+              0.13671875,
+              0.40625,
+              0.39453125,
+              0.12109375
+            ]
+          },
+          {
+            "retained_normalized_exposure": 16,
+            "F_coarse_minus_fine_nat": -0.02845903596055105,
+            "independent_pair_differences_nat": [
+              -0.17624010527943362,
+              0.0634720204524417,
+              0.07835661309136832,
+              -0.0707805228581433
+            ],
+            "indicator_disagreement_by_pair": [
+              0.333984375,
+              0.28125,
+              0.43359375,
+              0.16796875
+            ]
+          },
+          {
+            "retained_normalized_exposure": 32,
+            "F_coarse_minus_fine_nat": 0.030197611925739137,
+            "independent_pair_differences_nat": [
+              -0.041447091616055615,
+              0.10323313387093691,
+              0.05290093981922425,
+              0.00753715179226086
+            ],
+            "indicator_disagreement_by_pair": [
+              0.4091796875,
+              0.2939453125,
+              0.2978515625,
+              0.2490234375
+            ]
+          },
+          {
+            "retained_normalized_exposure": 64,
+            "F_coarse_minus_fine_nat": 0.023436714170317424,
+            "independent_pair_differences_nat": [
+              -0.012341854887406412,
+              0.03273216361131823,
+              0.04747576258373051,
+              0.025495652966992133
+            ],
+            "indicator_disagreement_by_pair": [
+              0.400390625,
+              0.34033203125,
+              0.3232421875,
+              0.32080078125
+            ]
+          },
+          {
+            "retained_normalized_exposure": 104,
+            "F_coarse_minus_fine_nat": -0.00011030664533828727,
+            "independent_pair_differences_nat": [
+              -0.0022589596335500506,
+              -0.03196849423150441,
+              0.028091620924250188,
+              0.005169285326143969
+            ],
+            "indicator_disagreement_by_pair": [
+              0.42007211538461536,
+              0.3551682692307692,
+              0.328125,
+              0.29627403846153844
+            ]
+          },
+          {
+            "retained_normalized_exposure": 168,
+            "F_coarse_minus_fine_nat": 0.011416336747144928,
+            "independent_pair_differences_nat": [
+              0.0036022560796162284,
+              -0.01746124297505422,
+              0.04359802281989189,
+              0.015300860377659709
+            ],
+            "indicator_disagreement_by_pair": [
+              0.4095982142857143,
+              0.3411458333333333,
+              0.32254464285714285,
+              0.31547619047619047
+            ]
+          }
+        ],
+        "combined_dynamic_envelope_nat": 0.10557340411327298,
+        "both_resolutions_at_least_424_ESS": true,
+        "synthetic_dynamic_jitter_intervals_nat": {
+          "0.05": [
+            -0.0013999783899746004,
+            0.0006260386450694061
+          ],
+          "0.1": [
+            -0.0010240228160325613,
+            0.0008179991424345508
+          ]
+        },
+        "finite_kinetic_window_pass": false
+      },
+      "L3_v2": {
+        "terminal_normalized_exposure_each_pair": [
+          192.0,
+          192.0,
+          192.0,
+          192.0
+        ],
+        "resolutions": {
+          "coarse": {
+            "q": 0.22921316964285715,
+            "ESS": 297.87316482086555,
+            "conditional_gamma_s_inv": 88214.48904834066
+          },
+          "fine": {
+            "q": 0.18726748511904762,
+            "ESS": 332.15372656484857,
+            "conditional_gamma_s_inv": 83092.8612087727
+          }
+        },
+        "stationary_q": 0.21009375,
+        "stationary_bias_interval_nat": [
+          -3.69476077180797e-05,
+          0.004683243702241796
+        ],
+        "stationary_synthetic_jitter": {
+          "0.05": {
+            "q": 0.21003561859851275,
+            "scalar_shift": 4.2372543238633487e-05,
+            "any_label_flip": 0.004803665335348463,
+            "event_positive_error_all_offers": 0.0009233041717760953,
+            "event_negative_error_all_offers": 0.0009814355732633124
+          },
+          "0.1": {
+            "q": 0.21001528585699217,
+            "scalar_shift": 5.719285223443338e-05,
+            "any_label_flip": 0.012232174758503798,
+            "event_positive_error_all_offers": 0.0024120856727397055,
+            "event_negative_error_all_offers": 0.002490549815747544
+          }
+        },
+        "independent_stationary_compatible": true,
+        "fine_dynamic_clock_bias_interval_nat": [
+          -0.03278993119231524,
+          0.0679111567122102
+        ],
+        "paired_coarse_minus_fine_nat": -0.030536385675482197,
+        "paired_coarse_minus_fine_interval_nat": [
+          -0.09688749498550886,
+          0.035814723634544465
+        ],
+        "host_paired_interval_nat": [
+          -0.09688749498550885,
+          0.03581472363454445
+        ],
+        "paired_indicator_disagreement_fraction_by_pair": [
+          0.34970238095238093,
+          0.22154017857142858,
+          0.18675595238095238,
+          0.27845982142857145
+        ],
+        "paired_duration_diagnostic": [
+          {
+            "retained_normalized_exposure": 8,
+            "F_coarse_minus_fine_nat": -0.23214086632813996,
+            "independent_pair_differences_nat": [
+              -0.5497401697502359,
+              -0.0034905750589420137,
+              0.0,
+              -0.4496224657508838
+            ],
+            "indicator_disagreement_by_pair": [
+              0.6875,
+              0.00390625,
+              0.0,
+              0.8671875
+            ]
+          },
+          {
+            "retained_normalized_exposure": 16,
+            "F_coarse_minus_fine_nat": -0.16581141955573775,
+            "independent_pair_differences_nat": [
+              -0.2973143583586395,
+              -0.0015072227281641148,
+              -0.003257480027990811,
+              -0.3705355466812565
+            ],
+            "indicator_disagreement_by_pair": [
+              0.556640625,
+              0.001953125,
+              0.00390625,
+              0.796875
+            ]
+          },
+          {
+            "retained_normalized_exposure": 32,
+            "F_coarse_minus_fine_nat": -0.0883669548611655,
+            "independent_pair_differences_nat": [
+              -0.12877958667828732,
+              -0.0007567478726674126,
+              -0.0017007614568955165,
+              -0.2113585914396389
+            ],
+            "indicator_disagreement_by_pair": [
+              0.4150390625,
+              0.0029296875,
+              0.001953125,
+              0.4560546875
+            ]
+          },
+          {
+            "retained_normalized_exposure": 64,
+            "F_coarse_minus_fine_nat": -0.06737198947682282,
+            "independent_pair_differences_nat": [
+              -0.1059387009593176,
+              -0.0007418705348222754,
+              -0.023566690954297864,
+              -0.13554552079751914
+            ],
+            "indicator_disagreement_by_pair": [
+              0.451171875,
+              0.0029296875,
+              0.03076171875,
+              0.35986328125
+            ]
+          },
+          {
+            "retained_normalized_exposure": 104,
+            "F_coarse_minus_fine_nat": -0.02461625037047585,
+            "independent_pair_differences_nat": [
+              -0.045208493018664725,
+              0.004758333149078781,
+              -0.0011319085449592592,
+              -0.0556768916751795
+            ],
+            "indicator_disagreement_by_pair": [
+              0.41796875,
+              0.18659855769230768,
+              0.1427283653846154,
+              0.34825721153846156
+            ]
+          },
+          {
+            "retained_normalized_exposure": 168,
+            "F_coarse_minus_fine_nat": -0.030536385675482197,
+            "independent_pair_differences_nat": [
+              -0.05737836030083797,
+              -0.01920201033407476,
+              -0.004935095291735414,
+              -0.0401580194825865
+            ],
+            "indicator_disagreement_by_pair": [
+              0.34970238095238093,
+              0.22154017857142858,
+              0.18675595238095238,
+              0.27845982142857145
+            ]
+          }
+        ],
+        "combined_dynamic_envelope_nat": 0.16479865169771907,
+        "both_resolutions_at_least_424_ESS": false,
+        "synthetic_dynamic_jitter_intervals_nat": {
+          "0.05": [
+            -6.948843006132673e-05,
+            0.0002257027732402443
+          ],
+          "0.1": [
+            -0.00025394056789143686,
+            0.0004227055416018704
+          ]
+        },
+        "finite_kinetic_window_pass": false
+      },
+      "L13_v0": {
+        "terminal_normalized_exposure_each_pair": [
+          128.0,
+          128.0,
+          128.0,
+          128.0
+        ],
+        "resolutions": {
+          "coarse": {
+            "q": 0.20733173076923075,
+            "ESS": 1050.0619923249292,
+            "conditional_gamma_s_inv": 21152.650850348775
+          },
+          "fine": {
+            "q": 0.21138822115384615,
+            "ESS": 1173.5960823525945,
+            "conditional_gamma_s_inv": 19440.559253776886
+          }
+        },
+        "stationary_q": 0.2085859375,
+        "stationary_bias_interval_nat": [
+          -0.0008360841223287174,
+          0.006834177832452881
+        ],
+        "stationary_synthetic_jitter": {
+          "0.05": {
+            "q": 0.20836434605942192,
+            "scalar_shift": 0.00016133322792705185,
+            "any_label_flip": 0.07476762768720609,
+            "event_positive_error_all_offers": 0.014950364944326128,
+            "event_negative_error_all_offers": 0.015171956384904277
+          },
+          "0.1": {
+            "q": 0.20802025213339287,
+            "scalar_shift": 0.0004118047909183742,
+            "any_label_flip": 0.14671344729193767,
+            "event_positive_error_all_offers": 0.028914383680811243,
+            "event_negative_error_all_offers": 0.029480069047418404
+          }
+        },
+        "independent_stationary_compatible": true,
+        "fine_dynamic_clock_bias_interval_nat": [
+          -0.05688361109850018,
+          0.05578225624510716
+        ],
+        "paired_coarse_minus_fine_nat": 0.0029552993531643257,
+        "paired_coarse_minus_fine_interval_nat": [
+          -0.06679788603508383,
+          0.07270848474141248
+        ],
+        "host_paired_interval_nat": [
+          -0.06640591815177663,
+          0.07231651685810528
+        ],
+        "paired_indicator_disagreement_fraction_by_pair": [
+          0.21544471153846154,
+          0.24098557692307693,
+          0.2704326923076923,
+          0.23828125
+        ],
+        "paired_duration_diagnostic": [
+          {
+            "retained_normalized_exposure": 8,
+            "F_coarse_minus_fine_nat": -0.010138078308589704,
+            "independent_pair_differences_nat": [
+              -0.0056499553979979245,
+              0.0030167206062695906,
+              -0.024761500935657113,
+              -0.01204884527098296
+            ],
+            "indicator_disagreement_by_pair": [
+              0.0546875,
+              0.03515625,
+              0.05078125,
+              0.015625
+            ]
+          },
+          {
+            "retained_normalized_exposure": 16,
+            "F_coarse_minus_fine_nat": -0.005102259590517189,
+            "independent_pair_differences_nat": [
+              -0.00689209133170153,
+              0.0,
+              -0.0043198348470956105,
+              -0.009346268973505434
+            ],
+            "indicator_disagreement_by_pair": [
+              0.044921875,
+              0.03515625,
+              0.103515625,
+              0.03125
+            ]
+          },
+          {
+            "retained_normalized_exposure": 32,
+            "F_coarse_minus_fine_nat": -0.003393904879077758,
+            "independent_pair_differences_nat": [
+              -0.02205549898251581,
+              -0.009342879183188713,
+              0.004198910660375935,
+              0.015072509770258091
+            ],
+            "indicator_disagreement_by_pair": [
+              0.12890625,
+              0.0712890625,
+              0.142578125,
+              0.103515625
+            ]
+          },
+          {
+            "retained_normalized_exposure": 64,
+            "F_coarse_minus_fine_nat": 0.0006247181618453668,
+            "independent_pair_differences_nat": [
+              0.0027388945386552788,
+              -0.013293346430048286,
+              -0.022793916366045386,
+              0.0371391171999958
+            ],
+            "indicator_disagreement_by_pair": [
+              0.1748046875,
+              0.21142578125,
+              0.2666015625,
+              0.20703125
+            ]
+          },
+          {
+            "retained_normalized_exposure": 104,
+            "F_coarse_minus_fine_nat": 0.0029552993531643257,
+            "independent_pair_differences_nat": [
+              0.026097744429192243,
+              -0.047972726920000264,
+              -0.016383579632377993,
+              0.05051217757029908
+            ],
+            "indicator_disagreement_by_pair": [
+              0.21544471153846154,
+              0.24098557692307693,
+              0.2704326923076923,
+              0.23828125
+            ]
+          }
+        ],
+        "combined_dynamic_envelope_nat": 0.12959209583991266,
+        "both_resolutions_at_least_424_ESS": true,
+        "synthetic_dynamic_jitter_intervals_nat": {
+          "0.05": [
+            -0.002392977070729211,
+            0.0015856818590220178
+          ],
+          "0.1": [
+            -0.00420984219840288,
+            0.004990712917188178
+          ]
+        },
+        "finite_kinetic_window_pass": false
+      },
+      "L13_v0.5": {
+        "terminal_normalized_exposure_each_pair": [
+          128.0,
+          128.0,
+          128.0,
+          128.0
+        ],
+        "resolutions": {
+          "coarse": {
+            "q": 0.21807391826923078,
+            "ESS": 739.6055911343133,
+            "conditional_gamma_s_inv": 24181.126464329667
+          },
+          "fine": {
+            "q": 0.19088040865384615,
+            "ESS": 754.4919990361664,
+            "conditional_gamma_s_inv": 21429.233603307937
+          }
+        },
+        "stationary_q": 0.2098515625,
+        "stationary_bias_interval_nat": [
+          -0.0016577048537775307,
+          0.005812368319323413
+        ],
+        "stationary_synthetic_jitter": {
+          "0.05": {
+            "q": 0.20964032289207943,
+            "scalar_shift": 0.00015393883729530877,
+            "any_label_flip": 0.04391448137004214,
+            "event_positive_error_all_offers": 0.00871653767337865,
+            "event_negative_error_all_offers": 0.00892777728129928
+          },
+          "0.1": {
+            "q": 0.20949859099973478,
+            "scalar_shift": 0.00025721131161265953,
+            "any_label_flip": 0.09039632019539189,
+            "event_positive_error_all_offers": 0.017975164156938176,
+            "event_negative_error_all_offers": 0.01832813565720342
+          }
+        },
+        "independent_stationary_compatible": true,
+        "fine_dynamic_clock_bias_interval_nat": [
+          -0.018745519196988858,
+          0.04930185499706345
+        ],
+        "paired_coarse_minus_fine_nat": -0.01974185250466151,
+        "paired_coarse_minus_fine_interval_nat": [
+          -0.07284277338221924,
+          0.03335906837289622
+        ],
+        "host_paired_interval_nat": [
+          -0.0733087545795212,
+          0.033825049570198176
+        ],
+        "paired_indicator_disagreement_fraction_by_pair": [
+          0.3515625,
+          0.38611778846153844,
+          0.2893629807692308,
+          0.3269230769230769
+        ],
+        "paired_duration_diagnostic": [
+          {
+            "retained_normalized_exposure": 8,
+            "F_coarse_minus_fine_nat": -0.01808440607221018,
+            "independent_pair_differences_nat": [
+              0.18126002891212067,
+              -0.12516861889641345,
+              -0.11000512352668235,
+              -0.019691986386080204
+            ],
+            "indicator_disagreement_by_pair": [
+              0.3984375,
+              0.4921875,
+              0.3203125,
+              0.33984375
+            ]
+          },
+          {
+            "retained_normalized_exposure": 16,
+            "F_coarse_minus_fine_nat": -0.024844761291946765,
+            "independent_pair_differences_nat": [
+              0.09792383316609904,
+              -0.16169767512134797,
+              -0.02829154748760533,
+              -0.015310567073534717
+            ],
+            "indicator_disagreement_by_pair": [
+              0.40625,
+              0.484375,
+              0.30859375,
+              0.333984375
+            ]
+          },
+          {
+            "retained_normalized_exposure": 32,
+            "F_coarse_minus_fine_nat": -0.02558994852852528,
+            "independent_pair_differences_nat": [
+              0.01986171159311892,
+              -0.08081795893161786,
+              0.0674275601826771,
+              -0.10521765257898036
+            ],
+            "indicator_disagreement_by_pair": [
+              0.4169921875,
+              0.4443359375,
+              0.337890625,
+              0.3466796875
+            ]
+          },
+          {
+            "retained_normalized_exposure": 64,
+            "F_coarse_minus_fine_nat": -0.0179652618810809,
+            "independent_pair_differences_nat": [
+              0.010415308167098958,
+              -0.056534414719091625,
+              0.05056457891903253,
+              -0.07337699283163845
+            ],
+            "indicator_disagreement_by_pair": [
+              0.34521484375,
+              0.3369140625,
+              0.33203125,
+              0.28759765625
+            ]
+          },
+          {
+            "retained_normalized_exposure": 104,
+            "F_coarse_minus_fine_nat": -0.01974185250466151,
+            "independent_pair_differences_nat": [
+              -0.03886712537761933,
+              -0.029091710816105454,
+              0.029564212966009223,
+              -0.041112075599954806
+            ],
+            "indicator_disagreement_by_pair": [
+              0.3515625,
+              0.38611778846153844,
+              0.2893629807692308,
+              0.3269230769230769
+            ]
+          }
+        ],
+        "combined_dynamic_envelope_nat": 0.1221446283792827,
+        "both_resolutions_at_least_424_ESS": true,
+        "synthetic_dynamic_jitter_intervals_nat": {
+          "0.05": [
+            -0.0015185925907204411,
+            0.0020833945672487477
+          ],
+          "0.1": [
+            -0.000942039754590241,
+            0.0023497392038056126
+          ]
+        },
+        "finite_kinetic_window_pass": false
+      },
+      "L13_v1": {
+        "terminal_normalized_exposure_each_pair": [
+          128.0,
+          128.0,
+          128.0,
+          128.0
+        ],
+        "resolutions": {
+          "coarse": {
+            "q": 0.2069561298076923,
+            "ESS": 480.15867398079047,
+            "conditional_gamma_s_inv": 44013.67975367375
+          },
+          "fine": {
+            "q": 0.22573617788461536,
+            "ESS": 462.1756427773823,
+            "conditional_gamma_s_inv": 37258.66210290544
+          }
+        },
+        "stationary_q": 0.21115625,
+        "stationary_bias_interval_nat": [
+          -0.002561050213667121,
+          0.004813330679363098
+        ],
+        "stationary_synthetic_jitter": {
+          "0.05": {
+            "q": 0.21095966905492639,
+            "scalar_shift": 0.00014339357878914716,
+            "any_label_flip": 0.023073857004918163,
+            "event_positive_error_all_offers": 0.004541497648777892,
+            "event_negative_error_all_offers": 0.004738078593851492
+          },
+          "0.1": {
+            "q": 0.21068410877410276,
+            "scalar_shift": 0.0003443630668022446,
+            "any_label_flip": 0.05017886200751951,
+            "event_positive_error_all_offers": 0.009849089614127926,
+            "event_negative_error_all_offers": 0.010321230840025137
+          }
+        },
+        "independent_stationary_compatible": true,
+        "fine_dynamic_clock_bias_interval_nat": [
+          -0.058143405412946186,
+          0.036885787043169554
+        ],
+        "paired_coarse_minus_fine_nat": 0.013752141097121667,
+        "paired_coarse_minus_fine_interval_nat": [
+          -0.05638803328947625,
+          0.08389231548371959
+        ],
+        "host_paired_interval_nat": [
+          -0.056529575781003996,
+          0.08403385797524733
+        ],
+        "paired_indicator_disagreement_fraction_by_pair": [
+          0.36478365384615385,
+          0.34435096153846156,
+          0.3440504807692308,
+          0.33743990384615385
+        ],
+        "paired_duration_diagnostic": [
+          {
+            "retained_normalized_exposure": 8,
+            "F_coarse_minus_fine_nat": -0.01142912497002907,
+            "independent_pair_differences_nat": [
+              0.0075096844977797245,
+              0.08479988548450501,
+              0.05021054865164998,
+              -0.19471331219994767
+            ],
+            "indicator_disagreement_by_pair": [
+              0.04296875,
+              0.34375,
+              0.20703125,
+              0.38671875
+            ]
+          },
+          {
+            "retained_normalized_exposure": 16,
+            "F_coarse_minus_fine_nat": -0.023730825714930764,
+            "independent_pair_differences_nat": [
+              -0.04731673816250897,
+              0.04351734361515221,
+              -0.004008170940376046,
+              -0.08521963961885243
+            ],
+            "indicator_disagreement_by_pair": [
+              0.19140625,
+              0.267578125,
+              0.224609375,
+              0.296875
+            ]
+          },
+          {
+            "retained_normalized_exposure": 32,
+            "F_coarse_minus_fine_nat": -0.0031425832566456674,
+            "independent_pair_differences_nat": [
+              0.038441347268018275,
+              -0.02127046671987251,
+              0.020122157016919315,
+              -0.052961869546963525
+            ],
+            "indicator_disagreement_by_pair": [
+              0.318359375,
+              0.3330078125,
+              0.2421875,
+              0.3857421875
+            ]
+          },
+          {
+            "retained_normalized_exposure": 64,
+            "F_coarse_minus_fine_nat": 0.017689266515890728,
+            "independent_pair_differences_nat": [
+              0.043964864877341664,
+              0.024210048315406518,
+              0.03226786037998955,
+              -0.030003447453041454
+            ],
+            "indicator_disagreement_by_pair": [
+              0.3447265625,
+              0.326171875,
+              0.33642578125,
+              0.3916015625
+            ]
+          },
+          {
+            "retained_normalized_exposure": 104,
+            "F_coarse_minus_fine_nat": 0.013752141097121667,
+            "independent_pair_differences_nat": [
+              -0.0026467771167159315,
+              0.04183203736056337,
+              0.05613220470466429,
+              -0.040796618590678485
+            ],
+            "indicator_disagreement_by_pair": [
+              0.36478365384615385,
+              0.34435096153846156,
+              0.3440504807692308,
+              0.33743990384615385
+            ]
+          }
+        ],
+        "combined_dynamic_envelope_nat": 0.14203572089666577,
+        "both_resolutions_at_least_424_ESS": true,
+        "synthetic_dynamic_jitter_intervals_nat": {
+          "0.05": [
+            -0.0010311545898920452,
+            0.0013663944172037515
+          ],
+          "0.1": [
+            -0.0010518807324181748,
+            0.0023338137759016265
+          ]
+        },
+        "finite_kinetic_window_pass": false
+      },
+      "L13_v2": {
+        "terminal_normalized_exposure_each_pair": [
+          448.0,
+          448.0,
+          448.0,
+          448.0
+        ],
+        "resolutions": {
+          "coarse": {
+            "q": 0.19356205778301885,
+            "ESS": 587.4915459893645,
+            "conditional_gamma_s_inv": 134451.3928427022
+          },
+          "fine": {
+            "q": 0.1929908608490566,
+            "ESS": 519.3629966616014,
+            "conditional_gamma_s_inv": 139562.71788504405
+          }
+        },
+        "stationary_q": 0.2108203125,
+        "stationary_bias_interval_nat": [
+          -0.002677279752814621,
+          0.005417818716524164
+        ],
+        "stationary_synthetic_jitter": {
+          "0.05": {
+            "q": 0.21078359695900747,
+            "scalar_shift": 2.6776704382419636e-05,
+            "any_label_flip": 0.004694095601737676,
+            "event_positive_error_all_offers": 0.0009465427177831327,
+            "event_negative_error_all_offers": 0.0009832582587757392
+          },
+          "0.1": {
+            "q": 0.21071279557000905,
+            "scalar_shift": 7.841024938720631e-05,
+            "any_label_flip": 0.012055603027413249,
+            "event_positive_error_all_offers": 0.00238548180880761,
+            "event_negative_error_all_offers": 0.002492998738798567
+          }
+        },
+        "independent_stationary_compatible": true,
+        "fine_dynamic_clock_bias_interval_nat": [
+          -0.029090236054235052,
+          0.05598176891967342
+        ],
+        "paired_coarse_minus_fine_nat": -0.00041131766414076454,
+        "paired_coarse_minus_fine_interval_nat": [
+          -0.06475124748728436,
+          0.06392861215900283
+        ],
+        "host_paired_interval_nat": [
+          -0.06388008638722999,
+          0.06305745105894846
+        ],
+        "paired_indicator_disagreement_fraction_by_pair": [
+          0.31810141509433965,
+          0.3167747641509434,
+          0.2879569575471698,
+          0.31618514150943394
+        ],
+        "paired_duration_diagnostic": [
+          {
+            "retained_normalized_exposure": 8,
+            "F_coarse_minus_fine_nat": 0.08417199471195337,
+            "independent_pair_differences_nat": [
+              -0.2960871324686313,
+              0.3967701678577487,
+              0.21676241917774083,
+              0.002635144593672492
+            ],
+            "indicator_disagreement_by_pair": [
+              0.390625,
+              0.54296875,
+              0.40625,
+              0.00390625
+            ]
+          },
+          {
+            "retained_normalized_exposure": 16,
+            "F_coarse_minus_fine_nat": 0.13782107781519226,
+            "independent_pair_differences_nat": [
+              -0.1452813702412959,
+              0.32228301242495916,
+              0.4206928986806072,
+              -0.026598300383525106
+            ],
+            "indicator_disagreement_by_pair": [
+              0.197265625,
+              0.546875,
+              0.587890625,
+              0.12890625
+            ]
+          },
+          {
+            "retained_normalized_exposure": 32,
+            "F_coarse_minus_fine_nat": 0.1326896151733289,
+            "independent_pair_differences_nat": [
+              -0.0657540320603723,
+              0.10094337169151033,
+              0.4297425064153264,
+              0.09776081683647414
+            ],
+            "indicator_disagreement_by_pair": [
+              0.0986328125,
+              0.349609375,
+              0.70703125,
+              0.2958984375
+            ]
+          },
+          {
+            "retained_normalized_exposure": 64,
+            "F_coarse_minus_fine_nat": 0.03213692553539069,
+            "independent_pair_differences_nat": [
+              -0.030341847186296095,
+              0.0007596220847885526,
+              0.10421024910903096,
+              0.060475141607870195
+            ],
+            "indicator_disagreement_by_pair": [
+              0.04931640625,
+              0.3125,
+              0.57421875,
+              0.34423828125
+            ]
+          },
+          {
+            "retained_normalized_exposure": 104,
+            "F_coarse_minus_fine_nat": 0.025639922303293733,
+            "independent_pair_differences_nat": [
+              -0.05356974193494999,
+              0.016461960250777702,
+              0.0403030789153577,
+              0.10616279943417851
+            ],
+            "indicator_disagreement_by_pair": [
+              0.12049278846153846,
+              0.25180288461538464,
+              0.5237379807692307,
+              0.3043870192307692
+            ]
+          },
+          {
+            "retained_normalized_exposure": 168,
+            "F_coarse_minus_fine_nat": 0.01519545416016757,
+            "independent_pair_differences_nat": [
+              0.019500155649292097,
+              -0.023730909968997682,
+              0.023003032985543098,
+              0.041005261309574575
+            ],
+            "indicator_disagreement_by_pair": [
+              0.2457217261904762,
+              0.27046130952380953,
+              0.44642857142857145,
+              0.36476934523809523
+            ]
+          },
+          {
+            "retained_normalized_exposure": 256,
+            "F_coarse_minus_fine_nat": 0.02055131331624066,
+            "independent_pair_differences_nat": [
+              0.05009010924811799,
+              -0.016812440641809506,
+              0.03923985426992993,
+              0.007853868672248798
+            ],
+            "indicator_disagreement_by_pair": [
+              0.28662109375,
+              0.2823486328125,
+              0.38671875,
+              0.3126220703125
+            ]
+          },
+          {
+            "retained_normalized_exposure": 424,
+            "F_coarse_minus_fine_nat": -0.00041131766414076454,
+            "independent_pair_differences_nat": [
+              0.030284146455359498,
+              -0.05905089177374767,
+              0.022265132923920725,
+              0.0028666609208528593
+            ],
+            "indicator_disagreement_by_pair": [
+              0.31810141509433965,
+              0.3167747641509434,
+              0.2879569575471698,
+              0.31618514150943394
+            ]
+          }
+        ],
+        "combined_dynamic_envelope_nat": 0.12073301640695779,
+        "both_resolutions_at_least_424_ESS": true,
+        "synthetic_dynamic_jitter_intervals_nat": {
+          "0.05": [
+            -0.0001116395827882048,
+            0.00010409947354567279
+          ],
+          "0.1": [
+            -0.00021278988360650647,
+            0.00022024692866700585
+          ]
+        },
+        "finite_kinetic_window_pass": false
+      }
+    },
+    "shallowest_qualified_13_by_13_pinning_depth": null,
+    "physical_gates_advanced": false,
     "evidence_qualified_gate_pass": false,
     "canonical_C_verified_credit": 0
   }
