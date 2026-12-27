@@ -90,7 +90,7 @@ By [the plan's measured rates](PLAN.md#cost), and if answers are as long as the 
 | sha256 of the host's own reading of the ten replies, made before the marker's verdicts were opened | `8ef13b60ffa5eda39a83408a9eec521cf2f47a95372dfb938d4887149bcf0979` |
 | sha256 of the marker's verdicts, pushed before the two were compared | `f2856581472b5a24909e85999078a788aa66f06e5ec29b8cbbf85b13b842c739` |
 
-What the first arm found, and how a gain with a thought will be read, is in [the result's frame](RESULT.md). It was published before any answer of the second arm was marked.
+**The rule says pass:** [the result](RESULT.md). Its frame, with how a gain with a thought is read, was published before any answer of the second arm existed.
 
 ## Limits of this count
 
