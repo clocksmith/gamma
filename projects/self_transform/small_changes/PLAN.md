@@ -65,7 +65,8 @@ So it stops work with a third wrong about 1 time in 5. If a quarter is cut, it e
 - It runs JavaScript and Python. Other languages answer that they can't run here.
 - `separates` runs each test twice with each function. All must pass with the new one, and at least one must fail with the old one.
 - `mark` repeats that check first. If it fails, the answer is "can't run", not a miss.
-- A reply counts as a miss if it holds no such function, or holds it more than once, or adds a second function outside the first. So does one that ends the process early where the true function can't.
+- Only the named function is taken from a reply. Anything else in it is dropped, so a reply that needs a second new function fails.
+- A reply is also a miss if it holds no such function, or holds it more than once, or can end the process where the true function can't.
 
 ## Cost
 
