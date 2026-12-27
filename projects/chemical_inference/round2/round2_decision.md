@@ -748,3 +748,28 @@ At the inherited rate, the mean modeled monitor time per offer was 0.40220T at D
 ## Wave 51 scope
 
 The next fixed-reference CPU test uses the same archived hidden values with the frozen trained K1024 operands and the full K1024 digital reference. It checks fixed-total versus fixed-per-site signal and dark conventions, reproduces K256 anchors, and charges all 16 synchronized 64-site banks. The paid digital-head fallback uses the same K1024 task inputs. Physical timing and energy remain subject to the Wave 47 measurement protocol.
+
+
+## Wave 51 results
+
+Three CPU replays evaluated the 48 fixed offers at 41 archived states with a trained K1024 head. The K256 menu is exactly the first 256 native IDs of K1024, with identical archived FP16 weights. Those 256 marks retained 83.65% of K1024 reference probability on average, with a range of 11.75% to 99.04% across offers. Six K256 controls reproduced Wave 50. Independent code matched all 49,152 K1024 FP16 scores after binary64 accumulation and a single FP16 rounding. Two of the 12,288 nested K256 comparisons differed from the original Wave 49 scores near FP16 rounding midpoints. The largest resulting K256 total variation was 5.97e-7. The Wave 50 anchors used their original archived comparator.
+
+The K1024 model compares a resident signed row array with a digital fallback that pays for the trained dot product, global mean, and score transfer into the same modeled arrival and readout stages. D=8 holds the aggregate neutral signal fixed as width grows. D=128 holds neutral signal per site at its K256 D=32 value. Total dark exposure 0.16 per T maintains the smaller aggregate background. Total 2.56 per T maintains the inherited 0.0025 background per site per T. The clock, gain, bias, guard, and quench are fixed.
+
+Conditional KL is the mean four-term sum in nats. Four valid is the mean product of four valid probabilities on the 12 fixed reference routes.
+
+| Total dark per T | Resident KL D=8 | Resident KL D=128 | Resident four valid D=8 | Resident four valid D=128 | Fallback KL D=8 | Fallback KL D=128 | Fallback four valid D=8 | Fallback four valid D=128 |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 0.09413 | 0.09413 | 0.94788 | 0.92516 | 0.02875 | 0.02875 | 0.94633 | 0.90157 |
+| 0.16 | 0.27998 | 0.15849 | 0.94487 | 0.92028 | 0.14851 | 0.05841 | 0.94281 | 0.89650 |
+| 2.56 | 3.42239 | 1.32981 | 0.88011 | 0.84530 | 2.66572 | 0.84849 | 0.87553 | 0.82070 |
+
+In the inherited-dark resident cells, the pooled fraction of accepted marks from dark events fell from 64.16% to 33.10% as drive rose. Mean monitor time fell from 0.26039T to 0.13881T per offer. All-attempt KL fell from 3.55011 to 1.49832 nats and includes timeout and collision. In the fallback cells, all-attempt KL fell from 2.79866 to 1.04695. Both paths had lower four-offer valid probability at higher drive, including at zero dark. The 48 rows were held fixed throughout.
+
+In the independent bank stress, substituting each bank's local mean for the global reference raised the inherited-dark resident conditional KL to 6.93847 and 4.79796 nats at D=8 and D=128. Its four-valid probability rose to 0.88523 and 0.86576. Removing the boundary halo alone changed the conditional KL by less than 0.008 nats at either drive under the inherited 1% coupling model. The ledger charges 16 synchronized 64-site banks per request, 655,360 signed product positions, 1,310,720 dual-rail cells per load, a global mean with at least 15 bank merges, 16 periodic cross-bank links, and 2,048 rail resets per offer in the resident arm. The fallback carries 2,048 bytes of FP16 score payload per offer in addition to its numeric head work. Device setup, refresh, arbitration and delivery to checked RAM still need qualified timing and power records.
+
+The independent audit checked 864 common offers, 216 fixed route products, and 663,552 entries each in the conditional and unconditional mark arrays. The independent replay checked 1,056 modeled event and address records across the common and bank-stress panels. Wave 46's measured K1024 full-head CPU service averaged 114.45 µs at batch one and 61.15 µs per checked delivery at batch 32 on its earlier hidden schedule. That timing covers the recorded digital service boundary. This audit supplies no physical wall energy, currency, or canonical verified solution output. Neither gate advances.
+
+## Wave 52 scope
+
+The next bounded CPU check assesses partial transfer of the full-width mean reference across the 16 synchronized banks. It will reproduce the nominal and bank-local endpoints on the same K1024 offers, then vary a registered amount of leakage from each bank's local mean. It will track conditional fidelity, delivery yield, and dark-origin mass separately and retain the bank communication and reset obligations. The Wave 47 desk protocol still governs physical measurement.
