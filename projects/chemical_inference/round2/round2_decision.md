@@ -31,6 +31,7 @@ The earlier canonical C_verified work prices exact silicon-verified state IDs in
 | [85](#wave-85-results) | Priced the full-native six-bit floor8 architecture and froze a one-bank bench protocol. Only aggressive assumptions clear the modeled dual-unit screen. | No matched physical energy, price, or verified target yield. |
 | [86](#wave-86-results) | Both unsigned offsets fail at required signed relative mismatch. Dual-rail capital and one-board B32 schedules receive a conditional cost screen. | Inventory only for unsigned. No new physical gate credit. |
 | [87](#wave-87-results) | Measured the cached whole-model latency split and challenged all 126 programmed body projections with a matching full-native head. | Head-only ceiling is below 1.51×. All-layer 6-bit baseline fails the signed fidelity screen. |
+| [88](#wave-88-results) | Compiled one-core rivals, charged body conversion and fresh signed fidelity with DAC/ADC and thermal. | Measured residual rules out 10× under the tested implementations. Converter limits remain model-dependent. |
 
 The matched physical test combines the [Wave 47 observation protocol](#wave-47-desk-requirements) with the [Wave 72 reference witness](#wave-72-results-and-wave-73-scope) for the K1024 head. The receiver needs independent source, arrival, ADC, guard, and checked-RAM receipts, including failed offers, reset, latency and wall-plug energy. Measured task accuracy, token-law fidelity, and exact verified state-ID yield each retain their own output and cost boundary.
 
@@ -1736,3 +1737,64 @@ In the preregistered same-bit profiles, the 6-bit programmed body plus 6-bit non
 Clean-body 6-bit head signed controls had worst conditional KL4 0.212038 nat at zero and 0.214204 nat at 1%. With a clean digital head, changing the whole body to 6-bit or 8-bit at zero mismatch gave analytical conditional KL4 0.865009 and 0.048352 nat, respectively. This attribution skips the floor8 routing and physical leaf and retains the separate finite native midpoint support diagnostic. The clean exact logits remain the teacher reference for all signed candidates. The signed screen threshold is 0.277745 nat conditional KL4 with the registered P4, all-attempt KL4 and support requirements.
 
 The one-core service requires a faster body for a tenfold checked decode improvement. The sampled 6-bit all-body programming rule fails the fidelity screen before conductance mismatch is added. The 8-bit body results are specific to the tested matrix scales, matched clean digital operations and short teacher prefixes. The separate joint 1% test supplies one local synthetic tolerance point for this mixed program. Wave 87 supplies no Gate A, Gate B or canonical verified-output credit.
+
+## Wave 88 results
+
+### Compiled one-core digital comparison
+
+Wave 88 reused the two fixed Wave 87 KV-cache prompts and the pinned native head to compare three resident one-core implementations. It measured 12 paid offers per context, provider and instrumented or ordinary timing condition, with 24 warmup offers and 144 paid offers overall. The body includes the cache update, all 18 layers and final normalization. The head ends with all 262,144 logits ready in RAM, followed by the separately timed checked draw. Preload, prepacking, prompt prefill and the fixture cache clone are excluded from the ready-state interval.
+
+| Implementation | Total tokens | Ordinary checked decode, ms | Instrumented projections, ms | Instrumented residual plus draw, ms | Checked zero-projection-and-head ceiling |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Torch eager FP32 | 64 | 250.345 | 124.712 | 44.918 | 5.550× |
+| Torch eager FP32 | 256 | 253.426 | 123.443 | 50.688 | 5.011× |
+| OpenBLAS FP32 SGEMV | 64 | 149.731 | 37.341 | 33.110 | 4.524× |
+| OpenBLAS FP32 SGEMV | 256 | 157.630 | 37.479 | 40.070 | 3.915× |
+| Compact BF16 storage and FP32 NEON FMA | 64 | 130.815 | 19.596 | 31.991 | 4.096× |
+| Compact BF16 storage and FP32 NEON FMA | 256 | 138.763 | 20.062 | 40.601 | 3.453× |
+
+The ceiling retains the measured work outside all 126 disjoint body projection intervals and the full-native head interval. The checked version also retains draw and check. Its denominator includes the actual implementations of attention, RoPE, cache handling, GeGLU, normalization, embeddings, residual updates, Python dispatch and timing bookkeeping outside eligible calls. It applies to the measured implementation. The 95% paired resampling intervals for eager checked ceilings were [5.477, 5.619] and [4.959, 5.063]. The exact-eager residual plus draw already exceeds the corresponding 24.931 and 25.401 ms full 10× timing budgets. Even removing every eligible matvec leaves a 19.987 or 25.287 ms gap to the target.
+
+The eager reference reproduced Wave 87 hidden and logit bits. Both compiled alternatives preserved every tested direct draw, and both changed the full digital law relative to eager. The compact NEON body changed 1,786 and 7,320 final FP16 logit words at the two lengths. Its finite-grid TV was 3.011×10⁻⁹ and 1.761×10⁻⁸, respectively. OpenBLAS finite-grid TV was 1.500×10⁻⁶ and 0.003303. All paid outputs matched the corresponding provider reference. Independent replay verified 10,584 projection intervals, 168 draws and 1,572,864 FP16 reference word values. Each compiled result retains its own arithmetic contract. Hardware speed assumptions and energy are outside this timing measurement.
+
+### Conditional whole-model economics
+
+The exact joint inventory is 536,084,480 sign-rail weight locations in 6,040 whole 64-row banks. Ideal unconstrained geometric placement fits 36 central weight dies of 15 mm² usable area at 1 µm² per location. The charged conditional schedule keeps 18 layer-specific body dies on a separate board and the Wave 85 23-weight-die head plus its leaf on the original board, with one shared host. It has 41 weight dies and pays separate board ownership. Geometric capacity excludes interconnect, power and clock qualification.
+
+The model charges 112,896 logical input DAC and 124,416 logical output ADC slots across the 126 body projections per decoded token, 949,248 unfused FP32 interface bytes, four assumed drive windows per projection, acquisition, settling, trim, reset, and the inherited native checked-head route. It preserves the observed body remainder. Depending on reference context, calendar life caps weight reuse before the raw pulse allowance. The central case inherits the assumed 15 W active CPU meter, its duty and rate, and Wave 85 prices. Wall power, component prices and exact-target delivery retention require measurement.
+
+| Digital comparison | Total tokens | Modeled whole-model paid offer, ms | Modeled paid USD factor | Modeled paid wall J factor |
+| --- | ---: | ---: | ---: | ---: |
+| Eager exact reference arithmetic | 64 | 46.502 | 2.860× | 7.328× |
+| Eager exact reference arithmetic | 256 | 52.253 | 2.577× | 6.602× |
+| NEON numerical sensitivity | 64 | 33.562 | 2.071× | 5.305× |
+| NEON numerical sensitivity | 256 | 42.196 | 1.747× | 4.476× |
+
+The factors condition on full exact-target verifier retention after charging every attempt and using the inherited signal-only acceptance ceiling. The proposed whole-model case falls short of 10× on latency, USD and wall-plug J in all four central rows. The earlier Wave 85 head-only central comparison was 4.115× USD and 962.200× wall J. Whole-model decoding retains the observed CPU remainder and additional installed power, reducing both modeled advantages in this schedule.
+
+### Signed conductance and all-projection converter fidelity
+
+The fresh holdout comprises 32 teacher prefixes in eight contexts. At each case the full causal body used the paired fixed conductance phases. The 126 ideal-linear body projections used 8-bit programmed weights. The complete native head used the inherited nonlinear rail model and signed floor8 selector. With converters bypassed, the sampled relative mismatch pass-to-fail brackets were **3.25% → 3.5% with the 8-bit head** and **1.75% → 2% with the 6-bit head**. The joint 1% mixed configuration passed at worst signed conditional KL4 0.242633 nat. These brackets describe the sampled fresh inputs and fixed directions.
+
+All per-projection DAC/ADC ranges were frozen from 96 separate clean causal activation positions. Each symmetric range used 17/16 of the maximum absolute calibrated input or output. The independent core4 replay reproduced all 252 ranges and every fresh FP32/FP16 final teacher state. In the modeled converters, finite symmetric codes round to nearest even and saturate at the fixed peak. Readout thermal is native projection output noise measured as a fraction of calibrated ADC peak. It is added before ADC and paired by causal position. The full-causal and incremental-cache spot diagnostics matched with the same position-addressed field.
+
+| Fixed 1% body and head case | Worst signed conditional KL4, nat | Worst signed all-attempt KL4, nat | Minimum heads with finite bank support | Signed screen |
+| --- | ---: | ---: | ---: | --- |
+| Converters bypassed, zero read thermal | 0.242633 | 0.259443 | 32/32 | Pass |
+| DAC/ADC 6-bit | 26.562760 | 26.579570 | 32/32 | Fail |
+| DAC/ADC 8-bit | 1.275033 | 1.291843 | 32/32 | Fail |
+| DAC/ADC 10-bit | 0.568947 | 0.585757 | 32/32 | Fail |
+| DAC 6-bit, ADC bypassed | 8.296300 | 8.313110 | 32/32 | Fail |
+| ADC 6-bit, DAC bypassed | 11.315993 | 11.332803 | 32/32 | Fail |
+| Converters bypassed, 0.2% FS read thermal | 0.916541 | 0.933351 | 32/32 | Fail |
+| DAC/ADC 8-bit, 0.1% FS thermal | 1.639031 | 1.655841 | 32/32 | Fail |
+| DAC/ADC 8-bit, 0.2% FS thermal | 2.161499 | 2.178309 | 32/32 | Fail |
+| DAC/ADC 8-bit, 0.4% FS thermal | 3.775289 | 3.792099 | 32/32 | Fail |
+| Continuous clip-only, fixed calibration peaks | 0.241088 | 0.257898 | 32/32 | Pass |
+| DAC/ADC 12-bit, fixed calibration peaks | 0.259104 | 0.275914 | 32/32 | Pass |
+| DAC/ADC 12-bit, double calibration peaks | 0.266107 | 0.282917 | 32/32 | Pass |
+| DAC/ADC 11-bit, fixed calibration peaks | 0.272029 | 0.288839 | 32/32 | Pass |
+| Converters bypassed, 0.05% FS thermal | 0.406146 | 0.422956 | 32/32 | Fail |
+| Converters bypassed, 0.1% FS thermal | 0.554091 | 0.570901 | 32/32 | Fail |
+
+The 6-, 8- and 10-bit matched converter settings all missed the signed conditional KL4 threshold of 0.277745 nat. The 10-bit test still clipped 144 input and 364 output values across the full causal sweep. The same-range continuous clip-only control passed at 0.241088 nat, while 11-bit passed at 0.272029 and 12-bit at 0.259104. Double-range 12-bit passed at 0.266107. The controlled clipping effect by itself did not explain the finite converter failures. The adjacent checked 10-bit failure and 11-bit pass apply at fixed range and zero added thermal. With converters bypassed, the sampled thermal-only pass-to-fail bracket was **0% → 0.05% of calibrated full-scale RMS** across all body output projections. The 11-bit and low thermal settings were tested separately. The exact physical converter tolerance, response clock, power and verification retention have no qualified measurement. The synthetic converter results do not justify a matched whole-model advantage or advance a gate.

@@ -1095,7 +1095,7 @@
     "track3_fixed_hardware.py": "74b810471a1b453e0667b69bfabd41e1784fad74913a1ac51f1190202e498e0e",
     "track_a_notes.md": "653b339a0eaa8ad44a524512034b16f139b1c82ef3ff06534141441c4fd4c7e8"
   },
-  "status": "wave87_whole_model_latency_and_programmed_weight_fidelity_no_physical_credit",
+  "status": "wave88_compiled_decode_and_converter_bounds_no_physical_credit",
   "test_scorer_sha256": "eec26f6aadf0fa4fbf51eec50f9b5075a0fe2b558e3b6526cc8b878d64c4066c",
   "verification": {
     "project_tests_passed": 242,
@@ -360669,6 +360669,606 @@
         "max_finite_word_minus_analytical_bank_KL_nat": 1.657701753643437e-14
       }
     },
+    "energy_measured": false,
+    "physical_gates_advanced": false,
+    "canonical_C_verified_credit": 0
+  },
+  "wave88": {
+    "status": "wave88_compiled_decode_and_converter_bounds_no_physical_credit",
+    "previous_triangle_commit": "e800f46392950ed755488356ed145895ba2cbf36",
+    "source_pins": {
+      "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave88_compiled_converters_scope.json": "c78a88547d3893cd5f93b41e19df0b9b71f65caaf5eed4e1bc569723901c7fb1",
+      "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave88_host_compiled_timing_replay.json": "edac8e02ed0410dbc1d3f23b16f1e000cae1c23e5e7cc2fe5a0289c31d6180b6",
+      "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave88_host_full_model_geometry.json": "e63a7baef211301329ab84b031e039926e9f321fcca4393b741bb22a0857dc85",
+      "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave88_host_conditional_whole_model_cost.json": "4b495873282d4f255439455fbf92f430e6fe79c45df13332c8f2b18f7e508bf5",
+      "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave88_host_converter_coefficients_control.json": "f63827011ee9ffdce689c527ebad1469e41289f6cac1d9342f9db22853e32560",
+      "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave88_host_fresh_calibration_lock_check.json": "c33969b422f829fb0a5d78e24edbba782e4466f2bd9ecb71efe2fd02104f65aa",
+      "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave88_host_calibration_clean_replay.json": "29fe640e40dc5b4233c3c5dd2f20472adac65a70f46d55eb06b3a5204395b4d3",
+      "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave88_host_fidelity_replay_signed.json": "3b3dac78f05960055aca6c65cd6c2d758cfa615e2ea5e85d8c19e42cee50b3f8",
+      "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave88_host_fidelity_replay_summary.json": "763395ddf8a12452c7e8ed11b1601de8a7a7d1264e2d3285f8e6eba7be14c119",
+      "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave88_converter_followup_scope.json": "b9db51e0013efc1afc1b601656129bf69dd6fc699e1917e1e0576d32818ae5ab",
+      "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave88_host_converter_followup_signed.json": "922947e770c62f56783b302a9ae54825d529174cbd8f967957945528958eaded",
+      "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave88_converter_11bit_scope.json": "0f7f28bd786ced2057742efaa3e1309e6bae1e359fac28c6f2d0a67c7077e4e9",
+      "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave88_host_11bit_signed_replay.json": "728583d0c3f343ab584d4fb0e4500bf3a6b0eef43ef486d52609ead2c5b35092",
+      "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave88_host_thermal_signed_replay.json": "7d2fbd59416ecdee15d8d364fcba0c1dfead53c4865488a6a92ddf7e9c50e8dc",
+      "/mnt/storage/scratch/tri6-a-counters.4mvpBq/wave88_compiled_decode/SHA256SUMS": "7e36be05276ee0da83cb7be5266bdc9ef8a63ad5a4988d25a7ed4dc19928f0b0",
+      "/mnt/storage/scratch/tri6-a-counters.4mvpBq/wave88_compiled_decode/wave88_result.json": "4ef558244f4643cb19ffdae08cbf21e4266e5ceeb5b928936f75185fe587f87a",
+      "/mnt/storage/scratch/tri6-a-counters.4mvpBq/wave88_compiled_decode/wave88_readme.md": "b7b64e733103cda3b4b0d5852809703f6bc302783373d9223ed96bd1213b8d01",
+      "/mnt/storage/scratch/tri6-a-counters.4mvpBq/wave88_compiled_decode/wave88_replay.json": "8955f84f065adcb031ca85488249bd0f992b29bc71d26d78dc16a00effbd40b2",
+      "/mnt/storage/scratch/tri6-b-wave88-converters.ACNyYh/SHA256SUMS": "ff461184058ce976c0bd5340c9e5a4915d2bc8c118dd133e92b6903a929ecb82",
+      "/mnt/storage/scratch/tri6-b-wave88-converters.ACNyYh/wave88_b_plan.json": "d15bab62b8a2878dfee01b8dafb02f07670ef3fc202782d8325a6a8c9fd8d820",
+      "/mnt/storage/scratch/tri6-b-wave88-converters.ACNyYh/inputs/input_lock.json": "0d8c606b42abbf64d3d550398ab33ce41a0d3c78fc1a4051187e80026fb06af4",
+      "/mnt/storage/scratch/tri6-b-wave88-converters.ACNyYh/scored/wave88_converter_calibrated_ranges.json": "fe64345f307c4fc2fda6101346bdcadc7dad835ea52d62577efe92f3ceed198d",
+      "/mnt/storage/scratch/tri6-b-wave88-converters.ACNyYh/scored/wave88_b_fidelity.json": "6ab2255f859c53175127bb29e2e91ede183591a44d8c9c0017aee212863058d5",
+      "/mnt/storage/scratch/tri6-b-wave88-converters.ACNyYh/wave88_b_independent_audit.json": "999d8b5ebfdfa0da627a66d23dc4df5defd1d7a612bed0f624eae74bd135481c",
+      "/mnt/storage/scratch/tri6-b-wave88-converters.ACNyYh/wave88_b_report.md": "af7ab10a0d287587db85295d8f23c3e75f8ff8402493ddba30286b0fba5edfd9",
+      "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave88_host_converter_followup/body_controls.json": "5ff1d4f14315376aa078efffeca001410bd5a530cc7102719ec723584ef511c5",
+      "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave88_host_converter_followup/wave88_host_converter_followup_result.json": "e415b86f49b4d265d07d5db733eabd4a18ef8d76eb141f4f5476a68f8e8e675b",
+      "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave88_host_converter_11bit/body_controls.json": "13bad5bd026b1cc63b1c53ba0ac9628ebb0f4d52215b00d30dc3c7d87cbe63a1",
+      "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave88_host_converter_11bit/wave88_host_converter_followup_result.json": "29e2aeada5036455e0f8dfd55e56c1a9eca57329f15b729fb5e34a0e14ab642d",
+      "/mnt/storage/scratch/tri6-b-wave88-thermal.dhgN72/SHA256SUMS": "710aefc3e4afdc159aa4263697419214cc52c13826c8bf262872aa121805b40a",
+      "/mnt/storage/scratch/tri6-b-wave88-thermal.dhgN72/wave88_thermal_plan.json": "159283d259e314165e1e087ae5b401b95c75d22ba0ad3067cffea2080b3047df",
+      "/mnt/storage/scratch/tri6-b-wave88-thermal.dhgN72/scored/wave88_b_thermal_followup.json": "7bcd454380167054aeee855b8351c07689136708488f9ca4d59f439809bdb8b3",
+      "/mnt/storage/scratch/tri6-b-wave88-thermal.dhgN72/wave88_b_thermal_audit.json": "18e04457c7fe38991e0eae297381babf513d4bc58764cafdd8b931822757014a",
+      "/mnt/storage/scratch/tri6-b-wave88-thermal.dhgN72/wave88_b_thermal_addendum.md": "c9c1e8a81ff6fe707902ee5e1a59ccf0bfa2889ffad5ffb3a98ef0c6715e50ad"
+    },
+    "compiled_timing_contract": "Core0 B1 ready cache at total lengths 64 and 256. All paid data authenticated. Every provider keeps its exact own FP16 output and finite-grid law.",
+    "compiled_timing": {
+      "64": {
+        "torch_eager_fp32": {
+          "ordinary_checked_decode_ms": 250.344993,
+          "instrumented_projection_ms": 124.71205183333333,
+          "fixed_body_and_draw_ms": 44.91798225,
+          "logits_ready_ceiling": 5.703318986455678,
+          "checked_RAM_ceiling": 5.550391322768436,
+          "measured_exact_eager_law": "identical_at_both_logit_and_grid_boundaries"
+        },
+        "openblas_sgemv_fp32": {
+          "ordinary_checked_decode_ms": 149.7306455,
+          "instrumented_projection_ms": 37.34092066666666,
+          "fixed_body_and_draw_ms": 33.1102915,
+          "logits_ready_ceiling": 4.687022282779912,
+          "checked_RAM_ceiling": 4.5239490391278085,
+          "measured_exact_eager_law": "numerically_distinct"
+        },
+        "neon_bf16_weights_fp32_fma": {
+          "ordinary_checked_decode_ms": 130.81544808333334,
+          "instrumented_projection_ms": 19.595887166666667,
+          "fixed_body_and_draw_ms": 31.991113166666665,
+          "logits_ready_ceiling": 4.245788817276215,
+          "checked_RAM_ceiling": 4.096243303589535,
+          "measured_exact_eager_law": "numerically_distinct"
+        }
+      },
+      "256": {
+        "torch_eager_fp32": {
+          "ordinary_checked_decode_ms": 253.42560325,
+          "instrumented_projection_ms": 123.44288408333333,
+          "fixed_body_and_draw_ms": 50.68842983333334,
+          "logits_ready_ceiling": 5.131851634366727,
+          "checked_RAM_ceiling": 5.011208874527542,
+          "measured_exact_eager_law": "identical_at_both_logit_and_grid_boundaries"
+        },
+        "openblas_sgemv_fp32": {
+          "ordinary_checked_decode_ms": 157.63016075,
+          "instrumented_projection_ms": 37.47940875,
+          "fixed_body_and_draw_ms": 40.06951408333334,
+          "logits_ready_ceiling": 4.0227360812175865,
+          "checked_RAM_ceiling": 3.915203713403321,
+          "measured_exact_eager_law": "numerically_distinct"
+        },
+        "neon_bf16_weights_fp32_fma": {
+          "ordinary_checked_decode_ms": 138.76289858333334,
+          "instrumented_projection_ms": 20.062125416666667,
+          "fixed_body_and_draw_ms": 40.60111908333333,
+          "logits_ready_ceiling": 3.543960044644342,
+          "checked_RAM_ceiling": 3.4531639869885447,
+          "measured_exact_eager_law": "numerically_distinct"
+        }
+      }
+    },
+    "projection_cuts_replayed": 10584,
+    "exact_provider_reference_head_bits": 1572864,
+    "conditional_whole_model_economics": {
+      "64": {
+        "torch_eager_fp32": {
+          "modeled_latency_ratio_before_failed_offers": 5.383544619481833,
+          "modeled_active_seconds_per_paid_offer": 0.04650188875449421,
+          "conditional_analog_paid_offer_wall_J": 0.6013003464651446,
+          "conditional_analog_paid_offer_usd": 4.282258627794799e-06,
+          "conditional_ratio_USD_per_exact_RAM_target_if_retention_1": 2.859947456672674,
+          "conditional_ratio_wall_J_per_exact_RAM_target_if_retention_1": 7.328010719547849
+        },
+        "neon_bf16_weights_fp32_fma": {
+          "modeled_latency_ratio_before_failed_offers": 3.8977748029767127,
+          "modeled_active_seconds_per_paid_offer": 0.03356157158782754,
+          "conditional_analog_paid_offer_wall_J": 0.43401764469726783,
+          "conditional_analog_paid_offer_usd": 3.090613961048525e-06,
+          "conditional_ratio_USD_per_exact_RAM_target_if_retention_1": 2.0706481496963125,
+          "conditional_ratio_wall_J_per_exact_RAM_target_if_retention_1": 5.305059847058896
+        }
+      },
+      "256": {
+        "torch_eager_fp32": {
+          "modeled_latency_ratio_before_failed_offers": 4.849988570695165,
+          "modeled_active_seconds_per_paid_offer": 0.05225282483782755,
+          "conditional_analog_paid_offer_wall_J": 0.6756441290265894,
+          "conditional_analog_paid_offer_usd": 4.8118493840669205e-06,
+          "conditional_ratio_USD_per_exact_RAM_target_if_retention_1": 2.576502104444176,
+          "conditional_ratio_wall_J_per_exact_RAM_target_if_retention_1": 6.601933141896772
+        },
+        "neon_bf16_weights_fp32_fma": {
+          "modeled_latency_ratio_before_failed_offers": 3.288497860937474,
+          "modeled_active_seconds_per_paid_offer": 0.04219643875449421,
+          "conditional_analog_paid_offer_wall_J": 0.545642722386054,
+          "conditional_analog_paid_offer_usd": 3.885779432759045e-06,
+          "conditional_ratio_USD_per_exact_RAM_target_if_retention_1": 1.7469772742911214,
+          "conditional_ratio_wall_J_per_exact_RAM_target_if_retention_1": 4.476139740733632
+        }
+      }
+    },
+    "Wave85_central_head_only_comparison": {
+      "usd": 4.115266458411871,
+      "wall_plug_j": 962.1997254760257
+    },
+    "geometry": {
+      "whole_model_sites_lower_bound": 36,
+      "valid_whole_bank_first_fit_count": 36,
+      "head_only_whole_bank_count": 23,
+      "body_only_allowing_layer_mixing_count": 14,
+      "dedicated_one_body_die_per_layer_with_head_separate": 41,
+      "dedicated_one_body_die_per_layer_with_heads_eligible_to_share_slack": 36
+    },
+    "body_interlayer_phases_s": {
+      "DAC_slots_and_launch_s": 0.00069048,
+      "ADC_output_acquisition_s": 0.0003888,
+      "drives_and_settles_s": 0.001134,
+      "FP32_round_trip_unfused_interface_payload_s": 0.00059328,
+      "body_trim_time_s": 3.6000000000000005e-07,
+      "one_body_drive_reset_per_projection_s": 0.000126
+    },
+    "FP32_interface_payload_bytes": 949248,
+    "calibration": {
+      "calibration_rows_per_projection": 96,
+      "projection_modules": 126,
+      "verified_ranges": 252,
+      "calibration_scalar_values": 22781952,
+      "max_rms_error_native_units": 4.440892098500626e-16,
+      "teacher_FP32_and_FP16_bits_match": true
+    },
+    "fidelity_contract": "Fresh 32-offer native holdout and separate 96 calibration rows. Dual8 programmed ideal-linear body, nonlinear floor8 head, signed reference -/+0.25 and nominal. Actual all-converter model results, no hardware operation.",
+    "conductance_summary_by_dose": {
+      "0": {
+        "8": {
+          "worst_conditional_KL4_nat": 0.14608248027538473,
+          "minimum_actual_grid_heads": 32,
+          "passes_all_three": true
+        },
+        "6": {
+          "worst_conditional_KL4_nat": 0.22876445805543372,
+          "minimum_actual_grid_heads": 32,
+          "passes_all_three": true
+        }
+      },
+      "0.01": {
+        "8": {
+          "worst_conditional_KL4_nat": 0.15834678504709815,
+          "minimum_actual_grid_heads": 32,
+          "passes_all_three": true
+        },
+        "6": {
+          "worst_conditional_KL4_nat": 0.24263324321598653,
+          "minimum_actual_grid_heads": 32,
+          "passes_all_three": true
+        }
+      },
+      "0.02": {
+        "8": {
+          "worst_conditional_KL4_nat": 0.1950026047055326,
+          "minimum_actual_grid_heads": 32,
+          "passes_all_three": true
+        },
+        "6": {
+          "worst_conditional_KL4_nat": 0.28414653984757177,
+          "minimum_actual_grid_heads": 32,
+          "passes_all_three": false
+        }
+      },
+      "0.03": {
+        "8": {
+          "worst_conditional_KL4_nat": 0.2537009991338408,
+          "minimum_actual_grid_heads": 32,
+          "passes_all_three": true
+        },
+        "6": {
+          "worst_conditional_KL4_nat": 0.3440117041134062,
+          "minimum_actual_grid_heads": 32,
+          "passes_all_three": false
+        }
+      },
+      "0.04": {
+        "8": {
+          "worst_conditional_KL4_nat": 0.3332261798759618,
+          "minimum_actual_grid_heads": 32,
+          "passes_all_three": false
+        },
+        "6": {
+          "worst_conditional_KL4_nat": 0.4274662718777197,
+          "minimum_actual_grid_heads": 32,
+          "passes_all_three": false
+        }
+      },
+      "0.05": {
+        "8": {
+          "worst_conditional_KL4_nat": 0.4384350105692021,
+          "minimum_actual_grid_heads": 32,
+          "passes_all_three": false
+        },
+        "6": {
+          "worst_conditional_KL4_nat": 0.5351105991792638,
+          "minimum_actual_grid_heads": 32,
+          "passes_all_three": false
+        }
+      },
+      "0.035": {
+        "8": {
+          "worst_conditional_KL4_nat": 0.29237062471590375,
+          "minimum_actual_grid_heads": 32,
+          "passes_all_three": false
+        }
+      },
+      "0.0325": {
+        "8": {
+          "worst_conditional_KL4_nat": 0.26876249279574427,
+          "minimum_actual_grid_heads": 32,
+          "passes_all_three": true
+        }
+      },
+      "0.015": {
+        "6": {
+          "worst_conditional_KL4_nat": 0.2592745896421692,
+          "minimum_actual_grid_heads": 32,
+          "passes_all_three": true
+        }
+      },
+      "0.0175": {
+        "6": {
+          "worst_conditional_KL4_nat": 0.2659392886106434,
+          "minimum_actual_grid_heads": 32,
+          "passes_all_three": true
+        }
+      }
+    },
+    "conductance_final_sampled_brackets": {
+      "8": {
+        "doses": [
+          0.0,
+          0.01,
+          0.02,
+          0.03,
+          0.0325,
+          0.035,
+          0.04,
+          0.05
+        ],
+        "passes": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "resumed_pass_after_failure": false,
+        "classification": "last_sampled_pass_to_first_sampled_failure",
+        "last_passing_relative_RMS": 0.0325,
+        "first_failed_relative_RMS": 0.035,
+        "first_failure_by_sign": {
+          "neg": [
+            "conditional_KL4"
+          ],
+          "nom": [
+            "conditional_KL4"
+          ],
+          "pos": [
+            "conditional_KL4"
+          ]
+        }
+      },
+      "6": {
+        "doses": [
+          0.0,
+          0.01,
+          0.015,
+          0.0175,
+          0.02,
+          0.03,
+          0.04,
+          0.05
+        ],
+        "passes": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "resumed_pass_after_failure": false,
+        "classification": "last_sampled_pass_to_first_sampled_failure",
+        "last_passing_relative_RMS": 0.0175,
+        "first_failed_relative_RMS": 0.02,
+        "first_failure_by_sign": {
+          "neg": [
+            "conditional_KL4"
+          ],
+          "nom": [
+            "conditional_KL4"
+          ],
+          "pos": [
+            "conditional_KL4"
+          ]
+        }
+      }
+    },
+    "converter_no_op_cache_spot": {
+      "separate_calibration_context": "cal-river",
+      "converter_readout": {
+        "id": "cache_diagnostic_only",
+        "dac": 8,
+        "adc": 8,
+        "thermal_FS_RMS": 0.002
+      },
+      "cache_prior_count": 59,
+      "max_FP32_hidden_abs_difference": 0.0,
+      "FP32_hidden_bits_different": 0,
+      "FP16_hidden_bits_different": 0,
+      "scope": "Same fixed readout noise field addressed by absolute causal token position; evidence scores use one full causal path irrespective of this diagnostic."
+    },
+    "clean_digital_flat_native_grid": {
+      "conditional_KL4_analytic_nat": 0.0,
+      "all_attempt_KL4_analytic_nat": 0.0,
+      "analytic_P4": 1.0,
+      "checked_reference_to_executed_grid_KL4_nat": null,
+      "actual_full_native_midpoint_support_heads": 2,
+      "unreachable_native_offer_token_pairs": 162430,
+      "unreachable_due_to_binary64_prefix_collapse_subset": 147685,
+      "aggregate_clean_analytic_mass_unreachable_across_offers": 3.6242249668878802e-12,
+      "max_clean_analytic_mass_unreachable_in_one_offer": 3.868312783812064e-13,
+      "scope": "Analytical digital head attribution, plus separate finite native-key diagnostic without Floor8 or leaf."
+    },
+    "fixed_mixed_1_percent_converter_controls": {
+      "dac_adc_6": {
+        "worst_conditional_KL4_nat": 26.5627603430035,
+        "worst_all_attempt_KL4_nat": 26.579570188609985,
+        "minimum_actual_grid_heads": 32,
+        "passes_all_three": false,
+        "paired_controls": {
+          "id": "dac_adc_6",
+          "dac": 6,
+          "adc": 6,
+          "thermal_FS_RMS": 0
+        },
+        "DAC_saturated": 4462,
+        "ADC_saturated": 3459
+      },
+      "dac_adc_8": {
+        "worst_conditional_KL4_nat": 1.275032872016608,
+        "worst_all_attempt_KL4_nat": 1.2918427176230929,
+        "minimum_actual_grid_heads": 32,
+        "passes_all_three": false,
+        "paired_controls": {
+          "id": "dac_adc_8",
+          "dac": 8,
+          "adc": 8,
+          "thermal_FS_RMS": 0
+        },
+        "DAC_saturated": 232,
+        "ADC_saturated": 410
+      },
+      "dac_adc_10": {
+        "worst_conditional_KL4_nat": 0.5689468454939689,
+        "worst_all_attempt_KL4_nat": 0.5857566911004538,
+        "minimum_actual_grid_heads": 32,
+        "passes_all_three": false,
+        "paired_controls": {
+          "id": "dac_adc_10",
+          "dac": 10,
+          "adc": 10,
+          "thermal_FS_RMS": 0
+        },
+        "DAC_saturated": 144,
+        "ADC_saturated": 364
+      },
+      "dac_only_6": {
+        "worst_conditional_KL4_nat": 8.2962996916925,
+        "worst_all_attempt_KL4_nat": 8.313109537298985,
+        "minimum_actual_grid_heads": 32,
+        "passes_all_three": false,
+        "paired_controls": {
+          "id": "dac_only_6",
+          "dac": 6,
+          "adc": null,
+          "thermal_FS_RMS": 0
+        },
+        "DAC_saturated": 600,
+        "ADC_saturated": 0
+      },
+      "adc_only_6": {
+        "worst_conditional_KL4_nat": 11.315993401684509,
+        "worst_all_attempt_KL4_nat": 11.332803247290993,
+        "minimum_actual_grid_heads": 32,
+        "passes_all_three": false,
+        "paired_controls": {
+          "id": "adc_only_6",
+          "dac": null,
+          "adc": 6,
+          "thermal_FS_RMS": 0
+        },
+        "DAC_saturated": 0,
+        "ADC_saturated": 1479
+      },
+      "thermal_only_002": {
+        "worst_conditional_KL4_nat": 0.9165412463713991,
+        "worst_all_attempt_KL4_nat": 0.933351091977884,
+        "minimum_actual_grid_heads": 32,
+        "passes_all_three": false,
+        "paired_controls": {
+          "id": "thermal_only_002",
+          "dac": null,
+          "adc": null,
+          "thermal_FS_RMS": 0.002
+        },
+        "DAC_saturated": 0,
+        "ADC_saturated": 0
+      },
+      "dac_adc_8_thermal_001": {
+        "worst_conditional_KL4_nat": 1.6390314096847667,
+        "worst_all_attempt_KL4_nat": 1.6558412552912516,
+        "minimum_actual_grid_heads": 32,
+        "passes_all_three": false,
+        "paired_controls": {
+          "id": "dac_adc_8_thermal_001",
+          "dac": 8,
+          "adc": 8,
+          "thermal_FS_RMS": 0.001
+        },
+        "DAC_saturated": 193,
+        "ADC_saturated": 554
+      },
+      "dac_adc_8_thermal_002": {
+        "worst_conditional_KL4_nat": 2.1614994006870845,
+        "worst_all_attempt_KL4_nat": 2.178309246293569,
+        "minimum_actual_grid_heads": 32,
+        "passes_all_three": false,
+        "paired_controls": {
+          "id": "dac_adc_8_thermal_002",
+          "dac": 8,
+          "adc": 8,
+          "thermal_FS_RMS": 0.002
+        },
+        "DAC_saturated": 313,
+        "ADC_saturated": 629
+      },
+      "dac_adc_8_thermal_004": {
+        "worst_conditional_KL4_nat": 3.775289370835449,
+        "worst_all_attempt_KL4_nat": 3.7920992164419336,
+        "minimum_actual_grid_heads": 32,
+        "passes_all_three": false,
+        "paired_controls": {
+          "id": "dac_adc_8_thermal_004",
+          "dac": 8,
+          "adc": 8,
+          "thermal_FS_RMS": 0.004
+        },
+        "DAC_saturated": 558,
+        "ADC_saturated": 778
+      }
+    },
+    "separate_clip_and_12_bit_controls": {
+      "clip_only_baseline_range": {
+        "worst_conditional_KL4_nat": 0.24108812148818565,
+        "worst_all_attempt_KL4_nat": 0.25789796709467055,
+        "minimum_actual_grid_heads": 32,
+        "passes_all_three": true,
+        "settings": {
+          "id": "clip_only_baseline_range",
+          "bits": null,
+          "calibrated_range_multiplier": 1
+        },
+        "scalar_events": {
+          "input_all_scalar_values": 26078976,
+          "input_outside_range": 123,
+          "output_all_scalar_values": 28740096,
+          "output_outside_range": 400
+        }
+      },
+      "dual_12_baseline_range": {
+        "worst_conditional_KL4_nat": 0.25910392867037735,
+        "worst_all_attempt_KL4_nat": 0.27591377427686226,
+        "minimum_actual_grid_heads": 32,
+        "passes_all_three": true,
+        "settings": {
+          "id": "dual_12_baseline_range",
+          "bits": 12,
+          "calibrated_range_multiplier": 1
+        },
+        "scalar_events": {
+          "input_all_scalar_values": 26078976,
+          "input_outside_range": 126,
+          "output_all_scalar_values": 28740096,
+          "output_outside_range": 375
+        }
+      },
+      "dual_12_double_range": {
+        "worst_conditional_KL4_nat": 0.2661071421900707,
+        "worst_all_attempt_KL4_nat": 0.2829169877965556,
+        "minimum_actual_grid_heads": 32,
+        "passes_all_three": true,
+        "settings": {
+          "id": "dual_12_double_range",
+          "bits": 12,
+          "calibrated_range_multiplier": 2
+        },
+        "scalar_events": {
+          "input_all_scalar_values": 26078976,
+          "input_outside_range": 8,
+          "output_all_scalar_values": 28740096,
+          "output_outside_range": 0
+        }
+      },
+      "dual_11_baseline_range": {
+        "worst_conditional_KL4_nat": 0.27202940971412676,
+        "worst_all_attempt_KL4_nat": 0.28883925532061167,
+        "minimum_actual_grid_heads": 32,
+        "passes_all_three": true,
+        "settings": {
+          "id": "dual_11_baseline_range",
+          "bits": 11,
+          "calibrated_range_multiplier": 1
+        },
+        "scalar_events": {
+          "input_all_scalar_values": 26078976,
+          "input_outside_range": 125,
+          "output_all_scalar_values": 28740096,
+          "output_outside_range": 390
+        }
+      }
+    },
+    "converter_scalar_totals_sweep": {
+      "potential_DAC_values": 26078976,
+      "potential_ADC_values": 28740096,
+      "projection_vector_invocations": 1008
+    },
+    "separate_thermal_followup": {
+      "thermal_only_0005": {
+        "worst_conditional_KL4_nat": 0.4061462117826624,
+        "worst_all_attempt_KL4_nat": 0.4229560573891473,
+        "minimum_actual_grid_heads": 32,
+        "passes_all_three": false,
+        "thermal_FS_RMS": 0.0005
+      },
+      "thermal_only_001": {
+        "worst_conditional_KL4_nat": 0.5540913284305609,
+        "worst_all_attempt_KL4_nat": 0.5709011740370458,
+        "minimum_actual_grid_heads": 32,
+        "passes_all_three": false,
+        "thermal_FS_RMS": 0.001
+      }
+    },
+    "thermal_only_sampled_bracket_FS_RMS": [
+      0.0,
+      0.0005
+    ],
+    "fixed_range_zero_added_thermal_bit_endpoints": {
+      "failed_bits": 10,
+      "passing_bits": 11
+    },
+    "independent_signed_cases": 25,
     "energy_measured": false,
     "physical_gates_advanced": false,
     "canonical_C_verified_credit": 0
