@@ -1095,7 +1095,7 @@
     "track3_fixed_hardware.py": "74b810471a1b453e0667b69bfabd41e1784fad74913a1ac51f1190202e498e0e",
     "track_a_notes.md": "653b339a0eaa8ad44a524512034b16f139b1c82ef3ff06534141441c4fd4c7e8"
   },
-  "status": "wave23_cpu_checks_complete_wave24_active",
+  "status": "wave24_cpu_checks_complete_wave25_active",
   "test_scorer_sha256": "eec26f6aadf0fa4fbf51eec50f9b5075a0fe2b558e3b6526cc8b878d64c4066c",
   "verification": {
     "project_tests_passed": 242,
@@ -60864,13 +60864,581 @@
     "wave22_published_commit": "ffdf8e08799c84a882c0d3a8a30d0c91c33c7d47"
   },
   "wave24": {
+    "consolidated_pins": {
+      "/mnt/storage/scratch/tri6-a-counters.4mvpBq/terminal_width_wave24.py": "1f2c77a0b2926c700d2f0d91e7a3a89731b00938f7ddd8638da2c7e0f1a6ca62",
+      "/mnt/storage/scratch/tri6-a-counters.4mvpBq/wave24_terminal_width.json": "ab877ff42f18b24bbaa1d06360888cb5ba022db1cf2da27fedb3820f5023a438",
+      "/mnt/storage/scratch/tri6-a-counters.4mvpBq/wave24_width_design.json": "d41d8ab805989fbb0dae6d4922cbb2d47326f6598cb882168be940f050ec408f",
+      "/mnt/storage/scratch/tri6-b-wave24-passive-transfer.Y4SsSg/passive_transfer_audit.json": "c94b1a0426c4f966fd78312a3620ca518b0218fca6462a784a335f8e95b6f2e6",
+      "/mnt/storage/scratch/tri6-b-wave24-passive-transfer.Y4SsSg/passive_transfer_audit.md": "ea764a58d0ca315450077075a67d7e67093985446a7699575b98e68c2985a4b9",
+      "/mnt/storage/scratch/tri6-b-wave24-passive-transfer.Y4SsSg/passive_transfer_audit.py": "ef9dc8144ed2366443cfeb1c9ab3832416b351868f5f7c92ee217404ddc8a6b7",
+      "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave24_transfer_replay.json": "c94b1a0426c4f966fd78312a3620ca518b0218fca6462a784a335f8e95b6f2e6",
+      "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave24_width_replay.json": "7ce551cce38f2b15d84d91d72cf477d44be0aca21b68f4a60781a675f5352da5"
+    },
     "evidence_qualified_gate_pass": false,
+    "independent_passive_pre_capture_and_signal_transfer_audit": {
+      "both_pair_observed_equal_abs_max_under_proposed_caps": 0.0008672000000000003,
+      "capture_subgate_sufficient_ratio_for_bounded_response_range_0_to_1": 1.0064205292570676,
+      "conditional_arithmetic_requires_independent_nuisance_and_response_envelopes": true,
+      "controls": {
+        "lower_class_midpoint": [
+          0.2,
+          0.0,
+          0.0,
+          0.26
+        ],
+        "matched_microstate_high": [
+          0.8,
+          0.32000000000000006,
+          0.0,
+          0.804
+        ],
+        "matched_microstate_low": [
+          0.8,
+          -0.32000000000000006,
+          0.0,
+          0.6760000000000002
+        ],
+        "unmatched_microstate_high": [
+          0.2,
+          0.0,
+          0.32000000000000006,
+          0.32400000000000007
+        ],
+        "unmatched_microstate_low": [
+          0.2,
+          0.0,
+          -0.32000000000000006,
+          0.196
+        ],
+        "upper_class_midpoint": [
+          0.8,
+          0.0,
+          0.0,
+          0.7400000000000001
+        ]
+      },
+      "coordinate_names": [
+        "p_match",
+        "z_match",
+        "z_unmatch",
+        "raw_y"
+      ],
+      "counterexamples": {
+        "gain_shift_fraction_mimicking_peer_raw_threshold_at_signal_point_74": 0.005535135135135135,
+        "heldout_context_only_bias_at_p_point_5_raw": 0.012,
+        "heldout_context_only_occupancy_error": 0.015,
+        "p_difference_making_peer_raw_threshold_at_visibility_point_eight": 0.0051199999999999996,
+        "raw_jump_for_signed_p_difference_canceling_peer_limit_class_diameter": 0.0,
+        "state_capture_alias": {
+          "model_1": {
+            "captured_fraction": 0.8000000000000002,
+            "captured_label_fractions": [
+              0.32000000000000006,
+              0.08000000000000002,
+              0.08000000000000002,
+              0.32000000000000006
+            ],
+            "reported_signal": 0.7400000000000001,
+            "true_p": 0.8
+          },
+          "model_2": {
+            "captured_fraction": 0.8,
+            "captured_label_fractions": [
+              0.32,
+              0.08,
+              0.08,
+              0.32
+            ],
+            "reported_signal": 0.7400000000000001,
+            "true_p": 0.84
+          }
+        }
+      },
+      "exact_candidate_pair_fail": {
+        "max_occupancy_bias_including_global_gain_and_capture": 0.13222633020344285,
+        "microstate_response_diameter_upper_bounds": [
+          0.20375586854460093,
+          0.20375586854460093
+        ],
+        "midpoint_raw_upper_bounds": [
+          0.0015031298904538343,
+          0.0015031298904538343
+        ],
+        "midpoint_row_correction_uncertainty": 0.0001,
+        "pair_desired_coefficient_lower_bound": 0.6395000000000001,
+        "pair_differential_correction_uncertainty": 0.0008,
+        "pair_other_coefficient_abs_upper_bound": 0.0005,
+        "pair_raw_uncertainty": 0.0022,
+        "passed": false,
+        "raw_optical_stratum_half_width": 0.0002,
+        "reference_state_absolute_half_width": 0.00025
+      },
+      "example_p_interval_with_visibility_certificate": [
+        0.49913473423980226,
+        0.5008652657601977
+      ],
+      "illustrative_reference_sampling": {
+        "iid_effective_events_per_stratum_for_normalized_signal": 139805268,
+        "iid_eligible_labels_per_stratum_for_four_state_reference_radius_point_00025": 100565727,
+        "iid_eligible_labels_per_stratum_for_four_state_reference_with_fit_slack": 402262905,
+        "p_state_reference_alpha": 0.001,
+        "raw_optical_means_alpha": 0.001,
+        "remaining_union_bound_risk_for_three_nuisance_families": 0.003,
+        "six_contexts_times_two_starts_times_three_blocks": 36
+      },
+      "pair_differences": {
+        "matched_microstates": [
+          0.0,
+          0.6400000000000001,
+          0.0,
+          0.1279999999999999
+        ],
+        "unmatched_microstates": [
+          0.0,
+          0.0,
+          0.6400000000000001,
+          0.12800000000000006
+        ]
+      },
+      "peer_sufficient_ideal_pair_raw_threshold": 0.004096,
+      "source_sha": "fb8d75692283003b12710090a233e2a3825ab0c84c2733577d7869f6956505c6",
+      "zero_bias_gate_with_uncertainty": {
+        "max_occupancy_bias_including_global_gain_and_capture": 0.006822052686489306,
+        "microstate_response_diameter_upper_bounds": [
+          0.003442879499217527,
+          0.003442879499217527
+        ],
+        "midpoint_raw_upper_bounds": [
+          0.0013362023995826813,
+          0.0013362023995826813
+        ],
+        "midpoint_row_correction_uncertainty": 0.0001,
+        "pair_desired_coefficient_lower_bound": 0.6395000000000001,
+        "pair_differential_correction_uncertainty": 0.0008,
+        "pair_other_coefficient_abs_upper_bound": 0.0005,
+        "pair_raw_uncertainty": 0.0022,
+        "passed": true,
+        "raw_optical_stratum_half_width": 0.0002,
+        "reference_state_absolute_half_width": 0.00025
+      }
+    },
+    "measured_exact_width_reference": {
+      "accounting": "each cold row pays rational exponential bounds, all objective-specific transfer setup, two passes, complete verified scalar and interval. Warm row only caches rational constants at fixed beta; does not replay a marginal or skip objective programming. Independent exact small audit separately timed. Cold objective programming, physical photophysics, calibration, relaxation, wall meters and eligible-state transfer not measured. No unique-label yield credit.",
+      "input_sha256": {
+        "/mnt/storage/scratch/tri6-a-counters.4mvpBq/wave24_width_design.json": "d41d8ab805989fbb0dae6d4922cbb2d47326f6598cb882168be940f050ec408f",
+        "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave24_passive_transfer_preflight.json": "fb8d75692283003b12710090a233e2a3825ab0c84c2733577d7869f6956505c6"
+      },
+      "microstate_scope": "the local event probability is digitally exact on qualifying strips, regardless of how its complement is redistributed across local microstates. A physically calibrated same-event matrix, pre-capture reference, and gain/brightness transfer must still establish reporter fidelity.",
+      "rows": [
+        {
+          "conditional_passive_readout_stress": {
+            "any_shift_exceeds_0p1_nat": false,
+            "modeled_transfer_bias_plus_minus_0p08_in_q_contrast_shifts": [
+              0.0563121312334149,
+              -0.05967340917595143
+            ],
+            "scope": "adverse same-event redistribution scale from desk controls only, not a measured response or extrapolation to 64 local K8 microstates"
+          },
+          "exact_transfer": {
+            "J_per_exact_scalar_at_assumed_20_watts": 2.78682402,
+            "USD_per_exact_scalar_at_assumed_0p10_core_hour_rate": 3.870588916666667e-06,
+            "complete_measured_CPU_s": 0.139341201,
+            "contrast_numerical_envelope": [
+              -0.13584668795020158,
+              -0.1358466859497284
+            ],
+            "declared_accuracy_qualified": true,
+            "dense_seams": 1,
+            "local_marginal": 0.20094828005900128,
+            "local_marginal_numerical_envelope": [
+              0.20094828005867454,
+              0.20094828005932802
+            ],
+            "max_conservative_operations_on_positive_contribution_path": 271,
+            "reported_log_partition_contrast": -0.13584668694996502,
+            "tensor_factored_interfaces": 0
+          },
+          "fixture_sha256": "cab85ab7edf186273086bc673abd1b5a7e7159be7d48a5f53c1c33d282508c08",
+          "independent_checked_small_case": {
+            "complete_finite_states": 729,
+            "exact_independent_contrast": -0.13584668694996438,
+            "exact_independent_q": 0.20094828005900142
+          },
+          "k": 3,
+          "n": 6,
+          "rational_constants_cached_but_all_objective_work_repeated": {
+            "J_per_exact_scalar_at_assumed_20_watts": 0.0085202,
+            "USD_per_exact_scalar_at_assumed_0p10_core_hour_rate": 1.1833611111111114e-08,
+            "complete_measured_CPU_s": 0.00042601000000000005,
+            "contrast_numerical_envelope": [
+              -0.13584668795020158,
+              -0.1358466859497284
+            ],
+            "declared_accuracy_qualified": true,
+            "dense_seams": 1,
+            "local_marginal": 0.20094828005900128,
+            "local_marginal_numerical_envelope": [
+              0.20094828005867454,
+              0.20094828005932802
+            ],
+            "max_conservative_operations_on_positive_contribution_path": 271,
+            "reported_log_partition_contrast": -0.13584668694996502,
+            "tensor_factored_interfaces": 0
+          },
+          "scope": "held-out exact enumeration",
+          "seed": 610889,
+          "state_space_scope": {
+            "frontier_state_slots_if_materialized": 27,
+            "paired_dense_interface_slots_if_materialized": 729
+          },
+          "total_CPU_s_including_independent_control_crosscheck": 0.140473443,
+          "width": 3
+        },
+        {
+          "conditional_passive_readout_stress": {
+            "any_shift_exceeds_0p1_nat": false,
+            "modeled_transfer_bias_plus_minus_0p08_in_q_contrast_shifts": [
+              0.05331067963223027,
+              -0.05631354407124321
+            ],
+            "scope": "adverse same-event redistribution scale from desk controls only, not a measured response or extrapolation to 64 local K8 microstates"
+          },
+          "exact_transfer": {
+            "J_per_exact_scalar_at_assumed_20_watts": 2.76363582,
+            "USD_per_exact_scalar_at_assumed_0p10_core_hour_rate": 3.838383083333334e-06,
+            "complete_measured_CPU_s": 0.138181791,
+            "contrast_numerical_envelope": [
+              -0.07955894601711752,
+              -0.07955894401676575
+            ],
+            "declared_accuracy_qualified": true,
+            "dense_seams": 1,
+            "local_marginal": 0.12098391308564924,
+            "local_marginal_numerical_envelope": [
+              0.12098391308539228,
+              0.12098391308590621
+            ],
+            "max_conservative_operations_on_positive_contribution_path": 354,
+            "reported_log_partition_contrast": -0.07955894501694162,
+            "tensor_factored_interfaces": 1
+          },
+          "fixture_sha256": "6abd5de6df32d64d9b392007c20a9ac36cd49f5e874325f31964bf5486b93d6c",
+          "independent_checked_small_case": {
+            "complete_finite_states": 19683,
+            "exact_independent_contrast": -0.0795589450169416,
+            "exact_independent_q": 0.12098391308564929
+          },
+          "k": 3,
+          "n": 9,
+          "rational_constants_cached_but_all_objective_work_repeated": {
+            "J_per_exact_scalar_at_assumed_20_watts": 0.01309744,
+            "USD_per_exact_scalar_at_assumed_0p10_core_hour_rate": 1.819088888888889e-08,
+            "complete_measured_CPU_s": 0.000654872,
+            "contrast_numerical_envelope": [
+              -0.07955894601711752,
+              -0.07955894401676575
+            ],
+            "declared_accuracy_qualified": true,
+            "dense_seams": 1,
+            "local_marginal": 0.12098391308564924,
+            "local_marginal_numerical_envelope": [
+              0.12098391308539228,
+              0.12098391308590621
+            ],
+            "max_conservative_operations_on_positive_contribution_path": 354,
+            "reported_log_partition_contrast": -0.07955894501694162,
+            "tensor_factored_interfaces": 1
+          },
+          "scope": "held-out exact enumeration",
+          "seed": 911079,
+          "state_space_scope": {
+            "frontier_state_slots_if_materialized": 27,
+            "paired_dense_interface_slots_if_materialized": 729
+          },
+          "total_CPU_s_including_independent_control_crosscheck": 0.14837692800000002,
+          "width": 3
+        },
+        {
+          "conditional_passive_readout_stress": {
+            "any_shift_exceeds_0p1_nat": true,
+            "modeled_transfer_bias_plus_minus_0p08_in_q_contrast_shifts": [
+              0.0959405410652372,
+              -0.1061314972081332
+            ],
+            "scope": "adverse same-event redistribution scale from desk controls only, not a measured response or extrapolation to 64 local K8 microstates"
+          },
+          "exact_transfer": {
+            "J_per_exact_scalar_at_assumed_20_watts": 6.20539246,
+            "USD_per_exact_scalar_at_assumed_0p10_core_hour_rate": 8.618600638888889e-06,
+            "complete_measured_CPU_s": 0.310269623,
+            "contrast_numerical_envelope": [
+              -0.6887309129892732,
+              -0.6887309109842062
+            ],
+            "declared_accuracy_qualified": true,
+            "dense_seams": 0,
+            "local_marginal": 0.7874874115678755,
+            "local_marginal_numerical_envelope": [
+              0.7874874115658627,
+              0.7874874115698883
+            ],
+            "max_conservative_operations_on_positive_contribution_path": 426,
+            "reported_log_partition_contrast": -0.6887309119867397,
+            "tensor_factored_interfaces": 1
+          },
+          "fixture_sha256": "03066ab7b86c89ab2ab509bffc936e573aa75bf464beac46ea3a880f7734d612",
+          "independent_checked_small_case": {
+            "complete_finite_states": 4096,
+            "exact_independent_contrast": -0.6887309119867382,
+            "exact_independent_q": 0.7874874115678752
+          },
+          "k": 2,
+          "n": 12,
+          "rational_constants_cached_but_all_objective_work_repeated": {
+            "J_per_exact_scalar_at_assumed_20_watts": 0.017988240000000003,
+            "USD_per_exact_scalar_at_assumed_0p10_core_hour_rate": 2.498366666666667e-08,
+            "complete_measured_CPU_s": 0.000899412,
+            "contrast_numerical_envelope": [
+              -0.6887309129892732,
+              -0.6887309109842062
+            ],
+            "declared_accuracy_qualified": true,
+            "dense_seams": 0,
+            "local_marginal": 0.7874874115678755,
+            "local_marginal_numerical_envelope": [
+              0.7874874115658627,
+              0.7874874115698883
+            ],
+            "max_conservative_operations_on_positive_contribution_path": 426,
+            "reported_log_partition_contrast": -0.6887309119867397,
+            "tensor_factored_interfaces": 1
+          },
+          "scope": "held-out exact enumeration",
+          "seed": 122317,
+          "state_space_scope": {
+            "frontier_state_slots_if_materialized": 64,
+            "paired_dense_interface_slots_if_materialized": 4096
+          },
+          "total_CPU_s_including_independent_control_crosscheck": 0.313585453,
+          "width": 6
+        },
+        {
+          "conditional_passive_readout_stress": {
+            "any_shift_exceeds_0p1_nat": false,
+            "modeled_transfer_bias_plus_minus_0p08_in_q_contrast_shifts": [
+              0.05529452319612161,
+              -0.05853188909670781
+            ],
+            "scope": "adverse same-event redistribution scale from desk controls only, not a measured response or extrapolation to 64 local K8 microstates"
+          },
+          "exact_transfer": {
+            "J_per_exact_scalar_at_assumed_20_watts": 3.9607177800000004,
+            "USD_per_exact_scalar_at_assumed_0p10_core_hour_rate": 5.500996916666667e-06,
+            "complete_measured_CPU_s": 0.19803588900000002,
+            "contrast_numerical_envelope": [
+              -0.11709703085479425,
+              -0.11709702879194904
+            ],
+            "declared_accuracy_qualified": true,
+            "dense_seams": 1,
+            "local_marginal": 0.17481019625123959,
+            "local_marginal_numerical_envelope": [
+              0.17481019620702273,
+              0.1748101962954564
+            ],
+            "max_conservative_operations_on_positive_contribution_path": 42157,
+            "reported_log_partition_contrast": -0.11709702982337167,
+            "tensor_factored_interfaces": 62
+          },
+          "fixture_sha256": "c8bfe95523b9a66d79751534538ff29254c5ad679458970324f2f983e85dd123",
+          "independent_checked_small_case": null,
+          "k": 8,
+          "n": 192,
+          "rational_constants_cached_but_all_objective_work_repeated": {
+            "J_per_exact_scalar_at_assumed_20_watts": 0.4986587,
+            "USD_per_exact_scalar_at_assumed_0p10_core_hour_rate": 6.925815277777779e-07,
+            "complete_measured_CPU_s": 0.024932935,
+            "contrast_numerical_envelope": [
+              -0.11709703085479425,
+              -0.11709702879194904
+            ],
+            "declared_accuracy_qualified": true,
+            "dense_seams": 1,
+            "local_marginal": 0.17481019625123959,
+            "local_marginal_numerical_envelope": [
+              0.17481019620702273,
+              0.1748101962954564
+            ],
+            "max_conservative_operations_on_positive_contribution_path": 42157,
+            "reported_log_partition_contrast": -0.11709702982337167,
+            "tensor_factored_interfaces": 62
+          },
+          "scope": "narrow frontier",
+          "seed": 192083,
+          "state_space_scope": {
+            "frontier_state_slots_if_materialized": 512,
+            "paired_dense_interface_slots_if_materialized": 262144
+          },
+          "total_CPU_s_including_independent_control_crosscheck": 0.22400823500000003,
+          "width": 3
+        },
+        {
+          "conditional_passive_readout_stress": {
+            "any_shift_exceeds_0p1_nat": true,
+            "modeled_transfer_bias_plus_minus_0p08_in_q_contrast_shifts": [
+              0.09150371078255792,
+              -0.10072775574527926
+            ],
+            "scope": "adverse same-event redistribution scale from desk controls only, not a measured response or extrapolation to 64 local K8 microstates"
+          },
+          "exact_transfer": {
+            "J_per_exact_scalar_at_assumed_20_watts": 55.59520596,
+            "USD_per_exact_scalar_at_assumed_0p10_core_hour_rate": 7.721556383333335e-05,
+            "complete_measured_CPU_s": 2.7797602980000002,
+            "contrast_numerical_envelope": [
+              -0.6391287905614742,
+              -0.6391286899794146
+            ],
+            "declared_accuracy_qualified": true,
+            "dense_seams": 0,
+            "local_marginal": 0.7470852838374435,
+            "local_marginal_numerical_envelope": [
+              0.7470852426847867,
+              0.7470853249901027
+            ],
+            "max_conservative_operations_on_positive_contribution_path": 9180714,
+            "reported_log_partition_contrast": -0.6391287402704418,
+            "tensor_factored_interfaces": 31
+          },
+          "fixture_sha256": "fb02420cde7af3990395f1075d3265dda134b9c7d9bf4e09e402dfa5cf701c11",
+          "independent_checked_small_case": null,
+          "k": 8,
+          "n": 192,
+          "rational_constants_cached_but_all_objective_work_repeated": {
+            "J_per_exact_scalar_at_assumed_20_watts": 20.08861022,
+            "USD_per_exact_scalar_at_assumed_0p10_core_hour_rate": 2.790084752777778e-05,
+            "complete_measured_CPU_s": 1.004430511,
+            "contrast_numerical_envelope": [
+              -0.6391287905614742,
+              -0.6391286899794146
+            ],
+            "declared_accuracy_qualified": true,
+            "dense_seams": 0,
+            "local_marginal": 0.7470852838374435,
+            "local_marginal_numerical_envelope": [
+              0.7470852426847867,
+              0.7470853249901027
+            ],
+            "max_conservative_operations_on_positive_contribution_path": 9180714,
+            "reported_log_partition_contrast": -0.6391287402704418,
+            "tensor_factored_interfaces": 31
+          },
+          "scope": "wider exact tensor reference",
+          "seed": 192086,
+          "state_space_scope": {
+            "frontier_state_slots_if_materialized": 262144,
+            "paired_dense_interface_slots_if_materialized": 68719476736
+          },
+          "total_CPU_s_including_independent_control_crosscheck": 3.798953886,
+          "width": 6
+        },
+        {
+          "conditional_passive_readout_stress": null,
+          "exact_transfer": null,
+          "fixture_sha256": "96621701a1f6fc16d0ee147d545a465094fdfba3cbd2c063b0227defa969fce6",
+          "independent_checked_small_case": null,
+          "k": 8,
+          "n": 192,
+          "rational_constants_cached_but_all_objective_work_repeated": null,
+          "scope": "deliberately wide resource cap",
+          "seed": 192092,
+          "state_space_scope": {
+            "alternate_exact_two_site_boundary": {
+              "conditional_enumeration_wall_s": 0.11771866800000001,
+              "deterministic_halfwidth_nats": 0.49866768361243274,
+              "distinct_external_neighbor_assignments_searched": 262144,
+              "exact_conditional_q_range": [
+                0.0019435403112115599,
+                0.9991640741055446
+              ],
+              "meets_error_without_mixing": false,
+              "rigorous_unconditional_contrast_envelope": [
+                -0.9985646743002796,
+                -0.00122930707541409
+              ]
+            },
+            "frontier_state_slots_if_materialized": 68719476736,
+            "ordinary_greedy_elimination_preflight": {
+              "next_factor_entries": 2097152,
+              "scope": "this greedy elimination order only; no treewidth lower bound",
+              "vertices_eliminated_before_cap_stop": 99
+            },
+            "paired_dense_interface_slots_if_materialized": 4722366482869645213696,
+            "structural_reason_for_digital_gap": "frontier exceeds audited in-memory cap; no claim of optimal width or hardness"
+          },
+          "total_CPU_s_including_independent_control_crosscheck": 0.119284473,
+          "width": 12
+        }
+      ],
+      "scope": "held-out frustrated permutation strips with same beta, local gate, lambda 1 and matched host scalar. Narrow and wider matching-interface variants share N and K. Structural exact transfer avoids sampling/mixing. Deliberately wide failure separates verifier capacity from unproven slow mixing or difficulty of sourcing the local event."
+    },
     "next": "Challenge optical transfer when within-class state probabilities shift while the true local event fraction stays fixed. Independently qualify reference probabilities, detector visibility and nuisance bounds. Determine the strongest timed, accuracy-qualified digital marginal reference on tractable held-out topology and a deliberately wider comparator. Desk-only work with no qualified laboratory commitment.",
+    "preregistered_strip_control_cases": {
+      "contract": "fixed beta 0.35, local penalty lambda 1 kBT on one matched permutation edge, report logZ edited minus logZ base to within 0.10 nats",
+      "explicit_dense_interface_entry_cap": 1048576,
+      "family": "weighted permutation factors, ring edges inside each slice and matching interfaces. One K3,3 subgraph and an incompatible triangle certify structure. The gate is edge (t*width, t*width+1) at t=floor((slice_count-1)/2).",
+      "frontier_cap": 1048576,
+      "notes": "Independent fixed seed cases; equal N K width comparison is structural, not statistical proof of typical instances. Numerical weights and costs were not inspected before freezing.",
+      "reference_cases": [
+        {
+          "k": 3,
+          "n": 6,
+          "scope": "held-out exact enumeration",
+          "seed": 610889,
+          "width": 3
+        },
+        {
+          "k": 3,
+          "n": 9,
+          "scope": "held-out exact enumeration",
+          "seed": 911079,
+          "width": 3
+        },
+        {
+          "k": 2,
+          "n": 12,
+          "scope": "held-out exact enumeration",
+          "seed": 122317,
+          "width": 6
+        },
+        {
+          "k": 8,
+          "n": 192,
+          "scope": "narrow frontier",
+          "seed": 192083,
+          "width": 3
+        },
+        {
+          "k": 8,
+          "n": 192,
+          "scope": "wider exact tensor reference",
+          "seed": 192086,
+          "width": 6
+        },
+        {
+          "k": 8,
+          "n": 192,
+          "scope": "deliberately wide resource cap",
+          "seed": 192092,
+          "width": 12
+        }
+      ]
+    },
     "source_pins": {
       "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave24_passive_transfer_preflight.json": "fb8d75692283003b12710090a233e2a3825ab0c84c2733577d7869f6956505c6",
       "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave24_passive_transfer_preflight.py": "9832b6634e6cf4ad21b2178bb22bf37bb58a44f456a78980383410f6954361a9"
     },
-    "status": "passive_reporter_mixed_context_controls_and_certified_digital_reference_started",
+    "status": "matched_exact_width_reference_and_passive_transfer_alias_audit_complete",
     "synthetic_passive_transfer_controls": {
       "controls": [
         {
@@ -60992,7 +61560,155 @@
       },
       "model_assumptions": "The passive optical channel is an affine mixture with a response fixed per microstate within the compared contexts. State or context dependent brightness changes, overlap, gain or detector saturation outside these conditions need independent bounds and are not certified by the finite matrix.",
       "scope": "Desk-only public ideal state probabilities for a binary local edge reporter. Pairwise same-event controls hold target occupancy constant while changing label composition, so they falsify class-midpoint calibration that fails to transfer. They are not an assay, a device measurement or a future blinded trial result."
-    }
+    },
+    "verification": "All exact strip numerical envelopes and conditioning results reproduced independently with elapsed and derived price fields excluded. Passive transfer desk counterexamples and confidence budgets replayed byte-for-byte. 52 regression tests and focused controls passed. No measured physical Gate A fidelity or Gate B cost.",
+    "wave23_published_commit": "4cc4e18ce8ef0569f0a8f43c3620b94ad2bd37da"
+  },
+  "wave25": {
+    "evidence_qualified_gate_pass": false,
+    "next": "Test whether positive pre-capture class/eligibility reference and independent gain controls can resolve the captured-only exact aliases while respecting total uncertainty and documented transfer. Price references and support validation honestly with matched host aggregate output. Reuse references only over independently qualified contexts.",
+    "paired_pre_capture_and_gain_reference_preflight": {
+      "capture_reference_cases": [
+        {
+          "exact_synthetic_capture_proportions": [
+            "4/5",
+            "4/5"
+          ],
+          "illustrative_attempts_per_pre_capture_class": 100000,
+          "illustrative_captured_counts": [
+            80000,
+            80000
+          ],
+          "individual_capture_rate_intervals": [
+            [
+              0.796822159499817,
+              0.8031508278196121
+            ],
+            [
+              0.796822159499817,
+              0.8031508278196121
+            ]
+          ],
+          "passes_capture_only_at_central_illustrative_counts": false,
+          "simultaneous_class_capture_ratio_interval": [
+            0.992120199468665,
+            1.0079423849404083
+          ]
+        },
+        {
+          "exact_synthetic_capture_proportions": [
+            "4/5",
+            "4/5"
+          ],
+          "illustrative_attempts_per_pre_capture_class": 250000,
+          "illustrative_captured_counts": [
+            200000,
+            200000
+          ],
+          "individual_capture_rate_intervals": [
+            [
+              0.7979944477406271,
+              0.8019947557310122
+            ],
+            [
+              0.7979944477406271,
+              0.8019947557310122
+            ]
+          ],
+          "passes_capture_only_at_central_illustrative_counts": true,
+          "simultaneous_class_capture_ratio_interval": [
+            0.9950120521838839,
+            1.0050129521598943
+          ]
+        },
+        {
+          "exact_synthetic_capture_proportions": [
+            "16/21",
+            "1"
+          ],
+          "illustrative_attempts_per_pre_capture_class": 100000,
+          "illustrative_captured_counts": [
+            76190,
+            100000
+          ],
+          "individual_capture_rate_intervals": [
+            [
+              0.7585191521414295,
+              0.7652572689216671
+            ],
+            [
+              0.9999492495496961,
+              1.0
+            ]
+          ],
+          "passes_capture_only_at_central_illustrative_counts": false,
+          "simultaneous_class_capture_ratio_interval": [
+            0.7585191521414295,
+            0.7652961080437661
+          ]
+        },
+        {
+          "exact_synthetic_capture_proportions": [
+            "16/21",
+            "1"
+          ],
+          "illustrative_attempts_per_pre_capture_class": 250000,
+          "illustrative_captured_counts": [
+            190476,
+            250000
+          ],
+          "individual_capture_rate_intervals": [
+            [
+              0.759769663799293,
+              0.7640289114812946
+            ],
+            [
+              0.9999796995107971,
+              1.0
+            ]
+          ],
+          "passes_capture_only_at_central_illustrative_counts": false,
+          "simultaneous_class_capture_ratio_interval": [
+            0.759769663799293,
+            0.7640444219568331
+          ]
+        }
+      ],
+      "gain_proxy_assumption": "The independently known 0.5 reference mean shares the query gain and has no unknown context-dependent response or capture effect. Bound query signal by 1 for this guarantee, including the reference transfer test.",
+      "gain_reference_cases": [
+        {
+          "calibrator_gain_interval": [
+            0.999291106327472,
+            1.000708893672528
+          ],
+          "illustrative_independent_calibrator_events": 10000000,
+          "illustrative_reference_successes": 5000000,
+          "passes_gain_only_at_central_illustrative_counts": true,
+          "synthetic_gain": 1
+        },
+        {
+          "calibrator_gain_interval": [
+            1.0048263151486077,
+            1.0062440807748443
+          ],
+          "illustrative_independent_calibrator_events": 10000000,
+          "illustrative_reference_successes": 5027676,
+          "passes_gain_only_at_central_illustrative_counts": false,
+          "synthetic_gain": 1.0055351351351351
+        }
+      ],
+      "maximum_allowed_capture_rate_fold_under_raw_bias_allocation": 1.0064205292570676,
+      "maximum_raw_gain_error_allocation": 0.0008,
+      "requires_independent_true_pre_capture_class_membership_and_eligibility": true,
+      "scope": "Synthetic exact paired ambiguity from Wave24, conditional reference precision only. Clopper-Pearson intervals split family alpha .025 for two class capture rates and .025 for an independent gain test. Central expected counts show the decision at those counts; neither power nor a physical sampling budget follows from them.",
+      "shared_reference_caveat": "A joint capture/gain pass requires multiplicative transfer, matched eligibility and all other optical/thermal response checks under the same programme contexts. Reuse charges their acquisition and verification across only the independently qualified uses.",
+      "wave24_source_sha256": "c94b1a0426c4f966fd78312a3620ca518b0218fca6462a784a335f8e95b6f2e6"
+    },
+    "source_pins": {
+      "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave25_capture_reference_preflight.json": "c6b893c58468b2ce8571631ec31881d3071301046b32a987e33088e053794167",
+      "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave25_capture_reference_preflight.py": "018228c3525a79774145f9721f1bd880957c5cb1a69254a2e339a95c5b5e2915"
+    },
+    "status": "independent_eligibility_capture_gain_reference_design_started"
   },
   "wave3": {
     "consolidated_evidence": {
