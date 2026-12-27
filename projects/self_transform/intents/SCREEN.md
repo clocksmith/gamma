@@ -3,7 +3,7 @@
 North-star link: [G4](../GOALS.md#g4-specialization) needs a skill that a weight change adds and that stock Inkling with cheap help doesn't have. This asks the cheap help first.
 Headroom check: [the count](COUNT.md#after-the-count)'s best ordinary classifier got 280 of 320, which is 28 in 32. In the planning scenario of 300, training would win 2 more in 32.
 
-**Up to seven tries at the same 32 messages, the cheap ones first. As soon as one gets 30 right, the idea stops. Nothing is trained.** The screen hasn't run yet.
+**Up to seven tries at the same 32 messages, the cheap ones first. As soon as one gets 30 right, the idea stops. Nothing is trained.** [Practice is done and the questions are written](#after-practice-and-the-questions). Nothing is marked yet.
 
 **What it can't show:** how much an adapter would gain, or that there is room for one. Two messages in 32 are too few for that. If no rival gets 30, that is all we know, and it only earns a new decision. In the planning scenario an adapter would get about 30 itself.
 
@@ -84,6 +84,33 @@ So the SVM alone would stop the idea about one time in five, if 280 of 320 is it
 2. **Practice on [made-up messages](made_up.py) to a library:** four questions for `once` and `thought`, and 40 messages for the classifiers' states. It shows whether the answers have the right form, and what the steps cost. Only a fault of form may change the prompt, once, and practice is then repeated once. A wrong intent changes nothing. After this the prompt is frozen.
 3. `prepare` writes the questions and the free rivals' answers. Their hashes are pushed, and the free rivals are marked.
 4. `once` runs, its hashes are pushed, and it is marked. Then `thought` the same way, then `reduced`. Each one starts only if none before it got 30. `full` also needs the host's decision.
+
+## After practice and the questions
+
+**Practice ran on 2026-12-27 from 17:33 to 17:44 ET, on made-up messages. Every answer had the right form, so the prompt stays as it was and is frozen. Nothing is marked yet.** The hashes below were pushed before any mark.
+
+- **`once` and `thought`:** four questions each. Inkling answered all eight with one number alone. It thought before all four of `thought`, 88 tokens on average, and no thought reached the cap.
+- **States:** 40 messages gave 40 different states of 2,304 numbers each.
+- **Rates:** beside the shared opening a token took 0.118 seconds in `once` and 0.130 in `thought`, read or written. A short message read in one piece took 0.048 seconds a token, which is 1.2 seconds a message.
+- **So the classifiers read for less than estimated:** about 41 minutes for `reduced`, and about 2 hours 35 minutes for the other eight runs.
+- **Memory:** at most 27.9 GB.
+
+| File | sha256 |
+| --- | --- |
+| questions.jsonl, the 32 questions for `once` and `thought` | `9b931dc04d99a31f561c4bcbe304d7a756faf3b5efab01d9ebb273f79e900d2d` |
+| nearest.json, its 32 answers | `6204f4f79bb0ba56d46415d73e0f902207cce76e0fd607429d788a867c05269f` |
+| five.json | `2b4194da4ffd7033dfc369c6e94116fa4027c8409e948eb5dc5f66be77c65773` |
+| svm.json | `bc2f7a53fdd00b8e33b2014c8a2e4bc8bdea5093fe9634e93865ecabe0f01c82` |
+| states-0.jsonl, the 32 and the first 968 fitting messages | `039fbda18e019f01b44309d7d86792631ee2e5397029fc2f8e80c1e37c99fc3d` |
+| states-1.jsonl | `0244cc491eca17bce15be418e933bdc0f15c0eae8ed70686ef3f9f723ff6e698` |
+| states-2.jsonl | `5d0bbfda1fbca3af9cf4396b555af49ec789a82b1514add8112ac7c14259fc0e` |
+| states-3.jsonl | `2f5fcf506bc84131508fdce91fedd660d12c14e444b9358bd7760c35d59c3c2f` |
+| states-4.jsonl | `ed97ffe5b95fa524abcf3510740b8c0b2b66db2be2ff508c85f860f53c20b4f1` |
+| states-5.jsonl | `53befb7b99f894fd76530b0ee48ed6396a6d29c3d29f0ef944853a763532681c` |
+| states-6.jsonl | `091449dc08f1de049c1d1b7242b4ddd25dd555c6bed7e400ee80dc44140c5357` |
+| states-7.jsonl | `9a43942f0b42c9142127d5fdc1825f9567770920ec6af753dc5efb13dcd9f485` |
+| states-8.jsonl | `fa6025996fc03a6ed16bb0af20f6910ac02ac29331897aff6c4fd26d0bab2916` |
+| states-9.jsonl | `1444bb374c25e8073167469a8af3e44d228f5699ae2767e24c8031e60dade63b` |
 
 ## Limits
 
