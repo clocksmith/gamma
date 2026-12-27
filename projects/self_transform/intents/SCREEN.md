@@ -3,7 +3,7 @@
 North-star link: [G4](../GOALS.md#g4-specialization) needs a skill that a weight change adds and that stock Inkling with cheap help doesn't have. This asks the cheap help first.
 Headroom check: [the count](COUNT.md#after-the-count)'s best ordinary classifier got 280 of 320, which is 28 in 32. In the planning scenario of 300, training would win 2 more in 32.
 
-**Up to seven tries at the same 32 messages, the cheap ones first. As soon as one gets 30 right, the idea stops. Nothing is trained.** [The first four are marked](#after-the-first-marks): 27, 29, 28 and 27. None got 30, so the thought runs next.
+**Up to seven tries at the same 32 messages, the cheap ones first. As soon as one gets 30 right, the idea stops. Nothing is trained.** [The first five are marked](#after-the-mark-of-the-thought): 27, 29, 28, 27 and 27. None got 30, so the reduced fit of the classifier on states runs next.
 
 **What it can't show:** how much an adapter would gain, or that there is room for one. Two messages in 32 are too few for that. If no rival gets 30, that is all we know, and it only earns a new decision. In the planning scenario an adapter would get about 30 itself.
 
@@ -153,6 +153,24 @@ So the SVM alone would stop the idea about one time in five, if 280 of 320 is it
 - **Every answer was one number from the list.**
 - **Cost:** 700 tokens read once, 4,319 read beside them and 4,404 written, in 22 minutes 41 seconds with loading. That is 34.8 seconds a question without loading, and at most 38.3 GB of memory.
 - The questions still have the hash pushed before, on both machines.
+
+## After the mark of the thought
+
+**Stock Inkling with a thought got 27 of 32, the same as at once. No rival has reached 30, so the reduced fit of the classifier on states runs next.** The marker ran once, on the file whose hash stands above.
+
+| Rival | Right of 32 |
+| --- | ---: |
+| `nearest` | 27 |
+| `five` | 29 |
+| `svm` | 28 |
+| `once` | 27 |
+| `thought` | 27 |
+
+- **The thought changed one of the 32 answers,** and the mark stayed at 27.
+- **Against the free rivals the counts are those of `once`:** one repair against each, and one, three and two losses.
+- **A question took 34.8 seconds with a thought, against 14.2 at once.** Loading isn't counted in either.
+- **No thought was cut,** so this is the mark of a whole thought and not of a capped one. The longest run wrote 484 tokens, thought and answer together, under the cap of 600.
+- **The one changed answer went from a wrong intent to another wrong one.** So `once` and `thought` missed the same five messages.
 
 ## Limits
 
