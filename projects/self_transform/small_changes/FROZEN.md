@@ -71,6 +71,8 @@ By [the plan's measured rates](PLAN.md#cost), and if answers are as long as the 
 | sha256 of the answers file | `523803c7f5bef69cb1c0601bd3d8e5f9da65ec9787975e099d2a3e0a73e9659f` |
 | Time | 54 minutes 55 seconds. Reading took 0.0527 seconds a token. Writing took 0.250 with six side by side and 0.306 with four, more than the plan's range |
 | Memory at the peak | 46.7 GB |
+| sha256 of the host's own reading of the ten replies, made before the marker's verdicts were opened | `80d9832e00fd04ff600d131888515515aa376596d7e8fa8fa4d7d2201db1d050` |
+| sha256 of the marker's verdicts, pushed before the two were compared | `9bb289d240fcd344ac966db4c7ac1387d134ba12501532b4a7d4f2f561bb1ab7` |
 
 ## Limits of this count
 
