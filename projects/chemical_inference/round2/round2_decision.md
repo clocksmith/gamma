@@ -582,3 +582,18 @@ The 12 field and budget combinations each yielded 32 finite paths with zero dete
 ## Wave 43 started
 
 The next CPU falsifier tests a single-event categorical interface on the same frozen prefixes. An ideal exponential race selects a candidate in proportion to its rate. The audit compares this control with rates derived from the locked 0.35 voltage gain, clipping and finite rate slope. It accounts for dark events, deadline misses, coincidence rules, arbitration, address delivery and reset. The ledger includes preparation, all parallel candidate sites and their driving and monitoring costs. The test opens no GPU or bench work.
+
+
+## Wave 43 results
+
+The first-arrival test holds the 256 Wave 41 K64 reference offers fixed. A continuous, independent exponential race at rates proportional to matched FP16 probabilities reproduces the categorical distribution conditional on a trigger. At total exposure R·T of 8, its modeled probability of eight timely triggers along the witnessed route was 99.73%. The voltage-driven model used the locked 0.35 gain, common bias and ±4 window. A direct log-rate slope of one yielded 6.57145 nats of mean summed conditional KL, even with dark events omitted. The hypothetical slope 1/0.35 yielded 0.06447 nats, matching the rail arithmetic on this fixture. Four candidate slots clipped.
+
+At the neutral exposure D=8 with a 256-bin clock, zero dark rate and zero extra guard, the direct and compensated slopes accepted 98.46% and 68.33% of modeled offers. Modeled eight-step availability under independent resets on the fixed reference routes was 88.34% and 40.09%. Mean all-attempt KL, with timeout and ambiguous outcomes retained, was 6.695 and 19.435 nats. For the compensated slope the actual total exposure R·T ranged from 3.39 to 11,495.24 across offers. Adding the 0.05T guard lowered compensated fixed-route availability to 0.84% in the dark-free D=8 cell.
+
+Stationary common censoring changes acceptance while preserving the rate ratios at a fixed offer. In the separate D=8 compensated stress with a nonuniform dark background, blinding one prior-winner channel for 26 bins raised conditional path KL from 0.10085 to 0.70453 nats relative to the same common guard. Assigning shorter and longer guards by winner label raised it to 166.65 nats. A common blackout preserved those conditional ratios but hid 78.40 modeled events per offer in its declared stress. These are pinned stress scenarios and do not establish actual recurrent detector behavior.
+
+The compensated zero-guard D=8 cell monitored 3.70 events per attempted offer and delivered 0.68 expected winner addresses. Across 256 offers it charged 16,384 candidate-site and rate preparations, 10,485,760 inherited score product positions, 256 resets and 174.92 expected candidate checks. Independent bin enumeration and a second event-ledger implementation agreed over 75 common panels and 19,200 offers. Absolute rates, slope, coincidence timing, parallel drive, reset and digital handoff costs still require physical evidence. No new C_verified ratio or gate decision follows from the modeled event count.
+
+## Wave 44 started
+
+The CPU follow-up tests a shared, open-loop time envelope that starts with lower rate multipliers and raises them in later clock bins. It holds integrated offered signal exposure fixed against each stationary comparator, leaves modeled dark rates independent, and keeps timeout, same-bin events and full guard activity in the ledger. It tests whether a preregistered waveform can reduce the exposure tradeoff in the model without per-prefix normalization. The required peak drive, slew, observation and reset remain explicit feasibility constraints.
