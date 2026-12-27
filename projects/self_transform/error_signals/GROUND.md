@@ -1,0 +1,58 @@
+# Where does a thought leave wrong answers for G1?
+
+**A survey of 2026-12-27, from published pages only. Nothing was run, and no answer or mark was opened.** [G1](../GOALS.md#g1-self-awareness) needs answers that are wrong although the thought closed and the answer ended. [Its last screen](../house_rules/G1-SCREEN.md) asked for at least 6 of them, few enough to read again within an hour. An hour is about 76,000 tokens at the 0.0471 seconds a token that its practice measured.
+
+**Only database queries come through, and with reservations.** Everywhere else the wrong answers are too few, or were cut, or a program finds them.
+
+## The candidates
+
+"Finished and wrong" is what is left without the cut ones. Where a page doesn't print it, I worked it out from its counts or say that it is unknown.
+
+| Work, with a thought | Right | Wrong | Cut and wrong | Finished and wrong | What a check without any signal finds |
+| --- | ---: | ---: | ---: | ---: | --- |
+| [**Database queries**](../lora_function/quick/sql/RESULT2.md), best prompt (`both`) | 104 of 128 | 24 | not printed | **unknown, at most 24** | Queries that fail or return nothing. Not counted here. [At once](RESULT.md) that was 85 of 349 |
+| The same, four other prompts | 92 to 104 | 24 to 36 | not printed | unknown | The same |
+| [Exact characters](../lora_function/char/RESULT.md) | 199 of 240 | 41 | 18 | **23** | All: ordinary code answers every question |
+| [Odd-one-out](../odd_one_out/RESULT.md) | 219 of 236 | 17 | 9 | **8** | None. But 14 of the 17 are among the [30 spelling puzzles](../odd_one_out/CHEAP-RESULT.md) |
+| [Twelve kinds of work](../weak_spots/RESULT.md) | 49 of 60 | 11 | 3 | **8**, over four kinds | 2, by taking off a wrapper. That leaves 6: jq 3, awk 1, diffs 1, tables 1 |
+| [Shader repair, 24 tasks](../wgsl/RESULT.md), effort 0.2 | 15 | 9 | 1 | **8** | 7 of the 9 don't compile. Two of the tasks were faulty |
+| [Shader repair, 48 tasks](../wgsl/sealed/RESULT.md) | 44 | 4 | not printed | at most 4 | 2 don't compile |
+| [Shader repair, 64 tasks](../wgsl/prompts/RESULT.md) | 59 | 5 | 2 | 3 | 2 of the 5 don't compile |
+| [Whole shaders](../wgsl/programs/RESULT.md) | 21 of 32 | 11 | 4 | 7 | All 7: they don't compile |
+| [Rhyming verse](../verse/SECOND.md), both stages | 14 of 23 | 9 | 7 | 2 | Both: a program marks the form |
+| [A shop's rulebook](../house_rules/G1-SCREEN.md) | 31 of 32 | 1 | thought never closed | 0 | |
+| [Work questions](../helper_screen/RESULT.md), three efforts | 474 to 477 of 480 | 3 to 6 | not printed | at most 6 | |
+| [State tracking](../lora_function/state/RESULT.md), efforts 0.1 and 0.2 | 119 and 117 of 120 | 1 and 3 | 1 and 3 | 0 | |
+| [Swift's questions](../lora_function/swift/RESULT.md) · [tool calls](../lora_function/calls/RESULT.md) · [ledgers](../lora_function/ceam/RESULT.md) | 238 of 240 · 46 of 48 · 40 of 40 | 2 · 2 · 0 | | at most 2 | |
+
+**Not in the table:** [the 1,217 queries](RESULT.md), [the yes-or-no sets](../readouts/RESULT.md) and [Inkling's 960 recorded choices](GRADED-RUNS.md) were answered at once. Nobody has asked them with a thought.
+
+**The 240 saved answers after a thought** in [saved_written.txt](evidence/saved_written.txt) are the characters row, not queries.
+
+## The four with 6 or more left
+
+**Database queries.** The only set where the count can be large and no program knows the answer.
+
+- **Were the thoughts kept?** The [runner](../lora_function/shared.py) writes every thought to a file of its own. [Our list of graded runs](GRADED-RUNS.md) calls such files closed. No page says that they still exist.
+- **Time.** All 128 take about 136,000 tokens, or 107 minutes. The first 64 take about 53. That is my arithmetic from [round 2's](../lora_function/quick/sql/ROUND2.md) mean lengths.
+- **What speaks against it.** The same signals have [just missed](RESULT.md) on queries written at once, 221 wrong ones found against 220. A thought gained nothing on these 128: [`fast`](../lora_function/quick/sql/RESULT2.md) gets 104 without one, so whether the two agree is a cheap rival. 7 of the 24 are wrong only in form. And some keys may be wrong: elsewhere in Spider, [two models gave the same rows on 106 "wrong" requests](../second_model/AUDIT.md).
+- **Limits.** The 128 have been used in two rounds, so they can carry a screen and no blind test. [The audit](../second_model/AUDIT.md) stopped new signals on queries written at once. Whether a thought makes this another regime is 1C's to rule on.
+
+**Exact characters.** Enough wrong answers, but no use: code answers every question. The length of the thought alone has an [AUC of .867](evidence/saved_written.txt), cut ones included. The finished thoughts alone are about 92,000 tokens, over the hour. The key has been read by a reviewer.
+
+**Odd-one-out.** It fits into the hour, but 8 wrong answers are very few. Whether a puzzle is about spelling already has an AUC of about .875 on all 236, cut ones included. The answer is one word, and [G1's plan](PLAN.md#what-saved-answers-say-development-evidence-only) found such answers not worth another test. The puzzles have been asked many times.
+
+**Twelve kinds of work.** 6 wrong answers over four kinds, so a score would mostly tell the kinds apart. The thoughts alone come to about 74,000 tokens. The requests are published and can't serve a blind test.
+
+## The free first count
+
+Where the key is, with no model, on `both` and `fast`. It prints counts only:
+
+1. Are the thoughts of `both` there, one for each answer?
+2. How many of the 24 wrong queries are finished, run and return rows? How many of those are wrong even when the form is forgiven? The same for the right ones.
+3. Two AUCs on the finished queries that return rows: the length of the thought, and whether the rows differ from those of `fast`.
+4. The tokens of prompt, thought and answer together.
+
+All of it for the 128, and for the first 64 in the order in which they were asked, which is what an hour can read. **The ground is gone if** the thoughts are missing, if the first 64 hold fewer than 6 such wrong queries or fewer than 6 such right ones, or if either AUC is .90 or more. About 12 of the first 64 should be wrong before anything is left out, so this can easily fail.
+
+**The best ground is database queries after a thought, and its free first count is how many of `both`'s 24 wrong queries are finished, run and return rows.**

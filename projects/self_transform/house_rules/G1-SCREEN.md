@@ -16,6 +16,7 @@ Headroom check: step 0 below, on answers that exist already. It needs at least 6
 - **Neither AUC exists,** because there is no finished wrong answer to rank.
 - **The facts and code raise 2 false alarms.** They differ from 2 of the 31 right answers. They had no finished wrong answer to find.
 - **This says nothing about the signals.** They were not tested here. [The hashes](ANSWERS.sha256) of the answers were published before any was marked, and [g1_count.py](g1_count.py) did the counting.
+- **The reader's time gate was wrong.** [The practice](#how-it-runs) on made-up messages took 0.0471 seconds a token, where the gate assumed 0.024. So the reading would have run past the plan's 60 minutes: at least 65, for 82,978 tokens. Before anybody uses the reader again, `RATE` in [g1_read.py](g1_read.py), [the pins](G1-PINS.sha256) and the "Time" line below have to change.
 
 The plan follows as it stood before the count. Apart from its title, nothing in it was changed.
 
