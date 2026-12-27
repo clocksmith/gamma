@@ -3,7 +3,7 @@
 North-star link: [G4](../GOALS.md#g4-specialization) needs a skill that a weight change adds and that stock Inkling with cheap help doesn't have. This asks the cheapest help first.
 Headroom check: [step 0](STEP0.md#after-the-marker)'s program alone got 27 of 32. If stock Inkling as its reader gets 30, an adapter could match it and never win clearly.
 
-**Stock Inkling reads each of 32 fresh messages and names four facts. A program looks up the kit. With 30 or more right the made-up catalog is dropped, and nothing is trained.** Nothing has been drawn or asked yet.
+**Stock Inkling reads each of 32 fresh messages and names four facts. A program looks up the kit. With 30 or more right the made-up catalog is dropped, and nothing is trained.** [It ran and got 29](#after-the-marker), one short of the stop.
 
 **A stop is a decision on spending.** A model that reads has a cost too. So a stop wouldn't show that an adapter could never save time.
 
@@ -130,6 +130,22 @@ Only `questions.jsonl` goes to Jupiter: no catalog, no key. `count` loads no mod
 - **Every answer ended, was one JSON object with the four keys, and named a machine that the catalog holds.** None had a thought.
 - **Cost:** 27,609 tokens read and 1,180 steps written, in 25 minutes 39 seconds with loading, at most 30.7 GB of memory. The forecast was 28 to 33 minutes.
 - The questions, the catalog, the key and `lookup`'s answers still have the hashes pushed before the test, on both machines.
+
+## After the marker
+
+**Inkling with the program got 29 of 32, one short of the stop at 30. `lookup` alone got 28. So the rule says go on: this screen doesn't drop the catalog, and it shows nothing for an adapter.** The marker ran once, at 16:46 ET, on the files whose hashes stand above.
+
+| Who | Right of 32 | Whole pairs of 16 | Serial | Option | Machine | Job |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Inkling, then the program | 29 | 14 | 8 | 8 | 6 | 7 |
+| `lookup` alone | 28 | 13 | 8 | 6 | 6 | 8 |
+
+The last four columns count the right answers among the eight requests whose pair differs in that fact. Both were right on 27 requests, only Inkling with the program on 2, only `lookup` on 1, and neither on 2.
+
+- **What is left for an adapter:** the best score on this draw is 29, by the reader with the program. The cheapest rival, the program alone, got 28. [The goal](../GOALS.md#g4-specialization) calls two fewer right a match, so on these 32 a clear lead in quality needs all 32 right.
+- **Luck decides between 29 and 30.** By the table above, a reader that is right 92% of the time gets 30 or more about half the time.
+- **Cost:** 43 seconds a request for reading and writing, 12 side by side, and 48 with loading. Nine tenths of it is reading, mostly the prompt's 793 tokens, which are the same for every request. What reading them once and keeping them would save isn't measured.
+- **Next by the rule:** a page for the arms where Inkling answers from looked-up passages, with fresh pairs. The 29 is this screen's result, and no paired score on those requests. New arms can only raise the bar that an adapter has to clear. So that page has to say first what would still be left for an adapter.
 
 ## Limits
 
