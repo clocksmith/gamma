@@ -2617,3 +2617,44 @@ Orin wall time is measured. Calibrated AC inlet energy and allocated spend are u
 Each of 1,296 rated rows assumes the same required complete set of 4,096 unique silicon-verified IDs in RAM. Each side's complete-set probability reduces its credited output for each paid attempt. The 10× condition requires both unit budgets to cover fixed setup, candidate costs and the charged mixing interval. C independently recomputed the surfaces and all modeled time and readout slices. The 515 infeasible rows already fail at zero mixing time. This includes all 432 loaded 256-die scenarios, whether 16 or 256 dies were active and whether readout used the latch or the TIA scenario. Across the lighter allocations and remaining single-die cases, 781 rows had nonnegative budgets in both units at zero mixing.
 
 For the 216-site latch scenario with all 256 dies active, 32,768 paid candidates, the 10 W CPU allocation and zero attempt failures, the zero-preparation case permits 0.072002 s per wave over 32 waves. With loaded preparation and allocation the same case has USD −0.025493 of residual budget at zero mixing and +60.911 J of residual energy. At 1 ms per wave the signed allowance for incremental readout spend is USD −7.78 × 10⁻⁷ per paid candidate. These signed limits depend on the stated rate, yield and amortization inputs. Physical and canonical C_verified credit remain zero.
+
+## Wave 108 results
+
+### Scalar-energy equilibrium thermal mechanisms
+
+The fixed-count two-bath parallel-tempering (PT) arm and the continuous-time PT arm used bath proxies β = 1 and 0.45. Each round attempted local heat-bath updates and one reversible temperature-role exchange, then routed reads from the cold slot. The exchange decision used the difference between the two scalar log scores. The Poisson arm used independent fixed-duration bank windows at an assumed 180 kHz per site. Its four rounds per read charge 48 expected attempts per site across the two banks and 24 attempt-time quanta per site of concurrent process time. Total paid and burn counts include both banks. Physical role switching, thermal settling, scalar measurement, and delivery implementation remain unmeasured.
+
+Fixed-count annealed importance sampling (AIS) drew a fresh exact uniform state for each path. It advanced through 12 beta increments with four random-scan sweeps per stage and used the scalar score before each beta change to compute the weight. The 32,768 terminal configurations per fixture support a self-normalized distributional estimator. Unnormalized AIS moment identities apply at the population level. On the actual finite runs, largest individual weight shares were 64.34%, 15.44%, and 93.79% across the three fixtures.
+
+| Fixture | Fixed-count PT site / far upper TV | Poisson PT site / far upper TV | Poisson PT minimum cold ESS | AIS weighted site / far upper TV | AIS weight ESS |
+| --- | --- | --- | ---: | --- | ---: |
+| K2 4×4×4 | 0.112579 / 0.117291 | 0.119812 / 0.120929 | 171.82 | 0.563502 / 0.651300 | 2.37 |
+| K4 3×3×4 | 0.079138 / 0.085883 | 0.086370 / 0.097738 | 313.62 | 0.465211 / 0.586254 | 21.07 |
+| K4 4×4×4 | Unreferenced | Unreferenced | 41.44 | Unreferenced | 1.14 |
+
+All six exact-referenced cells missed the joint site and far upper-TV limit of 0.05. The fixed-count PT run on the smaller K4 fixture passed the cold-sector diagnostics, with minimum ESS 623.41. The three Poisson PT runs missed the mixing screen and all three AIS runs missed the weight ESS screen. The larger K4 fixture remains unavailable for target-accuracy claims. Neither model used disagreement cluster moves. The tested equilibrium-correct mechanisms reduce the large far-TV errors of the Wave 107 pulse models in the case of PT. They leave an accuracy and work gap at the frozen budget.
+
+C independently recomputed the signed terminal objectives and native order for 294,912 paid words, all 940,032 exchange decisions, and 1,179,648 AIS pre-transition score receipts. The six PT mixing replays and all finite and weighted diagnostics matched. The tiny-system checks confirm the scalar exchange orientation and the AIS unnormalized mass identity separately from the finite large-fixture verdict. There is no measured physical yield or qualified verified-RAM service comparison from this evidence.
+
+### Single-core CPU diagnostic screen at 216 sites
+
+The compiled PT-ICM service retained the Wave 107 fixture, 12 replicas, 1,600 burn ticks and four ticks between reads. The registered search tried 4,096 and then up to 8,192 reads per history, with one independent repeat at the first pass. A completed service charged setup, burn, paid delivery and in-RAM structural verification. The five cold-sector probes required ESS at least 400 and split R̂ at most 1.05. The 216-site target remains unreferenced.
+
+| Run | Reads per history | Wall s including RAM check | Minimum ESS | Maximum split R̂ | Probes passing |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| search_4096 | 4,096 | 113.942 | 160.18 | 1.058391 | 2/5 |
+| search_8192 | 8,192 | 227.256 | 144.22 | 1.064301 | 3/5 |
+
+Both registered search horizons completed and missed the all-five screen.
+
+### Exact rated decomposition of the loaded 256-die deficit
+
+The pinned latch scenario installs and activates 256 dies, charges 32,768 candidate reads, and assumes the same complete set of 4,096 accepted unique IDs on both sides. Its preparation numerator is USD 25,650 and 256,500 J per board preparation. At one million paid board batches, preparation charges USD 0.02565 and 0.2565 J per batch. At the observed 61.994 s CPU service, the modeled zero-mix USD deficit is 0.025493266 and the energy surplus is 60.910497 J. The remaining USD budget before preparation is 0.000156734. Thus the fixed non-preparation terms permit finite amortization at zero mixing under these ratings.
+
+| Mixing seconds per bank wave | Minimum paid board batches at original CPU time | Minimum rated CPU service s at one million paid batches |
+| ---: | ---: | ---: |
+| 0 | 163,653,420 | 9148.702722 |
+| 0.001 | 169,305,125 | 9150.567611 |
+| 0.01 | 245,658,626 | 9167.351605 |
+
+USD binds the non-preparation floor at 0.029956467 s per bank wave. At that boundary, positive preparation cost requires an infinite amortization horizon. These horizons count paid board batches. Translating them to calendar life requires separately assumed throughput, utilization and lifetime. Applying longer CPU stage timings to the fixed 32,768-candidate device scenario is a rated sensitivity because the paid cardinalities differ. An exact-output comparison would require independently qualified, identical verified solutions in RAM, along with measured wall energy and spend. Physical and canonical C_verified credit remain zero.

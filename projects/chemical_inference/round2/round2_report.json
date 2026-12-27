@@ -1095,7 +1095,7 @@
     "track3_fixed_hardware.py": "74b810471a1b453e0667b69bfabd41e1784fad74913a1ac51f1190202e498e0e",
     "track_a_notes.md": "653b339a0eaa8ad44a524512034b16f139b1c82ef3ff06534141441c4fd4c7e8"
   },
-  "status": "wave107_annealed_3D_and_conditional_crossover",
+  "status": "wave108_scalar_equilibrium_and_cpu_convergence",
   "test_scorer_sha256": "eec26f6aadf0fa4fbf51eec50f9b5075a0fe2b558e3b6526cc8b878d64c4066c",
   "verification": {
     "project_tests_passed": 242,
@@ -377872,6 +377872,3882 @@
       },
       "DC_unit_reference": "https://docs.kernel.org/hwmon/ina3221.html",
       "wall_energy_or_canonical_claim_supported": false
+    }
+  },
+  "wave108": {
+    "base_commit": "5dded59e57b91b0c2c3d62b02f270e86c4918e33",
+    "status": "wave108_scalar_equilibrium_and_cpu_convergence",
+    "canonical_C_verified_credit": 0,
+    "physical_gates_advanced": false,
+    "wall_plug_energy_measured": false,
+    "scalar_equilibrium": {
+      "design": {
+        "PT": {
+          "betas": [
+            1,
+            0.45
+          ],
+          "sweeps_per_bath_per_exchange": 6,
+          "exchanges_per_read": 4,
+          "burn_exchange_rounds": 1600,
+          "burn_attempts_per_site_both_baths": 19200,
+          "cold_read": "after fourth exchange",
+          "moves": "one-site categorical heat bath; use full configuration exchange only as reversible temperature-role reassignments between physical banks, with cold output multiplexed",
+          "reset": "independent Wave105 overdispersed start families with two slots per history",
+          "required_mixing": {
+            "ESS_min": 400,
+            "split_Rhat_max": 1.05
+          }
+        },
+        "AIS": {
+          "betas": "j/12 for j=0..12",
+          "local_sweeps_per_stage": 4,
+          "reset": "independent exact uniform base for every trajectory, no burn, one independent pseudorandom substream per trajectory",
+          "weight": "pre-transition integer Q8 score divided by 3072 each step, accumulate integer until final",
+          "ESS_screen": 400,
+          "uncertainty": "registered maxima from 600 full-history resamples, global stable normalization recomputed within each resample; 16 independent history blocks; uncertainty can be misleading with weight collapse and ESS gate remains mandatory"
+        },
+        "clock": {
+          "attempts_per_site_per_read_across_replicas": 48,
+          "assumed_site_hazard_Hz": 180000,
+          "model": "deterministic counts with random sites (embedded clock chain). Time per count derived from mean site hazard, not observed."
+        },
+        "legacy_upper_TV": {
+          "site_TV": 0.05,
+          "edge_TV": 0.09,
+          "long_range_TV": 0.1
+        },
+        "strict_upper_TV": {
+          "site_TV": 0.05,
+          "long_range_TV": 0.05
+        }
+      },
+      "poisson_addendum": {
+        "parent_plan_sha256": "d5e5b8011ec75b4e4583bf7e4da62dbcbeeccdfe8172e612d7b0ae0bc5b061b7",
+        "direction_message_id": "m_my6gmfc061cdf7a91c44",
+        "elapsed_original_arm": "The original fixed-count PT and AIS control tapes had completed at intake. They are preserved separately. No accuracy results from those tapes were viewed before this addendum.",
+        "continuous_time_arm": "PT only. 1600 burn rounds and four paid rounds per read. Each bank draws an independent Poisson(6N) count per 6/180000 s window. Random-scan local conditionals are unchanged, exactly the embedded generator for independent equal-rate site clocks. Both banks retain their clock streams across temperature-role exchanges. Independent streams use original seed mapping with roles 20 and 21. Read the same cold slot after the fourth exchange. Keep ordered u32 cold/hot counts over burn and paid windows in addition to inherited scalar tapes.",
+        "bounds": "85 wall seconds and 768 MiB VAS each, 255 wall seconds aggregate for 3 cells, single core 2 and GPU hidden; no retuning.",
+        "gates": "Reuse all frozen PT gates and references. Exact fixed-count PT and AIS remain as controls."
+      },
+      "finite_exact_cells": 6,
+      "strict_finite_cell_passes": 0,
+      "poisson_cold_mixing_passes": 0,
+      "AIS_weight_ESS_passes": 0,
+      "independent_tiny_preflight": {
+        "four_site_scalar_exchange": {
+          "correct_sign_flux_delta": 6.938893903907228e-18,
+          "reversed_sign_flux_delta": 0.013920141997844767
+        },
+        "four_site_AIS_population": {
+          "target_beta": 1.0,
+          "true_Z_ratio": 50.59633519824945,
+          "weighted_Z_ratio": 50.59633519824944,
+          "weighted_endpoint_TV": 7.41594285980085e-17,
+          "population_weight_ESS_ratio": 0.6106332650176539
+        }
+      },
+      "native_proofs": [
+        {
+          "K": 2,
+          "compiled_conditionals": 1664,
+          "exchange_pairs": 256,
+          "incorrect_exchange_sign_fails_negative_control": true,
+          "max_exchange_flux_error": 6.938893903907228e-18,
+          "max_local_flux_error": 1.0408340855860843e-17,
+          "max_local_invariance_error": 5.551115123125783e-17,
+          "max_local_probability_error": 2.220446049250313e-16,
+          "max_relative_AIS_unnormalized_stage_law_error": 1.0547118733938987e-14,
+          "states": 16
+        },
+        {
+          "K": 4,
+          "compiled_conditionals": 53248,
+          "exchange_pairs": 65536,
+          "incorrect_exchange_sign_fails_negative_control": true,
+          "max_exchange_flux_error": 1.734723475976807e-18,
+          "max_local_flux_error": 9.703609443745265e-18,
+          "max_local_invariance_error": 5.551115123125783e-17,
+          "max_local_probability_error": 3.3306690738754696e-16,
+          "max_relative_AIS_unnormalized_stage_law_error": 4.218847493575595e-14,
+          "states": 256
+        }
+      ],
+      "independent_paid_reconciliation": {
+        "terminal_sha256": "2d05d9d0b4394f881b6978ee538520c2216a418c1a585ac53847c9a8615a5b5c",
+        "paid_records": 294912,
+        "exchange_receipts": 940032,
+        "pre_transition_AIS_score_receipts": 1179648,
+        "finite_TV_comparisons": 36,
+        "max_finite_TV_delta": 5.551115123125783e-16,
+        "mixing_probe_comparisons": 30,
+        "max_split_Rhat_delta": 2.220446049250313e-16,
+        "max_ESS_delta": 1.0913936421275139e-11,
+        "weight_diagnostic_comparisons": 9,
+        "max_weight_diagnostic_delta": 4.440892098500626e-16
+      },
+      "fixtures": {
+        "K2_4x4x4": {
+          "controls": {
+            "PT_ICM": {
+              "CPU_s": 5.347527000000003,
+              "burn_attempts": 19660800,
+              "cluster_and_exchange_work_charged_separately": true,
+              "finite": {
+                "bootstrap_replicates": 600,
+                "per_family": {
+                  "edge_TV": {
+                    "largest_between_start_groups_TV": 0.06396484375,
+                    "max_TV": 0.025054594324110863,
+                    "max_upper95": 0.06100430135536086,
+                    "worst_registered_observable": [
+                      32,
+                      33
+                    ]
+                  },
+                  "long_range_TV": {
+                    "largest_between_start_groups_TV": 0.063720703125,
+                    "max_TV": 0.02540888792757766,
+                    "max_upper95": 0.06135859495882766,
+                    "worst_registered_observable": [
+                      0,
+                      15
+                    ]
+                  },
+                  "site_TV": {
+                    "largest_between_start_groups_TV": 0.06298828125,
+                    "max_TV": 0.02462768554687908,
+                    "max_upper95": 0.06057739257812908,
+                    "worst_registered_observable": [
+                      63
+                    ]
+                  }
+                },
+                "same_margin_all_finite_observables": 0.03594970703125
+              },
+              "host_s": 5.354867592017399,
+              "mixing": {
+                "absolute_magnetization": {
+                  "ESS": 2738.836714681112,
+                  "mean_by_start_class": [
+                    0.10023880004882812,
+                    0.0930938720703125,
+                    0.09496688842773438,
+                    0.09946823120117188
+                  ],
+                  "passes": true,
+                  "split_Rhat": 1.0073627208598739
+                },
+                "bond_matches": {
+                  "ESS": 8011.176735713422,
+                  "mean_by_start_class": [
+                    70.8861083984375,
+                    70.8121337890625,
+                    70.804443359375,
+                    70.8492431640625
+                  ],
+                  "passes": true,
+                  "split_Rhat": 1.0027152596877522
+                },
+                "log_weight": {
+                  "ESS": 28567.851619053738,
+                  "mean_by_start_class": [
+                    178.60885620117188,
+                    178.55850219726562,
+                    178.582763671875,
+                    178.58413696289062
+                  ],
+                  "passes": true,
+                  "split_Rhat": 1.0000152621330303
+                },
+                "magnetization": {
+                  "ESS": 817.177954183184,
+                  "mean_by_start_class": [
+                    -0.011798858642578125,
+                    0.0016021728515625,
+                    -0.008686065673828125,
+                    -0.012363433837890625
+                  ],
+                  "passes": true,
+                  "split_Rhat": 1.0149796747741908
+                },
+                "site0_spin": {
+                  "ESS": 2531.042022268728,
+                  "mean_by_start_class": [
+                    -0.085205078125,
+                    -0.010498046875,
+                    -0.010986328125,
+                    -0.04931640625
+                  ],
+                  "passes": true,
+                  "split_Rhat": 1.0056757111027463
+                }
+              },
+              "mixing_gate": true,
+              "paid_attempts": 100663296,
+              "record_count": 32768
+            },
+            "cold": {
+              "actual_paid_attempts": 100682123,
+              "burn_attempts": 19653106,
+              "finite": {
+                "bootstrap_replicates": 600,
+                "per_family": {
+                  "edge_TV": {
+                    "largest_between_start_groups_TV": 0.4873046875,
+                    "max_TV": 0.0604248046875,
+                    "max_upper95": 0.24978637695312614,
+                    "worst_registered_observable": [
+                      24,
+                      40
+                    ]
+                  },
+                  "long_range_TV": {
+                    "largest_between_start_groups_TV": 0.5,
+                    "max_TV": 0.0660271980122176,
+                    "max_upper95": 0.25538877027784374,
+                    "worst_registered_observable": [
+                      35,
+                      44
+                    ]
+                  },
+                  "site_TV": {
+                    "largest_between_start_groups_TV": 0.5001220703125,
+                    "max_TV": 0.06253051757812556,
+                    "max_upper95": 0.25189208984375167,
+                    "worst_registered_observable": [
+                      27
+                    ]
+                  }
+                },
+                "same_margin_all_finite_observables": 0.18936157226562614
+              },
+              "host_s": 3.60673985,
+              "mixing": {
+                "absolute_magnetization": {
+                  "ESS": 114.58656364818083,
+                  "mean_by_start_class": [
+                    0.11200332641601562,
+                    0.0927734375,
+                    0.08978652954101562,
+                    0.09229660034179688
+                  ],
+                  "passes": false,
+                  "split_Rhat": 1.1095600334175788
+                },
+                "bond_matches": {
+                  "ESS": 224.71745067299517,
+                  "mean_by_start_class": [
+                    71.016357421875,
+                    70.6126708984375,
+                    70.7735595703125,
+                    70.7677001953125
+                  ],
+                  "passes": false,
+                  "split_Rhat": 1.0449977992816901
+                },
+                "log_weight": {
+                  "ESS": 1164.7690676601096,
+                  "mean_by_start_class": [
+                    178.46923828125,
+                    178.38729858398438,
+                    178.59237670898438,
+                    178.60702514648438
+                  ],
+                  "passes": true,
+                  "split_Rhat": 1.0095667449569155
+                },
+                "magnetization": {
+                  "ESS": 31.48340469286225,
+                  "mean_by_start_class": [
+                    -0.041225433349609375,
+                    0.03781890869140625,
+                    0.010890960693359375,
+                    0.029048919677734375
+                  ],
+                  "passes": false,
+                  "split_Rhat": 1.4626379913449563
+                },
+                "site0_spin": {
+                  "ESS": 83.41133176280566,
+                  "mean_by_start_class": [
+                    0.005859375,
+                    -0.018310546875,
+                    0.12353515625,
+                    -0.1572265625
+                  ],
+                  "passes": false,
+                  "split_Rhat": 1.1465495902235687
+                }
+              },
+              "mixing_gate": false,
+              "physical_clock_model": "Poisson 48/site/read",
+              "record_count": 32768
+            },
+            "pulse16": {
+              "actual_paid_attempts": 100682123,
+              "burn_attempts": 19653106,
+              "finite": {
+                "bootstrap_replicates": 600,
+                "per_family": {
+                  "edge_TV": {
+                    "largest_between_start_groups_TV": 0.12744140625,
+                    "max_TV": 0.15829455661138842,
+                    "max_upper95": 0.19534289645513842,
+                    "worst_registered_observable": [
+                      48,
+                      49
+                    ]
+                  },
+                  "long_range_TV": {
+                    "largest_between_start_groups_TV": 0.1383056640625,
+                    "max_TV": 0.27197749172755725,
+                    "max_upper95": 0.30902583157130725,
+                    "worst_registered_observable": [
+                      35,
+                      44
+                    ]
+                  },
+                  "site_TV": {
+                    "largest_between_start_groups_TV": 0.136474609375,
+                    "max_TV": 0.024963378906249917,
+                    "max_upper95": 0.06201171874999992,
+                    "worst_registered_observable": [
+                      36
+                    ]
+                  }
+                },
+                "same_margin_all_finite_observables": 0.03704833984375
+              },
+              "host_s": 3.673983678,
+              "mixing": {
+                "absolute_magnetization": {
+                  "ESS": 2684.6287788283607,
+                  "mean_by_start_class": [
+                    0.09806060791015625,
+                    0.10197067260742188,
+                    0.10604095458984375,
+                    0.10300445556640625
+                  ],
+                  "passes": true,
+                  "split_Rhat": 1.0041725857116026
+                },
+                "bond_matches": {
+                  "ESS": 3444.7946075716154,
+                  "mean_by_start_class": [
+                    69.756591796875,
+                    69.7364501953125,
+                    70.064697265625,
+                    69.751708984375
+                  ],
+                  "passes": true,
+                  "split_Rhat": 1.003323220887972
+                },
+                "log_weight": {
+                  "ESS": 3271.4562726869353,
+                  "mean_by_start_class": [
+                    174.91424560546875,
+                    174.93942260742188,
+                    175.13763427734375,
+                    174.6734619140625
+                  ],
+                  "passes": true,
+                  "split_Rhat": 1.0045702515879862
+                },
+                "magnetization": {
+                  "ESS": 1335.2031249786608,
+                  "mean_by_start_class": [
+                    -0.00370025634765625,
+                    0.007770538330078125,
+                    -0.01222991943359375,
+                    -0.0028533935546875
+                  ],
+                  "passes": true,
+                  "split_Rhat": 1.0170660857821308
+                },
+                "site0_spin": {
+                  "ESS": 1811.376835730022,
+                  "mean_by_start_class": [
+                    -0.029296875,
+                    -0.02880859375,
+                    -0.02734375,
+                    -0.052001953125
+                  ],
+                  "passes": true,
+                  "split_Rhat": 1.009138978725045
+                }
+              },
+              "mixing_gate": true,
+              "physical_clock_model": "Poisson 48/site/read",
+              "record_count": 32768
+            },
+            "pulse4": {
+              "actual_paid_attempts": 100682123,
+              "burn_attempts": 19653106,
+              "finite": {
+                "bootstrap_replicates": 600,
+                "per_family": {
+                  "edge_TV": {
+                    "largest_between_start_groups_TV": 0.0611572265625,
+                    "max_TV": 0.17248523043951342,
+                    "max_upper95": 0.18814074801763842,
+                    "worst_registered_observable": [
+                      48,
+                      49
+                    ]
+                  },
+                  "long_range_TV": {
+                    "largest_between_start_groups_TV": 0.0548095703125,
+                    "max_TV": 0.34091670071193225,
+                    "max_upper95": 0.35657221829005725,
+                    "worst_registered_observable": [
+                      35,
+                      44
+                    ]
+                  },
+                  "site_TV": {
+                    "largest_between_start_groups_TV": 0.0582275390625,
+                    "max_TV": 0.010528564453123973,
+                    "max_upper95": 0.026184082031248973,
+                    "worst_registered_observable": [
+                      12
+                    ]
+                  }
+                },
+                "same_margin_all_finite_observables": 0.015655517578125
+              },
+              "host_s": 3.768663066,
+              "mixing": {
+                "absolute_magnetization": {
+                  "ESS": 11367.25248354756,
+                  "mean_by_start_class": [
+                    0.09793472290039062,
+                    0.10173416137695312,
+                    0.1011810302734375,
+                    0.10281753540039062
+                  ],
+                  "passes": true,
+                  "split_Rhat": 1.0011813925549506
+                },
+                "bond_matches": {
+                  "ESS": 12393.709324796291,
+                  "mean_by_start_class": [
+                    69.983154296875,
+                    69.9998779296875,
+                    70.06884765625,
+                    70.048828125
+                  ],
+                  "passes": true,
+                  "split_Rhat": 1.0008640052783848
+                },
+                "log_weight": {
+                  "ESS": 10893.920074023881,
+                  "mean_by_start_class": [
+                    172.06787109375,
+                    172.46749877929688,
+                    172.38555908203125,
+                    171.99737548828125
+                  ],
+                  "passes": true,
+                  "split_Rhat": 1.0012094022738764
+                },
+                "magnetization": {
+                  "ESS": 6078.01578133319,
+                  "mean_by_start_class": [
+                    -0.002719879150390625,
+                    0.000865936279296875,
+                    -0.0055389404296875,
+                    -0.001819610595703125
+                  ],
+                  "passes": true,
+                  "split_Rhat": 1.0015876452871622
+                },
+                "site0_spin": {
+                  "ESS": 6743.2307031509135,
+                  "mean_by_start_class": [
+                    -0.027587890625,
+                    -0.012451171875,
+                    -0.025390625,
+                    -0.013671875
+                  ],
+                  "passes": true,
+                  "split_Rhat": 1.001835469867766
+                }
+              },
+              "mixing_gate": true,
+              "physical_clock_model": "Poisson 48/site/read",
+              "record_count": 32768
+            }
+          },
+          "models": {
+            "ais": {
+              "charges": {
+                "by_phase": {
+                  "burn": {
+                    "accepted": 0,
+                    "attempts": 0,
+                    "beta_commands": 0,
+                    "cdf_scans": 0,
+                    "changes": 0,
+                    "exchanges": 0,
+                    "full_scores": 0,
+                    "neighbor_reads": 0,
+                    "readouts": 0,
+                    "resets": 0,
+                    "scalar_reads": 0,
+                    "score_bond_reads": 0,
+                    "terminal_labels": 0
+                  },
+                  "paid": {
+                    "accepted": 0,
+                    "attempts": 100663296,
+                    "beta_commands": 425984,
+                    "cdf_scans": 100663296,
+                    "changes": 14519942,
+                    "exchanges": 0,
+                    "full_scores": 32768,
+                    "neighbor_reads": 452988497,
+                    "readouts": 32768,
+                    "resets": 32768,
+                    "scalar_reads": 393216,
+                    "score_bond_reads": 63926874,
+                    "terminal_labels": 2097152
+                  },
+                  "reset": {
+                    "accepted": 0,
+                    "attempts": 0,
+                    "beta_commands": 0,
+                    "cdf_scans": 0,
+                    "changes": 0,
+                    "exchanges": 0,
+                    "full_scores": 0,
+                    "neighbor_reads": 0,
+                    "readouts": 0,
+                    "resets": 0,
+                    "scalar_reads": 0,
+                    "score_bond_reads": 0,
+                    "terminal_labels": 0
+                  }
+                },
+                "continuous_clock_receipt": null,
+                "exact_DAQ_verifier_available": false,
+                "host_native": {
+                  "CPU_s": 3.531906272,
+                  "burn_s": 0.0,
+                  "cache_build_bond_reads": 101481.0,
+                  "cache_bytes": 359424.0,
+                  "cache_rows": 20338.0,
+                  "flush_s": 6.8859e-05,
+                  "paid_s": 3.534116736,
+                  "peak_RSS_KiB": 3288.0,
+                  "reset_s": 0.0,
+                  "setup_s": 0.000749486,
+                  "wall_s": 3.535053601
+                },
+                "host_native_outer": {
+                  "system_s": 0.018,
+                  "user_s": 3.521,
+                  "wall_s": 3.541
+                },
+                "independent_host_read_score_dedup_CPU_s": 0.440014016,
+                "independent_host_read_score_dedup_wall_s": 0.4406675369828008,
+                "observed_structural_distinct": 9595,
+                "paid_sha256": "64dc569e20ccb7e9bdff34eb2ff246cd82c97bdcab9c87bffc24061527cfe373",
+                "scalar_receipt_sha256": "acda272cb5f3192c27ccb16390e3bf932fdaf9b8fd19a06f925b08c9062dd2a0",
+                "total": {
+                  "accepted": 0,
+                  "attempts": 100663296,
+                  "beta_commands": 425984,
+                  "cdf_scans": 100663296,
+                  "changes": 14519942,
+                  "exchanges": 0,
+                  "full_score_edge_checks": 4718592,
+                  "full_score_unary_reads": 2097152,
+                  "full_scores": 32768,
+                  "incremental_score_unary_reads": 29039884,
+                  "incremental_score_updates": 14519942,
+                  "neighbor_reads": 452988497,
+                  "readouts": 32768,
+                  "resets": 32768,
+                  "scalar_reads": 393216,
+                  "score_bond_reads": 63926874,
+                  "terminal_labels": 2097152
+                }
+              },
+              "clock_lower_bound": {
+                "additional_latency_unknown": "load/reset, global role exchange and physical settle, scalar decisions/weights, terminal read/transport and silicon check",
+                "all_histories_ideal_serial_history_clock_s": 8.738133333333334,
+                "paid_s_per_output_charging_all_bank_time": 0.0002666666666666667,
+                "paid_s_per_output_ideal_concurrent": 0.0002666666666666667,
+                "per_history_ideal_clock_s": 0.5461333333333334
+              },
+              "diagnostic_pass": false,
+              "eligible_silicon_verified_RAM_yield": null,
+              "finite": {
+                "bootstrap_replicates": 600,
+                "per_family": {
+                  "edge_TV": {
+                    "max_TV": 0.44231773977236355,
+                    "max_upper95": 0.6239334022972132,
+                    "worst_leave_one_history_out_TV": 0.5097961631677763,
+                    "worst_registered_observable": [
+                      16,
+                      17
+                    ]
+                  },
+                  "long_range_TV": {
+                    "max_TV": 0.46968401852481584,
+                    "max_upper95": 0.6512996810496655,
+                    "worst_leave_one_history_out_TV": 0.5383344932119813,
+                    "worst_registered_observable": [
+                      19,
+                      28
+                    ]
+                  },
+                  "site_TV": {
+                    "max_TV": 0.3818866687474427,
+                    "max_upper95": 0.5635023312722924,
+                    "worst_leave_one_history_out_TV": 0.40051483276046074,
+                    "worst_registered_observable": [
+                      19
+                    ]
+                  }
+                },
+                "same_margin_all_finite_observables": 0.18161566252484967
+              },
+              "legacy_finite_gate": false,
+              "strict_and_diagnostic_gate": false,
+              "strict_finite_gate": false,
+              "weight_diagnostics": {
+                "Kish_ESS_fraction": 7.218173426925393e-05,
+                "Kish_of_history_shares": 2.11805149676707,
+                "Kish_weight_ESS": 2.3652510685349126,
+                "exact_log_Z": 183.5475465715617,
+                "history_Kish_weight_ESS": [
+                  1.5683003987693405,
+                  4.593565085056635,
+                  2.742231215016123,
+                  10.23940590333125,
+                  1.8262672010907,
+                  1.1040603054431501,
+                  2.8841938244902052,
+                  6.148865459632495,
+                  3.7705046542355154,
+                  1.3956772936547983,
+                  11.731398700300831,
+                  2.0700028467410934,
+                  3.1823510214188944,
+                  1.5937723268131043,
+                  2.2214843893012945,
+                  1.9678578245360525
+                ],
+                "history_weight_share": [
+                  0.013977582893290152,
+                  0.006329581886510088,
+                  0.02086324208574729,
+                  0.008619021008814601,
+                  0.028190406177474907,
+                  0.6767097530451963,
+                  0.005498648789620575,
+                  0.008525761507261377,
+                  0.010165526253958444,
+                  0.01789683697754941,
+                  0.0047549827048132326,
+                  0.03376107743172431,
+                  0.011281148072674314,
+                  0.09239472053736167,
+                  0.045361770509857145,
+                  0.015669940118146014
+                ],
+                "largest_weight_share": 0.6434072058296664,
+                "log_Z_estimate": 183.15518931206634,
+                "log_mean_weights_by_history": [
+                  137.29605802386897,
+                  136.50383738077795,
+                  137.69659205816023,
+                  136.81257470565,
+                  137.99758491307566,
+                  141.1758456552791,
+                  136.3631055869285,
+                  136.80169554503266,
+                  136.97760541639923,
+                  137.54322719155513,
+                  136.21779625821495,
+                  138.17791178315278,
+                  137.0817362198706,
+                  139.1846730394612,
+                  138.47327289054948,
+                  137.41034743441517
+                ],
+                "log_weight_max": 148.75,
+                "log_weight_min": 98.4375,
+                "log_weight_quantiles": [
+                  124.0625,
+                  132.5,
+                  138.75,
+                  142.5
+                ],
+                "top_10_weight_share": 0.8618415391451616,
+                "top_1_percent_weight_share": 0.9930380267212215,
+                "weight_ESS_gate": false
+              },
+              "independent_pay_check": {
+                "weight_ESS": 2.365251068534912,
+                "max_normalized_weight": 0.6434072058296664,
+                "pre_transition_scalar_receipts_checked": 393216,
+                "paid_attempts_ratio_to_matched_mean": 1.0
+              }
+            },
+            "pt": {
+              "charges": {
+                "by_phase": {
+                  "burn": {
+                    "accepted": 1974,
+                    "attempts": 19660800,
+                    "beta_commands": 3948,
+                    "cdf_scans": 19660800,
+                    "changes": 1031407,
+                    "exchanges": 25600,
+                    "full_scores": 0,
+                    "neighbor_reads": 88474478,
+                    "readouts": 0,
+                    "resets": 0,
+                    "scalar_reads": 51200,
+                    "score_bond_reads": 4302770,
+                    "terminal_labels": 0
+                  },
+                  "paid": {
+                    "accepted": 10086,
+                    "attempts": 100663296,
+                    "beta_commands": 20172,
+                    "cdf_scans": 100663296,
+                    "changes": 5269678,
+                    "exchanges": 131072,
+                    "full_scores": 0,
+                    "neighbor_reads": 452970936,
+                    "readouts": 32768,
+                    "resets": 0,
+                    "scalar_reads": 262144,
+                    "score_bond_reads": 21966851,
+                    "terminal_labels": 2097152
+                  },
+                  "reset": {
+                    "accepted": 0,
+                    "attempts": 0,
+                    "beta_commands": 32,
+                    "cdf_scans": 0,
+                    "changes": 0,
+                    "exchanges": 0,
+                    "full_scores": 32,
+                    "neighbor_reads": 0,
+                    "readouts": 0,
+                    "resets": 32,
+                    "scalar_reads": 0,
+                    "score_bond_reads": 0,
+                    "terminal_labels": 0
+                  }
+                },
+                "continuous_clock_receipt": null,
+                "exact_DAQ_verifier_available": false,
+                "host_native": {
+                  "CPU_s": 3.797734304,
+                  "burn_s": 0.631016588,
+                  "cache_build_bond_reads": 15185.0,
+                  "cache_bytes": 359424.0,
+                  "cache_rows": 3077.0,
+                  "flush_s": 6.8924e-05,
+                  "paid_s": 3.169409162,
+                  "peak_RSS_KiB": 3288.0,
+                  "reset_s": 4.5724000000000005e-05,
+                  "setup_s": 0.000325163,
+                  "wall_s": 3.800999181
+                },
+                "host_native_outer": {
+                  "system_s": 0.028,
+                  "user_s": 3.774,
+                  "wall_s": 3.805
+                },
+                "independent_host_read_score_dedup_CPU_s": 0.591375072,
+                "independent_host_read_score_dedup_wall_s": 0.5921275409928057,
+                "observed_structural_distinct": 1928,
+                "paid_sha256": "0c7f33ab1ff7b4efa2a9435c4a2c01a0bd4762b447060668604d2ecd7098aff1",
+                "scalar_receipt_sha256": "0cd9a8f8e86d0457c55548d25ed59266285bc4e8615a201c0cbb60f17524769a",
+                "total": {
+                  "accepted": 12060,
+                  "attempts": 120324096,
+                  "beta_commands": 24152,
+                  "cdf_scans": 120324096,
+                  "changes": 6301085,
+                  "exchanges": 156672,
+                  "full_score_edge_checks": 4608,
+                  "full_score_unary_reads": 2048,
+                  "full_scores": 32,
+                  "incremental_score_unary_reads": 12602170,
+                  "incremental_score_updates": 6301085,
+                  "neighbor_reads": 541445414,
+                  "readouts": 32768,
+                  "resets": 32,
+                  "scalar_reads": 313344,
+                  "score_bond_reads": 26269621,
+                  "terminal_labels": 2097152
+                }
+              },
+              "clock_lower_bound": {
+                "additional_latency_unknown": "load/reset, global role exchange and physical settle, scalar decisions/weights, terminal read/transport and silicon check",
+                "all_histories_ideal_serial_history_clock_s": 5.2224,
+                "paid_s_per_output_charging_all_bank_time": 0.0002666666666666667,
+                "paid_s_per_output_ideal_concurrent": 0.00013333333333333334,
+                "per_history_ideal_clock_s": 0.3264
+              },
+              "cold_mixing": {
+                "absolute_magnetization": {
+                  "ESS": 2526.461815541931,
+                  "mean_by_start_class": [
+                    0.10052108764648438,
+                    0.09807968139648438,
+                    0.0993804931640625,
+                    0.10225296020507812
+                  ],
+                  "passes": true,
+                  "split_Rhat": 1.0044207275955968
+                },
+                "bond_matches": {
+                  "ESS": 6055.196240998877,
+                  "mean_by_start_class": [
+                    70.8907470703125,
+                    70.8463134765625,
+                    70.8895263671875,
+                    70.9652099609375
+                  ],
+                  "passes": true,
+                  "split_Rhat": 1.002073678398729
+                },
+                "log_weight": {
+                  "ESS": 24399.578063544028,
+                  "mean_by_start_class": [
+                    178.54293823242188,
+                    178.62991333007812,
+                    178.54934692382812,
+                    178.60519409179688
+                  ],
+                  "passes": true,
+                  "split_Rhat": 0.9999666983197308
+                },
+                "magnetization": {
+                  "ESS": 129.89842824470952,
+                  "mean_by_start_class": [
+                    0.004360198974609375,
+                    0.030132293701171875,
+                    -0.00418853759765625,
+                    -0.025974273681640625
+                  ],
+                  "passes": false,
+                  "split_Rhat": 1.077320044811959
+                },
+                "site0_spin": {
+                  "ESS": 2189.329690609134,
+                  "mean_by_start_class": [
+                    -0.044677734375,
+                    0.007080078125,
+                    -0.150634765625,
+                    -0.003662109375
+                  ],
+                  "passes": true,
+                  "split_Rhat": 1.010831226064794
+                }
+              },
+              "diagnostic_pass": false,
+              "eligible_silicon_verified_RAM_yield": null,
+              "finite": {
+                "bootstrap_replicates": 600,
+                "per_family": {
+                  "edge_TV": {
+                    "largest_between_start_groups_TV": 0.312744140625,
+                    "max_TV": 0.03458030126689725,
+                    "max_upper95": 0.11642844579814725,
+                    "worst_registered_observable": [
+                      16,
+                      17
+                    ]
+                  },
+                  "long_range_TV": {
+                    "largest_between_start_groups_TV": 0.3131103515625,
+                    "max_TV": 0.03544316285369188,
+                    "max_upper95": 0.11729130738494188,
+                    "worst_registered_observable": [
+                      0,
+                      15
+                    ]
+                  },
+                  "site_TV": {
+                    "largest_between_start_groups_TV": 0.3133544921875,
+                    "max_TV": 0.030731201171874722,
+                    "max_upper95": 0.11257934570312472,
+                    "worst_registered_observable": [
+                      9
+                    ]
+                  }
+                },
+                "same_margin_all_finite_observables": 0.08184814453125
+              },
+              "legacy_finite_gate": false,
+              "strict_and_diagnostic_gate": false,
+              "strict_finite_gate": false,
+              "independent_pay_check": {
+                "scalar_exchange_receipts_checked": 156672,
+                "paid_attempts_ratio_to_matched_mean": 1.0
+              }
+            },
+            "pt_poisson": {
+              "charges": {
+                "by_phase": {
+                  "burn": {
+                    "accepted": 1968,
+                    "attempts": 19663131,
+                    "beta_commands": 3936,
+                    "cdf_scans": 19663131,
+                    "changes": 1033718,
+                    "exchanges": 25600,
+                    "full_scores": 0,
+                    "neighbor_reads": 88485012,
+                    "readouts": 0,
+                    "resets": 0,
+                    "scalar_reads": 51200,
+                    "score_bond_reads": 4308436,
+                    "terminal_labels": 0
+                  },
+                  "paid": {
+                    "accepted": 10240,
+                    "attempts": 100668956,
+                    "beta_commands": 20480,
+                    "cdf_scans": 100668956,
+                    "changes": 5274533,
+                    "exchanges": 131072,
+                    "full_scores": 0,
+                    "neighbor_reads": 452996193,
+                    "readouts": 32768,
+                    "resets": 0,
+                    "scalar_reads": 262144,
+                    "score_bond_reads": 21968044,
+                    "terminal_labels": 2097152
+                  },
+                  "reset": {
+                    "accepted": 0,
+                    "attempts": 0,
+                    "beta_commands": 32,
+                    "cdf_scans": 0,
+                    "changes": 0,
+                    "exchanges": 0,
+                    "full_scores": 32,
+                    "neighbor_reads": 0,
+                    "readouts": 0,
+                    "resets": 32,
+                    "scalar_reads": 0,
+                    "score_bond_reads": 0,
+                    "terminal_labels": 0
+                  }
+                },
+                "continuous_clock_receipt": {
+                  "clock_count_sha256": "34e87aa9dc844166ba45f8970b6faa7fd2539f95da388f3e1ec7f8a5d815ee24",
+                  "expected_burn_attempts": 19660800,
+                  "expected_paid_attempts": 100663296,
+                  "paid_window_count_mean": [
+                    384.019775390625,
+                    384.0234069824219
+                  ],
+                  "paid_window_count_variance": [
+                    383.25791931233834,
+                    384.82501993023874
+                  ],
+                  "realized_burn_cold_hot": [
+                    9827549,
+                    9835582
+                  ],
+                  "realized_paid_cold_hot": [
+                    50334240,
+                    50334716
+                  ],
+                  "windows_per_beta_per_read": 4
+                },
+                "exact_DAQ_verifier_available": false,
+                "host_native": {
+                  "CPU_s": 3.77829856,
+                  "burn_s": 0.632338446,
+                  "cache_build_bond_reads": 15161.0,
+                  "cache_bytes": 359424.0,
+                  "cache_rows": 3072.0,
+                  "flush_s": 6.5468e-05,
+                  "paid_s": 3.1515049439999996,
+                  "peak_RSS_KiB": 3304.0,
+                  "reset_s": 0.00010009100000000001,
+                  "setup_s": 0.000350058,
+                  "wall_s": 3.78450092
+                },
+                "host_native_outer": {
+                  "system_s": 0.02,
+                  "user_s": 3.762,
+                  "wall_s": 3.789
+                },
+                "independent_host_read_score_dedup_CPU_s": 0.5801884160000002,
+                "independent_host_read_score_dedup_wall_s": 0.5807819960173219,
+                "observed_structural_distinct": 1998,
+                "paid_sha256": "28ef2e82a1d28d62c5dede901929eb4cc0150fc8e821f6b8a29595d455125bbf",
+                "scalar_receipt_sha256": "0fa42130cbd9b470a88929ac11d34d8db65516a2b2f889a93324ef04a7e1ae03",
+                "total": {
+                  "accepted": 12208,
+                  "attempts": 120332087,
+                  "beta_commands": 24448,
+                  "cdf_scans": 120332087,
+                  "changes": 6308251,
+                  "exchanges": 156672,
+                  "full_score_edge_checks": 4608,
+                  "full_score_unary_reads": 2048,
+                  "full_scores": 32,
+                  "incremental_score_unary_reads": 12616502,
+                  "incremental_score_updates": 6308251,
+                  "neighbor_reads": 541481205,
+                  "readouts": 32768,
+                  "resets": 32,
+                  "scalar_reads": 313344,
+                  "score_bond_reads": 26276480,
+                  "terminal_labels": 2097152
+                }
+              },
+              "clock_lower_bound": {
+                "additional_latency_unknown": "load/reset, global role exchange and physical settle, scalar decisions/weights, terminal read/transport and silicon check",
+                "all_histories_ideal_serial_history_clock_s": 5.2224,
+                "paid_s_per_output_charging_all_bank_time": 0.0002666666666666667,
+                "paid_s_per_output_ideal_concurrent": 0.00013333333333333334,
+                "per_history_ideal_clock_s": 0.3264
+              },
+              "cold_mixing": {
+                "absolute_magnetization": {
+                  "ESS": 2660.7360455479507,
+                  "mean_by_start_class": [
+                    0.09055328369140625,
+                    0.09564590454101562,
+                    0.09718704223632812,
+                    0.09679412841796875
+                  ],
+                  "passes": true,
+                  "split_Rhat": 1.0067244050023814
+                },
+                "bond_matches": {
+                  "ESS": 6861.356967738831,
+                  "mean_by_start_class": [
+                    70.733154296875,
+                    70.813232421875,
+                    70.8212890625,
+                    70.838134765625
+                  ],
+                  "passes": true,
+                  "split_Rhat": 1.0026579118866599
+                },
+                "log_weight": {
+                  "ESS": 24011.74415011906,
+                  "mean_by_start_class": [
+                    178.5333251953125,
+                    178.59100341796875,
+                    178.51043701171875,
+                    178.61297607421875
+                  ],
+                  "passes": true,
+                  "split_Rhat": 1.000042453222874
+                },
+                "magnetization": {
+                  "ESS": 171.82231256957252,
+                  "mean_by_start_class": [
+                    -0.0027618408203125,
+                    0.017429351806640625,
+                    -0.009510040283203125,
+                    0.00623321533203125
+                  ],
+                  "passes": false,
+                  "split_Rhat": 1.0616002687436308
+                },
+                "site0_spin": {
+                  "ESS": 1998.3755284212732,
+                  "mean_by_start_class": [
+                    -0.018798828125,
+                    -0.08544921875,
+                    0.029296875,
+                    -0.016357421875
+                  ],
+                  "passes": true,
+                  "split_Rhat": 1.0145659444582689
+                }
+              },
+              "diagnostic_pass": false,
+              "eligible_silicon_verified_RAM_yield": null,
+              "finite": {
+                "bootstrap_replicates": 600,
+                "per_family": {
+                  "edge_TV": {
+                    "largest_between_start_groups_TV": 0.207763671875,
+                    "max_TV": 0.030610952413013065,
+                    "max_upper95": 0.12051573756926307,
+                    "worst_registered_observable": [
+                      8,
+                      24
+                    ]
+                  },
+                  "long_range_TV": {
+                    "largest_between_start_groups_TV": 0.2080078125,
+                    "max_TV": 0.031024122302567556,
+                    "max_upper95": 0.12092890745881756,
+                    "worst_registered_observable": [
+                      0,
+                      15
+                    ]
+                  },
+                  "site_TV": {
+                    "largest_between_start_groups_TV": 0.2080078125,
+                    "max_TV": 0.029907226562499722,
+                    "max_upper95": 0.11981201171874972,
+                    "worst_registered_observable": [
+                      9
+                    ]
+                  }
+                },
+                "same_margin_all_finite_observables": 0.08990478515625
+              },
+              "legacy_finite_gate": false,
+              "strict_and_diagnostic_gate": false,
+              "strict_finite_gate": false,
+              "independent_pay_check": {
+                "poisson_clocks": {
+                  "ordered_sha256": "34e87aa9dc844166ba45f8970b6faa7fd2539f95da388f3e1ec7f8a5d815ee24",
+                  "windows_per_bank": 156672,
+                  "each_window_expected_attempts": 384,
+                  "physical_bank_means": [
+                    384.057923560049,
+                    383.9930810866013
+                  ],
+                  "physical_bank_variance_over_mean": [
+                    0.9993064244981378,
+                    1.0009866831458683
+                  ],
+                  "physical_bank_correlation": -0.003009204380085083
+                },
+                "scalar_exchange_receipts_checked": 156672,
+                "paid_attempts_ratio_to_matched_mean": 1.000056227048238
+              }
+            }
+          },
+          "reference_sha256": "e87ff570137ff341e93d0908df964a7f03334d3cdd87ec25845c73ceff824176"
+        },
+        "K4_3x3x4": {
+          "controls": {
+            "PT_ICM": {
+              "CPU_s": 6.17245299999999,
+              "burn_attempts": 11059200,
+              "cluster_and_exchange_work_charged_separately": true,
+              "finite": {
+                "bootstrap_replicates": 600,
+                "per_family": {
+                  "edge_TV": {
+                    "largest_between_start_groups_TV": 0.0914306640625,
+                    "max_TV": 0.034677517453258457,
+                    "max_upper95": 0.06126650569281376,
+                    "worst_registered_observable": [
+                      4,
+                      13
+                    ]
+                  },
+                  "long_range_TV": {
+                    "largest_between_start_groups_TV": 0.09033203125,
+                    "max_TV": 0.03819689171585255,
+                    "max_upper95": 0.06478587995540785,
+                    "worst_registered_observable": [
+                      11,
+                      15
+                    ]
+                  },
+                  "site_TV": {
+                    "largest_between_start_groups_TV": 0.08203125,
+                    "max_TV": 0.022905182919690584,
+                    "max_upper95": 0.049494171159245884,
+                    "worst_registered_observable": [
+                      20
+                    ]
+                  }
+                },
+                "same_margin_all_finite_observables": 0.0265889882395553
+              },
+              "host_s": 6.182128618995193,
+              "mixing": {
+                "bond_matches": {
+                  "ESS": 8696.895481023359,
+                  "mean_by_start_class": [
+                    46.674072265625,
+                    46.6400146484375,
+                    46.5872802734375,
+                    46.642333984375
+                  ],
+                  "passes": true,
+                  "split_Rhat": 1.001315929785936
+                },
+                "log_weight": {
+                  "ESS": 5187.601641461625,
+                  "mean_by_start_class": [
+                    174.74098587036133,
+                    174.64325618743896,
+                    174.69583559036255,
+                    174.84912014007568
+                  ],
+                  "passes": true,
+                  "split_Rhat": 1.0037499685323923
+                },
+                "site0_cosine": {
+                  "ESS": 2777.8886513688026,
+                  "mean_by_start_class": [
+                    0.1092529296875,
+                    0.1226806640625,
+                    0.137451171875,
+                    0.15771484375
+                  ],
+                  "passes": true,
+                  "split_Rhat": 1.0069891110218752
+                },
+                "site0_label0": {
+                  "ESS": 2381.2755005328513,
+                  "mean_by_start_class": [
+                    0.358642578125,
+                    0.3468017578125,
+                    0.3779296875,
+                    0.380126953125
+                  ],
+                  "passes": true,
+                  "split_Rhat": 1.0092233216243964
+                },
+                "site0_sine": {
+                  "ESS": 2600.499611468361,
+                  "mean_by_start_class": [
+                    0.08337402343750003,
+                    0.046508789062500014,
+                    0.049560546875000014,
+                    0.060058593750000014
+                  ],
+                  "passes": true,
+                  "split_Rhat": 1.006078983074936
+                }
+              },
+              "mixing_gate": true,
+              "paid_attempts": 56623104,
+              "record_count": 32768
+            },
+            "cold": {
+              "actual_paid_attempts": 56622543,
+              "burn_attempts": 11060303,
+              "finite": {
+                "bootstrap_replicates": 600,
+                "per_family": {
+                  "edge_TV": {
+                    "largest_between_start_groups_TV": 0.1788330078125,
+                    "max_TV": 0.06661004827569778,
+                    "max_upper95": 0.12605434204167512,
+                    "worst_registered_observable": [
+                      4,
+                      13
+                    ]
+                  },
+                  "long_range_TV": {
+                    "largest_between_start_groups_TV": 0.16943359375,
+                    "max_TV": 0.0656650758743188,
+                    "max_upper95": 0.12510936964029615,
+                    "worst_registered_observable": [
+                      11,
+                      15
+                    ]
+                  },
+                  "site_TV": {
+                    "largest_between_start_groups_TV": 0.1510009765625,
+                    "max_TV": 0.053471708909754626,
+                    "max_upper95": 0.11291600267573197,
+                    "worst_registered_observable": [
+                      31
+                    ]
+                  }
+                },
+                "same_margin_all_finite_observables": 0.059444293765977346
+              },
+              "host_s": 3.391289569,
+              "mixing": {
+                "bond_matches": {
+                  "ESS": 3845.8885230546352,
+                  "mean_by_start_class": [
+                    46.6561279296875,
+                    46.6932373046875,
+                    46.619140625,
+                    46.6500244140625
+                  ],
+                  "passes": true,
+                  "split_Rhat": 1.0034197012149673
+                },
+                "log_weight": {
+                  "ESS": 2065.7822123703977,
+                  "mean_by_start_class": [
+                    174.58899545669556,
+                    174.51910018920898,
+                    174.74648237228394,
+                    174.62475156784058
+                  ],
+                  "passes": true,
+                  "split_Rhat": 1.0056658405862755
+                },
+                "site0_cosine": {
+                  "ESS": 483.6495093801276,
+                  "mean_by_start_class": [
+                    0.084716796875,
+                    0.133544921875,
+                    0.21728515625,
+                    0.12353515624999999
+                  ],
+                  "passes": true,
+                  "split_Rhat": 1.0277593026540146
+                },
+                "site0_label0": {
+                  "ESS": 507.4659059654262,
+                  "mean_by_start_class": [
+                    0.33203125,
+                    0.376708984375,
+                    0.3917236328125,
+                    0.31103515625
+                  ],
+                  "passes": true,
+                  "split_Rhat": 1.0269467950107443
+                },
+                "site0_sine": {
+                  "ESS": 381.9718078698782,
+                  "mean_by_start_class": [
+                    0.026611328125000007,
+                    0.010253906250000012,
+                    0.060791015625,
+                    0.03759765625
+                  ],
+                  "passes": false,
+                  "split_Rhat": 1.0379059432805027
+                }
+              },
+              "mixing_gate": false,
+              "physical_clock_model": "Poisson 48/site/read",
+              "record_count": 32768
+            },
+            "pulse16": {
+              "actual_paid_attempts": 56622543,
+              "burn_attempts": 11060303,
+              "finite": {
+                "bootstrap_replicates": 600,
+                "per_family": {
+                  "edge_TV": {
+                    "largest_between_start_groups_TV": 0.0799560546875,
+                    "max_TV": 0.206687515527402,
+                    "max_upper95": 0.2260070889180344,
+                    "worst_registered_observable": [
+                      4,
+                      13
+                    ]
+                  },
+                  "long_range_TV": {
+                    "largest_between_start_groups_TV": 0.08447265625,
+                    "max_TV": 0.193799290695642,
+                    "max_upper95": 0.2131188640862744,
+                    "worst_registered_observable": [
+                      27,
+                      35
+                    ]
+                  },
+                  "site_TV": {
+                    "largest_between_start_groups_TV": 0.0701904296875,
+                    "max_TV": 0.1024913487442794,
+                    "max_upper95": 0.12181092213491178,
+                    "worst_registered_observable": [
+                      13
+                    ]
+                  }
+                },
+                "same_margin_all_finite_observables": 0.01931957339063238
+              },
+              "host_s": 3.629041319,
+              "mixing": {
+                "bond_matches": {
+                  "ESS": 9229.060107282647,
+                  "mean_by_start_class": [
+                    46.902099609375,
+                    46.97900390625,
+                    46.8160400390625,
+                    46.864013671875
+                  ],
+                  "passes": true,
+                  "split_Rhat": 1.001161873173233
+                },
+                "log_weight": {
+                  "ESS": 8829.293124333219,
+                  "mean_by_start_class": [
+                    172.55911827087402,
+                    172.66674423217773,
+                    172.67316102981567,
+                    172.5886721611023
+                  ],
+                  "passes": true,
+                  "split_Rhat": 1.0011210651527434
+                },
+                "site0_cosine": {
+                  "ESS": 4099.887892451752,
+                  "mean_by_start_class": [
+                    0.034423828124999986,
+                    0.027709960937499986,
+                    0.007080078124999993,
+                    0.019287109374999993
+                  ],
+                  "passes": true,
+                  "split_Rhat": 1.0019936172796313
+                },
+                "site0_label0": {
+                  "ESS": 3894.2902354399184,
+                  "mean_by_start_class": [
+                    0.28857421875,
+                    0.2999267578125,
+                    0.29150390625,
+                    0.2861328125
+                  ],
+                  "passes": true,
+                  "split_Rhat": 1.0026738535580957
+                },
+                "site0_sine": {
+                  "ESS": 4231.744153178893,
+                  "mean_by_start_class": [
+                    0.01708984375000002,
+                    0.05334472656250002,
+                    0.04467773437500002,
+                    0.06372070312500001
+                  ],
+                  "passes": true,
+                  "split_Rhat": 1.0040334029586273
+                }
+              },
+              "mixing_gate": true,
+              "physical_clock_model": "Poisson 48/site/read",
+              "record_count": 32768
+            },
+            "pulse4": {
+              "actual_paid_attempts": 56622543,
+              "burn_attempts": 11060303,
+              "finite": {
+                "bootstrap_replicates": 600,
+                "per_family": {
+                  "edge_TV": {
+                    "largest_between_start_groups_TV": 0.0484619140625,
+                    "max_TV": 0.2819518591126137,
+                    "max_upper95": 0.2936095739563637,
+                    "worst_registered_observable": [
+                      27,
+                      28
+                    ]
+                  },
+                  "long_range_TV": {
+                    "largest_between_start_groups_TV": 0.0460205078125,
+                    "max_TV": 0.2859763244545038,
+                    "max_upper95": 0.2976340392982538,
+                    "worst_registered_observable": [
+                      27,
+                      35
+                    ]
+                  },
+                  "site_TV": {
+                    "largest_between_start_groups_TV": 0.0335693359375,
+                    "max_TV": 0.1088084874161544,
+                    "max_upper95": 0.1204662022599044,
+                    "worst_registered_observable": [
+                      13
+                    ]
+                  }
+                },
+                "same_margin_all_finite_observables": 0.01165771484375
+              },
+              "host_s": 3.884955009,
+              "mixing": {
+                "bond_matches": {
+                  "ESS": 17577.681006092225,
+                  "mean_by_start_class": [
+                    46.6822509765625,
+                    46.6646728515625,
+                    46.6798095703125,
+                    46.6575927734375
+                  ],
+                  "passes": true,
+                  "split_Rhat": 1.000133726036565
+                },
+                "log_weight": {
+                  "ESS": 18412.209160502414,
+                  "mean_by_start_class": [
+                    171.3327775001526,
+                    171.29594564437866,
+                    171.39024877548218,
+                    171.21140575408936
+                  ],
+                  "passes": true,
+                  "split_Rhat": 1.000435733172909
+                },
+                "site0_cosine": {
+                  "ESS": 11529.44725931526,
+                  "mean_by_start_class": [
+                    0.010986328124999988,
+                    0.006713867187499989,
+                    0.003417968749999987,
+                    0.02832031249999999
+                  ],
+                  "passes": true,
+                  "split_Rhat": 1.0007507447733504
+                },
+                "site0_label0": {
+                  "ESS": 10835.922901055837,
+                  "mean_by_start_class": [
+                    0.2760009765625,
+                    0.276611328125,
+                    0.2706298828125,
+                    0.2880859375
+                  ],
+                  "passes": true,
+                  "split_Rhat": 1.0010204134137484
+                },
+                "site0_sine": {
+                  "ESS": 11727.710596129798,
+                  "mean_by_start_class": [
+                    0.02978515625000002,
+                    0.04895019531250003,
+                    0.06274414062500003,
+                    0.026855468750000028
+                  ],
+                  "passes": true,
+                  "split_Rhat": 1.0011114516415534
+                }
+              },
+              "mixing_gate": true,
+              "physical_clock_model": "Poisson 48/site/read",
+              "record_count": 32768
+            }
+          },
+          "models": {
+            "ais": {
+              "charges": {
+                "by_phase": {
+                  "burn": {
+                    "accepted": 0,
+                    "attempts": 0,
+                    "beta_commands": 0,
+                    "cdf_scans": 0,
+                    "changes": 0,
+                    "exchanges": 0,
+                    "full_scores": 0,
+                    "neighbor_reads": 0,
+                    "readouts": 0,
+                    "resets": 0,
+                    "scalar_reads": 0,
+                    "score_bond_reads": 0,
+                    "terminal_labels": 0
+                  },
+                  "paid": {
+                    "accepted": 0,
+                    "attempts": 56623104,
+                    "beta_commands": 425984,
+                    "cdf_scans": 127398466,
+                    "changes": 18500278,
+                    "exchanges": 0,
+                    "full_scores": 32768,
+                    "neighbor_reads": 235932058,
+                    "readouts": 32768,
+                    "resets": 32768,
+                    "scalar_reads": 393216,
+                    "score_bond_reads": 75594256,
+                    "terminal_labels": 1179648
+                  },
+                  "reset": {
+                    "accepted": 0,
+                    "attempts": 0,
+                    "beta_commands": 0,
+                    "cdf_scans": 0,
+                    "changes": 0,
+                    "exchanges": 0,
+                    "full_scores": 0,
+                    "neighbor_reads": 0,
+                    "readouts": 0,
+                    "resets": 0,
+                    "scalar_reads": 0,
+                    "score_bond_reads": 0,
+                    "terminal_labels": 0
+                  }
+                },
+                "continuous_clock_receipt": null,
+                "exact_DAQ_verifier_available": false,
+                "host_native": {
+                  "CPU_s": 5.730804128,
+                  "burn_s": 0.0,
+                  "cache_build_bond_reads": 1256352.0,
+                  "cache_bytes": 9584640.0,
+                  "cache_rows": 247560.0,
+                  "flush_s": 9.417e-05,
+                  "paid_s": 5.744380994000001,
+                  "peak_RSS_KiB": 12572.0,
+                  "reset_s": 0.0,
+                  "setup_s": 0.005287494,
+                  "wall_s": 5.749895032
+                },
+                "host_native_outer": {
+                  "system_s": 0.042,
+                  "user_s": 5.695,
+                  "wall_s": 5.757
+                },
+                "independent_host_read_score_dedup_CPU_s": 0.17303545600000003,
+                "independent_host_read_score_dedup_wall_s": 0.17330557698733173,
+                "observed_structural_distinct": 27866,
+                "paid_sha256": "268ad3eff9d2aa33271dd48bb2d7e8e17542d9cb1d536411aae2905afd3284b4",
+                "scalar_receipt_sha256": "f121777f0b51644ef409fe13cf9ac3a4cc639cb449c26f1c8e29d406faa45fa7",
+                "total": {
+                  "accepted": 0,
+                  "attempts": 56623104,
+                  "beta_commands": 425984,
+                  "cdf_scans": 127398466,
+                  "changes": 18500278,
+                  "exchanges": 0,
+                  "full_score_edge_checks": 2457600,
+                  "full_score_unary_reads": 1179648,
+                  "full_scores": 32768,
+                  "incremental_score_unary_reads": 37000556,
+                  "incremental_score_updates": 18500278,
+                  "neighbor_reads": 235932058,
+                  "readouts": 32768,
+                  "resets": 32768,
+                  "scalar_reads": 393216,
+                  "score_bond_reads": 75594256,
+                  "terminal_labels": 1179648
+                }
+              },
+              "clock_lower_bound": {
+                "additional_latency_unknown": "load/reset, global role exchange and physical settle, scalar decisions/weights, terminal read/transport and silicon check",
+                "all_histories_ideal_serial_history_clock_s": 8.738133333333334,
+                "paid_s_per_output_charging_all_bank_time": 0.0002666666666666667,
+                "paid_s_per_output_ideal_concurrent": 0.0002666666666666667,
+                "per_history_ideal_clock_s": 0.5461333333333334
+              },
+              "diagnostic_pass": false,
+              "eligible_silicon_verified_RAM_yield": null,
+              "finite": {
+                "bootstrap_replicates": 600,
+                "per_family": {
+                  "edge_TV": {
+                    "max_TV": 0.23509124017848557,
+                    "max_upper95": 0.5262463111883638,
+                    "worst_leave_one_history_out_TV": 0.3423114766024134,
+                    "worst_registered_observable": [
+                      0,
+                      3
+                    ]
+                  },
+                  "long_range_TV": {
+                    "max_TV": 0.29509901671591043,
+                    "max_upper95": 0.5862540877257887,
+                    "worst_leave_one_history_out_TV": 0.37197276589153017,
+                    "worst_registered_observable": [
+                      2,
+                      6
+                    ]
+                  },
+                  "site_TV": {
+                    "max_TV": 0.17405639566279907,
+                    "max_upper95": 0.4652114666726773,
+                    "worst_leave_one_history_out_TV": 0.24871216147679598,
+                    "worst_registered_observable": [
+                      5
+                    ]
+                  }
+                },
+                "same_margin_all_finite_observables": 0.29115507100987825
+              },
+              "legacy_finite_gate": false,
+              "strict_and_diagnostic_gate": false,
+              "strict_finite_gate": false,
+              "weight_diagnostics": {
+                "Kish_ESS_fraction": 0.0006429936867064851,
+                "Kish_of_history_shares": 9.217953881305068,
+                "Kish_weight_ESS": 21.069617125998104,
+                "exact_log_Z": 184.7430288017533,
+                "history_Kish_weight_ESS": [
+                  2.9343226876600665,
+                  6.762485965560062,
+                  5.4346358985902326,
+                  12.192169743441028,
+                  3.7248886100455176,
+                  1.3054770072303996,
+                  17.934746670408853,
+                  1.3201707128883506,
+                  15.39914078455952,
+                  8.125460958672871,
+                  11.872866190797756,
+                  12.058487856696253,
+                  17.824248597202015,
+                  11.26588368684332,
+                  8.3915755989406,
+                  2.6933049895859966
+                ],
+                "history_weight_share": [
+                  0.10818594803565924,
+                  0.030751333595104704,
+                  0.12906752405593663,
+                  0.03572085371461957,
+                  0.16242102075912082,
+                  0.17650149206938368,
+                  0.01589859444212168,
+                  0.08884775817424823,
+                  0.016030250012947358,
+                  0.03589868094224969,
+                  0.02851527978697842,
+                  0.013029141393378216,
+                  0.013387390364670508,
+                  0.041994302836859565,
+                  0.017478571213832967,
+                  0.08627185860288888
+                ],
+                "largest_weight_share": 0.15436573170689358,
+                "log_Z_estimate": 184.46929125701195,
+                "log_mean_weights_by_history": [
+                  135.11137918765164,
+                  133.85346106221215,
+                  135.28786340966116,
+                  134.00326235586155,
+                  135.51771955747665,
+                  135.60085702994206,
+                  133.19375840540567,
+                  134.91445202265734,
+                  133.20200526301903,
+                  134.00822825221704,
+                  133.7779677764367,
+                  132.9947161943204,
+                  133.02184094631352,
+                  134.16506166229462,
+                  133.2885033285011,
+                  134.88503115683324
+                ],
+                "log_weight_max": 143.09147135416666,
+                "log_weight_min": 109.28971354166667,
+                "log_weight_quantiles": [
+                  126.97867838541666,
+                  132.15634765625,
+                  136.27300130208334,
+                  139.37790071614583
+                ],
+                "top_10_weight_share": 0.5691669580417915,
+                "top_1_percent_weight_share": 0.9260404385121993,
+                "weight_ESS_gate": false
+              },
+              "independent_pay_check": {
+                "weight_ESS": 21.069617125998104,
+                "max_normalized_weight": 0.15436573170689358,
+                "pre_transition_scalar_receipts_checked": 393216,
+                "paid_attempts_ratio_to_matched_mean": 1.0
+              }
+            },
+            "pt": {
+              "charges": {
+                "by_phase": {
+                  "burn": {
+                    "accepted": 170,
+                    "attempts": 11059200,
+                    "beta_commands": 340,
+                    "cdf_scans": 24899092,
+                    "changes": 2028636,
+                    "exchanges": 25600,
+                    "full_scores": 0,
+                    "neighbor_reads": 46083255,
+                    "readouts": 0,
+                    "resets": 0,
+                    "scalar_reads": 51200,
+                    "score_bond_reads": 8093977,
+                    "terminal_labels": 0
+                  },
+                  "paid": {
+                    "accepted": 928,
+                    "attempts": 56623104,
+                    "beta_commands": 1856,
+                    "cdf_scans": 127394118,
+                    "changes": 10351548,
+                    "exchanges": 131072,
+                    "full_scores": 0,
+                    "neighbor_reads": 235928847,
+                    "readouts": 32768,
+                    "resets": 0,
+                    "scalar_reads": 262144,
+                    "score_bond_reads": 41344857,
+                    "terminal_labels": 1179648
+                  },
+                  "reset": {
+                    "accepted": 0,
+                    "attempts": 0,
+                    "beta_commands": 32,
+                    "cdf_scans": 0,
+                    "changes": 0,
+                    "exchanges": 0,
+                    "full_scores": 32,
+                    "neighbor_reads": 0,
+                    "readouts": 0,
+                    "resets": 32,
+                    "scalar_reads": 0,
+                    "score_bond_reads": 0,
+                    "terminal_labels": 0
+                  }
+                },
+                "continuous_clock_receipt": null,
+                "exact_DAQ_verifier_available": false,
+                "host_native": {
+                  "CPU_s": 4.3729407039999995,
+                  "burn_s": 0.7523682750000001,
+                  "cache_build_bond_reads": 183359.0,
+                  "cache_bytes": 9584640.0,
+                  "cache_rows": 36451.0,
+                  "flush_s": 8.7323e-05,
+                  "paid_s": 3.6367764080000002,
+                  "peak_RSS_KiB": 12568.0,
+                  "reset_s": 3.7022e-05,
+                  "setup_s": 0.009624937,
+                  "wall_s": 4.399027333
+                },
+                "host_native_outer": {
+                  "system_s": 0.044,
+                  "user_s": 4.336,
+                  "wall_s": 4.407
+                },
+                "independent_host_read_score_dedup_CPU_s": 0.208169952,
+                "independent_host_read_score_dedup_wall_s": 0.2084692479984369,
+                "observed_structural_distinct": 15777,
+                "paid_sha256": "4d54c2582a5f526ab4df79034de194599ad5e24ce50c47df3066ddddd80c4b1a",
+                "scalar_receipt_sha256": "5552e239e00d37f47bff50a5ff5637d05f3a7651cd0ace9afc5d42deadcf8007",
+                "total": {
+                  "accepted": 1098,
+                  "attempts": 67682304,
+                  "beta_commands": 2228,
+                  "cdf_scans": 152293210,
+                  "changes": 12380184,
+                  "exchanges": 156672,
+                  "full_score_edge_checks": 2400,
+                  "full_score_unary_reads": 1152,
+                  "full_scores": 32,
+                  "incremental_score_unary_reads": 24760368,
+                  "incremental_score_updates": 12380184,
+                  "neighbor_reads": 282012102,
+                  "readouts": 32768,
+                  "resets": 32,
+                  "scalar_reads": 313344,
+                  "score_bond_reads": 49438834,
+                  "terminal_labels": 1179648
+                }
+              },
+              "clock_lower_bound": {
+                "additional_latency_unknown": "load/reset, global role exchange and physical settle, scalar decisions/weights, terminal read/transport and silicon check",
+                "all_histories_ideal_serial_history_clock_s": 5.2224,
+                "paid_s_per_output_charging_all_bank_time": 0.0002666666666666667,
+                "paid_s_per_output_ideal_concurrent": 0.00013333333333333334,
+                "per_history_ideal_clock_s": 0.3264
+              },
+              "cold_mixing": {
+                "bond_matches": {
+                  "ESS": 2228.163434630092,
+                  "mean_by_start_class": [
+                    46.7340087890625,
+                    46.6422119140625,
+                    46.853271484375,
+                    46.7957763671875
+                  ],
+                  "passes": true,
+                  "split_Rhat": 1.0105763597564446
+                },
+                "log_weight": {
+                  "ESS": 1530.5903314416498,
+                  "mean_by_start_class": [
+                    174.64309310913086,
+                    174.74693822860718,
+                    174.41863012313843,
+                    174.27635669708252
+                  ],
+                  "passes": true,
+                  "split_Rhat": 1.0138037319745836
+                },
+                "site0_cosine": {
+                  "ESS": 711.6739908103423,
+                  "mean_by_start_class": [
+                    0.1312255859375,
+                    0.120361328125,
+                    0.1058349609375,
+                    0.0198974609375
+                  ],
+                  "passes": true,
+                  "split_Rhat": 1.0248783723127326
+                },
+                "site0_label0": {
+                  "ESS": 726.8311512991996,
+                  "mean_by_start_class": [
+                    0.351806640625,
+                    0.3575439453125,
+                    0.3624267578125,
+                    0.3179931640625
+                  ],
+                  "passes": true,
+                  "split_Rhat": 1.0255459132688831
+                },
+                "site0_sine": {
+                  "ESS": 623.4110933013758,
+                  "mean_by_start_class": [
+                    0.1175537109375,
+                    0.020019531250000014,
+                    -0.0015869140624999913,
+                    0.03161621093750003
+                  ],
+                  "passes": true,
+                  "split_Rhat": 1.0205288898328189
+                }
+              },
+              "diagnostic_pass": true,
+              "eligible_silicon_verified_RAM_yield": null,
+              "finite": {
+                "bootstrap_replicates": 600,
+                "per_family": {
+                  "edge_TV": {
+                    "largest_between_start_groups_TV": 0.2025146484375,
+                    "max_TV": 0.03499134073556374,
+                    "max_upper95": 0.08887444126086369,
+                    "worst_registered_observable": [
+                      4,
+                      13
+                    ]
+                  },
+                  "long_range_TV": {
+                    "largest_between_start_groups_TV": 0.2056884765625,
+                    "max_TV": 0.03200023079747091,
+                    "max_upper95": 0.08588333132277087,
+                    "worst_registered_observable": [
+                      11,
+                      15
+                    ]
+                  },
+                  "site_TV": {
+                    "largest_between_start_groups_TV": 0.172607421875,
+                    "max_TV": 0.02525537621606505,
+                    "max_upper95": 0.07913847674136501,
+                    "worst_registered_observable": [
+                      5
+                    ]
+                  }
+                },
+                "same_margin_all_finite_observables": 0.05388310052529996
+              },
+              "legacy_finite_gate": false,
+              "strict_and_diagnostic_gate": false,
+              "strict_finite_gate": false,
+              "independent_pay_check": {
+                "scalar_exchange_receipts_checked": 156672,
+                "paid_attempts_ratio_to_matched_mean": 1.0
+              }
+            },
+            "pt_poisson": {
+              "charges": {
+                "by_phase": {
+                  "burn": {
+                    "accepted": 155,
+                    "attempts": 11060523,
+                    "beta_commands": 310,
+                    "cdf_scans": 24914879,
+                    "changes": 2025386,
+                    "exchanges": 25600,
+                    "full_scores": 0,
+                    "neighbor_reads": 46088825,
+                    "readouts": 0,
+                    "resets": 0,
+                    "scalar_reads": 51200,
+                    "score_bond_reads": 8082754,
+                    "terminal_labels": 0
+                  },
+                  "paid": {
+                    "accepted": 809,
+                    "attempts": 56620162,
+                    "beta_commands": 1618,
+                    "cdf_scans": 127567007,
+                    "changes": 10341457,
+                    "exchanges": 131072,
+                    "full_scores": 0,
+                    "neighbor_reads": 235916349,
+                    "readouts": 32768,
+                    "resets": 0,
+                    "scalar_reads": 262144,
+                    "score_bond_reads": 41313604,
+                    "terminal_labels": 1179648
+                  },
+                  "reset": {
+                    "accepted": 0,
+                    "attempts": 0,
+                    "beta_commands": 32,
+                    "cdf_scans": 0,
+                    "changes": 0,
+                    "exchanges": 0,
+                    "full_scores": 32,
+                    "neighbor_reads": 0,
+                    "readouts": 0,
+                    "resets": 32,
+                    "scalar_reads": 0,
+                    "score_bond_reads": 0,
+                    "terminal_labels": 0
+                  }
+                },
+                "continuous_clock_receipt": {
+                  "clock_count_sha256": "b8e1dbce8f37719e121b83dbf9a86dd4ba9d249f2c41770607758d52734160b3",
+                  "expected_burn_attempts": 11059200,
+                  "expected_paid_attempts": 56623104,
+                  "paid_window_count_mean": [
+                    215.9946517944336,
+                    215.98290252685547
+                  ],
+                  "paid_window_count_variance": [
+                    215.6314764583048,
+                    217.09248181943525
+                  ],
+                  "realized_burn_cold_hot": [
+                    5529858,
+                    5530665
+                  ],
+                  "realized_paid_cold_hot": [
+                    28310851,
+                    28309311
+                  ],
+                  "windows_per_beta_per_read": 4
+                },
+                "exact_DAQ_verifier_available": false,
+                "host_native": {
+                  "CPU_s": 4.498137408,
+                  "burn_s": 0.757913338,
+                  "cache_build_bond_reads": 182772.0,
+                  "cache_bytes": 9584640.0,
+                  "cache_rows": 36339.0,
+                  "flush_s": 5.8684e-05,
+                  "paid_s": 3.7368246879999996,
+                  "peak_RSS_KiB": 12284.0,
+                  "reset_s": 0.00011967300000000003,
+                  "setup_s": 0.009336046,
+                  "wall_s": 4.504402596
+                },
+                "host_native_outer": {
+                  "system_s": 0.028,
+                  "user_s": 4.478,
+                  "wall_s": 4.512
+                },
+                "independent_host_read_score_dedup_CPU_s": 0.22105430399999992,
+                "independent_host_read_score_dedup_wall_s": 0.22140335899894126,
+                "observed_structural_distinct": 15684,
+                "paid_sha256": "612d35073e8cef4b1cdaac2ed810eae7f09df8fab3f3c69ddb5096dc15662cdd",
+                "scalar_receipt_sha256": "2b821cd7ffa7e9cc490c5f513324fb0d9a53f43b0910330293815fcc845531bb",
+                "total": {
+                  "accepted": 964,
+                  "attempts": 67680685,
+                  "beta_commands": 1960,
+                  "cdf_scans": 152481886,
+                  "changes": 12366843,
+                  "exchanges": 156672,
+                  "full_score_edge_checks": 2400,
+                  "full_score_unary_reads": 1152,
+                  "full_scores": 32,
+                  "incremental_score_unary_reads": 24733686,
+                  "incremental_score_updates": 12366843,
+                  "neighbor_reads": 282005174,
+                  "readouts": 32768,
+                  "resets": 32,
+                  "scalar_reads": 313344,
+                  "score_bond_reads": 49396358,
+                  "terminal_labels": 1179648
+                }
+              },
+              "clock_lower_bound": {
+                "additional_latency_unknown": "load/reset, global role exchange and physical settle, scalar decisions/weights, terminal read/transport and silicon check",
+                "all_histories_ideal_serial_history_clock_s": 5.2224,
+                "paid_s_per_output_charging_all_bank_time": 0.0002666666666666667,
+                "paid_s_per_output_ideal_concurrent": 0.00013333333333333334,
+                "per_history_ideal_clock_s": 0.3264
+              },
+              "cold_mixing": {
+                "bond_matches": {
+                  "ESS": 2745.1828424154082,
+                  "mean_by_start_class": [
+                    46.741943359375,
+                    46.5927734375,
+                    46.7830810546875,
+                    46.7662353515625
+                  ],
+                  "passes": true,
+                  "split_Rhat": 1.0069406482053331
+                },
+                "log_weight": {
+                  "ESS": 1641.0641671474289,
+                  "mean_by_start_class": [
+                    174.3819761276245,
+                    174.93460273742676,
+                    174.56571340560913,
+                    174.47708797454834
+                  ],
+                  "passes": true,
+                  "split_Rhat": 1.011045598730451
+                },
+                "site0_cosine": {
+                  "ESS": 313.6152701005085,
+                  "mean_by_start_class": [
+                    0.059326171875,
+                    0.21826171875,
+                    0.1419677734375,
+                    0.1495361328125
+                  ],
+                  "passes": false,
+                  "split_Rhat": 1.035320166320072
+                },
+                "site0_label0": {
+                  "ESS": 387.97459809447156,
+                  "mean_by_start_class": [
+                    0.333251953125,
+                    0.4278564453125,
+                    0.4034423828125,
+                    0.3800048828125
+                  ],
+                  "passes": false,
+                  "split_Rhat": 1.0348392680272238
+                },
+                "site0_sine": {
+                  "ESS": 648.6581343381612,
+                  "mean_by_start_class": [
+                    0.023681640625000017,
+                    -0.02001953124999999,
+                    0.028930664062500017,
+                    0.12194824218750001
+                  ],
+                  "passes": true,
+                  "split_Rhat": 1.022367195632502
+                }
+              },
+              "diagnostic_pass": false,
+              "eligible_silicon_verified_RAM_yield": null,
+              "finite": {
+                "bootstrap_replicates": 600,
+                "per_family": {
+                  "edge_TV": {
+                    "largest_between_start_groups_TV": 0.211181640625,
+                    "max_TV": 0.05533831747673539,
+                    "max_upper95": 0.1071528866622933,
+                    "worst_registered_observable": [
+                      4,
+                      13
+                    ]
+                  },
+                  "long_range_TV": {
+                    "largest_between_start_groups_TV": 0.2030029296875,
+                    "max_TV": 0.045923239395520746,
+                    "max_upper95": 0.09773780858107865,
+                    "worst_registered_observable": [
+                      2,
+                      6
+                    ]
+                  },
+                  "site_TV": {
+                    "largest_between_start_groups_TV": 0.17333984375,
+                    "max_TV": 0.03455579507360913,
+                    "max_upper95": 0.08637036425916704,
+                    "worst_registered_observable": [
+                      7
+                    ]
+                  }
+                },
+                "same_margin_all_finite_observables": 0.05181456918555791
+              },
+              "legacy_finite_gate": false,
+              "strict_and_diagnostic_gate": false,
+              "strict_finite_gate": false,
+              "independent_pay_check": {
+                "poisson_clocks": {
+                  "ordered_sha256": "b8e1dbce8f37719e121b83dbf9a86dd4ba9d249f2c41770607758d52734160b3",
+                  "windows_per_bank": 156672,
+                  "each_window_expected_attempts": 216,
+                  "physical_bank_means": [
+                    215.9831750408497,
+                    216.00649126838235
+                  ],
+                  "physical_bank_variance_over_mean": [
+                    0.9993114153050742,
+                    1.004578608534246
+                  ],
+                  "physical_bank_correlation": 0.0024219772658152397
+                },
+                "scalar_exchange_receipts_checked": 156672,
+                "paid_attempts_ratio_to_matched_mean": 0.9999480424103914
+              }
+            }
+          },
+          "reference_sha256": "0373734e6fd0fa0fa34d2d8cc1eaa088f5fd347356367c91d18375b282a5f613"
+        },
+        "K4_4x4x4": {
+          "controls": {
+            "PT_ICM": {
+              "CPU_s": 12.397234999999995,
+              "burn_attempts": 19660800,
+              "cluster_and_exchange_work_charged_separately": true,
+              "finite": null,
+              "host_s": 12.413709793996532,
+              "mixing": {
+                "bond_matches": {
+                  "ESS": 5171.667834616113,
+                  "mean_by_start_class": [
+                    82.6982421875,
+                    82.8956298828125,
+                    82.7418212890625,
+                    83.0111083984375
+                  ],
+                  "passes": true,
+                  "split_Rhat": 1.0029611370666587
+                },
+                "log_weight": {
+                  "ESS": 10301.024270733767,
+                  "mean_by_start_class": [
+                    298.5632529258728,
+                    298.791476726532,
+                    298.7775502204895,
+                    298.8331813812256
+                  ],
+                  "passes": true,
+                  "split_Rhat": 1.0015230864466367
+                },
+                "site0_cosine": {
+                  "ESS": 1399.943743385875,
+                  "mean_by_start_class": [
+                    0.14599609374999994,
+                    0.08642578124999994,
+                    0.16918945312499994,
+                    0.11413574218749994
+                  ],
+                  "passes": true,
+                  "split_Rhat": 1.009985626315095
+                },
+                "site0_label0": {
+                  "ESS": 1324.2393079314154,
+                  "mean_by_start_class": [
+                    0.2611083984375,
+                    0.2218017578125,
+                    0.26123046875,
+                    0.2344970703125
+                  ],
+                  "passes": true,
+                  "split_Rhat": 1.0113169618226996
+                },
+                "site0_sine": {
+                  "ESS": 1313.0051716102253,
+                  "mean_by_start_class": [
+                    -0.262451171875,
+                    -0.232666015625,
+                    -0.311279296875,
+                    -0.3228759765625
+                  ],
+                  "passes": true,
+                  "split_Rhat": 1.0137611006472813
+                }
+              },
+              "mixing_gate": true,
+              "paid_attempts": 100663296,
+              "record_count": 32768
+            },
+            "cold": {
+              "actual_paid_attempts": 100653562,
+              "burn_attempts": 19665442,
+              "finite": null,
+              "host_s": 5.513960926,
+              "mixing": {
+                "bond_matches": {
+                  "ESS": 728.2739585691639,
+                  "mean_by_start_class": [
+                    82.717041015625,
+                    82.6153564453125,
+                    83.077880859375,
+                    82.8267822265625
+                  ],
+                  "passes": true,
+                  "split_Rhat": 1.0199405026547823
+                },
+                "log_weight": {
+                  "ESS": 494.8121298923165,
+                  "mean_by_start_class": [
+                    298.3072624206543,
+                    298.85705757141113,
+                    299.33896684646606,
+                    298.2123951911926
+                  ],
+                  "passes": true,
+                  "split_Rhat": 1.0220573075052823
+                },
+                "site0_cosine": {
+                  "ESS": 39.08329647231835,
+                  "mean_by_start_class": [
+                    0.13122558593749994,
+                    0.15222167968749994,
+                    0.23620605468749992,
+                    -0.050659179687500056
+                  ],
+                  "passes": false,
+                  "split_Rhat": 1.318168283921697
+                },
+                "site0_label0": {
+                  "ESS": 56.3464179681327,
+                  "mean_by_start_class": [
+                    0.3055419921875,
+                    0.3038330078125,
+                    0.32080078125,
+                    0.1455078125
+                  ],
+                  "passes": false,
+                  "split_Rhat": 1.2043232278600666
+                },
+                "site0_sine": {
+                  "ESS": 37.9287061365746,
+                  "mean_by_start_class": [
+                    -0.2947998046875,
+                    -0.3983154296875,
+                    -0.4613037109375,
+                    0.0081787109375
+                  ],
+                  "passes": false,
+                  "split_Rhat": 1.345282760396151
+                }
+              },
+              "mixing_gate": false,
+              "physical_clock_model": "Poisson 48/site/read",
+              "record_count": 32768
+            },
+            "pulse16": {
+              "actual_paid_attempts": 100653562,
+              "burn_attempts": 19665442,
+              "finite": null,
+              "host_s": 6.082953757,
+              "mixing": {
+                "bond_matches": {
+                  "ESS": 7879.237903862989,
+                  "mean_by_start_class": [
+                    81.6580810546875,
+                    81.6314697265625,
+                    81.5028076171875,
+                    81.7261962890625
+                  ],
+                  "passes": true,
+                  "split_Rhat": 1.00236748978453
+                },
+                "log_weight": {
+                  "ESS": 9677.80564373899,
+                  "mean_by_start_class": [
+                    295.06504249572754,
+                    295.3335690498352,
+                    294.8360710144043,
+                    295.0465421676636
+                  ],
+                  "passes": true,
+                  "split_Rhat": 1.0023100161695198
+                },
+                "site0_cosine": {
+                  "ESS": 2350.3181723746065,
+                  "mean_by_start_class": [
+                    -0.014526367187500026,
+                    0.021362304687499986,
+                    -0.026611328125000028,
+                    0.027954101562499983
+                  ],
+                  "passes": true,
+                  "split_Rhat": 1.0052812033306129
+                },
+                "site0_label0": {
+                  "ESS": 2475.184054121211,
+                  "mean_by_start_class": [
+                    0.2227783203125,
+                    0.2254638671875,
+                    0.21923828125,
+                    0.2540283203125
+                  ],
+                  "passes": true,
+                  "split_Rhat": 1.0052765513383761
+                },
+                "site0_sine": {
+                  "ESS": 2296.922098498593,
+                  "mean_by_start_class": [
+                    -0.01037597656249999,
+                    -0.035034179687499986,
+                    0.027343750000000017,
+                    -0.01013183593749999
+                  ],
+                  "passes": true,
+                  "split_Rhat": 1.0063460204604826
+                }
+              },
+              "mixing_gate": true,
+              "physical_clock_model": "Poisson 48/site/read",
+              "record_count": 32768
+            },
+            "pulse4": {
+              "actual_paid_attempts": 100653562,
+              "burn_attempts": 19665442,
+              "finite": null,
+              "host_s": 6.649402507,
+              "mixing": {
+                "bond_matches": {
+                  "ESS": 17038.877803023166,
+                  "mean_by_start_class": [
+                    80.4556884765625,
+                    80.4794921875,
+                    80.483154296875,
+                    80.462158203125
+                  ],
+                  "passes": true,
+                  "split_Rhat": 1.0004533275171037
+                },
+                "log_weight": {
+                  "ESS": 18435.519639094957,
+                  "mean_by_start_class": [
+                    291.31417751312256,
+                    291.26693868637085,
+                    291.2646498680115,
+                    291.44605350494385
+                  ],
+                  "passes": true,
+                  "split_Rhat": 1.0002796130693574
+                },
+                "site0_cosine": {
+                  "ESS": 9034.433059887517,
+                  "mean_by_start_class": [
+                    0.019287109374999972,
+                    0.005004882812499974,
+                    0.016479492187499976,
+                    0.003662109374999973
+                  ],
+                  "passes": true,
+                  "split_Rhat": 1.0011054661080743
+                },
+                "site0_label0": {
+                  "ESS": 9058.618485872046,
+                  "mean_by_start_class": [
+                    0.240478515625,
+                    0.237060546875,
+                    0.2469482421875,
+                    0.23828125
+                  ],
+                  "passes": true,
+                  "split_Rhat": 1.0009304507885743
+                },
+                "site0_sine": {
+                  "ESS": 8733.545527634684,
+                  "mean_by_start_class": [
+                    -0.023193359374999983,
+                    -0.025756835937499986,
+                    -0.0020751953124999835,
+                    -0.0024414062499999783
+                  ],
+                  "passes": true,
+                  "split_Rhat": 1.00118487056473
+                }
+              },
+              "mixing_gate": true,
+              "physical_clock_model": "Poisson 48/site/read",
+              "record_count": 32768
+            }
+          },
+          "models": {
+            "ais": {
+              "charges": {
+                "by_phase": {
+                  "burn": {
+                    "accepted": 0,
+                    "attempts": 0,
+                    "beta_commands": 0,
+                    "cdf_scans": 0,
+                    "changes": 0,
+                    "exchanges": 0,
+                    "full_scores": 0,
+                    "neighbor_reads": 0,
+                    "readouts": 0,
+                    "resets": 0,
+                    "scalar_reads": 0,
+                    "score_bond_reads": 0,
+                    "terminal_labels": 0
+                  },
+                  "paid": {
+                    "accepted": 0,
+                    "attempts": 100663296,
+                    "beta_commands": 425984,
+                    "cdf_scans": 226200192,
+                    "changes": 33434616,
+                    "exchanges": 0,
+                    "full_scores": 32768,
+                    "neighbor_reads": 452994825,
+                    "readouts": 32768,
+                    "resets": 32768,
+                    "scalar_reads": 393216,
+                    "score_bond_reads": 148065428,
+                    "terminal_labels": 2097152
+                  },
+                  "reset": {
+                    "accepted": 0,
+                    "attempts": 0,
+                    "beta_commands": 0,
+                    "cdf_scans": 0,
+                    "changes": 0,
+                    "exchanges": 0,
+                    "full_scores": 0,
+                    "neighbor_reads": 0,
+                    "readouts": 0,
+                    "resets": 0,
+                    "scalar_reads": 0,
+                    "score_bond_reads": 0,
+                    "terminal_labels": 0
+                  }
+                },
+                "continuous_clock_receipt": null,
+                "exact_DAQ_verifier_available": false,
+                "host_native": {
+                  "CPU_s": 12.207896512,
+                  "burn_s": 0.0,
+                  "cache_build_bond_reads": 3682092.0,
+                  "cache_bytes": 26624000.0,
+                  "cache_rows": 687496.0,
+                  "flush_s": 6.8892e-05,
+                  "paid_s": 12.210684194999997,
+                  "peak_RSS_KiB": 29176.0,
+                  "reset_s": 0.0,
+                  "setup_s": 0.012016374,
+                  "wall_s": 12.222913679
+                },
+                "host_native_outer": {
+                  "system_s": 0.032,
+                  "user_s": 12.184,
+                  "wall_s": 12.231
+                },
+                "independent_host_read_score_dedup_CPU_s": 0.1806307199999999,
+                "independent_host_read_score_dedup_wall_s": 0.18093661702005193,
+                "observed_structural_distinct": 32751,
+                "paid_sha256": "e7e0ca1448c01883e9b2e073b6c6dc591e70a2889d3c4f8171918e5ba13fa08f",
+                "scalar_receipt_sha256": "041e531af3e67414d85af748fd6d014567e796af01e14ef0f46776d6676cc4bb",
+                "total": {
+                  "accepted": 0,
+                  "attempts": 100663296,
+                  "beta_commands": 425984,
+                  "cdf_scans": 226200192,
+                  "changes": 33434616,
+                  "exchanges": 0,
+                  "full_score_edge_checks": 4718592,
+                  "full_score_unary_reads": 2097152,
+                  "full_scores": 32768,
+                  "incremental_score_unary_reads": 66869232,
+                  "incremental_score_updates": 33434616,
+                  "neighbor_reads": 452994825,
+                  "readouts": 32768,
+                  "resets": 32768,
+                  "scalar_reads": 393216,
+                  "score_bond_reads": 148065428,
+                  "terminal_labels": 2097152
+                }
+              },
+              "clock_lower_bound": {
+                "additional_latency_unknown": "load/reset, global role exchange and physical settle, scalar decisions/weights, terminal read/transport and silicon check",
+                "all_histories_ideal_serial_history_clock_s": 8.738133333333334,
+                "paid_s_per_output_charging_all_bank_time": 0.0002666666666666667,
+                "paid_s_per_output_ideal_concurrent": 0.0002666666666666667,
+                "per_history_ideal_clock_s": 0.5461333333333334
+              },
+              "diagnostic_pass": false,
+              "eligible_silicon_verified_RAM_yield": null,
+              "finite": null,
+              "legacy_finite_gate": null,
+              "strict_and_diagnostic_gate": null,
+              "strict_finite_gate": null,
+              "weight_diagnostics": {
+                "Kish_ESS_fraction": 3.4687186326930774e-05,
+                "Kish_of_history_shares": 1.1288444870009062,
+                "Kish_weight_ESS": 1.1366297215608676,
+                "exact_log_Z": null,
+                "history_Kish_weight_ESS": [
+                  2.5754920546906734,
+                  5.233686986128171,
+                  5.467608246903088,
+                  5.985032219307018,
+                  3.5544001630723643,
+                  5.297166343645789,
+                  2.956614516788417,
+                  1.006550977360246,
+                  5.206039680357638,
+                  4.4386591429250135,
+                  6.757438377028114,
+                  3.5067971832801224,
+                  8.058977550632763,
+                  2.207026200261881,
+                  1.3173941637353372,
+                  3.8701084613747128
+                ],
+                "history_weight_share": [
+                  0.01790800037999305,
+                  0.005636106905994815,
+                  0.001468791380324268,
+                  0.0011831187831529298,
+                  0.004555978165142465,
+                  0.0006937837386735272,
+                  0.002337988279163656,
+                  0.9409321470082468,
+                  0.0005933879439096694,
+                  0.003004616962197865,
+                  0.0008354489013581061,
+                  0.002107424877018747,
+                  0.0010795101396888832,
+                  0.004121279316304841,
+                  0.007551530156630618,
+                  0.005990887062199578
+                ],
+                "largest_weight_share": 0.9378635719414633,
+                "log_Z_estimate": 313.8458368770194,
+                "log_mean_weights_by_history": [
+                  223.87307877020191,
+                  222.71702477087698,
+                  221.3722710809553,
+                  221.15598519697298,
+                  222.50427146162755,
+                  220.62223622582223,
+                  221.83712205845214,
+                  227.8347022382657,
+                  220.46592432030167,
+                  222.08798130164394,
+                  220.8080451164311,
+                  221.73329797331988,
+                  221.06433857248206,
+                  222.4039948374323,
+                  223.00958142108263,
+                  222.77807070028453
+                ],
+                "log_weight_max": 235.4560546875,
+                "log_weight_min": 185.45540364583334,
+                "log_weight_quantiles": [
+                  209.123046875,
+                  216.91695963541665,
+                  223.08602864583332,
+                  227.304958984375
+                ],
+                "top_10_weight_share": 0.9719580706749896,
+                "top_1_percent_weight_share": 0.9990591642247962,
+                "weight_ESS_gate": false
+              },
+              "independent_pay_check": {
+                "weight_ESS": 1.1366297215608674,
+                "max_normalized_weight": 0.9378635719414634,
+                "pre_transition_scalar_receipts_checked": 393216,
+                "paid_attempts_ratio_to_matched_mean": 1.0
+              }
+            },
+            "pt": {
+              "charges": {
+                "by_phase": {
+                  "burn": {
+                    "accepted": 6,
+                    "attempts": 19660800,
+                    "beta_commands": 12,
+                    "cdf_scans": 43694131,
+                    "changes": 3675849,
+                    "exchanges": 25600,
+                    "full_scores": 0,
+                    "neighbor_reads": 88466402,
+                    "readouts": 0,
+                    "resets": 0,
+                    "scalar_reads": 51200,
+                    "score_bond_reads": 15913917,
+                    "terminal_labels": 0
+                  },
+                  "paid": {
+                    "accepted": 26,
+                    "attempts": 100663296,
+                    "beta_commands": 52,
+                    "cdf_scans": 223572006,
+                    "changes": 18860030,
+                    "exchanges": 131072,
+                    "full_scores": 0,
+                    "neighbor_reads": 452983525,
+                    "readouts": 32768,
+                    "resets": 0,
+                    "scalar_reads": 262144,
+                    "score_bond_reads": 81744813,
+                    "terminal_labels": 2097152
+                  },
+                  "reset": {
+                    "accepted": 0,
+                    "attempts": 0,
+                    "beta_commands": 32,
+                    "cdf_scans": 0,
+                    "changes": 0,
+                    "exchanges": 0,
+                    "full_scores": 32,
+                    "neighbor_reads": 0,
+                    "readouts": 0,
+                    "resets": 32,
+                    "scalar_reads": 0,
+                    "score_bond_reads": 0,
+                    "terminal_labels": 0
+                  }
+                },
+                "continuous_clock_receipt": null,
+                "exact_DAQ_verifier_available": false,
+                "host_native": {
+                  "CPU_s": 7.20915136,
+                  "burn_s": 1.21306837,
+                  "cache_build_bond_reads": 489324.0,
+                  "cache_bytes": 26624000.0,
+                  "cache_rows": 92316.0,
+                  "flush_s": 8.0731e-05,
+                  "paid_s": 5.979501303999999,
+                  "peak_RSS_KiB": 29176.0,
+                  "reset_s": 5.1964e-05,
+                  "setup_s": 0.025937353,
+                  "wall_s": 7.218778786
+                },
+                "host_native_outer": {
+                  "system_s": 0.056,
+                  "user_s": 7.164,
+                  "wall_s": 7.23
+                },
+                "independent_host_read_score_dedup_CPU_s": 0.294383968,
+                "independent_host_read_score_dedup_wall_s": 0.2947736009955406,
+                "observed_structural_distinct": 29030,
+                "paid_sha256": "13ce7f2322a20762b3a93317ffba3a264880d926cffd2cef58f856578c79a29d",
+                "scalar_receipt_sha256": "153556152940629e1d80beca902e7dd061ec0ac1eb92822c3f106b6573075d89",
+                "total": {
+                  "accepted": 32,
+                  "attempts": 120324096,
+                  "beta_commands": 96,
+                  "cdf_scans": 267266137,
+                  "changes": 22535879,
+                  "exchanges": 156672,
+                  "full_score_edge_checks": 4608,
+                  "full_score_unary_reads": 2048,
+                  "full_scores": 32,
+                  "incremental_score_unary_reads": 45071758,
+                  "incremental_score_updates": 22535879,
+                  "neighbor_reads": 541449927,
+                  "readouts": 32768,
+                  "resets": 32,
+                  "scalar_reads": 313344,
+                  "score_bond_reads": 97658730,
+                  "terminal_labels": 2097152
+                }
+              },
+              "clock_lower_bound": {
+                "additional_latency_unknown": "load/reset, global role exchange and physical settle, scalar decisions/weights, terminal read/transport and silicon check",
+                "all_histories_ideal_serial_history_clock_s": 5.2224,
+                "paid_s_per_output_charging_all_bank_time": 0.0002666666666666667,
+                "paid_s_per_output_ideal_concurrent": 0.00013333333333333334,
+                "per_history_ideal_clock_s": 0.3264
+              },
+              "cold_mixing": {
+                "bond_matches": {
+                  "ESS": 759.6409721481208,
+                  "mean_by_start_class": [
+                    83.021240234375,
+                    82.5826416015625,
+                    82.7540283203125,
+                    83.1259765625
+                  ],
+                  "passes": true,
+                  "split_Rhat": 1.0169428111847696
+                },
+                "log_weight": {
+                  "ESS": 608.3364505889441,
+                  "mean_by_start_class": [
+                    298.5787386894226,
+                    299.2232880592346,
+                    298.21312284469604,
+                    299.2868733406067
+                  ],
+                  "passes": true,
+                  "split_Rhat": 1.0207125195442788
+                },
+                "site0_cosine": {
+                  "ESS": 41.51632390079226,
+                  "mean_by_start_class": [
+                    0.14538574218749994,
+                    0.28698730468749994,
+                    0.04638671874999995,
+                    0.1308593749999999
+                  ],
+                  "passes": false,
+                  "split_Rhat": 1.2928568945634786
+                },
+                "site0_label0": {
+                  "ESS": 55.90734381761007,
+                  "mean_by_start_class": [
+                    0.2991943359375,
+                    0.337158203125,
+                    0.2884521484375,
+                    0.172607421875
+                  ],
+                  "passes": false,
+                  "split_Rhat": 1.2035537451563973
+                },
+                "site0_sine": {
+                  "ESS": 50.31765146047894,
+                  "mean_by_start_class": [
+                    -0.3121337890625,
+                    -0.2662353515625,
+                    -0.38623046875,
+                    -0.718505859375
+                  ],
+                  "passes": false,
+                  "split_Rhat": 1.2262903080965364
+                }
+              },
+              "diagnostic_pass": false,
+              "eligible_silicon_verified_RAM_yield": null,
+              "finite": null,
+              "legacy_finite_gate": null,
+              "strict_and_diagnostic_gate": null,
+              "strict_finite_gate": null,
+              "independent_pay_check": {
+                "scalar_exchange_receipts_checked": 156672,
+                "paid_attempts_ratio_to_matched_mean": 1.0
+              }
+            },
+            "pt_poisson": {
+              "charges": {
+                "by_phase": {
+                  "burn": {
+                    "accepted": 8,
+                    "attempts": 19662079,
+                    "beta_commands": 16,
+                    "cdf_scans": 43762041,
+                    "changes": 3674569,
+                    "exchanges": 25600,
+                    "full_scores": 0,
+                    "neighbor_reads": 88472195,
+                    "readouts": 0,
+                    "resets": 0,
+                    "scalar_reads": 51200,
+                    "score_bond_reads": 15927266,
+                    "terminal_labels": 0
+                  },
+                  "paid": {
+                    "accepted": 18,
+                    "attempts": 100646328,
+                    "beta_commands": 36,
+                    "cdf_scans": 223884753,
+                    "changes": 18829604,
+                    "exchanges": 131072,
+                    "full_scores": 0,
+                    "neighbor_reads": 452906995,
+                    "readouts": 32768,
+                    "resets": 0,
+                    "scalar_reads": 262144,
+                    "score_bond_reads": 81641196,
+                    "terminal_labels": 2097152
+                  },
+                  "reset": {
+                    "accepted": 0,
+                    "attempts": 0,
+                    "beta_commands": 32,
+                    "cdf_scans": 0,
+                    "changes": 0,
+                    "exchanges": 0,
+                    "full_scores": 32,
+                    "neighbor_reads": 0,
+                    "readouts": 0,
+                    "resets": 32,
+                    "scalar_reads": 0,
+                    "score_bond_reads": 0,
+                    "terminal_labels": 0
+                  }
+                },
+                "continuous_clock_receipt": {
+                  "clock_count_sha256": "854bbc2b85c48643c7c150f493ee74e44b7958103121ffb441ebc5342e4cad3f",
+                  "expected_burn_attempts": 19660800,
+                  "expected_paid_attempts": 100663296,
+                  "paid_window_count_mean": [
+                    383.9247512817383,
+                    383.94579315185547
+                  ],
+                  "paid_window_count_variance": [
+                    384.5360821373326,
+                    383.50098694857286
+                  ],
+                  "realized_burn_cold_hot": [
+                    9830923,
+                    9831156
+                  ],
+                  "realized_paid_cold_hot": [
+                    50321785,
+                    50324543
+                  ],
+                  "windows_per_beta_per_read": 4
+                },
+                "exact_DAQ_verifier_available": false,
+                "host_native": {
+                  "CPU_s": 7.242457728,
+                  "burn_s": 1.2128927459999999,
+                  "cache_build_bond_reads": 494652.0,
+                  "cache_bytes": 26624000.0,
+                  "cache_rows": 93290.0,
+                  "flush_s": 5.4045e-05,
+                  "paid_s": 6.013239448999999,
+                  "peak_RSS_KiB": 29180.0,
+                  "reset_s": 0.000148695,
+                  "setup_s": 0.025556384,
+                  "wall_s": 7.252054158
+                },
+                "host_native_outer": {
+                  "system_s": 0.057,
+                  "user_s": 7.196,
+                  "wall_s": 7.263
+                },
+                "independent_host_read_score_dedup_CPU_s": 0.30003196799999987,
+                "independent_host_read_score_dedup_wall_s": 0.30045310498098843,
+                "observed_structural_distinct": 29293,
+                "paid_sha256": "1159e44b11d73d02b9a8ef88d66c11cb42db0815fd2a4c54f444e69226588c2d",
+                "scalar_receipt_sha256": "1a3337fe533daa78826d258f11e894ea96fcf18ee9599da488d712e49e935c67",
+                "total": {
+                  "accepted": 26,
+                  "attempts": 120308407,
+                  "beta_commands": 84,
+                  "cdf_scans": 267646794,
+                  "changes": 22504173,
+                  "exchanges": 156672,
+                  "full_score_edge_checks": 4608,
+                  "full_score_unary_reads": 2048,
+                  "full_scores": 32,
+                  "incremental_score_unary_reads": 45008346,
+                  "incremental_score_updates": 22504173,
+                  "neighbor_reads": 541379190,
+                  "readouts": 32768,
+                  "resets": 32,
+                  "scalar_reads": 313344,
+                  "score_bond_reads": 97568462,
+                  "terminal_labels": 2097152
+                }
+              },
+              "clock_lower_bound": {
+                "additional_latency_unknown": "load/reset, global role exchange and physical settle, scalar decisions/weights, terminal read/transport and silicon check",
+                "all_histories_ideal_serial_history_clock_s": 5.2224,
+                "paid_s_per_output_charging_all_bank_time": 0.0002666666666666667,
+                "paid_s_per_output_ideal_concurrent": 0.00013333333333333334,
+                "per_history_ideal_clock_s": 0.3264
+              },
+              "cold_mixing": {
+                "bond_matches": {
+                  "ESS": 579.6815908195507,
+                  "mean_by_start_class": [
+                    83.20263671875,
+                    82.751708984375,
+                    83.12109375,
+                    82.3197021484375
+                  ],
+                  "passes": true,
+                  "split_Rhat": 1.021470854677508
+                },
+                "log_weight": {
+                  "ESS": 1131.3397087395872,
+                  "mean_by_start_class": [
+                    298.9002022743225,
+                    299.0015826225281,
+                    298.47014713287354,
+                    298.1077241897583
+                  ],
+                  "passes": true,
+                  "split_Rhat": 1.0159980999163922
+                },
+                "site0_cosine": {
+                  "ESS": 46.19932881941796,
+                  "mean_by_start_class": [
+                    0.030029296874999917,
+                    0.1975097656249999,
+                    -0.0031738281250000833,
+                    0.21008300781249997
+                  ],
+                  "passes": false,
+                  "split_Rhat": 1.2558488986055565
+                },
+                "site0_label0": {
+                  "ESS": 57.41864790040546,
+                  "mean_by_start_class": [
+                    0.1259765625,
+                    0.261962890625,
+                    0.1904296875,
+                    0.388916015625
+                  ],
+                  "passes": false,
+                  "split_Rhat": 1.199758080025828
+                },
+                "site0_sine": {
+                  "ESS": 41.436345911935625,
+                  "mean_by_start_class": [
+                    -0.299560546875,
+                    -0.41796875,
+                    -0.509033203125,
+                    -0.1234130859375
+                  ],
+                  "passes": false,
+                  "split_Rhat": 1.299647261205648
+                }
+              },
+              "diagnostic_pass": false,
+              "eligible_silicon_verified_RAM_yield": null,
+              "finite": null,
+              "legacy_finite_gate": null,
+              "strict_and_diagnostic_gate": null,
+              "strict_finite_gate": null,
+              "independent_pay_check": {
+                "poisson_clocks": {
+                  "ordered_sha256": "854bbc2b85c48643c7c150f493ee74e44b7958103121ffb441ebc5342e4cad3f",
+                  "windows_per_bank": 156672,
+                  "each_window_expected_attempts": 384,
+                  "physical_bank_means": [
+                    383.96121195874184,
+                    383.93864889705884
+                  ],
+                  "physical_bank_variance_over_mean": [
+                    1.0032238683603092,
+                    0.9947592588730626
+                  ],
+                  "physical_bank_correlation": 0.0004103158482568232
+                },
+                "scalar_exchange_receipts_checked": 156672,
+                "paid_attempts_ratio_to_matched_mean": 0.9998314380645752
+              }
+            }
+          },
+          "reference_sha256": null
+        }
+      }
+    },
+    "source_sha256": {
+      "B/wave108_b_plan.json": "d5e5b8011ec75b4e4583bf7e4da62dbcbeeccdfe8172e612d7b0ae0bc5b061b7",
+      "B/poisson_addendum.json": "df8913af067f9e60ac9f2c0019d2291f1e439cd58fc752f67b966b51486ca293",
+      "B/wave108_b_result.json": "2d05d9d0b4394f881b6978ee538520c2216a418c1a585ac53847c9a8615a5b5c",
+      "B/challenge_report.md": "ceee99cfe2d3778a859a5296cd37a029170888df164622f35b8e22e4aa2bf926",
+      "B/SHA256SUMS": "ad19b4360541a9b05c3071e7897f3eb10196eda133f10007da662b6a5334e5b1",
+      "wave108_scope.json": "9d9102c162c99e4f32cebee4a3c3b9d0d661ec8102bd5afc866ce65c9f41be60",
+      "check_equilibrium_scalar.py": "4769aa8e52d0795d5180b3ff73e7ecfc1df09c2a8603b8f0185dcfc699c441d9",
+      "audit_scalar_tapes.py": "f25a5fa1cf0473f56a343668eaf4a297577d90a4c7b36f4ace08fe7d208d8b74",
+      "audit_scalar_accuracy.py": "676ec262483de5029c94ad14188dab58cbd4a754f3c51b51841ed349d67cd53c",
+      "audit_scalar_mixing.py": "d95c3b16957eeef5d850babbc4800764e6f9db0beb5ae731ebab4284521bc801",
+      "reconcile_scalar_results.py": "85e3088c5ebe038515fa6e58d724850090267b08d08a279e2ac7132ae65ff3a4",
+      "wave108_host_B_reconcile.json": "144f79430fcb36f1cbee6d587f9157c507d3647d0b459cc8aa02ec6979cf9726",
+      "A/wave108_a_plan.json": "6b82ccb7f0a6c658abf6d49c0ce8c118187cd4128f96962a5af1d92ed1629f22",
+      "A/SHA256SUMS": "c04db86be5284e4c3b8966377f2589f113cde481a0371adacc3f58d85c48bc67",
+      "A/service/result.json": "5e100944259258245952a7e710f0d941fff44c7093883bbd484bfdaf99f9a5b8",
+      "A/deficit/result.json": "a7dd5c0bbb98f59b1c4336676d0dec1650dc7daaa993f562818c07840550aa3e",
+      "A/wave108_a_report.md": "94160a4220d4ded05c3a11365f9ee516100c839097bf6532f7469b68733f0e6e",
+      "A/audit_result.json": "d1f93b95ad2043fb01c72639d5905c4a1b89ebccd8e18f09cb581d7b309988b2",
+      "replay_loaded_deficit.py": "624e6f1c71d2a0a7f884abf199c92f51492b5f8cfcdb85cb09b4b4b7d04c336d",
+      "check_cpu_probe_window.py": "8ae2876a5e620756a84f4ebc414c39773cbf49ce330053e14d9f7cc0ce4378e7",
+      "wave108_host_deficit_preflight.json": "bdfbce78c029a694cb22dbfd2f51e1233c62ccdf0adee8e875cb6541d5207a77",
+      "assemble_convergence.py": "3f486186576f4adf5a01402ecd350a8531385b0bb2ae46aca2056c5e53feaf6c",
+      "wave108_host_A_reconcile.json": "b3eca308ddb3d1178b61a65e4675415a525d4ae5a81f7ba3721aa638f1d5a536"
+    },
+    "evidence_checks": {
+      "b_manifest_entries": 87,
+      "a_manifest_entries": 33,
+      "a_deficit_unit_tests": 4,
+      "a_completed_CPU_tapes": 2,
+      "affected_regression_tests": 90
+    },
+    "cpu_convergence_and_deficit": {
+      "service": {
+        "wave": 108,
+        "plan_sha256": "6b82ccb7f0a6c658abf6d49c0ce8c118187cd4128f96962a5af1d92ed1629f22",
+        "historical_2048_reproduced": {
+          "site0_sine": {
+            "ESS": 457.57689578335,
+            "split_Rhat": 1.0231303743819873,
+            "passes": true,
+            "mean_by_start_class": [
+              -0.012695312499999936,
+              -0.044921874999999944,
+              -0.0073242187499999375,
+              0.029785156250000035
+            ]
+          },
+          "site0_cosine": {
+            "ESS": 192.81123886026057,
+            "split_Rhat": 1.0495257959888304,
+            "passes": false,
+            "mean_by_start_class": [
+              -0.438720703125,
+              -0.357177734375,
+              -0.333740234375,
+              -0.155517578125
+            ]
+          },
+          "site0_label0": {
+            "ESS": 260.18025391451033,
+            "split_Rhat": 1.0394769986493668,
+            "passes": false,
+            "mean_by_start_class": [
+              0.1502685546875,
+              0.171630859375,
+              0.2161865234375,
+              0.2518310546875
+            ]
+          },
+          "bond_matches": {
+            "ESS": 299.2466631771128,
+            "split_Rhat": 1.0331706215389367,
+            "passes": false,
+            "mean_by_start_class": [
+              312.996826171875,
+              313.4881591796875,
+              312.0718994140625,
+              312.55859375
+            ]
+          },
+          "log_weight": {
+            "ESS": 305.9402683544271,
+            "split_Rhat": 1.03312896546052,
+            "passes": false,
+            "mean_by_start_class": [
+              1176.7334547042847,
+              1175.6644139289856,
+              1175.7282395362854,
+              1173.5458130836487
+            ]
+          }
+        },
+        "historical_baseline_tape_sha256": "adf5bd0a8798f9d09f2c373b856a7843db2ce5f7b789cc56f218dd756b68dc20",
+        "quality_gate_scope": "registered five cold-sector diagnostics on target-unreferenced fixture",
+        "first_tested_provisional_pass": null,
+        "independently_confirmed_service_name": null,
+        "disposition": "no_all_five_pass_within_registered_horizons",
+        "attempts": [
+          {
+            "name": "search_4096",
+            "words_per_history": 4096,
+            "seed_tag": 5,
+            "caps": {
+              "CPU_s": 150,
+              "wall_s": 190
+            },
+            "returncode": 0,
+            "complete": true,
+            "observed_process_wall_s": 112.634728497,
+            "observed_process_CPU_s": 108.974582,
+            "stdout": "",
+            "stderr": "",
+            "files": {
+              "beta_site0.u8": "37688a157dee4918633d61c056f9f634afdc1b44f7e36a57641c4fc9970015bb",
+              "choices.csv": "6a83eef0c9d7d8c8f44eb668910f46e6d8cb447503159b4eb4ba154d7f564b65",
+              "histories.csv": "856aa1538ab4b3fab6ebbd74255d62d8576a413d320121a23d9530003fda99bc",
+              "paid.u8": "40b9d9298be3c72c051f1e9f4dd212cd9e53e98fa4405a7eeb7ef47416ffb28f",
+              "pt.csv": "3ce51bfc45ca59cf58ab8e73918a2db55961d884d06466eab33ec0dedf4cba5c",
+              "starts.csv": "d016d88c0011e06c87e47efe6ed3c9674f97795bd6e0b44a9ba888bf47535f1f",
+              "timing.csv": "5d0f5035db7568f27d940fe55f0b93cde5aa4a7a08994fd7794b922d9bd822e2",
+              "topology.csv": "f19a3a15accb2adf51a79bc815dbf6df070414fc838081a851acf83d4d2e247d"
+            },
+            "sector_screen_all_five": false,
+            "full_paid_RAM_service_elapsed_s": 113.942242928,
+            "full_paid_RAM_service_CPU_s": 110.239793264,
+            "exact_target_qualified": false,
+            "calibrated_AC_wall_J": null,
+            "verification": {
+              "reads": 65536,
+              "structural_native_unique_ids": 65536,
+              "duplicates": 0,
+              "objective_Q8_min": 288788,
+              "objective_Q8_max": 307837,
+              "objective_Q8_median": 301349.0,
+              "structural_RAM_check": {
+                "CPU_s": 1.265211264,
+                "wall_s": 1.307514431
+              },
+              "exact_target_reference_available": false
+            },
+            "sector": {
+              "site0_sine": {
+                "ESS": 771.3720770218232,
+                "split_Rhat": 1.0140214920146138,
+                "passes": true,
+                "mean_by_start_class": [
+                  0.033020019531250056,
+                  -0.018981933593749927,
+                  0.00030517578125007286,
+                  0.003906250000000049
+                ]
+              },
+              "site0_cosine": {
+                "ESS": 160.1759825134773,
+                "split_Rhat": 1.0583910189518033,
+                "passes": false,
+                "mean_by_start_class": [
+                  -0.42279052734375,
+                  -0.47357177734375,
+                  -0.37725830078125,
+                  -0.1732177734375
+                ]
+              },
+              "site0_label0": {
+                "ESS": 181.4927782244625,
+                "split_Rhat": 1.0519336226469242,
+                "passes": false,
+                "mean_by_start_class": [
+                  0.17437744140625,
+                  0.138427734375,
+                  0.22174072265625,
+                  0.2763671875
+                ]
+              },
+              "bond_matches": {
+                "ESS": 457.6576999955637,
+                "split_Rhat": 1.0219920371612674,
+                "passes": true,
+                "mean_by_start_class": [
+                  312.99755859375,
+                  313.6793212890625,
+                  312.46966552734375,
+                  312.7183837890625
+                ]
+              },
+              "log_weight": {
+                "ESS": 335.6810487414088,
+                "split_Rhat": 1.027862308484869,
+                "passes": false,
+                "mean_by_start_class": [
+                  1177.4303467273712,
+                  1176.3021664619446,
+                  1177.1327064037323,
+                  1175.1418178081512
+                ]
+              }
+            },
+            "verified_preceding_paid_prefix": "/mnt/storage/scratch/tri6-a-counters.4mvpBq/wave107_cpu_crossover/service/K4_6x6x6_wide/paid.u8",
+            "disposition": "screen_evaluated"
+          },
+          {
+            "name": "search_8192",
+            "words_per_history": 8192,
+            "seed_tag": 5,
+            "caps": {
+              "CPU_s": 260,
+              "wall_s": 325
+            },
+            "returncode": 0,
+            "complete": true,
+            "observed_process_wall_s": 224.546439505,
+            "observed_process_CPU_s": 216.018305,
+            "stdout": "",
+            "stderr": "",
+            "files": {
+              "beta_site0.u8": "79acc7f325fa8853103d0cad2a7fcf5c9ec35040fef27cdd42e9097a9fc933ee",
+              "choices.csv": "b5904ad0874381999ea847b94beaaaca631621f375c5756ec66f3e48e2a9b844",
+              "histories.csv": "02dcc8b458e5f12842fbdb267445ca01c1493dd31fac9b096a5dcd6ad3aaadd7",
+              "paid.u8": "6ea25f520d76acc0863df7ded5271d9093e27ee015333ab9aadac57b747b5150",
+              "pt.csv": "10246720e502a07ba8d01d8dab9854cc428623ac3585bea27f486ede86d48a83",
+              "starts.csv": "d016d88c0011e06c87e47efe6ed3c9674f97795bd6e0b44a9ba888bf47535f1f",
+              "timing.csv": "797547540792272c6589cc5354efde972924b5a5cb69fc2959db29969be7abaf",
+              "topology.csv": "425032f2f09aefe2e3e98e9ab279c2be51a05ed4b5f8ec6fc449bb5e0b5e4712"
+            },
+            "sector_screen_all_five": false,
+            "full_paid_RAM_service_elapsed_s": 227.25596484,
+            "full_paid_RAM_service_CPU_s": 218.613336936,
+            "exact_target_qualified": false,
+            "calibrated_AC_wall_J": null,
+            "verification": {
+              "reads": 131072,
+              "structural_native_unique_ids": 131072,
+              "duplicates": 0,
+              "objective_Q8_min": 288788,
+              "objective_Q8_max": 307856,
+              "objective_Q8_median": 301518.0,
+              "structural_RAM_check": {
+                "CPU_s": 2.595031936,
+                "wall_s": 2.709525335
+              },
+              "exact_target_reference_available": false
+            },
+            "sector": {
+              "site0_sine": {
+                "ESS": 2421.165903646945,
+                "split_Rhat": 1.0066132334679134,
+                "passes": true,
+                "mean_by_start_class": [
+                  0.025451660156250056,
+                  -0.009613037109374917,
+                  -0.0010375976562499185,
+                  -0.013793945312499944
+                ]
+              },
+              "site0_cosine": {
+                "ESS": 144.21916520801378,
+                "split_Rhat": 1.06430062970834,
+                "passes": false,
+                "mean_by_start_class": [
+                  -0.2584228515625,
+                  -0.563812255859375,
+                  -0.45062255859375,
+                  -0.173828125
+                ]
+              },
+              "site0_label0": {
+                "ESS": 169.21237563316015,
+                "split_Rhat": 1.0549607510871644,
+                "passes": false,
+                "mean_by_start_class": [
+                  0.276763916015625,
+                  0.122283935546875,
+                  0.200531005859375,
+                  0.30755615234375
+                ]
+              },
+              "bond_matches": {
+                "ESS": 654.2260439608851,
+                "split_Rhat": 1.0155558983720272,
+                "passes": true,
+                "mean_by_start_class": [
+                  312.93896484375,
+                  313.5595397949219,
+                  312.755859375,
+                  312.97021484375
+                ]
+              },
+              "log_weight": {
+                "ESS": 618.4703316161881,
+                "split_Rhat": 1.0160733305417946,
+                "passes": true,
+                "mean_by_start_class": [
+                  1177.2961072921753,
+                  1177.1975005865097,
+                  1177.8304245471954,
+                  1176.3273876905441
+                ]
+              }
+            },
+            "verified_preceding_paid_prefix": "/mnt/storage/scratch/tri6-a-counters.4mvpBq/wave108_convergence_deficit/service/search_4096/paid.u8",
+            "disposition": "screen_evaluated"
+          }
+        ],
+        "total_candidate_sampler_CPU_s": 324.992887,
+        "total_attempt_sampler_elapsed_s": 337.181168002,
+        "total_paid_RAM_charge_CPU_s": 328.8531302,
+        "total_paid_RAM_charge_elapsed_s": 341.198207768,
+        "measured_wall_energy": false,
+        "physical_gates_advanced": false,
+        "canonical_C_verified_credit": 0
+      },
+      "rated_loaded_board": {
+        "wave": 108,
+        "plan_sha256": "6b82ccb7f0a6c658abf6d49c0ce8c118187cd4128f96962a5af1d92ed1629f22",
+        "service_sha256": "5e100944259258245952a7e710f0d941fff44c7093883bbd484bfdaf99f9a5b8",
+        "prior_baseline_scenario": "Wave107 N216, full loaded 256-die latch, M32768, CPU 10 rated W and $0.10/hour before electricity, both retry rates zero, 32 bank waves.",
+        "original_rated_service_elapsed_s": "30996964633/500000000",
+        "exact_reconstruction": {
+          "H": 1000000,
+          "paid_candidates": 32768,
+          "installed_dies": 256,
+          "active_dies": 256,
+          "states_per_die": 4,
+          "active_die_waves": 8192,
+          "mixing_waves": 32,
+          "one_candidate_native_bytes": 70,
+          "prep_numerator": {
+            "J": "256500",
+            "USD": "25650"
+          },
+          "nonprep_floors": {
+            "J": "2471107613039/2988281250000",
+            "USD": "28901113277401/1680908203125000000"
+          },
+          "per_wave_s_slopes": {
+            "J": "3131648/2125",
+            "USD": "521161/99609375"
+          },
+          "CPU_rated_rates_per_s": {
+            "J": "10",
+            "USD": "101/3600000"
+          },
+          "fixed_at_original_H": {
+            "J": {
+              "prep": "513/2000",
+              "calibration": "1/100000",
+              "enrichment": "1/500000",
+              "shared_active_and_idle": "6175093484/7470703125",
+              "TIA_static_wall_J": "0"
+            },
+            "USD": {
+              "prep": "513/20000",
+              "calibration": "1/100000",
+              "enrichment": "1/500000",
+              "shared_active_and_idle": "14226438569/7470703125000000",
+              "TIA_static_and_occupied_die_read_time": "2/158203125"
+            }
+          },
+          "per_paid_candidate_total_rows": {
+            "J": {
+              "latch_dynamic": "3456/20751953125",
+              "integrate_reset": "27648/830078125",
+              "new_command_DAC_and_routing": "221184/830078125",
+              "native_transport_and_RAM": "448/9765625",
+              "independent_check": "16/48828125"
+            },
+            "USD": {
+              "latch_dynamic": "3/648498535156250",
+              "integrate_reset": "12/12969970703125",
+              "new_command_DAC_and_routing": "96/12969970703125",
+              "native_transport_and_RAM": "7/5493164062500",
+              "independent_check": "1/109863281250000",
+              "incremental_nonlinelectric_paid_output_expense": "32/9765625"
+            }
+          },
+          "nonmix_time_s": {
+            "startup_and_idle": "1/50",
+            "read": "1/5625",
+            "transport": "56/390625",
+            "check": "128/390625",
+            "whole": "145187/7031250"
+          },
+          "per_phase_shared_J": {
+            "startup_and_idle": "42532/53125",
+            "read": "85064/11953125",
+            "transport": "4763584/830078125",
+            "check": "10888192/830078125"
+          }
+        },
+        "prior_service_slices": [
+          {
+            "rated_CPU_service_s": "30996964633/500000000",
+            "mixing_s_per_bank_wave": "0",
+            "unit_budgets": {
+              "J": {
+                "rated_10x_CPU_budget": "30996964633/500000000",
+                "nonprep_candidate_plus_mixing_floor": "2471107613039/2988281250000",
+                "leftover_before_prep": "2924547021222001/47812500000000",
+                "prep_at_original_H": "513/2000",
+                "leftover_at_original_H": "2912283114972001/47812500000000",
+                "minimum_integer_paid_board_batches": 4194,
+                "minimum_rated_CPU_service_s_at_original_H": "202350109604/186767578125",
+                "infimum_rated_CPU_service_s_as_H_infinite": "2471107613039/2988281250000"
+              },
+              "USD": {
+                "rated_10x_CPU_budget": "3130693427933/18000000000000000",
+                "nonprep_candidate_plus_mixing_floor": "28901113277401/1680908203125000000",
+                "leftover_before_prep": "269777819050034501/1721250000000000000000",
+                "prep_at_original_H": "513/20000",
+                "leftover_at_original_H": "-43880284680949965499/1721250000000000000000",
+                "minimum_integer_paid_board_batches": 163653420,
+                "minimum_rated_CPU_service_s_at_original_H": "172576786093734604/18863525390625",
+                "infimum_rated_CPU_service_s_as_H_infinite": "115604453109604/18863525390625"
+              }
+            },
+            "joint_minimum_integer_paid_board_batches": 163653420,
+            "joint_minimum_rated_CPU_service_s_at_original_H": "172576786093734604/18863525390625",
+            "joint_infimum_CPU_service_s_as_H_infinite": "115604453109604/18863525390625",
+            "finite_horizon_status": "finite_under_declared_ratings"
+          },
+          {
+            "rated_CPU_service_s": "30996964633/500000000",
+            "mixing_s_per_bank_wave": "1/1000",
+            "unit_budgets": {
+              "J": {
+                "rated_10x_CPU_budget": "30996964633/500000000",
+                "nonprep_candidate_plus_mixing_floor": "6874987613039/2988281250000",
+                "leftover_before_prep": "2854084941222001/47812500000000",
+                "prep_at_original_H": "513/2000",
+                "leftover_at_original_H": "2841821034972001/47812500000000",
+                "minimum_integer_paid_board_batches": 4297,
+                "minimum_rated_CPU_service_s_at_original_H": "477592609604/186767578125",
+                "infimum_rated_CPU_service_s_as_H_infinite": "6874987613039/2988281250000"
+              },
+              "USD": {
+                "rated_10x_CPU_budget": "3130693427933/18000000000000000",
+                "nonprep_candidate_plus_mixing_floor": "37695705152401/1680908203125000000",
+                "leftover_before_prep": "260772156970034501/1721250000000000000000",
+                "prep_at_original_H": "513/20000",
+                "leftover_at_original_H": "-43889290343029965499/1721250000000000000000",
+                "minimum_integer_paid_board_batches": 169305125,
+                "minimum_rated_CPU_service_s_at_original_H": "172611964461234604/18863525390625",
+                "infimum_rated_CPU_service_s_as_H_infinite": "150782820609604/18863525390625"
+              }
+            },
+            "joint_minimum_integer_paid_board_batches": 169305125,
+            "joint_minimum_rated_CPU_service_s_at_original_H": "172611964461234604/18863525390625",
+            "joint_infimum_CPU_service_s_as_H_infinite": "150782820609604/18863525390625",
+            "finite_horizon_status": "finite_under_declared_ratings"
+          },
+          {
+            "rated_CPU_service_s": "30996964633/500000000",
+            "mixing_s_per_bank_wave": "1/100",
+            "unit_budgets": {
+              "J": {
+                "rated_10x_CPU_budget": "30996964633/500000000",
+                "nonprep_candidate_plus_mixing_floor": "46509907613039/2988281250000",
+                "leftover_before_prep": "2219926221222001/47812500000000",
+                "prep_at_original_H": "513/2000",
+                "leftover_at_original_H": "2207662314972001/47812500000000",
+                "minimum_integer_paid_board_batches": 5525,
+                "minimum_rated_CPU_service_s_at_original_H": "2954775109604/186767578125",
+                "infimum_rated_CPU_service_s_as_H_infinite": "46509907613039/2988281250000"
+              },
+              "USD": {
+                "rated_10x_CPU_budget": "3130693427933/18000000000000000",
+                "nonprep_candidate_plus_mixing_floor": "116847032027401/1680908203125000000",
+                "leftover_before_prep": "179721198250034501/1721250000000000000000",
+                "prep_at_original_H": "513/20000",
+                "leftover_at_original_H": "-43970341301749965499/1721250000000000000000",
+                "minimum_integer_paid_board_batches": 245658626,
+                "minimum_rated_CPU_service_s_at_original_H": "172928569768734604/18863525390625",
+                "infimum_rated_CPU_service_s_as_H_infinite": "467388128109604/18863525390625"
+              }
+            },
+            "joint_minimum_integer_paid_board_batches": 245658626,
+            "joint_minimum_rated_CPU_service_s_at_original_H": "172928569768734604/18863525390625",
+            "joint_infimum_CPU_service_s_as_H_infinite": "467388128109604/18863525390625",
+            "finite_horizon_status": "finite_under_declared_ratings"
+          }
+        ],
+        "new_measured_service_substitutions": [
+          {
+            "label": "search_4096",
+            "horizon": 4096,
+            "sector_screen_observed": false,
+            "exact_target_qualified": false,
+            "conditioned_substitution": false,
+            "values": [
+              {
+                "rated_CPU_service_s": "7121390183/62500000",
+                "mixing_s_per_bank_wave": "0",
+                "unit_budgets": {
+                  "J": {
+                    "rated_10x_CPU_budget": "7121390183/62500000",
+                    "nonprep_candidate_plus_mixing_floor": "2471107613039/2988281250000",
+                    "leftover_before_prep": "676040721023297/5976562500000",
+                    "prep_at_original_H": "513/2000",
+                    "leftover_at_original_H": "674507732742047/5976562500000",
+                    "minimum_integer_paid_board_batches": 2268,
+                    "minimum_rated_CPU_service_s_at_original_H": "202350109604/186767578125",
+                    "infimum_rated_CPU_service_s_as_H_infinite": "2471107613039/2988281250000"
+                  },
+                  "USD": {
+                    "rated_10x_CPU_budget": "719260408483/2250000000000000",
+                    "nonprep_candidate_plus_mixing_floor": "28901113277401/1680908203125000000",
+                    "leftover_before_prep": "65079934061679547/215156250000000000000",
+                    "prep_at_original_H": "513/20000",
+                    "leftover_at_original_H": "-5453677878438320453/215156250000000000000",
+                    "minimum_integer_paid_board_batches": 84799684,
+                    "minimum_rated_CPU_service_s_at_original_H": "172576786093734604/18863525390625",
+                    "infimum_rated_CPU_service_s_as_H_infinite": "115604453109604/18863525390625"
+                  }
+                },
+                "joint_minimum_integer_paid_board_batches": 84799684,
+                "joint_minimum_rated_CPU_service_s_at_original_H": "172576786093734604/18863525390625",
+                "joint_infimum_CPU_service_s_as_H_infinite": "115604453109604/18863525390625",
+                "finite_horizon_status": "finite_under_declared_ratings"
+              },
+              {
+                "rated_CPU_service_s": "7121390183/62500000",
+                "mixing_s_per_bank_wave": "1/1000",
+                "unit_budgets": {
+                  "J": {
+                    "rated_10x_CPU_budget": "7121390183/62500000",
+                    "nonprep_candidate_plus_mixing_floor": "6874987613039/2988281250000",
+                    "leftover_before_prep": "667232961023297/5976562500000",
+                    "prep_at_original_H": "513/2000",
+                    "leftover_at_original_H": "665699972742047/5976562500000",
+                    "minimum_integer_paid_board_batches": 2298,
+                    "minimum_rated_CPU_service_s_at_original_H": "477592609604/186767578125",
+                    "infimum_rated_CPU_service_s_as_H_infinite": "6874987613039/2988281250000"
+                  },
+                  "USD": {
+                    "rated_10x_CPU_budget": "719260408483/2250000000000000",
+                    "nonprep_candidate_plus_mixing_floor": "37695705152401/1680908203125000000",
+                    "leftover_before_prep": "63954226301679547/215156250000000000000",
+                    "prep_at_original_H": "513/20000",
+                    "leftover_at_original_H": "-5454803586198320453/215156250000000000000",
+                    "minimum_integer_paid_board_batches": 86292309,
+                    "minimum_rated_CPU_service_s_at_original_H": "172611964461234604/18863525390625",
+                    "infimum_rated_CPU_service_s_as_H_infinite": "150782820609604/18863525390625"
+                  }
+                },
+                "joint_minimum_integer_paid_board_batches": 86292309,
+                "joint_minimum_rated_CPU_service_s_at_original_H": "172611964461234604/18863525390625",
+                "joint_infimum_CPU_service_s_as_H_infinite": "150782820609604/18863525390625",
+                "finite_horizon_status": "finite_under_declared_ratings"
+              },
+              {
+                "rated_CPU_service_s": "7121390183/62500000",
+                "mixing_s_per_bank_wave": "1/100",
+                "unit_budgets": {
+                  "J": {
+                    "rated_10x_CPU_budget": "7121390183/62500000",
+                    "nonprep_candidate_plus_mixing_floor": "46509907613039/2988281250000",
+                    "leftover_before_prep": "587963121023297/5976562500000",
+                    "prep_at_original_H": "513/2000",
+                    "leftover_at_original_H": "586430132742047/5976562500000",
+                    "minimum_integer_paid_board_batches": 2608,
+                    "minimum_rated_CPU_service_s_at_original_H": "2954775109604/186767578125",
+                    "infimum_rated_CPU_service_s_as_H_infinite": "46509907613039/2988281250000"
+                  },
+                  "USD": {
+                    "rated_10x_CPU_budget": "719260408483/2250000000000000",
+                    "nonprep_candidate_plus_mixing_floor": "116847032027401/1680908203125000000",
+                    "leftover_before_prep": "53822856461679547/215156250000000000000",
+                    "prep_at_original_H": "513/20000",
+                    "leftover_at_original_H": "-5464934956038320453/215156250000000000000",
+                    "minimum_integer_paid_board_batches": 102535581,
+                    "minimum_rated_CPU_service_s_at_original_H": "172928569768734604/18863525390625",
+                    "infimum_rated_CPU_service_s_as_H_infinite": "467388128109604/18863525390625"
+                  }
+                },
+                "joint_minimum_integer_paid_board_batches": 102535581,
+                "joint_minimum_rated_CPU_service_s_at_original_H": "172928569768734604/18863525390625",
+                "joint_infimum_CPU_service_s_as_H_infinite": "467388128109604/18863525390625",
+                "finite_horizon_status": "finite_under_declared_ratings"
+              }
+            ]
+          },
+          {
+            "label": "search_8192",
+            "horizon": 8192,
+            "sector_screen_observed": false,
+            "exact_target_qualified": false,
+            "conditioned_substitution": false,
+            "values": [
+              {
+                "rated_CPU_service_s": "5681399121/25000000",
+                "mixing_s_per_bank_wave": "0",
+                "unit_budgets": {
+                  "J": {
+                    "rated_10x_CPU_budget": "5681399121/25000000",
+                    "nonprep_candidate_plus_mixing_floor": "2471107613039/2988281250000",
+                    "leftover_before_prep": "2706534524275969/11953125000000",
+                    "prep_at_original_H": "513/2000",
+                    "leftover_at_original_H": "2703468547713469/11953125000000",
+                    "minimum_integer_paid_board_batches": 1133,
+                    "minimum_rated_CPU_service_s_at_original_H": "202350109604/186767578125",
+                    "infimum_rated_CPU_service_s_as_H_infinite": "2471107613039/2988281250000"
+                  },
+                  "USD": {
+                    "rated_10x_CPU_budget": "63757923469/100000000000000",
+                    "nonprep_candidate_plus_mixing_floor": "28901113277401/1680908203125000000",
+                    "leftover_before_prep": "266959629428525969/430312500000000000000",
+                    "prep_at_original_H": "513/20000",
+                    "leftover_at_original_H": "-10770555995571474031/430312500000000000000",
+                    "minimum_integer_paid_board_batches": 41345262,
+                    "minimum_rated_CPU_service_s_at_original_H": "172576786093734604/18863525390625",
+                    "infimum_rated_CPU_service_s_as_H_infinite": "115604453109604/18863525390625"
+                  }
+                },
+                "joint_minimum_integer_paid_board_batches": 41345262,
+                "joint_minimum_rated_CPU_service_s_at_original_H": "172576786093734604/18863525390625",
+                "joint_infimum_CPU_service_s_as_H_infinite": "115604453109604/18863525390625",
+                "finite_horizon_status": "finite_under_declared_ratings"
+              },
+              {
+                "rated_CPU_service_s": "5681399121/25000000",
+                "mixing_s_per_bank_wave": "1/1000",
+                "unit_budgets": {
+                  "J": {
+                    "rated_10x_CPU_budget": "5681399121/25000000",
+                    "nonprep_candidate_plus_mixing_floor": "6874987613039/2988281250000",
+                    "leftover_before_prep": "2688919004275969/11953125000000",
+                    "prep_at_original_H": "513/2000",
+                    "leftover_at_original_H": "2685853027713469/11953125000000",
+                    "minimum_integer_paid_board_batches": 1141,
+                    "minimum_rated_CPU_service_s_at_original_H": "477592609604/186767578125",
+                    "infimum_rated_CPU_service_s_as_H_infinite": "6874987613039/2988281250000"
+                  },
+                  "USD": {
+                    "rated_10x_CPU_budget": "63757923469/100000000000000",
+                    "nonprep_candidate_plus_mixing_floor": "37695705152401/1680908203125000000",
+                    "leftover_before_prep": "264708213908525969/430312500000000000000",
+                    "prep_at_original_H": "513/20000",
+                    "leftover_at_original_H": "-10772807411091474031/430312500000000000000",
+                    "minimum_integer_paid_board_batches": 41696914,
+                    "minimum_rated_CPU_service_s_at_original_H": "172611964461234604/18863525390625",
+                    "infimum_rated_CPU_service_s_as_H_infinite": "150782820609604/18863525390625"
+                  }
+                },
+                "joint_minimum_integer_paid_board_batches": 41696914,
+                "joint_minimum_rated_CPU_service_s_at_original_H": "172611964461234604/18863525390625",
+                "joint_infimum_CPU_service_s_as_H_infinite": "150782820609604/18863525390625",
+                "finite_horizon_status": "finite_under_declared_ratings"
+              },
+              {
+                "rated_CPU_service_s": "5681399121/25000000",
+                "mixing_s_per_bank_wave": "1/100",
+                "unit_budgets": {
+                  "J": {
+                    "rated_10x_CPU_budget": "5681399121/25000000",
+                    "nonprep_candidate_plus_mixing_floor": "46509907613039/2988281250000",
+                    "leftover_before_prep": "2530379324275969/11953125000000",
+                    "prep_at_original_H": "513/2000",
+                    "leftover_at_original_H": "2527313347713469/11953125000000",
+                    "minimum_integer_paid_board_batches": 1212,
+                    "minimum_rated_CPU_service_s_at_original_H": "2954775109604/186767578125",
+                    "infimum_rated_CPU_service_s_as_H_infinite": "46509907613039/2988281250000"
+                  },
+                  "USD": {
+                    "rated_10x_CPU_budget": "63757923469/100000000000000",
+                    "nonprep_candidate_plus_mixing_floor": "116847032027401/1680908203125000000",
+                    "leftover_before_prep": "244445474228525969/430312500000000000000",
+                    "prep_at_original_H": "513/20000",
+                    "leftover_at_original_H": "-10793070150771474031/430312500000000000000",
+                    "minimum_integer_paid_board_batches": 45153283,
+                    "minimum_rated_CPU_service_s_at_original_H": "172928569768734604/18863525390625",
+                    "infimum_rated_CPU_service_s_as_H_infinite": "467388128109604/18863525390625"
+                  }
+                },
+                "joint_minimum_integer_paid_board_batches": 45153283,
+                "joint_minimum_rated_CPU_service_s_at_original_H": "172928569768734604/18863525390625",
+                "joint_infimum_CPU_service_s_as_H_infinite": "467388128109604/18863525390625",
+                "finite_horizon_status": "finite_under_declared_ratings"
+              }
+            ]
+          }
+        ],
+        "no_prep_mixing_infimum_boundary_per_unit_s_per_wave": {
+          "J": "2924547021222001/70462080000000000",
+          "USD": "269777819050034501/9005662080000000000"
+        },
+        "note": "At equality, positive preparation needs infinite paid-board horizon. A strictly positive floor residual makes finite preparation amortization possible.",
+        "wall_meter_available": false,
+        "physical_gates_advanced": false,
+        "canonical_C_verified_credit": 0
+      },
+      "independent_reconciliation": {
+        "service_paid_replays": {
+          "search_4096": {
+            "ordered_paid_sha256": "40b9d9298be3c72c051f1e9f4dd212cd9e53e98fa4405a7eeb7ef47416ffb28f",
+            "paid_reads_per_history": 4096,
+            "same_seed_prefix_verified": true,
+            "distinct_structural_ids": 65536,
+            "objective_Q8_range": [
+              288788,
+              307837
+            ],
+            "objective_Q8_median": 301349.0,
+            "cold_probe_gate": false,
+            "cold_probes": {
+              "site0_sine": {
+                "split_Rhat": 1.0140214920146138,
+                "ESS": 771.3720770218233,
+                "passes": true
+              },
+              "site0_cosine": {
+                "split_Rhat": 1.0583910189518033,
+                "ESS": 160.1759825134773,
+                "passes": false
+              },
+              "site0_label0": {
+                "split_Rhat": 1.0519336226469242,
+                "ESS": 181.4927782244625,
+                "passes": false
+              },
+              "bond_matches": {
+                "split_Rhat": 1.0219920371612674,
+                "ESS": 457.6576999955637,
+                "passes": true
+              },
+              "log_weight": {
+                "split_Rhat": 1.0278623084848686,
+                "ESS": 335.6810487414144,
+                "passes": false
+              }
+            }
+          },
+          "search_8192": {
+            "ordered_paid_sha256": "6ea25f520d76acc0863df7ded5271d9093e27ee015333ab9aadac57b747b5150",
+            "paid_reads_per_history": 8192,
+            "same_seed_prefix_verified": true,
+            "distinct_structural_ids": 131072,
+            "objective_Q8_range": [
+              288788,
+              307856
+            ],
+            "objective_Q8_median": 301518.0,
+            "cold_probe_gate": false,
+            "cold_probes": {
+              "site0_sine": {
+                "split_Rhat": 1.0066132334679134,
+                "ESS": 2421.165903646945,
+                "passes": true
+              },
+              "site0_cosine": {
+                "split_Rhat": 1.06430062970834,
+                "ESS": 144.21916520801375,
+                "passes": false
+              },
+              "site0_label0": {
+                "split_Rhat": 1.0549607510871644,
+                "ESS": 169.21237563316018,
+                "passes": false
+              },
+              "bond_matches": {
+                "split_Rhat": 1.0155558983720272,
+                "ESS": 654.2260439608854,
+                "passes": true
+              },
+              "log_weight": {
+                "split_Rhat": 1.0160733305417944,
+                "ESS": 618.4703316162005,
+                "passes": true
+              }
+            }
+          }
+        },
+        "rated_cost_threshold_replays": [
+          {
+            "CPU_service_s": 61.993929266,
+            "mixing_s_per_bank_wave": 0.0,
+            "joint_minimum_batches": 163653420,
+            "joint_minimum_rated_CPU_s": 9148.702722318474
+          },
+          {
+            "CPU_service_s": 61.993929266,
+            "mixing_s_per_bank_wave": 0.001,
+            "joint_minimum_batches": 169305125,
+            "joint_minimum_rated_CPU_s": 9150.567610602691
+          },
+          {
+            "CPU_service_s": 61.993929266,
+            "mixing_s_per_bank_wave": 0.01,
+            "joint_minimum_batches": 245658626,
+            "joint_minimum_rated_CPU_s": 9167.35160516064
+          },
+          {
+            "CPU_service_s": 113.942242928,
+            "mixing_s_per_bank_wave": 0.0,
+            "joint_minimum_batches": 84799684,
+            "joint_minimum_rated_CPU_s": 9148.702722318474
+          },
+          {
+            "CPU_service_s": 113.942242928,
+            "mixing_s_per_bank_wave": 0.001,
+            "joint_minimum_batches": 86292309,
+            "joint_minimum_rated_CPU_s": 9150.567610602691
+          },
+          {
+            "CPU_service_s": 113.942242928,
+            "mixing_s_per_bank_wave": 0.01,
+            "joint_minimum_batches": 102535581,
+            "joint_minimum_rated_CPU_s": 9167.35160516064
+          },
+          {
+            "CPU_service_s": 227.25596484,
+            "mixing_s_per_bank_wave": 0.0,
+            "joint_minimum_batches": 41345262,
+            "joint_minimum_rated_CPU_s": 9148.702722318474
+          },
+          {
+            "CPU_service_s": 227.25596484,
+            "mixing_s_per_bank_wave": 0.001,
+            "joint_minimum_batches": 41696914,
+            "joint_minimum_rated_CPU_s": 9150.567610602691
+          },
+          {
+            "CPU_service_s": 227.25596484,
+            "mixing_s_per_bank_wave": 0.01,
+            "joint_minimum_batches": 45153283,
+            "joint_minimum_rated_CPU_s": 9167.35160516064
+          }
+        ]
+      }
     }
   }
 }
