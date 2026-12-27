@@ -30,6 +30,7 @@ The earlier canonical C_verified work prices exact silicon-verified state IDs in
 | [84](#wave-84-results) | Tested programmed magnitude precision and paired conductance, score, and bank error on the full native floor8 model. Repriced head timing against a stronger exact one-core CPU rival. | Desk-model noise brackets and loaded clock budgets. Physical gates remain open. |
 | [85](#wave-85-results) | Priced the full-native six-bit floor8 architecture and froze a one-bank bench protocol. Only aggressive assumptions clear the modeled dual-unit screen. | No matched physical energy, price, or verified target yield. |
 | [86](#wave-86-results) | Both unsigned offsets fail at required signed relative mismatch. Dual-rail capital and one-board B32 schedules receive a conditional cost screen. | Inventory only for unsigned. No new physical gate credit. |
+| [87](#wave-87-results) | Measured the cached whole-model latency split and challenged all 126 programmed body projections with a matching full-native head. | Head-only ceiling is below 1.51×. All-layer 6-bit baseline fails the signed fidelity screen. |
 
 The matched physical test combines the [Wave 47 observation protocol](#wave-47-desk-requirements) with the [Wave 72 reference witness](#wave-72-results-and-wave-73-scope) for the K1024 head. The receiver needs independent source, arrival, ADC, guard, and checked-RAM receipts, including failed offers, reset, latency and wall-plug energy. Measured task accuracy, token-law fidelity, and exact verified state-ID yield each retain their own output and cost boundary.
 
@@ -1695,3 +1696,43 @@ The immediate schedule completes each head and leaf before the next request. The
 The price axis limits these conditional joint 10× frontiers. The capacity sweep uses whole banks and recalculates packing and per-group phases at each of 4,096 capacities. Independent reconciliation reproduced 48,736 threshold records and 13 exact feasible intervals. At the central price and raw endurance, the deferred design admits only 179–296 banks per die under its board and retention constraints. Each admissible bin exceeds its allowable die count. Higher endurance can cross the arithmetic screen under the specified assumptions. No hardware price or lifetime measurements support those points yet.
 
 Keep the Wave 85 one-bank preregistration as the physical evidence path. It measures receiver fidelity, actual guard and reset behavior, and the conditions for admission to a matched cost study. A deferred board study needs a separate staged-capture hold, bandwidth and wall-energy measurement before it enters the comparison. Wave 86 supplies sampled evidence against the proposed unsigned geometry under the registered stresses. It provides no new physical or canonical credit.
+
+## Wave 87 results
+
+### Measured whole-model cached-decode split
+
+The one-core Orin digital baseline used the pinned Gemma 3 270M tied checkpoint with an eager FP32 Transformer body and an exact full-native FP16 head result. Each measured B1 request started with a ready cache snapshot and paid for one token's cache update, all 18 layers, the final normalization, and all 262,144 logits in RAM. Native draw and check were timed separately after logits. Cold setup, prefill, and restoring the fixture cache outside the paid interval were recorded separately. Each context length supplied 24 paired paid offers from its fixed prompt after three warmup offers.
+
+| Total context length including the paid token | Body, ms | Head, ms | Draw and check, ms | Checked delivery, ms | P95 checked delivery, ms | Infinite head speedup to logits | Infinite head speedup to checked RAM |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 64 | 158.343 | 79.797 | 1.457 | 239.596 | 244.908 | 1.504× | 1.499× |
+| 256 | 166.679 | 78.937 | 1.433 | 247.048 | 255.312 | 1.474× | 1.470× |
+
+The logits ceiling divides the paired mean time to logits by the paired mean body time. The checked-RAM ceiling preserves the draw and verifier in the denominator. A zero-time head would leave 159.800 ms or 168.112 ms of checked work. The complete 10× latency budgets are 23.960 ms and 24.705 ms, respectively. A 10× result on this measured service therefore requires a faster body or a different measured service implementation. This test measured one implementation, one ready-state fixture per length and single-core latency. The measured ceiling applies to this implementation and the recorded fixtures. Wall-plug energy was unmeasured.
+
+All 18 cache layers advanced by one position and added 9,216 logical K/V elements per request. The cached and uncached paths agreed on the full FP32 last hidden vectors, the FP16 hidden boundary and all native FP16 logits at both lengths. Independent scoring recomputed 9,437,184 FP16 values across the 32 fresh teacher rows and both cached/uncached timing rows. The four exact half-precision ties rounded correctly, and the finite 52-bit direct draw replay matched all 54 warmup and paid receipts. On the 32 separate teacher offers, the flat native midpoint sampler fully covered 2/32 offers. Its 147,302 unreachable offer/token pairs omit at most 4.382×10⁻¹³ analytic teacher probability mass on any one offer. This finite sampler and the exact digital logits reference have separate support contracts. Prefill occupied 579.940 and 2,266.546 ms, and cache snapshot copies averaged 5.834 and 8.711 ms outside the paid interval.
+
+### All-layer programmed-weight fidelity
+
+The checkpoint contains 126 biasless body projection matrices with 100,270,080 weights. The tied embedding and head contains 167,772,160 weights. It counts once in the 268,098,176 unique checkpoint parameters. Exact checkpoint inspection found 55,936 parameters outside the body projection and tied matrices. A joint two-rail program inventories 536,084,480 sign-rail locations before any extra physical arrays or overhead.
+
+The whole-body test programs all seven projections across all 18 layers and recomputes the entire changed causal context. Each learned matrix uses a fixed max-absolute scale and stable, separate sign-rail mismatch directions. Embedding, position handling, attention scores, softmax, residuals, activation and normalization remain digital. The body uses an ideal linear contraction of programmed weights. The full-native head uses the Wave 84 nonlinear capture model and the signed floor8 controller. These scopes isolate the body weight errors and the inherited head effects. The body replay verified the scales, promoted checkpoint weights and directions for every matrix. Clean A and B normalized hidden tapes were byte-identical. The zero-mismatch 6- and 8-bit programs changed the body weights by 8.748% and 2.163% in relative Frobenius norm, respectively.
+
+| Body plus nonlinear head profile | Worst signed conditional KL4, nat | Worst signed all-attempt KL4, nat | Minimum finite-support heads | Signed screen |
+| --- | ---: | ---: | ---: | --- |
+| 6-bit both, zero | 1.044113 | 1.060923 | 32/32 | Fail |
+| 6-bit both, 0.5% each | 1.037758 | 1.054567 | 32/32 | Fail |
+| 6-bit both, 1% each | 1.049618 | 1.066428 | 32/32 | Fail |
+| 6-bit both, 1.5% each | 1.050995 | 1.067805 | 32/32 | Fail |
+| 6-bit both, 2% each | 1.065627 | 1.082437 | 32/32 | Fail |
+| 6-bit both, 3% each | 1.109844 | 1.126654 | 32/32 | Fail |
+| 8-bit both, zero | 0.168832 | 0.185642 | 32/32 | Pass |
+| 8-bit body, 6-bit head, zero | 0.254115 | 0.270924 | 32/32 | Pass |
+| 8-bit body at zero, 6-bit head at 1% | 0.256476 | 0.273285 | 32/32 | Pass |
+| 8-bit body and 6-bit head, 1% each | 0.250055 | 0.266864 | 32/32 | Pass |
+
+In the preregistered same-bit profiles, the 6-bit programmed body plus 6-bit nonlinear head failed at zero mismatch and at every sampled relative RMS through 3%. A positive whole-model mismatch threshold was unavailable for that program because its zero-mismatch baseline already failed. Its head-only control used the same fresh Wave 87 prefixes. The earlier Wave 84 control used a separate cohort. The mixed program was tested at zero body mismatch with 0% and 1% head mismatch, and at 1% simultaneous body and head mismatch.
+
+Clean-body 6-bit head signed controls had worst conditional KL4 0.212038 nat at zero and 0.214204 nat at 1%. With a clean digital head, changing the whole body to 6-bit or 8-bit at zero mismatch gave analytical conditional KL4 0.865009 and 0.048352 nat, respectively. This attribution skips the floor8 routing and physical leaf and retains the separate finite native midpoint support diagnostic. The clean exact logits remain the teacher reference for all signed candidates. The signed screen threshold is 0.277745 nat conditional KL4 with the registered P4, all-attempt KL4 and support requirements.
+
+The one-core service requires a faster body for a tenfold checked decode improvement. The sampled 6-bit all-body programming rule fails the fidelity screen before conductance mismatch is added. The 8-bit body results are specific to the tested matrix scales, matched clean digital operations and short teacher prefixes. The separate joint 1% test supplies one local synthetic tolerance point for this mixed program. Wave 87 supplies no Gate A, Gate B or canonical verified-output credit.
