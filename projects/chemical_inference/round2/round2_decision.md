@@ -2444,3 +2444,37 @@ The twin-ladder sampler offers one fixed row or column independently of state on
 Both added-work treatments used 470,016 frozen line selections and 2,256,134 added visits. The block sampler's smaller upper bound came from a smaller bootstrap margin. Its observed long-range TV was higher than both PT controls. It missed the finite and mixing gates, as did every approximate sampler. In the byte-identical PT-ICM diagnostic replay, the cold disagreement graph had one connected component in 1,159 of 1,232 sampled snapshots and was empty in 28. This measures the correlated signed fixture directly. The exact digital reference remains qualified for the registered finite observables.
 
 Wave 103 advances no physical gate and awards zero canonical C_verified credit.
+
+## Wave 104 results
+
+### Arrow-copy task under joint ChemSlot stress
+
+The exact native Gemma 3 270M development arm qualified at 22/24 against the frozen 15/24 gate. All 32 held prompts then ran the same one-token exact-native-ID rubric. The two joint arms applied 2% static circular neighbor mixing, then a signed ±0.5% full-scale offset, then the drive clamp, with 1% cold reset and 1% triggered competitor per visited v2 stage. The 16×256×64 bridge used the full pinned native vocabulary and the centered ±ln64 readiness model. Every arm had one token attempt per item. An invalid result counted as incorrect.
+
+| Held arm | Correct / assigned | Valid deliveries | Paid v2 stages | Paired difference vs digital, 95% bootstrap |
+| --- | ---: | ---: | ---: | --- |
+| Exact digital | 27/32 | 32 | — | — |
+| Centered bridge | 25/32 | 32 | 96 | −6.25 pp [−21.875, 9.375] |
+| Joint +0.5% FS | 24/32 | 29 | 92 | −9.375 pp [−28.125, 9.375] |
+| Joint −0.5% FS | 24/32 | 29 | 92 | −9.375 pp [−28.125, 9.375] |
+
+Each joint arm recorded one root reset, one bank reset and one bank competitor failure. Independent replay verified the tokenizer lock on all 56 prompts and targets, all 280 paid v2 stages, 96 native same-prefix laws and 14,680,064 FP16 head logits. Both signed offsets changed every visited rate vector relative to the same static-mix route with zero offset. The modeled delivery distribution retained all 262,144 native IDs in every held law. Worst unconditional TV was 0.014931 centered, 0.075580 joint positive and 0.076514 joint negative. The intervals include zero, and the sample does not establish equivalence.
+
+The measured shared held path used 21.320 CPU s across 32 distinct prefix evaluations. The Transformer body used 12.749 s and the full 262,144-row W_lm contraction 6.301 s. Recorded bank LSE, Floor8, and group LSE CPU times were 0.09042, 0.00498, and 0.000014 s. Under perfect removal and fixed other serial CPU work, eliminating the head alone caps speedup at 1.420× on held items and 1.275× on the full instrumented run. Removing the head and measured partition work would cap the held measurement at 1.429×. The raw partition-plus-visited-encoding CPU share was 0.453%. Short-process CPU windows were quantized to zero in 268 of 280 Q8/frame encodes and 250 of 280 emulator windows. Their separately observed wall-window sums were 0.03735 s and 0.12509 s. Treat the segmented short CPU readings as raw observations. The 280 modeled paid slots reserved 9.10056 s, separately from host timing. This is an Amdahl calculation for the measured CPU workload with shared immutable prefixes. It does not establish a device or deliverable-matched speedup.
+
+### Frustrated K4 three-dimensional fixture pair
+
+A fresh signed-shifted 3×3×4 control has a 9-site separator. Its exact sampler delivered 32,768 paid words in 0.210 s parent-observed elapsed, with independent normalized contractions agreeing on all 55 registered observables. The largest absolute probability difference between C and the native oracle was 4.6e-15. C checked 229,376 ordered paid words across the exact and local sampler runs on both fixtures.
+
+| Referenced 3×3×4 route | Site upper TV | Edge upper TV | Long-range upper TV | Mixing gate |
+| --- | ---: | ---: | ---: | --- |
+| Exact-width transfer | 0.016592 | 0.018451 | 0.018447 | Reference |
+| Work-matched compiled Gibbs | 0.021743 | 0.025194 | 0.024073 | Pass |
+| Twin PT | 0.038178 | 0.039512 | 0.039718 | Pass |
+| Twin PT-ICM | 0.028762 | 0.032592 | 0.031182 | Pass |
+
+All three approximate controls passed the finite accuracy and mixing gates on the referenced fixture. Work-matched Gibbs had the smallest upper TV of the approximate methods in all three families and used about 3.716 s parent-observed elapsed, versus 6.235 s for PT and 7.317 s for PT-ICM.
+
+On 4×4×4, the named dense F64 representation needs 32 GiB for a single separator row. Exact execution was refused before allocation under the frozen 512 MiB live-tensor and 768 MiB process caps. The primary data therefore provide mixing diagnostics and between-method agreement. All three routes passed the registered sector diagnostics. PT-ICM improved the cold label-0 ESS from 1,664 under PT to 3,225, and used 15.370 versus 14.092 s parent-observed wall time. The largest observed long-range TV between PT and PT-ICM was 0.031372. This is a pairwise diagnostic on samples with unknown target error.
+
+At cold beta, 18,487 of 156,672 PT-ICM proposals were proper components, 92,293 exchanged the entire disagreement set, and 45,892 were empty. In 948 of 1,232 recorded cold snapshots the disagreement graph was connected, and the mean disagreement count was 45.52 of 64 sites. The fixture directly measures increased proper-component work relative to Wave 102 and persistent connected components. The primary width refusal is scoped to the declared implementation and caps. Wave 104 advances zero physical gates and adds zero canonical C_verified credit.
