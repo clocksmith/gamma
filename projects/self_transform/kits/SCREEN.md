@@ -118,6 +118,19 @@ Only `questions.jsonl` goes to Jupiter: no catalog, no key. `count` loads no mod
 - **The drawn catalog** has 200 machines, 615 revisions, 3,050 kits, 189 exceptions and 152 withdrawn kits. There are 11,010 solved cases and 32 requests.
 - The scripts ran as published in commit b55847d1, and all 23 pinned files fit on Jupiter.
 
+## After the test
+
+**The test ran once, on 2026-12-27 from 16:19 to 16:45 ET. All 32 answers could be used. Nothing is marked yet.** These hashes were pushed before the marker ran.
+
+| File | sha256 |
+| --- | --- |
+| answers.jsonl, Inkling's 32 answers | `2d6a0e4103dbe860c21f103d134cf49a4652bd9e33efe65dd7e1e8ccfc64e3c3` |
+| reader.json, the kits that the program found from them | `e89a43be3aac023135feb5cf753d98c7a919d72c6e7954f64969ac9e41d6c954` |
+
+- **Every answer ended, was one JSON object with the four keys, and named a machine that the catalog holds.** None had a thought.
+- **Cost:** 27,609 tokens read and 1,180 steps written, in 25 minutes 39 seconds with loading, at most 30.7 GB of memory. The forecast was 28 to 33 minutes.
+- The questions, the catalog, the key and `lookup`'s answers still have the hashes pushed before the test, on both machines.
+
 ## Limits
 
 - **The catalog and the wording are ours.** A stop or a pass speaks for this made-up task only.
