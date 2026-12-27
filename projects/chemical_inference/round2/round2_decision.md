@@ -1,6 +1,21 @@
 # Triangle 6 Round 2
 
-**Wave 6 computational checks are complete and Wave 7 has started.** Neither gate has qualified evidence. The old ledger priced batches of individually verified states. The continuation tests a different deliverable, one useful distribution in RAM after a single aggregate boundary read. The [project gates](../GOALS.md#gates) apply. Gate A tests whether the physical model delivers the requested distribution. Gate B screens for a matched gain on any declared axis, with measurements or equivalent qualified evidence needed to support a gate claim.
+## Executive synthesis
+
+**Neither Gate A nor Gate B has qualified evidence.** The trained-head work has independently reproduced CPU simulations that follow native token histories and account for rail charge, missing events, and modeled arrivals. The desk preregistrations specify measurements for a future qualified lab test. The closest measured digital baseline is the one-core token service. Hardware fidelity, end-to-end physical cost, and a measured GPU baseline for that same service remain open.
+
+The earlier canonical C_verified work prices exact silicon-verified state IDs in RAM. Round 2 also tests histograms, scalar confidence bounds, probability vectors, and sampled native tokens. Each comparison uses its own output contract, with failed attempts and completeness accounted for at that boundary. Independent draws from a matched distribution can return different tokens. The sampled-token ledger reports a service diagnostic and supplies no exact-state verification credit. [Project gates](../GOALS.md#gates) · [Canonical scorer](../full_ledger/scorer.py) · [Evidence and artifact pins](round2_report.json)
+
+| Waves | Matched deliverable and evidence | Decision implication |
+|---|---|---|
+| [1–8](#wave-1-inference-and-scaling-results) | Aggregate distributions in RAM and separately verified Potts candidate IDs. Measured GPU module-rail runs and native CPU comparators exposed a unary shortcut and sensitivity to relaxed cutoffs. Modeled capture, lot shifts, and mixed-context receiver aliasing could obscure the underlying distribution. | A structured exact solver belongs in the comparison wherever it applies. Modeled conditional 10× rows do not supply a wall-plug result or establish matched readout. |
+| [9–21](#wave-9-results) | Exact label vectors and blind distinct-output batches in RAM. On the registered 65,536-label, one-second contract, the two-slice CPU policy completed 4/32 queries and paid 6.657 seconds per complete batch. Independent full-factor and byte checks replayed the credited outputs. | A physical witness route must pay for acquisition, capacity, resets, missed deadlines, deduplication, expansion, and exact checking. Seeded retention and a modeled terminal selector supply no spontaneous physical yield. |
+| [22–34](#wave-22-results) | One aggregate log partition ratio at matched confidence. Exact thin-strip and local references qualified selected cases. The measured K=6, 13×13 local scalar control delivered a 0.0864-nat half-width in 0.183 s median wall time. Harder width-12 and full-size seam estimates lacked a certified target interval. | Equilibrium, programmed routing, eligible events, and readout transfer require independent qualification. Capture or brightness changes can imitate the target without changing the physical equilibrium. |
+| [35–42](#wave-35-results) | Real Gemma restricted-head CPU models with signed trained weights, calibration-only bias, complete two-token support, and real eight-token CPU rollouts. Wave 41 gave 0.09386 nats of mean summed KL for modeled regulated K64 on sampled FP16 prefixes. Wave 42 separated detector transfer and finite-count loss from settling. | A [nanogap desk preregistration](#wave-38-results) supplies a state-observation test. The restricted menu and modeled count fields constrain the inference claim. Device transfer, accurate bias, and physical state identification remain open. |
+| [43–47](#wave-43-results) | First-arrival sampled-token simulation and measured one-core native token service. The modeled ramp and physical quench reduced collision loss while preserving full-guard accounting. At illustrative T=60 µs the K64 modeled clean-conditional monitor time was 26.712 µs, versus an 8.444 µs CPU full-service mean. | A single emitted address still needs parallel drive, observation, arbitration, and reset. The desk test separates source generation, arrivals, recorded events, and checked RAM. No measured physical latency, energy, or pricing is available on that same service. |
+| [48–50](#wave-48-results) | Trained K256 resident weights and a matched digital-head fallback on fixed prefixes. Wave 49 completed 12/12 modeled resident routes per arm, with 0/12 full paired FP16 agreements in each. On 48 fixed offers in Wave 50, zero dark gave 0.06025 nats of mean four-step conditional KL at both drives. The inherited dark rate gave 0.87668 at D=8 and 0.59247 at D=32. | Higher drive diluted modeled dark-origin events and reduced clean four-offer yield. The next CPU test checks transfer to K1024. The physical test still needs independent source, arrival, receiver, and checked-RAM logs. |
+
+The decisive physical test is the [Wave 47 protocol](#wave-47-desk-requirements). It calls for independent source, arrival, receiver, and checked-RAM records under the same registered sampling service, with reset, latency, and wall-plug energy charged across all attempts. The next CPU check reuses archived trained operands at K1024 and tests whether the dark attribution survives width expansion.
 
 ## Which workload to try first
 
@@ -710,3 +725,26 @@ The independent model audit reproduced 132 unique resident receipts, 33,792 mode
 ## Wave 50 started
 
 The next bounded CPU test reuses all 48 already reached digital reference prefixes at both D values and five predeclared absolute dark rates. It checks the nominal dark-rate bridge on the 40 previously evaluated terms per arm and computes the other eight from already recorded digital states. It measures the sensitivity of conditional mark fidelity and the full fate partition without new backbone inference. The milestone publication will add a first-page synthesis preserving the exact-state, aggregate and sampled-token contracts throughout Round 2.
+
+
+## Wave 50 results
+
+The three CPU replays checked 48 archived digital reference-prefix offers at 41 distinct reached states. The 12 fixed four-offer routes were evaluated under two signal drives and five absolute dark rates, for 480 offers and 122,880 conditional mark probabilities. The nominal-rate replay recovered the 40 available Wave 49 diagnostic entries per drive. The other eight per drive were evaluated from archived reference states. The diagnostic cap in Wave 49 and its free-running results retain their original coverage.
+
+The model attributes each collision-free mark to the signal or to spatially uniform dark events. The two drives have the same signal-only mark proportions on these rows. With zero dark the conditional mark distributions coincide. At the inherited rate, the fraction of accepted marks attributed to dark events is 25.26% for D=8 and 18.00% for D=32, pooling acceptance mass across the 48 offers. The conditional improvement at higher drive follows from that change in mixture. Increased exposure reduces the chance of four collision-free deliveries on the fixed routes, including at zero dark.
+
+Means are over the 12 fixed routes. Each KL value sums four terms in nats. All-attempt KL includes timeout and ambiguity. Four-offer delivery is the product of modeled valid probabilities at the four fixed prefixes.
+
+| Dark per site per T | Conditional KL D=8 | Conditional KL D=32 | All-attempt KL D=8 | All-attempt KL D=32 | Four valid D=8 | Four valid D=32 |
+|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 0.060248 | 0.060248 | 0.114410 | 0.121209 | 0.947287 | 0.940995 |
+| 0.0003125 | 0.143441 | 0.113498 | 0.199073 | 0.176520 | 0.945898 | 0.939061 |
+| 0.000625 | 0.240386 | 0.175913 | 0.297566 | 0.241038 | 0.944435 | 0.937092 |
+| 0.00125 | 0.446958 | 0.310128 | 0.507465 | 0.379577 | 0.941301 | 0.933056 |
+| 0.0025 | 0.876681 | 0.592470 | 0.944655 | 0.671004 | 0.934303 | 0.924630 |
+
+At the inherited rate, the mean modeled monitor time per offer was 0.40220T at D=8 and 0.28939T at D=32. The ledger retains drive, per-bank fanout, reset, guard and quench obligations for all offers, and the expected downstream checks on delivered marks. Independently timed source and arrival traces, physical handoff into checked RAM, and end-to-end wall power remain open. Neither gate advances.
+
+## Wave 51 scope
+
+The next fixed-reference CPU test uses the same archived hidden values with the frozen trained K1024 operands and the full K1024 digital reference. It checks fixed-total versus fixed-per-site signal and dark conventions, reproduces K256 anchors, and charges all 16 synchronized 64-site banks. The paid digital-head fallback uses the same K1024 task inputs. Physical timing and energy remain subject to the Wave 47 measurement protocol.
