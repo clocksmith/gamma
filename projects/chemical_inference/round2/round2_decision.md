@@ -2698,3 +2698,62 @@ C independently reproduced 216 rated threshold cells. Every cell missed the join
 | 25,650 | 5,753,733,483 | 9147.855302 |
 
 At USD 250 the N36 case requires 68,104,738 batches at 1 ms per mixing wave, and at 10 ms the non-preparation floor rules out finite preparation amortization. The 216-site USD 250 case would require 1,604,654 batches at zero mixing and retry under the rated inputs and remains target-censored. The wave supplies measured CPU service time and a single exact-visible observation. Device wall energy and matched verified yield remain unmeasured. Physical and canonical C_verified credit remain zero.
+
+## Wave 110 results
+
+### Exact boundary-visible result on open binary slabs
+
+The eight-category head evaluates s0 + 2(s0 XOR s15) + 4(s3 XOR s12) on the front boundary, and the complete digital output is one 64-byte vector. Normalized binary tensor contractions qualified exact target vectors for all four 4×4×L slabs through 256 sites. Each separator vector used 512 KiB. C independently recounted the full head table and all four native boundary rows. The largest probability discrepancy was 1.67 × 10⁻¹⁶ and the largest log-partition discrepancy was 1.14 × 10⁻¹³.
+
+| Compiled PT-ICM run | Paid wall s | Point TV | Empirical upper TV | All nine diagnostics | Joint gate |
+| --- | ---: | ---: | ---: | --- | --- |
+| K2_4x4x4, 2,048 reads/history | 5.823677 | 0.023077 | 0.054357 | Pass | Miss |
+| K2_4x4x8, 2,048 reads/history | 11.796494 | 0.043230 | 0.120135 | Miss | Miss |
+| K2_4x4x12, 2,048 reads/history | 20.236327 | 0.040167 | 0.110327 | Miss | Miss |
+| K2_4x4x16, 2,048 reads/history | 24.986257 | 0.017548 | 0.089417 | Pass | Miss |
+| K2_4x4x4, 4,096 reads/history | 10.705812 | 0.010324 | 0.032663 | Pass | Pass |
+| K2_4x4x8, 4,096 reads/history | 21.731070 | 0.047363 | 0.105728 | Pass | Miss |
+
+Both 4,096-read runs replicated their paid 2,048-read prefixes in the same seed. The 64-site extension was the only joint pass. All four fixtures had a point estimate within 0.05 TV on the first paid window. The uncertainty margin blocked the joint accuracy claim at all larger sizes within the tested service budgets.
+
+### Scalar-energy two-bath result on the same visible output
+
+| Hidden sites | Assumed rate | Point TV | Empirical upper TV | Visible mixing |
+| ---: | ---: | ---: | ---: | --- |
+| 64 | 180 kHz | 0.031024 | 0.122760 | Miss |
+| 64 | 360 kHz | 0.011737 | 0.057788 | Pass |
+| 64 | 720 kHz | 0.012390 | 0.060364 | Pass |
+| 128 | 180 kHz | 0.005093 | 0.150204 | Miss |
+| 128 | 360 kHz | 0.004560 | 0.131879 | Miss |
+| 128 | 720 kHz | 0.071873 | 0.162998 | Miss |
+
+The scalar PT port preserved the 64-site Wave 108 native parity controls. All six CPU-modeled runs charged both banks. None passed the visible joint gate. At 128 sites the 4× run had orientation-only TV 0.068665 and parity-only TV 0.006386. Marginalizing the hidden layer still leaves the registered orientation bit sensitive to sector trapping.
+
+### Rated conversion boundary and matched digital control
+
+All 648 rated PT-ICM cases missed 10× in the two units at one million paid batches. The qualified 64-site case at USD 250 and zero mixing and retry requires 15,560,840 paid batches or 94.08824 baseline CPU seconds at one million batches. The boundary-only model removes nonboundary converter reads while retaining latent drive, occupancy, aggregation, shared allocation and verification. Here the same USD floor binds the matched internal-response case. The 192- and 256-site USD 250 zero-mix boundaries are 5,841,631 and 4,454,767 paid batches, respectively. Their measured PT-ICM outputs missed the joint test.
+
+An exact digital route computed and checked the same 64-byte vectors across all four fixtures. Median standalone wall times were 0.307, 0.378, 0.440, and 0.504 s from 64 to 256 sites. Substituting these exact digital timings leaves no finite preparation horizon in either readout variant under the tested ratings, even at zero mixing and retry. The measured service is CPU-only. Device wall energy and verified physical yield remain unavailable.
+
+### Waves 101–110 synthesis
+
+| Wave | Evidence | Scope of the result |
+| --- | --- | --- |
+| 101 | Modeled ln64 rail and reach matched the nominal ideal on 24/24 vectors. Three-tensor exact K16 width 6 fit 384 MiB. | Readiness faults and physically achieved settling remained open. Exact transfer restored the capped digital reference. |
+| 102 | Strict/ideal receipts matched byte-for-byte for the tested isolated stresses. The native bridge delivered 16 IDs in 48 slots. Twin PT-ICM improved the width-6 full-state benchmark. | Qualified emulator scope and a bounded CPU bridge. The width-6 approximate controls missed finite and mixing gates. |
+| 103 | The centered bridge delivered 32/32 native baseline outputs and the uncentered route delivered 0/16. Exact line-conditionals checked on 118,098 entries, with finite misses on the benchmark. | Centering and paid host work matter. A correct local or block kernel can miss the finite workload gate. |
+| 104 | Joint held stress scored 24/32 per sign versus 27/32 digital. The warmer K4 3×3×4 Gibbs, PT and PT-ICM controls passed. | Held task comparison remained small. K4 4×4×4 target accuracy was censored by the dense transfer cap. |
+| 105 | One retry recovered the six invalid held items. Compiled CDF won setup-inclusive repeated draws. In cold 3D, small K4 PT-ICM passed the legacy gates. | Finite retry incidence and CPU component ceilings remained workload-specific. The physical envelope was frozen. |
+| 106 | Corrected DAQ-ingest replay retained 672 synthetic offers. All eight exact constant-beta accuracy rows and all twelve cold mixing rows missed. | The scoped software boundary was verified. No device latency, inlet energy or verified rate was measured. |
+| 107 | Periodic warm pulses passed six cold-sector screens and every referenced finite row missed. All 432 loaded 256-die rated scenarios failed even at zero mixing. | A phase-locked cold read can be biased. Preparation and book costs can bind independently of power. |
+| 108 | Poisson PT missed every cold mixing screen. AIS Kish ESS was 1.14–21.07 out of 32,768. The largest CPU horizon at N216 missed two probes. | The loaded-board zero-mix paired-unit budget required about 164 million paid batches or 9,149 rated CPU seconds at the original horizon. |
+| 109 | Binary 8× Poisson PT was an isolated narrow joint pass. Both projected Langevin arms missed. The N36 visible-only vector met the exact TV gate. | No monotone clock threshold was established. The visible-only rated scenario at one million paid batches remained outside the paired 10× gate. |
+| 110 | Exact visible reference qualified through N256. The N64 CPU extension passed, and all scalar Poisson visible runs missed the joint gate. | Boundary-only readout retained the rated shared floor. Exact digital transfer delivered matched vectors in under 0.51 s median on each slab. |
+
+M0 has a software-checked v2 receipt, modeled categorical conditioning and a locked prospective benchtop qualification envelope. Physical existence and fidelity remain unmeasured.
+
+M1 full-state results bind the tested fixture, clock regime and paid readout. Fixed-budget 180 kHz local variants missed the cold finite or mixing gates, projected Langevin failed on the chosen potential, and loaded-board rated economics remained outside the gate. The binary 8× case is a sampled accuracy-and-mixing pass at a modeled clock.
+
+M2 now has exact visible-only references through 256 hidden sites. A bounded PT-ICM service passed the registered joint screen at 64 sites only. At the tested ratings, zero nonboundary conversion alone leaves the paired 10× target blocked. The fast exact digital comparator leaves no finite reuse horizon.
+
+All three regimes retain zero physical and canonical C_verified credit for these CPU and rated-model results.
