@@ -773,3 +773,27 @@ The independent audit checked 864 common offers, 216 fixed route products, and 6
 ## Wave 52 scope
 
 The next bounded CPU check assesses partial transfer of the full-width mean reference across the 16 synchronized banks. It will reproduce the nominal and bank-local endpoints on the same K1024 offers, then vary a registered amount of leakage from each bank's local mean. It will track conditional fidelity, delivery yield, and dark-origin mass separately and retain the bank communication and reset obligations. The Wave 47 desk protocol still governs physical measurement.
+
+
+## Wave 52 results
+
+The CPU test held the same 48 digital reference offers at 41 reached states and all 1,024 trained marks fixed. Each candidate subtracts the global score mean plus a fraction α of its own bank's local-minus-global mean, before applying the periodic halo. α=0 uses the global mean. α=1 uses each bank's local mean. The model keeps the same affine gain, clock, guard, and quench. The inherited-dark endpoints at both drives reproduced Wave 51 independently.
+
+All four cohort mean conditional KL curves increased at every sampled step. The first nonzero tested leakage, α=0.125, added at least 0.1 nats at both drives and both dark totals. The table reports the mean four-term conditional KL in nats and the first sampled α with at least 0.5 added nats. The sample grid gives sensitivity points without specifying a physical tolerance or a crossing between points.
+
+| D | Total dark per T | α=0 | α=0.125 | α=0.25 | α=0.5 | α=1 | First α with +0.5 nats |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 8 | 0.16 | 0.27998 | 0.38843 | 0.56778 | 1.15596 | 3.28828 | 0.5 |
+| 8 | 2.56 | 3.42239 | 3.70996 | 4.04522 | 4.85087 | 6.93847 | 0.25 |
+| 128 | 0.16 | 0.15849 | 0.25928 | 0.43285 | 1.01531 | 3.16300 | 0.5 |
+| 128 | 2.56 | 1.32981 | 1.55374 | 1.83980 | 2.59753 | 4.79796 | 0.25 |
+
+Mean all-attempt KL and modeled four-offer availability also rose along each of the four curves. At the inherited dark rate, four-offer availability rose from 0.88011 to 0.88523 at D=8 and from 0.84530 to 0.86576 at D=128 as leakage went from 0 to 1. Individual offers had 18 adjacent comparisons with declining conditional KL across the four curves. The zero-dark D=8 control increased mean conditional KL from 0.09413 to 3.07225 nats with full leakage, so dark mixing accounts for only part of the distortion.
+
+Removing the inter-bank halo at D=128 with half leakage and the inherited dark rate changed conditional KL from 2.59753 to 2.58974 nats. Two separately frozen uniform-reference controls added +0.10 and +0.25 pre-gain score units to the reference to be subtracted, at D=8 with zero leakage and inherited dark. Conditional KL rose from 3.42239 to 3.50605 and 3.63268 nats, respectively. Those are different interventions on the same fixture.
+
+The seats compared 1,104 common offers, 276 fixed route rows, and 1,130,496 values in each of the conditional and unconditional mark arrays. The host replay covered their union of 25 settings, including both uniform offsets. The ledger retains the planned 1,024 observed sites, 16 local partial references, at least 15 bank merges and the periodic link obligations before readout, guard, and reset. Independently measured per-bank reference errors and the physical wall-clock, energy, and checked-RAM boundary remain open. Neither gate advances.
+
+## Wave 53 scope
+
+The next CPU test evaluates a two-stage trained K1024 sampler that first chooses among 16 banks and then activates the chosen 64-site bank. It checks exact digital bank log-sum-exp factorization and prospective bank summaries against the flat reference. It prices summary acquisition, both race stages, handoff, and unsuccessful attempts. Bank-dependent second-stage acceptance contributes to the full native-token and failure law.
