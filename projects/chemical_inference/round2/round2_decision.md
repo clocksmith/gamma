@@ -631,3 +631,32 @@ The independent challenge found 79.92% fixed-route availability with one-bin tra
 ## Wave 46 started
 
 The full-system diagnostic prices one sampled native token and status delivered to RAM, with a predeclared fidelity and verification protocol. It compares CPU timing at K=64, 256 and 1,024 with modeled physical preparation, parallel drive, waveform and quench, monitoring, arbitration, banked dies, reset and digital handoff. Device yield at larger K and matched GPU sample timing remain evidence gaps. Historical normalized-vector measurements retain their original service boundary. Canonical C_verified requires identical verified output-state IDs. The stochastic diagnostic will report comparative budgets independently of that canonical gate until an exact compatible output contract and matched measurements exist.
+
+
+## Wave 46 results
+
+The measured comparator used one Orin CPU core and a resident trained head. It converted each FP16 hidden input, computed the head and rounded logits to FP16, sampled via stable softmax, and wrote a native token and status to RAM with request, provenance and support checks. A separately timed packing step produced resident FP32 weights from the pinned FP16 operands. The same 256 prefix offers were used at each K, with nested trained menus. Independent replay verified 63,744 sampled receipts across 5,376 timed groups. Maximum total variation from the reduced-precision reference across the timed kernel variants was 2.47 × 10⁻⁵.
+
+| K | Warm full single-request mean / median, µs | Warm full batch-32 mean per request, µs | Warm sampling-only single-request median, µs |
+|---|---:|---:|---:|
+| 64 | 8.444 / 7.200 | 4.248 | 0.608 |
+| 256 | 28.748 / 27.744 | 15.178 | 2.048 |
+| 1,024 | 114.449 / 112.656 | 61.152 | 7.744 |
+
+Batch-32 figures divide the timed group intervals by checked requests. They measure in-service throughput while operands are resident, with scheduling and packing reported separately. The historical GPU Ising, Potts and normalized-vector timings cover different service boundaries. Matched GPU sample-service measurements are absent.
+
+At K64, the Wave 45 quench model gives a collision-free opportunity on 98.29% of offers. At an illustrative deadline T=60 µs, monitoring alone takes 26.776 µs per attempt, 26.712 µs conditioned on a clean delivery, and 27.241 µs of paid monitoring per clean opportunity. The CPU warm full single-request mean is 8.444 µs. To reach a 10× serial latency screen at the latter benchmark, the modeled monitoring time budget is at most about 0.844 µs, before drive, clock distribution, reset and RAM service. The equivalent T ceiling is about 1.86 µs if the model retains its dimensionless race and yield when scaled. That change requires a new physical rate and timing witness.
+
+| K | Ideal disjoint contexts on 4,096 sites | Contexts needed for modeled 10× monitor-only throughput at full duty | Contexts needed at 47.5% duty |
+|---|---:|---:|---:|
+| 64 | 64 | 65 | 136 |
+| 256 | 16 | 20 | 42 |
+| 1,024 | 4 | 5 | 11 |
+
+The throughput screen uses the measured full batch-32 CPU interval and independent complete K-wide contexts. The K256 and K1024 rows assume 90% clean opportunity yield and borrow the K64 monitor time for sensitivity. Actual wider-K physical fidelity, timing and yield remain unknown. Four or sixteen synchronized 64-site banks in a wider context must coordinate one global winner, guard and reset. They supply one context rather than four or sixteen independent throughput lanes. The 4,096-site count is layout arithmetic, with no allowance for hardware area, drift or failures. All sites still incur score drive, clocked observation and actuation. Host, banks, clocking and verification add time, energy and costs outside the monitor-only estimate.
+
+Two independent draws from the same frozen K64 FP16 laws match native token IDs only 50.56% on average. Identity and provenance checks make a sampled-token service auditable while leaving the sampler's distribution to separate validation. The sample-service diagnostic does not establish the canonical exact target-ID contract. Matched measured device wall-plug energy and USD costs remain unavailable, and neither gate advances.
+
+## Wave 47 started
+
+The next desk-only work converts the timing and accounting gaps into a measurement and falsification plan. It separates proof of the physical rate law and collision observer from scaled service economics. The first joint witness must distinguish actual signal extinction from late-arriving or hidden events and quantify repeated reset and carry. The plan also specifies what a complete device and wall-meter comparison would need to record. A qualified lab and separate authorization are required for physical execution.
