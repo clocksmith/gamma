@@ -3,7 +3,7 @@
 North-star link: [G4](../GOALS.md#g4-specialization) needs a skill that a weight change adds and that stock Inkling with cheap help doesn't have. This asks the cheap help first.
 Headroom check: [the count](COUNT.md#after-the-count)'s best ordinary classifier got 280 of 320, which is 28 in 32. In the planning scenario of 300, training would win 2 more in 32.
 
-**Up to seven tries at the same 32 messages, the cheap ones first. As soon as one gets 30 right, the idea stops. Nothing is trained.** [Practice is done and the questions are written](#after-practice-and-the-questions). Nothing is marked yet.
+**Up to seven tries at the same 32 messages, the cheap ones first. As soon as one gets 30 right, the idea stops. Nothing is trained.** [The first four are marked](#after-the-first-marks): 27, 29, 28 and 27. None got 30, so the thought runs next.
 
 **What it can't show:** how much an adapter would gain, or that there is room for one. Two messages in 32 are too few for that. If no rival gets 30, that is all we know, and it only earns a new decision. In the planning scenario an adapter would get about 30 itself.
 
@@ -124,6 +124,21 @@ So the SVM alone would stop the idea about one time in five, if 280 of 320 is it
 - **Every answer was one number from the list and nothing else.** None had a thought.
 - **Cost:** 700 tokens read once, 4,319 read beside them and 64 written, in 11 minutes 45 seconds with loading. That is 14.2 seconds a question without loading, and at most 38.2 GB of memory.
 - The questions still have the hash pushed before, on both machines.
+
+## After the first marks
+
+**The three free rivals got 27, 29 and 28 of 32, and stock Inkling at once got 27. None reached 30, so the screen goes on with the thought.** Each marker ran once, on files whose hashes stand above.
+
+| Rival | Right of 32 |
+| --- | ---: |
+| `nearest` | 27 |
+| `five` | 29 |
+| `svm` | 28 |
+| `once` | 27 |
+
+- **Against each free rival, `once` repaired one answer.** It lost one that `nearest` had right, three that `five` had right and two that the SVM had right.
+- **For each message, Inkling saw the same five solved messages that voted in `five`.** Their plurality, with ties going to the nearest, got 29 of 32. Inkling with those five and all 77 intents got 27.
+- **Nothing here is about an adapter.** The best so far is 29, and 32 messages can't tell 27 from 29 with any safety.
 
 ## Limits
 
