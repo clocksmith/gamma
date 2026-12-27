@@ -71,7 +71,7 @@ The rival is 20 minutes cheaper than the thought and buys nothing with them. The
 - Both receipts name the published hashes of their questions and answers, the arm at once with the answer opened, and the plan's limits. The four second asks are rows of the frozen second form, for exactly the replies that were still the old function.
 - **Even if both unknown replies were right, the thought would lead by at least 2.** One was cut, and one ran over the marker's time limit.
 - **"The thought leads" can still be wrong.** By [the plan's sums](RIVAL.md#the-rule), a rival that is right 4 times in 10 loses 17 times in 100, if its replies are independent and none is unknown. This one had none confirmed right.
-- **The two sentences were written after we saw how these ten fail at once.** That favours the rival, and it still got none.
+- **The two sentences were written after we saw how these ten fail at once.** That favours the rival, and it still got none confirmed right.
 - **The thought is only compared because it passed.** That favours the thought: its 4 of ten may be partly luck.
 - A thought with the rival's sentence is a third way that nobody has tried.
 - "Right" means that the commit's tests pass. The host had read the thought's replies to the same ten, so its reading of the rival's wasn't fresh. It read each last reply before seeing a verdict.
