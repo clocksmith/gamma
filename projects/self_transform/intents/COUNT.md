@@ -3,7 +3,7 @@
 North-star link: [G4](../GOALS.md#g4-specialization) needs a skill that a weight change adds and that cheap help doesn't have. Here only decided cases define the answer, so nobody can write it down as rules.
 Headroom check: this count is the first half of it. It asks whether ordinary classifiers leave at least 30 of 320 messages. The second half would ask stock Inkling.
 
-**No model runs, and a pass earns no training.** We sort public customer messages into three parts, fit three ordinary classifiers and count. The rule is the reviewer's, and it was fixed before the files were opened for this count. The count hasn't run yet.
+**No model runs, and a pass earns no training.** We sort public customer messages into three parts, fit three ordinary classifiers and count. The rule is the reviewer's, and it was fixed before the files were opened for this count. [It ran](#after-the-count): the best classifier got 280 of 320, so no stop holds.
 
 ## The messages
 
@@ -46,6 +46,42 @@ Ties go to the nearest message, then to label order. Cosines are rounded to 12 p
 It also reports the groups, the fitting supply for each label, conflicting labels, how often the rivals disagree, how often the right label is among the five nearest, and the tokens of the label names and of one example for each label. **Of the later 32 it shows only the total.** Their labels stay hidden until that screen's prompt is frozen. For the same reason no other part is shown by label, because the set's totals are public and the 32 would follow by subtraction.
 
 **A pass shows room above these three rivals only.** It earns a plan for the screen with stock Inkling.
+
+## After the count
+
+**The count ran once, on 2026-12-27 at 17:10 ET, after this plan was pushed. No stop holds: the best ordinary classifier got 280 of 320, and the ceiling leads it by 40. That earns a plan for the screen with stock Inkling, and no training.**
+
+| Rival | Right of 320 |
+| --- | ---: |
+| Nearest | 234 |
+| Five | 250 |
+| SVM | 280 |
+
+- **Where they differ:** the three don't all agree on 83 messages, and all three are wrong on 33. The SVM is right on 51 that the nearest message misses and on 35 that the five miss, and each of those is right on 5 that the SVM misses.
+- **The right label is among the five nearest for 286 messages.**
+
+**The three stops**
+
+| Stop | What was counted | Holds |
+| --- | --- | --- |
+| Supply fails | The sealed test holds 3,079 groups, and every label has 33 to 182 fitting messages, 122 in the middle | no |
+| Everything fits a prompt | All examples once and the longest request take 225,712 of Inkling's tokens, against 8,192 | no |
+| Too little room | The ceiling of 320 leads the SVM by 40, and the rule asked for 30 | no |
+
+- **The split:** the 10,003 training messages form 9,999 groups. Seven also occur in the test and were dropped. Of the other 9,992, 320 went to this count, 32 to the later screen and 9,640 to fitting. No group has conflicting labels.
+- **Tokens:** the 77 label names take 540, one example for each label 1,804, and the longest message of the 320 takes 96.
+
+**What it leaves open**
+
+- **The SVM's 87.5% is about what the paper's fixed BERT gets.** At 300 against 280, the projected net lead is 2 in 32. The later screen tests whether any rival gets 30. It can't measure an adapter's gain.
+- **Nothing here is about stock Inkling,** or about a classifier on its states.
+
+Later steps are checked against this split. The work folder stays private.
+
+| File | sha256 |
+| --- | --- |
+| parts.json, the three parts | `4c595a910106c6b825c6bb6d4d55b06e0eb7f42fb2a646f9a5ba1a483eafa533` |
+| rivals.json, the counts above | `bfc8b9bc1414608539188f45fa8e5802ad6fd12e8e2ddfb7a9914f8165036eaa` |
 
 ## Limits
 
