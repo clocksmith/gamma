@@ -25,11 +25,13 @@ new Qwen prompts. A separate [population experiment](autonomous/population_notes
 tests one input write and a single batch of up to four reads. Both remain
 development studies. Neither beat the applicable digital control overall.
 
-The [whole-answer screen](autonomous/layout_cases.py) asks whether a learned
-score can identify good reconstructions without seeing the missing cells.
-This is a small digital control for the cost of finding and checking a
-candidate. The system sees only which character positions are occupied.
-It does not generate text.
+**The learned score favored the wrong reconstruction over the original in
+all 199 cases where the two differed.** The [whole-answer screen](autonomous/layout_decision.md)
+tested 222 masked layouts. On the 111 larger gaps, exact optimization yielded
+8 useful reconstructions, compared with 33 for a vote among similar training
+examples. We stopped this approach. This digital test predicts which
+character positions are occupied. It does not generate text or measure
+chemical performance.
 
 ## For an outside reviewer
 
@@ -149,7 +151,7 @@ The owner started Triangle 6 on 2026-12-24 ([GOALS](GOALS.md#owner-decisions)).
 
 - **Goal.** The digital stage of PICK #128: decide whether any chemical design for inference is worth a qualified laboratory's bench test, and name that test.
 - **Finish line.** The first item of the [finish line](GOALS.md#finish-line): gates G1 and G2 passed or failed on frozen, hashed cases, every ledger number sourced or flagged, and the G3 decision written and attacked.
-- **Digital work on 2026-12-26.** The [two Orin pilots](autonomous/README.md) are complete. For the whole-answer screen, 6A builds the solver and 6C scores it on Orin. The coordinator supplies the cases and checks the results. Separately, 6B works from the protocol alone on Mercury to check the original mathematics and build an independent reference implementation.
+- **Digital work on 2026-12-26.** The [two Orin pilots](autonomous/README.md) are complete. For the whole-answer screen, 6A built the solver and 6C scored it on Orin. The coordinator supplied the cases and reproduced the results. Separately, 6B works from the protocol alone on Mercury to check the original mathematics and build an independent reference implementation.
 - **Inputs for the screen.** From [the pilot commit](https://github.com/clocksmith/gamma/tree/0d03f1a3f945f2ce99466fe16978c3d7eeddfdf5/projects/chemical_inference/autonomous), take 456 Python crops for training and 111 JavaScript and Markdown crops for evaluation. Cover two different rectangles in each evaluation crop for 222 paired tasks. Cells in one document are related. Only offline evaluation sees the hidden truth. Run `python3 autonomous/layout_cases.py` here to reproduce the input digest `6bab78e048f482c6913b771f73ef84a22304cd6ee00c942246825e3dd861aaaf`. The [input tests](autonomous/test_layout_cases.py) pin that digest and check for overlap.
 - **Independence.** The pilot shares a checkout and uses open development examples. It cannot pass the earlier gates. Study B5, the independent Model A/F oracle, holdout cases and the G3 challenge remain open. Keep those evaluations isolated under [the protocol](PROTOCOL.md).
 - **Limits.** Digital experiments only. No laboratory work, purchases, paid services, model downloads or deployments.

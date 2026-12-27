@@ -5,6 +5,32 @@ limited even a perfect drafter to 1–3 committed tokens in the first round.**
 In a separate synthetic test, keeping context helped, but a digital period
 predictor used fewer rounds. Neither experiment establishes a physical advantage.
 
+## Whole-answer reconstruction
+
+**Optimizing the learned score produced fewer useful answers than a vote
+among the seven most similar training examples.** We masked the same
+111 document crops twice. A useful answer preserved all visible cells
+and achieved at least 85% hidden-cell accuracy and 75% balanced accuracy
+across the classes present in the gap.
+
+| Hidden cells | Exact optimizer | Training-example vote | Local predictor |
+| --- | ---: | ---: | ---: |
+| 12 | 33/111 | 36/111 | 32/111 |
+| 40 | 8/111 | 33/111 | 33/111 |
+
+On the larger gaps, finding an optimum took about 701 µs on Orin.
+Checking the visible cells and computing the score took about 22 µs.
+Only the offline evaluator knew the missing cells. In all 199 cases
+where the optimum differed from the original, the model scored the
+optimum strictly higher. Faster search alone would still select a
+wrong answer in those cases.
+
+See the [decision and replay](layout_decision.md), [solver](layout_model.md),
+[inputs](layout_cases.py), [scorer](layout_score.py) and [report](layout_report.json).
+This development test evaluates a single learned patch model. Replays
+on Orin with Python 3.12 and Mars with Python 3.13 reproduced the same
+non-timing evidence digest. Timings varied by machine.
+
 ## Second experiment
 
 **Longer simulated evolution found more correct answers with the same terminal
