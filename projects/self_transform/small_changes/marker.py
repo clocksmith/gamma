@@ -2,7 +2,8 @@
 
 usage: marker.py one-function REPOSITORY COMMIT FILE
        marker.py separates REPOSITORY COMMIT FILE [--packages FOLDER] [--python PYTHON]
-       marker.py mark REPOSITORY COMMIT FILE REPLY.txt [--packages FOLDER] [--python PYTHON]
+       marker.py mark REPOSITORY COMMIT FILE REPLY.txt [--packages FOLDER] [--python PYTHON] [--report REPORT.json]
+       marker.py kit FOLDER
 Prints one line of JSON: `said`, and a `why` from REASONS. `one-function` also gives the function's name, its lines before and after, and its bytes.
 It never prints a file's text, a path, a test's name or what a test wrote. JavaScript (.js .mjs .cjs) and Python only.
 
@@ -10,15 +11,21 @@ The repository is only read. Tests run in a throwaway copy of the commit's tree,
 processor, no app, no write outside the copy, none of the caller's environment, and at most 60 seconds each. Every run gets a fresh copy and a
 fresh home. Nothing is installed. The copies share their blocks on the disk with the first one, so they take little room.
 
-A mark rests on the names of the tests that ran, so only node:test, vitest and Python's unittest count. With the true function the same tests have to pass
-twice, and nothing may be skipped. With the old one a test of these has to fail, by name and twice. A reply passes if exactly these tests pass.
-`separates` also tries functions that return nothing, that end the process and, if the true one is async, that never come back. All have to miss.
-`mark` calls a miss silent if the function fits, the file parses with it, it isn't the old one again, and a test fails by name.
---packages links FOLDER's node_modules into the copy, to read. vitest comes from there. --python names another Python.
+A mark rests on the names of the tests that ran, so only node:test, vitest and Python's unittest count. With the true function the same tests have to
+pass twice, and nothing may be skipped. With the old one the same tests have to run, and one of them has to fail, by name and twice.
+`separates` also tries functions that return nothing, that end the process and, if the true one is async, that never come back. Each test file that
+tells old from new has to catch all of them by itself. That is stricter than asking it of all test files together.
+
+`mark` says pass if exactly these tests pass, and fail if all of them ran and one failed. A fail is silent if nothing but the test shows it. It is not
+if the reply holds no such function or other code besides, if the file doesn't parse with it, or if it gives the old function back. `mark` says
+unknown if the run settles nothing: it took too long, or a test was skipped, cancelled or missing. It says can't run if the true function fails here.
+--report writes each test's name and what became of it with the reply. --packages links FOLDER's node_modules into the copy, to read, and vitest comes
+from there. `kit` prints a digest of its packages' names and versions, as the other uses do. --python names another Python.
 """
 import argparse
 import ast
 from collections import Counter, namedtuple
+from hashlib import sha256
 import json
 import os
 from pathlib import Path
@@ -47,22 +54,24 @@ REASONS = {
     'no test': 'no changed test file is left in the tree',
     'test language': 'a changed test file is of a kind that does not run here',
     'uncertified': 'a changed test file uses a plain script or another runner, or checks something outside its named tests',
-    'uncertain': 'the test files define tests that need not run, or a test is skipped, or one that a file names did not run',
+    'uncertain': 'a test file may hold tests that did not run: one is skipped or missing, or has a title twice, or sits in a function, or the runner has another name',
+    'indirect': 'a test file registers tests in a loop or under a condition',
     'package': 'the test does not pass with the new function, and a package is missing',
     'new fails': 'the test does not pass with the new function',
     'old passes': 'the test passes with the old function too',
-    'old unclear': 'with the old function no named test fails twice, but the test does not pass either',
+    'old unclear': 'with the old function not every test runs, or none fails twice by name, but the test does not pass either',
     'weak': 'the test also passes with a function that returns nothing, ends the process or never comes back',
     'round trip': 'the true or the old function does not come back whole from a code block',
     'unsteady': 'the same function passes once and fails once',
     'slow': 'a test takes over 60 seconds',
     'no function': 'the reply holds no such function in a form that fits',
     'several': 'the reply holds the function more than once',
+    'form': 'the reply holds other code besides the one function',
     'broken': 'the file does not parse with the reply in it',
     'unchanged': 'the reply gives the old function back',
     'fails': 'the test fails with the reply',
     'reply slow': 'the test takes over 60 seconds with the reply',
-    'unfinished': 'with the reply not every test runs to its end, though none fails by name',
+    'unsettled': 'with the reply a test is skipped, cancelled, missing or out of time',
 }
 # acorn is part of Node. Units are what can be replaced as a whole, with byte offsets. An `export` before one is not part of it.
 PARSE = r'''
@@ -85,30 +94,85 @@ walk(tree); console.log(JSON.stringify(units));
 '''
 
 
-# What a JavaScript test file is: does it use node:test or vitest and no other runner, does it define a function called test…, does it assert outside
-# any function, and which tests does it name in so many words? Comments and other text play no part.
+# Which runner does a JavaScript test file use, and can every test in it be found by reading? Each has to be a statement of its own, at the top or right
+# in the callback of a group or of a test, with a title used once, by the runner's own name. Comments and other text play no part.
 INSPECT = r'''
-const { parse } = require('internal/deps/acorn/acorn/dist/acorn'), text = require('fs').readFileSync(0, 'utf8'), from = new Set(), asserts = new Set(), names = [];
+const { parse } = require('internal/deps/acorn/acorn/dist/acorn'), text = require('fs').readFileSync(0, 'utf8');
 const options = { ecmaVersion: 'latest', allowHashBang: true, allowReturnOutsideFunction: true, allowAwaitOutsideFunction: true };
-let tree, own = false, loose = false; try { tree = parse(text, { ...options, sourceType: 'module' }); } catch { try { tree = parse(text, { ...options, sourceType: 'script' }); } catch { console.log('null'); process.exit(); } }
-const isTest = n => n?.type === 'Identifier' && /^[tT]est(?![a-z])/.test(n.name), isFunction = n => /Function/.test(n?.type), isAssert = x => /^(node:)?assert(\/strict)?$/.test(x);
-const root = n => n.type === 'MemberExpression' ? root(n.object) : n.type === 'CallExpression' ? root(n.callee) : n, required = n => n?.type === 'CallExpression' && n.callee.name === 'require' ? n.arguments[0]?.value : n?.type === 'MemberExpression' ? required(n.object) : null;
-const bind = n => n.type === 'Identifier' ? asserts.add(n.name) : n.type === 'ObjectPattern' && n.properties.forEach(p => bind(p.value ?? p.argument));
-const each = (n, f) => { for (const k in n) if (n[k] && typeof n[k] === 'object') for (const c of [n[k]].flat()) if (typeof c?.type === 'string') f(c); };
-const look = n => {
-  if (n.type === 'ImportDeclaration') { from.add(n.source.value); if (isAssert(n.source.value)) n.specifiers.forEach(x => asserts.add(x.local.name)); if (n.source.value === 'vitest') n.specifiers.forEach(x => ['expect', 'assert'].includes(x.imported?.name) && asserts.add(x.local.name)); }
-  if (n.type === 'ImportExpression') from.add(n.source.value);
-  if (required(n)) from.add(required(n));
-  if (n.type === 'VariableDeclarator' && isAssert(required(n.init))) bind(n.id);
-  if (n.type === 'FunctionDeclaration' && isTest(n.id) || n.type === 'VariableDeclarator' && isTest(n.id) && isFunction(n.init)) own = true;
-  if (n.type === 'CallExpression' && n.arguments.some(isFunction) && /^(test|it|only)$/.test(n.callee.name ?? n.callee.property?.name)) { const a = n.arguments[0]; if (typeof a.value === 'string') names.push(a.value); else if (a.type === 'TemplateLiteral' && !a.expressions.length) names.push(a.quasis[0].value.cooked); }
-  each(n, look);
+let tree; try { tree = parse(text, { ...options, sourceType: 'module' }); } catch { try { tree = parse(text, { ...options, sourceType: 'script' }); } catch { console.log('null'); process.exit(); } }
+const from = new Set(), asserts = new Set(), tests = new Set(), groups = new Set(), bound = new Set(), found = new Set(), callbacks = new Set(), open = new Set(), titles = [];
+let unsure = false, indirect = false, loose = false;
+const isFunction = n => /Function/.test(n?.type), isAssert = x => /^(node:)?assert(\/strict)?$/.test(x), isRunner = x => x === 'node:test' || x === 'vitest';
+const each = (n, f) => { for (const k in n) if (n[k] && typeof n[k] === 'object') for (const c of [n[k]].flat()) if (typeof c?.type === 'string') f(c, k); };
+const required = n => n?.type === 'CallExpression' && n.callee.name === 'require' ? n.arguments[0]?.value : n?.type === 'MemberExpression' ? required(n.object) : null;
+const names = n => n.type === 'Identifier' ? asserts.add(n.name) : n.type === 'ObjectPattern' && n.properties.forEach(p => names(p.value ?? p.argument));
+const take = (name, local) => { const kind = /^(test|it)$/.test(name) ? tests : /^(describe|suite)$/.test(name) ? groups : null; if (kind && name === local) kind.add(name); else if (kind) unsure = true; };
+const sources = n => {
+  if (n.type === 'ImportDeclaration') {
+    const x = n.source.value; from.add(x);
+    for (const y of n.specifiers) {
+      if (isAssert(x) || x === 'vitest' && ['expect', 'assert'].includes(y.imported?.name)) asserts.add(y.local.name);
+      if (isRunner(x)) y.type === 'ImportNamespaceSpecifier' ? unsure = true : take(y.imported?.name ?? 'test', y.local.name);
+    }
+    return;
+  }
+  if (n.type === 'ImportExpression') { from.add(n.source.value); if (isRunner(n.source.value)) unsure = true; }
+  if (n.type === 'VariableDeclarator' && isAssert(required(n.init))) names(n.id);
+  if (n.type === 'VariableDeclarator' && isRunner(required(n.init)) && n.init.type === 'CallExpression') {
+    bound.add(n.init).add(n.id);
+    if (n.id.type === 'Identifier') take('test', n.id.name); else for (const p of n.id.properties) p.type === 'Property' && p.value.type === 'Identifier' ? take(p.key.name, p.value.name) : unsure = true;
+  }
+  if (n.type === 'CallExpression' && required(n)) { from.add(required(n)); if (isRunner(required(n)) && !bound.has(n)) unsure = true; }
+  each(n, sources);
 };
-const top = n => { if (isFunction(n)) return; if (n.type === 'CallExpression' && asserts.has(root(n).name)) loose = true; each(n, top); };
-look(tree); top(tree);
-const other = [...from].some(x => /^(jest|@jest\/|mocha|ava|tap|uvu|jasmine|bun:test|@playwright\/test)/.test(x));
+sources(tree);
+// What a call registers: a test, a group or nothing.
+const registers = n => {
+  if (n.type !== 'CallExpression') return null;
+  const props = [], table = n.callee.type === 'CallExpression'; let c = table ? n.callee.callee : n.callee;
+  for (; c.type === 'MemberExpression'; c = c.object) props.unshift(c.computed ? null : c.property.name);
+  if (c.type !== 'Identifier') return null;
+  if (!tests.has(c.name) && !groups.has(c.name)) return props.at(-1) === 'test' && n.arguments.some(isFunction) ? 'test' : null;
+  if (/^(before|after|beforeEach|afterEach|mock|skip|todo)$/.test(props[0])) return /^(skip|todo)$/.test(props[0]) ? 'test' : null;
+  if (!props.every(x => /^(only|concurrent|sequential|each|for)$/.test(x))) { unsure = true; return null; }
+  if (/^(each|for)$/.test(props.at(-1)) !== table) return null;  // the call that only takes the table
+  return groups.has(c.name) ? 'group' : 'test';
+};
+const body = statements => { for (const s of statements) {
+  let n = s.type === 'ExpressionStatement' ? s.expression : null; while (n && (n.type === 'AwaitExpression' || n.type === 'UnaryExpression' && n.operator === 'void')) n = n.argument;
+  const kind = n && registers(n); if (!kind) continue;
+  found.add(n);
+  if (kind === 'test' && n.callee.type !== 'CallExpression') { const a = n.arguments[0]; titles.push(typeof a?.value === 'string' ? a.value : a?.type === 'TemplateLiteral' && !a.expressions.length ? a.quasis[0].value.cooked : null); }
+  for (const f of n.arguments.filter(isFunction)) { callbacks.add(f); if (kind === 'group') open.add(f); if (f.body.type === 'BlockStatement') body(f.body.body); }
+} };
+body(tree.body);
+const look = (n, inside, up) => {
+  if (isFunction(n) && !callbacks.has(n)) inside = true;
+  if (!found.has(n) && registers(n)) inside ? unsure = true : indirect = true;
+  if (n.type === 'FunctionDeclaration' && /^[tT]est(?![a-z])/.test(n.id?.name) || n.type === 'VariableDeclarator' && /^[tT]est(?![a-z])/.test(n.id.name) && isFunction(n.init)) unsure = true;
+  if (n.type === 'Identifier' && (tests.has(n.name) || groups.has(n.name))) {  // the runner's name may only be called, so that it gets no second name
+    let k = up.length - 1; const [p, key] = up[k];
+    const word = key === 'property' && !p.computed || key === 'key' && !p.computed && !p.shorthand;
+    let at = p, by = key; while (at.type === 'MemberExpression' && by === 'object') [at, by] = up[--k];
+    if (!word && !(at.type === 'CallExpression' && by === 'callee')) unsure = true;
+  }
+  if (n.type !== 'ImportDeclaration' && !(n.type === 'VariableDeclarator' && bound.has(n.id))) each(n, (c, k) => look(c, inside, [...up, [n, k]]));
+};
+look(tree, false, []);
+const root = n => n.type === 'MemberExpression' ? root(n.object) : n.type === 'CallExpression' ? root(n.callee) : n;
+const top = n => { if (isFunction(n) && !open.has(n)) return; if (n.type === 'ThrowStatement' || n.type === 'CallExpression' && asserts.has(root(n).name)) loose = true; each(n, top); };
+top(tree);
+const known = titles.filter(x => x !== null), other = [...from].some(x => /^(jest|@jest\/|mocha|ava|tap|uvu|jasmine|bun:test|@playwright\/test)/.test(x));
 const runner = other || loose || from.has('node:test') === from.has('vitest') ? null : from.has('vitest') ? 'vitest' : 'node';
-console.log(JSON.stringify({ runner, own, names }));
+if (!tests.size || new Set(known).size < known.length) unsure = true;
+console.log(JSON.stringify({ runner, unsure, indirect, names: known }));
+'''
+# The syntax tree without places, and so without spaces, comments and kinds of quotes. What stands inside a text counts.
+SHAPE = r'''
+const { parse } = require('internal/deps/acorn/acorn/dist/acorn'), text = require('fs').readFileSync(0, 'utf8');
+const options = { ecmaVersion: 'latest', allowHashBang: true, allowReturnOutsideFunction: true, allowAwaitOutsideFunction: true, checkPrivateFields: false };
+let tree; try { tree = parse(text, { ...options, sourceType: 'module' }); } catch { tree = parse(text, { ...options, sourceType: 'script' }); }
+console.log(JSON.stringify(tree, function (k, v) { return k === 'start' || k === 'end' || k === 'raw' && this.type === 'Literal' ? undefined : typeof v === 'bigint' ? String(v) : v; }));
 '''
 # Node's own runner hands each result to this reporter. Nothing a test prints gets in here.
 JS_REPORT = """export default async function* (events) {
@@ -245,23 +309,43 @@ def shift(text, start, end, want):
     return b'\n'.join(x if first + n in inside or not x.strip() else want + x.removeprefix(have) for n, x in enumerate(lines))
 
 
+def shape(text, script):
+    if not script:
+        return ast.dump(ast.parse(text))
+    return subprocess.run(['node', '--expose-internals', '-e', SHAPE], input=text, capture_output=True, check=True, env=dict(PATH=os.environ['PATH'])).stdout
+
+
+def alone(before, after, script):
+    """Is there nothing around the function but comments, `export`, or the opening of the class or object that it stands in?"""
+    if not script:
+        before, after = (re.sub(r'#[^\n]*', '', x).strip() for x in (before, after))
+        return not after and bool(re.fullmatch(r'(?:class \w+\s*(?:\([\w., ]*\))?\s*:)?', before))
+    before, after = (re.sub(r'//[^\n]*|/\*.*?\*/', '', x, flags=re.S).strip() for x in (before, after))
+    word = r'(?:export\s+(?:default\s+)?)?'
+    return bool(re.fullmatch(r'[;,\s]*', after) and re.fullmatch(word, before + ' ' if before else '')
+                or re.fullmatch(r'[;,\s]*\}[;\s]*', after) and re.fullmatch(word + r'(?:class\b[\w$.\s]*|(?:const|let|var)\s+[\w$]+\s*=\s*)\{', before))
+
+
 def written(reply, unit, script, indent):
     """The reply's version of the function, as bytes that fit in the old one's place."""
     if script:
         ways = dict(statement=[('', '')], method=[('class X extends Y {\n', '\n}'), ('', '')], property=[('({\n', '\n})'), ('', '')])[unit['kind']]
     else:
         ways = [('', ''), ('if 1:\n', '')]  # the second for a function that is still indented
-    found = []
-    for block in blocks(reply):
+    found, extra, parts = [], False, blocks(reply)
+    for block in parts:
         for head, tail in ways:
             text = (head + block + tail).encode()
             same = [u for u in units(text, script) or [] if (u['name'], u['kind']) == (unit['name'], unit['kind'])]
             same = [u for u in same if not any(v is not u and v['start'] <= u['start'] and u['end'] <= v['end'] for v in same)]  # not one inside another
             if same:
+                extra = extra or not alone(text[len(head.encode()):same[0]['start']].decode(), text[same[0]['end']:len(text) - len(tail.encode())].decode(), script)
                 found += [text[u['start']:u['end']] if script else shift(text, u['start'], u['end'], indent) for u in same]
                 break
     if len(found) != 1:
         raise Stop('several' if found else 'no function')
+    if extra or len(parts) > 1:
+        raise Stop('form')
     return found[0]
 
 
@@ -283,8 +367,8 @@ def named(text, script):
         got = json.loads(subprocess.run(['node', '--expose-internals', '-e', INSPECT], input=text, capture_output=True, check=True, env=dict(PATH=os.environ['PATH'])).stdout)
         if not got or not got['runner']:
             raise Stop('uncertified')
-        if got['own']:
-            raise Stop('uncertain')
+        if got['unsure'] or got['indirect']:
+            raise Stop('uncertain' if got['unsure'] else 'indirect')
         return got['runner'], set(got['names'])
     try:
         tree = ast.parse(text)
@@ -309,16 +393,22 @@ def named(text, script):
 
 
 Way = namedtuple('Way', 'folder words')
-Run = namedtuple('Run', 'clean passed failed odd missing')  # which tests passed and failed by name, and was one skipped, cancelled or out of time?
+Run = namedtuple('Run', 'clean passed failed every odd missing rows')  # which tests passed, failed and ran at all, by name, and was one skipped, cancelled or out of time?
 
 
 def judged(got, want):
     """One run against the true function's."""
     if got is None:
         return 'slow'
-    if got.clean and not got.odd and got.passed == want.passed:
+    if got.odd or got.every != want.every:
+        return 'unsettled'
+    if got.clean and got.passed == want.passed:
         return 'pass'
-    return 'fails' if got.failed & set(want.passed) else 'unfinished'
+    return 'fails' if got.failed & set(want.passed) else 'unsettled'
+
+
+def packages_in(folder):
+    return [x for x in (folder/'node_modules', *folder.glob('*/node_modules'), *folder.glob('*/*/node_modules')) if x.is_dir()]
 
 
 class Tree:
@@ -342,9 +432,9 @@ class Tree:
         if broken:
             raise broken
         if packages:
-            for x in [packages/'node_modules', *packages.glob('*/node_modules'), *packages.glob('*/*/node_modules')]:
+            for x in packages_in(packages):
                 place = self.clean/x.relative_to(packages)
-                if x.is_dir() and place.parent.is_dir() and not place.exists():
+                if place.parent.is_dir() and not place.exists():
                     place.symlink_to(x.resolve())
         self.rules = folder/'rules.sb'
         self.rules.write_text(f'''(version 1)
@@ -408,8 +498,9 @@ class Tree:
         runner, expected = self.names[test]
         if runner == 'node':
             rows = [json.loads(x) for x in text.splitlines()]
-            passed = Counter((*x['id'], x['name']) for x in rows if x['pass'])
+            passed, every = (Counter((*x['id'], x['name']) for x in rows if x['pass'] or k) for k in (False, True))
             failed = {(*x['id'], x['name']) for x in rows if x['failure'] == 'testCodeFailure'}
+            seen = [(x['name'], 'skipped' if x['odd'] else 'passed' if x['pass'] else 'out of time' if x['failure'] == 'testTimeoutFailure' else 'cancelled' if x['failure'] == 'cancelledByParent' else 'failed') for x in rows]
             odd, names = any(x['odd'] or x['failure'] not in (None, 'testCodeFailure', 'subtestsFailed') for x in rows), {x['name'] for x in rows if x['pass']}
         elif runner == 'vitest':
             files = json.loads(text)['testResults'] if text else []
@@ -417,12 +508,16 @@ class Tree:
             # vitest reports a test or hook that ran out of time with the first of these words
             passed, late = Counter(i for i, what, _ in rows if what == 'passed'), {i for i, what, why in rows if what == 'failed' and re.match(r'Error: (?:STACK_TRACE_ERROR|(?:Test|Hook) timed out in )', why)}
             failed = {i for i, what, _ in rows if what == 'failed'} - late
+            every = Counter(i for i, _, _ in rows)
+            seen = [(' > '.join(i), 'out of time' if i in late else what) for i, what, _ in rows]
             odd, names = bool(late) or any(what not in ('passed', 'failed') for _, what, _ in rows) or any(Path(f['name']).resolve() != self.root/test for f in files), {i[-1] for i in passed}
         else:
             rows = json.loads(text or '[]')
             passed, failed = Counter(i for i, what in rows if what == 'pass'), {i for i, what in rows if what == 'fail'}
+            every = Counter({i for i, _ in rows})
+            seen = [(i, dict(odd='skipped', fail='failed').get(what, 'passed')) for i, what in dict.fromkeys(map(tuple, rows))]
             odd, names = any(what == 'odd' for _, what in rows), {tuple(i.split('.')[-2:]) for i in passed}
-        return Run(code == 0 and bool(passed), passed, failed, odd or code == 0 and not expected <= names, missing)
+        return Run(code == 0 and bool(passed), passed, failed, every, odd or code == 0 and not expected <= names, missing, seen)
 
 
 def separates(tree, old, new, unit, script):
@@ -435,7 +530,7 @@ def separates(tree, old, new, unit, script):
             if None in (a, b):
                 why.add('slow')
                 continue
-            if a.clean != b.clean or a.passed != b.passed:
+            if a.clean != b.clean or a.every != b.every:
                 raise Stop('unsteady')
             if not a.clean:
                 why.add('package' if a.missing else 'new fails')
@@ -453,7 +548,7 @@ def separates(tree, old, new, unit, script):
             continue
         if said == {'pass', 'fails'}:
             raise Stop('unsteady')
-        if said != {'fails'} or any(x.odd for x in runs) or not runs[0].failed & runs[1].failed & set(a.passed):
+        if said != {'fails'} or not runs[0].failed & runs[1].failed & set(a.passed):
             raise Stop('old unclear')
         if any(judged(tree.run(test, way, probe(new, unit, script, does)), a) == 'pass' for does in ('nothing', 'exit') + ('wait',) * unit['waits']):
             raise Stop('weak')
@@ -463,7 +558,26 @@ def separates(tree, old, new, unit, script):
     return good
 
 
+def kit(folder):
+    """A digest of every package below FOLDER's node_modules: where it lies, its name and its version."""
+    rows = []
+
+    def walk(place):
+        for x in sorted(place.iterdir()) if place.is_dir() else []:
+            if x.name.startswith('@') and x.is_dir():
+                walk(x)
+            elif (x/'package.json').is_file():
+                about = json.loads((x/'package.json').read_text())
+                rows.append(f"{x.relative_to(folder)} {about.get('name')} {about.get('version')}")
+                walk(x/'node_modules')
+    for x in packages_in(folder):
+        walk(x)
+    return dict(packages=len(rows), kit=sha256('\n'.join(sorted(rows)).encode()).hexdigest())
+
+
 def use(args):
+    if args.use == 'kit':
+        return kit(args.folder.resolve())
     old, new, a, b = one_function(args.repository, args.commit, args.file)
     script = Path(args.file).suffix in SCRIPT
     if args.use == 'one-function':
@@ -480,22 +594,32 @@ def use(args):
                 back = None
             if back != text:
                 raise Stop('round trip')
-        ways = separates(tree, old, new, b, script)
+        ways, about = separates(tree, old, new, b, script), kit(args.packages) if args.packages else {}
+        report = dict(ran=False, tests=[])
         if args.use == 'separates':
-            return dict(said='yes', test_files=len(ways), tests=sum(sum(x.passed.values()) for _, _, x in ways))
+            return dict(said='yes', test_files=len(ways), tests=sum(sum(x.passed.values()) for _, _, x in ways)) | about
         try:
             text = place(args.reply.read_text())
             if units(text, script) is None:
                 raise Stop('broken')
-            if b''.join(text.split()) == b''.join(old.split()):
+            if shape(text, script) == shape(old, script):
                 raise Stop('unchanged')
-            for test, way, want in ways:
-                said = judged(tree.run(test, way, text), want)
-                if said != 'pass':
-                    raise Stop('reply slow' if said == 'slow' else said)
+            said = []
+            for test, way, want in ways:  # all of them, so that the report is whole
+                got = tree.run(test, way, text)
+                report['ran'] = True
+                report['tests'] += [dict(file=test, name=n, result=x) for n, x in got.rows] if got else [dict(file=test, name=None, result='out of time')]
+                said.append(judged(got, want))
+            for why in ('slow', 'unsettled', 'fails'):
+                if why in said:
+                    raise Stop('reply slow' if why == 'slow' else why)
         except Stop as why:
-            return dict(said='fail', silent=str(why) == 'fails', why=REASONS[str(why)])
-        return dict(said='pass')
+            settled = str(why) not in ('reply slow', 'unsettled')
+            return (dict(said='fail', silent=str(why) == 'fails') if settled else dict(said='unknown')) | dict(why=REASONS[str(why)]) | about
+        finally:
+            if args.report:
+                args.report.write_text(json.dumps(report, indent=1))
+        return dict(said='pass') | about
 
 
 def command(words):
@@ -508,9 +632,11 @@ def command(words):
         q.add_argument('file')
         if name == 'mark':
             q.add_argument('reply', type=Path)
+            q.add_argument('--report', type=Path)
         if name != 'one-function':
             q.add_argument('--packages', type=lambda x: Path(x).resolve())
             q.add_argument('--python', default=sys.executable)
+    does.add_parser('kit').add_argument('folder', type=Path)
     args = p.parse_args(words)
     try:
         out = use(args)
