@@ -43,14 +43,12 @@ def marked(rows, key, folder):
 
 
 def same(a, b):
-    """Do two queries return the same rows? The order counts only if both ask for one. Nothing of the key is used."""
-    if a['rows'] is None or b['rows'] is None:
-        return False
-    return a['rows'] == b['rows'] if all(grade.ORDER.search(x['sql']) for x in (a, b)) else Counter(a['rows']) == Counter(b['rows'])
+    """Do two queries return the same rows? Repeated rows and the order of columns count, the order of rows never. Nothing of the key is used."""
+    return a['rows'] is not None and b['rows'] is not None and Counter(a['rows']) == Counter(b['rows'])
 
 
 def caught(score, wrong, budget):
-    """How many wrong answers are among the `budget` highest scores. A tie at the cut counts as its expected share."""
+    """How many wrong answers are among the `budget` highest scores. A tie at the cut counts as its expected share, so the order in which the answers are listed never matters."""
     if not budget:
         return Fraction(0)
     cut = sorted(score, reverse=True)[budget - 1]

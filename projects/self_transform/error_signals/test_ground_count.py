@@ -113,14 +113,24 @@ class Count(unittest.TestCase):
         self.assertEqual((out['first_64']['databases_of_eligible'], out['first_64']['most_eligible_wrong_in_one_database']), (13, 4))  # one of the first five is not eligible
         self.assertEqual(out['all']['databases_of_eligible'], 16)
 
+    def test_a_tie_is_not_broken_by_the_key(self):
+        """The script lists the wrong answers first. Tied with right ones, they must not come first in the top quarter: a stable sort would catch all 8."""
+        kinds = ['wrong']*8 + ['right']*56
+        found = self.run_it(kinds, kinds, lengths=lambda n: 5)['first_64']
+        self.assertEqual((found['budget'], set(found['wrong_in_the_budget'].values()), found['room']), (16, {2.}, 6))
+        found = self.run_it(kinds, kinds, lengths=lambda n: 9 if 8 <= n < 16 else 5 if n < 32 else 1)['first_64']  # 8 right ones on top, then 8 wrong tied with 16 right
+        self.assertEqual((found['wrong_in_the_budget']['length_of_thought'], found['room']), (2.67, 5.33))
+        score, wrong = [2, 2, 1, 2, 3], [1, 1, 1, 0, 0]
+        for turn in range(5):
+            self.assertEqual(g.caught(score[turn:] + score[:turn], wrong[turn:] + wrong[:turn], 2), Fraction(2, 3))
+
     def test_same(self):
-        one = lambda rows, sql='SELECT 1': dict(rows=rows, sql=sql)
-        up, down = [(1,), (2,)], [(2,), (1,)]
-        self.assertTrue(g.same(one(up), one(down)))
-        self.assertTrue(g.same(one(up, 'x ORDER BY y'), one(down)))
-        self.assertFalse(g.same(one(up, 'x ORDER BY y'), one(down, 'x order  by y')))
-        self.assertFalse(g.same(one(up), one(up + up)))
-        self.assertFalse(g.same(one(None), one(None)))
+        one = lambda *rows: dict(rows=list(rows), sql='SELECT 1 ORDER BY 1')
+        self.assertTrue(g.same(one((1, 'a'), (2, 'b')), one((2, 'b'), (1, 'a'))))  # the order of rows never counts
+        self.assertFalse(g.same(one((1, 'a')), one(('a', 1))))
+        self.assertFalse(g.same(one((1,)), one((1,), (1,))))
+        self.assertFalse(g.same(one((1,)), dict(rows=None, sql='')))
+        self.assertFalse(g.same(dict(rows=None, sql=''), dict(rows=None, sql='')))
 
     def test_refusals(self):
         kinds = ['wrong']*8 + ['right']*56
