@@ -18,14 +18,14 @@ Each cell below gives useful count, exact count, hidden accuracy and balanced ac
 
 | Arm | Small | Large |
 | --- | --- | --- |
-| Blank | 3 / 3 · 35.4% / 50.0% | 0 / 0 · 34.1% / 50.0% |
-| Filled | 12 / 12 · 64.6% / 50.0% | 1 / 1 · 65.9% / 50.0% |
-| Neighbor | 7 / 3 · 65.8% / 59.0% | 3 / 0 · 65.5% / 60.5% |
-| Translation copy | 28 / 12 · 79.7% / 77.7% | 24 / 0 · 73.0% / 70.4% |
-| Trained local | 32 / 18 · 81.2% / 78.4% | 33 / 1 · 80.0% / 76.7% |
-| Trained local, balanced cutoff | 32 / 18 · 81.2% / 78.4% | 32 / 1 · 80.5% / 76.7% |
-| Training analog | 36 / 17 · 81.2% / 77.8% | 33 / 1 · 79.2% / 75.8% |
-| Exact learned objective | 33 / 20 · 76.1% / 75.0% | 8 / 3 · 67.9% / 67.7% |
+| Blank | 3 / 3, 35.4% / 50.0% | 0 / 0, 34.1% / 50.0% |
+| Filled | 12 / 12, 64.6% / 50.0% | 1 / 1, 65.9% / 50.0% |
+| Neighbor | 7 / 3, 65.8% / 59.0% | 3 / 0, 65.5% / 60.5% |
+| Translation copy | 28 / 12, 79.7% / 77.7% | 24 / 0, 73.0% / 70.4% |
+| Trained local | 32 / 18, 81.2% / 78.4% | 33 / 1, 80.0% / 76.7% |
+| Trained local, balanced cutoff | 32 / 18, 81.2% / 78.4% | 32 / 1, 80.5% / 76.7% |
+| Training analog | 36 / 17, 81.2% / 77.8% | 33 / 1, 79.2% / 75.8% |
+| Exact learned objective | 33 / 20, 76.1% / 75.0% | 8 / 3, 67.9% / 67.7% |
 
 | Family and hole | Cases | Useful exact solver | Useful trained local | Useful training analog |
 | --- | ---: | ---: | ---: | ---: |
@@ -46,19 +46,19 @@ Reading the top four scored outputs would have included a useful candidate in 48
 
 | Hole | Mean find CPU | Mean check CPU | Find/check CPU, first and replay | Solver candidates / comparisons | Trained local / analog find CPU |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Small | 93.1 µs | 22.9 µs | 4.07 / 4.07 | 238 / 119 | 64.1 / 155.0 µs |
-| Large | 700.8 µs | 21.9 µs | 31.94 / 31.72 | 3,822 / 1,911 | 203.2 / 197.5 µs |
+| Small | 93.1 us | 22.9 us | 4.07 / 4.07 | 238 / 119 | 64.1 / 155.0 us |
+| Large | 700.8 us | 21.9 us | 31.94 / 31.72 | 3,822 / 1,911 | 203.2 / 197.5 us |
 
 These are group means of per-case repeat medians on Orin, using one Python 3.12 process with no accelerators. One check compares 116 or 88 observed positions and scores the 105 factors with 35 block lookups. Solve charged 406 or 4,958 factor additions and returned an exact objective maximum. The measured wall-time ratios were about 4.0 and 31.1. The model fit and table construction took 14.0 ms CPU and the two trained control families took 94.6 ms combined. The binary training payload was 58,368 bits. Sixteen signed 32-bit patch weights would carry another 512 bits if transmitted once and used to rebuild the caches.
 
 | Hole | Write once, agreed mask | Write plus one / four full reads | Write plus one / four hidden-only reads | Four full CPU checks |
 | --- | ---: | ---: | ---: | ---: |
-| Small | 116 bits | 244 / 628 bits | 128 / 164 bits | 91 µs |
-| Large | 88 bits | 216 / 600 bits | 128 / 248 bits | 88 µs |
+| Small | 116 bits | 244 / 628 bits | 128 / 164 bits | 91 us |
+| Large | 88 bits | 216 / 600 bits | 128 / 248 bits | 88 us |
 
 These are logical payloads. If the size varies across a common interface, add a mode bit for the two predefined masks. An explicit mask bitmap adds 128 bits. Hidden-only reads reuse the known cells in silicon. Four full reads require five record crossings, or two boundary phases if reads arrive in a single batch. A colocated digital solver can avoid that interface. The report records CPU checks and charges training over 1, 100 and 10,000 requests. Framing, transfer rates, initialization, internal selection, energy and prices remain unmeasured.
 
-Re-running a deterministic arm on the same input returns the same answer. In a hypothetical independent-attempt ledger, the observed useful rates would imply 3.36 attempts per useful small solve and 13.88 per useful large solve, of which 2.36 and 12.88 are retries. The large trained local rate would imply 3.36 attempts with about 225 µs of find and check CPU per attempt, versus about 723 µs for the exact solver. This screen leaves no matched-usefulness break-even envelope for an autonomous search under the tested objective. [Cost ledger](layout_report.json)
+Re-running a deterministic arm on the same input returns the same answer. In a hypothetical independent-attempt ledger, the observed useful rates would imply 3.36 attempts per useful small solve and 13.88 per useful large solve, of which 2.36 and 12.88 are retries. The large trained local rate would imply 3.36 attempts with about 225 us of find and check CPU per attempt, versus about 723 us for the exact solver. This screen leaves no matched-usefulness break-even envelope for an autonomous search under the tested objective. [Cost ledger](layout_report.json)
 
 ## Reproduce
 
