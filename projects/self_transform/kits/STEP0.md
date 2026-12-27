@@ -45,6 +45,23 @@ So a request usually takes two linked facts at least: the serial number gives th
 - **A fresh reader got 32 of 32** on one practice draw, with the entries of the machine and its family at hand. It called five wordings open to two readings. They were changed before `lookup` was finished, and neither the wordings nor the vocabulary of `lookup` changed after this practice.
 - The tables of four practice catalogs took 14,371 to 14,595 tokens, and the kit numbers alone 8,982 to 9,114.
 
+## After the draw
+
+**The host drew once, on 2026-12-27 at 15:56 ET, with a seed that it keeps. Nothing is marked yet.** These hashes were pushed before the marker ran.
+
+| File of the draw | sha256 |
+| --- | --- |
+| catalog.json | `3c54cf640deb6599019951dbf69a0bded6e5fe5d5e5d53864e0bf998021e0862` |
+| examples.jsonl, the solved cases | `018cb8dbffa9a19a220d51b6af5aad6575f5cce2e2685cda09e9375ee219ce6e` |
+| requests.jsonl | `8dcbccf2bab9992b92160e017290966c12e366c387d15f51ea58dfe3a68bd345` |
+| key.json | `6a3401fc3e67466545f42f5eac94167cabe9fb9f465a2dfe4287b49de906adf3` |
+| lookup.json, the answers of `lookup` | `437b980506cd67505861d4511382893626442265cf4755472052d1ebd267056f` |
+| nearest.json, the answers of `nearest` | `7979c3820180a4ea92011c161fe85fb01aa29003b1dd965301feef9d8384fc8e` |
+
+- The drawn catalog has 200 machines, 588 revisions, 2,952 kits, 225 exceptions and 147 withdrawn kits. There are 10,720 solved cases and 32 requests.
+- **First stop: no table fits.** The shortest of 294 joined tables takes 14,249 tokens, and the shortest of 105 separate ones 17,098. The window is 8,192. The kit numbers alone take 8,856.
+- The scripts ran as published in commit cbe82a62.
+
 ## Limits
 
 - **We chose the size.** Fewer machines would fit the window: 60 do. The size says that such a catalog can be too large, not that real ones are.
