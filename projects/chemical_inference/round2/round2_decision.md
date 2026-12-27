@@ -28,6 +28,7 @@ The earlier canonical C_verified work prices exact silicon-verified state IDs in
 | [82](#wave-82-results) | Three range and drive repairs pass the four fixed-prefix model screens at both widths and all three sampled reference errors. Measured the checked RAM bank selector. | Complete physical delivery and wall energy remain unmeasured. |
 | [83](#wave-83-results) | Floor-clamped 8-bit passed the full 262,144-token head model and completed all six eight-position own-prefix traces. Widened 9-bit hit its lower converter guard at full vocabulary. | Measured the 4,096-bank RAM selector and bracketed the modeled dark wall. Physical gates remain open. |
 | [84](#wave-84-results) | Tested programmed magnitude precision and paired conductance, score, and bank error on the full native floor8 model. Repriced head timing against a stronger exact one-core CPU rival. | Desk-model noise brackets and loaded clock budgets. Physical gates remain open. |
+| [85](#wave-85-results) | Priced the full-native six-bit floor8 architecture and froze a one-bank bench protocol. Only aggressive assumptions clear the modeled dual-unit screen. | No matched physical energy, price, or verified target yield. |
 
 The matched physical test combines the [Wave 47 observation protocol](#wave-47-desk-requirements) with the [Wave 72 reference witness](#wave-72-results-and-wave-73-scope) for the K1024 head. The receiver needs independent source, arrival, ADC, guard, and checked-RAM receipts, including failed offers, reset, latency and wall-plug energy. Measured task accuracy, token-law fidelity, and exact verified state-ID yield each retain their own output and cost boundary.
 
@@ -1585,3 +1586,56 @@ The timed cohort had 312 groups, 4,776 native receipts, and 333,373,440 exact FP
 The measured digital rival also uses a finite 52-bit sampler. At full vocabulary it makes 83,667 positive token-prefix outcomes unreachable across the 41 timing inputs, with maximum missing analytical mass of 4.23×10⁻¹³ per input. Exact sums of the binary64 exponential weights confirm that all 1,620 paid outputs for the selected kernels stay fixed under any refinement of their realized uniform buckets. The full-support version has no measured runtime.
 
 At the full vocabulary the paid signal-only model clock drops to 57.607 ms B1 and 21.975 ms per fully active B32 context. These prices use the measured selector and the prior illustrative 8 µs upstream allowance. Multi-core timing remains pending under the original single-core resource limit. Noise and clock results remain desk-model evidence. Physical Gate A, Gate B and canonical `C_verified` retain their previous evidence status.
+
+## Wave 85 results
+
+### Full-ledger economics and hardware capacity
+
+The six-magnitude-bit architecture requires a programmed weight position on each sign rail for every feature and native token. Reusing the 64-site leaf still requires every Wx score and bank summary, plus selected-score transfer, programming and settling. Preloading trades this for more leaf dies and refresh of the full set. These capacities are per complete context.
+
+| K | Programmed weight cells | Central weight dies | Preloaded leaf dies | Reused leaf dies |
+|---:|---:|---:|---:|---:|
+| 4,096 | 5,242,880 | 1 | 1 | 1 |
+| 16,384 | 20,971,520 | 2 | 4 | 1 |
+| 65,536 | 83,886,080 | 6 | 16 | 1 |
+| 262,144 | 335,544,320 | 23 | 64 | 1 |
+
+The central geometry assumes 25 mm² per weight die, 60% usable area and 1 µm² per programmed cell. It fits whole 64-site weight banks in each die. Full-K central replication to 32 complete contexts takes 116 modeled boards with preloaded leaves or 32 with reused leaves. The geometry sources establish a historical 4,096-pixel sensor die and a lithography exposure field. The modeled array density, package fill, power and lifetime still require physical evidence. [Sun et al. sensor geometry](https://pmc.ncbi.nlm.nih.gov/articles/PMC6294472/) · [ASML exposure field](https://www.asml.com/en/products/euv-lithography-systems/twinscan-nxe-3600d)
+
+| Full native K, one owned context with local scores | Batch | Modeled CPU/hybrid USD | Modeled CPU/hybrid wall J |
+|---|---:|---:|---:|
+| Central, preloaded | 1 | 2.44× | 212× |
+| Central, reused leaf | 1 | 4.12× | 962× |
+| Central, preloaded | 32 | 0.93× | 81.1× |
+| Central, reused leaf | 32 | 1.58× | 369× |
+| Aggressive, preloaded | 1 | 32.83× | 310× |
+| Aggressive, reused leaf | 1 | 303.76× | 715× |
+| Aggressive, preloaded | 32 | 12.57× | 119× |
+| Aggressive, reused leaf | 32 | 116.34× | 274× |
+
+These rows assume signal-only delivery and perfect conditional exact-target retention. Of 1,728 modeled cases, 24 exceed their assumed installation caps. Under duty-adjusted CPU pricing, 182 fit the layout and cross 10× in both units. The active-only sensitivity at 15 W and USD 0.25 per CPU hour gives 286. Every dual-unit pass uses the aggressive profile, including 0.25 µm² cells, USD 25 usable dies, 10¹¹ candidate endurance cycles, and high duty. The central profile has no dual-unit passes. Its full-K one-context preloaded and reused options cost 6.514 and 1.433 mJ, and USD 1.570×10⁻⁶ and USD 9.312×10⁻⁷, respectively, per modeled paid offer. In the central reused case, weight die purchases account for 98.8% of USD and hold the USD ratio below the screen. With other inputs fixed, the assumed USD 100 weight die would need to cost no more than USD 40.44 at B1 or USD 14.74 at B32 to clear both modeled limits. Host and board active power dominate wall energy in that case.
+
+The ledger allocates fabrication, programming, lifetime and board capital to paid attempts, then charges calibration, trim, drive, bank capture, ADC, code transfer, measured CPU selection, leaf readout, guard, reset and silicon verification. Leaf detection includes a separate scenario-priced dynamic comparator. The head has no separate enrichment operation. Failed and dark-origin attempts remain in their paid denominator. A modeled signal-only accept establishes neither identical output to the digital task nor its verified yield. Batch grouping makes no unique-state claim across requests.
+
+### Digital reference boundaries
+
+| K | Orin CPU measured | Jetson AGX Orin read floor | H100 SXM read floor | B200 SXM read floor |
+|---:|---:|---:|---:|---:|
+| 4,096 | 1,249.461 / 481.278 | 25.600 / 0.800 | 1.565 / 0.049 | 0.655 / 0.020 |
+| 16,384 | 4,989.459 / 1,931.728 | 102.400 / 3.200 | 6.260 / 0.196 | 2.621 / 0.082 |
+| 65,536 | 19,701.341 / 7,511.121 | 409.600 / 12.800 | 25.041 / 0.783 | 10.486 / 0.328 |
+| 262,144 | 78,337.115 / 30,003.908 | 1,638.400 / 51.200 | 100.162 / 3.130 | 41.943 / 1.311 |
+
+Each cell reports B1 wall time and B32 amortized time per offer, in microseconds.
+
+NVIDIA specifies peak bandwidth of 204.8 GB/s for Jetson AGX Orin, 3.35 TB/s for H100 SXM and up to 8 TB/s for B200 SXM. Each arithmetic floor assumes one transit of the packed FP16 weights shared across the group. At full K the current 10.784 µs B1 selector alone exceeds the ideal 10× H100 and B200 time budgets. Its B32 amortized 11.274 µs exceeds the ideal budget for each of the three GPU references. These lines supply transfer arithmetic, with no measured accelerator task latency, wall power, or price. The measured CPU uses a finite midpoint draw, whose full-support refinement has no measured runtime. [NVIDIA Jetson Orin specifications](https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/) · [NVIDIA HGX per-GPU bandwidth](https://docs.nvidia.com/reference-architectures/hgx-ai-factory-h100-h200-b200/components)
+
+### Single-bank Gate A preregistration
+
+The locked electronic loopback checks the real 4,096-bank ready-code selector and the ordered 64-ID output span. It replays 144 archived signed frames and code-zero, upper guard, nearest-even and native-address controls. The first physical tier would substitute one 64-site leaf under frozen upstream scores. The next would substitute that bank’s six-bit programmed analog Wx, LSE, reference and capture along with its leaf. The other 4,095 bank inputs remain a frozen synthetic complement. An off-bank selection is paid and recorded without physical delivery credit.
+
+The four directed stimuli each verify one positive 64-token conditional law at three signed points. Each case pins an attainable controller midpoint in its selected bank. Separate natural draws retain their original diagnostic role. A qualified record needs the applied source waveform, an independent arrival witness through the full guard, operational arbitration and a verified RAM receipt with the same request and epoch, native span and independent fate. The four guard controls separate fully observed no-action, true source attenuation, observer blanking and dark-only behavior. Timeout, range, ambiguity and outside-substitution release no native token. Unknown or stale status cannot earn delivery credit.
+
+The proposed stress cells are baseline, the Wave 84 mixed point at 1.4375% relative quenched RMS and 0.14375 nat each for score/static/read noise at baseline dark exposure 0.00025/site/window, dark-only 0.005, and their joint challenge. Use signed reference offsets −0.25, 0 and +0.25 nat. The Wave 83 dark wall of 0.006277 is a separate model result. The physical joint cell must earn its own evidence. The proposed 60 µs example window corresponds to a 14.648 ns bin and a 3.662 ns alignment budget.
+
+The protocol fixes 47,185,920 fidelity attempts and 12,582,912 guard-control attempts. The exact simultaneous intervals bound acceptance, conditional and all-attempt KL, integrity and unresolved observation, with explicit reset and device strata. Under the ideal independent planning law the scheduled counts give a 0.90 lower bound on passing the statistical design window. Missing physical support, confirmed dependence that invalidates the interval calculation, or incomplete instrumentation gives no claim. The typed RAM adapter checks the independently captured commit digest, bank, request, epoch and fate. Missing digest and unwitnessed abort remain unresolved. All seven desk checks and the independent fixture replay passed. Physical execution still requires a qualified lab and separate authorization. No full-native physical Gate A, Gate B or canonical C_verified credit advances.
