@@ -32,6 +32,7 @@ The earlier canonical C_verified work prices exact silicon-verified state IDs in
 | [86](#wave-86-results) | Both unsigned offsets fail at required signed relative mismatch. Dual-rail capital and one-board B32 schedules receive a conditional cost screen. | Inventory only for unsigned. No new physical gate credit. |
 | [87](#wave-87-results) | Measured the cached whole-model latency split and challenged all 126 programmed body projections with a matching full-native head. | Head-only ceiling is below 1.51×. All-layer 6-bit baseline fails the signed fidelity screen. |
 | [88](#wave-88-results) | Compiled one-core rivals, charged body conversion and fresh signed fidelity with DAC/ADC and thermal. | Measured residual rules out 10× under the tested implementations. Converter limits remain model-dependent. |
+| [89](#wave-89-results) | Native C++ decoder timings, held gain/fold tests, and conditional full-model costs. | Compiled fixed work leaves numerical headroom. Fresh 1% body8/head6 fidelity fails the primary screen. |
 
 The matched physical test combines the [Wave 47 observation protocol](#wave-47-desk-requirements) with the [Wave 72 reference witness](#wave-72-results-and-wave-73-scope) for the K1024 head. The receiver needs independent source, arrival, ADC, guard, and checked-RAM receipts, including failed offers, reset, latency and wall-plug energy. Measured task accuracy, token-law fidelity, and exact verified state-ID yield each retain their own output and cost boundary.
 
@@ -1798,3 +1799,68 @@ All per-projection DAC/ADC ranges were frozen from 96 separate clean causal acti
 | Converters bypassed, 0.1% FS thermal | 0.554091 | 0.570901 | 32/32 | Fail |
 
 The 6-, 8- and 10-bit matched converter settings all missed the signed conditional KL4 threshold of 0.277745 nat. The 10-bit test still clipped 144 input and 364 output values across the full causal sweep. The same-range continuous clip-only control passed at 0.241088 nat, while 11-bit passed at 0.272029 and 12-bit at 0.259104. Double-range 12-bit passed at 0.266107. The controlled clipping effect by itself did not explain the finite converter failures. The adjacent checked 10-bit failure and 11-bit pass apply at fixed range and zero added thermal. With converters bypassed, the sampled thermal-only pass-to-fail bracket was **0% → 0.05% of calibrated full-scale RMS** across all body output projections. The 11-bit and low thermal settings were tested separately. The exact physical converter tolerance, response clock, power and verification retention have no qualified measurement. The synthetic converter results do not justify a matched whole-model advantage or advance a gate.
+
+## Wave 89 results
+
+### Native one-core whole-decode timing
+
+The compiled C++ decoder starts from the same prepared 63- or 255-token eager KV cache and pays for the appended token, all 126 projections, fully compiled normalization, attention, GeGLU and residual operations, the full ordered native head, and the checked draw in RAM. Model materialization and restoring the fixture snapshot remain outside the paid interval. All 60 requests matched the native provider reference and 48 were paid. Independent replay checked 8,730 disjoint body cuts, two complete ordered FP16 logit vectors and all fixed-word outputs.
+
+| Total context tokens | Ordinary checked decode, ms | Instrumented projections, ms | Instrumented attention/RoPE/KV, ms | Instrumented body remainder, ms | Fixed body plus draw, ms | Checked zero-projection-and-head ceiling |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 64 | 100.700 | 18.104 | 0.742 | 1.936 | 3.466 | 29.109× |
+| 256 | 102.861 | 18.327 | 3.007 | 4.202 | 5.710 | 18.132× |
+
+The same-implementation logits-ready ceilings were 51.317× and 24.282×. The paired checked intervals were [28.260, 29.894] and [17.611, 18.651]. The 10× target leaves 6.623 ms and 4.643 ms for replaced stages under the conservative measured draw boundary. The earlier Wave 88 tested eager remainder included work that the native implementation reduced. The native ceilings remain counterfactuals for the measured numerical path. They retain the real cache update, geometric attention and non-matvec math in this implementation.
+
+The ready cache prefix remained bit-identical. Relative to eager, the compiled implementation changed 2,274 and 8,101 FP16 logit words, with full finite-grid TV 1.546×10⁻⁸ and 1.471×10⁻⁸. Every registered draw produced the same checked native ID. An independent float64 body implementation agreed with the C++ final hidden within 1.273×10⁻⁵ and 2.143×10⁻⁵ maximum absolute FP32 difference. The numeric contracts differ at the full FP16 and finite-grid boundaries, and the measured trial advances only one token from the fixed ready states. Measured latency does not establish a wall-plug energy measurement.
+
+### Fresh 1% gain and folding audit
+
+A fresh 32-prefix teacher holdout and 96 separate calibration prefixes covered all 126 projections. The 1% 8-bit body and nonlinear 6-bit head bypass anchor failed the conditional KL4 screen at worst 0.325119 nat, above the 0.277745 threshold. The Wave 88 bypass result on a different holdout passed at 0.242633 nat. All 14 Wave 89 primary variants lost fidelity with complete finite bank support. The plan conditions the positive receiver-noise search on a passing zero-added-noise variant. None of the designated variants qualified.
+
+The fixed-range 10-bit case had 225 DAC and 629 ADC true clips across 244 full causal rows. The same-vector gain oracle eliminated clips at every tested precision. Its best sampled point, 10-bit, still gave 0.345678 nat. Input-scheduled 10-bit gain clipped 39,884 ADC values and reached 2.449880 nat, with zero DAC clips. Estimating the output range from the DAC exponent assigned a narrower range than the output needed in these held cases. The oracle requires a separate prequantization output observation or a physical sensor and retention schedule. Its full-output implementation observes an additional 124,416 scalar values per decoded token. The unshared body uses 112,896 DAC and 124,416 ADC slots. Sharing identical Q/K/V and gate/up inputs could reduce DAC slots to 78,336 if the routing and fanout support it.
+
+The static folds reduced median projection input-vector crest from 13.780 to 5.432 on the clean calibration cohort. Output median moved from 6.736 to 6.193; maximum output crest rose from 24.105 to 30.602. BOS strictly set 10 of 126 input and two of 126 output calibration maxima. The folded equivalent model reproduced 17,086,464 linear-input/output components at all 252 named boundaries and the final FP32 states exactly with the compensated coordinate system. Re-ranging the resident weights changes the programmed model. The new matrix full-scale factors ranged from 0.9498 to 4.0, and the reprogrammed folded converter-bypassed model worsened to 0.430943 nat. A V fold also changes the coordinate basis of physical cached values. The held teacher forwards used that basis throughout.
+
+| Fresh Wave 89 primary case | Worst signed conditional KL4, nat | Finite bank heads | DAC / ADC clips across 244 causal rows | Signed screen |
+| --- | ---: | ---: | ---: | --- |
+| anchor | 0.325119 | 32/32 | — / — | Fail |
+| fixed6 | 21.668167 | 32/32 | 4353 / 4887 | Fail |
+| fixed8 | 1.416522 | 32/32 | 267 / 738 | Fail |
+| fixed10 | 0.532918 | 32/32 | 225 / 629 | Fail |
+| oracle6 | 15.025737 | 32/32 | 0 / 0 | Fail |
+| oracle7 | 2.615753 | 32/32 | 0 / 0 | Fail |
+| oracle8 | 0.905612 | 32/32 | 0 / 0 | Fail |
+| oracle9 | 0.484365 | 32/32 | 0 / 0 | Fail |
+| oracle10 | 0.345678 | 32/32 | 0 / 0 | Fail |
+| predict8 | 3.922902 | 32/32 | 0 / 38242 | Fail |
+| predict10 | 2.449880 | 32/32 | 0 / 39884 | Fail |
+| fold_bypass | 0.430943 | 32/32 | — / — | Fail |
+| fold_fixed8 | 1.592952 | 32/32 | 1607 / 1093 | Fail |
+| fold_fixed10 | 0.707381 | 32/32 | 1356 / 762 | Fail |
+
+### Separate head attribution
+
+The additional checks use the same fresh holdout and paired nonlinear head disturbance. They leave the registered body8/head6 gain and fold deck unchanged. They record a separate 8-bit head control on both unconverted and ideal-oracle outputs.
+
+| Separate fixed 1% head comparison | Worst signed conditional KL4, nat | Finite bank heads | DAC / ADC clips | Signed screen |
+| --- | ---: | ---: | ---: | --- |
+| Programmed 8-bit body and 8-bit head, converters bypassed | 0.238148 | 32/32 | — / — | Pass |
+| Clean digital body and programmed 6-bit head | 0.273827 | 32/32 | — / — | Pass |
+| Programmed 8-bit body, oracle 10-bit converters and 8-bit head | 0.265092 | 32/32 | 0 / 0 | Pass |
+
+The 8-bit head recovered the converter-bypassed body at 0.238148 nat. With the same-vector 10-bit ideal oracle, its worst signed conditional KL4 was 0.265092 nat. This case assumes complete prequantization output observation and zero added thermal. It does not supply a receiver, physical cost or robust precision threshold.
+
+
+### Conditional repricing against the native decoder
+
+The sensitivity keeps the Wave 88 two-board central array geometry and replaces only the non-matvec digital remainder with the measured native body remainder. It retains the matched analog head and checked-RAM delivery terms, 126 body projection transfers, trim, converter operations and measured-ready native CPU comparison. The separate conservative endpoint adds the measured native CPU draw time to the conditional offer. Both use the same inherited component prices, between-offer duty, and modeled meter power. The physical exact-target retention remains an assumption.
+
+| Conditional two-board schedule | 64-token paid offer, ms | 64-token USD / J factor | 256-token paid offer, ms | 256-token USD / J factor |
+| --- | ---: | ---: | ---: | ---: |
+| Fixed ranges or genuine static fold | 4.981 | 2.862× / 27.455× | 7.246 | 2.864× / 19.293× |
+| Input-scheduled PGA proxy with explicit scan, switch and exponent transfers | 5.797 | 2.842× / 23.598× | 8.062 | 2.843× / 17.343× |
+| Ideal same-vector oracle with an additional full output observation proxy | 6.497 | 2.824× / 21.061× | 8.762 | 2.825× / 15.960× |
+
+The schedule puts the fixed/range protocols inside the theoretical latency budget and crosses 10× on modeled wall-plug J at both fixed contexts. USD remains below 10×. The native baseline is a numerical alternative to the eager FP16 law and the candidate service has no measured device power, range sensor, settled receiver precision or exact-target retention. In particular, the primary gain/fold deck did not meet its modeled fidelity screen and the ideal oracle observation is a control. Gate A, Gate B and canonical verified-output credit remain unadvanced.
