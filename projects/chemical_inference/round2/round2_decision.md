@@ -565,3 +565,20 @@ The offline ideal static-voltage redox diagnostic gave 0.09367 nats on the same 
 ## Wave 42 started
 
 The fixed-prefix follow-up uses the 256 Wave 41 reference-prefix offers to compare equilibrium occupancy, finite settling, detector transfer and finite effective-count sampling. It holds the menu, gain, bias and decoder fixed. The preregistered sensitivity tests 1,024, 4,096 and 16,384 effective trials per candidate under paired fields, with explicit endpoint abort and work accounts. These count budgets are model inputs. Physical acquisition time at alternate counts and matched wall-plug costs require measurements.
+
+
+## Wave 42 results
+
+The component audit used the 256 fixed Wave 41 FP16 reference prefixes. Across their 32 eight-step paths, mean summed KL was 0.06447 nats for fixed rail arithmetic, 0.06447 at ideal occupancy equilibrium, 0.06447 at static finite settling, 0.06448 at regulated finite settling, 0.07231 after mean detector transfer, and 0.09386 after inherited 4,096-count sampling. The corresponding changes against FP16 were +0.0000051 for finite settling, +0.0000026 for the nominal reference waveform, +0.00783 for detector transfer and +0.02155 for the inherited count draw. These are matched changes along one modeled sequence of controls. They do not identify independent causal effects.
+
+| Effective trials per candidate | Mean summed KL over four fixed fields, nats | Field range, nats | Modeled effective counts per 256 offers |
+|---|---:|---:|---:|
+| 1,024 | 0.15579 | 0.14899–0.16085 | 16,777,216 |
+| 4,096 | 0.09402 | 0.09061–0.09590 | 67,108,864 |
+| 16,384 | 0.07818 | 0.07654–0.07896 | 268,435,456 |
+
+The 12 field and budget combinations each yielded 32 finite paths with zero detector-guard or endpoint aborts. All 16,384 inherited hit counts and decoded logits reproduced exactly. Independent binomial CDF brackets covered 196,608 values. On 78 gold-adjacent reference offers, count-arm mean next-gold probability was 64.75–65.58% across panels, compared with 66.88% for FP16. These are matched-prefix diagnostics on four fixed random fields. The regimens share the inherited 8,192 µs reference-stage and 44.73 pC source-charge model per panel. Only 4,096 has a pinned candidate stage of 17,408 µs for the panel. Alternate physical acquisition costs and wall-plug energy remain unmeasured. Neither gate advances.
+
+## Wave 43 started
+
+The next CPU falsifier tests a single-event categorical interface on the same frozen prefixes. An ideal exponential race selects a candidate in proportion to its rate. The audit compares this control with rates derived from the locked 0.35 voltage gain, clipping and finite rate slope. It accounts for dark events, deadline misses, coincidence rules, arbitration, address delivery and reset. The ledger includes preparation, all parallel candidate sites and their driving and monitoring costs. The test opens no GPU or bench work.
