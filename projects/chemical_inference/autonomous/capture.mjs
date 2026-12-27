@@ -2,11 +2,11 @@
 // node-llama-cpp installation. No inference service or automatic downloads.
 import {createRequire} from 'node:module';
 import {createHash} from 'node:crypto';
-import {createReadStream} from 'node:fs';
+import {createReadStream, readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 
-const prompts = [
+const pilotPrompts = [
   'Write a short story about a lost umbrella at a train station.\nOnce',
   'Explain the seasons to a child in three paragraphs.\nThe',
   'Give a detailed comparison of a bicycle and a sailboat.\nA',
@@ -16,7 +16,10 @@ const prompts = [
   'Continue the following list up to 100.\n1, 2, 3, 4, 5, 6, 7, 8,',
   'Repeat this sequence for twenty more lines.\nred blue green\nred blue green\nred blue green\n',
 ];
-const [file, packageRoot] = process.argv.slice(2);
+const [file, packageRoot, split] = process.argv.slice(2);
+if (split && !['train', 'evaluation'].includes(split)) throw Error('Unknown split');
+const groups = split && JSON.parse(readFileSync(new URL('./prompts.json', import.meta.url), 'utf8'))[split];
+const prompts = groups ? Object.values(groups).flat() : pilotPrompts;
 if (!file || !packageRoot) throw Error('Usage: node capture.mjs MODEL.gguf DIRECTORY_WITH_NODE_MODULES');
 const entry = createRequire(resolve(packageRoot, 'package.json')).resolve('node-llama-cpp');
 const {getLlama} = await import(pathToFileURL(entry));
@@ -46,7 +49,8 @@ try {
         output.push(token);
         if (output.length === 65) break;
       }
-      cases.push({prompt, input, anchor, top: ranked.slice(0, 64).map(([id]) => id), output});
+      const group = groups ? Object.keys(groups).find(key => groups[key].includes(prompt)) : undefined;
+      cases.push({prompt, group, input, anchor, top: ranked.slice(0, 64).map(([id]) => id), output});
       console.error('completed', cases.length, 'continuation tokens', output.length);
     } finally {
       await context.dispose();

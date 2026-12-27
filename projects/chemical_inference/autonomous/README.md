@@ -5,6 +5,27 @@ limited even a perfect drafter to 1–3 committed tokens in the first round.**
 In a separate synthetic test, keeping context helped, but a digital period
 predictor used fewer rounds. Neither experiment establishes a physical advantage.
 
+## Second experiment
+
+**Longer simulated evolution found more correct answers with the same terminal
+read budget, but the digital solver still won.** Across four inputs with 32
+seeds each, the [population test](population_notes.md) rose from 63 to 96
+optima in 128 attempts. Exact digital decoding returned 128. The population
+used 172 modeled bits per attempt versus 49. Time, dollars and energy per
+answer are unmeasured.
+
+On ten new Qwen prompts, the [position-specific predictor](predictor_notes.md)
+accepted 18 draft tokens in total. Pairwise scoring raised that to 21, all
+three extra tokens on one prose prompt. Checking 64 slots instead of 32
+added no accepted tokens for this method. Digital prompt lookup accepted 65,
+of which 64 came from one repetition prompt. See the [decision and replay
+commands](decision.md) and [per-prompt results](report.json).
+
+These are development runs. The [prompt sets](prompts.json) use separate
+inputs with shared templates. To regenerate [training](train.json) or
+[evaluation](evaluation.json) traces, append `train` or `evaluation` to
+the capture command below. The rest of this page describes the first pilot.
+
 ## What the shortlist rules out
 
 [The interface](../PREFILL.md) emits the first greedy token, the anchor,

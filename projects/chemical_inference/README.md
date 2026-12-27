@@ -20,6 +20,11 @@ ordering within one fixed prefill shortlist could commit only one to three
 tokens. A separate synthetic pilot tests state, prefix acceptance and
 communication. Both are CPU development checks. Neither measures hardware speedup.
 
+[The next comparison](autonomous/decision.md) tests 32- and 64-token drafts on ten
+new Qwen prompts. A separate [population experiment](autonomous/population_notes.md)
+tests one input write and a single batch of up to four reads. Both remain
+development studies. Neither beat the applicable digital control overall.
+
 ## For an outside reviewer
 
 Everything needed is in this folder. Read in this order.
