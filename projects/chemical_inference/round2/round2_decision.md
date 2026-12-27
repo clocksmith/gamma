@@ -2122,3 +2122,39 @@ At a nominal 1% dose, the 95% upper bound was 0.629116 nat for full-scale additi
 The clean-head 2% symmetric point has a stricter upper bound of 0.278482 nat, just above the gate. None of the 11 whole-model stress cases passed the signed point screen.
 
 The sampled brackets apply to these model fields and the fixed cohort. Device kinetics are needed to convert the doses to time. A next physical validation would measure matched output fidelity, isolated pilot overhead and rail drift under a separately authorized protocol. This wave advances no physical gate and adds zero canonical C_verified credit.
+
+## Wave 97 results
+
+### ChemSlot v1 interface and categorical warm-up
+
+The versioned draft profile uses 16 coordinate-local Q8 controls and returns one committed terminal address or invalid receipt per paid slot. A replaceable core must preserve addresses, reset, timing and paid-offer semantics. The model allows a first arrival before 30 ms to open a full 2 µs guard within a 32.502 ms reserved slot. These are assumed model settings. Channel independence and crosstalk require separate qualification before extending the profile to 256 channels.
+
+The held-out cohort comprised 100 vectors with 8,192 paid offers per arm and vector. The exact target was the 16-way digital softmax with zero invalid mass. Timeout, coincidence, reset failure, address failure and read failure contributed to unconditional TV. For the seven fully reset model arms, the joint 95% upper bound added 0.036082 to the empirical TV on every vector.
+
+| Arm | Worst empirical TV | Worst upper TV | Vectors within 0.10 on the upper bound |
+| --- | ---: | ---: | ---: |
+| Fully reset | 0.034446 | 0.070528 | 100/100 |
+| +0.25% full-scale offset | 0.036766 | 0.072847 | 100/100 |
+| −0.25% full-scale offset | 0.035365 | 0.071447 | 100/100 |
+| +1% full-scale offset | 0.066708 | 0.102789 | 97/100 |
+| −1% full-scale offset | 0.063239 | 0.099321 | 100/100 |
+| 2% static neighbor mix | 0.043466 | 0.079548 | 100/100 |
+| 2% triggered-neighbor probability | 0.053187 | 0.089269 | 100/100 |
+| Serial reset memory | 0.081094 | — | Descriptive |
+
+The fully reset baseline passed across all vectors. The frozen positive 1% full-scale variant exceeded the confidence-gated limit on three vectors. The negative 1% counterpart passed narrowly. Adding the two digital control arms to the confidence calculation preserved those classifications. The serial memory arm had mean TV 0.043774 and excess same-outcome lag-one frequency 0.048164. Its observed dependence precludes the independent-offer bound.
+
+### Coupled two-position discrimination
+
+Twelve separate pairs of inputs specified held-out 256-state joint targets. The targets were 0.229–0.334 TV from the products of their own marginals. The direct event model uses one local hazard per branch and 256 modeled internal branches behind the two address frames. The sequential model receives software partition sums and serves as an oracle control. Both share a paid joint receipt and invalid category. Each arm returned 393,216 paid joint codes.
+
+| Joined arm | Worst upper joint TV | Invalid words | Host elapsed time |
+| --- | ---: | ---: | ---: |
+| Compiled alias | 0.083802 | 0 | 0.004032 s |
+| Compiled CDF | 0.082630 | 0 | 0.016239 s |
+| Direct 256-branch event simulation | 0.082236 | 0 | 1.357407 s |
+| Sequential host-partition oracle | 0.083060 | 2 | 0.183409 s |
+
+The four joined upper bounds each cleared 0.10 under the registered model assumptions. Digital timings are medians of nine repeats. Each event method has one measured host run. On the separate 819,200-offer categorical workload the compiled alias median was 0.006387 s. The A baseline emulator's buffered-RAM median was 0.672617 s across 5 repeats and includes writing four event receipt fields. These are CPU implementation timings with their recorded boundaries.
+
+Independent replay reconstructed all 6,553,600 A paid words, statuses, event timestamps and modeled first channels. The local hazard law, reset, crosstalk response, wall energy and channel scaling still require physical characterization. The categorical and coupled studies advance no physical gate and add zero canonical C_verified credit.
