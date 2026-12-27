@@ -465,3 +465,16 @@ The stronger-coupling screen now uses the same uniform antiferromagnetic clock i
 ## Wave 35 queued
 
 The next desk audit compares one restricted output-head operation using real trained weights against an FP16 reference on the same frozen inputs and candidate labels. The proposed kinetic model forms scores from signed weight channels, then reports KL and paired downstream task outcomes under held-out perturbations. The restricted head consumes cached backbone features. Checkpoint integrity, execution feasibility, fixture freeze and physical parameter validation are open. Gate A assesses fidelity and keeps an independent physical measurement requirement.
+
+
+## Wave 35 results
+
+**The trained Gemma restricted-head fixture reproduced byte for byte.** All 48 frozen prompts passed the one-token context check. On the 32 held-out prompts, the FP16 restricted head got 18 correct and the same checkpoint's full vocabulary got 13 correct. The reference scores agreed exactly for all 864 compared logits across the full-gather and restricted routines. The held-out menu kept a median 0.579 of the full softmax mass. On integer parity, the median was 0.0166 and the full-vocabulary top token was outside the declared two-label menu on every held-out case. Fidelity here concerns the declared candidate head.
+
+**Ideal odds decoding matched the head closely. Nominal device assumptions degraded it.** The ideal kinetic equilibrium model gave 18/32 task passes and mean KL 3.70×10⁻⁶ nats versus FP16. Directly normalizing occupied fractions also gave 18/32 but raised mean KL to 0.129 nats. The nominal signed-rail model with 4,096 effective read trials per candidate passed 15–16 of 32 across three seeds, with mean KL 0.0338–0.0342 nats and all reads eligible. At 20 trials per candidate, 28–30 reads were eligible and 10–16 of 32 prompts passed. Released-row KL describes eligible results. The paired task score retains all scheduled attempts and their failures.
+
+**Physical placement remains a falsifier.** In the no-read-count-noise model, reversing candidate wiring changed mean KL from 0.0339 to 0.0123 nats and paired task passes from 17/32 to 20/32. The ideal model was invariant to the same reversal. Independent checks recomputed the reported scores on 1,024 scenario-attempt pairs, checked 88 modeled charge balances, and reproduced the rail and redox ODE steps by numerical integration. These results establish reproducibility for the specified equations and assumed parameters. A physical head still needs independent calibration of conductance, gains, readout statistics and eligibility. Neither gate advances.
+
+## Wave 36 started
+
+The next CPU audit tests whether calibration on balancing controls reduces sensitivity to candidate placement and drive timing on a fresh locked evaluation set. Keep the trained restricted head and paired FP16 output definition. Measure mapping-specific KL, task passes and read eligibility together, with aborted attempts retained.
