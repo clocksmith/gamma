@@ -181,3 +181,16 @@ These are the longest thoughts that fit, in tokens, with a whole file in a reque
 **Why not.** The reviewer asked for 180 different families of code, fixed before the count. The Python files of a public set, [CodeSense](https://arxiv.org/abs/2506.00750), hold 308 tasks on functions, 21 of them with one signed integer as the answer. They also hold 1,861 tasks on blocks, 217 with such an answer, from 151 functions. That is at most 172 bodies before any finer filter.
 
 **What reopens it.** Nothing is searched for. A set that is known to hold enough such code would.
+
+## G4: the repair kits, answers from looked-up passages and a training run
+**2026-12-27. Closed after the screen, as a decision on spending. Neither ran.** [The page for the arms](kits/ARMS.md) has the numbers.
+
+**The plan.** [The screen](kits/SCREEN.md) would have dropped the made-up catalog at 30 of 32. Stock Inkling as reader, with a program behind it, got 29, so the frozen rule said to go on. Next came two arms in which Inkling answers from looked-up passages, at once and with a thought. After them an adapter could have been trained on the catalog's solved cases.
+
+**Why not the arms.** They can only raise the bar for an adapter. No result of theirs shows that an adapter is accurate enough, serves more cheaply, or gets enough requests to repay its training.
+
+**Why not the training.** An adapter would save about 4 seconds a request, or about 1 against a shorter answer form that nobody has tried. In a scenario with 11,010 rows at 3.2 seconds, one pass takes 9.79 hours and is repaid after 8,808 or 35,232 requests.
+
+**What this doesn't show.** The stop at 30 was missed. The decision came after the marks, and it says nothing for or against an adapter.
+
+**What reopens it.** A reason to expect that many requests, and a sign that an adapter can recall about 3,000 kit numbers nearly without a miss.

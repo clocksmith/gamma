@@ -146,6 +146,7 @@ The last four columns count the right answers among the eight requests whose pai
 - **Luck decides between 29 and 30.** By the table above, a reader that is right 92% of the time gets 30 or more about half the time.
 - **Cost:** 43 seconds a request for reading and writing, 12 side by side, and 48 with loading. Nine tenths of it is reading, mostly the prompt's 793 tokens, which are the same for every request. What reading them once and keeping them would save isn't measured.
 - **Next by the rule:** a page for the arms where Inkling answers from looked-up passages, with fresh pairs. The 29 is this screen's result, and no paired score on those requests. New arms can only raise the bar that an adapter has to clear. So that page has to say first what would still be left for an adapter.
+- **Decided afterwards, on 2026-12-27:** [that page](ARMS.md) stops at its headroom check. The catalog is closed as a decision on spending. The arms don't run and nothing is trained.
 
 ## Limits
 
