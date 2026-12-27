@@ -532,3 +532,16 @@ The prospective comparison uses a fresh K64 bank to check fixed-gain and upper-h
 ## Wave 40 started
 
 The next bounded CPU audit tests a calibration-only fixed bias and gain with explicit voltage reserve on fresh K64 prompts. The desk arm checks an externally referenced fixed bias against its own signed transfer, settling and observation requirements. The Wave 38 state-identification protocol remains the physical preflight for separate review.
+
+
+## Wave 40 results
+
+The CPU audit reproduced the fresh K64 bank byte for byte. All 34,304 comparator logits matched the restricted FP16 head, and each of the eight held-out prompts had all 64 native successor states. Calibration alone locked gain 0.35 and an additive bias of −0.5506102 reduced units with 0.25 units of reserve on either side of the ±4 candidate window. Five feasible gains used 80 modeled reads, 20,971,520 effective counts and 5.44 ms of candidate stages. The calibration also used 1,024 unpriced preclip score observations. The lock preserved the reserve and released all 520 held-out prefixes. Inherited half gain missed reserve on 51 prefixes and clipped 57.08% of the FP16-weighted successor candidate mass.
+
+Across three fixed read fields, the inherited timed decoder gave exact two-step KL of 0.01950–0.02422 nats with the lock and 0.03437–0.04805 at half gain. Exact gold-pair probability was 33.41–35.06% and 30.77–32.70%, respectively. The digital gold-pair probabilities were 32.47% on the restricted head and 4.90% on the full vocabulary. In the separate one-field raw read comparison, the ideal locked bias gave KL of 0.021794 nats and the nominal regulated reference gave 0.021947 nats. Both had 29.14% exact gold-pair probability to two decimals.
+
+The nominal reference modeled a +14.1507 mV subtractive target at a +13.75 mV DAC command. Start and end errors were −0.312 and −0.432 mV within the ±1 mV acquisition limit. Post-reset residual was 0.0046 mV within the ±0.25 mV recovery limit. Two signed RC corners and the shortened acquisition and recovery schedules each missed at least one metrology threshold while releasing all 520 candidate reads. The nominal reference added 32 µs, 174.73 fC of absolute source charge and two observation slots per offer. Its separate two-point electrical trim added 184 µs and 1.236 pC. These are modeled stage and charge accounts. Physical sense overhead, array transfer and occupancy identification remain unmeasured. Neither gate advances.
+
+## Wave 41 started
+
+The bounded CPU scale test uses eight fresh prompts with eight-token continuations, the inherited K64 head, and paired random draws. Each arm advances with its own sampled tokens and terminates explicitly on an abort. The frozen arms are restricted FP16, ideal fixed-bias arithmetic and nominal regulated fixed bias with modeled read, settling and reset costs. Analysis reports sampled divergence and conditional KL on reference prefixes, along with paired output survival. The Wave 38 device protocol remains at the desk stage pending separate authorization.
