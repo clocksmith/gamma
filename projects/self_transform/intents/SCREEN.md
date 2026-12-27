@@ -169,8 +169,22 @@ So the SVM alone would stop the idea about one time in five, if 280 of 320 is it
 - **The thought changed one of the 32 answers,** and the mark stayed at 27.
 - **Against the free rivals the counts are those of `once`:** one repair against each, and one, three and two losses.
 - **A question took 34.8 seconds with a thought, against 14.2 at once.** Loading isn't counted in either.
-- **No thought was cut,** so this is the mark of a whole thought and not of a capped one. The longest run wrote 484 tokens, thought and answer together, under the cap of 600.
+- **No thought was cut,** so this is the mark of a whole thought and not of a capped one. The longest thought took 479 tokens, under the cap of 600.
 - **The one changed answer went from a wrong intent to another wrong one.** So `once` and `thought` missed the same five messages.
+
+## The rule for `full`, fixed before `reduced` is marked
+
+**If `reduced` gets 29 or fewer, the other eight runs aren't bought. `full` is then recorded as untested, and nothing advances to training.** At 30 or more the idea stops, as before. The host fixed this on 2026-12-27 at 18:28 ET, while the two runs for `reduced` were reading and before any of their states was fitted or marked.
+
+- **The hours couldn't change the next step.** If `full` got 30, the idea would stop, which is also where it ends when the runs aren't bought. A `full` under 30 would matter only if a training trial followed.
+- **A training trial wouldn't be funded on what is known:**
+  - [The set's own paper](https://arxiv.org/abs/2003.04807) reports 93.36% on its test set for a classifier on two fixed sentence encoders, and 93.66% for a fully tuned BERT (its table 3). The scenario for an adapter here was 300 of 320, which is 93.75%.
+  - [An earlier study here](../inkling_warp_v11/route/README.md) put a classifier on stock's states above every LoRA on another set of intents: 998 of 1,024 against 981 for the best.
+  - One pass of training over the 9,640 would take about 8.6 hours. The eight runs would read for about 3.2 hours before that, at the 1.5 seconds a message of the first run.
+- **These 32 messages couldn't show the room either.** A rival that is right 91 times in 100 gets 30 of 32 in 44 of 100 draws.
+- **`reduced` also counts, for each of its four penalties, how many of 400 held-back fitting messages a fit on the other 1,568 gets right.** All four counts will stand on this page. They rest on more messages than the 32. The highest one chose the penalty, so it may flatter the classifier by an unknown amount, and none of them is a mark of the fit on all 1,968.
+- **Two cheap rivals stay untested:** the full classifier, and a classifier on fixed sentence encoders like the paper's. The second needs a download, which only the owner allows.
+- **What this rule doesn't show:** that an adapter couldn't learn these intents, or that the full classifier would have reached 30.
 
 ## Limits
 
