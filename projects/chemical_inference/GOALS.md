@@ -2,17 +2,33 @@
 
 [INTENT](INTENT.md) · [PROTOCOL](PROTOCOL.md) · [README](README.md)
 
-The Mission restates the owner's December 24, 2026 challenge. Milestones, the order of work and the finish line are an assistant's proposed research plan by Triangle 6, not adopted results.
+The Mission restates the owner's December 24, 2026 challenge. The architecture, milestones and candidate order describe the research plan. Results and their provenance are recorded separately.
 
-PICK #128 copies Milestones, Order of work and Finish line from this file. Change them here.
+This file is the source for the Milestones, Order of work and Finish line referenced by PICK #128.
 
 ## Mission
 
-Compile useful inference objectives into chemistry and let autonomous physical dynamics explore candidate latent states cheaply and concurrently, with silicon used mainly at the boundaries. Find out as cheaply as possible whether any version of this can beat digital computation, and say so plainly if it cannot.
+Develop a physical inference system in which chemistry performs useful computation. Transduce human or machine input into physical signals, transform those signals through a replaceable chemical core, and recover meaningful encoded, visual or auditory output. Silicon may encode, calibrate, verify and render at the boundaries. The chemical core must perform the inference claimed for it, including autonomous latent trajectories between the input and output boundaries. Find the smallest reproducible evidence of advantage, or retire the candidate.
 
 ## Who benefits
 
 Researchers and inference operators with expensive, highly parallel search or sampling workloads. Potential applications and demand are not known. A clear negative result saves a laboratory's time.
+
+## Architecture
+
+1. **Input and prefill.** A bounded, coordinate-local encoder transduces input to physical controls. Each control depends on a bounded set of input coordinates. The encoder performs no global optimization and contains no hidden answer. See [PREFILL](PREFILL.md).
+2. **Chemical inference core.** A reusable, swappable core maps physical inputs to a specified conditional distribution over ordered tokens, tuples or meaningful sensory states. Measure the target joint dependence within a coupled instance, independence across repeated draws after reset and among channels designated independent, capacity, kinetics and drift. Claims apply to the measured mapping and workload.
+3. **Output, enrichment and readout.** Characterize direct physical output and any digital decoding or rendering. Preserve joint identity across enrichment and readout. Measure the fidelity and full cost of every required boundary operation.
+
+A versioned physical I/O profile specifies units and ranges, channel addresses, timing and bandwidth, dynamic range, noise and crosstalk, reset, calibration, valid and invalid signals, wall power and cost. Demonstrate modularity with a core swap that preserves external interface and output semantics. Charge any adapter to the candidate. Existing reference models and frozen studies retain their recorded contracts and results. [PROTOCOL](PROTOCOL.md)
+
+## Candidate order
+
+1. **Modular cartridge.** Start with 16 electrical or optical channels in a ChemSlot-style interface. Increase to 256 only after demonstrating the independence required by the contract and measuring crosstalk.
+2. **First falsifier.** Evaluate a sealed redox/electrochemiluminescence (ECL) candidate for categorical stochastic sampling. For the proposed warm-up, freeze 100 unseen logit vectors and a total variation target of at most 0.10. Preregister the category count, valid outputs and aborts, the matched software control, per-vector and aggregate decisions, uncertainty, the reset interval and the effective independent sample count. Measure the distribution, noise, reset, drift and wall energy. To attempt M1, extend the warm-up to correlated multi-token conditional distributions with the strongest applicable software controls. The proposed 50,000 cycles, 72 hours, `$110` and any intrinsic or peripheral energy estimates are unverified engineering targets. The assay requires a separately authorized qualified lab.
+3. **Alternative cores.** Use photosensitive Belousov–Zhabotinsky coupling as a fallback physical proof of coupling, with oscillation periods and aging in the ledger. One published setup reported roughly 250–350 second periods. Keep the DNA scaffold as an independent programmable-search track. Compare the candidates on measured physics under the same applicable contract. [Chemical oscillator experiment](https://doi.org/10.1063/1.4922056) · [Chemical inference concepts](CONCEPTS.md)
+
+A candidate has to demonstrate the programmed distribution directly. Nernst or Tafel relations and current conservation alone do not establish calibrated softmax. Capacity means distinguishable states accessed at the required fidelity and rate. A nominal `K^L` configuration count or pixel count does not measure it.
 
 ## Gates
 
@@ -23,29 +39,29 @@ Canonical decision gates for this project ([PROTOCOL](PROTOCOL.md), [G3](G3.md),
 
 ## Milestones
 
-Three independent claims. Each needs its own evidence.
+Each of the three claims needs independent evidence.
 
-1. **M1, programmable search.** A fixed chemistry, programmed only through coordinate-local reagent controls, samples or searches a specified objective it has not seen before. Showing that a reaction network relaxes is not enough: the objective must be the one that was asked for, under dosing error, cross-talk and binding-energy spread.
-2. **M2, physical enrichment.** Rare correct states are recovered from a large population without reading every candidate. This is the undemonstrated part. Yield and enrichment both count, and passes multiply only when a surviving decoy is challenged again.
-3. **M3, whole-system advantage.** The complete system beats a serious digital baseline after encoding, separation, readout and consumables. An 8 to 16 variable simulation cannot show this: exact enumeration there is at most 65,536 states.
+1. **M1, programmable search.** Use coordinate-local controls on a fixed core to specify an unseen objective at matched fidelity. Demonstrate a physically meaningful coupled transformation or conditional joint law. Use independent blank, blocked, shuffled and strongest applicable digital controls. Quantify dosing, noise, crosstalk and drift.
+2. **M2, physical enrichment.** Recover rare states physically while preserving joint identity and avoiding exhaustive candidate readout. Report absolute true yield, decoy survival, every paid read and each pass's effect on the survivors. Compound enrichment only when the next pass actually challenges the surviving decoys. Evidence for M2 requires a physical rare-state recovery step. Report direct readout and pad competition under their measured endpoints.
+3. **M3, whole-system advantage.** Compare the same verified deliverable at matched fidelity and reliability. Charge input encoding and transduction, preparation, reaction, enrichment and separation, readout, verification, reset, waste, failures, digital adapters and rendering, plus equipment, consumables and elapsed time. Use the same frozen instance, encoding, verifier and deduplicated target set in RAM on both sides of the [canonical scorer](full_ledger/scorer.py). Bill rejected candidates and duplicate checks, and assign zero credit to incomplete deliveries that require retry. Sensory outputs require a matched observable endpoint and remain outside the current RAM scorer.
 
 ## Order of work
 
-1. **Ledger.** Before simulating, compute for each candidate task the replica rate, bits of search bought, readout cap, reagent cost and strongest digital solver, with a status and source on every input.
-2. **Exactness.** Derive an equilibrium scaffolded reaction network as the reference and prove what it samples: conservation, detailed balance and the exact spin marginal, on sparse, non-planar frustrated instances compiled by coordinate-local controls. Compare a driven design only after this; do not assume its stationary distribution matches the objective.
-3. **Kinetics and noise.** Simulate exact event dynamics with held-out instances and seeds, dosing perturbations, cross-talk and binding-energy spread. Report fidelity, mixing and events per independent sample against matched digital samplers.
-4. **Funnel.** Model selection and readout: what a sealing-and-digestion pass, repeated passes and sequencing depth can recover, for targets with and without unsatisfied constraints.
-5. **Decision.** Write one go or no-go: the single bench measurement worth a laboratory's time with its pass thresholds frozen beforehand, or the reason no candidate survives.
-6. **Bench.** Only with a qualified laboratory and separate approval. Outside this project's authority.
+1. **Ledger and physical contract.** Fix the workload, output semantics and I/O profile. Record the strongest digital baseline, bottlenecks and a source and status for each ledger input.
+2. **Exact digital models and controls.** Use two independent implementations of the reference and controls on frozen cases. For the equilibrium scaffold, derive conservation, detailed balance and the exact spin marginal on held sparse, non-planar frustrated instances. Check a driven candidate against the specified distribution without assuming it follows equilibrium.
+3. **Kinetics, noise and reset.** Screen held-out instances and seeds for fidelity, mixing, drift, crosstalk, independence, events per independent draw and the cost of reinitialization.
+4. **Recovery and selection.** Model or test which states a physical enrichment and readout funnel can recover, including absolute yield, decoy survival, joint identity and limits on reads.
+5. **Decision.** Freeze one cheap, reproducible falsifier and its pass criteria, or document why the candidate should be retired. Keep builder, independent challenger and scorer separate, with hashed cases, thresholds and matched receipts.
+6. **Bench.** A qualified laboratory and separate approval are required. Bench execution is outside this project's authority.
 
 ## Finish line
 
-The finish line moves forward in this order.
+The four stages move forward in this order.
 
-- **First, digital.** Two independent implementations agree on frozen, hashed cases about what the reference chemistry samples (M1) and what a selection funnel can recover (M2); every ledger number is sourced or flagged; and the decision in step 5 is written.
-- **Then, physical.** A qualified laboratory measures enrichment and yield, then programmed sampling.
-- **Next.** A statistically credible improvement in total cost, energy or elapsed time per verified answer, at matched quality and reliability, against the strongest applicable digital baseline (M3).
-- **Stretch.** Beat datacenter-scale digital inference for a meaningful workload.
+- **Digital proof.** Two independent implementations agree on frozen, hashed M1 and M2 cases for each claim pursued. Source or flag every ledger entry and select the smallest falsification test.
+- **Qualified physical demo.** Demonstrate the specified physical coupling and core swap, with stochastic evidence where applicable. Establish enrichment and recovery independently if claimed. For the existing scaffold route, measure enrichment and yield before programmed sampling.
+- **Measured whole-system advantage.** Demonstrate a statistically credible measured advantage at matched verified output fidelity and reliability against the strongest applicable digital baseline using the relevant Gate B axis and its 10× screen.
+- **Datacenter-scale stretch.** Beat datacenter-scale digital inference for a meaningful workload.
 
 None has been established.
 
@@ -61,6 +77,7 @@ Measure complete input encoding, materials, equipment amortization, energy, para
 - 2026-12-26: "yes we need to define how we get the prefill from the silicon to the chemical phsyical surface, and then how we map back out the chemiscal and phsyical properties of the reaction to do the decode". See the [proposed interface](PREFILL.md).
 - 2026-12-26: "publish the simulators and all your ideas orgsanized concepts". See the [freeze record](README.md#freeze-record) for what that ended, and the [concepts](CONCEPTS.md).
 - 2026-12-26: "this is broad, its not strickyl less, its in any way more calable, efficient, perofmrant, etc". Recorded in [Gates](#gates) above.
+- 2026-12-27: authorized publication of the revised Triangle 6 goals.
 
 Waiting on the owner:
 
