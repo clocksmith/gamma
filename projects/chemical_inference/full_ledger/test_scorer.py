@@ -59,7 +59,9 @@ class ModeledTests(unittest.TestCase):
         self.assertEqual(result["chemical"]["expected_verified_per_attempt"], 1)
         self.assertEqual(result["chemical"]["C_verified"], {"usd": 20.5, "wall_plug_j": 41})
         self.assertEqual(result["gpu_over_chemical"], {"usd": 10, "wall_plug_j": 10})
+        self.assertEqual(result["passing_units"], ["usd", "wall_plug_j"])
         self.assertTrue(result["meets_10x_arithmetic"])
+        self.assertTrue(result["meets_10x_dual_unit"])
 
     def test_raw_population_rate_and_unmatched_deliverables_rejected(self):
         for key in ("raw_population", "raw_flip_rate", "expected_unique_verified"):
@@ -89,12 +91,30 @@ class ModeledTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "C_enrich"):
             score_comparison(payload)
 
-    def test_gate_requires_both_units(self):
+    def test_gate_passes_on_any_single_unit_and_tracks_dual_unit(self):
         payload = example()
         payload["gpu"]["costs"]["C_cal"]["wall_plug_j"] -= 1
         result = score_comparison(payload)
         self.assertEqual(result["gpu_over_chemical"]["usd"], 10)
-        self.assertFalse(result["meets_10x_arithmetic"])
+        self.assertEqual(result["passing_units"], ["usd"])
+        self.assertTrue(result["meets_10x_arithmetic"])
+        self.assertFalse(result["meets_10x_dual_unit"])
+
+        energy_only = example()
+        energy_only["gpu"]["costs"]["C_cal"]["usd"] -= 1
+        energy_result = score_comparison(energy_only)
+        self.assertEqual(energy_result["gpu_over_chemical"]["wall_plug_j"], 10)
+        self.assertEqual(energy_result["passing_units"], ["wall_plug_j"])
+        self.assertTrue(energy_result["meets_10x_arithmetic"])
+        self.assertFalse(energy_result["meets_10x_dual_unit"])
+
+        below_both = example()
+        below_both["gpu"]["costs"]["C_cal"]["usd"] -= 1
+        below_both["gpu"]["costs"]["C_cal"]["wall_plug_j"] -= 1
+        below_result = score_comparison(below_both)
+        self.assertEqual(below_result["passing_units"], [])
+        self.assertFalse(below_result["meets_10x_arithmetic"])
+        self.assertFalse(below_result["meets_10x_dual_unit"])
 
     def test_all_retry_is_explicitly_unscorable(self):
         payload = example()

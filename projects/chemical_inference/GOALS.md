@@ -14,6 +14,13 @@ Compile useful inference objectives into chemistry and let autonomous physical d
 
 Researchers and inference operators with expensive, highly parallel search or sampling workloads. Potential applications and demand are not known. A clear negative result saves a laboratory's time.
 
+## Gates
+
+Canonical decision gates for this project ([PROTOCOL](PROTOCOL.md), [G3](G3.md), and [full_ledger/scorer.py](full_ledger/scorer.py) point here; do not duplicate conflicting rules elsewhere):
+
+- **Gate A — Existence & Fidelity (no economic veto).** Prove—first in physically faithful simulation on real model weights/tasks, then in a low-cost benchtop cell (with separate approval)—that autonomous chemical dynamics execute useful inference (e.g., neural projection, Boltzmann-softmax sampling, or high-leverage bulk readout) with matched output fidelity, without repeatedly reading intermediate states back into silicon. Do not reject a Gate A architecture with day-one wet-assay dollar pricing against mature GPUs.
+- **Gate B — Scaled Advantage (broad single-dimension bar).** Owner rule (2026-12-26): a candidate clears the arithmetic screen (`meets_10x_arithmetic`) when it beats the strongest matched digital baseline by at least `10×` in **any** real dimension—cost (`usd`), wall-plug energy (`wall_plug_j`), scalability, throughput/latency, or solution quality—at matched verified deliverables (`passing_units` lists which dimensions cleared; `meets_10x_dual_unit` is tracked separately as informational only). Per [INTENT](INTENT.md), no gate passes on assumed, extrapolated, or unverified numbers.
+
 ## Milestones
 
 Three independent claims. Each needs its own evidence.
@@ -53,6 +60,7 @@ Measure complete input encoding, materials, equipment amortization, energy, para
 - 2026-12-24: "start triangle 6 with 2 oipus suub agent sin the deco mesh you can be C and the subagents can be A and B, on the deco mesh". The [README](README.md#triangle-6) records the seats.
 - 2026-12-26: "yes we need to define how we get the prefill from the silicon to the chemical phsyical surface, and then how we map back out the chemiscal and phsyical properties of the reaction to do the decode". See the [proposed interface](PREFILL.md).
 - 2026-12-26: "publish the simulators and all your ideas orgsanized concepts". See the [freeze record](README.md#freeze-record) for what that ended, and the [concepts](CONCEPTS.md).
+- 2026-12-26: "this is broad, its not strickyl less, its in any way more calable, efficient, perofmrant, etc" / "fix that gate" / "fix it , consolidate, dedupe". Consolidated into [Gates](#gates) above (Gate A existence/fidelity separated from Gate B single-dimension scaled advantage).
 
 Waiting on the owner:
 

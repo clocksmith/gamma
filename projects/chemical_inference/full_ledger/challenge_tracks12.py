@@ -13,6 +13,7 @@ from itertools import product
 from pathlib import Path
 import argparse
 import json
+from projects.chemical_inference.full_ledger.scorer import evaluate_gate
 import math
 import re
 
@@ -73,7 +74,7 @@ def audited_accounting(payload: dict) -> dict:
             "ratio": ratios,
             "chemical": {u: float(x) if x is not None else None for u, x in result["chemical"].items()},
             "gpu": {u: float(x) if x is not None else None for u, x in result["gpu"].items()},
-            "meets_10x_arithmetic": all(r is not None and r >= 10 for r in ratios.values()),
+            **evaluate_gate(ratios),
         }
 
 

@@ -46,6 +46,14 @@ class IndependentChallengeTests(unittest.TestCase):
         self.assertEqual(payload["chemical"]["p_retry"], 0.5)
         payload["chemical"]["p_retry"] = 1
         self.assertEqual(audited_accounting(payload)["ratio"], {"usd": 0, "wall_plug_j": 0})
+        energy_win = fixture()
+        energy_win["gpu"]["p_retry"] = 0.5
+        for name in TERMS:
+            energy_win["gpu"]["costs"][name]["wall_plug_j"] *= 10
+        scored = audited_accounting(energy_win)
+        self.assertEqual(scored["passing_units"], ["wall_plug_j"])
+        self.assertTrue(scored["meets_10x_arithmetic"])
+        self.assertFalse(scored["meets_10x_dual_unit"])
 
     def test_duplicate_or_wrong_deliverable_rejected(self):
         payload = fixture()

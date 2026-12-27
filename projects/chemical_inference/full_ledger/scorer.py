@@ -135,6 +135,16 @@ def _score_side(row, target, side):
     }
 
 
+def evaluate_gate(ratios):
+    """Apply canonical Gate B arithmetic screen from GOALS.md#gates."""
+    passing_units = [unit for unit in UNITS if ratios[unit] is not None and ratios[unit] >= GATE]
+    return {
+        "passing_units": passing_units,
+        "meets_10x_arithmetic": bool(passing_units),
+        "meets_10x_dual_unit": len(passing_units) == len(UNITS),
+    }
+
+
 def score_comparison(payload):
     """Validate a modeled JSON row and compute GPU/chemical ratios in both units."""
     _fields(payload, ("schema", "contract", *SIDES), "input")
@@ -156,7 +166,7 @@ def score_comparison(payload):
         "contract": {**payload["contract"], "target_ids": sorted(target)},
         **scores,
         "gpu_over_chemical": ratios,
-        "meets_10x_arithmetic": all(r is not None and r >= GATE for r in ratios.values()),
+        **evaluate_gate(ratios),
     }
 
 
