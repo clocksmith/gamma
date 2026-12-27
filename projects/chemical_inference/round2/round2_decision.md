@@ -1892,3 +1892,64 @@ The fixed12 joint condition was frozen at worst signed conditional KL4 **0.23843
 | wireloop | 8 | 8 | 8 | 0 | Yes |
 
 The altered route delivered **48/48** checked native tokens and completed **6/6** eight-token trajectories against the digital 48/48 and 6/6. Paid fates were accepted 48. At the altered arm's own reached prefixes, nominal same-prefix conditional KL averaged **0.064201 nat per offer**, with maximum **0.459594 nat**. Eight-token completion therefore coexists with uneven per-prefix fidelity. Both arms used causal recomputation as needed for this audit. The full native digital head, altered signed ranges, exact same-prefix score and finite bank counts were replayed. These finite-model closed-loop checks recover the tested eight-token service. Task accuracy, ready-state throughput, wall-plug energy and canonical verified-solution credit need separate matched evidence.
+
+## Wave 91 results
+
+### Fresh receiver masks and attribution
+
+The blind body8/head8 test paired eight four-token teacher histories with six separate calibration contexts. It evaluated 32 exact native teacher rows, all 262,144 output scores per row and three reference settings at −0.25, 0 and +0.25 nat. The 126 matrix projections shared a fixed calibrated receiver rule and paired noise directions. The bypass, fixed12 with zero added noise and uniform fixed8 with 0.1% full-scale RMS controls reached worst signed KL4 of **0.175450**, **0.185238** and **1.507455** nat. Their signed screens were pass, pass and fail. The KL4 limit was 0.277745 nat alongside valid-delivery and finite-support checks.
+
+In the primary pairs, the body matrices retained the same 1% programmed mismatch. Only selected projections used the fixed converter and noise. Affected-only runs applied it within the named group. Affected-complement runs applied it everywhere else. Recovery is the minimum across all three signed fractions of the uniform excess over the bypass anchor.
+
+| Named group | Projections | Affected-only worst KL4, nat | Screen | Affected-complement worst KL4, nat | Screen | Minimum paired recovery |
+| --- | ---: | ---: | --- | ---: | --- | ---: |
+| W_q | 18 | 0.199163 | Pass | 1.291245 | Fail | 16.2% |
+| W_k | 18 | 0.235903 | Pass | 1.133328 | Fail | 28.0% |
+| W_v | 18 | 0.224806 | Pass | 1.125912 | Fail | 28.6% |
+| W_o | 18 | 0.231378 | Pass | 1.082533 | Fail | 31.8% |
+| W_gate | 18 | 0.216360 | Pass | 1.302809 | Fail | 15.3% |
+| W_up | 18 | 0.238668 | Pass | 1.187684 | Fail | 24.0% |
+| W_down | 18 | 0.928712 | Fail | 0.538878 | Fail | 72.6% |
+| L0 | 7 | 0.217659 | Pass | 1.094608 | Fail | 31.0% |
+| L1–L16 | 112 | 1.038456 | Fail | 0.287314 | Fail | 91.6% |
+| L17 | 7 | 0.242782 | Pass | 1.378378 | Fail | 9.6% |
+| L0 + L17 | 14 | 0.287314 | Fail | 1.038456 | Fail | 35.1% |
+
+**1 groups** met the preregistered 80% criterion across all three signs (L1–L16). The 80% result required bypassing 112 of 126 projections. No affected-complement arm passed all signed gates. W_down was the only family whose affected-only arm failed. Actual digital substitution used the exact checkpoint matrices in 9 separate mixed trials. **0/9** passed all three signs. The registered launch cap left 3 high-dose trials unrun. These interventions identify the tested fixed-range hardware model and noise settings. Their paired effects can interact across layers and projection families. The measured effects apply to this model, cohort and converter rule.
+
+| Exact digital retained set | Active converter bits | Thermal RMS | Worst signed KL4, nat | Screen |
+| --- | ---: | ---: | ---: | --- |
+| W_down | 8 | 0.100% FS | 0.616941 | Fail |
+| L0 + L17 | 8 | 0.100% FS | 1.043623 | Fail |
+| W_down | 9 | 0.100% FS | 0.288643 | Fail |
+| L0 + L17 | 9 | 0.100% FS | 0.708081 | Fail |
+| W_down | 8 | 0.050% FS | 0.563595 | Fail |
+| L0 + L17 | 8 | 0.050% FS | 1.015667 | Fail |
+| W_down | 9 | 0.050% FS | 0.289991 | Fail |
+| L0 + L17 | 9 | 0.050% FS | 0.594892 | Fail |
+| W_down | 8 | 0.200% FS | 0.762758 | Fail |
+
+The bounded mechanism follow-up held the same cohort and noise field. W_down fixed8 quantization alone reached **0.865484 nat**. W_down receiver noise alone reached **0.420069**, compared with **0.422129** for uniform receiver noise alone. Quantization produced the larger W_down error at these settings, and W_down alone reproduced most of the uniform thermal penalty. The joint error was smaller than the sum of the separate excesses. Bypassing converter and noise for W_down + W_k and W_down + W_v recovered at least approximately **77.0%** and **75.0%** of the paired excess, respectively. Both pairs still failed the signed screen on this cohort.
+
+### Paired native timing and whole-model frontier
+
+The native one-core C++ repeat verified 60 receipts, including 48 paid offers, and recorded 8,730 nonoverlapping timed cuts. Each retained-work floor includes measured serial digital matrix intervals, nonprojection body work and the checked draw. The ceiling assigns zero time to the replaced projections and head.
+
+| Digital retained set | Checked ceiling, 64 / 256 tokens | Serial replacement slack for 10×, ms, 64 / 256 |
+| --- | ---: | ---: |
+| No body projections | 30.238× / 19.351× | +6.658 / +4.918 |
+| W_down | 13.796× / 11.043× | +2.737 / +0.961 |
+| L0 + L17 | 19.360× / 14.174× | +4.810 / +2.997 |
+| L1–L16 | 5.427× / 4.995× | -8.382 / -10.198 |
+| Boundary layers and W_down | 11.522× / 9.545× | +1.314 / -0.485 |
+
+The 41-weight-die conditional frontier uses the Wave 89 measured 100.700 and 102.861 ms native baselines, one host and two boards. Its exact integer threshold charges commissioning, duty and calendar limits, 4.00016 read/trim pulses per paid offer, and the modeled valid-signal probability. The die count stays fixed through the capacity check.
+
+| Context and receipt | Minimum pulses per $100 die | Uncapped read threshold | Max die price at 10 billion pulses |
+| --- | ---: | ---: | ---: |
+| 64, analog native receipt | 39,844,946,907 | 39,844,946,907 | $25.0973 |
+| 64, retained CPU draw proxy | Infeasible | 42,298,263,515 | $23.6416 |
+| 256, analog native receipt | Infeasible | 42,437,804,877 | $23.5639 |
+| 256, retained CPU draw proxy | Infeasible | 45,284,980,087 | $22.0824 |
+
+The geometric maximum is **1.02293558 µm² per cell** for 23 head dies and 18 dedicated body dies. All four $100 and 10-billion-pulse cases fail the joint modeled economic gate across that fixed stock. The native-receipt wall-plug J advantages are **27.45×** and **19.29×**, with **2.86×** modeled USD advantage at both contexts. At $100 and 256 tokens the calendar limit stops amortization before the required number of offers, even with higher read endurance. The decision remains tied to measured physical service and matched checked digital output in RAM. Gate A, Gate B and canonical C_verified receive zero new credit.
