@@ -2158,3 +2158,39 @@ Twelve separate pairs of inputs specified held-out 256-state joint targets. The 
 The four joined upper bounds each cleared 0.10 under the registered model assumptions. Digital timings are medians of nine repeats. Each event method has one measured host run. On the separate 819,200-offer categorical workload the compiled alias median was 0.006387 s. The A baseline emulator's buffered-RAM median was 0.672617 s across 5 repeats and includes writing four event receipt fields. These are CPU implementation timings with their recorded boundaries.
 
 Independent replay reconstructed all 6,553,600 A paid words, statuses, event timestamps and modeled first channels. The local hazard law, reset, crosstalk response, wall energy and channel scaling still require physical characterization. The categorical and coupled studies advance no physical gate and add zero canonical C_verified credit.
+
+## Wave 98 results
+
+### ChemSlot v2 256-channel core swap
+
+Both modeled cores used the same 524-byte request, offer numbering, fixed reset-to-commit slot and 16-byte terminal decoder. Terminal status separates valid address 255 from invalid outcomes using the same payload byte. Replay verified 12,582,912 complete receipts, including 29,443 valid address-255 deliveries.
+
+The continuous exponential race and clocked geometric switching model used the same modeled 1.25/s zero-logit rate. Carrying over the Wave 97 20/s setting at 256 channels gave analytical worst TV of 0.319889 and 0.252056 under the fixed window and guard. The 1.25/s setting was frozen before evaluation. Each of 24 vectors received 32,768 offers per arm. Fourteen reset-independent model arms share a simultaneous upper TV addend of 0.053410. Serial memory arms are descriptive.
+
+| Stress | Continuous worst upper TV | Clocked worst upper TV |
+| --- | ---: | ---: |
+| Baseline | 0.092367 | 0.090346 |
+| +0.25% offset | 0.094889 | 0.093209 |
+| −0.25% offset | 0.093507 | 0.093507 |
+| +1% offset | 0.122006 | 0.120224 |
+| −1% offset | 0.118752 | 0.116739 |
+| 2% static neighbor mix | 0.103887 | 0.103765 |
+| 2% triggered neighbor | 0.106516 | 0.103160 |
+| Serial reset memory | Descriptive | Descriptive |
+
+Both baselines passed the common 0.10 target. Both signed 0.25% offset arms passed on each core. The tested 1% offset and both crosstalk arms failed each core's worst-vector screen. Baseline core-swap empirical TV was 0.005951, with a conservative upper bound of 0.112771. The registered bound did not establish direct distributional equivalence at a 0.10 TV margin. A post-outcome diagnostic on shared simulated draws gave an upper paired-disagreement bound of 0.017082. It was outside the preregistered gate.
+
+### Coupled ring without joint-table enumeration
+
+A 12-position, 16-state workload has 281,474,976,710,656 nominal assignments. Compiled transfer sampling solved the held chain and rings without a full table. The modeled local event path used only site inputs and neighbor states. Compiled local Gibbs used a local conditional alias table. Each method produced 32,768 ordered words per fixture, with whole-history resampling and frozen split-chain mixing probes.
+
+| Fixture | Local event | Compiled local Gibbs | Compiled transfer |
+| --- | --- | --- | --- |
+| Open-chain control | Pass | Pass | Pass |
+| Twisted ring | Pass | Pass | Pass |
+| Signed ring | Pass | Pass | Pass |
+| Stiff twisted ring | Fail | Fail | Pass |
+
+On the stiff ring, worst long-range upper TV was 0.204478 for local events, 0.183372 for compiled local Gibbs and 0.025815 for exact transfer. The two local routes also missed the frozen site-0 sector mixing gate. Their ESS values were approximately 163 and 145, with split Rhat of 1.067 and 1.088. The exact long-range target reached 0.856787 TV from its product marginals, and the exact transfer run passed all fixtures. The recorded stiff-case host times were 87.82 ms for local events, 17.35 ms for local Gibbs and 5.73 ms for exact transfer.
+
+The ring findings concern the registered finite observables and the fixed budget. The estimates do not certify full joint TV. Both studies were CPU simulations, with zero physical Gate A, Gate B, physical M1 or canonical C_verified advancement.
