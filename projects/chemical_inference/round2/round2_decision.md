@@ -2350,3 +2350,58 @@ The collective arm used six replicas at the same temperature. A uniform site see
 | Exact-width transfer | 0.018027 | 0.027660 | 0.025474 | 3.310 s |
 
 The six-replica comparison matched 18,874,368 attempted post-burn local updates. Component exchange additionally charged 391,680 proposals, 27,631,496 inspected bonds, 18,800,640 disagreement-label reads and 17,450,202 swapped-label writes. Of its proposals, 21,846 selected an agreeing site and 367,878 exchanged the entire disagreement set. Only 1,956 exchanged a proper component. The collective move improved accuracy over matched Gibbs at width 6. Both were outside the registered finite-observable gates. Parallel tempering scored best among the approximate methods and also missed those gates. All four approximate methods missed at least one mixing gate at both widths. Exact transfer passed the finite-observable gates. These are registered site and pair scores with whole-history bootstrap bounds. The CPU results advance zero physical gates and add zero canonical C_verified credit.
+
+## Wave 102 results
+
+### Strict wide-rail categorical stress
+
+The fixed v2 configuration used 24 fresh Q8 vectors of 256 lanes, 32,768 paid trials per vector and arm, a 320/s nominal total, a ±ln64 rail and modeled reach, and a 2% readiness band after a paid 0.25 ms settle. Each 32.502 ms slot included its 30 ms acquisition and full 2 µs post-first guard. Each named stress was applied on its own. There were 20 preregistered iid arms and 10 matched strict/ideal comparisons on common draws.
+
+| Condition | Worst upper TV in both arms | Passing vectors in both arms |
+| --- | ---: | ---: |
+| Baseline | 0.091756 | 24/24 |
+| +0.25% FS offset | 0.093198 | 24/24 |
+| −0.25% FS offset | 0.094147 | 24/24 |
+| +0.5% FS offset | 0.098790 | 24/24 |
+| −0.5% FS offset | 0.099172 | 24/24 |
+| 2% static neighbor mix | 0.091873 | 24/24 |
+| 0.5% triggered competitor | 0.094688 | 24/24 |
+| 1% triggered competitor | 0.097412 | 24/24 |
+| 0.5% cold reset failure | 0.094179 | 24/24 |
+| 1% cold reset failure | 0.096756 | 24/24 |
+
+C replayed all 15,728,640 paid frames and checked 480 independently integrated laws with a maximum probability difference of 5.1e-16. All 7,864,320 strict/ideal receipt and sidecar pairs were byte-identical under the modeled coupling. The paired upper disagreement bound was 0.011373. The strict controller had no modeled readiness refusals. The stress screen qualifies these individual perturbations under the declared emulator and leaves combined stresses and physical stability unmeasured. Wall energy was unmeasured. Physical gate advancement and canonical C_verified credit are both zero.
+
+### Native Gemma 3 270M autoregressive bridge
+
+Four frozen new prompt contexts each delivered four verified native IDs using real CPU Gemma hidden states and the pinned tied head. The three-stage bridge grouped all 262,144 native IDs into a 16×256×64 hierarchy. The root aliases each logical group to 16 of the 256 physical addresses. The leaf aliases each logical ID to four addresses. The actual uniform aliases preserve logical probability before clipping and receipt faults. The pipeline charges exact host body and head, all 4,096 bank logsumexp evaluations over 262,144 token logits, the archived Floor8 bank controller, group logsumexp, per-request log-mean-exp centering and nearest-even Q8 conversion. Each visited stage also paid its own v2 slot and readiness monitor.
+
+The bridge delivered 16 tokens in 48 paid slots, with no observed retry. The independent clean digital trajectory also delivered four tokens per context. The bridge’s visited paths reserved 1.560096 s in the slot model. The terminal recorded 35.327 CPU s and 39.178 s host wall time within its instrumented process, including separately recorded preparation and offline law checks. Neither value is a measurement of a device. C independently contracted every 8,388,608 FP16 head value from the recorded hidden rows and pinned weights, replayed all 48 request/receipt pairs and all 32 trajectory updates, and recalculated the same-prefix laws.
+
+| Quantity across the 16 reached bridge prefixes | Range |
+| --- | --- |
+| Conditional TV against clean native softmax | 0.005466–0.011784 |
+| Unconditional TV including invalid delivery | 0.008540–0.015297 |
+| Conditional KL against the delivered path law | 0.001045–0.004690 nat |
+| Clean probability mass on Q8-clipped paths | 0.000100–0.001021 |
+| Model probability of delivery per attempt | 0.994319–0.994926 |
+| Expected paid slots per delivery under retry | 3.010076–3.011339 |
+
+Full native support remained 262,144 IDs at each reached bridge prefix. Paid host centering reduced the modeled common log-rate correction on visited slots to −0.004249 to +0.001030. This small-shift result establishes the bounded CPU software bridge on these prefixes. It leaves uncentered native compliance, stressed closed-loop generation, physical settling, wall energy, and hardware advantage open.
+
+### Twin-ladder PT and isoenergetic component exchange
+
+On the Wave 101 exact-referenced K16 width-6 fixture, both temperature-based arms used twin six-temperature ladders, matched compiled starts, the same per-slot local update budgets and one cold output per paid read. PT-ICM adds a uniform-site disagreement-component swap between the two equal-beta states at each temperature. Independent enumeration checked the compiled transition and detailed balance, and C validated all 131,072 ordered output words including the exact control. PT, PT-ICM and Gibbs each used 37,748,736 post-burn local updates and 7,372,800 burn updates.
+
+| Width-6 method | Site upper TV | Edge upper TV | Long-range upper TV | Program elapsed |
+| --- | ---: | ---: | ---: | ---: |
+| Exact transfer | 0.018007 | 0.027640 | 0.025453 | 3.282 s |
+| Work-matched compiled Gibbs | 0.718957 | 0.719580 | 0.719195 | 2.342 s |
+| Twin parallel tempering | 0.171753 | 0.174907 | 0.183672 | 13.131 s |
+| Twin PT with isoenergetic component exchange | 0.105848 | 0.109777 | 0.118189 | 13.475 s |
+
+Both PT arms charged 1,566,720 cached global energy score reads for temperature proposals. PT-ICM also charged 940,032 component proposals, 61,875,584 inspected bonds, 45,121,536 disagreement-label reads, 39,066,150 label writes and 31,722 component score recomputations. Only 15,861 proposals selected a proper component. Another 842,036 exchanged the full disagreement set and 82,135 selected an agreeing seed. The cold beta-1 component arm recorded 1,521 proper components. The beta-0.65 arm recorded 3,304, the largest count. Cold site-0 label-0 ESS improved from 61.6 under PT to 200.5 under PT-ICM. The exact reference passed all finite-observable bounds. Each approximate method missed at least one registered accuracy gate and at least one sector mixing gate.
+
+### Exact-transfer resource boundary
+
+The cap-identical width-6 sample and compensated reference reproduced Wave 101 paid words and oracle bytes. The sampler and oracle used 384 MiB of live double tensors, completed in 3.325 s and 5.315 s elapsed at the parent boundary, and fit the 512 MiB live-double and 768 MiB address-space caps. At K16 widths 7 and 8, one row alone needs 2 GiB or 32 GiB in the named dense F64 representation. The full exact solver was refused before allocation at both widths. The fresh 28-site and 32-site factor profiles built 2.24 MB and 4.20 MB of split factor data, respectively, without allocating dense tensors or producing any exact paid samples. The measured profile and preflight refusal tie the result to the registered representation and CPU budget. The studies advance no physical gate and add zero canonical C_verified credit.
