@@ -1,11 +1,11 @@
 # Two mapped vocabularies for enwik9
 
-**S0 stopped.** The mapped predictor projected to 2,796,761 bytes,
+**S0 stopped (MISS).** The mapped predictor projected to 2,796,761 bytes,
 648,570 above the buffered stop threshold. It also exceeded direct
-prediction of the same broad tokens by 125,836 bytes under matched
-compute. This is a tuning result on an exposed prefix. The reserved
-7 MB remained sealed. No integer neural archive, cross-platform codec
-result or full-corpus score was produced.
+prediction of the same broad tokens by 125,836 bytes and byte prediction
+by 141,719 bytes under matched compute. This is a tuning result on an
+exposed prefix. The reserved 7 MB remained sealed. No integer neural
+archive, cross-platform codec result or full-corpus score was produced.
 
 ## What the mapping cost
 
@@ -56,7 +56,10 @@ the xz projection to 1,986,833 and its ceiling to 1,966,964. That second
 ceiling had no effect on S0. A pass would have required further work
 to measure actual integer streams and per-arm decoder source.
 
-- **Scale.** This is the second miss with 2 MB of training data, four
+This second miss requires a regime audit before any v3. The audit below
+records the limits of the result.
+
+- **Scale.** Both pilots used 2 MB of training data, four
   passes and small feed-forward models. The three v2 arms each took
   15,628 updates and 69.82 to 69.97 billion dense forward MACs per pass.
   Their training targets and hidden widths differed as preregistered.
