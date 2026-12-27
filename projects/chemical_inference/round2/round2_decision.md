@@ -1027,3 +1027,34 @@ The exact desk checks qualify the controls. Receiver calibration, transfer to th
 ## Wave 62 scope
 
 The next desk audit targets the mean normalized equilibrium bond cosine of the homogeneous periodic side-13 K6 graph at g=2.02, with an absolute error target of 0.01 at 95% coverage. It starts with exact small references and a replay of the unedited target slot of the archived square runs. It will check whether a certified digital comparator and a physical readout witness can support the same scalar and complete cost boundary.
+
+## Wave 62 results
+
+The target is the equilibrium mean of the normalized bond cosine over all 507 nearest-neighbor bonds of the homogeneous side-13 K6 triangular torus at g=2.02. The requested accuracy is ±0.01 at 95% coverage. The unedited Wave 59 slot supplies historical diagnostics because its signed action includes all bonds with the same coupling. Dividing by 507g converts total action to the mean cosine.
+
+The exact finite checks agree across gauge-fixed enumeration and positive transfer. The means are −0.4315402067 at 3×3, −0.3978404036 on the 3×12 periodic strip and −0.3847282694 on the 3×13 periodic strip. A sparse 3×13 archive control missed its nominal interval by the exact-reference test, with absolute point error 0.002877. These sizes have separate equilibrium laws.
+
+| Square side | Cohort | Historical arm | Retained cosine frames | Equal-ladder mean | Historical wall s including arm reduction |
+|---:|---|---|---:|---:|---:|
+| 12 | A | Direct | 3,409 | −0.401254 | 39.194 |
+| 12 | A | Sparse | 1,872 | −0.401923 | 39.127 |
+| 12 | B | Direct | 117,450 | −0.401350 | 38.563 |
+| 12 | B | Sparse | 68,687 | −0.401759 | 38.555 |
+| 13 | A | Direct | 2,836 | −0.354048 | 39.089 |
+| 13 | A | Sparse | 1,568 | −0.354591 | 39.089 |
+| 13 | B | Direct | 98,881 | −0.354166 | 38.547 |
+| 13 | B | Sparse | 58,069 | −0.353858 | 38.551 |
+
+A archives every 64th retained cycle after a fixed 400-cycle burn. B records the observable every retained cycle after a timed burn. Historical wall includes whole-arm work for the original multi-slot sampler and its reduction. Shared archive overhead remains recorded separately. Both frame- and ladder-weighted reductions retain all eligible frames and are close within each cell. The frame counts do not establish independent sample counts, and the data lack a square equilibrium accuracy certificate.
+
+A deterministic side-13 digital probe bounded log Z using translated cut strips and used secants to bound its derivative. A separate local consistency check evaluated the fixed dual over all 7,776 distinct six-neighbor patterns modulo clock rotation. The host's fractional strip entropy bound gives a slightly tighter upper endpoint. Their combined interval is approximately [−0.457615, −0.202858], with half-width 0.127378. The target half-width remains 0.01. Neither the bounded calculation nor the archive provides a qualified same-target digital cost.
+
+The normalized observable avoids the seam integral's accumulating detector error. It remains sensitive to which bonds and frames are eligible. On a prepared side-13 three-sublattice pattern, the complete mean is −0.420118. If the 27 positive wrap-affected bonds disappear, valid-only averaging gives −0.500000 and zero-fill gives −0.473373. In A's actual side-13 archive, conditioning on frames with at least one defined x-row winding shifts the direct and sparse means by −0.004433 and −0.005472 respectively. The primary archive reduction keeps all diagnostic frames.
+
+One prospective joint 95% budget allocates 0.003 to detector bias, 0.003 to ensemble bias and 0.004 to sampling. For a score in [−1,1], an all-attempt error probability of 0.0015 suffices for the detector allocation. In an illustrative 432-cell test, 7,111 independent zero-error attempts per cell give a simultaneous 99% bound under the registered coverage assumptions. A separate pre-readout ensemble TV bound of 0.0015 suffices for the ensemble term. With independent stationary frames, the range-2 Hoeffding calculation gives 575,647 frames for the sampling term. Clipping complete-frame scores to the proven geometric support [−0.480769, 1] reduces this sufficient count to 315,552. The cells, correlations, receiver model and target-size equilibrium witness need physical validation.
+
+Neither gate advances. The audit measured no physical service cost and earns zero canonical verified state-ID credit.
+
+## Wave 63 scope
+
+The next bounded CPU certificate probe uses the joint Gibbs conditional at the endpoints of one bond. It adds finite-graph marginal consistency identities and verifies candidate dual bounds pointwise over the surrounding clock labels. The archived square trajectories stay fixed while the certificate is tested.
