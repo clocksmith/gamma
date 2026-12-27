@@ -16,10 +16,10 @@ Researchers and inference operators with expensive, highly parallel search or sa
 
 ## Gates
 
-Canonical decision gates for this project ([PROTOCOL](PROTOCOL.md), [G3](G3.md), and [full_ledger/scorer.py](full_ledger/scorer.py) point here; do not duplicate conflicting rules elsewhere):
+Canonical decision gates for this project ([PROTOCOL](PROTOCOL.md), [G3](G3.md), and [full_ledger/scorer.py](full_ledger/scorer.py) point here; do not duplicate rules elsewhere):
 
-- **Gate A — Existence & Fidelity (no economic veto).** Prove—first in physically faithful simulation on real model weights/tasks, then in a low-cost benchtop cell (with separate approval)—that autonomous chemical dynamics execute useful inference (e.g., neural projection, Boltzmann-softmax sampling, or high-leverage bulk readout) with matched output fidelity, without repeatedly reading intermediate states back into silicon. Do not reject a Gate A architecture with day-one wet-assay dollar pricing against mature GPUs.
-- **Gate B — Scaled Advantage (broad single-dimension bar).** Owner rule (2026-12-26): a candidate clears the arithmetic screen (`meets_10x_arithmetic`) when it beats the strongest matched digital baseline by at least `10×` in **any** real dimension—cost (`usd`), wall-plug energy (`wall_plug_j`), scalability, throughput/latency, or solution quality—at matched verified deliverables (`passing_units` lists which dimensions cleared; `meets_10x_dual_unit` is tracked separately as informational only). Per [INTENT](INTENT.md), no gate passes on assumed, extrapolated, or unverified numbers.
+- **Gate A — Existence & Fidelity (no economic veto).** Establish—first in physically faithful simulation, then in a qualified laboratory with separate approval (Order of work step 6)—that autonomous physical dynamics execute the requested inference task with matched output fidelity, with silicon used mainly at the boundaries. Do not reject a Gate A architecture with day-one wet-assay dollar pricing against mature GPUs.
+- **Gate B — Scaled Advantage (any real dimension).** Under the owner's 2026-12-26 rule, advantage counts on **any** real dimension: cost, energy, scalability, throughput/latency, or solution quality. As the project's screening threshold (*choice*, carried from G3), a candidate clears the arithmetic screen (`meets_10x_any_unit`) when it beats the strongest matched digital baseline by at least `10×` on any measured axis at matched verified deliverables (`passing_units` lists cleared axes; `meets_10x_dual_unit` is informational only). Today [full_ledger/scorer.py](full_ledger/scorer.py) automates two axes (`usd`, `wall_plug_j`); scalability, throughput/latency, and quality require explicit matched definitions before a row can pass on them. Per [INTENT](INTENT.md), no gate passes on assumed, extrapolated, or unverified numbers.
 
 ## Milestones
 
@@ -60,7 +60,7 @@ Measure complete input encoding, materials, equipment amortization, energy, para
 - 2026-12-24: "start triangle 6 with 2 oipus suub agent sin the deco mesh you can be C and the subagents can be A and B, on the deco mesh". The [README](README.md#triangle-6) records the seats.
 - 2026-12-26: "yes we need to define how we get the prefill from the silicon to the chemical phsyical surface, and then how we map back out the chemiscal and phsyical properties of the reaction to do the decode". See the [proposed interface](PREFILL.md).
 - 2026-12-26: "publish the simulators and all your ideas orgsanized concepts". See the [freeze record](README.md#freeze-record) for what that ended, and the [concepts](CONCEPTS.md).
-- 2026-12-26: "this is broad, its not strickyl less, its in any way more calable, efficient, perofmrant, etc" / "fix that gate" / "fix it , consolidate, dedupe". Consolidated into [Gates](#gates) above (Gate A existence/fidelity separated from Gate B single-dimension scaled advantage).
+- 2026-12-26: "this is broad, its not strickyl less, its in any way more calable, efficient, perofmrant, etc". Recorded in [Gates](#gates) above.
 
 Waiting on the owner:
 

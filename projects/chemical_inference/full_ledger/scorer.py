@@ -16,10 +16,12 @@ are unconditional mean totals per paid attempt (including failed attempts),
 except C_fab_prep, which is the total prep cost shared over B_reuse attempts.
 
 Every costs mapping contains exactly the entries in COST_TERMS, each with
-usd and wall_plug_j. C_readout and C_sil_check are totals at the supplied
-M_cand. Include any fixed/setup, transfer and final RAM delivery costs in the
-applicable term. For GPU-inapplicable stages supply explicit zeros. No credit
-is given for raw molecular populations, internal flips, or unverified output.
+usd and wall_plug_j (the two Gate B axes automated here; see ../GOALS.md#gates
+for the full Gate A / Gate B rules and other dimensions). C_readout and
+C_sil_check are totals at the supplied M_cand. Include any fixed/setup,
+transfer and final RAM delivery costs in the applicable term. For
+GPU-inapplicable stages supply explicit zeros. No credit is given for raw
+molecular populations, internal flips, or unverified output.
 
 score_comparison evaluates modeled evidence only. score_replay derives M_cand
 and p_retry from actual candidate and RAM transcripts and reruns a supplied
@@ -140,7 +142,7 @@ def evaluate_gate(ratios):
     passing_units = [unit for unit in UNITS if ratios[unit] is not None and ratios[unit] >= GATE]
     return {
         "passing_units": passing_units,
-        "meets_10x_arithmetic": bool(passing_units),
+        "meets_10x_any_unit": bool(passing_units),
         "meets_10x_dual_unit": len(passing_units) == len(UNITS),
     }
 

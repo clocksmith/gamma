@@ -60,7 +60,7 @@ class ModeledTests(unittest.TestCase):
         self.assertEqual(result["chemical"]["C_verified"], {"usd": 20.5, "wall_plug_j": 41})
         self.assertEqual(result["gpu_over_chemical"], {"usd": 10, "wall_plug_j": 10})
         self.assertEqual(result["passing_units"], ["usd", "wall_plug_j"])
-        self.assertTrue(result["meets_10x_arithmetic"])
+        self.assertTrue(result["meets_10x_any_unit"])
         self.assertTrue(result["meets_10x_dual_unit"])
 
     def test_raw_population_rate_and_unmatched_deliverables_rejected(self):
@@ -97,7 +97,7 @@ class ModeledTests(unittest.TestCase):
         result = score_comparison(payload)
         self.assertEqual(result["gpu_over_chemical"]["usd"], 10)
         self.assertEqual(result["passing_units"], ["usd"])
-        self.assertTrue(result["meets_10x_arithmetic"])
+        self.assertTrue(result["meets_10x_any_unit"])
         self.assertFalse(result["meets_10x_dual_unit"])
 
         energy_only = example()
@@ -105,7 +105,7 @@ class ModeledTests(unittest.TestCase):
         energy_result = score_comparison(energy_only)
         self.assertEqual(energy_result["gpu_over_chemical"]["wall_plug_j"], 10)
         self.assertEqual(energy_result["passing_units"], ["wall_plug_j"])
-        self.assertTrue(energy_result["meets_10x_arithmetic"])
+        self.assertTrue(energy_result["meets_10x_any_unit"])
         self.assertFalse(energy_result["meets_10x_dual_unit"])
 
         below_both = example()
@@ -113,7 +113,7 @@ class ModeledTests(unittest.TestCase):
         below_both["gpu"]["costs"]["C_cal"]["wall_plug_j"] -= 1
         below_result = score_comparison(below_both)
         self.assertEqual(below_result["passing_units"], [])
-        self.assertFalse(below_result["meets_10x_arithmetic"])
+        self.assertFalse(below_result["meets_10x_any_unit"])
         self.assertFalse(below_result["meets_10x_dual_unit"])
 
     def test_all_retry_is_explicitly_unscorable(self):
@@ -124,7 +124,8 @@ class ModeledTests(unittest.TestCase):
         self.assertEqual(result["gpu_over_chemical"], {"usd": 0, "wall_plug_j": 0})
         payload["gpu"]["p_retry"] = 1
         self.assertEqual(score_comparison(payload)["gpu_over_chemical"], {"usd": None, "wall_plug_j": None})
-        self.assertFalse(result["meets_10x_arithmetic"])
+        self.assertFalse(result["meets_10x_any_unit"])
+        self.assertFalse(result["meets_10x_dual_unit"])
 
 
 class ReplayTests(unittest.TestCase):

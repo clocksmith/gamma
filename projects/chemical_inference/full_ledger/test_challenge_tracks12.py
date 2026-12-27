@@ -52,7 +52,7 @@ class IndependentChallengeTests(unittest.TestCase):
             energy_win["gpu"]["costs"][name]["wall_plug_j"] *= 10
         scored = audited_accounting(energy_win)
         self.assertEqual(scored["passing_units"], ["wall_plug_j"])
-        self.assertTrue(scored["meets_10x_arithmetic"])
+        self.assertTrue(scored["meets_10x_any_unit"])
         self.assertFalse(scored["meets_10x_dual_unit"])
 
     def test_duplicate_or_wrong_deliverable_rejected(self):
