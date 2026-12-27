@@ -1095,7 +1095,7 @@
     "track3_fixed_hardware.py": "74b810471a1b453e0667b69bfabd41e1784fad74913a1ac51f1190202e498e0e",
     "track_a_notes.md": "653b339a0eaa8ad44a524512034b16f139b1c82ef3ff06534141441c4fd4c7e8"
   },
-  "status": "wave60_seam_metrology_regime_CPU_checks_complete_wave61_local_antipodal_control_started",
+  "status": "wave61_local_antipodal_receiver_CPU_checks_complete_wave62_intensive_cosine_started",
   "test_scorer_sha256": "eec26f6aadf0fa4fbf51eec50f9b5075a0fe2b558e3b6526cc8b878d64c4066c",
   "verification": {
     "project_tests_passed": 242,
@@ -344933,7 +344933,7 @@
     }
   },
   "wave61": {
-    "status": "CPU_desk_control_started",
+    "status": "CPU_desk_receiver_and_ensemble_controls_reconciled",
     "scope": {
       "status": "bounded_CPU_desk_falsification",
       "source_wave60_scope_sha256": "ba4db58737793a3c071669cda1bcb5d36e811883b725d5c7a7586d8512b4da68",
@@ -344964,6 +344964,155 @@
     },
     "scope_sha256": "cc4973feda4ab57d88370c0668b5be59e79d920fa0d44d2f053d75ec5ee7bd1f",
     "initial_exact_control_sha256": "623cf199185f3a9899feef81697c69939bf414599481155551bd656493b155f9",
+    "evidence_qualified_gate_pass": false,
+    "wave60_published_commit": "59ab05e7d283c455ff95ab7949d5cfb2c7dbfbc6",
+    "source_pins": {
+      "/mnt/storage/scratch/tri6-a-counters.4mvpBq/wave61_antipodal_receiver/SHA256SUMS": "1c391ebffeefeabdde3b23cf264bb8388393d9512b8425010dbfc3a48160f716",
+      "/mnt/storage/scratch/tri6-a-counters.4mvpBq/wave61_antipodal_receiver/wave61_6a_receiver.json": "e89bec1dc717f10e1969ea3325b434bde688c05c528255611e942582a446154d",
+      "/mnt/storage/scratch/tri6-b-wave61-antipodal.oGLcIe/SHA256SUMS": "bf9514913e2ad251ff6dfb2af94f65b92111c8dce85bce652144cb76145c1d0c",
+      "/mnt/storage/scratch/tri6-b-wave61-antipodal.oGLcIe/wave61_witness_result.json": "a5290c08fbc1e8f58fc20dfbef6d29aca07e9c582b7bb10aa50aaeaa42153bee",
+      "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave61_host_joint_reconciliation.json": "7c3b8b2ec28984efbeee428b2129151001ce89cf2157783c533b7db2ee57ecd6",
+      "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave61_host_receiver_budget.json": "8f2543bedcb1831b765d1d37bf71dba66f92a4323b8c521ee352439d75931552",
+      "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave61_host_exact_antipodal.json": "623cf199185f3a9899feef81697c69939bf414599481155551bd656493b155f9"
+    },
+    "joint_risk_split": {
+      "readout": 0.01,
+      "ensemble": 0.02,
+      "statistical": 0.02
+    },
+    "probability_error_allocations": {
+      "readout": 0.01163953413738653,
+      "ensemble": 0.01163953413738653,
+      "statistical": 0.034918602412159584
+    },
+    "exact_controls": {
+      "first_two_harmonic_alias": {
+        "two_relative_laws": [
+          [
+            0.3333333333333333,
+            0.0,
+            0.3333333333333333,
+            0.0,
+            0.3333333333333333,
+            0.0
+          ],
+          [
+            0.0,
+            0.3333333333333333,
+            0.0,
+            0.3333333333333333,
+            0.0,
+            0.3333333333333333
+          ]
+        ],
+        "antipodal_probabilities": [
+          0.0,
+          0.3333333333333333
+        ],
+        "same_complex_moments_through_order": 2,
+        "log_ratios_nats": [
+          -0.0,
+          -0.2366174846098586
+        ],
+        "contrast_gap_nats": 0.2366174846098586
+      },
+      "triangle_q": 0.21813282462653516,
+      "periodic_3x3_q": 0.2132809498944344,
+      "periodic_3x3_log_ratio_nats": -0.14481686119706644,
+      "ordered_pair_truth_labels": 36
+    },
+    "receiver": {
+      "all_attempt_rule": "Valid antipodal gives 1. Valid nonantipodal, missed and invalid give 0 for this scalar. Complete state/invalid/missed labels retained. Every true positive missed or incorrectly decoded is positive failure, every true negative decoded positive is false positive. Independent witness adjudicates prepared truth and eligibility, with unverified source states separately retained and no transport claim while unresolved.",
+      "simultaneous_example": {
+        "row_count": 192,
+        "zero_error_trials_per_row": 843,
+        "zero_failure_upper": 0.01163131179859728,
+        "one_failure_upper": 0.014683522699058538
+      },
+      "alternate_missing_model": {
+        "attainable_ratio_interval": [
+          -0.19479149203007173,
+          -0.13516027483680967
+        ],
+        "fails_any_point_detector_budget_0p020": true,
+        "known_decoded_positive": 0.2,
+        "minimax_radius_nats": 0.02981560859663103,
+        "same_valid_only_positive": 0.21739130434782608,
+        "unresolved": 0.08,
+        "worlds_true_p": [
+          0.2,
+          0.28
+        ],
+        "worst_miss_as_zero_bias_nats": 0.05963121719326206
+      },
+      "missing_model_scope": "Use the alternative bracket in place of calibrated failure accounting for those same misses."
+    },
+    "ensemble": {
+      "Gibbs_action_span_formula": "If P is target Gibbs and Q is Gibbs for a measured perturbed action with residual span omega, the event log-odds move by <= omega. Thus |Q(A)-P(A)| <= tanh(omega/4). A separate total-variation departure delta_mix of the physical pre-readout law from Q adds at most delta_mix for this event.",
+      "sufficient_Q_to_real_condition": "tanh(omega/4)+delta_mix <= 0.020/(e-1) under the joint ensemble-risk allowance 0.02",
+      "action_span_max_nats_if_mix_error_zero": 0.0465602392665968,
+      "physical_action_span_bound": null,
+      "physical_mixing_bound": null
+    },
+    "fixed_sampling": {
+      "Hoeffding_sufficient": 1889,
+      "transformed_CP_sufficient": 424,
+      "CP_pass_halfwidth_nats": 0.05997206352527157,
+      "CP_prior_n_fail_halfwidth_nats": 0.060043668389935134,
+      "CP_worst_count": 311,
+      "CP_prior_n_worst_count": 310
+    },
+    "matched_wall": {
+      "digital_wall_median_s": 0.18259020400000736,
+      "required_for_10x_s": 0.018259020400000735,
+      "conditional_capture_screens": [
+        {
+          "other_elapsed_ms": 0.0,
+          "rates_if_independent_per_s": {
+            "Hoeffding": 103455.7144149926,
+            "ideal_transformed_CP": 23221.39910638267
+          }
+        },
+        {
+          "other_elapsed_ms": 5.0,
+          "rates_if_independent_per_s": {
+            "Hoeffding": 142469.04695914756,
+            "ideal_transformed_CP": 31978.22970390607
+          }
+        }
+      ],
+      "reuse": "If cached completed output is permitted for the identical fixed input, apply the same policy to CPU and physical result. The archived boundary is recomputation in a warm interpreter, not retrieval of a cached answer.",
+      "measured_physical_wall_energy_and_USD": null
+    },
+    "verification": {
+      "checks": "Peer manifests, exact small controls and all-attempt calibration cohere. C recomputed binomial tails for every count at n=423 and n=424 and checked both calibration endpoints.",
+      "tests_passed": {
+        "A": 5,
+        "B": 4,
+        "repository": 52
+      }
+    },
+    "gate_status": "Both gates held. Physical receiver, registered equilibrium coverage and matched timing remain open.",
+    "canonical_C_verified_credit": 0
+  },
+  "wave62": {
+    "status": "bounded_CPU_desk_audit_started",
+    "scope_sha256": "9f5c0fa70943fe469b9ae7cec7ff5ae5adccf887aba8fc3b0e6437550d75cb0f",
+    "scope": {
+      "status": "prospective_after_wave61",
+      "target": "Mean of the bounded normalized cosine over all 507 bonds of the L13 periodic triangular K6 graph, homogeneous g=2.02 with no seam edit, one scalar in RAM.",
+      "accuracy": {
+        "absolute": 0.01,
+        "coverage": 0.95
+      },
+      "small_controls": "Establish derivative sign and all-edge normalization with full 3x3 enumeration and independent positive transfer; include an exact thin periodic control at the same coupling if feasible. L12 is a distinct geometry check.",
+      "retrospective_diagnostics": "Use independently frozen Wave59 A and B samples only from the g=2.02 amplitude-zero target slot. Verify diagnostic-column definitions and energy units, retained sample weights, burn, batch hierarchy and all 3L² edges. Use held-out exact control for reduction, and report cohort/start separation and paid historical costs. Nominal agreement does not establish equilibrium.",
+      "new_trajectory_scope": "Start with exact small controls and archival replay. Keep candidate square runs prospective until the matched estimator and bias check are reviewed. No device runs or GPU.",
+      "digital_cost": "Probe a cheap conservative same-target digital route. An enclosure may follow from convexity of log Z with certified log Z bounds at nearby couplings; keep secant bounds, conditioning and CPU wall measurements explicit. Measure a useful certified same-target baseline only if accuracy is attained.",
+      "physical_proof": "Specify a small prepared-state control for unbiased normalization and masking, paired with an independently held-out Gibbs-law test. Uniform additive per-bond detector bias contributes linearly to the averaged bond cosine. Differences in time correlations, state eligibility and equilibrium remain separately allocated.",
+      "gate_boundary": "No headroom claim without a qualified identical scalar and complete cost at matching accuracy. No canonical C_verified credit from scalar or intensive-observable output."
+    },
+    "host_initial_exact_control_sha256": "b6ea7cf9a8d12557c0ed8545e98efd332318cb160185d3257618b085506c1f1c",
     "evidence_qualified_gate_pass": false
   }
 }
