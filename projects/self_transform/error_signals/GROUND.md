@@ -35,7 +35,7 @@
 
 - **Were the thoughts kept?** The [runner](../lora_function/shared.py) writes every thought to a file of its own. [Our list of graded runs](GRADED-RUNS.md) calls such files closed. *Added the same day:* 1C looked at names and totals. All 128 thoughts of `both` exist, 124 of them closed, and all 128 answers ended.
 - **Time.** All 128 take about 136,000 tokens, or 107 minutes. The first 64 take about 53. That is my arithmetic from [round 2's](../lora_function/quick/sql/ROUND2.md) mean lengths.
-- **What speaks against it.** The same signals have [just missed](RESULT.md) on queries written at once, 221 wrong ones found against 220. A thought gained nothing on these 128: [`fast`](../lora_function/quick/sql/RESULT2.md) gets 104 without one, so whether the two agree is a cheap rival. 7 of the 24 are wrong only in form. And some keys may be wrong: elsewhere in Spider, [two models gave the same rows on 106 "wrong" requests](../second_model/AUDIT.md).
+- **What speaks against it.** The same signals have [just missed](RESULT.md) on queries written at once, 221 wrong ones found against 220. A thought gained nothing on these 128: [`fast`](../lora_function/quick/sql/RESULT2.md) gets 104 without one, so whether the two agree is a cheap rival. The loose grader counts 7 of the 24 as right. It forgives extra columns, repeated rows and their order, and that can hide real mistakes. And some keys may be wrong: elsewhere in Spider, [two models gave the same rows on 106 "wrong" requests](../second_model/AUDIT.md).
 - **Limits.** The 128 have been used in two rounds, so they can carry a screen and no blind test. [The audit](../second_model/AUDIT.md) stopped new signals on queries written at once. *Added the same day:* 1C ruled that signals read over a thought are untested. So one screen is allowed if the count leaves ground: the first 64 only, with the reader's time gate mended first. A pass would earn a fresh test and nothing more. An independent reviewer may still overturn this.
 
 **Exact characters.** Enough wrong answers, but no use: code answers every question. The length of the thought alone has an [AUC of .867](evidence/saved_written.txt), cut ones included. The finished thoughts alone are about 92,000 tokens, over the hour. The key has been read by a reviewer.
@@ -49,12 +49,24 @@
 [ground_count.py](ground_count.py) does it where the key is, with no model, on `both` and `fast`. It prints counts only:
 
 1. Are the thoughts of `both` there, one for each answer?
-2. How many of the 24 wrong queries are finished, run and return rows? How many of those are wrong even when the form is forgiven? The same for the right ones.
-3. Two AUCs on the finished queries that return rows: the length of the thought, and whether the rows differ from those of `fast`.
-4. The tokens of prompt, thought and answer together.
+2. How many of the 24 wrong queries are **eligible**: finished, run and return rows? How many of those does the loose grader count as right? The same for the right ones, and how many databases they come from.
+3. Three rankings of the eligible answers, each with its AUC: the longer thought first; rows that differ from `fast`'s first; and both together, differing rows first and the longer thought first within each.
+4. How many wrong ones each ranking has in its top quarter, the share that G1 reviews. **Room** is the most that anyone could catch there, less the most that a ranking catches.
+5. The tokens of prompt, thought and answer together. Each question counts with its whole prompt, where round 2's "tokens read" counts a database's opening once.
 
-All of it for the 128, and for the first 64 in the order in which they were asked, which is what an hour can read. **The ground is gone if** the thoughts are missing, if the first 64 hold fewer than 6 such wrong queries or fewer than 6 such right ones, or if either AUC is .90 or more. About 12 of the first 64 should be wrong before anything is left out, so this can easily fail.
+All of it for the 128, and for the first 64 in the order in which they were asked, which is what an hour can read. **These 64 are whole databases and no random half,** because the runner sorts the questions by the opening they share. So the script also prints the most eligible wrong answers that one database holds.
 
-**Fixed in the script before anything was counted.** Every answer is marked again with the [grader's](../lora_function/quick/sql/grade.py) own functions, and the script stops unless the totals are the published ones. "Wrong" is the grader's strict mark. The order of two queries' rows counts only if both ask for an order. If `fast`'s query fails, the rows differ. A right query that returns nothing is left out like a wrong one, because nobody can see the difference without the key.
+**The ground is gone if,** among the first 64,
 
-**The best ground is database queries after a thought, and its free first count is how many of `both`'s 24 wrong queries are finished, run and return rows.**
+- a thought is missing (this one counts for all 128),
+- fewer than 6 wrong or fewer than 6 right answers are eligible,
+- one of the three AUCs is .90 or more, or
+- the room is less than 1.
+
+About 12 of the first 64 should be wrong before anything is left out, so this can easily fail.
+
+**Fixed in the script before anything was counted.** Every answer is marked again with the [grader's](../lora_function/quick/sql/grade.py) own functions, and the script stops unless the totals are the published ones. "Wrong" is the grader's strict mark. The order of two queries' rows counts only if both ask for an order. If `fast`'s query fails, the rows differ. A right query that returns nothing is left out like a wrong one, because nobody can see the difference without the key. The quarter is rounded down, and a tie at its edge counts as its expected share. The third ranking, the room and the databases came from our reviewer and 1C, also before the count.
+
+**What a screen would have to show, if ground is left:** that signals read over the thought's tokens catch more wrong answers than the same score without them, on the same answers, against length, the answer's own confidence, text, execution and disagreement with `fast`, with no refit and no second try.
+
+**The best ground is database queries after a thought, and its free first count is how many of `both`'s 24 wrong queries are finished, run and return rows, and whether length and disagreement with `fast` leave any of them to catch.**

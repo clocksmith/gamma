@@ -1,5 +1,6 @@
 """ground_count.py on a made-up database, key and answers. No answer of the test is opened. usage: python3 test_ground_count.py"""
 import contextlib
+from fractions import Fraction
 import io
 import json
 from pathlib import Path
@@ -14,18 +15,20 @@ KINDS = dict(right=GOLD, form=EXTRA, wrong='SELECT age FROM t', other='SELECT na
 
 
 class Count(unittest.TestCase):
-    def run_it(self, both, fast=None, cut=(), lengths=None, lose=None, spoil=None, published=None):
-        """both and fast name one kind of answer for each question. `cut` holds the places whose thought never closed, `lose` one whose thought is gone."""
+    def run_it(self, both, fast=None, cut=(), lengths=None, lose=None, spoil=None, published=None, base=lambda n: 'd'):
+        """both and fast name one kind of answer for each question. `cut` holds the places whose thought never closed, `lose` one whose thought is gone. base names a question's database."""
         fast = fast or ['right']*len(both)
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
-            (root/'data/d').mkdir(parents=True)
-            con = sqlite3.connect(root/'data/d/d.sqlite')
-            con.executescript("CREATE TABLE t(name, age); INSERT INTO t VALUES ('SECRET', 1), ('b', 2), ('c', 3);")
-            con.close()
+            names = sorted({base(n) for n in range(len(both))})
+            for name in names:
+                (root/'data'/name).mkdir(parents=True)
+                con = sqlite3.connect(root/f'data/{name}/{name}.sqlite')
+                con.executescript("CREATE TABLE t(name, age); INSERT INTO t VALUES ('SECRET', 1), ('b', 2), ('c', 3);")
+                con.close()
             ids = [f'hidden-{n}' for n in range(len(both))]
             log = lambda file, rows: file.write_text(''.join(json.dumps(r) + '\n' for r in rows))
-            log(root/'key.jsonl', [dict(id=i, db_id='d', gold=GOLD) for i in reversed(ids)])
+            log(root/'key.jsonl', [dict(id=i, db_id=base(n), gold=GOLD) for n, i in reversed(list(enumerate(ids)))])
             for arm, kinds in (('both', both), ('fast', fast)):
                 (root/arm).mkdir()
                 log(root/arm/'answers.jsonl', [dict(id=i, answer=KINDS[k], ended=True, steps=1, prompt_tokens=700, answer_tokens=30,
@@ -35,7 +38,7 @@ class Count(unittest.TestCase):
             sql.mkdir()
             (sql/'GRADER.sha256').write_text(f"{g.sha(root/'key.jsonl')}  key.jsonl\n{g.sha(g.grade.__file__)}  grade.py\n")
             (sql/'ANSWERS2.sha256').write_text(''.join(f"{g.sha(root/a/'answers.jsonl')}  quick-sql2/{a}/answers.jsonl\n" for a in ('both', 'fast')))
-            (sql/'DATABASES.sha256').write_text(f"{g.sha(root/'data/d/d.sqlite')}  d/d.sqlite\n")
+            (sql/'DATABASES.sha256').write_text(''.join(f"{g.sha(root/f'data/{n}/{n}.sqlite')}  {n}/{n}.sqlite\n" for n in names))
             if spoil:
                 with (root/spoil).open('a') as f:
                     f.write('\n')
@@ -48,15 +51,15 @@ class Count(unittest.TestCase):
                     out = g.main(root/'both', root/'fast', root/'key.jsonl', root/'data')
             finally:
                 g.SQL, g.PUBLISHED, g.grade.pinned = before
-            self.assertFalse(any(x in shown.getvalue() for x in ('hidden', 'SECRET', 'SELECT', 'nonesuch')))
+            self.assertFalse(any(x in shown.getvalue() for x in ('hidden', 'SECRET', 'SELECT', 'nonesuch', 'base-')))
             return out
 
     def test_every_wrong_answer_is_sorted_once(self):
         kinds = ['wrong']*7 + ['form']*3 + ['fails']*2 + ['nothing']*4 + ['words'] + ['right']*63  # 80 questions
         out = self.run_it(kinds, cut=(0, 10, 79))  # one wrong, one that fails, one right
-        self.assertEqual(out['all']['wrong'], dict(all=17, thought_or_answer_unfinished=2, finished_but_fails=2, finished_but_returns_nothing=4, left=9, left_and_rows_differ_from_fast=9, left_and_wrong_in_form_only=3))
-        self.assertEqual(out['all']['right'], dict(all=63, thought_or_answer_unfinished=1, finished_but_fails=0, finished_but_returns_nothing=0, left=62, left_and_rows_differ_from_fast=0))
-        self.assertEqual((out['first_64']['answers'], out['first_64']['wrong']['left'], out['first_64']['right']['left']), (64, 9, 47))
+        self.assertEqual(out['all']['wrong'], dict(all=17, thought_or_answer_unfinished=2, finished_but_fails=2, finished_but_returns_nothing=4, eligible=9, eligible_and_rows_differ_from_fast=9, eligible_and_right_under_the_loose_grader=3))
+        self.assertEqual(out['all']['right'], dict(all=63, thought_or_answer_unfinished=1, finished_but_fails=0, finished_but_returns_nothing=0, eligible=62, eligible_and_rows_differ_from_fast=0))
+        self.assertEqual((out['first_64']['answers'], out['first_64']['wrong']['eligible'], out['first_64']['right']['eligible']), (64, 9, 47))
         self.assertEqual(out['all']['tokens_at_least'], 80*730 + sum(n % 7 for n in range(80)))
         self.assertEqual((out['all']['auc']['rows_differ_from_fast'], out['said']), (1., 'gone: an ordinary signal already finds them'))
 
@@ -68,14 +71,47 @@ class Count(unittest.TestCase):
         self.assertEqual(self.run_it(ground, shared, lengths=lambda n: 99 - n)['said'], 'gone: an ordinary signal already finds them')
         late = ['wrong']*5 + ['right']*59 + ['wrong']*9
         out = self.run_it(late, late)
-        self.assertEqual((out['all']['wrong']['left'], out['said']), (14, 'gone: too few'))
+        self.assertEqual((out['all']['wrong']['eligible'], out['said']), (14, 'gone: too few'))
         self.assertEqual(self.run_it(['wrong']*59 + ['right']*5, ['wrong']*64)['said'], 'gone: too few')
-        self.assertEqual(self.run_it(['right']*64)['all']['auc'], dict(length_of_thought=None, rows_differ_from_fast=None))
+        self.assertEqual(self.run_it(['right']*64)['all']['auc'], dict(length_of_thought=None, rows_differ_from_fast=None, rows_differ_then_length=None))
 
     def test_auc(self):
         """Half of the wrong ones differ from fast and a quarter of the right ones: .5 + (.5 - .25)/2."""
         out = self.run_it(['wrong']*8 + ['right']*56, ['wrong']*4 + ['other']*4 + ['fails']*7 + ['nothing']*7 + ['right']*42)
         self.assertEqual(out['all']['auc']['rows_differ_from_fast'], .625)
+
+    def test_two_weak_signals_together(self):
+        """1B's point: alone neither reaches .90, but rows first and then length do. 6 of 8 wrong and 8 of 56 right differ from fast."""
+        long = [50]*6 + [100]*2 + [10]*8 + [80]*10 + [20]*38
+        out = self.run_it(['wrong']*8 + ['right']*56, ['right']*6 + ['wrong']*2 + ['wrong']*8 + ['right']*48, lengths=long.__getitem__)
+        found = out['first_64']
+        self.assertEqual(found['auc'], dict(length_of_thought=round((6*46 + 2*56)/448, 4), rows_differ_from_fast=round(.5 + (6/8 - 8/56)/2, 4), rows_differ_then_length=round((6*56 + 2*48)/448, 4)))
+        self.assertLess(max(found['auc']['length_of_thought'], found['auc']['rows_differ_from_fast']), .9)
+        self.assertEqual(out['said'], 'gone: an ordinary signal already finds them')
+
+    def test_caught(self):
+        for score, wrong, budget, right in (([3, 2, 2, 2, 1], [1, 1, 0, 0, 1], 2, Fraction(4, 3)), ([1, 2, 3], [1, 0, 1], 1, 1), ([5, 5, 5, 5], [1, 0, 0, 1], 2, 1),
+                                            ([(True, 1), (False, 9), (True, 2)], [0, 1, 1], 1, 1), ([1, 2], [1, 1], 0, 0), ([1, 2], [1, 0], 2, 1)):
+            self.assertEqual(g.caught(score, wrong, budget), right)
+
+    def test_room(self):
+        """16 of 64 are reviewed. The length ranks 8 right ones first and then all 8 wrong ones: an AUC of .857, and nothing left to catch."""
+        kinds = ['wrong']*8 + ['right']*56
+        out = self.run_it(kinds, kinds, lengths=lambda n: 50 if n < 8 else 100 if n < 16 else 10)
+        found = out['first_64']
+        self.assertEqual((found['budget'], found['auc']['length_of_thought'], found['wrong_in_the_budget']), (16, .8571, dict(length_of_thought=8, rows_differ_from_fast=2, rows_differ_then_length=8)))
+        self.assertEqual((found['room'], out['said']), (0, 'gone: no room at the budget'))
+        near = self.run_it(kinds, kinds, lengths=lambda n: 50 if n < 7 else 1 if n == 7 else 100 if n < 16 else 10)  # one wrong answer is out of reach
+        self.assertEqual((near['first_64']['room'], near['said']), (1, 'ground: one screen may be planned'))
+        many = self.run_it(['wrong']*32 + ['right']*32, ['wrong']*32 + ['right']*32, lengths=lambda n: n % 2)
+        self.assertEqual((many['first_64']['wrong_in_the_budget']['length_of_thought'], many['first_64']['room']), (8, 8))  # the budget is smaller than the wrong ones
+        cut = self.run_it(kinds, kinds, cut=(8, 9, 10))
+        self.assertEqual(cut['first_64']['budget'], 15)  # a quarter of the 61 eligible, rounded down
+
+    def test_databases(self):
+        out = self.run_it(['wrong']*8 + ['right']*72, ['wrong']*8 + ['right']*72, cut=(0,), base=lambda n: f'base-{n//5}')
+        self.assertEqual((out['first_64']['databases_of_eligible'], out['first_64']['most_eligible_wrong_in_one_database']), (13, 4))  # one of the first five is not eligible
+        self.assertEqual(out['all']['databases_of_eligible'], 16)
 
     def test_same(self):
         one = lambda rows, sql='SELECT 1': dict(rows=rows, sql=sql)

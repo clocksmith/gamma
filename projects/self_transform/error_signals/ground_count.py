@@ -5,6 +5,7 @@ BOTH and FAST are quick.py's folders of round 2's two arms, with answers.jsonl i
 Every answer is marked again by the grader's own functions, and the totals have to be the published ones. So the grader's report isn't needed.
 """
 from collections import Counter
+from fractions import Fraction
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -16,8 +17,8 @@ sys.path[:0] = [str(SQL), str(HERE.parent/'house_rules')]
 import grade
 from g1_power import auc
 
-FIRST, FEWEST, ENOUGH, RATE = 64, 6, .90, .0471  # what an hour can read, the page's two limits, and the seconds a token that the G1 practice measured
-PUBLISHED = dict(both=(104, 111), fast=(104, 112))  # RESULT2.md: right, and right when the form is forgiven
+FIRST, FEWEST, ENOUGH, RATE = 64, 6, .90, .0471  # what an hour can read, the page's limits, and the seconds a token that the G1 practice measured
+PUBLISHED = dict(both=(104, 111), fast=(104, 112))  # RESULT2.md: right, and right under the loose grader
 sha = lambda path: sha256(Path(path).read_bytes()).hexdigest()
 
 
@@ -48,29 +49,48 @@ def same(a, b):
     return a['rows'] == b['rows'] if all(grade.ORDER.search(x['sql']) for x in (a, b)) else Counter(a['rows']) == Counter(b['rows'])
 
 
-def count(rows, both, fast):
+def caught(score, wrong, budget):
+    """How many wrong answers are among the `budget` highest scores. A tie at the cut counts as its expected share."""
+    if not budget:
+        return Fraction(0)
+    cut = sorted(score, reverse=True)[budget - 1]
+    above = [w for s, w in zip(score, wrong) if s > cut]
+    tied = [w for s, w in zip(score, wrong) if s == cut]
+    return sum(above) + Fraction((budget - len(above))*sum(tied), len(tied))
+
+
+def count(rows, both, fast, key):
+    """Eligible is an answer whose thought closed, that ended, and whose query ran and returned rows."""
     def split(wrong):
         mine = [r for r in rows if both[r['id']]['right'] != wrong]
         done = [r for r in mine if r['think']['closed'] and r['ended']]
         left = [r for r in done if both[r['id']]['rows']]
         out = dict(all=len(mine), thought_or_answer_unfinished=len(mine) - len(done), finished_but_fails=sum(both[r['id']]['rows'] is None for r in done),
-                   finished_but_returns_nothing=sum(both[r['id']]['rows'] == [] for r in done), left=len(left), left_and_rows_differ_from_fast=sum(not same(both[r['id']], fast[r['id']]) for r in left))
-        return left, out | (dict(left_and_wrong_in_form_only=sum(both[r['id']]['loose'] for r in left)) if wrong else {})
+                   finished_but_returns_nothing=sum(both[r['id']]['rows'] == [] for r in done), eligible=len(left), eligible_and_rows_differ_from_fast=sum(not same(both[r['id']], fast[r['id']]) for r in left))
+        return left, out | (dict(eligible_and_right_under_the_loose_grader=sum(both[r['id']]['loose'] for r in left)) if wrong else {})
     (bad, wrong), (good, right) = split(True), split(False)
-    flags = [True]*len(bad) + [False]*len(good)
-    scores = dict(length_of_thought=[r['think']['tokens'] for r in bad + good], rows_differ_from_fast=[not same(both[r['id']], fast[r['id']]) for r in bad + good])
+    flags, long = [True]*len(bad) + [False]*len(good), [r['think']['tokens'] for r in bad + good]
+    differ = [not same(both[r['id']], fast[r['id']]) for r in bad + good]
+    scores = dict(length_of_thought=long, rows_differ_from_fast=differ, rows_differ_then_length=list(zip(differ, long)))
+    budget = len(flags)//4
+    found = {k: caught(v, flags, budget) for k, v in scores.items()}
     tokens = sum(r['prompt_tokens'] + r['think']['tokens'] + r['answer_tokens'] for r in rows)
-    return dict(answers=len(rows), wrong=wrong, right=right, auc={k: round(auc(v, flags), 4) if bad and good else None for k, v in scores.items()},
-                tokens_at_least=tokens, minutes_at_least=round(tokens*RATE/60, 1))  # without separators and a Yes or No question
+    held = Counter(key[r['id']]['db_id'] for r in bad)
+    return dict(answers=len(rows), wrong=wrong, right=right, databases_of_eligible=len({key[r['id']]['db_id'] for r in bad + good}), most_eligible_wrong_in_one_database=max(held.values(), default=0),
+                auc={k: round(auc(v, flags), 4) if bad and good else None for k, v in scores.items()},
+                budget=budget, wrong_in_the_budget={k: round(float(v), 2) for k, v in found.items()}, room=round(float(min(budget, len(bad)) - max(found.values())), 2),
+                tokens_at_least=tokens, minutes_at_least=round(tokens*RATE/60, 1))  # each question's whole prompt, without separators and a Yes or No question
 
 
 def verdict(kept, first):
     if not kept:
         return 'gone: thoughts are missing'
-    if min(first['wrong']['left'], first['right']['left']) < FEWEST:
+    if min(first['wrong']['eligible'], first['right']['eligible']) < FEWEST:
         return 'gone: too few'
     if max(first['auc'].values()) >= ENOUGH:
         return 'gone: an ordinary signal already finds them'
+    if first['room'] < 1:
+        return 'gone: no room at the budget'
     return 'ground: one screen may be planned'
 
 
@@ -91,7 +111,7 @@ def main(both, fast, key, folder):
     file = both/'private.jsonl'
     texts = {r['id']: r['text'] for r in grade.lines(file)} if file.exists() else {}
     kept = all(r['think']['started'] and bool(texts.get(r['id'])) for r in said['both'])
-    parts = {f'first_{FIRST}': count(said['both'][:FIRST], **marks), 'all': count(said['both'], **marks)}
+    parts = {f'first_{FIRST}': count(said['both'][:FIRST], **marks, key=key), 'all': count(said['both'], **marks, key=key)}
     out = dict(a_thought_for_each_answer=kept, **parts, said=verdict(kept, parts[f'first_{FIRST}']))
     print(json.dumps(out, indent=1))
     return out
