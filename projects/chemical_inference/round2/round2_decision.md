@@ -851,3 +851,25 @@ Independent replays cover 576 offers and 589,824 values in each joined mark arra
 ## Wave 55 scope
 
 The next CPU falsifier holds each normalized bank-weight law fixed while varying the total first-stage signal. It will check which departures from the Wave 53 anchor come from the arrival rate and which persist under capped weights. The fixed-route, dark, full-guard, second-stage and cost boundaries carry forward.
+
+
+## Wave 55 results
+
+The fixed-reference CPU test holds the ideal and capped-background-corrected bank weights from Wave 54. It multiplies the total stage-one signal integral, 1.65909 over one T at the normalized baseline, by 1, 2, 4 or 8 after the paid denominator. The 64-site resident second-stage law, full guards, quench and race dark remain fixed for each comparison. Independent replays recovered both mathematical LSE anchors and all four multiplier-one rows.
+
+At inherited race dark of 0.0025/site/T, stage-one timeout falls by more than five orders of magnitude across the grid. Under a common total rate and uniform dark, the first-stage fate partition is identical for both weight laws. The bank selected in that stage then determines the second-stage law and its acceptance. Each KL below is the mean four-offer sum in nats. Four valid is a mean of fixed-route products.
+
+| Rate multiplier | Stage-one timeout | Ideal four valid | Ideal conditional KL | Ideal all-attempt KL | Capped four valid | Capped conditional KL | Capped all-attempt KL |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 0.1828498 | 0.4069633 | 0.3019079 | 1.2009532 | 0.4074931 | 3.2358181 | 4.1335520 |
+| 2 | 0.0347985 | 0.7815235 | 0.2867389 | 0.5332620 | 0.7825508 | 3.2208333 | 3.4660323 |
+| 4 | 0.0012604 | 0.8906165 | 0.2800455 | 0.3959001 | 0.8917924 | 3.2140293 | 3.3285537 |
+| 8 | 0.0000017 | 0.8945129 | 0.2750124 | 0.3865016 | 0.8956979 | 3.2088197 | 3.3189743 |
+
+The same-dark Wave 54 affine anchor gives 0.84180 four-valid availability and 0.27775 conditional KL at inherited dark. The ideal fourfold setting exceeds this yield but reaches 0.28005 conditional KL. The ideal eightfold setting exceeds the yield and reaches 0.27501 KL. At zero dark, the ideal fourfold and eightfold settings also meet both anchor metrics. Zero-dark conditional KL stays at 0.08180 for the ideal law and 3.01002 for the capped law across all four gains. The capped fourfold and eightfold settings improve yield over both matched-dark anchors, while conditional KL remains well above those anchors.
+
+At inherited dark and the ideal eightfold setting, the model gives 0.97252 clean probability per offer, 1.08678T monitoring across attempted offers and 1.08987T monitoring conditional on final delivery, pooled by final clean mass. These are fixed-cohort model diagnostics. The ledger charges acquisition from all 1,024 sites, 16 bank sums, correction where used, normalization, gain and rate conversion, reached-bank handoff, both guards, reset and checked output opportunities. The seats replayed all 16 cells, 768 offers, 192 fixed route rows and 786,432 entries in each joined mark array. No measured clock, physical signal budget, wall energy, price or canonical verified state result is available. Neither gate advances.
+
+## Wave 56 scope
+
+The next CPU desk audit closes the K64, K256 and K1024 sampled-token head ledger against Wave 46's measured warm CPU head-to-RAM service. It updates the break-even timing and cost envelopes with the newer flat and staged model yields, monitors, resident coefficient work and setup obligations. Each row retains its cohort and output boundaries. Device timing, power and matched service evidence still follow the Wave 47 protocol.
