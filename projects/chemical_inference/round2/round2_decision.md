@@ -873,3 +873,30 @@ At inherited dark and the ideal eightfold setting, the model gives 0.97252 clean
 ## Wave 56 scope
 
 The next CPU desk audit closes the K64, K256 and K1024 sampled-token head ledger against Wave 46's measured warm CPU head-to-RAM service. It updates the break-even timing and cost envelopes with the newer flat and staged model yields, monitors, resident coefficient work and setup obligations. Each row retains its cohort and output boundaries. Device timing, power and matched service evidence still follow the Wave 47 protocol.
+
+
+## Wave 56 results
+
+The desk ledger compares 20 archived model rows with the measured Wave 46 one-core trained-head service, from hidden input through checked native token and status in RAM. Warm B1 mean wall times were 8.44438, 28.74825 and 114.44938 µs for K64, K256 and K1024. Warm batch-32 mean wall time per checked delivery was 4.24753, 15.17776 and 61.15174 µs. The newer K1024 rows use 48 offers at 41 reached states from a different hidden-state schedule. The small Wave 49 free-running sample stays descriptive. The ledger uses per-offer modeled clean probability q in its service equations and reports fixed-route products and KL separately.
+
+For a hypothetical qualified device, the successful latency budget is the B1 CPU mean divided by ten. Mean serialized attempt time must fit within q times that budget to account for failed attempts under pooled renewal. For throughput, the mean context occupancy per attempt must fit within L times availability times utilization times q times the B32 per-delivery CPU mean divided by ten, with L complete disjoint contexts. The occupancy screen assumes those contexts can operate independently and excludes any additional shared bottlenecks. The fixed-request retry diagnostic separately weights each request's own attempt costs by 1/q for that request. Pooling successful time weights each offer by its clean mass.
+
+The table gives illustrative maximum equal-clock T in µs for selected rows. Columns with an 8 µs upfront stage allocate it on each attempt and set all remaining non-monitor costs to zero. Throughput uses at most floor(4,096/K) full-width contexts and the shown duty product. These ceilings assume the model's dimensionless signal, dark, guard and quench can be reproduced at the chosen T. Paid digital fallback in the full ledger still has a separate, unmeasured score-preparation time and transfer charge.
+
+| Model row | Per-offer q | Paid serial T, monitor only | Successful T, 8 µs upfront | Paid serial T, 8 µs upfront | Full-duty throughput T, 8 µs upfront | 0.475-duty throughput T, 8 µs upfront |
+|---|---:|---:|---:|---:|---:|---:|
+| K64 primary quench | 0.98293 | 1.85994 | Infeasible | Infeasible | 41.94860 | 10.51408 |
+| K256 flat resident D32 | 0.97617 | 12.01312 | Infeasible | Infeasible | 67.23194 | 13.95598 |
+| K1024 flat resident D128 | 0.95881 | 79.05633 | 24.86179 | 21.42215 | 111.32898 | 22.62332 |
+| K1024 staged resident LSE | 0.95786 | 9.48331 | 2.96586 | 2.56289 | 13.34779 | 2.70698 |
+| K1024 staged ideal gain 8 | 0.97252 | 10.24159 | 3.16087 | 2.88041 | 14.52767 | 3.03602 |
+
+The 8 µs upfront scenario exceeds both serial time budgets at K64 and K256 before any race begins. For the K1024 ideal gain-8 staged diagnostic, all-attempt monitoring is 0.62480 T₁ plus 0.46198 T₂. Successful pooled monitoring is 0.62325 T₁ plus 0.46662 T₂. These coefficients include the modeled full guard under the held branch law. The staged request acquires all 1,024 inputs and occupies one K-wide context. Its 16 bank candidates and 64 active sites in the second race do not provide extra independent context capacity. At its equal-clock paid ceiling of 2.88041 µs, a 1,024-bin clock has a 2.81 ns bin, the full 0.01T guard is 28.80 ns, and the modeled dark intensity of 0.0025/T corresponds to about 868 events per live site per second. These are scale requirements for the hypothesized operating point.
+
+The energy screen requires mean wall joules per attempted offer at most q times the matched CPU wall joules per checked delivery divided by ten. For USD, replace joules with complete currency cost at the same boundary. In fixed-request retry accounting, mean each request's energy or cost after division by its own q. Add shared and marginal power, preparation and refresh amortization, site-array drive/observe/reset, qualified address and distribution checks, and both phase and handoff obligations. Wave 46 supplies no matched CPU wall-energy or USD number, so the ledger retains those inputs symbolically. Wave 47 defines the separate measurements of device source, arrivals, observer and checked RAM. Neither gate advances.
+
+Three checks reconciled all 20 rows. The independent challenger locked 14 in its original subset and recalculated six additional controls on the final common list. The host check reconstructed aggregate, retry and timing quantities from 2,416 archived offer rows and 380 fixed-route records.
+
+## Wave 57 scope
+
+The next bounded CPU test returns to Wave 34's homogeneous antiferromagnetic K6 triangular clock model at g=2.02. It compares local tempering with a validated embedded-cluster rival on the same global seam free-energy scalar, exact thin references, and separately registered square sizes. The handoff retains the two accuracy contracts and requires evidence of equilibration and estimator bias beyond nominal replica intervals.
