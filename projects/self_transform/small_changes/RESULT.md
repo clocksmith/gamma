@@ -68,6 +68,8 @@ A pass still earns the count, because the rule says so. But any larger test has 
 
 *Added the same day:* [the count isn't run](../NOT_RUN.md#g1-a-count-of-fresh-public-code-changes). The test of 44 requests that it was planned for is far too small for a test of G1. [Made-up changes in place of real ones](../NOT_RUN.md#g1-small-code-changes-that-we-make-up) aren't run either.
 
+*Added the same day:* [the cheaper rival ran](RIVAL-RESULT.md) on the same ten. Told at once that the function has to change, and asked again where it came back unchanged, Inkling got none confirmed right, so the thought leads. On these ten, this wording and a second ask didn't match the thought's passes. Why the thought helped stays open.
+
 ## Cost
 
 | | At once | With a thought |

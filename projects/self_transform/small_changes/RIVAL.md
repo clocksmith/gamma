@@ -5,6 +5,8 @@ Headroom check: [with a thought](RESULT.md) 4 of ten real code changes passed th
 
 **Stock Inkling makes the same ten changes at once again, with one more sentence, and a second ask where the old function comes back. The thought leads if it has at least 2 more right than this rival, however the unknown replies turn out.** No reply of the rival exists yet. The rule below is fixed before one does.
 
+*Added after both runs:* [the result](RIVAL-RESULT.md). The rival got none confirmed right, so the thought leads.
+
 ## The rival
 
 1. **First ask:** the request of [the frozen ten](FROZEN.md), word for word, with this at its end:
