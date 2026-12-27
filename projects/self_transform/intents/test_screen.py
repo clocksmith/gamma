@@ -141,7 +141,7 @@ class Answers(Folder):
 
     def test_only_the_split_of_the_count(self):
         (self.at/'parts.json').write_text('{}')
-        for command, more in (('prepare', []), ('fit', ['r']), ('mark', [])):
+        for command, more in (('prepare', []), ('reduced', ['r', 's']), ('full', ['r']), ('mark', [])):
             with self.assertRaises(SystemExit):
                 screen.main(command, self.at/'parts.json', self.at/'new', *more)
         self.assertFalse((self.at/'new').exists())
@@ -149,16 +149,16 @@ class Answers(Folder):
 
 @unittest.skipUnless(find_spec('numpy'), 'numpy is missing')
 class States(Folder):
-    def test_fit(self):
+    def test_fits(self):
         import numpy as np
         r = np.random.default_rng(1)
         centre = r.normal(size=(6, 24))
-        kind = r.integers(0, 6, 1532)
-        cloud = (centre[kind] + r.normal(size=(1532, 24))*.45).astype('float32')
-        ids, labels = [f'item-{n}' for n in range(32)] + [f'fit-{n}' for n in range(1500)], ['abcdef'[k] for k in kind]
+        kind = r.integers(0, 6, 2532)
+        cloud = (centre[kind] + r.normal(size=(2532, 24))*.45).astype('float32')
+        ids, labels = [f'item-{n}' for n in range(32)] + [f'fit-{n}' for n in range(2500)], ['abcdef'[k] for k in kind]
         (self.at/'out').mkdir()
         runs = []
-        for n in range(2):
+        for n in range(3):
             (self.at/f'out/states-{n}.jsonl').write_text(''.join(json.dumps(dict(id=i, text='t')) + '\n' for i in ids[n*1000:(n + 1)*1000]))
             run = self.at/f'run-{n}'
             run.mkdir()
@@ -166,15 +166,30 @@ class States(Folder):
             (run/'receipt.json').write_text(json.dumps(dict(arm='states', data=screen.digest(self.at/f'out/states-{n}.jsonl'), states=screen.digest(run/'states.npy'), read_alone=7, read_ns=10**9)))
             runs.append(run)
         fitting, asked = [dict(label=x) for x in labels[32:]], [dict(label=None)]*32
-        shown = json.loads(quiet(screen.fit, fitting, asked, self.at/'out', runs[::-1]).splitlines()[0])
-        self.assertEqual((shown['read_alone'], shown['read_seconds']), (14, 2))
-        self.assertGreater(sum(a == b for a, b in zip(screen.lines(self.at/'out/states.json'), labels)), 28)
-        for wrong in (runs[:1], [runs[0], runs[0]], [*runs, runs[1]]):
+        fit = lambda size, runs: quiet(screen.fit, fitting, asked, self.at/'out', runs, size)
+        for size, mine, known, inner in (('reduced', runs[:2], 1968, 400), ('full', runs, 2500, 1000)):
+            shown = json.loads(fit(size, mine[::-1]).splitlines()[0])
+            self.assertEqual((shown['fitted_on'], shown['labels_among_them'], shown['read_alone'], shown['read_seconds']), (known, 6, 7*len(mine), len(mine)))
+            said, how = screen.ridge(cloud[32:32 + known], labels[32:32 + known], cloud[:32], inner)
+            self.assertEqual((screen.lines(self.at/f'out/{size}.json'), shown['right_of_the_inner_part']), (said, how['right_of_the_inner_part']))
+            self.assertGreater(sum(a == b for a, b in zip(said, labels)), 28)
+        for size, wrong in (('reduced', runs), ('reduced', runs[1:]), ('reduced', runs[:1]), ('full', runs[:2]), ('full', [runs[0], runs[0], runs[1]]), ('full', [*runs, runs[1]])):
             with self.assertRaises(SystemExit):
-                quiet(screen.fit, fitting, asked, self.at/'out', wrong)
+                fit(size, wrong)
         np.save(runs[0]/'states.npy', cloud[:1000]*2)
         with self.assertRaises(SystemExit):
-            quiet(screen.fit, fitting, asked, self.at/'out', runs)
+            fit('reduced', runs[:2])
+
+    def test_the_inner_part_alone_chooses(self):
+        """Labels of the last `inner` messages are what the penalty is chosen by, and all of them count."""
+        import numpy as np
+        r = np.random.default_rng(3)
+        x, y = r.normal(size=(1968, 6)), r.integers(0, 3, 1968)
+        x[np.arange(1968), y] += 3
+        self.assertGreater(min(screen.ridge(x, ['abc'[k] for k in y], x[:1], 400)[1]['right_of_the_inner_part']), 300)
+        y[-400:] = (y[-400:] + 1) % 3  # wrong exactly there
+        right = screen.ridge(x, ['abc'[k] for k in y], x[:1], 400)[1]['right_of_the_inner_part']
+        self.assertLess(max(right), 40)
 
     def test_ridge(self):
         """The same labels as a fit with a free constant, which is what taking the means out amounts to."""
@@ -182,14 +197,14 @@ class States(Folder):
         r = np.random.default_rng(2)
         x, y, new = r.normal(size=(1200, 8)) + 2, r.choice(3, 1200, p=[.6, .3, .1]), r.normal(size=(2000, 8)) + 2  # far from the origin, and uneven labels
         x[np.arange(1200), y] += 1
-        said, how = screen.ridge(x*r.uniform(1, 9, (1200, 1)), ['abc'[k] for k in y], new*3)
+        said, how = screen.ridge(x*r.uniform(1, 9, (1200, 1)), ['abc'[k] for k in y], new*3, 1000)
         self.assertEqual(len(how['right_of_the_inner_part']), 4)
         x, new = (z/np.linalg.norm(z, axis=1, keepdims=True) for z in (x, new))
         size = how['chosen']*((x - x.mean(0))**2).sum(1).mean()
         full = np.c_[x, np.ones(1200)]
         with np.errstate(all='ignore'):
             w = np.linalg.solve(full.T @ full + size*np.diag([1]*8 + [0]), full.T @ np.eye(3)[y])
-            self.assertEqual(said, ['abc'[k] for k in (np.c_[new, np.ones(2000)] @ w).argmax(1)])
+            self.assertTrue(said == ['abc'[k] for k in (np.c_[new, np.ones(2000)] @ w).argmax(1)])  # without a comparison of 2,000 lines, which takes minutes
 
 
 FAKE = '''

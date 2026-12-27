@@ -3,7 +3,8 @@
 usage: screen.py prepare PARTS.json OUT           what the free rivals say about the 32, and what Inkling is asked     (needs scikit-learn 1.6.1)
        screen.py practice OUT                     the same questions on made-up messages, without a rival               (needs scikit-learn 1.6.1)
        screen.py find OUT ARM RUN                 the intents in Inkling's answers. ARM is once or thought
-       screen.py fit PARTS.json OUT RUN...        the classifier on Inkling's states, from the runs over all slices     (needs numpy)
+       screen.py reduced PARTS.json OUT RUN RUN   the classifier on Inkling's states, from the first two slices alone   (needs numpy)
+       screen.py full PARTS.json OUT RUN...       the same from the runs over all slices, the first two among them      (needs numpy)
        screen.py mark PARTS.json OUT NAME...      right answers of OUT/NAME.json. Runs last, after the hashes are pushed
 
 PARTS is count.py's private file, and OUT stays private too. Only `mark` compares anything with the labels of the 32. The commands print hashes and
@@ -22,7 +23,8 @@ PARTS = '4c595a910106c6b825c6bb6d4d55b06e0eb7f42fb2a646f9a5ba1a483eafa533'
 FREE, BAR, SLICE = ('nearest', 'five', 'svm'), 30, 1000
 SETTINGS = {'once': dict(arm='once', level='0.2', opened=True, thought_cap=0, window=3072, answer_cap=8, lanes=12),
             'thought': dict(arm='thought', level='0.2', opened=False, thought_cap=600, window=3072, answer_cap=8, lanes=12)}
-PENALTIES, INNER = (10, 1, .1, .01), 1000  # times the mean squared length of a centred state. The last INNER fitting messages choose among them
+PENALTIES = 10, 1, .1, .01  # times the mean squared length of a centred state
+FITS = dict(reduced=(2, 400), full=(None, 1000))  # how many slices each fit takes, and how many of its last fitting messages choose the penalty
 HERE = Path(__file__).resolve().parent
 
 
@@ -117,8 +119,8 @@ def find(out, arm, run):
     save(out/f'{arm}.json', [names[x - 1] if type(x) is int else '' for x in said])
 
 
-def ridge(known, labels, asked):
-    """Labels for `asked` from a linear map onto one column for each label. The penalty comes from the last INNER of `known`, then all of them are fitted."""
+def ridge(known, labels, asked, inner):
+    """Labels for `asked` from a linear map onto one column for each label. The penalty comes from the last `inner` of `known`, then all of them are fitted."""
     import numpy as np
     names = sorted(set(labels))
     want = np.array([names.index(x) for x in labels])
@@ -135,16 +137,17 @@ def ridge(known, labels, asked):
             score = (new - middle) @ w + share
         need(np.isfinite(score).all(), 'a fit that is not finite')
         return score.argmax(1)  # an exact tie goes to label order
-    cut = len(known) - INNER
+    cut = len(known) - inner
     need(cut > 0, 'too few messages to choose a penalty')
     right = [int((said(known[:cut], want[:cut], known[cut:], p) == want[cut:]).sum()) for p in PENALTIES]
     best = PENALTIES[right.index(max(right))]  # a tie goes to the larger penalty
-    return [names[i] for i in said(known, want, asked, best)], dict(penalties=PENALTIES, right_of_the_inner_part=right, chosen=best)
+    return [names[i] for i in said(known, want, asked, best)], dict(fitted_on=len(known), labels_among_them=len(names), penalties=PENALTIES, right_of_the_inner_part=right, chosen=best)
 
 
-def fit(fitting, asked, out, runs):
+def fit(fitting, asked, out, runs, size):
     import numpy as np
-    out, files, seen = Path(out), sorted(Path(out).glob('states-*.jsonl')), {}
+    out, seen, (first, inner) = Path(out), {}, FITS[size]
+    files = [out/f'states-{n}.jsonl' for n in range(-(-(len(asked) + len(fitting))//SLICE))][:first]
     by = {json.loads((Path(r)/'receipt.json').read_text())['data']: Path(r) for r in runs}
     need(len(by) == len(runs) == len(files) and set(by) == {digest(f) for f in files}, 'one run for each slice')
     spent = [0, 0]
@@ -156,9 +159,10 @@ def fit(fitting, asked, out, runs):
         seen.update(zip(ids, states))
         spent = [spent[0] + receipt['read_alone'], spent[1] + receipt['read_ns']]
     pick = lambda word, n: np.stack([seen[f'{word}-{i}'] for i in range(n)])
-    said, how = ridge(pick('fit', len(fitting)), [x['label'] for x in fitting], pick('item', len(asked)))
+    known = len(seen) - len(asked)  # the slices hold the asked messages first, then the fitting ones in order
+    said, how = ridge(pick('fit', known), [x['label'] for x in fitting[:known]], pick('item', len(asked)), inner)
     print(json.dumps(dict(how, read_alone=spent[0], read_seconds=round(spent[1]/1e9))))
-    save(out/'states.json', said)
+    save(out/f'{size}.json', said)
 
 
 def mark(asked, out, names):
@@ -185,14 +189,14 @@ def main(command, *args):
         split = parts(args[0])
         if command == 'prepare':
             prepare(split['fitting'], split['later'], args[1])
-        elif command == 'fit':
-            fit(split['fitting'], split['later'], args[1], args[2:])
+        elif command in FITS:
+            fit(split['fitting'], split['later'], args[1], args[2:], command)
         else:
             mark(split['later'], args[1], args[2:])
 
 
 if __name__ == '__main__':
     given = len(sys.argv) - 2
-    need(len(sys.argv) > 1 and sys.argv[1] in ('prepare', 'practice', 'find', 'fit', 'mark') and
-         {'prepare': given == 2, 'practice': given == 1, 'find': given == 3, 'fit': given > 2, 'mark': given > 1}[sys.argv[1]], __doc__)
+    need(len(sys.argv) > 1 and sys.argv[1] in ('prepare', 'practice', 'find', 'reduced', 'full', 'mark') and
+         {'prepare': given == 2, 'practice': given == 1, 'find': given == 3, 'reduced': given == 4, 'full': given > 2, 'mark': given > 1}[sys.argv[1]], __doc__)
     main(*sys.argv[1:])
