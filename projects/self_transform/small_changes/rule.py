@@ -1,6 +1,6 @@
 """PLAN.md's rule for the 12 requests. usage: rule.py ANSWERS.jsonl MARKS.json, or rule.py --chance for the table of made-up draws
 
-ANSWERS is change.py's. MARKS holds true or false for each id: does the commit's test pass with the reply's function? It prints counts only.
+ANSWERS is change.py's. MARKS holds true or false for each id: does the commit's test pass with the reply's function? It holds null if the marker can't tell. It prints counts only.
 """
 import json
 from pathlib import Path
@@ -12,9 +12,9 @@ DRAWS = 20000
 
 
 def verdict(right, wrong, cut):
-    """`cut` counts the wrong ones whose thought or answer hit a limit. `right` and `wrong` count finished ones only."""
+    """`cut` counts every reply whose thought or answer hit a limit, right or wrong, and those that the marker can't mark. The others are finished."""
     if cut > CUT:
-        return 'no verdict: the limits cut too many'
+        return 'no verdict: too many hit a limit or could not be marked'
     if wrong < WRONG:
         return 'stop: too few finished wrong'
     if right < RIGHT:
@@ -24,11 +24,11 @@ def verdict(right, wrong, cut):
 
 def main(answers, marks):
     rows, marks = [json.loads(x) for x in Path(answers).read_text().splitlines()], json.loads(Path(marks).read_text())
-    if len(rows) != COUNT or len({r['id'] for r in rows}) != COUNT or {r['id'] for r in rows} != set(marks) or not all(type(x) is bool for x in marks.values()):
+    if len(rows) != COUNT or len({r['id'] for r in rows}) != COUNT or {r['id'] for r in rows} != set(marks) or not all(x is None or type(x) is bool for x in marks.values()):
         raise SystemExit('answers and marks differ')
-    whole = lambda r: r['ended'] and (r['think']['closed'] or not r['think']['started'])
-    n = dict(right=sum(marks[r['id']] and whole(r) for r in rows), wrong=sum(not marks[r['id']] and whole(r) for r in rows), cut=sum(not marks[r['id']] and not whole(r) for r in rows))
-    out = dict(n, right_after_a_cut=sum(marks[r['id']] and not whole(r) for r in rows), without_a_thought=sum(not r['think']['started'] for r in rows), said=verdict(**n))
+    whole = lambda r: marks[r['id']] is not None and r['ended'] and (r['think']['closed'] or not r['think']['started'])
+    n = dict(right=sum(marks[r['id']] is True and whole(r) for r in rows), wrong=sum(marks[r['id']] is False and whole(r) for r in rows), cut=sum(not whole(r) for r in rows))
+    out = dict(n, right_after_a_cut=sum(marks[r['id']] is True and not whole(r) for r in rows), not_marked=sum(x is None for x in marks.values()), without_a_thought=sum(not r['think']['started'] for r in rows), said=verdict(**n))
     print(json.dumps(out, indent=1))
     return out
 

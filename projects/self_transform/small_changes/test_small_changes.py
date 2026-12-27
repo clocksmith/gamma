@@ -73,8 +73,10 @@ class Rule(unittest.TestCase):
                 return out
         kinds = [('whole', True)]*5 + [('whole', False)]*2 + [('none', False)] + [('thought cut', False), ('answer cut', False), ('thought cut', True), ('none', True)]
         out = read(kinds)
-        self.assertEqual({k: v for k, v in out.items() if k != 'said'}, dict(right=6, wrong=3, cut=2, right_after_a_cut=1, without_a_thought=2))
+        self.assertEqual({k: v for k, v in out.items() if k != 'said'}, dict(right=6, wrong=3, cut=3, right_after_a_cut=1, not_marked=0, without_a_thought=2))
         self.assertTrue(out['said'].startswith('go on'))
+        out = read([(k, None if n == 0 else r) for n, (k, r) in enumerate(kinds)])  # one that can't be marked is the fourth
+        self.assertEqual((out['right'], out['cut'], out['not_marked'], out['said'][:10]), (5, 4, 1, 'no verdict'))
         for bad in (kinds[:11], kinds + kinds[:1]):
             with self.assertRaises(SystemExit):
                 read(bad)

@@ -7,7 +7,9 @@ from pathlib import Path
 import subprocess
 import tempfile
 import time
+import types
 import unittest
+from unittest import mock
 
 import marker
 
@@ -140,9 +142,15 @@ class Marker(unittest.TestCase):
         self.assertEqual(why({'tests/shapes.test.mjs': JS_TEST.replace('area(2, 5), 10', 'area(2, 2), 4')})['why'], 'old passes')
         self.assertEqual(why({'tests/shapes.test.mjs': "import 'SECRET-package';\n" + JS_TEST})['why'], 'package')
         plain = "import { area } from '../src/shapes.mjs';\nif (area(2, 5) !== 10) throw Error('SECRET');\n"
-        self.assertEqual(why({'tests/plain.mjs': plain}), dict(said='yes', test_files=1, tests=1))
-        self.assertEqual(why({'tests/plain.mjs': plain, 'tests/shapes.test.mjs': JS_TEST.replace('area(2, 5), 10', 'area(2, 2), 4')}), dict(said='yes', test_files=2, tests=3))
-        self.assertEqual(why({'tests/plain.mjs': "import fs from 'node:fs';\nconst n = fs.existsSync('seen') ? 1 : 0; fs.writeFileSync('seen', '');\nif (n) throw Error();\n"})['why'], 'unsteady')
+        self.assertEqual(why({'tests/plain.mjs': plain}), dict(said='yes', test_files=1, tests=0))
+        self.assertEqual(why({'tests/plain.mjs': plain, 'tests/shapes.test.mjs': JS_TEST.replace('area(2, 5), 10', 'area(2, 2), 4')}), dict(said='yes', test_files=2, tests=2))
+        run, runs = marker.Tree.run, []
+
+        def second_fails(*how):
+            runs.append(run(*how))
+            return runs[-1]._replace(clean=False) if len(runs) == 2 else runs[-1]
+        with mock.patch.object(marker.Tree, 'run', second_fails):
+            self.assertEqual(why({'tests/shapes.test.mjs': JS_TEST})['why'], 'unsteady')
 
     def test_slow(self):
         before, marker.SECONDS = marker.SECONDS, 1.5
@@ -174,15 +182,80 @@ class Marker(unittest.TestCase):
         for bad, why in (('```js\nconst area = (a, b) => a - b;\n```', 'fails'), ('```js\nconst surface = (a, b) => a * b;\n```', 'no function'), ('```js\nconst area = (a, b) => a * ;\n```', 'no function'), ('', 'no function'),
                          ('function area(a, b) { with ({}) { return a * b; } }', 'broken'),
                          ('```js\nconst area = (a, b) => a * b;\n```\n```js\nconst area = (a, b) => b * a;\n```', 'several'), ('```js\nconst area = (a, b) => multiply(a, b);\nconst multiply = (a, b) => a * b;\n```', 'fails'),
-                         ('```js\nconst area = (a, b) => process.exit(0);\n```', 'fewer')):
+                         ('```js\nconst area = (a, b) => process.exit(0);\n```', 'unfinished')):
             self.assertEqual(mark(bad), dict(said='fail', why=why), bad)
 
     def test_an_early_end_is_no_pass(self):
         repo = self.change('a + b;', 'a * b;', tests={'tests/plain.mjs': "import { area } from '../src/shapes.mjs';\nif (area(2, 5) !== 10) throw Error();\n"})
-        self.assertEqual(self.use('mark', repo, reply='const area = (a, b) => process.exit(0);'), dict(said='fail', why='exits'))
+        self.assertEqual(self.use('mark', repo, reply='const area = (a, b) => process.exit(0);'), dict(said='fail', why='unfinished'))
         repo = self.repo(PY, PY.replace('n + self.rate', 'n * self.rate'), path='shop.py', tests={'tests/test_shop.py': 'from shop import Shop\nassert Shop().price(5) == 10\n'})
-        self.assertEqual(self.use('mark', repo, path='shop.py', reply='def price(self, n):\n    raise SystemExit'), dict(said='fail', why='exits'))
+        self.assertEqual(self.use('mark', repo, path='shop.py', reply='def price(self, n):\n    raise SystemExit'), dict(said='fail', why='unfinished'))
         self.assertEqual(self.use('mark', repo, path='shop.py', reply='def price(self, n):\n    return n * 2'), dict(said='pass'))
+
+    def test_uncertain_tests_are_refused(self):
+        why = lambda tests: self.use('separates', self.change('a + b;', 'a * b;', tests=tests))
+        head = "import { area } from '../src/shapes.mjs';\n"
+        for body, said in (("test.skip('b', () => {});", 'uncertain'), ("test.todo('b');", 'uncertain'), ("function testRest() { throw Error(); }", 'uncertain'), ("function testRest() {} testRest();", None)):
+            self.assertEqual(why({'tests/shapes.test.mjs': JS_TEST + body}).get('why'), said, body)
+        check = 'if (await area(2, 5) !== 10) { console.log("no"); process.exit(1); }'
+        for body, said in ((f'async function main() {{ {check} }}\nmain();', 'weak'), (f'async function main() {{ {check} console.log("2 passed"); }}\nmain();', None), (f'{check} process.exit(0);', 'uncertain'),
+                           (f'{check} console.log("2 passed"); process.exit(0);', None), (f'{check} console.log(Math.random()); process.exit(0);', 'uncertain'), ('area(2, 5); if (area.toString().includes("+")) throw Error();', 'weak')):
+            self.assertEqual(why({'tests/plain.mjs': head + body}).get('why'), said, body)
+        repo = self.change('a + b;', 'a * b;', tests={'tests/plain.mjs': head + f'{check} console.log("2 passed"); process.exit(0);'})
+        self.assertEqual(self.use('mark', repo, reply='const area = (a, b) => b * a;'), dict(said='pass'))
+        self.assertEqual(self.use('mark', repo, reply='const area = (a, b) => process.exit(0);'), dict(said="can't run", why='unclear'))
+        repo = self.change('a + b;', 'a * b;', tests={'tests/shapes.test.mjs': JS_TEST.replace('assert.equal(around', 'area(7, 7); assert.equal(around')})
+        self.assertEqual(self.use('mark', repo, reply='const area = (a, b) => a === 7 ? process.exit(0) : a * b;'), dict(said='fail', why='unfinished'))  # only the last test meets it
+        for more in ('    @unittest.skip("later")\n    def test_b(self):\n        pass\n', '\n\nclass Rest:\n    def test_b(self):\n        assert False\n'):
+            self.assertEqual(self.use('separates', self.shop(PY_TEST + more), path='shop.py')['why'], 'uncertain')
+
+    def shop(self, test):
+        return self.repo(PY, PY.replace('n + self.rate', 'n * self.rate'), path='shop.py', tests={'tests/test_shop.py': test})
+
+    def planted(self, *change):
+        """The marker with a fault planted in it."""
+        text = Path(marker.__file__).read_text()
+        self.assertEqual(text.count(change[0]), 1, change[0])
+        faulty = types.ModuleType('faulty')
+        exec(compile(text.replace(*change), 'faulty', 'exec'), faulty.__dict__)
+        return mock.patch.object(marker, 'command', faulty.command)
+
+    def test_a_test_beside_the_class(self):
+        """unittest runs the class and not the function beside it, which would have failed a constant."""
+        repo = self.shop(PY_TEST + '\n\ndef test_more():\n    assert Shop().price(1) == 2\n')
+        ask = lambda: self.use('separates', repo, path='shop.py')
+        self.assertEqual(ask(), dict(said='no', why='uncertain'))
+        with self.planted(' and intended((self.clean/test).read_bytes()) <= set(seen)', ''):
+            self.assertEqual(ask()['said'], 'yes')
+
+    def test_leftovers(self):
+        """The test leaves its last result in the tree or at home, and wants to see the same one again."""
+        for place in ("new URL('./last', import.meta.url)", "process.env.HOME + '/last'"):
+            body = f"import fs from 'node:fs';\nimport {{ area }} from '../src/shapes.mjs';\nconst file = {place}, now = String(area(2, 5));\nif (fs.existsSync(file) && fs.readFileSync(file, 'utf8') !== now) throw Error('SECRET');\nfs.writeFileSync(file, now);\nif (now !== '10') throw Error();\n"
+            repo = self.change('a + b;', 'a * b;', tests={'tests/plain.mjs': body})
+            self.assertEqual(self.use('mark', repo, reply='const area = (a, b) => a * b;'), dict(said='pass'))
+            with self.planted('        self.fresh(text)\n', '        if not self.root.exists():\n            self.fresh(text)\n        (self.root/self.path).write_bytes(text)\n'):
+                self.assertNotEqual(self.use('mark', repo, reply='const area = (a, b) => a * b;'), dict(said='pass'))
+
+    def test_a_private_field(self):
+        old = JS.replace('volume() {\n    return this.a * this.a;', 'volume() {\n    return this.#b() * this.#c;').replace('constructor(a) { this.a = a; }', '#c = 2;\n  #b() { return this.a; }\n  constructor(a) { this.a = a; }')
+        method = '  volume() {\n    return this.#b() ** this.#c;\n  }'
+        repo = self.repo(old, old.replace('this.#b() * this.#c', 'this.#b() ** this.#c'), tests={'tests/m.test.mjs': JS_TEST.replace('area(2, 5), 10', 'new Box(3).volume(), 9')})
+        ask = lambda text: self.use('mark', repo, reply=f'{FENCE}js\n{text}\n{FENCE}')
+        self.assertEqual(ask(method), dict(said='pass'))
+        self.assertEqual(ask(method.replace('**', '*')), dict(said='fail', why='fails'))
+        with self.planted(', checkPrivateFields: false', ''):
+            self.assertEqual(ask(method), dict(said="can't run", why='round trip'))
+        body = 'export function note(a) {\n  /*\n```\n  */\n  return a + 1;\n}\n'  # its own text ends a code block early
+        repo = self.repo(JS + body, JS + body.replace('a + 1', 'a + 2'))
+        self.assertEqual(self.use('separates', repo)['why'], 'round trip')
+
+    def test_words_about_ending(self):
+        repo = self.shop(PY_TEST)
+        reply = 'def price(self, n):\n    # Never calls sys.exit(), os._exit() or quit().\n' + PY.split('price(self, n):\n')[1].replace('        ', '    ', 1).replace('        return n + self.rate', '    return n * self.rate')
+        self.assertEqual(self.use('mark', repo, path='shop.py', reply=reply), dict(said='pass'))
+        with self.planted("            if units(text, script) is None:\n", "            if re.search(rb'sys\\.exit', text):\n                raise Stop('fails')\n            if units(text, script) is None:\n"):
+            self.assertEqual(self.use('mark', repo, path='shop.py', reply=reply)['said'], 'fail')
 
     def test_a_reply_is_shut_in(self):
         """What a reply could do to the machine: write elsewhere, connect, or end another process."""
