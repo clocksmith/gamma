@@ -104,6 +104,16 @@ The first asks have at most 3,564 tokens, and 24,435 in all. The second form has
 
 It took 59 minutes 50 seconds with loading. All ten answers are there.
 
+### Before the second run
+
+**2026-12-27. A program took the one function out of each of the ten answers. Four came back as the old function and weren't cut, so four requests are asked a second time.** No reply has been read or marked.
+
+| | sha256 |
+| --- | --- |
+| The four second asks | `45aad5606803f087183faeb3768040338ce53a0270246095837b3ac8b67cf4a5` |
+
+They are the rows of the frozen second form for exactly these four, in its order. The host's check of the first run's receipt passed: it names the published questions and answers, the arm at once and the limits. Taking the functions out took 3.7 seconds.
+
 ## Limits
 
 - **The two sentences were written after we saw how these ten fail at once.** That favours the rival here. On fresh requests it may do worse.
