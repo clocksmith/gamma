@@ -504,3 +504,18 @@ The next CPU audit follows short autoregressive continuations through the traine
 ## Wave 38 started
 
 A CPU ablation will use the fixed K64 bank to distinguish rail losses, DAC range, voltage clipping and finite read noise. A separate desk preregistration will define a held-out state-readout falsifier for a candidate Pt nanogap redox cell. The published geometry provides an instrumentation reference. Transfer from electrode current to the occupancy used by the odds decoder requires independent validation. Actual hardware work requires separate lab approval. [Primary Pt nanogap redox-cycling study](https://kmathwig.com/wp-content/uploads/2013/06/analchem85_2013_6053.pdf).
+
+
+## Wave 38 results
+
+**A calibration-only half-drive factor recovered fidelity on the frozen K64 bank.** The five-factor calibration grid used 16 prefixes and 80 modeled observations to select 0.50, its lowest tested factor. On eight held-out cases and three fixed read fields, the timed decoder with 0.50 gain gave exact two-step KL of 0.02683–0.02923 nats and gold-pair probability of 28.23–29.06%. The corresponding nominal timed probabilities were 3.19–3.40%, and the pinned restricted FP16 reference was 27.61%. Treat the small excess above FP16 as a fixed-case modeled result. All 520 modeled prefixes released per read field under the selected gain. The additional gain calibration cost 80 modeled reads and 20,971,520 effective counts. The inherited decoder fit used 2,048 observations separately.
+
+**The clipping guard remains material.** Removing the terminal clamp alone produced 70–75 modeled prefix aborts per field and infinite abort-inclusive path KL in all eight cases. Removing depletion or leakage alone at the unchanged drive increased clipping. Under the nominal 8-unit window, 496/520 states need a larger span regardless of common-mode shift. A separate, post-preregistration top-anchor counterfactual kept the highest voltage at the upper boundary and let the floor affect lower-tail labels. At the Wave 37 fixed noise field it reduced raw path KL from 1.669 to 0.0318 nats and raised gold-pair probability from 2.64% to 23.97%, even as more labels touched the lower clamp. That is an ideal offset applied to reconstructed actuator voltages. A physical reference implementing it needs its own validation.
+
+**The Gate A desk preregistration tests whether state is observable.** The candidate uses a specified Pt nanogap, an independently referenced voltage envelope, and distinct calibration and holdout cells. Its first falsifier is closed-inventory state recovery from background-corrected two-endpoint references, with the candidate probe compared to a sham. The reproducible plan schedules 740 calibration and 1,412 held-out rows, including 46 active chip-condition odds tests. Qualification depends on traceable inventory and transient charge capture, experimentally guarded waveforms, independently measurable occupancy, and the registered uncertainty bounds. [Primary nanogap geometry and reservoir-current precedent](https://kmathwig.com/wp-content/uploads/2013/06/analchem85_2013_6053.pdf).
+
+The complete CPU ablation witness and planned desk ledger reproduced byte for byte. Separate approval and physical qualification remain open. Neither gate advances.
+
+## Wave 39 started
+
+The prospective comparison uses a fresh K64 bank to check fixed-gain and upper-headroom strategies. An ideal score-based offset is useful as a reference. A candidate common-node mechanism must derive and validate its offset from an explicit current law, with reference sensing, settling and voltage compliance accounted for.

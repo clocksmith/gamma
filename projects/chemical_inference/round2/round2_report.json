@@ -1095,7 +1095,7 @@
     "track3_fixed_hardware.py": "74b810471a1b453e0667b69bfabd41e1784fad74913a1ac51f1190202e498e0e",
     "track_a_notes.md": "653b339a0eaa8ad44a524512034b16f139b1c82ef3ff06534141441c4fd4c7e8"
   },
-  "status": "wave37_rollout_CPU_checks_complete_wave38_gate_a_desk_active",
+  "status": "wave38_headroom_CPU_and_bench_desk_complete_wave39_reference_active",
   "test_scorer_sha256": "eec26f6aadf0fa4fbf51eec50f9b5075a0fe2b558e3b6526cc8b878d64c4066c",
   "verification": {
     "project_tests_passed": 242,
@@ -126383,7 +126383,3808 @@
     "wave36_published_commit": "12aef7f5524f4ebe5e8bf0ff4de90f8c4aa23986"
   },
   "wave38": {
+    "bench_planned_counts_and_metrology_math": {
+      "numerical_design": {
+        "assumed_interface_charge_fC_at_0p1028_V": 1233.6000000000001,
+        "assumed_two_interfaces_capacitance_pF_at_0p2_F_per_m2": 12.0,
+        "fields_are_design_math_not_lab_measurements": true,
+        "ideal_absolute_occupancy_error_budget_at_endpoint": 0.0016837105906506132,
+        "ideal_thermal_fraction_at_u_minus4": 0.01798620996209156,
+        "ideal_thermal_fraction_at_u_plus4": 0.9820137900379085,
+        "nominal_100_molecule_charge_aC": 16.02176634,
+        "nominal_20_molecule_charge_aC": 3.2043532679999998,
+        "nominal_active_volume_fL": 1.8,
+        "nominal_full_0p10_nats_error_budget_as_fC_at_endpoint": 0.292416075969226,
+        "nominal_inventory_charge_fC": 173.673597821958,
+        "nominal_inventory_molecules": 1083985.3368,
+        "nominal_overlap_area_um2": 30,
+        "nominal_reference_endpoints_from_0p240_V": [
+          0.08579999999999999,
+          0.3942
+        ],
+        "nominal_truth_only_0p05_nats_error_budget_as_fC_at_endpoint": 0.14973732013207505,
+        "nominal_vertical_diffusion_us_assumed": [
+          2.686567164179105,
+          3.358208955223881
+        ],
+        "nominal_write_window_from_0p240_V": [
+          0.1372,
+          0.3428
+        ]
+      },
+      "physical_commands_present": false,
+      "physical_data_present": false,
+      "planned_attempt_counts": {
+        "calibration": {
+          "after_anchor": 32,
+          "before_anchor": 32,
+          "blank_screen": 52,
+          "dry_rail": 72,
+          "dry_state_chain": 72,
+          "flux_null": 32,
+          "frozen_anchor": 32,
+          "midpoint_witness": 160,
+          "opposed_nuisance": 16,
+          "state_probe_cal": 80,
+          "state_reference_cal": 160,
+          "state_trial": 0
+        },
+        "heldout": {
+          "after_anchor": 32,
+          "before_anchor": 32,
+          "blank_screen": 52,
+          "dry_rail": 72,
+          "dry_state_chain": 72,
+          "flux_null": 32,
+          "frozen_anchor": 0,
+          "midpoint_witness": 0,
+          "opposed_nuisance": 16,
+          "state_probe_cal": 0,
+          "state_reference_cal": 0,
+          "state_trial": 1104
+        }
+      },
+      "protocol_sha256": "482718af89ee4653e311e20c3433e8e0c13b5c48d16a7d10966f89030edaf4e6",
+      "scope_sha256": "2d7a15771bfc53ee53df76036900443444d444e27690c4144dfb69fb4ee3b34b",
+      "status": "desk_preregistration_pending_physical_qualification_and_separate_approval"
+    },
+    "bench_protocol": {
+      "calibration": {
+        "delay_us": 60,
+        "probe_offset_mV": 0,
+        "reset_u": 0,
+        "u": [
+          -4,
+          -2,
+          0,
+          2,
+          4
+        ],
+        "write_us": 8
+      },
+      "cell": {
+        "analyte_molar": 0.001,
+        "counter": "separate from reference, in a qualified redox-isolated ionically coupled pocket",
+        "gap_acceptance_nm": [
+          55,
+          65
+        ],
+        "mandatory_layout_preflight": "Dimensioned and metrologized enclosed active volume, both signed WE current paths, separately isolated CE/RE routes, and a redox-impermeable ionic connection. Reject if any trapped-access or auxiliary redox inventory is unbounded or if the counter returns analyte or products to the measured volume.",
+        "nominal_gap_nm": 60,
+        "nominal_overlap_um": [
+          3,
+          10
+        ],
+        "overlap_dimension_relative_tolerance": 0.05,
+        "redox_analyte": "aqueous 1,1-prime-ferrocenedimethanol",
+        "reference": "independently verified 3 M Ag/AgCl reference outside the redox-active compartment through verified ionic path",
+        "supporting_KCl_molar": 1.0,
+        "temperature_C": [
+          24,
+          26
+        ],
+        "working_electrodes": "opposed Pt with sealed rectangular overlapping active region and exterior area masked"
+      },
+      "chip_pairs": {
+        "calibration": [
+          [
+            "C-A1",
+            "C-B1"
+          ],
+          [
+            "C-A2",
+            "C-B2"
+          ]
+        ],
+        "heldout": [
+          [
+            "H-A1",
+            "H-B1"
+          ],
+          [
+            "H-A2",
+            "H-B2"
+          ]
+        ]
+      },
+      "dry_occupancy_chain": {
+        "charge_fC": [
+          -174,
+          -1,
+          -0.3,
+          -0.15,
+          0,
+          0.15,
+          0.3,
+          1,
+          174
+        ],
+        "integration_window_us": [
+          1,
+          100000
+        ]
+      },
+      "dry_signed_rail": {
+        "q_plus_minus_fC": [
+          [
+            20,
+            0
+          ],
+          [
+            0,
+            20
+          ],
+          [
+            20,
+            20
+          ],
+          [
+            100,
+            80
+          ],
+          [
+            80,
+            100
+          ],
+          [
+            100,
+            100
+          ]
+        ],
+        "width_us": [
+          2,
+          8,
+          32
+        ]
+      },
+      "heldout": {
+        "drive_us_alt": [
+          2,
+          32
+        ],
+        "hold_us_alt": [
+          5,
+          200
+        ],
+        "nominal_u": [
+          -4,
+          -3,
+          -1,
+          0,
+          1,
+          3,
+          4
+        ],
+        "probe_offset_mV_alt": [
+          -2,
+          2
+        ],
+        "reset_u_alt": [
+          -4,
+          4
+        ],
+        "stress_u": [
+          -3,
+          3
+        ]
+      },
+      "randomization_seed": "tri6b-wave38-sealed-state-20261227-v1",
+      "sample": {
+        "analyzer_min_sample_rate_Hz": 20000000,
+        "candidate_channel": "Fixed 1 microsecond co-directed return to E_star plus the assigned read offset. Integrate the signed net WE current on the fast channel over the one locked window, subtract frozen calibration-blank offset, and apply a single calibration-only affine fraction map. No input voltage or pulse metadata into the state predictor. No clipping of invalid fractions.",
+        "destructive_state_witness": "For matched separate resets exhaust both WEs together to E_star+154.2 mV or E_star-154.2 mV on an independent calibrated charge path. The pre path starts at t_s. The sham path leaves a 1 microsecond high-impedance delay before exhaustion. The probe path exhausts separately after the 1 microsecond read. Same end time makes probe vs sham comparison identify back action.",
+        "endpoint_trace_ms": [
+          1,
+          5,
+          20,
+          100
+        ],
+        "max_probe_to_reference_switch_timing_error_us": 0.1,
+        "min_qualified_analog_bandwidth_Hz": 5000000,
+        "preparation": "Reset both WEs at E_star + reset_u*25.7 mV, apply the co-directed write pulse at E_star + write_u*25.7 mV, then high-impedance hold. t_s is the end of that registered hold.",
+        "read_probe_us": 1,
+        "registered_branches": [
+          "pre_ox",
+          "pre_red",
+          "sham_ox",
+          "sham_red",
+          "probe_ox",
+          "probe_red"
+        ],
+        "repeats": [
+          1,
+          2
+        ],
+        "reset_us": 250000,
+        "witness_equilibration_us": 250000
+      },
+      "scope_sha256": "2d7a15771bfc53ee53df76036900443444d444e27690c4144dfb69fb4ee3b34b",
+      "source_doi": "10.1021/ac400910n",
+      "state_anchor": {
+        "anchor_stages": [
+          "before",
+          "frozen",
+          "after"
+        ],
+        "center_rule": "Calibration before anchor uses +.240 V. Calibration frozen and after anchors and heldout before and after anchors use the one jointly qualified frozen calibration midpoint. Validate exact endpoint waveforms on the appropriate blanks at each anchor.",
+        "fatal": "Without separately traceable absolute inventory charge, background, timing, transport and endpoint closure, label the measurement unresolved and stop before any detector fit. Nominal Nernst occupancy or an equal/opposite redox cycling current does not certify endpoint composition.",
+        "flux_null_common_u": [
+          -2,
+          2
+        ],
+        "opposing_polarities": [
+          -1,
+          1
+        ],
+        "zero_or_full_checks": [
+          "full_low_to_high",
+          "full_high_to_low",
+          "same_high_tail",
+          "same_low_tail"
+        ]
+      },
+      "status": "desk_preregistration_pending_physical_qualification_and_separate_approval",
+      "thresholds": {
+        "common_mode_null_steady_sum_fA": 10.0,
+        "max_absolute_logit_error_plus_expanded_uncertainty_nats": 0.1,
+        "max_background_uncertainty_fraction_full_charge_state_gate": 0.01,
+        "max_blank_tail_or_leakage_current_pA_last_20ms": 1.0,
+        "max_dual_direction_state_mismatch_fraction_state_gate": 0.02,
+        "max_endpoint_charge_vs_inventory_error_fraction_state_gate": 0.02,
+        "max_endpoint_tail_charge_fraction_state_gate": 0.01,
+        "max_inventory_loss_or_drift_fraction": 0.02,
+        "max_oxidized_fraction_expanded_uncertainty_state_gate": 0.025,
+        "max_probe_back_action_abs_logit_nats": 0.1,
+        "max_reference_drift_V": 0.002,
+        "max_sign_rail_equal_load_residual_fC": 1.0,
+        "max_sign_rail_nonlinearity_relative": 0.05,
+        "max_state_reference_snapshot_delay_us": 0.1,
+        "max_true_state_logit_uncertainty_nats_for_qualification": 0.05,
+        "min_resolved_state_bracket_separation_fraction": 0.2,
+        "reference_reject_if_witness_interval_touches_fraction_boundary": true,
+        "retry_count": 0,
+        "simultaneous_error_tail_budget": 0.05
+      },
+      "voltage": {
+        "common_midpoint_qualification_grid_V": [
+          0.22,
+          0.23,
+          0.24,
+          0.25,
+          0.26
+        ],
+        "drive_V_per_registered_u": 0.0257,
+        "drive_max_abs_u": 4.0,
+        "initial_reference_V": 0.24,
+        "max_voltage_overshoot_V": 0.002,
+        "midpoint_pair_max_separation_V": 0.005,
+        "qualification_note": "Holdout nominal voltages are computed only from one measured calibration midpoint and written as exact volts before holdout. Actual WE-referenced traces including iR and switching excursions must fit the qualified blank envelope; the paper's reservoir scan does not supply this qualification.",
+        "reference_endpoint_abs_u": 6.0,
+        "screen_V": [
+          0.06,
+          0.09,
+          0.12,
+          0.15,
+          0.18,
+          0.21,
+          0.24,
+          0.27,
+          0.3,
+          0.33,
+          0.36,
+          0.39,
+          0.42
+        ],
+        "screen_guard_V": 0.005,
+        "sealed_calibration_midpoint_acceptance_V": [
+          0.22,
+          0.26
+        ]
+      }
+    },
+    "calibration_only_gain": {
+      "bank_sha256": "796f699769ca6eea98ba9ecbd98b00dcc86e2d29ce72e2d251f3d42915b9635f",
+      "calibration_CPU_s": 0.04931862399999998,
+      "calibration_cases_and_steps": [
+        [
+          "w37-00",
+          0
+        ],
+        [
+          "w37-00",
+          1
+        ],
+        [
+          "w37-01",
+          0
+        ],
+        [
+          "w37-01",
+          1
+        ],
+        [
+          "w37-02",
+          0
+        ],
+        [
+          "w37-02",
+          1
+        ],
+        [
+          "w37-03",
+          0
+        ],
+        [
+          "w37-03",
+          1
+        ],
+        [
+          "w37-04",
+          0
+        ],
+        [
+          "w37-04",
+          1
+        ],
+        [
+          "w37-05",
+          0
+        ],
+        [
+          "w37-05",
+          1
+        ],
+        [
+          "w37-06",
+          0
+        ],
+        [
+          "w37-06",
+          1
+        ],
+        [
+          "w37-07",
+          0
+        ],
+        [
+          "w37-07",
+          1
+        ]
+      ],
+      "calibration_paid": {
+        "modeled_effective_counts": 20971520,
+        "modeled_serial_stage_us": 5440,
+        "scheduled_modeled_reads": 80
+      },
+      "calibration_wall_s": 0.04995205499290023,
+      "chosen_gain": 0.5,
+      "design_sha256": "d99e974e6cc86e5c523cbaefce491203d6aa9e523d063f392025c184b96c70aa",
+      "fit_only_calibration": true,
+      "trial_results": [
+        {
+          "attempted": 16,
+          "calibration_eligible": 16,
+          "clipped_candidate_slots": 3,
+          "gain": 0.5,
+          "paid": {
+            "modeled_effective_counts": 4194304,
+            "modeled_serial_stage_us": 1088,
+            "scheduled_modeled_reads": 16
+          },
+          "raw_calibration_KL": 0.0266646666358671
+        },
+        {
+          "attempted": 16,
+          "calibration_eligible": 16,
+          "clipped_candidate_slots": 13,
+          "gain": 0.625,
+          "paid": {
+            "modeled_effective_counts": 4194304,
+            "modeled_serial_stage_us": 1088,
+            "scheduled_modeled_reads": 16
+          },
+          "raw_calibration_KL": 0.1049373889805073
+        },
+        {
+          "attempted": 16,
+          "calibration_eligible": 16,
+          "clipped_candidate_slots": 21,
+          "gain": 0.75,
+          "paid": {
+            "modeled_effective_counts": 4194304,
+            "modeled_serial_stage_us": 1088,
+            "scheduled_modeled_reads": 16
+          },
+          "raw_calibration_KL": 0.3444679242888111
+        },
+        {
+          "attempted": 16,
+          "calibration_eligible": 16,
+          "clipped_candidate_slots": 36,
+          "gain": 0.875,
+          "paid": {
+            "modeled_effective_counts": 4194304,
+            "modeled_serial_stage_us": 1088,
+            "scheduled_modeled_reads": 16
+          },
+          "raw_calibration_KL": 0.6398144820123507
+        },
+        {
+          "attempted": 16,
+          "calibration_eligible": 16,
+          "clipped_candidate_slots": 53,
+          "gain": 1.0,
+          "paid": {
+            "modeled_effective_counts": 4194304,
+            "modeled_serial_stage_us": 1088,
+            "scheduled_modeled_reads": 16
+          },
+          "raw_calibration_KL": 0.8922031551080651
+        }
+      ]
+    },
+    "consolidated_pins": {
+      "/mnt/storage/scratch/tri6-a-counters.4mvpBq/wave38_headroom/audit_headroom_wave38.py": "507f868cc7fa6a1601a1120aef75a03272cbada311aba0a82ef21bd58b633090",
+      "/mnt/storage/scratch/tri6-a-counters.4mvpBq/wave38_headroom/verify_headroom_wave38.py": "f2c964fb66a459d07d7d935aec97a4caa73fb279dd15035fc49c4226d2bfeec4",
+      "/mnt/storage/scratch/tri6-a-counters.4mvpBq/wave38_headroom/wave38_ablation_witness.npz": "b46d2e11d84a43376a9107f875a14a7a71f3e9dfd0be747d4b5d87edc21cb061",
+      "/mnt/storage/scratch/tri6-a-counters.4mvpBq/wave38_headroom/wave38_headroom_design.json": "d99e974e6cc86e5c523cbaefce491203d6aa9e523d063f392025c184b96c70aa",
+      "/mnt/storage/scratch/tri6-a-counters.4mvpBq/wave38_headroom/wave38_headroom_results.json": "943011d36b18295c397fdc6dea8820e58a3afdf38910dab0524e83978449c0c9",
+      "/mnt/storage/scratch/tri6-a-counters.4mvpBq/wave38_headroom/wave38_locked_gain.json": "6f7c105f8b3d99eb5eeb404c57b0fe07e6365720a6191ce6631debbb646a7f7b",
+      "/mnt/storage/scratch/tri6-b-wave38-bench-prereg.QWGX9y/SHA256SUMS": "75a26d8e973514dc407e4eedc44ae03e022af35fb411a09072145ad0b6458c53",
+      "/mnt/storage/scratch/tri6-b-wave38-bench-prereg.QWGX9y/bench_planned_ledger.json": "3a2eeeb4b683b3b2e10a572b30312be44d1fc42c6ba933e0063198959f49e88f",
+      "/mnt/storage/scratch/tri6-b-wave38-bench-prereg.QWGX9y/bench_prereg.py": "6ecdef81a477d90e84991a15b05b7844ba3e6241dd407abeccd3fc31e8de83fa",
+      "/mnt/storage/scratch/tri6-b-wave38-bench-prereg.QWGX9y/bench_protocol.json": "482718af89ee4653e311e20c3433e8e0c13b5c48d16a7d10966f89030edaf4e6",
+      "/mnt/storage/scratch/tri6-b-wave38-bench-prereg.QWGX9y/gate_a_sealed_redox_preregistration.md": "1ff36d8c96adbc2ec721840fb2de20fc1473b6e2bb5b7abd7975b651e4b81671",
+      "/mnt/storage/scratch/tri6-b-wave38-bench-prereg.QWGX9y/test_bench_prereg.py": "f7ad8ac6dfc42703a01c90b4f2df947edb3973d1694eee9599111d4e1690a8d3",
+      "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave38_bench_desk_review.json": "f6004031be360930b6b52ae7a96d53f61a4026bb23468b0bdf608b2eb5f2a45e",
+      "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave38_bench_desk_review.py": "e96f4c9f6a9b340a952aac4b80902d017ca5e5c910e63fad335e604c8de0a598",
+      "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave38_bench_planned_ledger_replay.json": "3a2eeeb4b683b3b2e10a572b30312be44d1fc42c6ba933e0063198959f49e88f",
+      "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave38_common_mode_headroom_replay.json": "e62bdfedffb5b96ac3d5988307d3a362badafc68d436cc20094885b5bc6b3ed4",
+      "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave38_common_mode_headroom_replay.py": "3364c9cd89d054483111931adc1ea80246752b8ca1c7f8e0af9a7a6651395a50",
+      "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave38_headroom_and_bench_prereg_scope.json": "2d7a15771bfc53ee53df76036900443444d444e27690c4144dfb69fb4ee3b34b",
+      "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave38_headroom_verifier_replay.json": "e75fa7a5398f269a6520afa9d804ef73512d418def97a65b956462ac00f8c5e5",
+      "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave38_state_closure_scale_control.json": "1dad7ec113e38ca67cc4a288eddc148ed9b21dc084be4c2034ab2612bd353e66",
+      "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave38_state_closure_scale_control.py": "782479d49b269a704e962ac8bd1ea6a40b4e50314f2a1b6993c11504b3a8a1ce",
+      "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave38_top_anchor_counterfactual.json": "6e97c3c4108bf4b6ec938e2ae5721d62011ccf38af94f50ff1045f60c6145a54",
+      "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave38_top_anchor_counterfactual.py": "26ac4114d9250fc66cfbaa27d55313f479dcdad357f14684e89e2a6025d8a3d7",
+      "/mnt/storage/scratch/tri6-c-wave38-replay.FpAiz1/wave38_headroom/audit_headroom_wave38.py": "b92ec6d46a17e9a7b798fc69ba78a46bc69a8ffb7c9c6b78714704ad815ce6a4",
+      "/mnt/storage/scratch/tri6-c-wave38-replay.FpAiz1/wave38_headroom/wave38_ablation_witness.npz": "b46d2e11d84a43376a9107f875a14a7a71f3e9dfd0be747d4b5d87edc21cb061",
+      "/mnt/storage/scratch/tri6-c-wave38-replay.FpAiz1/wave38_headroom/wave38_headroom_results.json": "76236108a53e25a4610f58f3197d2f01d59d0ebde41d88633a94d758d6ae9c2d",
+      "/mnt/storage/scratch/tri6-c-wave38-replay.FpAiz1/wave38_headroom/wave38_locked_gain.json": "9b14681056de07ee7061498409df35e1de7b30f036a58f4e5c2f293e5c5f2481"
+    },
     "evidence_qualified_gate_pass": false,
+    "frozen_K64_ablation_design": {
+      "fixed_common_eval_read_seeds": [
+        20363711,
+        20363801,
+        20363877
+      ],
+      "matrix": [
+        {
+          "change": "Matched frozen B W37 pipeline",
+          "name": "nominal"
+        },
+        {
+          "change": "Remove only terminal reduced-voltage clamp, keep detector and count endpoint aborts, virtual oracle only",
+          "name": "unbounded_terminal_voltage_guard"
+        },
+        {
+          "change": "Infinite reservoir capacity only",
+          "name": "no_rail_depletion"
+        },
+        {
+          "change": "Infinite leak time only",
+          "name": "no_rail_leakage"
+        },
+        {
+          "change": "Keep Wave35 step size and rounding and W clipping; remove X saturation only, virtual out-of-range codes",
+          "name": "unbounded_activation_DAC_codes"
+        },
+        {
+          "change": "Fixed activation and W range/clamps; remove only DAC quantization resolution",
+          "name": "continuous_fixed_range_DAC"
+        },
+        {
+          "change": "Set only detector position-dependent slope and offset perturbations to zero",
+          "name": "ideal_affine_detector"
+        },
+        {
+          "change": "Use noiseless detector sensed fraction in odds; keep eligibility guard, report modeled active read quota for the comparison, no claim of acquisition count feasibility",
+          "name": "count_mean_oracle"
+        }
+      ],
+      "metrics": [
+        "Full exact two-step path KL with reference prefix weighting under each fixed read field; report infinite abort-inclusive whenever positive reference mass encounters a missing branch. No pseudocount or renormalization across failures.",
+        "Exact summed reference-prefix weighted eligible KL and eligible reference probability mass by step; native modeled complete-trajectory coverage and exact gold probability.",
+        "Paired exact gold overlap from shared categorical uniform intervals, evaluated after each arm uses its own native emitted prefix. Compare each arm against nominal and FP16, show per-case results.",
+        "Terminal clipped candidate count and mass, both under the reference categorical law and the decoded law when eligible, each weighted by fixed reference prefix probabilities. Distinguish nominal-voltage would-clip tags, activation fraction, and independent rail depletion/leak observables.",
+        "Separate modeled oracle-sweep read budget from exact expected two-step service reads. Charge calibration, failed reads and no credit for unreachable labels. No wall-plug or C_verified claim."
+      ],
+      "physical_read_fields": "Exact B Wave37 eval domain, canonical physical order, pulse order 1, 4096 effective counts per candidate. Use common inverse-binomial sample keys across all arms on identical case/step, regardless of native prefix. Sixty-eight modeled microseconds and 262144 effective counts per scheduled modeled read. Calibrated timing decoder coefficients remain the frozen W37 fit; no held-out retraining.",
+      "scope": "Fixed Wave37 K64 bank and both closed-loop raw and locked timed FP16-relative device scores. One-factor modeled ablations, no open-ended tuning, no lab, no GPU.",
+      "single_candidate_gain_calibration": {
+        "calibration_read_seed": 20363711,
+        "candidate_voltage_amplitudes": [
+          0.5,
+          0.625,
+          0.75,
+          0.875,
+          1.0
+        ],
+        "criterion": "Any aborted calibration prefix excludes its gain. Of remaining gains pick the smallest mean raw calibration KL(reference||decoded), tie choose largest amplitude. Shut off gain arm if none qualifies. Pay a fresh modeled read at every candidate gain/row, and record calibration cost once. Voltage attenuator acts before clip and host divides read odds by the same amplitude; no physical feasibility inferred.",
+        "evaluation": "Exactly one selected amplitude is frozen with a calibration receipt and hash before any eval simulation. Replay the selected amplitude against the same nominal fields with independent virtual arm charges.",
+        "fit_only": "Wave37 16 calibration prefixes, fixed canonical placement forward order, no evaluation features/labels permitted until gain lock"
+      }
+    },
+    "gate_status": "The bounded gain ablation is a conditional modeled fidelity result. The benchtop protocol is a desk preregistration awaiting separate approval and physical state qualification. Neither gate advances.",
+    "independent_bench_desk_review": {
+      "conditional_max_directional_overshoot_at_outer_midpoint_values_V": [
+        0.0007999999999999952,
+        0.0007999999999999674
+      ],
+      "disjoint_placeholder_device_count": 8,
+      "effective_1pA_quiet_current_charge_scale_over_20ms_fC": 20.0,
+      "guaranteed_midpoint_range_with_full_overshoot_allowance_V": [
+        0.2212,
+        0.2588
+      ],
+      "heldout_active_chip_condition_rows": 46,
+      "ledger_sha256": "3a2eeeb4b683b3b2e10a572b30312be44d1fc42c6ba933e0063198959f49e88f",
+      "phase_attempts": {
+        "calibration": 740,
+        "heldout": 1412
+      },
+      "protocol_sha256": "482718af89ee4653e311e20c3433e8e0c13b5c48d16a7d10966f89030edaf4e6",
+      "scope": "Independent review of scheduled rows and proposed arithmetic only. The quiet-current and integrated tail gates are independent. Real waveform and state trace qualification remain open.",
+      "separate_nominal_1pct_inventory_tail_gate_fC": 1.73673597821958
+    },
+    "independent_common_mode_span_and_oracle_minimum_clip": {
+      "actuator_window_reduced_units": [
+        -4.0,
+        4.0
+      ],
+      "common_mode_geometry": {
+        "FP16_target_before_rail": {
+          "schemes": {
+            "fewest_clips_shift": {
+              "candidate_slots_clipped": 2719,
+              "reference_prefix_and_token_weighted_clipped_mass_per_step": 0.7955844972807393,
+              "states_with_at_least_one_clip": 514
+            },
+            "mean_centered": {
+              "candidate_slots_clipped": 3445,
+              "reference_prefix_and_token_weighted_clipped_mass_per_step": 0.8584301946574645,
+              "states_with_at_least_one_clip": 517
+            },
+            "minimax_centered": {
+              "candidate_slots_clipped": 4225,
+              "reference_prefix_and_token_weighted_clipped_mass_per_step": 0.8267268614680908,
+              "states_with_at_least_one_clip": 514
+            }
+          },
+          "span_max": 16.75,
+          "span_median": 11.0078125,
+          "states": 520,
+          "states_where_span_exceeds_entire_window": 514,
+          "total_candidate_slots": 33280
+        },
+        "modeled_actuator": {
+          "schemes": {
+            "fewest_clips_shift": {
+              "candidate_slots_clipped": 1865,
+              "reference_prefix_and_token_weighted_clipped_mass_per_step": 0.785743135474766,
+              "states_with_at_least_one_clip": 496
+            },
+            "mean_centered": {
+              "candidate_slots_clipped": 2517,
+              "reference_prefix_and_token_weighted_clipped_mass_per_step": 0.822698466651756,
+              "states_with_at_least_one_clip": 511
+            },
+            "minimax_centered": {
+              "candidate_slots_clipped": 3157,
+              "reference_prefix_and_token_weighted_clipped_mass_per_step": 0.7834262654427708,
+              "states_with_at_least_one_clip": 496
+            }
+          },
+          "span_max": 15.48934422957678,
+          "span_median": 10.168006534856868,
+          "states": 520,
+          "states_where_span_exceeds_entire_window": 496,
+          "total_candidate_slots": 33280
+        }
+      },
+      "modeled_voltage_trace_and_nominal_flags_exactly_reconstructed_within_tolerance": true,
+      "scope": "Counterfactual range analysis on the frozen prefix receipts. Fixed common shifts preserve ideal score odds. Midrange minimizes the maximum magnitude; a sorted window minimizes the number of clipped labels. Neither shift is presumed implementable in a cell or used to claim downstream improvement. Reference mass uses the exact held-out FP16 prefix distribution."
+    },
+    "independent_hypothetical_state_closure_scale": {
+      "candidate_gap_nm": 59.99999999999999,
+      "candidate_overlap_um2": 30.0,
+      "hypothetical_margin_control": {
+        "equivalent_inventory_fraction_charge_fC": 0.04941048214198453,
+        "equivalent_inventory_fraction_electrons": 308.3959726626779,
+        "illustrative_low_fraction_from_nominal_W37_model": 0.014576141011902077,
+        "one_logit_error_allowance_nats": 0.02,
+        "sufficient_fraction_error_bound_at_low_endpoint": 0.00028450197820303023,
+        "two_step_head_KL_upper_if_only_this_score_error": 0.0004
+      },
+      "illustrative_abs_four_reduced_voltages_V_at_21C": 0.10139154316240016,
+      "illustrative_closed_one_electron_inventory_count": 1083985.3367999997,
+      "illustrative_closed_one_electron_inventory_fC": 173.67359782195797,
+      "nominal_total_concentration_mM": 1.0,
+      "scope": "Illustrative scale calculated from the paper's open-cell geometry plus a closed inventory assumption. The fraction tolerance assumes known denominator and no cross-channel uncertainty. It supplies a scale for the metrology challenge. Reference electrode potentials, effective count independence and real state recovery require separate validation and review.",
+      "source_for_open_cell_geometry": "https://kmathwig.com/wp-content/uploads/2013/06/analchem85_2013_6053.pdf",
+      "state_identity": "For a closed one-electron cell and matched background-subtracted exhaustive reads on separately identically prepared states, Qplus=(1-x)Qtotal and abs(Qminus)=x Qtotal. The recovered fraction is abs(Qminus)/(Qplus+abs(Qminus))."
+    },
+    "independent_joint_decoder_verification": {
+      "calibration_choice_replayed": 0.5,
+      "complete_joint_case_arm_seed_decodes_verified": 432,
+      "correctly_infinite_augmented_path_KL_results": 48
+    },
+    "inherited_W37_timed_calibration_budget": {
+      "effective_counts": 536870912,
+      "modeled_stage_us": 139264,
+      "scheduled_reads": 2048
+    },
+    "modeled_K64_exact_path_ablation_summaries": {
+      "calibration_selected_attenuation": {
+        "amplitude": 0.5,
+        "drive_rail_weighted_mean_charge_e": {
+          "available": 89646.04159193164,
+          "headroom": 1895.0852340715837,
+          "leak": 1621.6230853248744,
+          "stored": 86129.3332725352
+        },
+        "fixed_read_fields": [
+          {
+            "count_noise_oracle_no_measured_acquisition": false,
+            "exact_decoder": {
+              "raw": {
+                "any_supported_reference_prefix_aborted_so_full_KL_infinite": 0,
+                "decoded_probability_mass_in_voltage_clipped_candidates_by_step_on_released_states": [
+                  0.0,
+                  0.4401078680877932
+                ],
+                "expected_standard_service_reads_including_aborts": 2.0,
+                "finite_path_KL_case_count": 8,
+                "finite_path_KL_subset_mean_nats": 0.06054414026710533,
+                "model_two_token_completion_probability": 1.0,
+                "paired_exact_gold_against_FP16": {
+                  "arm": 0.2372330653076158,
+                  "arm_minus_comparator": -0.03885156358050629,
+                  "arm_only": 0.014387199311180054,
+                  "both": 0.22284586599643574,
+                  "comparator": 0.2760846288881221,
+                  "comparator_only": 0.05323876289168634
+                },
+                "paired_exact_gold_against_nominal_same_decoder": {
+                  "arm": 0.2372330653076158,
+                  "arm_minus_comparator": 0.21083270777126667,
+                  "arm_only": 0.22254493779379714,
+                  "both": 0.014688127513818646,
+                  "comparator": 0.026400357536349065,
+                  "comparator_only": 0.01171223002253042
+                },
+                "path_KL_nats": 0.06054414026710533,
+                "per_step_eligible_reference_KL_contribution_nats": [
+                  0.017857251809534874,
+                  0.04268688845757046
+                ],
+                "per_step_reference_prefix_eligible_mass": [
+                  1.0,
+                  1.0000000000000002
+                ],
+                "reference_probability_mass_in_voltage_clipped_candidates_by_step": [
+                  0.0,
+                  0.4866948984685604
+                ],
+                "reference_probability_mass_would_clip_at_nominal_gain_by_step": [
+                  0.8057217255423413,
+                  0.839675207761171
+                ],
+                "voltage_clipped_candidate_fraction_at_reference_prefixes_by_step": [
+                  0.0,
+                  0.007845685025959429
+                ]
+              },
+              "timed": {
+                "any_supported_reference_prefix_aborted_so_full_KL_infinite": 0,
+                "decoded_probability_mass_in_voltage_clipped_candidates_by_step_on_released_states": [
+                  0.0,
+                  0.4660453257855978
+                ],
+                "expected_standard_service_reads_including_aborts": 2.0,
+                "finite_path_KL_case_count": 8,
+                "finite_path_KL_subset_mean_nats": 0.02843134491354799,
+                "model_two_token_completion_probability": 1.0,
+                "paired_exact_gold_against_FP16": {
+                  "arm": 0.2906164123649799,
+                  "arm_minus_comparator": 0.014531783476857877,
+                  "arm_only": 0.025589160010297457,
+                  "both": 0.26502725235468244,
+                  "comparator": 0.2760846288881221,
+                  "comparator_only": 0.011057376533439585
+                },
+                "paired_exact_gold_against_nominal_same_decoder": {
+                  "arm": 0.2906164123649799,
+                  "arm_minus_comparator": 0.25662298823775775,
+                  "arm_only": 0.2722462219866786,
+                  "both": 0.018370190378301284,
+                  "comparator": 0.033993424127222116,
+                  "comparator_only": 0.015623233748920832
+                },
+                "path_KL_nats": 0.02843134491354799,
+                "per_step_eligible_reference_KL_contribution_nats": [
+                  0.010071138759626518,
+                  0.018360206153921473
+                ],
+                "per_step_reference_prefix_eligible_mass": [
+                  1.0,
+                  1.0000000000000002
+                ],
+                "reference_probability_mass_in_voltage_clipped_candidates_by_step": [
+                  0.0,
+                  0.4866948984685604
+                ],
+                "reference_probability_mass_would_clip_at_nominal_gain_by_step": [
+                  0.8057217255423413,
+                  0.839675207761171
+                ],
+                "voltage_clipped_candidate_fraction_at_reference_prefixes_by_step": [
+                  0.0,
+                  0.007845685025959429
+                ]
+              }
+            },
+            "fixed_field_offer_outcomes": {
+              "released": 520
+            },
+            "full_eval_oracle_sweep_assumed_charge": {
+              "modeled_effective_counts": 136314880,
+              "modeled_serial_stage_us": 35360,
+              "scheduled_modeled_reads": 520
+            },
+            "seed": 20363711
+          },
+          {
+            "count_noise_oracle_no_measured_acquisition": false,
+            "exact_decoder": {
+              "raw": {
+                "any_supported_reference_prefix_aborted_so_full_KL_infinite": 0,
+                "decoded_probability_mass_in_voltage_clipped_candidates_by_step_on_released_states": [
+                  0.0,
+                  0.44880158534282066
+                ],
+                "expected_standard_service_reads_including_aborts": 2.0,
+                "finite_path_KL_case_count": 8,
+                "finite_path_KL_subset_mean_nats": 0.055159814699557434,
+                "model_two_token_completion_probability": 0.9999999999999999,
+                "paired_exact_gold_against_FP16": {
+                  "arm": 0.23373943596678254,
+                  "arm_minus_comparator": -0.04234519292133951,
+                  "arm_only": 0.01301816154377123,
+                  "both": 0.22072127442301132,
+                  "comparator": 0.2760846288881221,
+                  "comparator_only": 0.055363354465110724
+                },
+                "paired_exact_gold_against_nominal_same_decoder": {
+                  "arm": 0.23373943596678254,
+                  "arm_minus_comparator": 0.20862103188716052,
+                  "arm_only": 0.2201343180355363,
+                  "both": 0.01360511793124626,
+                  "comparator": 0.025118404079622014,
+                  "comparator_only": 0.011513286148375757
+                },
+                "path_KL_nats": 0.055159814699557434,
+                "per_step_eligible_reference_KL_contribution_nats": [
+                  0.02113137626753052,
+                  0.03402843843202692
+                ],
+                "per_step_reference_prefix_eligible_mass": [
+                  1.0,
+                  1.0000000000000002
+                ],
+                "reference_probability_mass_in_voltage_clipped_candidates_by_step": [
+                  0.0,
+                  0.4866948984685604
+                ],
+                "reference_probability_mass_would_clip_at_nominal_gain_by_step": [
+                  0.8057217255423413,
+                  0.839675207761171
+                ],
+                "voltage_clipped_candidate_fraction_at_reference_prefixes_by_step": [
+                  0.0,
+                  0.007845685025959429
+                ]
+              },
+              "timed": {
+                "any_supported_reference_prefix_aborted_so_full_KL_infinite": 0,
+                "decoded_probability_mass_in_voltage_clipped_candidates_by_step_on_released_states": [
+                  0.0,
+                  0.4732012852636575
+                ],
+                "expected_standard_service_reads_including_aborts": 2.0,
+                "finite_path_KL_case_count": 8,
+                "finite_path_KL_subset_mean_nats": 0.029230501469395972,
+                "model_two_token_completion_probability": 1.0,
+                "paired_exact_gold_against_FP16": {
+                  "arm": 0.284195721709229,
+                  "arm_minus_comparator": 0.008111092821106974,
+                  "arm_only": 0.027519126154112224,
+                  "both": 0.2566765955551168,
+                  "comparator": 0.2760846288881221,
+                  "comparator_only": 0.01940803333300525
+                },
+                "paired_exact_gold_against_nominal_same_decoder": {
+                  "arm": 0.284195721709229,
+                  "arm_minus_comparator": 0.2523024154803436,
+                  "arm_only": 0.2669925039717015,
+                  "both": 0.017203217737527556,
+                  "comparator": 0.03189330622888542,
+                  "comparator_only": 0.014690088491357868
+                },
+                "path_KL_nats": 0.029230501469395972,
+                "per_step_eligible_reference_KL_contribution_nats": [
+                  0.013522236654642725,
+                  0.015708264814753247
+                ],
+                "per_step_reference_prefix_eligible_mass": [
+                  1.0,
+                  1.0000000000000002
+                ],
+                "reference_probability_mass_in_voltage_clipped_candidates_by_step": [
+                  0.0,
+                  0.4866948984685604
+                ],
+                "reference_probability_mass_would_clip_at_nominal_gain_by_step": [
+                  0.8057217255423413,
+                  0.839675207761171
+                ],
+                "voltage_clipped_candidate_fraction_at_reference_prefixes_by_step": [
+                  0.0,
+                  0.007845685025959429
+                ]
+              }
+            },
+            "fixed_field_offer_outcomes": {
+              "released": 520
+            },
+            "full_eval_oracle_sweep_assumed_charge": {
+              "modeled_effective_counts": 136314880,
+              "modeled_serial_stage_us": 35360,
+              "scheduled_modeled_reads": 520
+            },
+            "seed": 20363801
+          },
+          {
+            "count_noise_oracle_no_measured_acquisition": false,
+            "exact_decoder": {
+              "raw": {
+                "any_supported_reference_prefix_aborted_so_full_KL_infinite": 0,
+                "decoded_probability_mass_in_voltage_clipped_candidates_by_step_on_released_states": [
+                  0.0,
+                  0.4437495171210314
+                ],
+                "expected_standard_service_reads_including_aborts": 2.0,
+                "finite_path_KL_case_count": 8,
+                "finite_path_KL_subset_mean_nats": 0.05798639195251282,
+                "model_two_token_completion_probability": 0.9999999999999999,
+                "paired_exact_gold_against_FP16": {
+                  "arm": 0.23042184038027952,
+                  "arm_minus_comparator": -0.04566278850784255,
+                  "arm_only": 0.00817953283646011,
+                  "both": 0.22224230754381938,
+                  "comparator": 0.2760846288881221,
+                  "comparator_only": 0.05384232134430266
+                },
+                "paired_exact_gold_against_nominal_same_decoder": {
+                  "arm": 0.23042184038027952,
+                  "arm_minus_comparator": 0.20546488989721823,
+                  "arm_only": 0.21689386942897104,
+                  "both": 0.013527970951308477,
+                  "comparator": 0.02495695048306129,
+                  "comparator_only": 0.011428979531752816
+                },
+                "path_KL_nats": 0.05798639195251282,
+                "per_step_eligible_reference_KL_contribution_nats": [
+                  0.018805793066121543,
+                  0.03918059888639127
+                ],
+                "per_step_reference_prefix_eligible_mass": [
+                  1.0,
+                  1.0000000000000002
+                ],
+                "reference_probability_mass_in_voltage_clipped_candidates_by_step": [
+                  0.0,
+                  0.4866948984685604
+                ],
+                "reference_probability_mass_would_clip_at_nominal_gain_by_step": [
+                  0.8057217255423413,
+                  0.839675207761171
+                ],
+                "voltage_clipped_candidate_fraction_at_reference_prefixes_by_step": [
+                  0.0,
+                  0.007845685025959429
+                ]
+              },
+              "timed": {
+                "any_supported_reference_prefix_aborted_so_full_KL_infinite": 0,
+                "decoded_probability_mass_in_voltage_clipped_candidates_by_step_on_released_states": [
+                  0.0,
+                  0.4702338211171115
+                ],
+                "expected_standard_service_reads_including_aborts": 2.0,
+                "finite_path_KL_case_count": 8,
+                "finite_path_KL_subset_mean_nats": 0.026833975351790933,
+                "model_two_token_completion_probability": 0.9999999999999998,
+                "paired_exact_gold_against_FP16": {
+                  "arm": 0.28229708716039603,
+                  "arm_minus_comparator": 0.0062124582722739895,
+                  "arm_only": 0.023618399793748746,
+                  "both": 0.2586786873666473,
+                  "comparator": 0.2760846288881221,
+                  "comparator_only": 0.017405941521474757
+                },
+                "paired_exact_gold_against_nominal_same_decoder": {
+                  "arm": 0.28229708716039603,
+                  "arm_minus_comparator": 0.25015995914021283,
+                  "arm_only": 0.26525194488916604,
+                  "both": 0.017045142271229993,
+                  "comparator": 0.03213712802018323,
+                  "comparator_only": 0.015091985748953238
+                },
+                "path_KL_nats": 0.026833975351790933,
+                "per_step_eligible_reference_KL_contribution_nats": [
+                  0.010093642606663813,
+                  0.016740332745127123
+                ],
+                "per_step_reference_prefix_eligible_mass": [
+                  1.0,
+                  1.0000000000000002
+                ],
+                "reference_probability_mass_in_voltage_clipped_candidates_by_step": [
+                  0.0,
+                  0.4866948984685604
+                ],
+                "reference_probability_mass_would_clip_at_nominal_gain_by_step": [
+                  0.8057217255423413,
+                  0.839675207761171
+                ],
+                "voltage_clipped_candidate_fraction_at_reference_prefixes_by_step": [
+                  0.0,
+                  0.007845685025959429
+                ]
+              }
+            },
+            "fixed_field_offer_outcomes": {
+              "released": 520
+            },
+            "full_eval_oracle_sweep_assumed_charge": {
+              "modeled_effective_counts": 136314880,
+              "modeled_serial_stage_us": 35360,
+              "scheduled_modeled_reads": 520
+            },
+            "seed": 20363877
+          }
+        ],
+        "learned_weight_range_exceedances": 0,
+        "nominal_u_min_max": [
+          -8.02893624201541,
+          10.746588836572704
+        ],
+        "reference_prefix_weighted_mean_activation_inputs_over_range_per_query": 0.0,
+        "voltage_actual_clip_slots_all_prefix_rows": 15
+      },
+      "continuous_fixed_range_DAC": {
+        "amplitude": 1.0,
+        "drive_rail_weighted_mean_charge_e": {
+          "available": 89654.0733338134,
+          "headroom": 1895.481820853097,
+          "leak": 1621.2264662082775,
+          "stored": 86137.36504675203
+        },
+        "fixed_read_fields": [
+          {
+            "count_noise_oracle_no_measured_acquisition": false,
+            "exact_decoder": {
+              "raw": {
+                "any_supported_reference_prefix_aborted_so_full_KL_infinite": 0,
+                "decoded_probability_mass_in_voltage_clipped_candidates_by_step_on_released_states": [
+                  0.4274213431148612,
+                  0.3545990793872684
+                ],
+                "expected_standard_service_reads_including_aborts": 2.0,
+                "finite_path_KL_case_count": 8,
+                "finite_path_KL_subset_mean_nats": 1.6675268596775632,
+                "model_two_token_completion_probability": 1.0,
+                "paired_exact_gold_against_FP16": {
+                  "arm": 0.026465819369922802,
+                  "arm_minus_comparator": -0.2496188095181992,
+                  "arm_only": 0.01276588155844429,
+                  "both": 0.013699937811478512,
+                  "comparator": 0.2760846288881221,
+                  "comparator_only": 0.26238469107664353
+                },
+                "paired_exact_gold_against_nominal_same_decoder": {
+                  "arm": 0.026465819369922802,
+                  "arm_minus_comparator": 6.546183357373841e-05,
+                  "arm_only": 0.0012926718013201843,
+                  "both": 0.02517314756860262,
+                  "comparator": 0.026400357536349065,
+                  "comparator_only": 0.0012272099677464459
+                },
+                "path_KL_nats": 1.6675268596775632,
+                "per_step_eligible_reference_KL_contribution_nats": [
+                  0.5596925255286676,
+                  1.1078343341488954
+                ],
+                "per_step_reference_prefix_eligible_mass": [
+                  1.0,
+                  1.0000000000000002
+                ],
+                "reference_probability_mass_in_voltage_clipped_candidates_by_step": [
+                  0.8057222890757004,
+                  0.8410296618086267
+                ],
+                "reference_probability_mass_would_clip_at_nominal_gain_by_step": [
+                  0.8057222890757004,
+                  0.8410296618086267
+                ],
+                "voltage_clipped_candidate_fraction_at_reference_prefixes_by_step": [
+                  0.0703125,
+                  0.06254541717237576
+                ]
+              },
+              "timed": {
+                "any_supported_reference_prefix_aborted_so_full_KL_infinite": 0,
+                "decoded_probability_mass_in_voltage_clipped_candidates_by_step_on_released_states": [
+                  0.47406777832893987,
+                  0.3997489183438746
+                ],
+                "expected_standard_service_reads_including_aborts": 2.0,
+                "finite_path_KL_case_count": 8,
+                "finite_path_KL_subset_mean_nats": 1.5133483719451877,
+                "model_two_token_completion_probability": 1.0,
+                "paired_exact_gold_against_FP16": {
+                  "arm": 0.034130946419862404,
+                  "arm_minus_comparator": -0.24195368246825966,
+                  "arm_only": 0.01700471700107779,
+                  "both": 0.017126229418784625,
+                  "comparator": 0.2760846288881221,
+                  "comparator_only": 0.2589583994693374
+                },
+                "paired_exact_gold_against_nominal_same_decoder": {
+                  "arm": 0.034130946419862404,
+                  "arm_minus_comparator": 0.00013752229264029758,
+                  "arm_only": 0.001585629798543857,
+                  "both": 0.03254531662131855,
+                  "comparator": 0.033993424127222116,
+                  "comparator_only": 0.0014481075059035594
+                },
+                "path_KL_nats": 1.5133483719451877,
+                "per_step_eligible_reference_KL_contribution_nats": [
+                  0.4995816289605426,
+                  1.013766742984645
+                ],
+                "per_step_reference_prefix_eligible_mass": [
+                  1.0,
+                  1.0000000000000002
+                ],
+                "reference_probability_mass_in_voltage_clipped_candidates_by_step": [
+                  0.8057222890757004,
+                  0.8410296618086267
+                ],
+                "reference_probability_mass_would_clip_at_nominal_gain_by_step": [
+                  0.8057222890757004,
+                  0.8410296618086267
+                ],
+                "voltage_clipped_candidate_fraction_at_reference_prefixes_by_step": [
+                  0.0703125,
+                  0.06254541717237576
+                ]
+              }
+            },
+            "fixed_field_offer_outcomes": {
+              "released": 520
+            },
+            "full_eval_oracle_sweep_assumed_charge": {
+              "modeled_effective_counts": 136314880,
+              "modeled_serial_stage_us": 35360,
+              "scheduled_modeled_reads": 520
+            },
+            "seed": 20363711
+          },
+          {
+            "count_noise_oracle_no_measured_acquisition": false,
+            "exact_decoder": {
+              "raw": {
+                "any_supported_reference_prefix_aborted_so_full_KL_infinite": 0,
+                "decoded_probability_mass_in_voltage_clipped_candidates_by_step_on_released_states": [
+                  0.41934571264806475,
+                  0.3624315972082295
+                ],
+                "expected_standard_service_reads_including_aborts": 2.0,
+                "finite_path_KL_case_count": 8,
+                "finite_path_KL_subset_mean_nats": 1.6283647641012708,
+                "model_two_token_completion_probability": 1.0,
+                "paired_exact_gold_against_FP16": {
+                  "arm": 0.025091175325961633,
+                  "arm_minus_comparator": -0.2509934535621604,
+                  "arm_only": 0.011517905036754456,
+                  "both": 0.01357327028920718,
+                  "comparator": 0.2760846288881221,
+                  "comparator_only": 0.26251135859891483
+                },
+                "paired_exact_gold_against_nominal_same_decoder": {
+                  "arm": 0.025091175325961633,
+                  "arm_minus_comparator": -2.7228753660378698e-05,
+                  "arm_only": 0.0012161548878319077,
+                  "both": 0.023875020438129727,
+                  "comparator": 0.025118404079622014,
+                  "comparator_only": 0.0012433836414922864
+                },
+                "path_KL_nats": 1.6283647641012708,
+                "per_step_eligible_reference_KL_contribution_nats": [
+                  0.551761606126007,
+                  1.076603157975264
+                ],
+                "per_step_reference_prefix_eligible_mass": [
+                  1.0,
+                  1.0000000000000002
+                ],
+                "reference_probability_mass_in_voltage_clipped_candidates_by_step": [
+                  0.8057222890757004,
+                  0.8410296618086267
+                ],
+                "reference_probability_mass_would_clip_at_nominal_gain_by_step": [
+                  0.8057222890757004,
+                  0.8410296618086267
+                ],
+                "voltage_clipped_candidate_fraction_at_reference_prefixes_by_step": [
+                  0.0703125,
+                  0.06254541717237576
+                ]
+              },
+              "timed": {
+                "any_supported_reference_prefix_aborted_so_full_KL_infinite": 0,
+                "decoded_probability_mass_in_voltage_clipped_candidates_by_step_on_released_states": [
+                  0.46242543425589616,
+                  0.4092533387147257
+                ],
+                "expected_standard_service_reads_including_aborts": 2.0,
+                "finite_path_KL_case_count": 8,
+                "finite_path_KL_subset_mean_nats": 1.4643694595716186,
+                "model_two_token_completion_probability": 1.0,
+                "paired_exact_gold_against_FP16": {
+                  "arm": 0.03186252985912778,
+                  "arm_minus_comparator": -0.24422209902899428,
+                  "arm_only": 0.014394247859057033,
+                  "both": 0.017468282000070754,
+                  "comparator": 0.2760846288881221,
+                  "comparator_only": 0.25861634688805135
+                },
+                "paired_exact_gold_against_nominal_same_decoder": {
+                  "arm": 0.03186252985912778,
+                  "arm_minus_comparator": -3.0776369757639374e-05,
+                  "arm_only": 0.0014375409976125646,
+                  "both": 0.03042498886151522,
+                  "comparator": 0.03189330622888542,
+                  "comparator_only": 0.001468317367370204
+                },
+                "path_KL_nats": 1.4643694595716186,
+                "per_step_eligible_reference_KL_contribution_nats": [
+                  0.48588884053698206,
+                  0.9784806190346365
+                ],
+                "per_step_reference_prefix_eligible_mass": [
+                  1.0,
+                  1.0000000000000002
+                ],
+                "reference_probability_mass_in_voltage_clipped_candidates_by_step": [
+                  0.8057222890757004,
+                  0.8410296618086267
+                ],
+                "reference_probability_mass_would_clip_at_nominal_gain_by_step": [
+                  0.8057222890757004,
+                  0.8410296618086267
+                ],
+                "voltage_clipped_candidate_fraction_at_reference_prefixes_by_step": [
+                  0.0703125,
+                  0.06254541717237576
+                ]
+              }
+            },
+            "fixed_field_offer_outcomes": {
+              "released": 520
+            },
+            "full_eval_oracle_sweep_assumed_charge": {
+              "modeled_effective_counts": 136314880,
+              "modeled_serial_stage_us": 35360,
+              "scheduled_modeled_reads": 520
+            },
+            "seed": 20363801
+          },
+          {
+            "count_noise_oracle_no_measured_acquisition": false,
+            "exact_decoder": {
+              "raw": {
+                "any_supported_reference_prefix_aborted_so_full_KL_infinite": 0,
+                "decoded_probability_mass_in_voltage_clipped_candidates_by_step_on_released_states": [
+                  0.42227095589728786,
+                  0.3567769619734137
+                ],
+                "expected_standard_service_reads_including_aborts": 2.0,
+                "finite_path_KL_case_count": 8,
+                "finite_path_KL_subset_mean_nats": 1.6511085069218128,
+                "model_two_token_completion_probability": 0.9999999999999998,
+                "paired_exact_gold_against_FP16": {
+                  "arm": 0.02502752012108251,
+                  "arm_minus_comparator": -0.2510571087670395,
+                  "arm_only": 0.011569879981583547,
+                  "both": 0.013457640139498966,
+                  "comparator": 0.2760846288881221,
+                  "comparator_only": 0.26262698874862306
+                },
+                "paired_exact_gold_against_nominal_same_decoder": {
+                  "arm": 0.02502752012108251,
+                  "arm_minus_comparator": 7.056963802121847e-05,
+                  "arm_only": 0.0012721631435083924,
+                  "both": 0.02375535697757412,
+                  "comparator": 0.02495695048306129,
+                  "comparator_only": 0.001201593505487174
+                },
+                "path_KL_nats": 1.6511085069218128,
+                "per_step_eligible_reference_KL_contribution_nats": [
+                  0.55121846324473,
+                  1.0998900436770827
+                ],
+                "per_step_reference_prefix_eligible_mass": [
+                  1.0,
+                  1.0000000000000002
+                ],
+                "reference_probability_mass_in_voltage_clipped_candidates_by_step": [
+                  0.8057222890757004,
+                  0.8410296618086267
+                ],
+                "reference_probability_mass_would_clip_at_nominal_gain_by_step": [
+                  0.8057222890757004,
+                  0.8410296618086267
+                ],
+                "voltage_clipped_candidate_fraction_at_reference_prefixes_by_step": [
+                  0.0703125,
+                  0.06254541717237576
+                ]
+              },
+              "timed": {
+                "any_supported_reference_prefix_aborted_so_full_KL_infinite": 0,
+                "decoded_probability_mass_in_voltage_clipped_candidates_by_step_on_released_states": [
+                  0.46643111402231774,
+                  0.4021233240632337
+                ],
+                "expected_standard_service_reads_including_aborts": 2.0,
+                "finite_path_KL_case_count": 8,
+                "finite_path_KL_subset_mean_nats": 1.4876961947186877,
+                "model_two_token_completion_probability": 1.0,
+                "paired_exact_gold_against_FP16": {
+                  "arm": 0.03228919634675426,
+                  "arm_minus_comparator": -0.24379543254136776,
+                  "arm_only": 0.014933722592579416,
+                  "both": 0.017355473754174847,
+                  "comparator": 0.2760846288881221,
+                  "comparator_only": 0.25872915513394723
+                },
+                "paired_exact_gold_against_nominal_same_decoder": {
+                  "arm": 0.03228919634675426,
+                  "arm_minus_comparator": 0.00015206832657103063,
+                  "arm_only": 0.0015356161077133773,
+                  "both": 0.030753580239040887,
+                  "comparator": 0.03213712802018323,
+                  "comparator_only": 0.0013835477811423467
+                },
+                "path_KL_nats": 1.4876961947186877,
+                "per_step_eligible_reference_KL_contribution_nats": [
+                  0.48349321767014436,
+                  1.0042029770485434
+                ],
+                "per_step_reference_prefix_eligible_mass": [
+                  1.0,
+                  1.0000000000000002
+                ],
+                "reference_probability_mass_in_voltage_clipped_candidates_by_step": [
+                  0.8057222890757004,
+                  0.8410296618086267
+                ],
+                "reference_probability_mass_would_clip_at_nominal_gain_by_step": [
+                  0.8057222890757004,
+                  0.8410296618086267
+                ],
+                "voltage_clipped_candidate_fraction_at_reference_prefixes_by_step": [
+                  0.0703125,
+                  0.06254541717237576
+                ]
+              }
+            },
+            "fixed_field_offer_outcomes": {
+              "released": 520
+            },
+            "full_eval_oracle_sweep_assumed_charge": {
+              "modeled_effective_counts": 136314880,
+              "modeled_serial_stage_us": 35360,
+              "scheduled_modeled_reads": 520
+            },
+            "seed": 20363877
+          }
+        ],
+        "learned_weight_range_exceedances": 0,
+        "nominal_u_min_max": [
+          -8.040878646413534,
+          10.848351005425977
+        ],
+        "reference_prefix_weighted_mean_activation_inputs_over_range_per_query": 0.0,
+        "voltage_actual_clip_slots_all_prefix_rows": 2510
+      },
+      "count_mean_oracle": {
+        "amplitude": 1.0,
+        "drive_rail_weighted_mean_charge_e": {
+          "available": 89646.04159193164,
+          "headroom": 1895.0852340715837,
+          "leak": 1621.6230853248744,
+          "stored": 86129.3332725352
+        },
+        "fixed_read_fields": [
+          {
+            "count_noise_oracle_no_measured_acquisition": true,
+            "exact_decoder": {
+              "raw": {
+                "any_supported_reference_prefix_aborted_so_full_KL_infinite": 0,
+                "decoded_probability_mass_in_voltage_clipped_candidates_by_step_on_released_states": [
+                  0.42108246841854674,
+                  0.3441863215081238
+                ],
+                "expected_standard_service_reads_including_aborts": 2.0,
+                "finite_path_KL_case_count": 8,
+                "finite_path_KL_subset_mean_nats": 1.6507321950031046,
+                "model_two_token_completion_probability": 1.0,
+                "paired_exact_gold_against_FP16": {
+                  "arm": 0.02603168745241791,
+                  "arm_minus_comparator": -0.2500529414357041,
+                  "arm_only": 0.0123083294628636,
+                  "both": 0.013723357989554312,
+                  "comparator": 0.2760846288881221,
+                  "comparator_only": 0.26236127089856776
+                },
+                "paired_exact_gold_against_nominal_same_decoder": {
+                  "arm": 0.02603168745241791,
+                  "arm_minus_comparator": -0.0003686700839311543,
+                  "arm_only": 0.002760621489580709,
+                  "both": 0.023271065962837203,
+                  "comparator": 0.026400357536349065,
+                  "comparator_only": 0.003129291573511863
+                },
+                "path_KL_nats": 1.6507321950031046,
+                "per_step_eligible_reference_KL_contribution_nats": [
+                  0.5448993630947686,
+                  1.1058328319083361
+                ],
+                "per_step_reference_prefix_eligible_mass": [
+                  1.0,
+                  1.0000000000000002
+                ],
+                "reference_probability_mass_in_voltage_clipped_candidates_by_step": [
+                  0.8057217255423413,
+                  0.839675207761171
+                ],
+                "reference_probability_mass_would_clip_at_nominal_gain_by_step": [
+                  0.8057217255423413,
+                  0.839675207761171
+                ],
+                "voltage_clipped_candidate_fraction_at_reference_prefixes_by_step": [
+                  0.068359375,
+                  0.061847689487894264
+                ]
+              },
+              "timed": {
+                "any_supported_reference_prefix_aborted_so_full_KL_infinite": 0,
+                "decoded_probability_mass_in_voltage_clipped_candidates_by_step_on_released_states": [
+                  0.4648256893858838,
+                  0.38697663908587393
+                ],
+                "expected_standard_service_reads_including_aborts": 2.0,
+                "finite_path_KL_case_count": 8,
+                "finite_path_KL_subset_mean_nats": 1.4865057118048615,
+                "model_two_token_completion_probability": 0.9999999999999999,
+                "paired_exact_gold_against_FP16": {
+                  "arm": 0.03363836595274062,
+                  "arm_minus_comparator": -0.24244626293538143,
+                  "arm_only": 0.01616978410080592,
+                  "both": 0.017468581851934693,
+                  "comparator": 0.2760846288881221,
+                  "comparator_only": 0.2586160470361874
+                },
+                "paired_exact_gold_against_nominal_same_decoder": {
+                  "arm": 0.03363836595274062,
+                  "arm_minus_comparator": -0.00035505817448149837,
+                  "arm_only": 0.003993324328277575,
+                  "both": 0.02964504162446304,
+                  "comparator": 0.033993424127222116,
+                  "comparator_only": 0.004348382502759073
+                },
+                "path_KL_nats": 1.4865057118048615,
+                "per_step_eligible_reference_KL_contribution_nats": [
+                  0.4779549869704735,
+                  1.008550724834388
+                ],
+                "per_step_reference_prefix_eligible_mass": [
+                  1.0,
+                  1.0000000000000002
+                ],
+                "reference_probability_mass_in_voltage_clipped_candidates_by_step": [
+                  0.8057217255423413,
+                  0.839675207761171
+                ],
+                "reference_probability_mass_would_clip_at_nominal_gain_by_step": [
+                  0.8057217255423413,
+                  0.839675207761171
+                ],
+                "voltage_clipped_candidate_fraction_at_reference_prefixes_by_step": [
+                  0.068359375,
+                  0.061847689487894264
+                ]
+              }
+            },
+            "fixed_field_offer_outcomes": {
+              "released": 520
+            },
+            "full_eval_oracle_sweep_assumed_charge": {
+              "modeled_effective_counts": 136314880,
+              "modeled_serial_stage_us": 35360,
+              "scheduled_modeled_reads": 520
+            },
+            "seed": 20363711
+          },
+          {
+            "count_noise_oracle_no_measured_acquisition": true,
+            "exact_decoder": {
+              "raw": {
+                "any_supported_reference_prefix_aborted_so_full_KL_infinite": 0,
+                "decoded_probability_mass_in_voltage_clipped_candidates_by_step_on_released_states": [
+                  0.42108246841854674,
+                  0.3441863215081238
+                ],
+                "expected_standard_service_reads_including_aborts": 2.0,
+                "finite_path_KL_case_count": 8,
+                "finite_path_KL_subset_mean_nats": 1.6507321950031046,
+                "model_two_token_completion_probability": 1.0,
+                "paired_exact_gold_against_FP16": {
+                  "arm": 0.02603168745241791,
+                  "arm_minus_comparator": -0.2500529414357041,
+                  "arm_only": 0.0123083294628636,
+                  "both": 0.013723357989554312,
+                  "comparator": 0.2760846288881221,
+                  "comparator_only": 0.26236127089856776
+                },
+                "paired_exact_gold_against_nominal_same_decoder": {
+                  "arm": 0.02603168745241791,
+                  "arm_minus_comparator": 0.0009132833727958966,
+                  "arm_only": 0.003524134286159621,
+                  "both": 0.02250755316625829,
+                  "comparator": 0.025118404079622014,
+                  "comparator_only": 0.0026108509133637246
+                },
+                "path_KL_nats": 1.6507321950031046,
+                "per_step_eligible_reference_KL_contribution_nats": [
+                  0.5448993630947686,
+                  1.1058328319083361
+                ],
+                "per_step_reference_prefix_eligible_mass": [
+                  1.0,
+                  1.0000000000000002
+                ],
+                "reference_probability_mass_in_voltage_clipped_candidates_by_step": [
+                  0.8057217255423413,
+                  0.839675207761171
+                ],
+                "reference_probability_mass_would_clip_at_nominal_gain_by_step": [
+                  0.8057217255423413,
+                  0.839675207761171
+                ],
+                "voltage_clipped_candidate_fraction_at_reference_prefixes_by_step": [
+                  0.068359375,
+                  0.061847689487894264
+                ]
+              },
+              "timed": {
+                "any_supported_reference_prefix_aborted_so_full_KL_infinite": 0,
+                "decoded_probability_mass_in_voltage_clipped_candidates_by_step_on_released_states": [
+                  0.4648256893858838,
+                  0.38697663908587393
+                ],
+                "expected_standard_service_reads_including_aborts": 2.0,
+                "finite_path_KL_case_count": 8,
+                "finite_path_KL_subset_mean_nats": 1.4865057118048615,
+                "model_two_token_completion_probability": 0.9999999999999999,
+                "paired_exact_gold_against_FP16": {
+                  "arm": 0.03363836595274062,
+                  "arm_minus_comparator": -0.24244626293538143,
+                  "arm_only": 0.01616978410080592,
+                  "both": 0.017468581851934693,
+                  "comparator": 0.2760846288881221,
+                  "comparator_only": 0.2586160470361874
+                },
+                "paired_exact_gold_against_nominal_same_decoder": {
+                  "arm": 0.03363836595274062,
+                  "arm_minus_comparator": 0.0017450597238551884,
+                  "arm_only": 0.0053034250198792585,
+                  "both": 0.028334940932861354,
+                  "comparator": 0.03189330622888542,
+                  "comparator_only": 0.00355836529602407
+                },
+                "path_KL_nats": 1.4865057118048615,
+                "per_step_eligible_reference_KL_contribution_nats": [
+                  0.4779549869704735,
+                  1.008550724834388
+                ],
+                "per_step_reference_prefix_eligible_mass": [
+                  1.0,
+                  1.0000000000000002
+                ],
+                "reference_probability_mass_in_voltage_clipped_candidates_by_step": [
+                  0.8057217255423413,
+                  0.839675207761171
+                ],
+                "reference_probability_mass_would_clip_at_nominal_gain_by_step": [
+                  0.8057217255423413,
+                  0.839675207761171
+                ],
+                "voltage_clipped_candidate_fraction_at_reference_prefixes_by_step": [
+                  0.068359375,
+                  0.061847689487894264
+                ]
+              }
+            },
+            "fixed_field_offer_outcomes": {
+              "released": 520
+            },
+            "full_eval_oracle_sweep_assumed_charge": {
+              "modeled_effective_counts": 136314880,
+              "modeled_serial_stage_us": 35360,
+              "scheduled_modeled_reads": 520
+            },
+            "seed": 20363801
+          },
+          {
+            "count_noise_oracle_no_measured_acquisition": true,
+            "exact_decoder": {
+              "raw": {
+                "any_supported_reference_prefix_aborted_so_full_KL_infinite": 0,
+                "decoded_probability_mass_in_voltage_clipped_candidates_by_step_on_released_states": [
+                  0.42108246841854674,
+                  0.3441863215081238
+                ],
+                "expected_standard_service_reads_including_aborts": 2.0,
+                "finite_path_KL_case_count": 8,
+                "finite_path_KL_subset_mean_nats": 1.6507321950031046,
+                "model_two_token_completion_probability": 1.0,
+                "paired_exact_gold_against_FP16": {
+                  "arm": 0.02603168745241791,
+                  "arm_minus_comparator": -0.2500529414357041,
+                  "arm_only": 0.0123083294628636,
+                  "both": 0.013723357989554312,
+                  "comparator": 0.2760846288881221,
+                  "comparator_only": 0.26236127089856776
+                },
+                "paired_exact_gold_against_nominal_same_decoder": {
+                  "arm": 0.02603168745241791,
+                  "arm_minus_comparator": 0.0010747369693566182,
+                  "arm_only": 0.0039285524634230014,
+                  "both": 0.02210313498899491,
+                  "comparator": 0.02495695048306129,
+                  "comparator_only": 0.002853815494066386
+                },
+                "path_KL_nats": 1.6507321950031046,
+                "per_step_eligible_reference_KL_contribution_nats": [
+                  0.5448993630947686,
+                  1.1058328319083361
+                ],
+                "per_step_reference_prefix_eligible_mass": [
+                  1.0,
+                  1.0000000000000002
+                ],
+                "reference_probability_mass_in_voltage_clipped_candidates_by_step": [
+                  0.8057217255423413,
+                  0.839675207761171
+                ],
+                "reference_probability_mass_would_clip_at_nominal_gain_by_step": [
+                  0.8057217255423413,
+                  0.839675207761171
+                ],
+                "voltage_clipped_candidate_fraction_at_reference_prefixes_by_step": [
+                  0.068359375,
+                  0.061847689487894264
+                ]
+              },
+              "timed": {
+                "any_supported_reference_prefix_aborted_so_full_KL_infinite": 0,
+                "decoded_probability_mass_in_voltage_clipped_candidates_by_step_on_released_states": [
+                  0.4648256893858838,
+                  0.38697663908587393
+                ],
+                "expected_standard_service_reads_including_aborts": 2.0,
+                "finite_path_KL_case_count": 8,
+                "finite_path_KL_subset_mean_nats": 1.4865057118048615,
+                "model_two_token_completion_probability": 0.9999999999999999,
+                "paired_exact_gold_against_FP16": {
+                  "arm": 0.03363836595274062,
+                  "arm_minus_comparator": -0.24244626293538143,
+                  "arm_only": 0.01616978410080592,
+                  "both": 0.017468581851934693,
+                  "comparator": 0.2760846288881221,
+                  "comparator_only": 0.2586160470361874
+                },
+                "paired_exact_gold_against_nominal_same_decoder": {
+                  "arm": 0.03363836595274062,
+                  "arm_minus_comparator": 0.0015012379325573832,
+                  "arm_only": 0.0053664599612149215,
+                  "both": 0.02827190599152569,
+                  "comparator": 0.03213712802018323,
+                  "comparator_only": 0.003865222028657538
+                },
+                "path_KL_nats": 1.4865057118048615,
+                "per_step_eligible_reference_KL_contribution_nats": [
+                  0.4779549869704735,
+                  1.008550724834388
+                ],
+                "per_step_reference_prefix_eligible_mass": [
+                  1.0,
+                  1.0000000000000002
+                ],
+                "reference_probability_mass_in_voltage_clipped_candidates_by_step": [
+                  0.8057217255423413,
+                  0.839675207761171
+                ],
+                "reference_probability_mass_would_clip_at_nominal_gain_by_step": [
+                  0.8057217255423413,
+                  0.839675207761171
+                ],
+                "voltage_clipped_candidate_fraction_at_reference_prefixes_by_step": [
+                  0.068359375,
+                  0.061847689487894264
+                ]
+              }
+            },
+            "fixed_field_offer_outcomes": {
+              "released": 520
+            },
+            "full_eval_oracle_sweep_assumed_charge": {
+              "modeled_effective_counts": 136314880,
+              "modeled_serial_stage_us": 35360,
+              "scheduled_modeled_reads": 520
+            },
+            "seed": 20363877
+          }
+        ],
+        "learned_weight_range_exceedances": 0,
+        "nominal_u_min_max": [
+          -8.02893624201541,
+          10.746588836572704
+        ],
+        "reference_prefix_weighted_mean_activation_inputs_over_range_per_query": 0.0,
+        "voltage_actual_clip_slots_all_prefix_rows": 2517
+      },
+      "ideal_affine_detector": {
+        "amplitude": 1.0,
+        "drive_rail_weighted_mean_charge_e": {
+          "available": 89646.04159193164,
+          "headroom": 1895.0852340715837,
+          "leak": 1621.6230853248744,
+          "stored": 86129.3332725352
+        },
+        "fixed_read_fields": [
+          {
+            "count_noise_oracle_no_measured_acquisition": false,
+            "exact_decoder": {
+              "raw": {
+                "any_supported_reference_prefix_aborted_so_full_KL_infinite": 0,
+                "decoded_probability_mass_in_voltage_clipped_candidates_by_step_on_released_states": [
+                  0.42908019965355315,
+                  0.34265674658069606
+                ],
+                "expected_standard_service_reads_including_aborts": 2.0,
+                "finite_path_KL_case_count": 8,
+                "finite_path_KL_subset_mean_nats": 1.6711599384266296,
+                "model_two_token_completion_probability": 1.0,
+                "paired_exact_gold_against_FP16": {
+                  "arm": 0.02603590439707444,
+                  "arm_minus_comparator": -0.2500487244910476,
+                  "arm_only": 0.012781690884809642,
+                  "both": 0.0132542135122648,
+                  "comparator": 0.2760846288881221,
+                  "comparator_only": 0.2628304153758572
+                },
+                "paired_exact_gold_against_nominal_same_decoder": {
+                  "arm": 0.02603590439707444,
+                  "arm_minus_comparator": -0.00036445313927462356,
+                  "arm_only": 0.005624720865244963,
+                  "both": 0.02041118353182948,
+                  "comparator": 0.026400357536349065,
+                  "comparator_only": 0.005989174004519587
+                },
+                "path_KL_nats": 1.6711599384266296,
+                "per_step_eligible_reference_KL_contribution_nats": [
+                  0.5633768678103108,
+                  1.1077830706163185
+                ],
+                "per_step_reference_prefix_eligible_mass": [
+                  1.0,
+                  1.0000000000000002
+                ],
+                "reference_probability_mass_in_voltage_clipped_candidates_by_step": [
+                  0.8057217255423413,
+                  0.839675207761171
+                ],
+                "reference_probability_mass_would_clip_at_nominal_gain_by_step": [
+                  0.8057217255423413,
+                  0.839675207761171
+                ],
+                "voltage_clipped_candidate_fraction_at_reference_prefixes_by_step": [
+                  0.068359375,
+                  0.061847689487894264
+                ]
+              },
+              "timed": {
+                "any_supported_reference_prefix_aborted_so_full_KL_infinite": 0,
+                "decoded_probability_mass_in_voltage_clipped_candidates_by_step_on_released_states": [
+                  0.47555017947773026,
+                  0.3845405755074745
+                ],
+                "expected_standard_service_reads_including_aborts": 2.0,
+                "finite_path_KL_case_count": 8,
+                "finite_path_KL_subset_mean_nats": 1.536984779420946,
+                "model_two_token_completion_probability": 1.0,
+                "paired_exact_gold_against_FP16": {
+                  "arm": 0.032940854434063825,
+                  "arm_minus_comparator": -0.24314377445405824,
+                  "arm_only": 0.016543453438040777,
+                  "both": 0.016397400996023048,
+                  "comparator": 0.2760846288881221,
+                  "comparator_only": 0.259687227892099
+                },
+                "paired_exact_gold_against_nominal_same_decoder": {
+                  "arm": 0.032940854434063825,
+                  "arm_minus_comparator": -0.001052569693158286,
+                  "arm_only": 0.006864977484591682,
+                  "both": 0.02607587694947214,
+                  "comparator": 0.033993424127222116,
+                  "comparator_only": 0.007917547177749968
+                },
+                "path_KL_nats": 1.536984779420946,
+                "per_step_eligible_reference_KL_contribution_nats": [
+                  0.5154309117288333,
+                  1.0215538676921128
+                ],
+                "per_step_reference_prefix_eligible_mass": [
+                  1.0,
+                  1.0000000000000002
+                ],
+                "reference_probability_mass_in_voltage_clipped_candidates_by_step": [
+                  0.8057217255423413,
+                  0.839675207761171
+                ],
+                "reference_probability_mass_would_clip_at_nominal_gain_by_step": [
+                  0.8057217255423413,
+                  0.839675207761171
+                ],
+                "voltage_clipped_candidate_fraction_at_reference_prefixes_by_step": [
+                  0.068359375,
+                  0.061847689487894264
+                ]
+              }
+            },
+            "fixed_field_offer_outcomes": {
+              "released": 520
+            },
+            "full_eval_oracle_sweep_assumed_charge": {
+              "modeled_effective_counts": 136314880,
+              "modeled_serial_stage_us": 35360,
+              "scheduled_modeled_reads": 520
+            },
+            "seed": 20363711
+          },
+          {
+            "count_noise_oracle_no_measured_acquisition": false,
+            "exact_decoder": {
+              "raw": {
+                "any_supported_reference_prefix_aborted_so_full_KL_infinite": 0,
+                "decoded_probability_mass_in_voltage_clipped_candidates_by_step_on_released_states": [
+                  0.419993132517739,
+                  0.3486811762791346
+                ],
+                "expected_standard_service_reads_including_aborts": 2.0,
+                "finite_path_KL_case_count": 8,
+                "finite_path_KL_subset_mean_nats": 1.6268141712140383,
+                "model_two_token_completion_probability": 0.9999999999999999,
+                "paired_exact_gold_against_FP16": {
+                  "arm": 0.024948457884495314,
+                  "arm_minus_comparator": -0.25113617100362673,
+                  "arm_only": 0.011446397289687292,
+                  "both": 0.013502060594808022,
+                  "comparator": 0.2760846288881221,
+                  "comparator_only": 0.26258256829331406
+                },
+                "paired_exact_gold_against_nominal_same_decoder": {
+                  "arm": 0.024948457884495314,
+                  "arm_minus_comparator": -0.0001699461951267002,
+                  "arm_only": 0.005886661266707278,
+                  "both": 0.019061796617788035,
+                  "comparator": 0.025118404079622014,
+                  "comparator_only": 0.0060566074618339785
+                },
+                "path_KL_nats": 1.6268141712140383,
+                "per_step_eligible_reference_KL_contribution_nats": [
+                  0.5506699341011912,
+                  1.076144237112847
+                ],
+                "per_step_reference_prefix_eligible_mass": [
+                  1.0,
+                  1.0000000000000002
+                ],
+                "reference_probability_mass_in_voltage_clipped_candidates_by_step": [
+                  0.8057217255423413,
+                  0.839675207761171
+                ],
+                "reference_probability_mass_would_clip_at_nominal_gain_by_step": [
+                  0.8057217255423413,
+                  0.839675207761171
+                ],
+                "voltage_clipped_candidate_fraction_at_reference_prefixes_by_step": [
+                  0.068359375,
+                  0.061847689487894264
+                ]
+              },
+              "timed": {
+                "any_supported_reference_prefix_aborted_so_full_KL_infinite": 0,
+                "decoded_probability_mass_in_voltage_clipped_candidates_by_step_on_released_states": [
+                  0.462849318446362,
+                  0.39185328223445726
+                ],
+                "expected_standard_service_reads_including_aborts": 2.0,
+                "finite_path_KL_case_count": 8,
+                "finite_path_KL_subset_mean_nats": 1.4809776912795245,
+                "model_two_token_completion_probability": 1.0,
+                "paired_exact_gold_against_FP16": {
+                  "arm": 0.031202410439302372,
+                  "arm_minus_comparator": -0.2448822184488197,
+                  "arm_only": 0.013985348765101838,
+                  "both": 0.01721706167420054,
+                  "comparator": 0.2760846288881221,
+                  "comparator_only": 0.2588675672139215
+                },
+                "paired_exact_gold_against_nominal_same_decoder": {
+                  "arm": 0.031202410439302372,
+                  "arm_minus_comparator": -0.000690895789583048,
+                  "arm_only": 0.007223990711121902,
+                  "both": 0.02397841972818047,
+                  "comparator": 0.03189330622888542,
+                  "comparator_only": 0.007914886500704951
+                },
+                "path_KL_nats": 1.4809776912795245,
+                "per_step_eligible_reference_KL_contribution_nats": [
+                  0.4952388052414766,
+                  0.9857388860380479
+                ],
+                "per_step_reference_prefix_eligible_mass": [
+                  1.0,
+                  1.0000000000000002
+                ],
+                "reference_probability_mass_in_voltage_clipped_candidates_by_step": [
+                  0.8057217255423413,
+                  0.839675207761171
+                ],
+                "reference_probability_mass_would_clip_at_nominal_gain_by_step": [
+                  0.8057217255423413,
+                  0.839675207761171
+                ],
+                "voltage_clipped_candidate_fraction_at_reference_prefixes_by_step": [
+                  0.068359375,
+                  0.061847689487894264
+                ]
+              }
+            },
+            "fixed_field_offer_outcomes": {
+              "released": 520
+            },
+            "full_eval_oracle_sweep_assumed_charge": {
+              "modeled_effective_counts": 136314880,
+              "modeled_serial_stage_us": 35360,
+              "scheduled_modeled_reads": 520
+            },
+            "seed": 20363801
+          },
+          {
+            "count_noise_oracle_no_measured_acquisition": false,
+            "exact_decoder": {
+              "raw": {
+                "any_supported_reference_prefix_aborted_so_full_KL_infinite": 0,
+                "decoded_probability_mass_in_voltage_clipped_candidates_by_step_on_released_states": [
+                  0.42314811564728516,
+                  0.3451539945629726
+                ],
+                "expected_standard_service_reads_including_aborts": 2.0,
+                "finite_path_KL_case_count": 8,
+                "finite_path_KL_subset_mean_nats": 1.650997214999693,
+                "model_two_token_completion_probability": 1.0,
+                "paired_exact_gold_against_FP16": {
+                  "arm": 0.024809442787837966,
+                  "arm_minus_comparator": -0.2512751861002841,
+                  "arm_only": 0.01158522864547432,
+                  "both": 0.013224214142363648,
+                  "comparator": 0.2760846288881221,
+                  "comparator_only": 0.2628604147457584
+                },
+                "paired_exact_gold_against_nominal_same_decoder": {
+                  "arm": 0.024809442787837966,
+                  "arm_minus_comparator": -0.00014750769522332645,
+                  "arm_only": 0.005442977471664801,
+                  "both": 0.019366465316173163,
+                  "comparator": 0.02495695048306129,
+                  "comparator_only": 0.005590485166888127
+                },
+                "path_KL_nats": 1.650997214999693,
+                "per_step_eligible_reference_KL_contribution_nats": [
+                  0.5511766705935056,
+                  1.0998205444061875
+                ],
+                "per_step_reference_prefix_eligible_mass": [
+                  1.0,
+                  1.0000000000000002
+                ],
+                "reference_probability_mass_in_voltage_clipped_candidates_by_step": [
+                  0.8057217255423413,
+                  0.839675207761171
+                ],
+                "reference_probability_mass_would_clip_at_nominal_gain_by_step": [
+                  0.8057217255423413,
+                  0.839675207761171
+                ],
+                "voltage_clipped_candidate_fraction_at_reference_prefixes_by_step": [
+                  0.068359375,
+                  0.061847689487894264
+                ]
+              },
+              "timed": {
+                "any_supported_reference_prefix_aborted_so_full_KL_infinite": 0,
+                "decoded_probability_mass_in_voltage_clipped_candidates_by_step_on_released_states": [
+                  0.4670002506888304,
+                  0.3874792834404127
+                ],
+                "expected_standard_service_reads_including_aborts": 2.0,
+                "finite_path_KL_case_count": 8,
+                "finite_path_KL_subset_mean_nats": 1.5056061539571668,
+                "model_two_token_completion_probability": 1.0,
+                "paired_exact_gold_against_FP16": {
+                  "arm": 0.03153253239599623,
+                  "arm_minus_comparator": -0.2445520964921258,
+                  "arm_only": 0.014556004637440714,
+                  "both": 0.016976527758555515,
+                  "comparator": 0.2760846288881221,
+                  "comparator_only": 0.2591081011295665
+                },
+                "paired_exact_gold_against_nominal_same_decoder": {
+                  "arm": 0.03153253239599623,
+                  "arm_minus_comparator": -0.0006045956241870021,
+                  "arm_only": 0.0067446064159489665,
+                  "both": 0.02478792598004726,
+                  "comparator": 0.03213712802018323,
+                  "comparator_only": 0.00734920204013597
+                },
+                "path_KL_nats": 1.5056061539571668,
+                "per_step_eligible_reference_KL_contribution_nats": [
+                  0.49416306937016263,
+                  1.0114430845870042
+                ],
+                "per_step_reference_prefix_eligible_mass": [
+                  1.0,
+                  1.0000000000000002
+                ],
+                "reference_probability_mass_in_voltage_clipped_candidates_by_step": [
+                  0.8057217255423413,
+                  0.839675207761171
+                ],
+                "reference_probability_mass_would_clip_at_nominal_gain_by_step": [
+                  0.8057217255423413,
+                  0.839675207761171
+                ],
+                "voltage_clipped_candidate_fraction_at_reference_prefixes_by_step": [
+                  0.068359375,
+                  0.061847689487894264
+                ]
+              }
+            },
+            "fixed_field_offer_outcomes": {
+              "released": 520
+            },
+            "full_eval_oracle_sweep_assumed_charge": {
+              "modeled_effective_counts": 136314880,
+              "modeled_serial_stage_us": 35360,
+              "scheduled_modeled_reads": 520
+            },
+            "seed": 20363877
+          }
+        ],
+        "learned_weight_range_exceedances": 0,
+        "nominal_u_min_max": [
+          -8.02893624201541,
+          10.746588836572704
+        ],
+        "reference_prefix_weighted_mean_activation_inputs_over_range_per_query": 0.0,
+        "voltage_actual_clip_slots_all_prefix_rows": 2517
+      },
+      "no_rail_depletion": {
+        "amplitude": 1.0,
+        "drive_rail_weighted_mean_charge_e": {
+          "available": 89646.04159193164,
+          "headroom": 0.0,
+          "leak": 1644.0937995935374,
+          "stored": 88001.94779233805
+        },
+        "fixed_read_fields": [
+          {
+            "count_noise_oracle_no_measured_acquisition": false,
+            "exact_decoder": {
+              "raw": {
+                "any_supported_reference_prefix_aborted_so_full_KL_infinite": 0,
+                "decoded_probability_mass_in_voltage_clipped_candidates_by_step_on_released_states": [
+                  0.4753097703591523,
+                  0.3923434493900345
+                ],
+                "expected_standard_service_reads_including_aborts": 2.0,
+                "finite_path_KL_case_count": 8,
+                "finite_path_KL_subset_mean_nats": 1.7463361965305202,
+                "model_two_token_completion_probability": 1.0,
+                "paired_exact_gold_against_FP16": {
+                  "arm": 0.024057607985739304,
+                  "arm_minus_comparator": -0.25202702090238277,
+                  "arm_only": 0.012009942689862222,
+                  "both": 0.012047665295877086,
+                  "comparator": 0.2760846288881221,
+                  "comparator_only": 0.26403696359224493
+                },
+                "paired_exact_gold_against_nominal_same_decoder": {
+                  "arm": 0.024057607985739304,
+                  "arm_minus_comparator": -0.002342749550609758,
+                  "arm_only": 0.0014589296813764404,
+                  "both": 0.022598678304362865,
+                  "comparator": 0.026400357536349065,
+                  "comparator_only": 0.0038016792319861986
+                },
+                "path_KL_nats": 1.7463361965305202,
+                "per_step_eligible_reference_KL_contribution_nats": [
+                  0.595880324063373,
+                  1.1504558724671474
+                ],
+                "per_step_reference_prefix_eligible_mass": [
+                  1.0,
+                  1.0000000000000002
+                ],
+                "reference_probability_mass_in_voltage_clipped_candidates_by_step": [
+                  0.8289194087347032,
+                  0.8590227849149997
+                ],
+                "reference_probability_mass_would_clip_at_nominal_gain_by_step": [
+                  0.8289194087347032,
+                  0.8590227849149997
+                ],
+                "voltage_clipped_candidate_fraction_at_reference_prefixes_by_step": [
+                  0.080078125,
+                  0.07488381945848123
+                ]
+              },
+              "timed": {
+                "any_supported_reference_prefix_aborted_so_full_KL_infinite": 0,
+                "decoded_probability_mass_in_voltage_clipped_candidates_by_step_on_released_states": [
+                  0.5278581936587128,
+                  0.4416203554327677
+                ],
+                "expected_standard_service_reads_including_aborts": 2.0,
+                "finite_path_KL_case_count": 8,
+                "finite_path_KL_subset_mean_nats": 1.6072623389520915,
+                "model_two_token_completion_probability": 1.0,
+                "paired_exact_gold_against_FP16": {
+                  "arm": 0.030380269675187366,
+                  "arm_minus_comparator": -0.24570435921293468,
+                  "arm_only": 0.015693902304460414,
+                  "both": 0.01468636737072695,
+                  "comparator": 0.2760846288881221,
+                  "comparator_only": 0.2613982615173951
+                },
+                "paired_exact_gold_against_nominal_same_decoder": {
+                  "arm": 0.030380269675187366,
+                  "arm_minus_comparator": -0.0036131544520347472,
+                  "arm_only": 0.0016496303219112854,
+                  "both": 0.02873063935327608,
+                  "comparator": 0.033993424127222116,
+                  "comparator_only": 0.005262784773946033
+                },
+                "path_KL_nats": 1.6072623389520915,
+                "per_step_eligible_reference_KL_contribution_nats": [
+                  0.5425355774982081,
+                  1.0647267614538833
+                ],
+                "per_step_reference_prefix_eligible_mass": [
+                  1.0,
+                  1.0000000000000002
+                ],
+                "reference_probability_mass_in_voltage_clipped_candidates_by_step": [
+                  0.8289194087347032,
+                  0.8590227849149997
+                ],
+                "reference_probability_mass_would_clip_at_nominal_gain_by_step": [
+                  0.8289194087347032,
+                  0.8590227849149997
+                ],
+                "voltage_clipped_candidate_fraction_at_reference_prefixes_by_step": [
+                  0.080078125,
+                  0.07488381945848123
+                ]
+              }
+            },
+            "fixed_field_offer_outcomes": {
+              "released": 520
+            },
+            "full_eval_oracle_sweep_assumed_charge": {
+              "modeled_effective_counts": 136314880,
+              "modeled_serial_stage_us": 35360,
+              "scheduled_modeled_reads": 520
+            },
+            "seed": 20363711
+          },
+          {
+            "count_noise_oracle_no_measured_acquisition": false,
+            "exact_decoder": {
+              "raw": {
+                "any_supported_reference_prefix_aborted_so_full_KL_infinite": 0,
+                "decoded_probability_mass_in_voltage_clipped_candidates_by_step_on_released_states": [
+                  0.4672066012631482,
+                  0.4029923530513843
+                ],
+                "expected_standard_service_reads_including_aborts": 2.0,
+                "finite_path_KL_case_count": 8,
+                "finite_path_KL_subset_mean_nats": 1.705318397605179,
+                "model_two_token_completion_probability": 0.9999999999999999,
+                "paired_exact_gold_against_FP16": {
+                  "arm": 0.022887826623287637,
+                  "arm_minus_comparator": -0.2531968022648344,
+                  "arm_only": 0.010859701474005029,
+                  "both": 0.012028125149282613,
+                  "comparator": 0.2760846288881221,
+                  "comparator_only": 0.26405650373883943
+                },
+                "paired_exact_gold_against_nominal_same_decoder": {
+                  "arm": 0.022887826623287637,
+                  "arm_minus_comparator": -0.0022305774563343753,
+                  "arm_only": 0.0014855185718091258,
+                  "both": 0.02140230805147851,
+                  "comparator": 0.025118404079622014,
+                  "comparator_only": 0.003716096028143501
+                },
+                "path_KL_nats": 1.705318397605179,
+                "per_step_eligible_reference_KL_contribution_nats": [
+                  0.5876248866571548,
+                  1.1176935109480242
+                ],
+                "per_step_reference_prefix_eligible_mass": [
+                  1.0,
+                  1.0000000000000002
+                ],
+                "reference_probability_mass_in_voltage_clipped_candidates_by_step": [
+                  0.8289194087347032,
+                  0.8590227849149997
+                ],
+                "reference_probability_mass_would_clip_at_nominal_gain_by_step": [
+                  0.8289194087347032,
+                  0.8590227849149997
+                ],
+                "voltage_clipped_candidate_fraction_at_reference_prefixes_by_step": [
+                  0.080078125,
+                  0.07488381945848123
+                ]
+              },
+              "timed": {
+                "any_supported_reference_prefix_aborted_so_full_KL_infinite": 0,
+                "decoded_probability_mass_in_voltage_clipped_candidates_by_step_on_released_states": [
+                  0.516051693434142,
+                  0.4547750437419509
+                ],
+                "expected_standard_service_reads_including_aborts": 2.0,
+                "finite_path_KL_case_count": 8,
+                "finite_path_KL_subset_mean_nats": 1.5559497462778404,
+                "model_two_token_completion_probability": 1.0,
+                "paired_exact_gold_against_FP16": {
+                  "arm": 0.02846191159474912,
+                  "arm_minus_comparator": -0.24762271729337293,
+                  "arm_only": 0.013275753788780044,
+                  "both": 0.015186157805969077,
+                  "comparator": 0.2760846288881221,
+                  "comparator_only": 0.26089847108215297
+                },
+                "paired_exact_gold_against_nominal_same_decoder": {
+                  "arm": 0.02846191159474912,
+                  "arm_minus_comparator": -0.003431394634136306,
+                  "arm_only": 0.0016804627433733062,
+                  "both": 0.026781448851375816,
+                  "comparator": 0.03189330622888542,
+                  "comparator_only": 0.005111857377509612
+                },
+                "path_KL_nats": 1.5559497462778404,
+                "per_step_eligible_reference_KL_contribution_nats": [
+                  0.528732881856669,
+                  1.0272168644211714
+                ],
+                "per_step_reference_prefix_eligible_mass": [
+                  1.0,
+                  1.0000000000000002
+                ],
+                "reference_probability_mass_in_voltage_clipped_candidates_by_step": [
+                  0.8289194087347032,
+                  0.8590227849149997
+                ],
+                "reference_probability_mass_would_clip_at_nominal_gain_by_step": [
+                  0.8289194087347032,
+                  0.8590227849149997
+                ],
+                "voltage_clipped_candidate_fraction_at_reference_prefixes_by_step": [
+                  0.080078125,
+                  0.07488381945848123
+                ]
+              }
+            },
+            "fixed_field_offer_outcomes": {
+              "released": 520
+            },
+            "full_eval_oracle_sweep_assumed_charge": {
+              "modeled_effective_counts": 136314880,
+              "modeled_serial_stage_us": 35360,
+              "scheduled_modeled_reads": 520
+            },
+            "seed": 20363801
+          },
+          {
+            "count_noise_oracle_no_measured_acquisition": false,
+            "exact_decoder": {
+              "raw": {
+                "any_supported_reference_prefix_aborted_so_full_KL_infinite": 0,
+                "decoded_probability_mass_in_voltage_clipped_candidates_by_step_on_released_states": [
+                  0.4688473864363032,
+                  0.396467725609898
+                ],
+                "expected_standard_service_reads_including_aborts": 2.0,
+                "finite_path_KL_case_count": 8,
+                "finite_path_KL_subset_mean_nats": 1.7297236693355744,
+                "model_two_token_completion_probability": 1.0,
+                "paired_exact_gold_against_FP16": {
+                  "arm": 0.0227222581734423,
+                  "arm_minus_comparator": -0.25336237071467976,
+                  "arm_only": 0.010833165348703142,
+                  "both": 0.011889092824739163,
+                  "comparator": 0.2760846288881221,
+                  "comparator_only": 0.2641955360633829
+                },
+                "paired_exact_gold_against_nominal_same_decoder": {
+                  "arm": 0.0227222581734423,
+                  "arm_minus_comparator": -0.0022346923096189897,
+                  "arm_only": 0.0014023929580027313,
+                  "both": 0.02131986521543957,
+                  "comparator": 0.02495695048306129,
+                  "comparator_only": 0.0036370852676217208
+                },
+                "path_KL_nats": 1.7297236693355744,
+                "per_step_eligible_reference_KL_contribution_nats": [
+                  0.5872468182999401,
+                  1.1424768510356345
+                ],
+                "per_step_reference_prefix_eligible_mass": [
+                  1.0,
+                  1.0000000000000002
+                ],
+                "reference_probability_mass_in_voltage_clipped_candidates_by_step": [
+                  0.8289194087347032,
+                  0.8590227849149997
+                ],
+                "reference_probability_mass_would_clip_at_nominal_gain_by_step": [
+                  0.8289194087347032,
+                  0.8590227849149997
+                ],
+                "voltage_clipped_candidate_fraction_at_reference_prefixes_by_step": [
+                  0.080078125,
+                  0.07488381945848123
+                ]
+              },
+              "timed": {
+                "any_supported_reference_prefix_aborted_so_full_KL_infinite": 0,
+                "decoded_probability_mass_in_voltage_clipped_candidates_by_step_on_released_states": [
+                  0.5182997950621102,
+                  0.44608614389970536
+                ],
+                "expected_standard_service_reads_including_aborts": 2.0,
+                "finite_path_KL_case_count": 8,
+                "finite_path_KL_subset_mean_nats": 1.58153181514614,
+                "model_two_token_completion_probability": 1.0,
+                "paired_exact_gold_against_FP16": {
+                  "arm": 0.028679685109894375,
+                  "arm_minus_comparator": -0.2474049437782277,
+                  "arm_only": 0.01371437991833855,
+                  "both": 0.014965305191555828,
+                  "comparator": 0.2760846288881221,
+                  "comparator_only": 0.26111932369656626
+                },
+                "paired_exact_gold_against_nominal_same_decoder": {
+                  "arm": 0.028679685109894375,
+                  "arm_minus_comparator": -0.0034574429102888576,
+                  "arm_only": 0.0015659381697374544,
+                  "both": 0.02711374694015692,
+                  "comparator": 0.03213712802018323,
+                  "comparator_only": 0.005023381080026312
+                },
+                "path_KL_nats": 1.58153181514614,
+                "per_step_eligible_reference_KL_contribution_nats": [
+                  0.5266252090103013,
+                  1.0549066061358383
+                ],
+                "per_step_reference_prefix_eligible_mass": [
+                  1.0,
+                  1.0000000000000002
+                ],
+                "reference_probability_mass_in_voltage_clipped_candidates_by_step": [
+                  0.8289194087347032,
+                  0.8590227849149997
+                ],
+                "reference_probability_mass_would_clip_at_nominal_gain_by_step": [
+                  0.8289194087347032,
+                  0.8590227849149997
+                ],
+                "voltage_clipped_candidate_fraction_at_reference_prefixes_by_step": [
+                  0.080078125,
+                  0.07488381945848123
+                ]
+              }
+            },
+            "fixed_field_offer_outcomes": {
+              "released": 520
+            },
+            "full_eval_oracle_sweep_assumed_charge": {
+              "modeled_effective_counts": 136314880,
+              "modeled_serial_stage_us": 35360,
+              "scheduled_modeled_reads": 520
+            },
+            "seed": 20363877
+          }
+        ],
+        "learned_weight_range_exceedances": 0,
+        "nominal_u_min_max": [
+          -8.47595075126497,
+          11.291509416064029
+        ],
+        "reference_prefix_weighted_mean_activation_inputs_over_range_per_query": 0.0,
+        "voltage_actual_clip_slots_all_prefix_rows": 3031
+      },
+      "no_rail_leakage": {
+        "amplitude": 1.0,
+        "drive_rail_weighted_mean_charge_e": {
+          "available": 89646.04159193164,
+          "headroom": 1920.2401461142038,
+          "leak": 0.0,
+          "stored": 87725.8014458174
+        },
+        "fixed_read_fields": [
+          {
+            "count_noise_oracle_no_measured_acquisition": false,
+            "exact_decoder": {
+              "raw": {
+                "any_supported_reference_prefix_aborted_so_full_KL_infinite": 0,
+                "decoded_probability_mass_in_voltage_clipped_candidates_by_step_on_released_states": [
+                  0.4170799124465195,
+                  0.37134628709737383
+                ],
+                "expected_standard_service_reads_including_aborts": 2.0,
+                "finite_path_KL_case_count": 8,
+                "finite_path_KL_subset_mean_nats": 1.6998103236008841,
+                "model_two_token_completion_probability": 1.0,
+                "paired_exact_gold_against_FP16": {
+                  "arm": 0.025618217020007605,
+                  "arm_minus_comparator": -0.25046641186811447,
+                  "arm_only": 0.012698867380356043,
+                  "both": 0.012919349639651561,
+                  "comparator": 0.2760846288881221,
+                  "comparator_only": 0.2631652792484705
+                },
+                "paired_exact_gold_against_nominal_same_decoder": {
+                  "arm": 0.025618217020007605,
+                  "arm_minus_comparator": -0.000782140516341458,
+                  "arm_only": 0.000821395360566389,
+                  "both": 0.02479682165944122,
+                  "comparator": 0.026400357536349065,
+                  "comparator_only": 0.001603535876907847
+                },
+                "path_KL_nats": 1.6998103236008841,
+                "per_step_eligible_reference_KL_contribution_nats": [
+                  0.5770322882432486,
+                  1.1227780353576358
+                ],
+                "per_step_reference_prefix_eligible_mass": [
+                  1.0,
+                  1.0000000000000002
+                ],
+                "reference_probability_mass_in_voltage_clipped_candidates_by_step": [
+                  0.8057217255423413,
+                  0.8467801338110668
+                ],
+                "reference_probability_mass_would_clip_at_nominal_gain_by_step": [
+                  0.8057217255423413,
+                  0.8467801338110668
+                ],
+                "voltage_clipped_candidate_fraction_at_reference_prefixes_by_step": [
+                  0.068359375,
+                  0.06851258286088525
+                ]
+              },
+              "timed": {
+                "any_supported_reference_prefix_aborted_so_full_KL_infinite": 0,
+                "decoded_probability_mass_in_voltage_clipped_candidates_by_step_on_released_states": [
+                  0.4608080997474979,
+                  0.4198168308576337
+                ],
+                "expected_standard_service_reads_including_aborts": 2.0,
+                "finite_path_KL_case_count": 8,
+                "finite_path_KL_subset_mean_nats": 1.5517109648033987,
+                "model_two_token_completion_probability": 1.0,
+                "paired_exact_gold_against_FP16": {
+                  "arm": 0.03278054319345769,
+                  "arm_minus_comparator": -0.24330408569466438,
+                  "arm_only": 0.016752139891755193,
+                  "both": 0.016028403301702503,
+                  "comparator": 0.2760846288881221,
+                  "comparator_only": 0.26005622558641955
+                },
+                "paired_exact_gold_against_nominal_same_decoder": {
+                  "arm": 0.03278054319345769,
+                  "arm_minus_comparator": -0.001212880933764416,
+                  "arm_only": 0.000979171412327229,
+                  "both": 0.03180137178113047,
+                  "comparator": 0.033993424127222116,
+                  "comparator_only": 0.002192052346091645
+                },
+                "path_KL_nats": 1.5517109648033987,
+                "per_step_eligible_reference_KL_contribution_nats": [
+                  0.5201166854091981,
+                  1.0315942793942006
+                ],
+                "per_step_reference_prefix_eligible_mass": [
+                  1.0,
+                  1.0000000000000002
+                ],
+                "reference_probability_mass_in_voltage_clipped_candidates_by_step": [
+                  0.8057217255423413,
+                  0.8467801338110668
+                ],
+                "reference_probability_mass_would_clip_at_nominal_gain_by_step": [
+                  0.8057217255423413,
+                  0.8467801338110668
+                ],
+                "voltage_clipped_candidate_fraction_at_reference_prefixes_by_step": [
+                  0.068359375,
+                  0.06851258286088525
+                ]
+              }
+            },
+            "fixed_field_offer_outcomes": {
+              "released": 520
+            },
+            "full_eval_oracle_sweep_assumed_charge": {
+              "modeled_effective_counts": 136314880,
+              "modeled_serial_stage_us": 35360,
+              "scheduled_modeled_reads": 520
+            },
+            "seed": 20363711
+          },
+          {
+            "count_noise_oracle_no_measured_acquisition": false,
+            "exact_decoder": {
+              "raw": {
+                "any_supported_reference_prefix_aborted_so_full_KL_infinite": 0,
+                "decoded_probability_mass_in_voltage_clipped_candidates_by_step_on_released_states": [
+                  0.4093894206476435,
+                  0.3812390567561863
+                ],
+                "expected_standard_service_reads_including_aborts": 2.0,
+                "finite_path_KL_case_count": 8,
+                "finite_path_KL_subset_mean_nats": 1.659537477567817,
+                "model_two_token_completion_probability": 1.0,
+                "paired_exact_gold_against_FP16": {
+                  "arm": 0.024381059163128042,
+                  "arm_minus_comparator": -0.251703569724994,
+                  "arm_only": 0.011444511046573224,
+                  "both": 0.01293654811655482,
+                  "comparator": 0.2760846288881221,
+                  "comparator_only": 0.26314808077156726
+                },
+                "paired_exact_gold_against_nominal_same_decoder": {
+                  "arm": 0.024381059163128042,
+                  "arm_minus_comparator": -0.0007373449164939734,
+                  "arm_only": 0.0008666454421949127,
+                  "both": 0.023514413720933127,
+                  "comparator": 0.025118404079622014,
+                  "comparator_only": 0.0016039903586888861
+                },
+                "path_KL_nats": 1.659537477567817,
+                "per_step_eligible_reference_KL_contribution_nats": [
+                  0.5685264480233527,
+                  1.0910110295444646
+                ],
+                "per_step_reference_prefix_eligible_mass": [
+                  1.0,
+                  1.0000000000000002
+                ],
+                "reference_probability_mass_in_voltage_clipped_candidates_by_step": [
+                  0.8057217255423413,
+                  0.8467801338110668
+                ],
+                "reference_probability_mass_would_clip_at_nominal_gain_by_step": [
+                  0.8057217255423413,
+                  0.8467801338110668
+                ],
+                "voltage_clipped_candidate_fraction_at_reference_prefixes_by_step": [
+                  0.068359375,
+                  0.06851258286088525
+                ]
+              },
+              "timed": {
+                "any_supported_reference_prefix_aborted_so_full_KL_infinite": 0,
+                "decoded_probability_mass_in_voltage_clipped_candidates_by_step_on_released_states": [
+                  0.44970889841826694,
+                  0.43216741543205595
+                ],
+                "expected_standard_service_reads_including_aborts": 2.0,
+                "finite_path_KL_case_count": 8,
+                "finite_path_KL_subset_mean_nats": 1.5014029541267369,
+                "model_two_token_completion_probability": 1.0,
+                "paired_exact_gold_against_FP16": {
+                  "arm": 0.030745809590971413,
+                  "arm_minus_comparator": -0.24533881929715065,
+                  "arm_only": 0.014261375796343158,
+                  "both": 0.016484433794628255,
+                  "comparator": 0.2760846288881221,
+                  "comparator_only": 0.2596001950934938
+                },
+                "paired_exact_gold_against_nominal_same_decoder": {
+                  "arm": 0.030745809590971413,
+                  "arm_minus_comparator": -0.00114749663791401,
+                  "arm_only": 0.0010323294148456407,
+                  "both": 0.029713480176125774,
+                  "comparator": 0.03189330622888542,
+                  "comparator_only": 0.002179826052759651
+                },
+                "path_KL_nats": 1.5014029541267369,
+                "per_step_eligible_reference_KL_contribution_nats": [
+                  0.5057796612102085,
+                  0.9956232929165285
+                ],
+                "per_step_reference_prefix_eligible_mass": [
+                  1.0,
+                  1.0000000000000002
+                ],
+                "reference_probability_mass_in_voltage_clipped_candidates_by_step": [
+                  0.8057217255423413,
+                  0.8467801338110668
+                ],
+                "reference_probability_mass_would_clip_at_nominal_gain_by_step": [
+                  0.8057217255423413,
+                  0.8467801338110668
+                ],
+                "voltage_clipped_candidate_fraction_at_reference_prefixes_by_step": [
+                  0.068359375,
+                  0.06851258286088525
+                ]
+              }
+            },
+            "fixed_field_offer_outcomes": {
+              "released": 520
+            },
+            "full_eval_oracle_sweep_assumed_charge": {
+              "modeled_effective_counts": 136314880,
+              "modeled_serial_stage_us": 35360,
+              "scheduled_modeled_reads": 520
+            },
+            "seed": 20363801
+          },
+          {
+            "count_noise_oracle_no_measured_acquisition": false,
+            "exact_decoder": {
+              "raw": {
+                "any_supported_reference_prefix_aborted_so_full_KL_infinite": 0,
+                "decoded_probability_mass_in_voltage_clipped_candidates_by_step_on_released_states": [
+                  0.4121023954243782,
+                  0.3745697455040162
+                ],
+                "expected_standard_service_reads_including_aborts": 2.0,
+                "finite_path_KL_case_count": 8,
+                "finite_path_KL_subset_mean_nats": 1.6827630024761404,
+                "model_two_token_completion_probability": 1.0,
+                "paired_exact_gold_against_FP16": {
+                  "arm": 0.024198487547434172,
+                  "arm_minus_comparator": -0.2518861413406879,
+                  "arm_only": 0.011420376980067872,
+                  "both": 0.012778110567366304,
+                  "comparator": 0.2760846288881221,
+                  "comparator_only": 0.2633065183207557
+                },
+                "paired_exact_gold_against_nominal_same_decoder": {
+                  "arm": 0.024198487547434172,
+                  "arm_minus_comparator": -0.00075846293562712,
+                  "arm_only": 0.0007734351281578327,
+                  "both": 0.023425052419276338,
+                  "comparator": 0.02495695048306129,
+                  "comparator_only": 0.0015318980637849527
+                },
+                "path_KL_nats": 1.6827630024761404,
+                "per_step_eligible_reference_KL_contribution_nats": [
+                  0.5682734698488568,
+                  1.1144895326272835
+                ],
+                "per_step_reference_prefix_eligible_mass": [
+                  1.0,
+                  1.0000000000000002
+                ],
+                "reference_probability_mass_in_voltage_clipped_candidates_by_step": [
+                  0.8057217255423413,
+                  0.8467801338110668
+                ],
+                "reference_probability_mass_would_clip_at_nominal_gain_by_step": [
+                  0.8057217255423413,
+                  0.8467801338110668
+                ],
+                "voltage_clipped_candidate_fraction_at_reference_prefixes_by_step": [
+                  0.068359375,
+                  0.06851258286088525
+                ]
+              },
+              "timed": {
+                "any_supported_reference_prefix_aborted_so_full_KL_infinite": 0,
+                "decoded_probability_mass_in_voltage_clipped_candidates_by_step_on_released_states": [
+                  0.45338046210985683,
+                  0.4235583044693054
+                ],
+                "expected_standard_service_reads_including_aborts": 2.0,
+                "finite_path_KL_case_count": 8,
+                "finite_path_KL_subset_mean_nats": 1.5253914876475694,
+                "model_two_token_completion_probability": 0.9999999999999999,
+                "paired_exact_gold_against_FP16": {
+                  "arm": 0.030955566859143704,
+                  "arm_minus_comparator": -0.24512906202897833,
+                  "arm_only": 0.014680052148866802,
+                  "both": 0.016275514710276905,
+                  "comparator": 0.2760846288881221,
+                  "comparator_only": 0.25980911417784514
+                },
+                "paired_exact_gold_against_nominal_same_decoder": {
+                  "arm": 0.030955566859143704,
+                  "arm_minus_comparator": -0.001181561161039527,
+                  "arm_only": 0.0009103470461312596,
+                  "both": 0.030045219813012444,
+                  "comparator": 0.03213712802018323,
+                  "comparator_only": 0.0020919082071707866
+                },
+                "path_KL_nats": 1.5253914876475694,
+                "per_step_eligible_reference_KL_contribution_nats": [
+                  0.5038302915731899,
+                  1.0215611960743796
+                ],
+                "per_step_reference_prefix_eligible_mass": [
+                  1.0,
+                  1.0000000000000002
+                ],
+                "reference_probability_mass_in_voltage_clipped_candidates_by_step": [
+                  0.8057217255423413,
+                  0.8467801338110668
+                ],
+                "reference_probability_mass_would_clip_at_nominal_gain_by_step": [
+                  0.8057217255423413,
+                  0.8467801338110668
+                ],
+                "voltage_clipped_candidate_fraction_at_reference_prefixes_by_step": [
+                  0.068359375,
+                  0.06851258286088525
+                ]
+              }
+            },
+            "fixed_field_offer_outcomes": {
+              "released": 520
+            },
+            "full_eval_oracle_sweep_assumed_charge": {
+              "modeled_effective_counts": 136314880,
+              "modeled_serial_stage_us": 35360,
+              "scheduled_modeled_reads": 520
+            },
+            "seed": 20363877
+          }
+        ],
+        "learned_weight_range_exceedances": 0,
+        "nominal_u_min_max": [
+          -8.179364893658688,
+          10.969568510141405
+        ],
+        "reference_prefix_weighted_mean_activation_inputs_over_range_per_query": 0.0,
+        "voltage_actual_clip_slots_all_prefix_rows": 2681
+      },
+      "nominal": {
+        "amplitude": 1.0,
+        "drive_rail_weighted_mean_charge_e": {
+          "available": 89646.04159193164,
+          "headroom": 1895.0852340715837,
+          "leak": 1621.6230853248744,
+          "stored": 86129.3332725352
+        },
+        "fixed_read_fields": [
+          {
+            "count_noise_oracle_no_measured_acquisition": false,
+            "exact_decoder": {
+              "raw": {
+                "any_supported_reference_prefix_aborted_so_full_KL_infinite": 0,
+                "decoded_probability_mass_in_voltage_clipped_candidates_by_step_on_released_states": [
+                  0.4255267327288185,
+                  0.3443062847671531
+                ],
+                "expected_standard_service_reads_including_aborts": 2.0,
+                "finite_path_KL_case_count": 8,
+                "finite_path_KL_subset_mean_nats": 1.6687916057358274,
+                "model_two_token_completion_probability": 0.9999999999999999,
+                "paired_exact_gold_against_FP16": {
+                  "arm": 0.026400357536349065,
+                  "arm_minus_comparator": -0.249684271351773,
+                  "arm_only": 0.013022797798942682,
+                  "both": 0.013377559737406387,
+                  "comparator": 0.2760846288881221,
+                  "comparator_only": 0.2627070691507157
+                },
+                "paired_exact_gold_against_nominal_same_decoder": {
+                  "arm": 0.026400357536349065,
+                  "arm_minus_comparator": 0.0,
+                  "arm_only": 3.469446951953614e-18,
+                  "both": 0.026400357536349065,
+                  "comparator": 0.026400357536349065,
+                  "comparator_only": 3.469446951953614e-18
+                },
+                "path_KL_nats": 1.6687916057358274,
+                "per_step_eligible_reference_KL_contribution_nats": [
+                  0.5634429668127039,
+                  1.1053486389231235
+                ],
+                "per_step_reference_prefix_eligible_mass": [
+                  1.0,
+                  1.0000000000000002
+                ],
+                "reference_probability_mass_in_voltage_clipped_candidates_by_step": [
+                  0.8057217255423413,
+                  0.839675207761171
+                ],
+                "reference_probability_mass_would_clip_at_nominal_gain_by_step": [
+                  0.8057217255423413,
+                  0.839675207761171
+                ],
+                "voltage_clipped_candidate_fraction_at_reference_prefixes_by_step": [
+                  0.068359375,
+                  0.061847689487894264
+                ]
+              },
+              "timed": {
+                "any_supported_reference_prefix_aborted_so_full_KL_infinite": 0,
+                "decoded_probability_mass_in_voltage_clipped_candidates_by_step_on_released_states": [
+                  0.47146882050033995,
+                  0.3871771319894207
+                ],
+                "expected_standard_service_reads_including_aborts": 2.0,
+                "finite_path_KL_case_count": 8,
+                "finite_path_KL_subset_mean_nats": 1.5152131419276307,
+                "model_two_token_completion_probability": 1.0,
+                "paired_exact_gold_against_FP16": {
+                  "arm": 0.033993424127222116,
+                  "arm_minus_comparator": -0.24209120476089993,
+                  "arm_only": 0.01725357547303649,
+                  "both": 0.016739848654185624,
+                  "comparator": 0.2760846288881221,
+                  "comparator_only": 0.2593447802339364
+                },
+                "paired_exact_gold_against_nominal_same_decoder": {
+                  "arm": 0.033993424127222116,
+                  "arm_minus_comparator": 0.0,
+                  "arm_only": 5.421010862427522e-18,
+                  "both": 0.033993424127222116,
+                  "comparator": 0.033993424127222116,
+                  "comparator_only": 5.421010862427522e-18
+                },
+                "path_KL_nats": 1.5152131419276307,
+                "per_step_eligible_reference_KL_contribution_nats": [
+                  0.5041333964891969,
+                  1.011079745438434
+                ],
+                "per_step_reference_prefix_eligible_mass": [
+                  1.0,
+                  1.0000000000000002
+                ],
+                "reference_probability_mass_in_voltage_clipped_candidates_by_step": [
+                  0.8057217255423413,
+                  0.839675207761171
+                ],
+                "reference_probability_mass_would_clip_at_nominal_gain_by_step": [
+                  0.8057217255423413,
+                  0.839675207761171
+                ],
+                "voltage_clipped_candidate_fraction_at_reference_prefixes_by_step": [
+                  0.068359375,
+                  0.061847689487894264
+                ]
+              }
+            },
+            "fixed_field_offer_outcomes": {
+              "released": 520
+            },
+            "full_eval_oracle_sweep_assumed_charge": {
+              "modeled_effective_counts": 136314880,
+              "modeled_serial_stage_us": 35360,
+              "scheduled_modeled_reads": 520
+            },
+            "seed": 20363711
+          },
+          {
+            "count_noise_oracle_no_measured_acquisition": false,
+            "exact_decoder": {
+              "raw": {
+                "any_supported_reference_prefix_aborted_so_full_KL_infinite": 0,
+                "decoded_probability_mass_in_voltage_clipped_candidates_by_step_on_released_states": [
+                  0.4178322841448236,
+                  0.35070287259038546
+                ],
+                "expected_standard_service_reads_including_aborts": 2.0,
+                "finite_path_KL_case_count": 8,
+                "finite_path_KL_subset_mean_nats": 1.6289135236081072,
+                "model_two_token_completion_probability": 1.0,
+                "paired_exact_gold_against_FP16": {
+                  "arm": 0.025118404079622014,
+                  "arm_minus_comparator": -0.25096622480850006,
+                  "arm_only": 0.01169633051492677,
+                  "both": 0.013422073564695249,
+                  "comparator": 0.2760846288881221,
+                  "comparator_only": 0.2626625553234268
+                },
+                "paired_exact_gold_against_nominal_same_decoder": {
+                  "arm": 0.025118404079622014,
+                  "arm_minus_comparator": 0.0,
+                  "arm_only": 1.951563910473908e-18,
+                  "both": 0.025118404079622014,
+                  "comparator": 0.025118404079622014,
+                  "comparator_only": 1.951563910473908e-18
+                },
+                "path_KL_nats": 1.6289135236081072,
+                "per_step_eligible_reference_KL_contribution_nats": [
+                  0.5546597285371629,
+                  1.074253795070944
+                ],
+                "per_step_reference_prefix_eligible_mass": [
+                  1.0,
+                  1.0000000000000002
+                ],
+                "reference_probability_mass_in_voltage_clipped_candidates_by_step": [
+                  0.8057217255423413,
+                  0.839675207761171
+                ],
+                "reference_probability_mass_would_clip_at_nominal_gain_by_step": [
+                  0.8057217255423413,
+                  0.839675207761171
+                ],
+                "voltage_clipped_candidate_fraction_at_reference_prefixes_by_step": [
+                  0.068359375,
+                  0.061847689487894264
+                ]
+              },
+              "timed": {
+                "any_supported_reference_prefix_aborted_so_full_KL_infinite": 0,
+                "decoded_probability_mass_in_voltage_clipped_candidates_by_step_on_released_states": [
+                  0.4604292647841245,
+                  0.39492386744440283
+                ],
+                "expected_standard_service_reads_including_aborts": 2.0,
+                "finite_path_KL_case_count": 8,
+                "finite_path_KL_subset_mean_nats": 1.4652313662627892,
+                "model_two_token_completion_probability": 0.9999999999999998,
+                "paired_exact_gold_against_FP16": {
+                  "arm": 0.03189330622888542,
+                  "arm_minus_comparator": -0.24419132265923663,
+                  "arm_only": 0.014739021399309361,
+                  "both": 0.017154284829576063,
+                  "comparator": 0.2760846288881221,
+                  "comparator_only": 0.258930344058546
+                },
+                "paired_exact_gold_against_nominal_same_decoder": {
+                  "arm": 0.03189330622888542,
+                  "arm_minus_comparator": 0.0,
+                  "arm_only": 2.3852447794681098e-18,
+                  "both": 0.03189330622888543,
+                  "comparator": 0.03189330622888542,
+                  "comparator_only": 2.3852447794681098e-18
+                },
+                "path_KL_nats": 1.4652313662627892,
+                "per_step_eligible_reference_KL_contribution_nats": [
+                  0.48926895653032415,
+                  0.9759624097324652
+                ],
+                "per_step_reference_prefix_eligible_mass": [
+                  1.0,
+                  1.0000000000000002
+                ],
+                "reference_probability_mass_in_voltage_clipped_candidates_by_step": [
+                  0.8057217255423413,
+                  0.839675207761171
+                ],
+                "reference_probability_mass_would_clip_at_nominal_gain_by_step": [
+                  0.8057217255423413,
+                  0.839675207761171
+                ],
+                "voltage_clipped_candidate_fraction_at_reference_prefixes_by_step": [
+                  0.068359375,
+                  0.061847689487894264
+                ]
+              }
+            },
+            "fixed_field_offer_outcomes": {
+              "released": 520
+            },
+            "full_eval_oracle_sweep_assumed_charge": {
+              "modeled_effective_counts": 136314880,
+              "modeled_serial_stage_us": 35360,
+              "scheduled_modeled_reads": 520
+            },
+            "seed": 20363801
+          },
+          {
+            "count_noise_oracle_no_measured_acquisition": false,
+            "exact_decoder": {
+              "raw": {
+                "any_supported_reference_prefix_aborted_so_full_KL_infinite": 0,
+                "decoded_probability_mass_in_voltage_clipped_candidates_by_step_on_released_states": [
+                  0.4205944839860837,
+                  0.34723830624096175
+                ],
+                "expected_standard_service_reads_including_aborts": 2.0,
+                "finite_path_KL_case_count": 8,
+                "finite_path_KL_subset_mean_nats": 1.6521036291686364,
+                "model_two_token_completion_probability": 1.0,
+                "paired_exact_gold_against_FP16": {
+                  "arm": 0.02495695048306129,
+                  "arm_minus_comparator": -0.25112767840506073,
+                  "arm_only": 0.011733776525200145,
+                  "both": 0.01322317395786115,
+                  "comparator": 0.2760846288881221,
+                  "comparator_only": 0.2628614549302609
+                },
+                "paired_exact_gold_against_nominal_same_decoder": {
+                  "arm": 0.02495695048306129,
+                  "arm_minus_comparator": 0.0,
+                  "arm_only": 4.336808689942018e-18,
+                  "both": 0.02495695048306129,
+                  "comparator": 0.02495695048306129,
+                  "comparator_only": 4.336808689942018e-18
+                },
+                "path_KL_nats": 1.6521036291686364,
+                "per_step_eligible_reference_KL_contribution_nats": [
+                  0.5547405669652568,
+                  1.0973630622033794
+                ],
+                "per_step_reference_prefix_eligible_mass": [
+                  1.0,
+                  1.0000000000000002
+                ],
+                "reference_probability_mass_in_voltage_clipped_candidates_by_step": [
+                  0.8057217255423413,
+                  0.839675207761171
+                ],
+                "reference_probability_mass_would_clip_at_nominal_gain_by_step": [
+                  0.8057217255423413,
+                  0.839675207761171
+                ],
+                "voltage_clipped_candidate_fraction_at_reference_prefixes_by_step": [
+                  0.068359375,
+                  0.061847689487894264
+                ]
+              },
+              "timed": {
+                "any_supported_reference_prefix_aborted_so_full_KL_infinite": 0,
+                "decoded_probability_mass_in_voltage_clipped_candidates_by_step_on_released_states": [
+                  0.4641580554594136,
+                  0.3906495011373108
+                ],
+                "expected_standard_service_reads_including_aborts": 2.0,
+                "finite_path_KL_case_count": 8,
+                "finite_path_KL_subset_mean_nats": 1.489270135603303,
+                "model_two_token_completion_probability": 1.0,
+                "paired_exact_gold_against_FP16": {
+                  "arm": 0.03213712802018323,
+                  "arm_minus_comparator": -0.24394750086793882,
+                  "arm_only": 0.015186998245271055,
+                  "both": 0.016950129774912177,
+                  "comparator": 0.2760846288881221,
+                  "comparator_only": 0.25913449911320985
+                },
+                "paired_exact_gold_against_nominal_same_decoder": {
+                  "arm": 0.03213712802018323,
+                  "arm_minus_comparator": 0.0,
+                  "arm_only": 8.673617379884035e-18,
+                  "both": 0.032137128020183224,
+                  "comparator": 0.03213712802018323,
+                  "comparator_only": 8.673617379884035e-18
+                },
+                "path_KL_nats": 1.489270135603303,
+                "per_step_eligible_reference_KL_contribution_nats": [
+                  0.48783916402634725,
+                  1.0014309715769558
+                ],
+                "per_step_reference_prefix_eligible_mass": [
+                  1.0,
+                  1.0000000000000002
+                ],
+                "reference_probability_mass_in_voltage_clipped_candidates_by_step": [
+                  0.8057217255423413,
+                  0.839675207761171
+                ],
+                "reference_probability_mass_would_clip_at_nominal_gain_by_step": [
+                  0.8057217255423413,
+                  0.839675207761171
+                ],
+                "voltage_clipped_candidate_fraction_at_reference_prefixes_by_step": [
+                  0.068359375,
+                  0.061847689487894264
+                ]
+              }
+            },
+            "fixed_field_offer_outcomes": {
+              "released": 520
+            },
+            "full_eval_oracle_sweep_assumed_charge": {
+              "modeled_effective_counts": 136314880,
+              "modeled_serial_stage_us": 35360,
+              "scheduled_modeled_reads": 520
+            },
+            "seed": 20363877
+          }
+        ],
+        "learned_weight_range_exceedances": 0,
+        "nominal_u_min_max": [
+          -8.02893624201541,
+          10.746588836572704
+        ],
+        "reference_prefix_weighted_mean_activation_inputs_over_range_per_query": 0.0,
+        "voltage_actual_clip_slots_all_prefix_rows": 2517
+      },
+      "unbounded_activation_DAC_codes": {
+        "amplitude": 1.0,
+        "drive_rail_weighted_mean_charge_e": {
+          "available": 89646.04159193163,
+          "headroom": 1895.0852340715837,
+          "leak": 1621.6230853248744,
+          "stored": 86129.3332725352
+        },
+        "fixed_read_fields": [
+          {
+            "count_noise_oracle_no_measured_acquisition": false,
+            "exact_decoder": {
+              "raw": {
+                "any_supported_reference_prefix_aborted_so_full_KL_infinite": 0,
+                "decoded_probability_mass_in_voltage_clipped_candidates_by_step_on_released_states": [
+                  0.4255267327288185,
+                  0.3443062847671531
+                ],
+                "expected_standard_service_reads_including_aborts": 2.0,
+                "finite_path_KL_case_count": 8,
+                "finite_path_KL_subset_mean_nats": 1.6687916057358274,
+                "model_two_token_completion_probability": 0.9999999999999999,
+                "paired_exact_gold_against_FP16": {
+                  "arm": 0.026400357536349065,
+                  "arm_minus_comparator": -0.249684271351773,
+                  "arm_only": 0.013022797798942682,
+                  "both": 0.013377559737406387,
+                  "comparator": 0.2760846288881221,
+                  "comparator_only": 0.2627070691507157
+                },
+                "paired_exact_gold_against_nominal_same_decoder": {
+                  "arm": 0.026400357536349065,
+                  "arm_minus_comparator": 0.0,
+                  "arm_only": 3.469446951953614e-18,
+                  "both": 0.026400357536349065,
+                  "comparator": 0.026400357536349065,
+                  "comparator_only": 3.469446951953614e-18
+                },
+                "path_KL_nats": 1.6687916057358274,
+                "per_step_eligible_reference_KL_contribution_nats": [
+                  0.5634429668127039,
+                  1.1053486389231235
+                ],
+                "per_step_reference_prefix_eligible_mass": [
+                  1.0,
+                  1.0000000000000002
+                ],
+                "reference_probability_mass_in_voltage_clipped_candidates_by_step": [
+                  0.8057217255423413,
+                  0.839675207761171
+                ],
+                "reference_probability_mass_would_clip_at_nominal_gain_by_step": [
+                  0.8057217255423413,
+                  0.839675207761171
+                ],
+                "voltage_clipped_candidate_fraction_at_reference_prefixes_by_step": [
+                  0.068359375,
+                  0.061847689487894264
+                ]
+              },
+              "timed": {
+                "any_supported_reference_prefix_aborted_so_full_KL_infinite": 0,
+                "decoded_probability_mass_in_voltage_clipped_candidates_by_step_on_released_states": [
+                  0.47146882050033995,
+                  0.3871771319894207
+                ],
+                "expected_standard_service_reads_including_aborts": 2.0,
+                "finite_path_KL_case_count": 8,
+                "finite_path_KL_subset_mean_nats": 1.5152131419276307,
+                "model_two_token_completion_probability": 1.0,
+                "paired_exact_gold_against_FP16": {
+                  "arm": 0.033993424127222116,
+                  "arm_minus_comparator": -0.24209120476089993,
+                  "arm_only": 0.01725357547303649,
+                  "both": 0.016739848654185624,
+                  "comparator": 0.2760846288881221,
+                  "comparator_only": 0.2593447802339364
+                },
+                "paired_exact_gold_against_nominal_same_decoder": {
+                  "arm": 0.033993424127222116,
+                  "arm_minus_comparator": 0.0,
+                  "arm_only": 5.421010862427522e-18,
+                  "both": 0.033993424127222116,
+                  "comparator": 0.033993424127222116,
+                  "comparator_only": 5.421010862427522e-18
+                },
+                "path_KL_nats": 1.5152131419276307,
+                "per_step_eligible_reference_KL_contribution_nats": [
+                  0.5041333964891969,
+                  1.011079745438434
+                ],
+                "per_step_reference_prefix_eligible_mass": [
+                  1.0,
+                  1.0000000000000002
+                ],
+                "reference_probability_mass_in_voltage_clipped_candidates_by_step": [
+                  0.8057217255423413,
+                  0.839675207761171
+                ],
+                "reference_probability_mass_would_clip_at_nominal_gain_by_step": [
+                  0.8057217255423413,
+                  0.839675207761171
+                ],
+                "voltage_clipped_candidate_fraction_at_reference_prefixes_by_step": [
+                  0.068359375,
+                  0.061847689487894264
+                ]
+              }
+            },
+            "fixed_field_offer_outcomes": {
+              "released": 520
+            },
+            "full_eval_oracle_sweep_assumed_charge": {
+              "modeled_effective_counts": 136314880,
+              "modeled_serial_stage_us": 35360,
+              "scheduled_modeled_reads": 520
+            },
+            "seed": 20363711
+          },
+          {
+            "count_noise_oracle_no_measured_acquisition": false,
+            "exact_decoder": {
+              "raw": {
+                "any_supported_reference_prefix_aborted_so_full_KL_infinite": 0,
+                "decoded_probability_mass_in_voltage_clipped_candidates_by_step_on_released_states": [
+                  0.4178322841448236,
+                  0.35070287259038546
+                ],
+                "expected_standard_service_reads_including_aborts": 2.0,
+                "finite_path_KL_case_count": 8,
+                "finite_path_KL_subset_mean_nats": 1.6289135236081072,
+                "model_two_token_completion_probability": 1.0,
+                "paired_exact_gold_against_FP16": {
+                  "arm": 0.025118404079622014,
+                  "arm_minus_comparator": -0.25096622480850006,
+                  "arm_only": 0.01169633051492677,
+                  "both": 0.013422073564695249,
+                  "comparator": 0.2760846288881221,
+                  "comparator_only": 0.2626625553234268
+                },
+                "paired_exact_gold_against_nominal_same_decoder": {
+                  "arm": 0.025118404079622014,
+                  "arm_minus_comparator": 0.0,
+                  "arm_only": 1.951563910473908e-18,
+                  "both": 0.025118404079622014,
+                  "comparator": 0.025118404079622014,
+                  "comparator_only": 1.951563910473908e-18
+                },
+                "path_KL_nats": 1.6289135236081072,
+                "per_step_eligible_reference_KL_contribution_nats": [
+                  0.5546597285371629,
+                  1.074253795070944
+                ],
+                "per_step_reference_prefix_eligible_mass": [
+                  1.0,
+                  1.0000000000000002
+                ],
+                "reference_probability_mass_in_voltage_clipped_candidates_by_step": [
+                  0.8057217255423413,
+                  0.839675207761171
+                ],
+                "reference_probability_mass_would_clip_at_nominal_gain_by_step": [
+                  0.8057217255423413,
+                  0.839675207761171
+                ],
+                "voltage_clipped_candidate_fraction_at_reference_prefixes_by_step": [
+                  0.068359375,
+                  0.061847689487894264
+                ]
+              },
+              "timed": {
+                "any_supported_reference_prefix_aborted_so_full_KL_infinite": 0,
+                "decoded_probability_mass_in_voltage_clipped_candidates_by_step_on_released_states": [
+                  0.4604292647841245,
+                  0.39492386744440283
+                ],
+                "expected_standard_service_reads_including_aborts": 2.0,
+                "finite_path_KL_case_count": 8,
+                "finite_path_KL_subset_mean_nats": 1.4652313662627892,
+                "model_two_token_completion_probability": 0.9999999999999998,
+                "paired_exact_gold_against_FP16": {
+                  "arm": 0.03189330622888542,
+                  "arm_minus_comparator": -0.24419132265923663,
+                  "arm_only": 0.014739021399309361,
+                  "both": 0.017154284829576063,
+                  "comparator": 0.2760846288881221,
+                  "comparator_only": 0.258930344058546
+                },
+                "paired_exact_gold_against_nominal_same_decoder": {
+                  "arm": 0.03189330622888542,
+                  "arm_minus_comparator": 0.0,
+                  "arm_only": 2.3852447794681098e-18,
+                  "both": 0.03189330622888543,
+                  "comparator": 0.03189330622888542,
+                  "comparator_only": 2.3852447794681098e-18
+                },
+                "path_KL_nats": 1.4652313662627892,
+                "per_step_eligible_reference_KL_contribution_nats": [
+                  0.48926895653032415,
+                  0.9759624097324652
+                ],
+                "per_step_reference_prefix_eligible_mass": [
+                  1.0,
+                  1.0000000000000002
+                ],
+                "reference_probability_mass_in_voltage_clipped_candidates_by_step": [
+                  0.8057217255423413,
+                  0.839675207761171
+                ],
+                "reference_probability_mass_would_clip_at_nominal_gain_by_step": [
+                  0.8057217255423413,
+                  0.839675207761171
+                ],
+                "voltage_clipped_candidate_fraction_at_reference_prefixes_by_step": [
+                  0.068359375,
+                  0.061847689487894264
+                ]
+              }
+            },
+            "fixed_field_offer_outcomes": {
+              "released": 520
+            },
+            "full_eval_oracle_sweep_assumed_charge": {
+              "modeled_effective_counts": 136314880,
+              "modeled_serial_stage_us": 35360,
+              "scheduled_modeled_reads": 520
+            },
+            "seed": 20363801
+          },
+          {
+            "count_noise_oracle_no_measured_acquisition": false,
+            "exact_decoder": {
+              "raw": {
+                "any_supported_reference_prefix_aborted_so_full_KL_infinite": 0,
+                "decoded_probability_mass_in_voltage_clipped_candidates_by_step_on_released_states": [
+                  0.4205944839860837,
+                  0.34723830624096175
+                ],
+                "expected_standard_service_reads_including_aborts": 2.0,
+                "finite_path_KL_case_count": 8,
+                "finite_path_KL_subset_mean_nats": 1.6521036291686364,
+                "model_two_token_completion_probability": 1.0,
+                "paired_exact_gold_against_FP16": {
+                  "arm": 0.02495695048306129,
+                  "arm_minus_comparator": -0.25112767840506073,
+                  "arm_only": 0.011733776525200145,
+                  "both": 0.01322317395786115,
+                  "comparator": 0.2760846288881221,
+                  "comparator_only": 0.2628614549302609
+                },
+                "paired_exact_gold_against_nominal_same_decoder": {
+                  "arm": 0.02495695048306129,
+                  "arm_minus_comparator": 0.0,
+                  "arm_only": 4.336808689942018e-18,
+                  "both": 0.02495695048306129,
+                  "comparator": 0.02495695048306129,
+                  "comparator_only": 4.336808689942018e-18
+                },
+                "path_KL_nats": 1.6521036291686364,
+                "per_step_eligible_reference_KL_contribution_nats": [
+                  0.5547405669652568,
+                  1.0973630622033794
+                ],
+                "per_step_reference_prefix_eligible_mass": [
+                  1.0,
+                  1.0000000000000002
+                ],
+                "reference_probability_mass_in_voltage_clipped_candidates_by_step": [
+                  0.8057217255423413,
+                  0.839675207761171
+                ],
+                "reference_probability_mass_would_clip_at_nominal_gain_by_step": [
+                  0.8057217255423413,
+                  0.839675207761171
+                ],
+                "voltage_clipped_candidate_fraction_at_reference_prefixes_by_step": [
+                  0.068359375,
+                  0.061847689487894264
+                ]
+              },
+              "timed": {
+                "any_supported_reference_prefix_aborted_so_full_KL_infinite": 0,
+                "decoded_probability_mass_in_voltage_clipped_candidates_by_step_on_released_states": [
+                  0.4641580554594136,
+                  0.3906495011373108
+                ],
+                "expected_standard_service_reads_including_aborts": 2.0,
+                "finite_path_KL_case_count": 8,
+                "finite_path_KL_subset_mean_nats": 1.489270135603303,
+                "model_two_token_completion_probability": 1.0,
+                "paired_exact_gold_against_FP16": {
+                  "arm": 0.03213712802018323,
+                  "arm_minus_comparator": -0.24394750086793882,
+                  "arm_only": 0.015186998245271055,
+                  "both": 0.016950129774912177,
+                  "comparator": 0.2760846288881221,
+                  "comparator_only": 0.25913449911320985
+                },
+                "paired_exact_gold_against_nominal_same_decoder": {
+                  "arm": 0.03213712802018323,
+                  "arm_minus_comparator": 0.0,
+                  "arm_only": 8.673617379884035e-18,
+                  "both": 0.032137128020183224,
+                  "comparator": 0.03213712802018323,
+                  "comparator_only": 8.673617379884035e-18
+                },
+                "path_KL_nats": 1.489270135603303,
+                "per_step_eligible_reference_KL_contribution_nats": [
+                  0.48783916402634725,
+                  1.0014309715769558
+                ],
+                "per_step_reference_prefix_eligible_mass": [
+                  1.0,
+                  1.0000000000000002
+                ],
+                "reference_probability_mass_in_voltage_clipped_candidates_by_step": [
+                  0.8057217255423413,
+                  0.839675207761171
+                ],
+                "reference_probability_mass_would_clip_at_nominal_gain_by_step": [
+                  0.8057217255423413,
+                  0.839675207761171
+                ],
+                "voltage_clipped_candidate_fraction_at_reference_prefixes_by_step": [
+                  0.068359375,
+                  0.061847689487894264
+                ]
+              }
+            },
+            "fixed_field_offer_outcomes": {
+              "released": 520
+            },
+            "full_eval_oracle_sweep_assumed_charge": {
+              "modeled_effective_counts": 136314880,
+              "modeled_serial_stage_us": 35360,
+              "scheduled_modeled_reads": 520
+            },
+            "seed": 20363877
+          }
+        ],
+        "learned_weight_range_exceedances": 0,
+        "nominal_u_min_max": [
+          -8.028936242015407,
+          10.746588836572696
+        ],
+        "reference_prefix_weighted_mean_activation_inputs_over_range_per_query": 0.0,
+        "voltage_actual_clip_slots_all_prefix_rows": 2517
+      },
+      "unbounded_terminal_voltage_guard": {
+        "amplitude": 1.0,
+        "drive_rail_weighted_mean_charge_e": {
+          "available": 89646.04159193164,
+          "headroom": 1895.0852340715837,
+          "leak": 1621.6230853248744,
+          "stored": 86129.3332725352
+        },
+        "fixed_read_fields": [
+          {
+            "count_noise_oracle_no_measured_acquisition": false,
+            "exact_decoder": {
+              "raw": {
+                "any_supported_reference_prefix_aborted_so_full_KL_infinite": 8,
+                "decoded_probability_mass_in_voltage_clipped_candidates_by_step_on_released_states": [
+                  0.0,
+                  0.0
+                ],
+                "expected_standard_service_reads_including_aborts": 1.875,
+                "finite_path_KL_case_count": 0,
+                "finite_path_KL_subset_mean_nats": null,
+                "model_two_token_completion_probability": 0.6880923004309205,
+                "paired_exact_gold_against_FP16": {
+                  "arm": 0.025145075536560417,
+                  "arm_minus_comparator": -0.25093955335156165,
+                  "arm_only": 0.007245107279540402,
+                  "both": 0.017899968257020015,
+                  "comparator": 0.2760846288881221,
+                  "comparator_only": 0.25818466063110207
+                },
+                "paired_exact_gold_against_nominal_same_decoder": {
+                  "arm": 0.025145075536560417,
+                  "arm_minus_comparator": -0.0012552819997886482,
+                  "arm_only": 0.024558433909268748,
+                  "both": 0.0005866416272916642,
+                  "comparator": 0.026400357536349065,
+                  "comparator_only": 0.0258137159090574
+                },
+                "path_KL_nats": null,
+                "per_step_eligible_reference_KL_contribution_nats": [
+                  0.1495767710192264,
+                  0.16826586236491986
+                ],
+                "per_step_reference_prefix_eligible_mass": [
+                  0.875,
+                  0.6867858697092337
+                ],
+                "reference_probability_mass_in_voltage_clipped_candidates_by_step": [
+                  0.0,
+                  0.0
+                ],
+                "reference_probability_mass_would_clip_at_nominal_gain_by_step": [
+                  0.8057217255423413,
+                  0.839675207761171
+                ],
+                "voltage_clipped_candidate_fraction_at_reference_prefixes_by_step": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "timed": {
+                "any_supported_reference_prefix_aborted_so_full_KL_infinite": 8,
+                "decoded_probability_mass_in_voltage_clipped_candidates_by_step_on_released_states": [
+                  0.0,
+                  0.0
+                ],
+                "expected_standard_service_reads_including_aborts": 1.875,
+                "finite_path_KL_case_count": 0,
+                "finite_path_KL_subset_mean_nats": null,
+                "model_two_token_completion_probability": 0.6616958052877979,
+                "paired_exact_gold_against_FP16": {
+                  "arm": 0.029265413780691044,
+                  "arm_minus_comparator": -0.24681921510743104,
+                  "arm_only": 0.005133428510460522,
+                  "both": 0.024131985270230527,
+                  "comparator": 0.2760846288881221,
+                  "comparator_only": 0.25195264361789155
+                },
+                "paired_exact_gold_against_nominal_same_decoder": {
+                  "arm": 0.029265413780691044,
+                  "arm_minus_comparator": -0.0047280103465310655,
+                  "arm_only": 0.029197742343790564,
+                  "both": 6.767143690048084e-05,
+                  "comparator": 0.033993424127222116,
+                  "comparator_only": 0.03392575269032164
+                },
+                "path_KL_nats": null,
+                "per_step_eligible_reference_KL_contribution_nats": [
+                  0.1134735678561233,
+                  0.12216235945840472
+                ],
+                "per_step_reference_prefix_eligible_mass": [
+                  0.875,
+                  0.6867858697092337
+                ],
+                "reference_probability_mass_in_voltage_clipped_candidates_by_step": [
+                  0.0,
+                  0.0
+                ],
+                "reference_probability_mass_would_clip_at_nominal_gain_by_step": [
+                  0.8057217255423413,
+                  0.839675207761171
+                ],
+                "voltage_clipped_candidate_fraction_at_reference_prefixes_by_step": [
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "fixed_field_offer_outcomes": {
+              "detector_outside_fraction_range": 59,
+              "endpoint_effective_read_count": 11,
+              "released": 450
+            },
+            "full_eval_oracle_sweep_assumed_charge": {
+              "modeled_effective_counts": 136314880,
+              "modeled_serial_stage_us": 35360,
+              "scheduled_modeled_reads": 520
+            },
+            "seed": 20363711
+          },
+          {
+            "count_noise_oracle_no_measured_acquisition": false,
+            "exact_decoder": {
+              "raw": {
+                "any_supported_reference_prefix_aborted_so_full_KL_infinite": 8,
+                "decoded_probability_mass_in_voltage_clipped_candidates_by_step_on_released_states": [
+                  0.0,
+                  0.0
+                ],
+                "expected_standard_service_reads_including_aborts": 1.875,
+                "finite_path_KL_case_count": 0,
+                "finite_path_KL_subset_mean_nats": null,
+                "model_two_token_completion_probability": 0.6768205749608199,
+                "paired_exact_gold_against_FP16": {
+                  "arm": 0.030318728884522965,
+                  "arm_minus_comparator": -0.2457659000035991,
+                  "arm_only": 0.012032252778193689,
+                  "both": 0.018286476106329275,
+                  "comparator": 0.2760846288881221,
+                  "comparator_only": 0.2577981527817928
+                },
+                "paired_exact_gold_against_nominal_same_decoder": {
+                  "arm": 0.030318728884522965,
+                  "arm_minus_comparator": 0.005200324804900949,
+                  "arm_only": 0.028956926588098696,
+                  "both": 0.00136180229642427,
+                  "comparator": 0.025118404079622014,
+                  "comparator_only": 0.023756601783197745
+                },
+                "path_KL_nats": null,
+                "per_step_eligible_reference_KL_contribution_nats": [
+                  0.16370871765559653,
+                  0.1558665566173915
+                ],
+                "per_step_reference_prefix_eligible_mass": [
+                  0.875,
+                  0.665193451401719
+                ],
+                "reference_probability_mass_in_voltage_clipped_candidates_by_step": [
+                  0.0,
+                  0.0
+                ],
+                "reference_probability_mass_would_clip_at_nominal_gain_by_step": [
+                  0.8057217255423413,
+                  0.839675207761171
+                ],
+                "voltage_clipped_candidate_fraction_at_reference_prefixes_by_step": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "timed": {
+                "any_supported_reference_prefix_aborted_so_full_KL_infinite": 8,
+                "decoded_probability_mass_in_voltage_clipped_candidates_by_step_on_released_states": [
+                  0.0,
+                  0.0
+                ],
+                "expected_standard_service_reads_including_aborts": 1.875,
+                "finite_path_KL_case_count": 0,
+                "finite_path_KL_subset_mean_nats": null,
+                "model_two_token_completion_probability": 0.6533841109786158,
+                "paired_exact_gold_against_FP16": {
+                  "arm": 0.03655915137535362,
+                  "arm_minus_comparator": -0.23952547751276843,
+                  "arm_only": 0.012312173676175172,
+                  "both": 0.024246977699178447,
+                  "comparator": 0.2760846288881221,
+                  "comparator_only": 0.25183765118894363
+                },
+                "paired_exact_gold_against_nominal_same_decoder": {
+                  "arm": 0.03655915137535362,
+                  "arm_minus_comparator": 0.004665845146468197,
+                  "arm_only": 0.03531861604755515,
+                  "both": 0.0012405353277984731,
+                  "comparator": 0.03189330622888542,
+                  "comparator_only": 0.030652770901086954
+                },
+                "path_KL_nats": null,
+                "per_step_eligible_reference_KL_contribution_nats": [
+                  0.1288008536695755,
+                  0.10945525920328465
+                ],
+                "per_step_reference_prefix_eligible_mass": [
+                  0.875,
+                  0.665193451401719
+                ],
+                "reference_probability_mass_in_voltage_clipped_candidates_by_step": [
+                  0.0,
+                  0.0
+                ],
+                "reference_probability_mass_would_clip_at_nominal_gain_by_step": [
+                  0.8057217255423413,
+                  0.839675207761171
+                ],
+                "voltage_clipped_candidate_fraction_at_reference_prefixes_by_step": [
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "fixed_field_offer_outcomes": {
+              "detector_outside_fraction_range": 59,
+              "endpoint_effective_read_count": 15,
+              "released": 446
+            },
+            "full_eval_oracle_sweep_assumed_charge": {
+              "modeled_effective_counts": 136314880,
+              "modeled_serial_stage_us": 35360,
+              "scheduled_modeled_reads": 520
+            },
+            "seed": 20363801
+          },
+          {
+            "count_noise_oracle_no_measured_acquisition": false,
+            "exact_decoder": {
+              "raw": {
+                "any_supported_reference_prefix_aborted_so_full_KL_infinite": 8,
+                "decoded_probability_mass_in_voltage_clipped_candidates_by_step_on_released_states": [
+                  0.0,
+                  0.0
+                ],
+                "expected_standard_service_reads_including_aborts": 1.875,
+                "finite_path_KL_case_count": 0,
+                "finite_path_KL_subset_mean_nats": null,
+                "model_two_token_completion_probability": 0.7089622848605385,
+                "paired_exact_gold_against_FP16": {
+                  "arm": 0.0255802766054274,
+                  "arm_minus_comparator": -0.25050435228269463,
+                  "arm_only": 0.007252145694099486,
+                  "both": 0.01832813091132792,
+                  "comparator": 0.2760846288881221,
+                  "comparator_only": 0.2577564979767941
+                },
+                "paired_exact_gold_against_nominal_same_decoder": {
+                  "arm": 0.0255802766054274,
+                  "arm_minus_comparator": 0.000623326122366109,
+                  "arm_only": 0.024545276495983523,
+                  "both": 0.0010350001094438775,
+                  "comparator": 0.02495695048306129,
+                  "comparator_only": 0.023921950373617416
+                },
+                "path_KL_nats": null,
+                "per_step_eligible_reference_KL_contribution_nats": [
+                  0.1612747449095153,
+                  0.18075031340033554
+                ],
+                "per_step_reference_prefix_eligible_mass": [
+                  0.875,
+                  0.6845346174490804
+                ],
+                "reference_probability_mass_in_voltage_clipped_candidates_by_step": [
+                  0.0,
+                  0.0
+                ],
+                "reference_probability_mass_would_clip_at_nominal_gain_by_step": [
+                  0.8057217255423413,
+                  0.839675207761171
+                ],
+                "voltage_clipped_candidate_fraction_at_reference_prefixes_by_step": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "timed": {
+                "any_supported_reference_prefix_aborted_so_full_KL_infinite": 8,
+                "decoded_probability_mass_in_voltage_clipped_candidates_by_step_on_released_states": [
+                  0.0,
+                  0.0
+                ],
+                "expected_standard_service_reads_including_aborts": 1.875,
+                "finite_path_KL_case_count": 0,
+                "finite_path_KL_subset_mean_nats": null,
+                "model_two_token_completion_probability": 0.6879476699111671,
+                "paired_exact_gold_against_FP16": {
+                  "arm": 0.030579591215798414,
+                  "arm_minus_comparator": -0.24550503767232365,
+                  "arm_only": 0.012812765481371585,
+                  "both": 0.017766825734426825,
+                  "comparator": 0.2760846288881221,
+                  "comparator_only": 0.25831780315369524
+                },
+                "paired_exact_gold_against_nominal_same_decoder": {
+                  "arm": 0.030579591215798414,
+                  "arm_minus_comparator": -0.0015575368043848192,
+                  "arm_only": 0.029789089762400776,
+                  "both": 0.0007905014533976376,
+                  "comparator": 0.03213712802018323,
+                  "comparator_only": 0.03134662656678559
+                },
+                "path_KL_nats": null,
+                "per_step_eligible_reference_KL_contribution_nats": [
+                  0.1260932024991448,
+                  0.1379530383074195
+                ],
+                "per_step_reference_prefix_eligible_mass": [
+                  0.875,
+                  0.6845346174490804
+                ],
+                "reference_probability_mass_in_voltage_clipped_candidates_by_step": [
+                  0.0,
+                  0.0
+                ],
+                "reference_probability_mass_would_clip_at_nominal_gain_by_step": [
+                  0.8057217255423413,
+                  0.839675207761171
+                ],
+                "voltage_clipped_candidate_fraction_at_reference_prefixes_by_step": [
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "fixed_field_offer_outcomes": {
+              "detector_outside_fraction_range": 59,
+              "endpoint_effective_read_count": 16,
+              "released": 445
+            },
+            "full_eval_oracle_sweep_assumed_charge": {
+              "modeled_effective_counts": 136314880,
+              "modeled_serial_stage_us": 35360,
+              "scheduled_modeled_reads": 520
+            },
+            "seed": 20363877
+          }
+        ],
+        "learned_weight_range_exceedances": 0,
+        "nominal_u_min_max": [
+          -8.02893624201541,
+          10.746588836572704
+        ],
+        "reference_prefix_weighted_mean_activation_inputs_over_range_per_query": 0.0,
+        "voltage_actual_clip_slots_all_prefix_rows": 0
+      }
+    },
     "next_falsifier": {
       "bench_desk_arm": {
         "approval_boundary": "A desk preregistration for owner and qualified-lab review. Physical fabrication, reagent preparation and experiments require separate approval.",
@@ -126411,10 +130212,378 @@
       "status": "bounded_CPU_and_desk_followup_candidate",
       "trigger": "Wave 37 opens a large gap between restricted FP16 and both kinetically modeled rollout arms even with complete eligibility. Voltage clipping affected thousands of candidate slots in the exact successor sweep."
     },
+    "separately_labeled_post_preregistration_top_anchor_counterfactual": {
+      "case_results": [
+        {
+          "case_id": "w37-08",
+          "summary": {
+            "actuator_mean_clip": {
+              "gold_pair_probability": 0.044524544568163064,
+              "reference_weighted_path_KL_nats": 1.8743510391260547
+            },
+            "actuator_no_clip": {
+              "gold_pair_probability": 0.5720546635903984,
+              "reference_weighted_path_KL_nats": 0.021895396059203265
+            },
+            "actuator_top_clip": {
+              "gold_pair_probability": 0.565846504067386,
+              "reference_weighted_path_KL_nats": 0.028655825658088212
+            },
+            "ideal_mean_clip": {
+              "gold_pair_probability": 0.03736800899510579,
+              "reference_weighted_path_KL_nats": 2.016684265506889
+            },
+            "ideal_top_clip": {
+              "gold_pair_probability": 0.648419472307221,
+              "reference_weighted_path_KL_nats": 0.007973755103670743
+            },
+            "raw_nominal_read": {
+              "gold_pair_probability": 0.04126415585918131,
+              "reference_weighted_path_KL_nats": 1.8911578582283464
+            },
+            "raw_top_anchored_read": {
+              "gold_pair_probability": 0.5085943814326129,
+              "reference_weighted_path_KL_nats": 0.05410398364771728
+            },
+            "reference": {
+              "gold_pair_probability": 0.6583312275698628,
+              "reference_weighted_path_KL_nats": 0.0
+            }
+          },
+          "top_clipped_slots": 1080
+        },
+        {
+          "case_id": "w37-09",
+          "summary": {
+            "actuator_mean_clip": {
+              "gold_pair_probability": 0.028259344080142215,
+              "reference_weighted_path_KL_nats": 2.1447081320012744
+            },
+            "actuator_no_clip": {
+              "gold_pair_probability": 0.6572367254075122,
+              "reference_weighted_path_KL_nats": 0.011629672313181981
+            },
+            "actuator_top_clip": {
+              "gold_pair_probability": 0.6504160729133125,
+              "reference_weighted_path_KL_nats": 0.018558617102049355
+            },
+            "ideal_mean_clip": {
+              "gold_pair_probability": 0.020582762525126298,
+              "reference_weighted_path_KL_nats": 2.4035739976638038
+            },
+            "ideal_top_clip": {
+              "gold_pair_probability": 0.6977857644261894,
+              "reference_weighted_path_KL_nats": 0.008098338652288518
+            },
+            "raw_nominal_read": {
+              "gold_pair_probability": 0.025253199543758355,
+              "reference_weighted_path_KL_nats": 2.2221836693124466
+            },
+            "raw_top_anchored_read": {
+              "gold_pair_probability": 0.6133010717077535,
+              "reference_weighted_path_KL_nats": 0.030306196079710794
+            },
+            "reference": {
+              "gold_pair_probability": 0.7080003598003844,
+              "reference_weighted_path_KL_nats": 0.0
+            }
+          },
+          "top_clipped_slots": 549
+        },
+        {
+          "case_id": "w37-10",
+          "summary": {
+            "actuator_mean_clip": {
+              "gold_pair_probability": 0.020921310511735562,
+              "reference_weighted_path_KL_nats": 1.9499983608382456
+            },
+            "actuator_no_clip": {
+              "gold_pair_probability": 0.09456341219619155,
+              "reference_weighted_path_KL_nats": 0.010498576125392706
+            },
+            "actuator_top_clip": {
+              "gold_pair_probability": 0.09399382058236437,
+              "reference_weighted_path_KL_nats": 0.01895363357509636
+            },
+            "ideal_mean_clip": {
+              "gold_pair_probability": 0.014525781484180017,
+              "reference_weighted_path_KL_nats": 2.135353448542003
+            },
+            "ideal_top_clip": {
+              "gold_pair_probability": 0.0957060403630503,
+              "reference_weighted_path_KL_nats": 0.009105028276584368
+            },
+            "raw_nominal_read": {
+              "gold_pair_probability": 0.021498304624591513,
+              "reference_weighted_path_KL_nats": 2.0365573966993504
+            },
+            "raw_top_anchored_read": {
+              "gold_pair_probability": 0.09748091474191299,
+              "reference_weighted_path_KL_nats": 0.03008835014866073
+            },
+            "reference": {
+              "gold_pair_probability": 0.09653246661400396,
+              "reference_weighted_path_KL_nats": 0.0
+            }
+          },
+          "top_clipped_slots": 784
+        },
+        {
+          "case_id": "w37-11",
+          "summary": {
+            "actuator_mean_clip": {
+              "gold_pair_probability": 0.015857958263436892,
+              "reference_weighted_path_KL_nats": 1.8444811738427451
+            },
+            "actuator_no_clip": {
+              "gold_pair_probability": 0.25041986932412447,
+              "reference_weighted_path_KL_nats": 0.017611206715574302
+            },
+            "actuator_top_clip": {
+              "gold_pair_probability": 0.24890677103437878,
+              "reference_weighted_path_KL_nats": 0.023300509081896965
+            },
+            "ideal_mean_clip": {
+              "gold_pair_probability": 0.012778106665769362,
+              "reference_weighted_path_KL_nats": 2.017500367439603
+            },
+            "ideal_top_clip": {
+              "gold_pair_probability": 0.2632153889872787,
+              "reference_weighted_path_KL_nats": 0.00676355279924496
+            },
+            "raw_nominal_read": {
+              "gold_pair_probability": 0.011658685315784182,
+              "reference_weighted_path_KL_nats": 1.9228111681149658
+            },
+            "raw_top_anchored_read": {
+              "gold_pair_probability": 0.1995357797952108,
+              "reference_weighted_path_KL_nats": 0.04004108348666305
+            },
+            "reference": {
+              "gold_pair_probability": 0.26591906766785495,
+              "reference_weighted_path_KL_nats": 0.0
+            }
+          },
+          "top_clipped_slots": 671
+        },
+        {
+          "case_id": "w37-12",
+          "summary": {
+            "actuator_mean_clip": {
+              "gold_pair_probability": 0.03537510092662791,
+              "reference_weighted_path_KL_nats": 1.88670752027691
+            },
+            "actuator_no_clip": {
+              "gold_pair_probability": 0.13130532007709605,
+              "reference_weighted_path_KL_nats": 0.008962846336680133
+            },
+            "actuator_top_clip": {
+              "gold_pair_probability": 0.13059181663359223,
+              "reference_weighted_path_KL_nats": 0.01702679357226879
+            },
+            "ideal_mean_clip": {
+              "gold_pair_probability": 0.02925504180171258,
+              "reference_weighted_path_KL_nats": 2.058693743706937
+            },
+            "ideal_top_clip": {
+              "gold_pair_probability": 0.1383053686902611,
+              "reference_weighted_path_KL_nats": 0.009107983129535126
+            },
+            "raw_nominal_read": {
+              "gold_pair_probability": 0.04307669343994819,
+              "reference_weighted_path_KL_nats": 1.8435808003516287
+            },
+            "raw_top_anchored_read": {
+              "gold_pair_probability": 0.14349791094518907,
+              "reference_weighted_path_KL_nats": 0.015327911074630829
+            },
+            "reference": {
+              "gold_pair_probability": 0.13930259075982127,
+              "reference_weighted_path_KL_nats": 0.0
+            }
+          },
+          "top_clipped_slots": 549
+        },
+        {
+          "case_id": "w37-13",
+          "summary": {
+            "actuator_mean_clip": {
+              "gold_pair_probability": 0.02603453085166019,
+              "reference_weighted_path_KL_nats": 0.9940291201898028
+            },
+            "actuator_no_clip": {
+              "gold_pair_probability": 0.034518017858677974,
+              "reference_weighted_path_KL_nats": 0.0151565021904026
+            },
+            "actuator_top_clip": {
+              "gold_pair_probability": 0.03450224200834211,
+              "reference_weighted_path_KL_nats": 0.0167155590003333
+            },
+            "ideal_mean_clip": {
+              "gold_pair_probability": 0.026014990156810882,
+              "reference_weighted_path_KL_nats": 1.0959464971370083
+            },
+            "ideal_top_clip": {
+              "gold_pair_probability": 0.03413567347010384,
+              "reference_weighted_path_KL_nats": 0.00200543338821913
+            },
+            "raw_nominal_read": {
+              "gold_pair_probability": 0.026547348850732806,
+              "reference_weighted_path_KL_nats": 0.9251473395090468
+            },
+            "raw_top_anchored_read": {
+              "gold_pair_probability": 0.032443508349297004,
+              "reference_weighted_path_KL_nats": 0.018103003092944554
+            },
+            "reference": {
+              "gold_pair_probability": 0.034164951416775724,
+              "reference_weighted_path_KL_nats": 0.0
+            }
+          },
+          "top_clipped_slots": 653
+        },
+        {
+          "case_id": "w37-14",
+          "summary": {
+            "actuator_mean_clip": {
+              "gold_pair_probability": 0.016555495565605125,
+              "reference_weighted_path_KL_nats": 1.2936552563878874
+            },
+            "actuator_no_clip": {
+              "gold_pair_probability": 0.18570784594860165,
+              "reference_weighted_path_KL_nats": 0.01679977116041908
+            },
+            "actuator_top_clip": {
+              "gold_pair_probability": 0.18346618963476566,
+              "reference_weighted_path_KL_nats": 0.023046684889858587
+            },
+            "ideal_mean_clip": {
+              "gold_pair_probability": 0.012932633879723286,
+              "reference_weighted_path_KL_nats": 1.4520798306357325
+            },
+            "ideal_top_clip": {
+              "gold_pair_probability": 0.19712259802695972,
+              "reference_weighted_path_KL_nats": 0.007092683320191792
+            },
+            "raw_nominal_read": {
+              "gold_pair_probability": 0.02229524907875807,
+              "reference_weighted_path_KL_nats": 1.2826591702141652
+            },
+            "raw_top_anchored_read": {
+              "gold_pair_probability": 0.20862343023009622,
+              "reference_weighted_path_KL_nats": 0.032082887176731655
+            },
+            "reference": {
+              "gold_pair_probability": 0.20012920966877418,
+              "reference_weighted_path_KL_nats": 0.0
+            }
+          },
+          "top_clipped_slots": 376
+        },
+        {
+          "case_id": "w37-15",
+          "summary": {
+            "actuator_mean_clip": {
+              "gold_pair_probability": 0.01913489984502315,
+              "reference_weighted_path_KL_nats": 1.2056526149409392
+            },
+            "actuator_no_clip": {
+              "gold_pair_probability": 0.10365816790202598,
+              "reference_weighted_path_KL_nats": 0.017735193723786652
+            },
+            "actuator_top_clip": {
+              "gold_pair_probability": 0.10183763291941754,
+              "reference_weighted_path_KL_nats": 0.02400846976081111
+            },
+            "ideal_mean_clip": {
+              "gold_pair_probability": 0.014516166586483649,
+              "reference_weighted_path_KL_nats": 1.332210136396886
+            },
+            "ideal_top_clip": {
+              "gold_pair_probability": 0.10423210633355327,
+              "reference_weighted_path_KL_nats": 0.0069306929329419845
+            },
+            "raw_nominal_read": {
+              "gold_pair_probability": 0.019609223578038095,
+              "reference_weighted_path_KL_nats": 1.226235443456664
+            },
+            "raw_top_anchored_read": {
+              "gold_pair_probability": 0.1144701095230884,
+              "reference_weighted_path_KL_nats": 0.03460719926646557
+            },
+            "reference": {
+              "gold_pair_probability": 0.10629715760749842,
+              "reference_weighted_path_KL_nats": 0.0
+            }
+          },
+          "top_clipped_slots": 686
+        }
+      ],
+      "clip_only_uniform_one_step_top_anchor_KL_upper_nats": 0.020913916994650193,
+      "clip_only_uniform_one_step_top_anchor_TV_upper": 0.020696737690925417,
+      "mean_over_cases": {
+        "actuator_mean_clip": {
+          "gold_pair_probability": 0.025832898076549263,
+          "reference_weighted_path_KL_nats": 1.6491979022004823
+        },
+        "actuator_no_clip": {
+          "gold_pair_probability": 0.25368300278807854,
+          "reference_weighted_path_KL_nats": 0.01503614557808009
+        },
+        "actuator_top_clip": {
+          "gold_pair_probability": 0.2511951312241949,
+          "reference_weighted_path_KL_nats": 0.021283261580050335
+        },
+        "ideal_mean_clip": {
+          "gold_pair_probability": 0.020996686511863982,
+          "reference_weighted_path_KL_nats": 1.8140052858786078
+        },
+        "ideal_top_clip": {
+          "gold_pair_probability": 0.27236530157557715,
+          "reference_weighted_path_KL_nats": 0.007134683450334578
+        },
+        "raw_nominal_read": {
+          "gold_pair_probability": 0.026400357536349065,
+          "reference_weighted_path_KL_nats": 1.6687916057358267
+        },
+        "raw_top_anchored_read": {
+          "gold_pair_probability": 0.23974338834064512,
+          "reference_weighted_path_KL_nats": 0.03183257674669056
+        },
+        "reference": {
+          "gold_pair_probability": 0.27608462888812196,
+          "reference_weighted_path_KL_nats": 0.0
+        }
+      },
+      "scope": "Post-preregistration counterfactual at fixed read field. Ideal score clipping, reconstructed actuator clipping and nominal detector/count branches are explicit. No refit of the Wave37 timed decoder. Top anchoring needs a realizable common-mode reference and carries no physical performance or calibration claim.",
+      "top_anchor_clipped_slots": 5348,
+      "wave37_receipts_sha256": "5b7c2788ebb85408f1faad6e9c68a32ce34bf2444eb1bba78cc466b34968873b"
+    },
     "source_pins": {
       "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave38_headroom_and_bench_prereg_scope.json": "2d7a15771bfc53ee53df76036900443444d444e27690c4144dfb69fb4ee3b34b"
     },
-    "status": "K64_headroom_ablation_and_benchtop_measurement_desk_scope_active"
+    "status": "frozen_K64_headroom_ablations_and_bounded_Gate_A_desk_preregistration_reproduced",
+    "verification": "The complete 64-squared joint witness was reproduced byte for byte and all non-runtime headroom fields matched. An independent decode covered 432 case/arm/read-field/decoder outcomes and confirmed 48 infinite abort-inclusive cases. The full 2,152-row planned desk ledger reproduced byte for byte and its dry arithmetic, phase split and guard checks passed.",
+    "wave37_published_commit": "053bd4bb77230a235ab68a8efe0f38788769a903"
+  },
+  "wave39": {
+    "evidence_qualified_gate_pass": false,
+    "prospective_control_scope": {
+      "frozen_comparison_candidate": [
+        "Plan a fresh same-model K64 two-step holdout and disjoint calibration inputs, with token-ID and prefix bank validation before model outcomes",
+        "Compare nominal mean-centering, the existing calibrated half-drive rule, a top-anchored arithmetic reference, and an explicitly specified upper-reserve or log-sum-exp control",
+        "Measure exact path KL and paired gold probability, eligible attempts, clipping mass under reference prefixes, and estimated readout counts on each fixed policy",
+        "Charge any proposal's common-reference observations or digital score work separately from the one-read oracle"
+      ],
+      "gates": "CPU-first. The Wave 38 benchtop protocol remains a state-identification preregistration for separate owner and qualified-lab approval. Fidelity and measured system advantage require their own evidence.",
+      "physical_headroom_question": "Freeze conservation and current law for a shared-reference model and derive the offset that it actually implements. Test finite prefactor mismatch, reference settling, rail saturation and process window bounds against the frozen range. Keep an ideal max or log-normalizer oracle distinct from any physically realizable controller.",
+      "reason": "Wave 38's frozen half-gain calibration sharply changed modeled K64 fidelity. A separately labeled top-anchored replay also recovered much of the finite-bank gold probability while clipping more lower-tail labels.",
+      "status": "prospective_CPU_followup"
+    },
+    "source_pins": {
+      "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave39_headroom_reference_scope.json": "7d505e88040a0af823df11a169ddde5611439051ebd50f93cce4efd6d30f3d2c"
+    },
+    "status": "fresh_K64_headroom_reference_CPU_followup_active"
   },
   "wave4": {
     "consolidated_evidence": {
