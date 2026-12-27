@@ -1095,7 +1095,7 @@
     "track3_fixed_hardware.py": "74b810471a1b453e0667b69bfabd41e1784fad74913a1ac51f1190202e498e0e",
     "track_a_notes.md": "653b339a0eaa8ad44a524512034b16f139b1c82ef3ff06534141441c4fd4c7e8"
   },
-  "status": "wave85_conditional_cost_crossover_one_bank_prereg_no_physical_credit",
+  "status": "wave86_unsigned_fidelity_failed_conditional_time_mux_frontiers_no_physical_credit",
   "test_scorer_sha256": "eec26f6aadf0fa4fbf51eec50f9b5075a0fe2b558e3b6526cc8b878d64c4066c",
   "verification": {
     "project_tests_passed": 242,
@@ -359644,5 +359644,562 @@
     },
     "canonical_C_verified_credit": 0,
     "physical_gates_advanced": false
+  },
+  "wave86": {
+    "status": "wave86_unsigned_fidelity_failed_conditional_time_mux_frontiers_no_physical_credit",
+    "previous_triangle_commit": "cab9f24e12555b03476cb495c9b9a68d81fe460f",
+    "source_pins": {
+      "/mnt/storage/scratch/tri6-a-counters.4mvpBq/wave86_single_rail/SHA256SUMS": "62b224625c6fff49708c91501e0c68d6ef510c81d4539948823b80beab4cc278",
+      "/mnt/storage/scratch/tri6-a-counters.4mvpBq/wave86_single_rail/wave86_scored/wave86_result.json": "d8b8a572ea62e5229429e6efd0749757135f1d339a4b3d70d8ae2420f76465fb",
+      "/mnt/storage/scratch/tri6-a-counters.4mvpBq/wave86_single_rail/SHA256SUMS.scored": "c2f60196a04f87874b94a10c5eb9ecae18adf378bd8073de468977a1443c5087",
+      "/mnt/storage/scratch/tri6-a-counters.4mvpBq/wave86_single_rail/wave86_6a_prereg.json": "42754310637beb71d66f520efa7dcf6148318917ee1a617d87dfbc9870f52ea3",
+      "/mnt/storage/scratch/tri6-a-counters.4mvpBq/wave86_single_rail/wave86_6a_result.md": "688231322827eb271f6e6b69ff0a852ab9438ed03303b2c2a6d660f321cb54af",
+      "/mnt/storage/scratch/tri6-a-counters.4mvpBq/wave86_single_rail/wave86_scored/wave86_verified_archive.json": "2a9e9626653b04d87736cee0188d43b5f7bf1f3cd4bb6bc99f01bbb728d3e27f",
+      "/mnt/storage/scratch/tri6-a-counters.4mvpBq/wave86_single_rail/wave86_scoring_timing.json": "2730ad8ee9922ceb264d8f60623cdab1cfeaf2e6d7461e041d4e4c6327df02db",
+      "/mnt/storage/scratch/tri6-b-wave86-frontier.XWZdqy/SHA256SUMS": "07ca6647d13ee06c64e70e88ef290f33602f6d22b77084955dcde7269c775df4",
+      "/mnt/storage/scratch/tri6-b-wave86-frontier.XWZdqy/SHA256SUMS.economics": "322dd4c66ab77e6f7dc4ccf1691215276eaf22ed72a7f6c08a4ed3a30a91b2e3",
+      "/mnt/storage/scratch/tri6-b-wave86-frontier.XWZdqy/wave86_frontier_compact.json": "31c72fbe02de99da4e80160feef74950ed7b1329abffd32ab6d3a24bdd837fc7",
+      "/mnt/storage/scratch/tri6-b-wave86-frontier.XWZdqy/wave86_frontier_full.json": "9fbfb7cae6fc368da49579ea49800a889d60f28a83553cae8cdd6d6d5e9023a7",
+      "/mnt/storage/scratch/tri6-b-wave86-frontier.XWZdqy/wave86_frontier_reconciliation.json": "895819cd55c7bf8378205da57acceebfbe71b83a404e6f05e22a54cb6035f23b",
+      "/mnt/storage/scratch/tri6-b-wave86-frontier.XWZdqy/wave86_frontier_report_corrected.md": "1ad278da16133f70722d1852d37318d97e269f52a019e8a9df11a839a40ed4b9",
+      "/mnt/storage/scratch/tri6-b-wave86-frontier.XWZdqy/SHA256SUMS.fifo-correction": "42d2a5e7e7ccd37bae476f8d5121ac8b5399f787aa88b8cb1062079bcb685c6b",
+      "/mnt/storage/scratch/tri6-b-wave86-frontier.XWZdqy/wave86_primary_captures_replay.json": "3a93c90a405304f799d1de3ecddb4e0f844724d7a33ddde5e8aae4b6e8391462",
+      "/mnt/storage/scratch/tri6-b-wave86-frontier.XWZdqy/wave86_b_unsigned_witness.json": "013fae88063fdf8ae51e87e0d16066f205360bdd4d796b7daab83c91a356f52b",
+      "/mnt/storage/scratch/tri6-b-wave86-frontier.XWZdqy/wave86_unsigned_conditional_price.json": "1e7f923b2212b6547be9d5d4cf4b1dd2af6a09f68293765870aca28146de65ba",
+      "/mnt/storage/scratch/tri6-b-wave86-frontier.XWZdqy/wave86_unsigned_decision.md": "5cc3eac17ba26d746749ef61eb659e2089cf19303a31ebb38a7d29ec28f03fdf",
+      "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave86_unsigned_reference_time_mux_scope.json": "3fa5c1641a968c3c4165eddea978892e8d67c7d3487edb21754b04aa1656de58",
+      "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave86_host_fresh_lock_check.json": "2326774c3231c097642cebb4605a2de6c8e6fa2b0ba3c7e9449b0e55059d5de1",
+      "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave86_host_full_reference_check.json": "2190951f373d9a76dfdf6b44a7633a916c69a3f427af3f5014190ba951b60f78",
+      "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave86_host_dual_rail_control_replay.json": "dfcfe0d3a9b4be9d4ddc145127ccb5523f1dfb7e4e18a6d97530b6c8ba76bb5d",
+      "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave86_host_primary_capture_replay.json": "9bd7dfe51a5df1aa24e32d2a6cea470835c225ce497635ffffd9faad9d9d522d",
+      "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave86_host_signed_witness_replay.json": "55d9952f5521e56828437e40c8450524fdda8ebfbdad26f230ad86cf1e6e5616",
+      "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave86_host_frontier_shape_check.json": "0ee9f6a3735ae1ebbff0a6154b98e3266df56d5283dd91d89c55c7f10dc075b5",
+      "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave86_host_offset_and_price_controls.json": "ced3552e6947da14ed2559196c59be3572ea2b0c2718bb2254619dbb72e9baf6"
+    },
+    "contract": "Fresh full-native Gemma teacher, 262144 IDs, 32 prefixes in eight distinct contexts. Floor8 signed selector and 64-site leaf.",
+    "digital_FP16_bits_recomputed": 8388608,
+    "unique_modeled_cases": 70,
+    "cpu_seconds_single_core": 375.91205414399997,
+    "scoring_limits": {
+      "P4_min": 0.8417989086130123,
+      "conditional_KL4_max_nat": 0.2777450002164069,
+      "all_attempt_KL4_max_nat": 0.45066357643355986,
+      "finite_grid_heads_each_sign_min": 32
+    },
+    "host_signed_replay": {
+      "cases": 43,
+      "witness_offers": 4128,
+      "bank_positions": 16908288,
+      "discrepancies_nat": {
+        "conditional": 5.218048215738236e-15,
+        "finite_word_conditional_difference": 1.4988010832439613e-13
+      }
+    },
+    "finite_grid_heads_in_named_controls": "Each sign, minimum across negative, nominal and positive shift.",
+    "named_accepted_P4": 0.9833306515016669,
+    "named_signal_only_P4": 0.9755031827317177,
+    "named_controls": {
+      "dual5_dose0": {
+        "worst_conditional_KL4_nat": 0.3740867255750686,
+        "worst_all_attempt_KL4_nat": 0.39089657118160925,
+        "joint_pass": false,
+        "finite_grid_heads_each_sign": 32
+      },
+      "dual5_dose0.01": {
+        "worst_conditional_KL4_nat": 0.3869032283471914,
+        "worst_all_attempt_KL4_nat": 0.403713073953732,
+        "joint_pass": false,
+        "finite_grid_heads_each_sign": 32
+      },
+      "dual5_dose0.02": {
+        "worst_conditional_KL4_nat": 0.4090853037988719,
+        "worst_all_attempt_KL4_nat": 0.42589514940541257,
+        "joint_pass": false,
+        "finite_grid_heads_each_sign": 32
+      },
+      "dual6_dose0": {
+        "worst_conditional_KL4_nat": 0.16406632126261628,
+        "worst_all_attempt_KL4_nat": 0.18087616686915692,
+        "joint_pass": true,
+        "finite_grid_heads_each_sign": 32
+      },
+      "dual6_dose0.01": {
+        "worst_conditional_KL4_nat": 0.16955501360345843,
+        "worst_all_attempt_KL4_nat": 0.18636485920999907,
+        "joint_pass": true,
+        "finite_grid_heads_each_sign": 32
+      },
+      "dual6_dose0.02": {
+        "worst_conditional_KL4_nat": 0.18671494346474052,
+        "worst_all_attempt_KL4_nat": 0.2035247890712812,
+        "joint_pass": true,
+        "finite_grid_heads_each_sign": 32
+      },
+      "dual8_dose0": {
+        "worst_conditional_KL4_nat": 0.09504637386183895,
+        "worst_all_attempt_KL4_nat": 0.11185621946837959,
+        "joint_pass": true,
+        "finite_grid_heads_each_sign": 32
+      },
+      "dual8_dose0.01": {
+        "worst_conditional_KL4_nat": 0.10246469281470215,
+        "worst_all_attempt_KL4_nat": 0.1192745384212428,
+        "joint_pass": true,
+        "finite_grid_heads_each_sign": 32
+      },
+      "dual8_dose0.02": {
+        "worst_conditional_KL4_nat": 0.12005364365160676,
+        "worst_all_attempt_KL4_nat": 0.1368634892581474,
+        "joint_pass": true,
+        "finite_grid_heads_each_sign": 32
+      },
+      "global6_full_zero": {
+        "worst_conditional_KL4_nat": 2.0111416199748335,
+        "worst_all_attempt_KL4_nat": 2.027951465581374,
+        "joint_pass": false,
+        "finite_grid_heads_each_sign": 32
+      },
+      "global7_full_zero": {
+        "worst_conditional_KL4_nat": 1.7990439969713279,
+        "worst_all_attempt_KL4_nat": 1.8158538425778685,
+        "joint_pass": false,
+        "finite_grid_heads_each_sign": 32
+      },
+      "global8_full_zero": {
+        "worst_conditional_KL4_nat": 1.7563675000015233,
+        "worst_all_attempt_KL4_nat": 1.7731773456080637,
+        "joint_pass": false,
+        "finite_grid_heads_each_sign": 32
+      },
+      "global8_full_joint0": {
+        "worst_conditional_KL4_nat": 1.7563675000015233,
+        "worst_all_attempt_KL4_nat": 1.7731773456080637,
+        "joint_pass": false,
+        "finite_grid_heads_each_sign": 32
+      },
+      "global8_full_joint0.01": {
+        "worst_conditional_KL4_nat": 2.3544425435884984,
+        "worst_all_attempt_KL4_nat": 2.371252389195039,
+        "joint_pass": false,
+        "finite_grid_heads_each_sign": 32
+      },
+      "global8_full_joint0.02": {
+        "worst_conditional_KL4_nat": 3.7986828181510335,
+        "worst_all_attempt_KL4_nat": 3.815492663757574,
+        "joint_pass": false,
+        "finite_grid_heads_each_sign": 32
+      },
+      "global8_light_joint0": {
+        "worst_conditional_KL4_nat": 0.04945411157163554,
+        "worst_all_attempt_KL4_nat": 0.06626395717817618,
+        "joint_pass": true,
+        "finite_grid_heads_each_sign": 32
+      },
+      "global8_light_joint0.01": {
+        "worst_conditional_KL4_nat": 0.7118780495918193,
+        "worst_all_attempt_KL4_nat": 0.72868789519836,
+        "joint_pass": false,
+        "finite_grid_heads_each_sign": 32
+      },
+      "global8_light_joint0.02": {
+        "worst_conditional_KL4_nat": 2.860549228921476,
+        "worst_all_attempt_KL4_nat": 2.8773590745280164,
+        "joint_pass": false,
+        "finite_grid_heads_each_sign": 32
+      },
+      "global8_exact_linear_control": {
+        "worst_conditional_KL4_nat": 0.0340097008935714,
+        "worst_all_attempt_KL4_nat": 0.05081954650011204,
+        "joint_pass": true,
+        "finite_grid_heads_each_sign": 32
+      },
+      "bank6_full_zero": {
+        "worst_conditional_KL4_nat": 3.215515724744847,
+        "worst_all_attempt_KL4_nat": 3.232325570351388,
+        "joint_pass": false,
+        "finite_grid_heads_each_sign": 32
+      },
+      "bank7_full_zero": {
+        "worst_conditional_KL4_nat": 3.137891514358813,
+        "worst_all_attempt_KL4_nat": 3.1547013599653537,
+        "joint_pass": false,
+        "finite_grid_heads_each_sign": 32
+      },
+      "bank8_full_zero": {
+        "worst_conditional_KL4_nat": 3.1498147582080973,
+        "worst_all_attempt_KL4_nat": 3.166624603814638,
+        "joint_pass": false,
+        "finite_grid_heads_each_sign": 32
+      },
+      "bank8_full_joint0": {
+        "worst_conditional_KL4_nat": 3.1498147582080973,
+        "worst_all_attempt_KL4_nat": 3.166624603814638,
+        "joint_pass": false,
+        "finite_grid_heads_each_sign": 32
+      },
+      "bank8_full_joint0.01": {
+        "worst_conditional_KL4_nat": 3.7101271820081787,
+        "worst_all_attempt_KL4_nat": 3.72693702761472,
+        "joint_pass": false,
+        "finite_grid_heads_each_sign": 32
+      },
+      "bank8_full_joint0.02": {
+        "worst_conditional_KL4_nat": 4.918061984852697,
+        "worst_all_attempt_KL4_nat": 4.934871830459237,
+        "joint_pass": false,
+        "finite_grid_heads_each_sign": 32
+      },
+      "bank8_light_joint0": {
+        "worst_conditional_KL4_nat": 0.05267300712440891,
+        "worst_all_attempt_KL4_nat": 0.06948285273094955,
+        "joint_pass": true,
+        "finite_grid_heads_each_sign": 32
+      },
+      "bank8_light_joint0.01": {
+        "worst_conditional_KL4_nat": 0.6350254857665667,
+        "worst_all_attempt_KL4_nat": 0.6518353313731073,
+        "joint_pass": false,
+        "finite_grid_heads_each_sign": 32
+      },
+      "bank8_light_joint0.02": {
+        "worst_conditional_KL4_nat": 2.4140106454865964,
+        "worst_all_attempt_KL4_nat": 2.430820491093137,
+        "joint_pass": false,
+        "finite_grid_heads_each_sign": 32
+      },
+      "bank8_exact_linear_control": {
+        "worst_conditional_KL4_nat": 0.02702047632747014,
+        "worst_all_attempt_KL4_nat": 0.043830321934010784,
+        "joint_pass": true,
+        "finite_grid_heads_each_sign": 32
+      }
+    },
+    "refined_joint_signed_brackets": {
+      "device": {
+        "pass": 0.0084375,
+        "fail": 0.00875,
+        "failing_gates_by_sign": {
+          "neg": [
+            "conditional_KL4"
+          ],
+          "nom": [
+            "conditional_KL4"
+          ],
+          "pos": [
+            "conditional_KL4"
+          ]
+        },
+        "pass_resumed": false
+      },
+      "reference": {
+        "pass": 0.00875,
+        "fail": 0.0090625,
+        "failing_gates_by_sign": {
+          "pos": [
+            "conditional_KL4"
+          ]
+        },
+        "pass_resumed": false
+      },
+      "joint": {
+        "pass": 0.0059375,
+        "fail": 0.00625,
+        "failing_gates_by_sign": {
+          "nom": [
+            "conditional_KL4"
+          ],
+          "pos": [
+            "conditional_KL4"
+          ]
+        },
+        "pass_resumed": false
+      },
+      "combined": {
+        "pass": 0.1125,
+        "fail": 0.125,
+        "failing_gates_by_sign": {
+          "neg": [
+            "conditional_KL4"
+          ],
+          "nom": [
+            "conditional_KL4"
+          ],
+          "pos": [
+            "conditional_KL4"
+          ]
+        },
+        "pass_resumed": false
+      }
+    },
+    "paired_lambda_0p4_nominal_KL4": {
+      "combined_0p4": {
+        "bank_conditional_KL4_nat": 2.1184635477938,
+        "leaf_conditional_KL4_nat": 0.4238082225289622
+      },
+      "signal_cell_only": {
+        "bank_conditional_KL4_nat": 0.8515092711428319,
+        "leaf_conditional_KL4_nat": 0.4113631580561019
+      },
+      "shared_reference_only": {
+        "bank_conditional_KL4_nat": 1.1139354115023392,
+        "leaf_conditional_KL4_nat": 0.015254172467493714
+      },
+      "post_compensated_score_only": {
+        "bank_conditional_KL4_nat": 0.07263250368034559,
+        "leaf_conditional_KL4_nat": 0.03624580685432477
+      },
+      "bank_both_only": {
+        "bank_conditional_KL4_nat": 0.14081469478630027,
+        "leaf_conditional_KL4_nat": 0.015254172467493748
+      },
+      "zero": {
+        "bank_conditional_KL4_nat": 0.03590654659966305,
+        "leaf_conditional_KL4_nat": 0.015254172467493748
+      }
+    },
+    "charge_and_inventory_examples": {
+      "bank8_light_joint0": {
+        "programmed_data_cells": 167772160,
+        "programmed_shared_reference_cells": 2621440,
+        "feature_pulses_per_offer": 8,
+        "input_polarity_phases_per_offer": 2,
+        "data_observations_per_offer": 524288,
+        "shared_reference_observations_per_offer": 8192,
+        "candidate_head_upfront_native_scores": 262144,
+        "bank_summary_positions": 4096,
+        "single_retired_leaf_label_per_accepted_offer": 1,
+        "scope": "both polarity drives independently reset and capture data plus shared reference"
+      },
+      "dual6_dose0": {
+        "programmed_data_cells": 335544320,
+        "programmed_shared_reference_cells": 0,
+        "feature_pulses_per_offer": 4,
+        "input_polarity_phases_per_offer": 1,
+        "data_observations_per_offer": 524288,
+        "shared_reference_observations_per_offer": 0,
+        "candidate_head_upfront_native_scores": 262144,
+        "bank_summary_positions": 4096,
+        "single_retired_leaf_label_per_accepted_offer": 1,
+        "scope": "inherited signed dual programmed rails in one tile sequence"
+      }
+    },
+    "unsigned_price_eligible_rows": 0,
+    "unsigned_inventory_only": {
+      "full_K_cells_including_one_reference_column_per_bank": 170393600,
+      "hypothetical_weight_dies": 12,
+      "baseline_USD_one_factor_repricing": {
+        "1": {
+          "all_else_fixed_original_USD_per_paid_attempt": 9.312400605197643e-07,
+          "only_change_weight_die_count_hypothetical_USD_per_paid_attempt": 4.912224603437784e-07,
+          "only_change_weight_die_count_ratio_USD": 7.8015589578384095,
+          "max_USD_weight_die_cost_at_target_10x_and_12_dies_all_else_fixed": 77.50249120828002,
+          "original_weight_procurement_fraction": 0.9879695251238002,
+          "original_weight_effective_reuse": 2499900003,
+          "original_weight_binding_reuse_limit": "read_drive_and_trim_cycle_limit"
+        },
+        "32": {
+          "all_else_fixed_original_USD_per_paid_attempt": 9.312400605197841e-07,
+          "only_change_weight_die_count_hypothetical_USD_per_paid_attempt": 4.912224603437982e-07,
+          "only_change_weight_die_count_ratio_USD": 2.988076050892992,
+          "max_USD_weight_die_cost_at_target_10x_and_12_dies_all_else_fixed": 28.244234133835775,
+          "original_weight_procurement_fraction": 0.9879695251237792,
+          "original_weight_effective_reuse": 2499900003,
+          "original_weight_binding_reuse_limit": "read_drive_and_trim_cycle_limit"
+        }
+      },
+      "linear_offset_subtraction_max_abs_error": 2.842170943040401e-14
+    },
+    "economics_assumptions": "Owned dual-rail full-native layout. Exact-target retention 1.0 times signal-only ceiling, CPU reference duty and power modeled, paid offers include verification and operational losses.",
+    "central_B1_capital": {
+      "USD_and_J_per_paid_offer": {
+        "usd": 9.312400605197643e-07,
+        "wall_plug_j": 0.001432982824104546
+      },
+      "weight_USD_share": 0.9879695251238002,
+      "weight_usable_repetitions": 2499900003,
+      "weight_read_write_calendar_and_reuse_caps": {
+        "read_drive_and_trim_cycle_limit": 2499900003.99984,
+        "write_and_retrim_limit": 49999299999,
+        "calendar_at_achieved_rate": 484031727073.7072,
+        "installation_reuse_cap": 100000000000
+      },
+      "active_and_calendar_attempt_rates": [
+        8969.615066161547,
+        5112.6805877120805
+      ],
+      "primary_cost_buckets_USD": {
+        "weight_die_procurement": 9.200368003679706e-07,
+        "leaf_die_procurement": 1.0001600000959353e-08,
+        "initial_program_electricity": 1.2727355194035818e-15,
+        "initial_leaf_prepare_electricity": 2.859934640797201e-18,
+        "one_time_selector_codebook_electricity": 8.746763912310718e-22,
+        "host_asset_procurement": 7.74742507144764e-10,
+        "board_asset_procurement": 3.87371253572382e-10
+      }
+    },
+    "modeled_layout_frontiers": {
+      "B1_one_request": {
+        "boards": 1,
+        "hosts": 1,
+        "weight_dies": 23,
+        "leaf_dies": 1,
+        "modeled_active_group_us": 111.48750449420787,
+        "cost_paid_offer": {
+          "usd": 9.312400605197643e-07,
+          "wall_plug_j": 0.001432982824104546
+        },
+        "conditional_duty_adjusted_ratios": {
+          "usd": 4.115266458411871,
+          "wall_plug_j": 962.1997254760257
+        },
+        "joint_at_one_um2_and_exact_target_retention_1": {
+          "max_joint_price_at_current_life_USD": 40.4360823695374,
+          "min_usable_offers_for_both_before_other_ceiling": 6182349653,
+          "min_raw_read_endurance_pulses_at_stated_price": 24730387788,
+          "J_and_USD_10x_per_offer_budgets": [
+            0.13788156799652543,
+            3.8323009857864273e-07
+          ]
+        },
+        "qualifying_area_intervals_at_100_USD_1e10_pulses": [
+          {
+            "area_interval_lower_exclusive_um2": 0.0,
+            "area_interval_upper_inclusive_um2": 0.40154708059210525,
+            "area_interval_exact_open_closed": [
+              "0",
+              "15625/38912"
+            ],
+            "whole_banks_per_weight_die_range": [
+              456,
+              4096
+            ]
+          }
+        ]
+      },
+      "B32_one_board_serial": {
+        "boards": 1,
+        "hosts": 1,
+        "weight_dies": 23,
+        "leaf_dies": 1,
+        "modeled_active_group_us": 3567.600143814652,
+        "cost_paid_offer": {
+          "usd": 9.312400605197841e-07,
+          "wall_plug_j": 0.0014329828241045463
+        },
+        "conditional_duty_adjusted_ratios": {
+          "usd": 1.5761887097025853,
+          "wall_plug_j": 368.53223457115985
+        },
+        "joint_at_one_um2_and_exact_target_retention_1": {
+          "max_joint_price_at_current_life_USD": 14.736122156783885,
+          "min_usable_offers_for_both_before_other_ceiling": 16964435802,
+          "min_raw_read_endurance_pulses_at_stated_price": 67860457518,
+          "J_and_USD_10x_per_offer_budgets": [
+            0.052810036226933976,
+            1.4678100694140358e-07
+          ]
+        },
+        "qualifying_area_intervals_at_100_USD_1e10_pulses": [
+          {
+            "area_interval_lower_exclusive_um2": 0.0,
+            "area_interval_upper_inclusive_um2": 0.13404499908491949,
+            "area_interval_exact_open_closed": [
+              "0",
+              "46875/349696"
+            ],
+            "whole_banks_per_weight_die_range": [
+              1366,
+              4096
+            ]
+          }
+        ]
+      },
+      "B32_one_board_deferred": {
+        "boards": 1,
+        "hosts": 1,
+        "weight_dies": 23,
+        "leaf_dies": 1,
+        "modeled_active_group_us": 19478.25514381465,
+        "cost_paid_offer": {
+          "usd": 9.366651793386305e-07,
+          "wall_plug_j": 0.007721771121913388
+        },
+        "conditional_duty_adjusted_ratios": {
+          "usd": 1.5670595019347695,
+          "wall_plug_j": 68.39109239726871
+        },
+        "joint_at_one_um2_and_exact_target_retention_1": {
+          "max_joint_price_at_current_life_USD": 14.146458915413904,
+          "min_usable_offers_for_both_before_other_ceiling": 17671560049,
+          "min_raw_read_endurance_pulses_at_stated_price": 70689067646,
+          "J_and_USD_10x_per_offer_budgets": [
+            0.052810036226933976,
+            1.4678100694140358e-07
+          ]
+        },
+        "qualifying_area_intervals_at_100_USD_1e10_pulses": []
+      },
+      "B32_replicated": {
+        "boards": 32,
+        "hosts": 4,
+        "weight_dies": 736,
+        "leaf_dies": 32,
+        "modeled_active_group_us": 670.763,
+        "cost_paid_offer": {
+          "usd": 9.329913671308518e-07,
+          "wall_plug_j": 0.0014385215878911224
+        },
+        "conditional_duty_adjusted_ratios": {
+          "usd": 1.5732300652768805,
+          "wall_plug_j": 367.1132687299721
+        },
+        "joint_at_one_um2_and_exact_target_retention_1": {
+          "max_joint_price_at_current_life_USD": 14.545770356685532,
+          "min_usable_offers_for_both_before_other_ceiling": 17186439346,
+          "min_raw_read_endurance_pulses_at_stated_price": 68748507215,
+          "J_and_USD_10x_per_offer_budgets": [
+            0.052810036226933976,
+            1.4678100694140358e-07
+          ]
+        },
+        "qualifying_area_intervals_at_100_USD_1e10_pulses": [
+          {
+            "area_interval_lower_exclusive_um2": 0.0,
+            "area_interval_upper_inclusive_um2": 0.13404499908491949,
+            "area_interval_exact_open_closed": [
+              "0",
+              "46875/349696"
+            ],
+            "whole_banks_per_weight_die_range": [
+              1366,
+              4096
+            ]
+          }
+        ]
+      }
+    },
+    "deferred_retention_model": {
+      "buffers": {
+        "FP16_full_score_buffers_B": 16777216,
+        "bank_codes_and_validity_buffers_B": 262144,
+        "request_epoch_and_reference_buffers_B": 2048,
+        "returned_checked_spans_B": 512
+      },
+      "peak_allocated_B": 17041920,
+      "additional_buffer_reads_B": 268800,
+      "scheduled_periodic_trim_charged_after_transaction_outside_FIFO_hold": true,
+      "oldest_offer_worst_capture_to_RAM_commit_s": 0.018598148,
+      "newest_offer_worst_capture_to_RAM_commit_s": 0.0009208630000000001,
+      "worst_FIFO_capture_to_RAM_commit_s": 0.018598148,
+      "retention_bound_s_assumed": 0.02,
+      "bytes_and_worst_FIFO_hold_fit_assumptions": true
+    },
+    "capacity_replay": {
+      "enumerated_banks_per_die": 4096,
+      "threshold_records_replayed": 48736,
+      "exact_passing_regions_replayed": 13
+    },
+    "physical_gates_advanced": false,
+    "canonical_C_verified_credit": 0
   }
 }

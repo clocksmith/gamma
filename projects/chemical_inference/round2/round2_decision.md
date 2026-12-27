@@ -29,6 +29,7 @@ The earlier canonical C_verified work prices exact silicon-verified state IDs in
 | [83](#wave-83-results) | Floor-clamped 8-bit passed the full 262,144-token head model and completed all six eight-position own-prefix traces. Widened 9-bit hit its lower converter guard at full vocabulary. | Measured the 4,096-bank RAM selector and bracketed the modeled dark wall. Physical gates remain open. |
 | [84](#wave-84-results) | Tested programmed magnitude precision and paired conductance, score, and bank error on the full native floor8 model. Repriced head timing against a stronger exact one-core CPU rival. | Desk-model noise brackets and loaded clock budgets. Physical gates remain open. |
 | [85](#wave-85-results) | Priced the full-native six-bit floor8 architecture and froze a one-bank bench protocol. Only aggressive assumptions clear the modeled dual-unit screen. | No matched physical energy, price, or verified target yield. |
+| [86](#wave-86-results) | Both unsigned offsets fail at required signed relative mismatch. Dual-rail capital and one-board B32 schedules receive a conditional cost screen. | Inventory only for unsigned. No new physical gate credit. |
 
 The matched physical test combines the [Wave 47 observation protocol](#wave-47-desk-requirements) with the [Wave 72 reference witness](#wave-72-results-and-wave-73-scope) for the K1024 head. The receiver needs independent source, arrival, ADC, guard, and checked-RAM receipts, including failed offers, reset, latency and wall-plug energy. Measured task accuracy, token-law fidelity, and exact verified state-ID yield each retain their own output and cost boundary.
 
@@ -1639,3 +1640,58 @@ The four directed stimuli each verify one positive 64-token conditional law at t
 The proposed stress cells are baseline, the Wave 84 mixed point at 1.4375% relative quenched RMS and 0.14375 nat each for score/static/read noise at baseline dark exposure 0.00025/site/window, dark-only 0.005, and their joint challenge. Use signed reference offsets −0.25, 0 and +0.25 nat. The Wave 83 dark wall of 0.006277 is a separate model result. The physical joint cell must earn its own evidence. The proposed 60 µs example window corresponds to a 14.648 ns bin and a 3.662 ns alignment budget.
 
 The protocol fixes 47,185,920 fidelity attempts and 12,582,912 guard-control attempts. The exact simultaneous intervals bound acceptance, conditional and all-attempt KL, integrity and unresolved observation, with explicit reset and device strata. Under the ideal independent planning law the scheduled counts give a 0.90 lower bound on passing the statistical design window. Missing physical support, confirmed dependence that invalidates the interval calculation, or incomplete instrumentation gives no claim. The typed RAM adapter checks the independently captured commit digest, bank, request, epoch and fate. Missing digest and unwitnessed abort remain unresolved. All seven desk checks and the independent fixture replay passed. Physical execution still requires a qualified lab and separate authorization. No full-native physical Gate A, Gate B or canonical C_verified credit advances.
+
+## Wave 86 results
+
+The full-native unsigned candidate failed the fidelity screen at both required levels of simultaneous cell and reference mismatch. Its lower storage count stays an inventory sensitivity. The dual-rail 5-bit control also failed at zero stress. The 6-bit and 8-bit dual controls passed all three registered cell-only stress levels. The one-board B32 layouts received a conditional cost and endurance screen using the existing dual-rail architecture. The central modeled price missed 10× for all four schedules. Gate A, Gate B and canonical verified-output credit remain unqualified.
+
+### Signed native-head fidelity
+
+Eight fresh contexts supplied 32 fixed Gemma 3 270M teacher prefixes covering all 262,144 native IDs. The reference used FP16 operands, binary64 contraction and one FP16 rounding. An independent full recomputation matched 8,388,608 FP16 logit words. The floor8 bank selector ran at −0.25, 0 and +0.25 nat of signed reference shift with a 64-site leaf. Each case needed 32 of 32 heads with positive analytical and finite midpoint support, P4 ≥ 0.841799, conditional KL4 ≤ 0.277745 nat and all-attempt KL4 ≤ 0.450664 nat. The 70 sampled cases finished within the CPU budget.
+
+| Program | Worst signed conditional KL4 at 0%, 1%, 2% relative mismatch, nat | Result |
+| --- | --- | --- |
+| Dual rail, 5-bit, cell only | 0.374087 / 0.386903 / 0.409085 | All fail |
+| Dual rail, 6-bit, cell only | 0.164066 / 0.169555 / 0.186715 | All pass |
+| Dual rail, 8-bit, cell only | 0.095046 / 0.102465 / 0.120054 | All pass |
+| Global offset, 8-bit, 1/16 drive, cell and reference | 0.049454 / 0.711878 / 2.860549 | Zero stress passes |
+| Bank offset, 8-bit, 1/16 drive, cell and reference | 0.052673 / 0.635025 / 2.414011 | Zero stress passes |
+| Global offset, 8-bit, full drive, cell and reference | 1.756368 / 2.354443 / 3.798683 | All fail |
+| Bank offset, 8-bit, full drive, cell and reference | 3.149815 / 3.710127 / 4.918062 | All fail |
+
+All named cases retained 32 of 32 finite-support heads at each signed point. Full-drive unsigned 6- and 7-bit controls also failed at zero stress. The exact linear arithmetic controls passed at 0.034010 nat for global and 0.027020 for bank offsets. The linear control bypassed modeled reservoir and leakage. The signed replay checked every exported witness at all three shifts, including complete bank codes, finite midpoint counts, direct draws and divergence. Independently computed spot checks covered both polarities, separate bank-common reference paths and four dual raw controls. B independently tested 42 signed panels, all FP16 reference words and 23,436 sparse capture responses.
+
+| Bank-offset 8-bit, 1/16-drive intervention | Last observed pass | First observed fail |
+| --- | ---: | ---: |
+| Cell-only relative RMS | 0.84375% | 0.875% |
+| Reference-only relative RMS | 0.875% | 0.90625% |
+| Simultaneous cell and reference relative RMS, each | 0.59375% | 0.625% |
+| Combined dose factor | 0.1125 | 0.125 |
+
+Each first failing sampled point breached conditional KL4. The combined dose factor multiplies a fixed vector with 5% cell and reference mismatch and 0.5 nat each of post-compensated score, static bank and bank-read variation. In the nominal paired isolation at factor 0.4, reference-only variation moved bank KL4 from 0.035907 to 1.113935 nat while leaf KL4 stayed 0.015254 nat. Cell-only perturbation moved those components to 0.851509 and 0.411363 nat. The shared subtraction shifts every score in its bank by the same amount. That preserves the conditional leaf law while changing the bank's log-sum-exp and selection probability.
+
+A native program inventories 170,393,600 unsigned locations with one 640-location shared reference per bank, compared with 335,544,320 dual-rail locations. Idealized whole-bank packing into 15 mm² of usable area at 1 µm² per site uses 12 and 23 weight dies, respectively. The unsigned candidate still requires two polarity phases and 532,480 aggregate data and reference receiver observations per offer. Changing only the die count reduces central cost from about $9.3124×10⁻⁷ to $4.9122×10⁻⁷ per paid offer, which gives 7.80× B1 and 2.99× B32 serial USD factors under the separate active-only CPU anchor. It leaves the actual reference receiver, calibrated subtraction, drive, reset, capture and correction burden unpriced. Zero stressed unsigned cases qualify for a matched price.
+
+### Weight ownership and B32 time-multiplexing
+
+The central dual-rail case uses one 23-weight-die layout per context. Weight-die purchase contributes 98.80% of B1 USD. The 10¹⁰ raw read-pulse allowance supports 2,499,900,003 paid offers after four inferencing pulses plus amortized re-trim checks. Write life, calendar life and the declared reuse cap each allow more. Retained exact-target yield is assumed at its full signal-only upper bound. The economic reference is the Wave 85 duty-adjusted one-core CPU comparison. All axes inherit its modeled power, duty and rate and the finite random-number scope.
+
+| Layout | Boards / hosts | Modeled active group, ms | Wall energy, mJ per paid offer | USD per paid offer |
+| --- | ---: | ---: | ---: | ---: |
+| B1 one request | 1 / 1 | 0.1115 | 1.433 | 9.3124×10⁻⁷ |
+| B32 one board, immediate selection | 1 / 1 | 3.5676 | 1.433 | 9.3124×10⁻⁷ |
+| B32 one board, deferred selection | 1 / 1 | 19.4783 | 7.722 | 9.3667×10⁻⁷ |
+| B32 replicated | 32 / 4 | 0.6708 | 1.439 | 9.3299×10⁻⁷ |
+
+The immediate schedule completes each head and leaf before the next request. The deferred schedule captures 32 heads with the same board, retains 17,041,920 B in host RAM, runs the checked B32 selector once and completes the selected leaves in sequence. The selector alone takes 360.783 µs compared with 345.088 µs for 32 B1 calls. The exact central deferred model requires roughly 18.60 ms from the oldest capture to RAM commit under an assumed 20 ms retention bound. Qualified retention, physical staging throughput, analog clocks and exact target retention still need measurement. The replicated schedule installs 736 weight dies and 32 leaf dies.
+
+| Layout | Maximum weight-die price at 1 µm² and 10¹⁰ pulses | Minimum raw read pulses at $100 and 1 µm² | Maximum area per site at $100 and 10¹⁰ pulses |
+| --- | ---: | ---: | ---: |
+| B1 one request | $40.44 | 24,730,387,788 | 0.401547 µm² |
+| B32 one board, immediate selection | $14.74 | 67,860,457,518 | 0.134045 µm² |
+| B32 one board, deferred selection | $14.15 | 70,689,067,646 | No qualifying one-board retention layout |
+| B32 replicated | $14.55 | 68,748,507,215 | 0.134045 µm² |
+
+The price axis limits these conditional joint 10× frontiers. The capacity sweep uses whole banks and recalculates packing and per-group phases at each of 4,096 capacities. Independent reconciliation reproduced 48,736 threshold records and 13 exact feasible intervals. At the central price and raw endurance, the deferred design admits only 179–296 banks per die under its board and retention constraints. Each admissible bin exceeds its allowable die count. Higher endurance can cross the arithmetic screen under the specified assumptions. No hardware price or lifetime measurements support those points yet.
+
+Keep the Wave 85 one-bank preregistration as the physical evidence path. It measures receiver fidelity, actual guard and reset behavior, and the conditions for admission to a matched cost study. A deferred board study needs a separate staged-capture hold, bandwidth and wall-energy measurement before it enters the comparison. Wave 86 supplies sampled evidence against the proposed unsigned geometry under the registered stresses. It provides no new physical or canonical credit.
