@@ -1,23 +1,26 @@
 """G3-SCREEN.md's step 0, on answers that exist. Prints counts, never an id, a message or an answer. It runs no model.
-usage: g3_count.py AUTHOR KEY.json ONCE HASHES
+usage: g3_count.py AUTHOR SEED MADE LESSONS ONCE HASHES
 
-AUTHOR holds desk.py. ONCE is quick.py's folder step-1/once with short_shown and facts. HASHES is the published ANSWERS.sha256.
+AUTHOR holds desk.py, SEED is the file with the secret word, MADE is build.py's folder with key.json, and LESSONS lessons.py's with train.jsonl. ONCE is quick.py's folder step-1/once with short_shown and facts. HASHES is the published ANSWERS.sha256.
 The program is three decision trees, one for each value of the answer, grown on checked answers alone. Nobody writes a rule for it.
+Its lessons are the LoRA's 1,200, or 300 or 100 of them, with their true facts. The trees decide the test from Inkling's readings.
 """
 from collections import Counter
+from hashlib import sha256
 import json
 from pathlib import Path
 import random
 import sys
 
-from build import line
+import build
 from read import facts, hashes, marked, need, sha
 
 HERE = Path(__file__).resolve().parent
 KEYS = ('days', 'channel', 'receipt', 'member', 'handoff', 'used', 'box', 'kind', 'price')
 NUMBERS, VALUES = dict(days=14, price=60), ('action', 'fee', 'sign')
 LESSONS, LIBRARIES, ENOUGH = 300, 100, 20  # what the rule reads
-BESIDE = {100: 100, 1200: 10}  # lessons: libraries. Reported, and decides nothing
+ALL, HELD = 1200, 32  # lessons.py's COUNT and HELD
+BESIDE = {100: 100, ALL: 1}  # lessons: libraries. Reported, and decides nothing
 
 
 def hit(test, case):
@@ -69,17 +72,28 @@ def clean(found):
     return found if all(good(k, v) for k, v in found.items()) else None
 
 
-def learned(desk, count, libraries, readings, key):
-    """Right answers of 32, as means over the libraries: the program's, and the nearest lesson's if it is copied."""
+def lessons(desk, seed, made, taught):
+    """The LoRA's 1,200 lessons with their facts, by lessons.py's own draws, and only if they give the test and the lessons that were built. No case of the test or of the solved messages is among them, and none twice."""
+    secret, seen = seed.read_text().strip(), set()
+    rng = lambda name: random.Random(sha256(f'{secret}/{name}'.encode()).hexdigest())
+    ask = lambda c: build.BARE + build.MARK + c['message'] + build.END
+    build.cases(desk, rng('solved'), 'A', build.SOLVED, seen, spread=True)
+    tested = build.cases(desk, rng('test'), 'B', sum(build.STEPS), seen)
+    asked = [json.loads(x) for n in (1, 2, 3) for x in (made/f'step-{n}/requests.jsonl').read_text().splitlines()]
+    need([ask(c) for c in tested] == [r['messages'][0]['content'] for r in asked], 'not the test that was built')
+    found = build.cases(desk, rng('lessons'), 'A', ALL + HELD, seen)[HELD:]
+    rows = [json.loads(x) for x in taught.read_text().splitlines()]
+    need([(ask(c), build.line(c['right'])) for c in found] == [(r['ask'], r['answer']) for r in rows], 'not the lessons that were built')
+    nine = lambda c: tuple(c['facts'][k] for k in KEYS)
+    need(len({nine(c) for c in found}) == ALL and not {nine(c) for c in found} & {nine(c) for c in tested}, 'a case occurs twice')
+    return [c['facts'] for c in found], [c['right'] for c in found]
+
+
+def learned(taught, count, libraries, readings, key):
+    """Right answers of 32, as means over the libraries: the program's, and the nearest lesson's if it is copied. A library is `count` different ones of the lessons taught."""
     program = nearest = 0
-    met = {line(r) for r in readings.values() if r}
     for n in range(libraries):
-        rng, cases = random.Random(f'g3/{count}/{n}'), []
-        while len(cases) < count:
-            case = desk.draw(rng)
-            if line({k: case[k] for k in KEYS}) not in met:  # no lesson is a case of the test
-                cases.append(case)
-        answers = [desk.decide(c) for c in cases]
+        cases, answers = zip(*random.Random(f'g3/{count}/{n}').sample(list(zip(*taught)), count))
         trees = {v: grow(cases, [a[v] for a in answers]) for v in VALUES}
         for i, r in readings.items():
             if r:
@@ -88,10 +102,10 @@ def learned(desk, count, libraries, readings, key):
     return dict(program=program/libraries, nearest_lesson_copied=nearest/libraries)
 
 
-def main(author, key, once, published):
+def main(author, seed, folder, given, once, published):
     sys.path.insert(0, str(author))
     import desk
-    made, pinned = hashes(HERE/'MADE.sha256'), hashes(published)
+    made, pinned, key = hashes(HERE/'MADE.sha256'), hashes(published), folder/'key.json'
     need(sha(key) == made['key.json'] and sha(author/'desk.py') == made['author/desk.py'], 'another key or judge')
     ids, whole, rows = [f'desk-{i:03}' for i in range(32)], json.loads(key.read_text()), {}
     key = {i: whole[i] for i in ids}
@@ -100,11 +114,15 @@ def main(author, key, once, published):
         need(pinned[f'step-1/once/{arm}'] == sha(file), f'{arm}: not the answers whose hash was published')
         rows[arm] = {r['id']: r['answer'] for r in map(json.loads, file.read_text().splitlines())}
         need(set(rows[arm]) == set(ids), f'{arm}: other messages')
+    for n in (1, 2, 3):
+        need(sha(folder/f'step-{n}/requests.jsonl') == made[f'step-{n}/requests.jsonl'], 'other requests')
+    need(sha(given/'train.jsonl') == made['lora-train/data/train.jsonl'], 'other lessons')
+    taught = lessons(desk, seed, folder, given/'train.jsonl')
     readings = {i: clean(facts(rows['facts'][i])) for i in ids}
-    table = {n: learned(desk, n, k, readings, key) for n, k in sorted({LESSONS: LIBRARIES, **BESIDE}.items())}
+    table = {n: learned(taught, n, k, readings, key) for n, k in sorted({LESSONS: LIBRARIES, **BESIDE}.items())}
     out = dict(right_of_32={a: sum(marked(desk, a, r[i]) == key[i] for i in ids) for a, r in rows.items()}, readings_used=sum(bool(r) for r in readings.values()),
                learned_from={n: {k: round(v, 2) for k, v in t.items()} for n, t in table.items()},
-               said='dead: a program learned from the same lessons already does too well' if table[LESSONS]['program'] >= ENOUGH else 'go on to step 1')
+               said='stop: we decline to spend an hour on this design here' if table[LESSONS]['program'] >= ENOUGH else 'go on to step 1')
     print(json.dumps(out, indent=1))
     return out
 

@@ -9,6 +9,7 @@ import g3_count
 
 ENDS = {x: dict(action=x, fee='none', sign='none') for x in ('ask', 'decline')}
 read = lambda reply: json.loads(reply)
+write = lambda facts, rng, bank: f'{bank} {rng.random()} {json.dumps(facts)}'  # stands in for a message
 
 
 def decide(f):
@@ -49,11 +50,15 @@ def draw(rng, missing=.03):
 
 
 if __name__ == '__main__':
-    import sys
-    me, rng = sys.modules['__main__'], random.Random(5)
+    rng = random.Random(5)
     cases = {i: draw(rng) for i in range(400)}
-    key = {i: decide(c) for i, c in cases.items()}
+    key, barred, pool = {i: decide(c) for i, c in cases.items()}, {json.dumps(c) for c in cases.values()}, {}
+    while len(pool) < 1200:  # no case twice, and none of those asked
+        case = draw(rng)
+        if json.dumps(case) not in barred:
+            pool[json.dumps(case)] = case
+    taught = [*pool.values()], [*map(decide, pool.values())]
     print('True facts, made-up cases. Share right, mean over libraries')
-    for count, libraries in ((32, 20), (100, 20), (300, 20), (1200, 4)):
-        t = g3_count.learned(me, count, libraries, cases, key)
+    for count, libraries in ((32, 20), (100, 20), (300, 20), (1200, 1)):
+        t = g3_count.learned(taught, count, libraries, cases, key)
         print(f"{count:5} lessons: program {t['program']/400:.0%}, nearest lesson copied {t['nearest_lesson_copied']/400:.0%}", flush=True)
