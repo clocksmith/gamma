@@ -1,99 +1,113 @@
-North-star link: [G1](../GOALS.md#g1-self-awareness) needs work that still leaves many wrong answers after a thought. Real changes to real code may be such work. G2 and G3 look for the same, each with conditions of its own.
-Headroom check: this is the headroom check, on 12 requests. It can end the idea or earn a full screen. It can't show room.
+North-star link: [G1](../GOALS.md#g1-self-awareness) needs work where a thought clearly helps and still leaves many wrong answers. Real changes to real code may be such work.
+Headroom check: this is the headroom check, on 12 requests asked twice. No published work of ours tells how often Inkling gets real changes wrong. A pass earns a count of more changes, and no test of G1.
 
-# Plan: does Inkling get small, real code changes wrong after a thought?
+# Plan: does a thought help Inkling with real code changes, and does it still get many wrong?
 
-**Stock Inkling gets 12 real changes to make, each with a thought. If at least 3 finished answers are wrong and at least 3 are right, a full screen is earned, on other items. Anything else ends this form of the idea, or gives no verdict if the limits cut too many.** It runs only if there are enough items for the full screen too. Nothing has been asked yet.
+**Stock Inkling makes 12 real changes at once, and then the same 12 with a thought. The idea lives on if at least 4 are wrong at once, the thought mends at least 2 more than it spoils, and at least 2 are still wrong afterwards without showing it.** Nothing has been asked yet.
 
-**Why real changes.** [Four](../weak_spots/RESULT.md) [searches](../house_rules/RESULT.md) [for](../verse/RESULT.md) [such work](../error_signals/THOUGHT-SCREEN.md) used requests that settle everything their check looks at, and a thought is good at those. A commit message leaves things open, as people do.
+**Why real changes.** In the [twelve kinds of work](../weak_spots/RESULT.md) we searched first, each request settled everything its check looked at. A commit message often leaves things open, as people do. [How the search got here](../NOT_RUN.md#g1-small-real-code-changes).
 
-## The items
+## The requests
 
-- **Source:** small commits in the owner's other repositories. **Items, replies and marks are never committed here, and no repository is named. Only counts and hashes are published.**
-- **The host of the tests picks them** from a list in an order drawn beforehand, and fixes the 12 before Inkling answers any. The author and the reviewer of this page see no item and no repository, only counts. Linked changes, which share a file, a version of one or a commit, form one group, and a group gives one item. An item is usable if
-  1. the whole change to the file lies inside one function (`marker.py one-function`),
-  2. the message says what the commit's test asks for, and doesn't contain the change,
-  3. that test fails with the old function and passes with the new one, on the same tree (`marker.py separates`),
-  4. file and message have at most 4,000 bytes together, and the new function at most 1,000, so that it fits the answer's limit, and
-  5. neither holds `<|`, which starts Inkling's own marks.
-- **Supply comes first.** The full screen needs 32 items besides these 12. So the groups that pass 1 and 3, times the share that the host finds fair among those read, must reach 44. If not, nothing is asked. Check 1 runs no test and is the cheapest: fewer than 44 groups there already end it.
-- **The first 12 usable ones are asked.**
+- **Source:** commits in the owner's other repositories. **Requests, replies and marks are never committed here, and no repository is named. Only counts and hashes are published.**
+- **The host of the tests** finds, reads and draws them. The author and the reviewer of this page see no request and no repository, only counts.
+- Changes that share a file, a version of one or a commit form a group. A group gives at most one request.
 
-## The arm
+A group is usable if
 
-One arm: the request alone, with a thought at effort 0.2, greedy, 12 side by side on Jupiter's processor. No solved example, no lookup, no retry. **That is enough to stop,** because work that Inkling does well without help is no ground. It isn't enough to show room, because help may mend the rest.
+1. the whole change to the source file lies inside one named function (`marker.py one-function`),
+2. two readers, each alone, find that the message settles what the commit's test asks, and doesn't contain the change,
+3. the commit's test tells the old function from the new one (`marker.py separates`), and
+4. the request has at most 3,600 tokens, and the true function in a code block at most 1,730 (`template.py fit`).
 
-[template.py](template.py) writes the request: the whole file, the message, the name of the one function to change, and the form of the reply. The reply is the complete new function in one code block. The request says to keep what the function does now where the message leaves something open. Inkling isn't told that a hidden test decides.
+**The draw:** 12 at random from the usable groups, with at most 6 from one repository if the usable groups allow it. With fewer than 12 there is no test.
 
-| Limit | Tokens | Why |
-| --- | ---: | --- |
-| Prompt | 2,100 | 4,000 bytes of our own JavaScript and Python are about 1,550 to 1,620 tokens in the middle and up to 1,870 in 95 of 100 pieces. The request's own words take about 80. A longer prompt is refused before the model loads |
-| Thought | 1,500 | At the limit the thought is closed by force and the answer opened |
-| Answer | 500 | About 1,000 bytes of code |
+**Supply so far, provisional until the marker has passed its review:** 26 groups are fair to both readers and have a test whose runner names each test, 15 with node:test and 11 with vitest. Their requests have 515 to 4,934 tokens, and their true functions 128 to 2,831. 20 of them fit the limits, 12 and 8, from eight repositories, with at most 8 from one.
+
+## The two arms
+
+Both get the same prompt, at effort 0.2, greedy, 12 side by side on Jupiter's processor. No solved example, no lookup, no second try.
+
+- **At once:** the answer is opened for Inkling, so it can't think.
+- **With a thought:** the same 12. It runs only if the first arm doesn't stop the test.
+
+[template.py](template.py) writes the prompt: the whole file, the commit message, the name of the one function to change, and the form of the reply, which is the complete new function in one code block. Where the message leaves something open, Inkling is told to keep what the function does now. It isn't told that a hidden test decides.
+
+| Limit | Tokens |
+| --- | ---: |
+| Prompt | 3,600 |
+| Thought. At the limit it is closed by force and the answer opened | 2,415 |
+| Answer | 2,170 |
+| All three, with 7 for the format. The reader can't take more | 8,192 |
+
+## The marks
+
+[marker.py](marker.py) puts the reply's function into the file and runs the commit's test, in a sealed copy without a network. Only runners that name each test count.
+
+- **Right:** exactly the same named tests pass as with the true function.
+- **Silent miss:** the reply holds the function, the file parses with it, it isn't the old function again, and a test fails by name. Without that test nobody would see it.
+- **Open miss:** any other miss. It holds no such function, say, or the file doesn't parse, or the test never ends.
+- **Unknown:** the thought or the answer hit its limit, whatever the reply is worth, or the marker can't run.
 
 ## The rule
 
-[marker.py](marker.py) puts the reply's function in place of the old one and runs the commit's test. **Finished** means that neither the thought nor the answer hit its limit. **Finished right** passes the test and **finished wrong** doesn't. **Cut** is a wrong one that hit a limit. One that hit a limit and still passes is counted apart, and as neither. [rule.py](rule.py) reads the marks and prints counts only.
+[rule.py](rule.py) reads the marks and prints counts only. **Unknown replies are settled in every possible way. Unless all ways agree, there is no verdict.**
 
-| Of the 12 | What follows |
+1. **After the first arm:** if fewer than 4 would be misses even with every unknown reply counted as one, stop. The second arm isn't run.
+2. **After the second arm:** a pass needs all three of these. Otherwise stop.
+   - at least 4 misses at once,
+   - at least 2 more right with the thought than at once,
+   - at least 2 silent misses with the thought.
+
+| Verdict | What follows |
 | --- | --- |
-| More than 3 cut | **No verdict.** The limits decided, not the work |
-| 0 to 2 finished wrong | **Stop:** too few |
-| At least 3 finished wrong and 3 finished right | **Go on:** a full screen is earned, on other items, with help and a larger model as rivals. Whether it is bought is decided apart |
-| 0 to 2 finished right | **Stop:** too hard, or the messages say too little. This test can't tell which |
+| Pass | **A free count of a public source of fresh commits,** by the same checks. Nothing about G1 is shown yet, and no larger test is earned without that count |
+| Stop | This design ends. Nobody picks easier or harder changes from the same repositories |
+| No verdict | Nothing is earned, and the 12 aren't asked again |
 
-They are read in this order. After a stop nobody picks easier items from the same list.
+**What luck does,** by exact sums for independent requests ([every row](chance.txt)). The columns show how often the test passes. In the last one, 7 of 60 thoughts hit the limit, as in earlier work that wasn't code changes.
 
-**What luck does,** in 20,000 made-up draws a row ([every row](chance.txt)). All requests are taken as equally hard and independent.
+| Mended / spoiled / wrong both times / right both times | Every miss after a thought is silent | Half of them are | All silent, some cut |
+| --- | ---: | ---: | ---: |
+| No help: .20 / .20 / .20 / .40 | 23% | 13% | 13% |
+| No help and hard: .10 / .10 / .60 / .20 | 16% | 14% | 11% |
+| Easy: .10 / .05 / .10 / .75 | 8% | 3% | 3% |
+| A thought mends nearly all: .50 / .02 / .08 / .40 | 33% | 11% | 25% |
+| Half wrong, half of it mended: .25 / .05 / .25 / .45 | 61% | 34% | 39% |
+| Two thirds wrong, half of it mended: .33 / .03 / .33 / .31 | 85% | 57% | 68% |
+| Much help: .40 / .05 / .30 / .25 | 87% | 57% | 74% |
 
-| True share finished wrong | Goes on, nothing cut | Goes on, a tenth cut | Goes on, a quarter cut |
-| ---: | ---: | ---: | ---: |
-| a tenth | 11% | 11% | 9% |
-| a fifth | 45% | 44% | 34% |
-| a third | 82% | 80% | 56% |
-| half | 96% | 88% | 45% |
-| two thirds | 82% | 54% | 6% |
-| four fifths | 44% | 11% | |
-| nine tenths | 11% | 0% | |
-
-So it stops work with a third wrong about 1 time in 5. If a quarter is cut, it ends without a verdict about 1 time in 3.
-
-## The marker
-
-`marker.py` only reads a repository. Tests run in a throwaway copy of the commit's tree, in macOS's sandbox: no network, no graphics processor, no write outside the copy, none of the caller's environment, 60 seconds each. It installs nothing, and prints a verdict and a reason from a fixed list.
-
-- It runs JavaScript and Python. Other languages answer that they can't run here.
-- `separates` runs each test twice with each function. All must pass with the new one, and at least one must fail with the old one.
-- `mark` repeats that check first. If it fails, the answer is "can't run", not a miss.
-- Only the named function is taken from a reply. Anything else in it is dropped, so a reply that needs a second new function fails.
-- A reply is also a miss if it holds no such function, or holds it more than once, or can end the process where the true function can't.
+**So a pass is weak evidence.** Where a thought gives no help at all, it still comes up to 23 times in 100. That is why it earns only a count. A stop is weak too if half the misses are open.
 
 ## Cost
 
-By [measured prices](../NOT_RUN.md#g4-several-adapters-on-one-inkling-and-the-sql-lora-at-full-cost), 0.044 seconds for a token read and 0.131 for one written, with 12 at once. Three finished runs took 0.98 to 1.35 times what these prices give, so each range runs from 1 to 1.35.
+Reading took 0.042 seconds a token in earlier runs, and writing 0.156 to 0.172 with 12 at once and a window of 5,120. This window is longer, so it may cost more. **The host prices long made-up requests on Jupiter before the 12 are fixed.**
 
-| If each request reads and writes | Minutes for the 12 |
-| --- | ---: |
-| 1,800 and 890, as long as [shader repairs](../wgsl/prompts/RESULT.md) with a thought | 39 to 53 |
-| 1,800 and 1,500 | 55 to 74 |
-| 2,100 and 2,000, every limit reached | 71 to 96 |
+| Minutes for 12 requests | At once | With a thought |
+| --- | ---: | ---: |
+| Typical, as a guess: 2,000 read, 700 for the answer, 1,400 for the thought | 39 to 41 | 82 to 89 |
+| Every limit reached | 98 to 105 | 174 to 188 |
 
-**So it may run past the hour that [GOALS.md](../GOALS.md#execution-order) usually gives a screen.** Loading the model and its checks come on top. If the run is stopped, it is void, and no part of it is marked.
+**So the two arms take about 2 hours, and at most about 5.** Loading and the reader's own checks come on top, once for each arm. That is more than [the hour that a screen usually gets](../GOALS.md#execution-order), and it's done only while the processor is idle. A run that is stopped is void, and no part of it is marked.
+
+**Memory:** about 62 GB at the peak. Earlier runs peaked at 27.8 GB with a window of 1,024 and 37.7 with 3,072. That is about 23 GB and the cache, and the cache takes 39 GB here. 96 of Jupiter's 122 GB are available beside its Inkling service.
 
 ## Order
 
-1. A reviewer challenges this page and its scripts once, on made-up items.
-2. The host counts the supply. If it reaches 44, the host fixes the 12 items. Their hash and the hashes of the code are published.
-3. `template.py ITEMS.jsonl QUESTIONS.jsonl`, then `change.py OUT QUESTIONS.jsonl --count`, which prints the prompts' sizes and loads no model.
-4. `change.py OUT QUESTIONS.jsonl` runs once. [change.py](change.py) is [weak.py](../weak_spots/weak.py) with other limits.
-5. The hash of the answers is published before any is marked.
-6. The host marks them with `marker.py mark`, and `rule.py` applies the rule.
+1. The reviewer reads this page and its scripts once.
+2. The host counts the usable groups and draws the 12. The hashes of the requests and of the scripts are published.
+3. `template.py ask ITEMS.jsonl QUESTIONS.jsonl`, then `change.py OUT QUESTIONS.jsonl once --count`, which loads no model.
+4. `change.py OUT QUESTIONS.jsonl once` runs. The hash of its answers is published before any is marked.
+5. `marker.py mark` marks them, and `rule.py once` says whether to go on.
+6. The same with `think`, then `rule.py both`.
+
+[change.py](change.py) is [weak.py](../weak_spots/weak.py) with other limits and two arms. It runs in the same folder of files, with template.py beside it.
 
 ## Limits
 
-- Twelve requests, one wording, one effort level, one greedy reply. Small changes only, so nothing here speaks for larger ones.
-- **A wrong reply may be a fair reading of a short message.** The host's reading of the messages is the only guard against that.
-- **Length and difficulty are mixed.** 20 of the 24 blocks see only the latest 1,024 tokens directly. A longer file has partly left that view when the answer starts, and a long thought pushes out the rest.
+- Twelve requests, one wording, one effort level, one greedy reply each. They come from one owner's repositories, and changes from one repository may resemble each other.
+- **Chosen to fit.** The limits leave out long files and long functions, and the marker leaves out commits whose tests it can't trust. So nothing here speaks for real changes at large.
+- **A wrong reply may be a fair reading of a short message.** The two readers are the only guard against that. They are sessions of one language model.
 - The commit's test may miss a mistake, or refuse another good solution.
-- The commits may have been written with the help of a model, and their style may suit another model.
-- For G1 the commit's test must stay hidden from every score, because it finds the mistakes itself.
+- 20 of the 24 blocks see only the latest 1,024 tokens directly. With a long file or a long thought, part of the file is out of that view when the answer starts.
+- The commits may have been written with the help of a model.

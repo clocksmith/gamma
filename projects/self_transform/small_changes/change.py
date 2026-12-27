@@ -1,20 +1,22 @@
-"""PLAN.md's one arm: stock Inkling gets each request alone, with a thought. usage: change.py OUT QUESTIONS.jsonl [--count]
+"""One of PLAN.md's two arms: stock Inkling gets each request alone, at once or with a thought. usage: change.py OUT QUESTIONS.jsonl once|think [--count]
 
-It is ../weak_spots/weak.py with other limits, and runs in the same folder of files. QUESTIONS comes from template.py. No test, true change or mark enters this process.
+It is ../weak_spots/weak.py with other limits and two arms, and runs in the same folder of files, with template.py beside it. QUESTIONS comes from
+template.py. No test, true change or mark enters this process. The two arms run apart, because the second may not be needed.
 """
 import argparse
 from pathlib import Path
 
 import generate
 import quick
+from template import ANSWER, REQUEST, THOUGHT
 import worker
 
-READ, THOUGHT, ANSWER = 2100, 1500, 500  # the most tokens of a prompt, a thought and an answer
-worker.WINDOW, worker.ANSWER, generate.LANES = READ + THOUGHT + ANSWER + 7, ANSWER, 12  # quick.prompt refuses a longer prompt, so every thought has its whole room
-worker.ARMS = dict(think=(False, False, THOUGHT))  # no solved example, and the answer isn't opened
+worker.WINDOW, worker.ANSWER, generate.LANES = REQUEST + THOUGHT + ANSWER + 7, ANSWER, 12  # 8,192, the reader's longest window
+ARMS = dict(once=(False, True, 0), think=(False, False, THOUGHT))  # no solved example. `once` has its answer opened, so that it can't think
 
 
 def prompt(tok, row, arm):
+    """The same prompt in both arms. One over REQUEST is refused in both, so every thought has its whole room."""
     return quick.prompt(tok, dict(id=row['id'], messages=[dict(role='user', content=row['spec'])]), worker.LEVEL, worker.WINDOW, ANSWER + THOUGHT)
 
 
@@ -23,5 +25,8 @@ if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('output', type=Path)
     p.add_argument('questions', type=Path)
+    p.add_argument('arm', choices=ARMS)
     p.add_argument('--count', action='store_true', help='print the prompt sizes and stop before the model loads')
-    worker.execute(p.parse_args())
+    args = p.parse_args()
+    worker.ARMS = {args.arm: ARMS[args.arm]}
+    worker.execute(args)

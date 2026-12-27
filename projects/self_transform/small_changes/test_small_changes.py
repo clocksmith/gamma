@@ -1,9 +1,12 @@
 """template.py and rule.py on made-up items. No item of the test is opened. usage: python3 test_small_changes.py"""
 import contextlib
 import io
+import itertools
 import json
 from pathlib import Path
+import random
 import tempfile
+import types
 import unittest
 
 import rule
@@ -32,9 +35,7 @@ class Requests(unittest.TestCase):
 
     def test_refusals(self):
         self.assertIsNone(template.refused(ITEM))
-        room = template.BYTES - len(ITEM['message'])
-        self.assertIsNone(template.refused(ITEM | dict(file='area'.ljust(room, 'x'))))
-        for bad in (dict(file='area'.ljust(room + 1, 'x')), dict(file='area'.ljust(room - 1, 'x') + 'é'), dict(name='volume'), dict(message=' '), dict(file='area <|end_message|>'), dict(id='src/a.js'), dict(test='x'), dict(language='')):
+        for bad in (dict(name='volume'), dict(message=' '), dict(file='area <|end_message|>'), dict(id='src/a.js'), dict(test='x'), dict(function='x'), dict(language='')):
             self.assertTrue(template.refused(ITEM | bad), bad)
 
     def test_the_file(self):
@@ -43,45 +44,108 @@ class Requests(unittest.TestCase):
             write = lambda rows: items.write_text(''.join(json.dumps(r) + '\n' for r in rows))
             rows = [ITEM | dict(id=f'item-{n}') for n in range(12)]
             write(rows)
-            _, shown = quiet(template.main, items, out)
+            _, shown = quiet(template.write, items, out)
             made = [json.loads(x) for x in out.read_text().splitlines()]
             self.assertEqual((shown, [r['id'] for r in made]), ('12 requests\n', [r['id'] for r in rows]))
             self.assertTrue(all(set(r) == {'id', 'spec', 'code', 'shown'} and len(r['shown']) == 3 for r in made))  # what the worker checks
-            for bad in (rows[:11], rows[:11] + rows[:1], rows + rows[:1], rows[:11] + [ITEM | dict(name='SECRET')]):
+            for bad in (rows[:11], rows[:11] + rows[:1], rows + rows[:1], rows[:11] + [ITEM | dict(name='SECRET')], rows[:11] + [ITEM | dict(id='item-11', function='SECRET')]):
                 write(bad)
                 with self.assertRaises(SystemExit) as stop:
-                    template.main(items, out)
+                    template.write(items, out)
                 self.assertNotIn('SECRET', str(stop.exception))
+
+    def test_the_limits_fill_the_window(self):
+        self.assertEqual(template.REQUEST + template.THOUGHT + template.ANSWER + 7, 8192)
+        self.assertLess(template.FUNCTION, template.ANSWER)
+
+
+def by_hand(known, known2):
+    """The verdict from lists of replies, where every unknown one is tried as each thing that it could be."""
+    ways = lambda replies, could: itertools.product(*(could if x == 'unknown' else (x,) for x in replies))
+    said = {sum(x != 'right' for x in a) >= 4 and sum(x == 'right' for x in b) - sum(x == 'right' for x in a) >= 2 and sum(x == 'silent' for x in b) >= 2
+            for a in ways(known, ('right', 'open')) for b in ways(known2, ('right', 'silent', 'open'))}
+    return 'none' if len(said) == 2 else 'pass_' if said == {True} else 'stop'
+
+
+def agrees(module):
+    """Is every verdict the one found by hand? Few unknown replies, so that all of them can be tried."""
+    rng = random.Random(5)
+    for _ in range(1500):
+        # near the lines, where a small fault shows
+        right, right2 = rng.randint(5, 10), rng.randint(6, 12)
+        a, b = ['right']*right + ['open']*(12 - right), ['right']*right2 + [rng.choice(('silent', 'silent', 'open')) for _ in range(12 - right2)]
+        for x in (a, b):
+            for k in rng.sample(range(12), rng.choice((0, 0, 1, 2))):
+                x[k] = 'unknown'
+        n = lambda x, k: x.count(k)
+        if module.verdict(n(a, 'right'), n(a, 'unknown'), n(b, 'right'), n(b, 'silent'), n(b, 'unknown')) != by_hand(a, b) or module.needed(n(a, 'right')) != (12 - n(a, 'right') >= 4):
+            return False
+    return True
 
 
 class Rule(unittest.TestCase):
-    def test_lines(self):
-        go = [w for w in range(13) if rule.verdict(12 - w, w, 0).startswith('go on')]
-        self.assertEqual(go, list(range(3, 10)))
-        self.assertEqual([rule.verdict(12 - 3 - c, 3, c)[:2] for c in range(5)], ['go', 'go', 'go', 'go', 'no'])
-        self.assertEqual([rule.verdict(r, 5, 2)[:4] for r in (2, 3)], ['stop', 'go o'])  # some right only after a cut
+    def test_the_verdict(self):
+        self.assertTrue(agrees(rule))
 
-    def test_counts(self):
-        def read(kinds, marks=None):
-            with tempfile.TemporaryDirectory() as folder:
-                a, m = Path(folder)/'a', Path(folder)/'m'
-                a.write_text(''.join(json.dumps(dict(id=f'item-{n}', answer='SECRET', ended=k != 'answer cut', think=dict(started=k != 'none', closed=k not in ('none', 'thought cut')))) + '\n' for n, (k, _) in enumerate(kinds)))
-                m.write_text(json.dumps(marks or {f'item-{n}': r for n, (_, r) in enumerate(kinds)}))
-                out, shown = quiet(rule.main, a, m)
-                self.assertNotIn('SECRET', shown)
-                self.assertNotIn('item-', shown)
+    def test_the_lines(self):
+        for args, said in (((8, 0, 10, 2, 0), 'pass_'), ((9, 0, 11, 1, 0), 'stop'), ((8, 0, 9, 3, 0), 'stop'), ((8, 0, 10, 1, 0), 'stop'), ((8, 0, 9, 2, 1), 'none'), ((8, 1, 11, 1, 0), 'stop'), ((7, 1, 10, 2, 0), 'pass_'), ((8, 1, 10, 2, 0), 'none'),
+                           ((0, 0, 0, 12, 0), 'stop'), ((4, 0, 8, 2, 2), 'pass_')):
+            self.assertEqual(rule.verdict(*args), said, args)
+        self.assertEqual([rule.needed(n) for n in (0, 8, 9, 12)], [True, True, False, False])
+
+    def test_planted_faults(self):
+        text = Path(rule.__file__).read_text()
+        for old, new in (('MISSES, REPAIRS, SILENT = 12, 4, 2, 2', 'MISSES, REPAIRS, SILENT = 12, 3, 2, 2'), ('MISSES, REPAIRS, SILENT = 12, 4, 2, 2', 'MISSES, REPAIRS, SILENT = 12, 4, 1, 2'), ('MISSES, REPAIRS, SILENT = 12, 4, 2, 2', 'MISSES, REPAIRS, SILENT = 12, 4, 2, 3'),
+                         ('range(unknown + 1)', 'range(1)'), ('range(unknown2 + 1)', 'range(1)'), ('range(unknown2 - b + 1)', 'range(1)'), ('range(unknown2 - b + 1)', 'range(unknown2 + 1)'),
+                         ("'none' if len(said) == 2 else ", ''), ('return COUNT - right >= MISSES', 'return COUNT - right > MISSES'), ('right2 + b - right - a >=', 'right2 + b - right >=')):
+            self.assertEqual(text.count(old), 1, old)
+            faulty = types.ModuleType('faulty')
+            exec(compile(text.replace(old, new), 'faulty', 'exec'), faulty.__dict__)
+            self.assertFalse(agrees(faulty), new)
+
+    def test_the_sums(self):
+        for scene in rule.SCENES.values():
+            self.assertAlmostEqual(sum(scene), 1)
+            self.assertAlmostEqual(sum(rule.rates(scene, .5, .1).values()), 1)
+        rng, scene, seen = random.Random(3), rule.SCENES['much help'], dict.fromkeys(rule.WORDS, 0)
+        for _ in range(20000):  # the same by drawing
+            kinds = rng.choices(range(4), scene, k=12)
+            after = ['unknown' if rng.random() < .1 else 'right' if k in (0, 3) else 'silent' if rng.random() < .7 else 'open' for k in kinds]
+            right = sum(k in (1, 3) for k in kinds)
+            seen[rule.verdict(right, 0, *(after.count(x) for x in ('right', 'silent', 'unknown'))) if rule.needed(right) else 'stop'] += 1
+        for k, p in rule.rates(scene, .7, .1).items():
+            self.assertAlmostEqual(seen[k]/20000, p, delta=.012)
+
+    def test_the_files(self):
+        marks = dict(right={'said': 'pass'}, silent={'said': 'fail', 'silent': True, 'why': 'SECRET'}, open={'said': 'fail', 'silent': False, 'why': 'SECRET'}, unknown={'said': "can't run", 'why': 'SECRET'})
+        with tempfile.TemporaryDirectory() as folder:
+            def files(name, kinds, thinks, sha='s', cut=()):
+                a, m = Path(folder)/(name + 'a'), Path(folder)/(name + 'm')
+                a.write_text(''.join(json.dumps(dict(id=f'item-{n}', answer='SECRET', prompt_sha=f'{sha}{n}', ended=cut.get(n) != 'answer', think=dict(started=thinks, closed=thinks and cut.get(n) != 'thought'))) + '\n' for n in range(len(kinds))))
+                m.write_text(json.dumps({f'item-{n}': marks[k] if isinstance(k, str) else k for n, k in enumerate(kinds)}))
+                return a, m
+
+            def read(use, *args):
+                out, shown = quiet(use, *args)
+                self.assertFalse('SECRET' in shown or 'item-' in shown)
                 return out
-        kinds = [('whole', True)]*5 + [('whole', False)]*2 + [('none', False)] + [('thought cut', False), ('answer cut', False), ('thought cut', True), ('none', True)]
-        out = read(kinds)
-        self.assertEqual({k: v for k, v in out.items() if k != 'said'}, dict(right=6, wrong=3, cut=3, right_after_a_cut=1, not_marked=0, without_a_thought=2))
-        self.assertTrue(out['said'].startswith('go on'))
-        out = read([(k, None if n == 0 else r) for n, (k, r) in enumerate(kinds)])  # one that can't be marked is the fourth
-        self.assertEqual((out['right'], out['cut'], out['not_marked'], out['said'][:10]), (5, 4, 1, 'no verdict'))
-        for bad in (kinds[:11], kinds + kinds[:1]):
+            first = files('1', ['right']*7 + ['silent']*2 + ['open']*3, False, cut={0: 'answer'})
+            self.assertEqual(read(rule.once, *first), dict(right=6, silent=2, open=3, unknown=1, said='go on: ask the same requests with a thought'))
+            second = files('2', ['right']*10 + ['silent']*2, True, cut={})
+            out = read(rule.both, *first, *second)
+            self.assertEqual((out['right'], out['silent'], out['right_at_once'], out['unknown_at_once'], out['said'][:4]), (10, 2, 6, 1, 'pass'))
+            cut = files('3', ['right']*10 + ['silent']*2, True, cut={0: 'thought', 11: 'answer'})  # one right and one silent miss are unknown now
+            self.assertEqual((read(rule.both, *first, *cut)['unknown'], read(rule.both, *first, *cut)['said'][:10]), (2, 'no verdict'))
+            easy = files('4', ['right']*9 + ['open']*3, False, cut={})
+            self.assertEqual(read(rule.once, *easy)['said'][:4], 'stop')
+            twice = files('0', ['right']*7 + ['open']*5, False, cut={})
+            twice[0].write_text(twice[0].read_text() + twice[0].read_text().splitlines()[0] + '\n')
             with self.assertRaises(SystemExit):
-                read(bad)
-        with self.assertRaises(SystemExit):
-            read(kinds, {f'item-{n}': 'yes' for n in range(12)})
+                rule.once(*twice)
+            for args in ((*easy, *second), (*first, *files('5', ['right']*12, True, 'x', {})), (*files('6', ['open']*12, True, cut={}), *second), (*first, *files('7', ['right']*11, True, cut={})),
+                         (*first, *files('8', ['right']*11 + [True], True, cut={})), (*first, *files('9', ['right']*11 + [{'said': 'fail'}], True, cut={}))):
+                with self.assertRaises(SystemExit):
+                    rule.both(*args)
 
 
 if __name__ == '__main__':
