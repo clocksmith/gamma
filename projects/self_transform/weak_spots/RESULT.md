@@ -26,7 +26,7 @@ The request asks for "the part between the quotes". Three times Inkling replied 
 ## Checks and limits
 
 - The hashes of [the answers](ANSWERS.sha256) were pushed before any was marked: 48 in commit cdee74a73, 12 in commit 84b189cb6. The checks are [those locked before](CHECKS.sha256).
-- Four or eight requests for each kind are few. A dropped kind may still have room: a kind that Inkling gets right half the time is dropped after four about one time in three.
+- Four or eight requests for each kind are few. A dropped kind may still have room: a kind that Inkling gets right half the time is dropped after four about one time in three. **A kind that it gets wrong a third of the time is dropped after four 59% of the time, and ends "open" only 21% of the time, if requests are independent, equally hard and none is cut.** So this search could easily miss such work.
 - This claims nothing about any goal, and nothing about other kinds of work.
 - One effort level, one wording, one reply each. Models wrote the requests and the checks.
 - The table counts what the rule asked. The nine dropped kinds have four requests each that were never asked.

@@ -60,3 +60,27 @@ Doubtful right answers count as spoiled 2.8 times as often as others, as in [rea
 *Corrected the same day:* the 25% was our own cutoff, and [the method for G4](SPECIALIZATION.md#replace-one-specialist) says that it is no requirement. Odd-one-out and [verse](verse/lora/RESULT.md) have also missed since. So [the SQL LoRA is asked after all](lora_function/quick/sql/cost/PLAN.md), with one looked-up example among its rivals. *And answered:* [three fixed examples do as well for the same price](lora_function/quick/sql/cost/RESULT.md). Switching stays unrun.
 
 *Limits.* The prices on the graphics chip come from 153 prompts of 61 to 321 tokens on a Mac with 16 GB, where the experts are read from the disk. A larger graphics card reads much faster, which helps prompts. An independent reviewer found two faults in our first count and asked for this price check. It hasn't read this page.
+
+## G1: small, real code changes
+**2026-12-27. This search ended because we found too few usable changes.** Inkling was asked nothing, and no commit's test was run.
+
+**The plan.** G1 needs work that still leaves many wrong answers after a thought. In the [twelve kinds of work](weak_spots/RESULT.md) searched first, each request settles everything its check looks at, as [their contract](weak_spots/CONTRACT.md) asks. The message of a real commit often leaves things open. So Inkling would get a file as it was, the commit's message and the name of one function, and write that function anew. The commit's own test would mark it. A short test on 12 changes was to come first, and then a full one on 32 others. Together they need 44.
+
+**The count,** in eleven of the owner's other repositories, which we don't name:
+
+| Changes | Count |
+| --- | ---: |
+| Commits that change one source file and a test | 1,266 |
+| And the source file has at most 12 kB | 490 |
+| And it existed before | 407 |
+| Groups of linked changes among these. One change of each was looked at | 322 |
+| And the whole change to the file lies inside one named function, in JavaScript or Python | 96 |
+| And the new function has at most 1,000 bytes, our stand-in for fitting the planned limit of 500 tokens for an answer | **21** |
+
+The other 226 groups: in 177 the script found no one named function that holds the whole change, 42 are in another language, and 7 also change a comment outside it.
+
+**Why not.** The 21 are too few before any test has run and before anybody has read whether the message is fair. Both checks could only take more away. The 12 for the short test were also to have file and message of at most 4,000 bytes together. Of 79 such groups, 17 change one function, and 4 of these have at most 1,000 bytes.
+
+**What this doesn't show.** It says nothing about how well Inkling makes real changes. **That idea is untested.** It ended for these repositories and this form: one whole function, a short answer, a test in the same commit. Longer answers would leave more: 41 groups at 2,000 bytes and 56 at 3,000. They also cost more time. **With no limit on the function's size,** 12 of the 17 small groups, and 44 of the 96 in all, would have to pass both checks. We didn't count how many do.
+
+*Limits.* A script of ours made the last two rows of the table and the reasons. It isn't published. On made-up repositories a reviewer found four faults in it, which aren't mended, because the search is over. All four arose while it ran tests or read a reply, and none in the part that made these counts. For all 96 groups where it found one function, every line that the commit changes lies inside that function. Its 177 refusals weren't checked, so it may have missed some. Only one change of each group was looked at; another may qualify where that one doesn't.
