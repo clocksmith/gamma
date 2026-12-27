@@ -618,3 +618,16 @@ The high-ratio profile started at 0.002025 and peaked at 8.294 times the unit-ra
 ## Wave 45 started
 
 The next bounded CPU test examines a physical signal-rate quench after the first singleton bin while the full guard and constant-background monitoring continue. Registered delay and residual-signal settings measure how much of the Wave 44 guard loss comes from later signal activity. The model still pays same-bin ambiguity, the full guard, actuation, pulse transit, reset and digital handoff obligations.
+
+
+## Wave 45 results
+
+The post-trigger quench audit compared 64 registered settings on 256 fixed K64 reference offers. The first nonempty bin had to contain one event and the observer stayed active through the full 0.01T guard. At neutral exposure D=8, with uniform modeled dark intensity 0.02 and the 4,096-fold ramp, the mean probability of eight valid offers on the fixed routes was 45.42% without quench, 94.32% with ideal immediate full extinction, 87.74% with one-bin delay and full extinction, and 87.14% with one-bin delay and 1% residual signal. Four-bin delay with full extinction gave 70.72%.
+
+The one-bin, 1%-residual setting reduced mean guard ambiguity from 8.91% to 1.14% and mean all-attempt path KL from 1.17674 to 0.49249 nats. Same-bin ambiguity stayed at 0.458%, mean monitoring time stayed at 0.44626T, and the worst-offer validity rose from 70.99% to 95.03%. This model requires a 99% signal reduction after one clock bin, about 58.6 ns if T is set to an illustrative 60 µs. The account includes 16,384 prepared candidate sites, 254.54 expected quench commands to all 64 sites, 256 resets and 251.63 expected digital address and check opportunities. The modeled signal-event integral fell by 22.04 over the 256 offers while background activity remained at 18.28 expected events.
+
+The independent challenge found 79.92% fixed-route availability with one-bin transit at half the sites and four at the rest, and 52.63% under the registered startup carry. A separate observer-blanking counterexample appeared to deliver eight addresses on 94.32% of fixed routes, while only 45.42% would have had eight collision-free offers. Guard observation therefore remains part of the service and the costs. Independent replay matched 16,384 offers, 2,048 path summaries and 1,048,576 conditional candidate probabilities. Switching, transit, reset, elapsed hardware time, wall-plug energy and cost remain unmeasured. Neither gate advances.
+
+## Wave 46 started
+
+The full-system diagnostic prices one sampled native token and status delivered to RAM, with a predeclared fidelity and verification protocol. It compares CPU timing at K=64, 256 and 1,024 with modeled physical preparation, parallel drive, waveform and quench, monitoring, arbitration, banked dies, reset and digital handoff. Device yield at larger K and matched GPU sample timing remain evidence gaps. Historical normalized-vector measurements retain their original service boundary. Canonical C_verified requires identical verified output-state IDs. The stochastic diagnostic will report comparative budgets independently of that canonical gate until an exact compatible output contract and matched measurements exist.
