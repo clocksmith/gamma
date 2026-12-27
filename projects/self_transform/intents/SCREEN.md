@@ -140,6 +140,20 @@ So the SVM alone would stop the idea about one time in five, if 280 of 320 is it
 - **For each message, Inkling saw the same five solved messages that voted in `five`.** Their plurality, with ties going to the nearest, got 29 of 32. Inkling with those five and all 77 intents got 27.
 - **Nothing here is about an adapter.** The best so far is 29, and 32 messages can't tell 27 from 29 with any safety.
 
+## After `thought` ran
+
+**Stock Inkling with a thought ran on 2026-12-27 from 17:58 to 18:21 ET. All 32 answers could be used. They aren't marked yet.** These hashes were pushed before the marker ran on them.
+
+| File | sha256 |
+| --- | --- |
+| answers.jsonl, Inkling's 32 thoughts and answers | `52b2322d002d98406a7a76089c58742cec23dd28931e1df2b7b1d52468f3bba5` |
+| thought.json, the intents read from them | `35598f40436650eb2321bff51abf5153c6a7f1abe01f96b8f23c18125c174cef` |
+
+- **Inkling thought before every answer,** 133 tokens on average. No thought reached the cap of 600, so none was cut.
+- **Every answer was one number from the list.**
+- **Cost:** 700 tokens read once, 4,319 read beside them and 4,404 written, in 22 minutes 41 seconds with loading. That is 34.8 seconds a question without loading, and at most 38.3 GB of memory.
+- The questions still have the hash pushed before, on both machines.
+
 ## Limits
 
 - **The marks are agreement with the published labels,** [and nothing more](COUNT.md#the-messages).
