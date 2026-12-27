@@ -11,7 +11,7 @@ import quick
 from template import ANSWER, REQUEST, THOUGHT
 import worker
 
-worker.WINDOW, worker.ANSWER, generate.LANES = REQUEST + THOUGHT + ANSWER + 7, ANSWER, 12  # 8,192, the reader's longest window
+worker.WINDOW, worker.ANSWER, generate.LANES = REQUEST + THOUGHT + ANSWER + 7, ANSWER, 6  # 8,192, the reader's longest window, and six requests at a time
 ARMS = dict(once=(False, True, 0), think=(False, False, THOUGHT))  # no solved example. `once` has its answer opened, so that it can't think
 
 

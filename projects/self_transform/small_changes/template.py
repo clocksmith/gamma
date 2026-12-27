@@ -13,7 +13,7 @@ from pathlib import Path
 import re
 import sys
 
-COUNT = 12  # requests
+COUNTS = 10, 11, 12  # as many requests as the plan allows
 REQUEST, FUNCTION, THOUGHT, ANSWER = 3600, 1730, 2415, 2170  # the most tokens of a prompt, of the true function in a code block, of a thought and of an answer
 TOKENIZER = 'b38a350492a8ec121a43b25603167867a2d739eab41c143220be0f1ad7c7de04'
 FIELDS = {'id', 'language', 'name', 'file', 'message'}
@@ -58,8 +58,8 @@ def lines(path):
 def write(items, out):
     rows = lines(items)
     why = next(filter(None, map(refused, rows)), None)
-    if why or len(rows) != COUNT or len({r['id'] for r in rows}) != COUNT:
-        raise SystemExit(why or f'it takes {COUNT} different items')
+    if why or len(rows) not in COUNTS or len({r['id'] for r in rows}) != len(rows):
+        raise SystemExit(why or 'it takes 10 to 12 different items')
     # the worker expects a code field and three solved tasks, and no arm uses them
     Path(out).write_text(''.join(json.dumps(dict(id=r['id'], spec=ask(r), code='', shown=[{}]*3)) + '\n' for r in rows))
     print(len(rows), 'requests')

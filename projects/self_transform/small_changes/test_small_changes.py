@@ -1,10 +1,12 @@
 """template.py and rule.py on made-up items. No item of the test is opened. usage: python3 test_small_changes.py"""
 import contextlib
+from hashlib import sha256
 import io
 import itertools
 import json
 from pathlib import Path
 import random
+import re
 import tempfile
 import types
 import unittest
@@ -48,7 +50,10 @@ class Requests(unittest.TestCase):
             made = [json.loads(x) for x in out.read_text().splitlines()]
             self.assertEqual((shown, [r['id'] for r in made]), ('12 requests\n', [r['id'] for r in rows]))
             self.assertTrue(all(set(r) == {'id', 'spec', 'code', 'shown'} and len(r['shown']) == 3 for r in made))  # what the worker checks
-            for bad in (rows[:11], rows[:11] + rows[:1], rows + rows[:1], rows[:11] + [ITEM | dict(name='SECRET')], rows[:11] + [ITEM | dict(id='item-11', function='SECRET')]):
+            for few in (10, 11):
+                write(rows[:few])
+                self.assertEqual(quiet(template.write, items, out)[1], f'{few} requests\n')
+            for bad in (rows[:9], rows[:11] + rows[:1], rows + [ITEM | dict(id='item-12')], rows[:11] + [ITEM | dict(name='SECRET')], rows[:11] + [ITEM | dict(id='item-11', function='SECRET')]):
                 write(bad)
                 with self.assertRaises(SystemExit) as stop:
                     template.write(items, out)
@@ -70,15 +75,16 @@ def by_hand(known, known2):
 def agrees(module):
     """Is every verdict the one found by hand? Few unknown replies, so that all of them can be tried."""
     rng = random.Random(5)
-    for _ in range(1500):
+    for _ in range(3000):
         # near the lines, where a small fault shows
-        right, right2 = rng.randint(5, 10), rng.randint(6, 12)
-        a, b = ['right']*right + ['open']*(12 - right), ['right']*right2 + [rng.choice(('silent', 'silent', 'open')) for _ in range(12 - right2)]
+        count = rng.choice((10, 11, 12))
+        right, right2 = rng.randint(count - 7, count - 2), rng.randint(count - 6, count)
+        a, b = ['right']*right + ['open']*(count - right), ['right']*right2 + [rng.choice(('silent', 'silent', 'open')) for _ in range(count - right2)]
         for x in (a, b):
-            for k in rng.sample(range(12), rng.choice((0, 0, 1, 2))):
+            for k in rng.sample(range(count), rng.choice((0, 0, 1, 2))):
                 x[k] = 'unknown'
         n = lambda x, k: x.count(k)
-        if module.verdict(n(a, 'right'), n(a, 'unknown'), n(b, 'right'), n(b, 'silent'), n(b, 'unknown')) != by_hand(a, b) or module.needed(n(a, 'right')) != (12 - n(a, 'right') >= 4):
+        if module.verdict(count, n(a, 'right'), n(a, 'unknown'), n(b, 'right'), n(b, 'silent'), n(b, 'unknown')) != by_hand(a, b) or module.needed(count, n(a, 'right')) != (count - n(a, 'right') >= 4):
             return False
     return True
 
@@ -90,14 +96,14 @@ class Rule(unittest.TestCase):
     def test_the_lines(self):
         for args, said in (((8, 0, 10, 2, 0), 'pass_'), ((9, 0, 11, 1, 0), 'stop'), ((8, 0, 9, 3, 0), 'stop'), ((8, 0, 10, 1, 0), 'stop'), ((8, 0, 9, 2, 1), 'none'), ((8, 1, 11, 1, 0), 'stop'), ((7, 1, 10, 2, 0), 'pass_'), ((8, 1, 10, 2, 0), 'none'),
                            ((0, 0, 0, 12, 0), 'stop'), ((4, 0, 8, 2, 2), 'pass_')):
-            self.assertEqual(rule.verdict(*args), said, args)
-        self.assertEqual([rule.needed(n) for n in (0, 8, 9, 12)], [True, True, False, False])
+            self.assertEqual(rule.verdict(12, *args), said, args)
+        self.assertEqual([rule.needed(*x) for x in ((12, 0), (12, 8), (12, 9), (11, 7), (11, 8), (10, 6), (10, 7))], [True, True, False, True, False, True, False])
 
     def test_planted_faults(self):
         text = Path(rule.__file__).read_text()
-        for old, new in (('MISSES, REPAIRS, SILENT = 12, 4, 2, 2', 'MISSES, REPAIRS, SILENT = 12, 3, 2, 2'), ('MISSES, REPAIRS, SILENT = 12, 4, 2, 2', 'MISSES, REPAIRS, SILENT = 12, 4, 1, 2'), ('MISSES, REPAIRS, SILENT = 12, 4, 2, 2', 'MISSES, REPAIRS, SILENT = 12, 4, 2, 3'),
+        for old, new in (('MISSES, REPAIRS, SILENT = 4, 2, 2', 'MISSES, REPAIRS, SILENT = 3, 2, 2'), ('MISSES, REPAIRS, SILENT = 4, 2, 2', 'MISSES, REPAIRS, SILENT = 4, 1, 2'), ('MISSES, REPAIRS, SILENT = 4, 2, 2', 'MISSES, REPAIRS, SILENT = 4, 2, 3'),
                          ('range(unknown + 1)', 'range(1)'), ('range(unknown2 + 1)', 'range(1)'), ('range(unknown2 - b + 1)', 'range(1)'), ('range(unknown2 - b + 1)', 'range(unknown2 + 1)'),
-                         ("'none' if len(said) == 2 else ", ''), ('return COUNT - right >= MISSES', 'return COUNT - right > MISSES'), ('right2 + b - right - a >=', 'right2 + b - right >=')):
+                         ("'none' if len(said) == 2 else ", ''), ('return count - right >= MISSES', 'return count - right > MISSES'), ('right2 + b - right - a >=', 'right2 + b - right >='), ('return count - right >=', 'return 12 - right >=')):
             self.assertEqual(text.count(old), 1, old)
             faulty = types.ModuleType('faulty')
             exec(compile(text.replace(old, new), 'faulty', 'exec'), faulty.__dict__)
@@ -107,14 +113,27 @@ class Rule(unittest.TestCase):
         for scene in rule.SCENES.values():
             self.assertAlmostEqual(sum(scene), 1)
             self.assertAlmostEqual(sum(rule.rates(scene, .5, .1).values()), 1)
+        self.assertEqual([f"{rule.rates((.25, .5, .2, .05), count=n)['pass_']:.2%}" for n in (12, 11, 10)], ['6.22%', '6.49%', '6.74%'])  # the reviewer's sums
         rng, scene, seen = random.Random(3), rule.SCENES['much help'], dict.fromkeys(rule.WORDS, 0)
         for _ in range(20000):  # the same by drawing
             kinds = rng.choices(range(4), scene, k=12)
             after = ['unknown' if rng.random() < .1 else 'right' if k in (0, 3) else 'silent' if rng.random() < .7 else 'open' for k in kinds]
             right = sum(k in (1, 3) for k in kinds)
-            seen[rule.verdict(right, 0, *(after.count(x) for x in ('right', 'silent', 'unknown'))) if rule.needed(right) else 'stop'] += 1
+            seen[rule.verdict(12, right, 0, *(after.count(x) for x in ('right', 'silent', 'unknown'))) if rule.needed(12, right) else 'stop'] += 1
         for k, p in rule.rates(scene, .7, .1).items():
             self.assertAlmostEqual(seen[k]/20000, p, delta=.012)
+
+    def test_the_table_in_the_plan(self):
+        plan, rows = Path('PLAN.md') if Path('PLAN.md').exists() else Path(__file__).with_name('PLAN.md'), 0
+        for line in plan.read_text().splitlines():
+            found = re.fullmatch(r'\| [^|:]+: (\.\d+ / \.\d+ / \.?\d+ / \.?\d+) \| (\d+)% \| (\d+)% \| (\d+)% \|', line)
+            if found:
+                rows += 1
+                scene = tuple(map(float, found[1].split(' / ')))
+                self.assertIn(scene, rule.SCENES.values())
+                for shown, how in zip(found.groups()[1:], ((1, 0), (.5, 0), (1, 7/60))):
+                    self.assertLess(abs(rule.rates(scene, *how)['pass_']*100 - int(shown)), .501, line)
+        self.assertEqual(rows, len(rule.SCENES))
 
     def test_the_files(self):
         marks = dict(right={'said': 'pass'}, silent={'said': 'fail', 'silent': True, 'why': 'SECRET'}, open={'said': 'fail', 'silent': False, 'why': 'SECRET'}, unknown={'said': 'unknown', 'why': 'SECRET', 'kit': 'x'})
@@ -125,13 +144,17 @@ class Rule(unittest.TestCase):
                 m.write_text(json.dumps({f'item-{n}': marks[k] if isinstance(k, str) else k for n, k in enumerate(kinds)}))
                 e.write_text(json.dumps({f'item-{n}': eye.get(n, k if isinstance(k, str) else 'open') for n, k in enumerate(kinds)}))
                 return a, m, e
+            asked = Path(folder)/'asked'
+            ask = lambda count: asked.write_text(''.join(json.dumps(dict(id=f'item-{n}')) + '\n' for n in range(count)))
+            ask(12)
 
             def read(use, *args):
-                out, shown = quiet(use, *args)
+                out, shown = quiet(use, asked, *args)
+                self.assertEqual(out.pop('questions'), sha256(asked.read_bytes()).hexdigest())
                 self.assertFalse('SECRET' in shown or 'item-' in shown)
                 return out
             first = files('1', ['right']*7 + ['silent']*2 + ['open']*3, False, cut={0: 'answer'})
-            self.assertEqual(read(rule.once, *first), dict(right=6, silent=2, open=3, unknown=1, differ=0, said='go on: ask the same requests with a thought'))
+            self.assertEqual(read(rule.once, *first), dict(right=6, silent=2, open=3, unknown=1, differ=0, no_mark=0, requests=12, said='go on: ask the same requests with a thought'))
             second = files('2', ['right']*10 + ['silent']*2, True, cut={})
             out = read(rule.both, *first, *second)
             self.assertEqual((out['right'], out['silent'], out['right_at_once'], out['unknown_at_once'], out['said'][:4]), (10, 2, 6, 1, 'pass'))
@@ -146,15 +169,34 @@ class Rule(unittest.TestCase):
             twice = files('0', ['right']*7 + ['open']*5, False, cut={})
             twice[0].write_text(twice[0].read_text() + twice[0].read_text().splitlines()[0] + '\n')
             with self.assertRaises(SystemExit):
-                rule.once(*twice)
+                rule.once(asked, *twice)
             more = files('0b', ['right']*7 + ['open']*5, False, cut={})
             more[2].write_text(json.dumps(json.loads(more[2].read_text()) | {'item-99': 'right'}))
             with self.assertRaises(SystemExit):
-                rule.once(*more)
+                rule.once(asked, *more)
+            for k in (1, 2):  # a doubled key, which would count for the later one, in the marks and in the reading
+                sound = files('0c', ['right']*8 + ['silent']*4, False, cut={})
+                self.assertEqual(read(rule.once, *sound)['said'][:5], 'go on')
+                sound[k].write_text(sound[k].read_text()[:-1] + (', "item-11": {"said": "pass"}}' if k == 1 else ', "item-11": "right"}'))
+                with self.assertRaisesRegex(SystemExit, 'twice'):
+                    rule.once(asked, *sound)
+            lost = files('0d', ['right']*8 + ['silent']*4, False, cut={})
+            lost[1].write_text(json.dumps({k: v for k, v in json.loads(lost[1].read_text()).items() if k != 'item-0'}))
+            out = read(rule.once, *lost)
+            self.assertEqual((out['right'], out['unknown'], out['differ'], out['no_mark']), (7, 1, 0, 1))
+            ten = files('0e', ['right']*6 + ['silent']*4, False, cut={})
+            with self.assertRaises(SystemExit):  # a run of 12 that broke off after 10
+                rule.once(asked, *ten)
+            ask(10)
+            self.assertEqual((read(rule.once, *ten)['requests'], read(rule.both, *ten, *files('0f', ['right']*8 + ['silent']*2, True, cut={}))['said'][:4]), (10, 'pass'))
+            ask(9)
+            with self.assertRaises(SystemExit):
+                rule.once(asked, *files('0g', ['open']*9, False, cut={}))
+            ask(12)
             for args in ((*easy, *second), (*first, *files('5', ['right']*12, True, 'x', {})), (*files('6', ['open']*12, True, cut={}), *second), (*first, *files('7', ['right']*11, True, cut={})),
                          (*first, *files('8', ['right']*11 + [True], True, cut={})), (*first, *files('9', ['right']*11 + [{'said': 'fail'}], True, cut={})), (*first, *files('10', ['right']*12, True, cut={}, eye={3: 'miss'}))):
                 with self.assertRaises(SystemExit):
-                    rule.both(*args)
+                    rule.both(asked, *args)
 
 
 if __name__ == '__main__':
