@@ -478,3 +478,16 @@ The next desk audit compares one restricted output-head operation using real tra
 ## Wave 36 started
 
 The next CPU audit tests whether calibration on balancing controls reduces sensitivity to candidate placement and drive timing on a fresh locked evaluation set. Keep the trained restricted head and paired FP16 output definition. Measure mapping-specific KL, task passes and read eligibility together, with aborted attempts retained.
+
+
+## Wave 36 results
+
+**Calibration reduced modeled placement sensitivity on the fresh holdout.** The independently rebuilt Gemma fixture scored all 68 new prompts. The held-out FP16 reference got 14/34 correct on its fixed menus and 7/34 on the full vocabulary. The timing-aware decoder used only the 34 calibration prompts. Its shared calibration ledger contains 856 modeled physical observations, 6,896 candidate readouts and 28,246,016 effective counts. At 4,096 effective counts per candidate, the mean over prompts of each prompt's mean KL fell from 0.02321–0.02403 to 0.00252–0.00265 nats across three seeds. The mean over prompts of each prompt's worst declared placement fell from 0.04321–0.04496 to 0.00584–0.00633 nats. Both metrics improved on all 34 prompts for every seed. The raw and calibrated arms each released all 856 scheduled offers per seed. Those offers repeat the same 34 prompts across a fixed wiring and timing design.
+
+**Downstream passes and eligibility remain independent constraints.** At the canonical forward service entry point, raw modeled passes were 16, 16 and 14 of 34 and timing-aware passes were 13, 13 and 14. The same fixed FP16 baseline passed 14. At 20 counts per candidate, the one-read arms released 751–765 of 856 offers. The four-read averaging arm improved conditional KL and released 640–652 offers under the rule that every constituent must succeed. It pays all four observations per offer. Reversing pulse order changed nominal fractions by up to 0.0229. Removing leakage made pulse-order variants invariant to numerical precision under this model. The 10-label placement set balances each token's exposure to every site and covers 19 of the 45 possible undirected neighbor pairs.
+
+**Independent replay checked 54,784 offers and 252,000 rail balances.** The checkpoint fixture, modeled results and raw receipts reproduced byte for byte. A separate solve rebuilt the calibration coefficients and verified 2,176 paired per-prompt worst-placement summaries. Alternate arithmetic changed two near-tie gold decisions across all placements and zero at the canonical forward service. These are CPU model results. Physical parameter calibration, device eligibility and a qualifying measured axis remain unresolved. Neither gate advances.
+
+## Wave 37 started
+
+The next CPU audit follows short autoregressive continuations through the trained restricted head. It will record conditional KL on reference prefixes and paired downstream outcomes from free rollouts in which each arm carries forward its own decoded prefix. Candidate menus and the primary calibration policy will be frozen before the holdout. The larger menu scope requires its own calibration and accounting.
