@@ -2300,3 +2300,53 @@ Wave 100 strengthens exact transfer as the digital reference in the completed wi
 | 100 | Ideal common-rate control cut invalid baseline receipts, while strict finite settling failed eight vectors. Exact transfer completed eleven cells. Both local controls and tempering missed the referenced fallback gates. | Charge ready failures on the paid denominator. Treat exact resource refusal as an implementation limit and report sampler accuracy only where there is a reference. |
 
 Across these waves the fixed transformer calibration, categorical receipt framing and coupled sampler all have different output contracts. The canonical ledger requires both sides to return identically defined unique silicon-verified digital outputs in RAM. It charges preparation/reuse, calibration, drive, enrichment, readout, checking and retries. The Wave 91–99 native observations and model screens leave the physical gates and canonical credit at zero.
+
+## Wave 101 results
+
+### Strict-readiness rail and slew
+
+The frozen model used 24 fresh 256-channel Q8 vectors, a nominal total rate of 320/s, the v2 524-byte request and 16-byte status-qualified receipt, a 30 ms acquisition, a full 2 µs guard and a fixed 32.502 ms paid slot. It charged 0.25 ms of settling plus one 256-term subtotal, one shared command and a 256-term end monitor after each successful reset, including when the offer then failed readiness. C checked all 16,515,072 paid receipts across 21 arms and independently integrated all 504 laws. The largest absolute probability difference was 3.9e-16.
+
+| Baseline rail / reachable log shift | Passing vectors | Rail failures | Slew failures | Paid invalid offers |
+| --- | ---: | ---: | ---: | ---: |
+| ln4 / ln2 | 18/24 | 6 | 0 | 197,755 |
+| ln16 / ln8 | 18/24 | 6 | 0 | 197,755 |
+| ln16 / ln64 | 18/24 | 6 | 0 | 197,755 |
+| ln32 / ln8 | 18/24 | 4 | 2 | 197,755 |
+| ln32 / ln64 | 20/24 | 4 | 0 | 132,340 |
+| ln64 / ln64 | 24/24 | 0 | 0 | 1,514 |
+| Unconstrained ideal | 24/24 | 0 | 0 | 1,514 |
+
+At nominal conditions the required common log-rate shift ranged from −3.737683 to +0.593731. Each rail or slew failure in the baseline table paid all 32,768 offers as status-1 invalid receipts. The modeled ln64/ln64 baseline and ideal both reached 0.093116 worst upper TV and produced matching decoded outcomes using shared draws. Their paired disagreement upper bound was 0.011547. This equivalence concerns the declared modeled baseline and digital outcomes. The ln64 headroom arm did not run the offset or fault conditions.
+
+| Stress condition | ln32 rail / ln64 reach passing vectors | Ideal passing vectors | Ideal worst upper TV |
+| --- | ---: | ---: | ---: |
+| +0.25% FS | 20/24 | 24/24 | 0.093796 |
+| −0.25% FS | 20/24 | 24/24 | 0.095865 |
+| +1% FS | 0/24 | 0/24 | 0.115154 |
+| −1% FS | 0/24 | 0/24 | 0.115931 |
+| 2% static neighbor mix | 23/24 | 24/24 | 0.092841 |
+| 2% triggered competitor | 17/24 | 21/24 | 0.102922 |
+| 2% cold reset failure | 15/24 | 19/24 | 0.103981 |
+
+All tested ln32 stress arms had at least one paid all-invalid vector, giving worst upper TV 1. Even ideal rate normalization leaves failures under the tested full-scale offsets, triggered competitors and reset faults. The model assumes common forward slope and identical current-to-event conversion. Actual transducer headroom, settling, reverse or bypass current, and wall-plug energy were unmeasured. This CPU audit advances zero physical gates and adds zero canonical C_verified credit.
+
+### Low-memory exact transfer at K16 width 6
+
+Wave 100 refused width 6 at a projected 1,152 MiB of live doubles. The new three-tensor recomputation schedule used 384 MiB and returned 32,768 ordered 24-label words on a fresh four-slice fixture. The sample process used 3.300 CPU s, 3.310 elapsed s and 397,900 KiB peak RSS. It performed 72 axis transforms and charged backward preparation, recomputation and paid output delivery. The width-5 regression also completed.
+
+The frozen width-6 forward/backward oracle stopped on its 3e-12 partition closure check. The repair preserved the fixture, registered observables, caps and tolerance. Compensated accumulation for rows and observable bins completed in 5.304 CPU s, 5.315 elapsed s and 396,372 KiB peak RSS, with 384 MiB charged live doubles. C's separately implemented normalized tiled transfer completed the same width-6 observables in 25.766 CPU s, 26.049 elapsed s and 488,184 KiB peak RSS. All 32 site and pair marginals agreed with the repaired oracle to 1.7931e-12 maximum absolute probability difference. The original sampler partition differed from C's by 2.234e-11 in log Z. The result establishes an exact digital reference on the fixture under the declared CPU caps.
+
+### Collective moves under the matched local-update budget
+
+The collective arm used six replicas at the same temperature. A uniform site seeds a swap of the entire connected disagreement component between paired replicas. The swap preserves the summed pair log weight for the signed, shifted factors and keeps the disagreement graph and probability of selecting the component unchanged. B tested 1,024 compiled transitions on a small enumerable case and verified detailed balance. C also validated all 327,680 ordered exact and fallback words and independently repeated the finite-observable scores.
+
+| Fresh width 6 method | Site upper TV | Edge upper TV | Long-range upper TV | Host elapsed |
+| --- | ---: | ---: | ---: | ---: |
+| One-replica compiled Gibbs | 0.733491 | 0.742334 | 0.749941 | 0.218 s |
+| Gibbs at the six-replica update count | 0.754786 | 0.756219 | 0.761323 | 1.294 s |
+| Six-replica parallel tempering | 0.161993 | 0.162767 | 0.176605 | 7.502 s |
+| Six-replica component exchange | 0.477220 | 0.479871 | 0.490784 | 1.485 s |
+| Exact-width transfer | 0.018027 | 0.027660 | 0.025474 | 3.310 s |
+
+The six-replica comparison matched 18,874,368 attempted post-burn local updates. Component exchange additionally charged 391,680 proposals, 27,631,496 inspected bonds, 18,800,640 disagreement-label reads and 17,450,202 swapped-label writes. Of its proposals, 21,846 selected an agreeing site and 367,878 exchanged the entire disagreement set. Only 1,956 exchanged a proper component. The collective move improved accuracy over matched Gibbs at width 6. Both were outside the registered finite-observable gates. Parallel tempering scored best among the approximate methods and also missed those gates. All four approximate methods missed at least one mixing gate at both widths. Exact transfer passed the finite-observable gates. These are registered site and pair scores with whole-history bootstrap bounds. The CPU results advance zero physical gates and add zero canonical C_verified credit.
