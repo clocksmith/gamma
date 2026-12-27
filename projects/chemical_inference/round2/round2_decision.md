@@ -1119,3 +1119,23 @@ Neither gate advances. No frontier in this matrix earns canonical verified state
 The single selected falsifier is a fresh trained K1024 rollout over 16 locked prompts, two fixed draw replicates and four native-token steps. Its three primary policies are restricted FP16, frozen capped gain-8 resident sampling at the inherited dark setting and the same resident head with status-triggered sticky FP16 fallback. Each policy follows its actual native history. The diagnostic ideal law uses only already reached FP16 prefixes.
 
 The fixed-reference-route screen requires average four-valid probability at least 0.841799, average four-prefix conditional KL at most 0.277745 nat and all-attempt KL at most 0.450664 nat. These finite-route scores do not estimate unrestricted sequence KL. The free-route screen requires at least 24 of 32 complete resident-only routes and zero identity or checked status discrepancies. Fallback work is paid on the failing step and all later digital steps, with its delivery origin retained. The cap is 384 reached-prefix steps, 360 process CPU seconds and 900 elapsed seconds. An analog attempt and a digital fallback can share a failing step, so the unit-count ceiling is 416 charged head stages across the primary arms. Stop at the first cap, an invalid locked precondition or an irreversible finite-screen failure. The host verified the literal fixture and draws against the native menu and issued the single CPU preflight. Actual collection requires the read-only checkpoint lease and tokenizer and native-address verification.
+
+## Wave 66 results
+
+The fresh K1024 CPU rollout stopped at its registered irreversible failure rule after the first interleaved block. Each of the three policies completed eight observed four-token routes. The remaining 24 routes per policy were unmeasured. The run charged 96 path steps, comprising 64 resident attempts and 32 digital head calls, and evaluated 48 distinct backbone prefixes. No fallback was triggered in the observed block. Through artifact writing the run used 28.516 combined process CPU seconds and 29.342 wall seconds. Earlier static and tokenizer preflight had a separate cost boundary.
+
+| Fixed-reference metric over four offers | Registered requirement | Capped mean on 8 observed routes | Most favorable full-32-route bound for capped arm |
+|---|---:|---:|---:|
+| Clean four-offer probability | ≥0.841799 | 0.897398 | ≤0.974350 |
+| Conditional forward KL sum (nats) | ≤0.277745 | 2.949813 | ≥0.737453 |
+| All-attempt forward KL sum (nats) | ≤0.450664 | 3.058069 | ≥0.764517 |
+
+The capped arm accumulated 23.598508 conditional and 24.464555 all-attempt nats on the eight observed reference routes alone. Those sums already exceed the full 32-route budgets of 8.887840 and 14.421234 nats. Even zero loss on every remaining route cannot reverse either failure. The eight observed successful resident paths leave full-panel availability and fallback behavior unresolved. These are finite scores on reference prefixes, with freely reached native paths reported separately.
+
+The ideal bank-transfer diagnostic on the observed reference prefixes gave mean clean four-offer probability 0.893904, conditional KL 0.234655 and all-attempt KL 0.346830. Its unmeasured routes carry no result. The contrasting scores localize the tested discrepancy to the modeled transfer variant. The capped transfer showed site clipping in all 48 saved prefix rows and bank clipping in 34. The physical gain that could change those limits remains unmeasured.
+
+Independent auditors replayed the locked native draws, fates, path appends and paid flags for all observed offers. They reproduced 49,152 rounded logits from saved FP16 operands using the locked binary64 accumulation followed by one FP16 rounding, and recomposed the capped and ideal resident token laws. A generic checkpoint provenance line describes FP32; the checked live runner and retained operands use the pinned Wave 51 precision convention. This is a negative result for the registered capped model configuration. Neither gate advances, and sampled native tokens earn zero canonical verified state-ID credit.
+
+## Wave 67 scope
+
+A saved-row desk follow-up will test a common pre-cap attenuation fixed from the archived offers, then check the modeled bank-summary residual the eight measured reference routes can tolerate. The preliminary clip-range scout saw both archive and fresh operands. The scoring check keeps those observations explicit, keeps stage two and the total stage-one model drive fixed, and adds no backbone forwards or physical rate claims.
