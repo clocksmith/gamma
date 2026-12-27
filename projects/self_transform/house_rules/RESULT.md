@@ -32,3 +32,11 @@ One answer can be wrong in several ways. Two answers of `short` held no decision
 Training runs since 2026-12-26, 16:54 ET. A first start at 16:33 stopped itself after 13 of 253 updates. [Step 2](PLAN.md#step-2-the-bar) ran beside it, and the engine wants 32 GB free at every update. So the two run one after the other: the training, the LoRA's first 32 answers, then stock with a thought. Nothing of the stopped runs was marked.
 
 **Which arms go on, said before the LoRA or the bar is read.** Two prompts are level at 13. If the LoRA isn't closed after 32, `short_shown` is the prompt at once that is asked the other 96 messages, because it reads less. If the two arms with a thought are level too, `short_shown_thinks` goes on, for the same reason.
+
+**How the LoRA's answers are checked, said before any is read.** [decide.py](decide.py) checks the runs against each other and applies [step 3's rule](PLAN.md#step-3-one-lora), so nothing is chosen by hand.
+
+- Every run has to hold exactly its planned arms, with the model and runner of step 1. The LoRA has to be the trained one. Its hash is published beside the hashes of its answers.
+- `short` and `rules` are asked again in the LoRA's first run. Their answers have to come out as in step 1 in every field but the time taken. If one differs, the runs can't be compared, and nothing is marked until we know why.
+- The arm with a thought that goes on is the better of the two on the first 32, and the script refuses another one later.
+- After 128 messages, "clearly ahead" is counted on the messages that only one of the two got right, the LoRA or `short_shown`. The LoRA needs 8 more of them than `short_shown` has, and a lead that a coin toss gives at most 1 time in 20. So 13 against 5 passes, and 14 against 6 doesn't.
+- In steps 2 and 3 the round for the bar holds two arms that count for nothing: the LoRA for SQL, and stock without the rules. The runner refuses a round of two arms. Our reviewer found that before anything ran.
