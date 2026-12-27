@@ -3,7 +3,7 @@ Headroom check: at once, 12 fixed solved messages get 13 of 32 right. A thought 
 
 # G3 screen: stopped at step 0, so no hour is spent on it
 
-**A small program that learned from 300 checked messages gets 23 of the 32 test messages right, on average. We had said that at 20 or more we don't spend an hour on choosing lessons here.** So the screen stopped on 2026-12-27, before Inkling was asked anything. This is a decision about spending. It says nothing about whether choosing lessons can work, and [G3](../GOALS.md#g3-learning) stays open.
+**A small program that learned from 300 checked messages gets 23.06 of the 32 test messages right, on average over 100 draws of 300. We had said that at 20 or more we don't spend an hour on choosing lessons here.** So the screen stopped on 2026-12-27, before Inkling was asked anything. This is a decision about spending. It says nothing about whether choosing lessons can work, and [G3](../GOALS.md#g3-learning) stays open.
 
 | Learned from | The program is right, of 32 | The nearest lesson has the right answer |
 | ---: | ---: | ---: |
@@ -11,7 +11,7 @@ Headroom check: at once, 12 fixed solved messages get 13 of 32 right. A thought 
 | **300, mean of 100 draws** | **23.1** | 12.3 |
 | 1,200, all of them once | 27 | 16 |
 
-- **What it would take.** Inkling with 12 fixed solved messages gets 13 at once. To lead the program by the 3 that step 1 asks for, chosen lessons would have to bring that to 27.
+- **What it would take.** Inkling with 12 fixed solved messages gets 13 at once. Step 1 asks for a lead of 3 over the program. As an illustration only: over a program with 23 right, that is 26, twice as many as now. Step 1 would use one library, and its program's score isn't known.
 - **The means rest on 32 messages,** however often the lessons are drawn.
 - **The LoRA got 9 of 32 after the same 1,200 lessons, but that isn't a fair match.** The program learned from the nine true facts of each lesson, and it decides from Inkling's reading of the test, which had 12 solved messages to go by. The LoRA saw only messages and answers.
 - **Checks.** Inkling's facts could be used for all 32 messages. An independent reviewer cleared [the script](g3_count.py) before the one run, and found no test case among the lessons and none twice.
