@@ -1058,3 +1058,22 @@ Neither gate advances. The audit measured no physical service cost and earns zer
 ## Wave 63 scope
 
 The next bounded CPU certificate probe uses the joint Gibbs conditional at the endpoints of one bond. It adds finite-graph marginal consistency identities and verifies candidate dual bounds pointwise over the surrounding clock labels. The archived square trajectories stay fixed while the certificate is tested.
+
+## Wave 63 results
+
+The two-site probe keeps the side-13, g=2.02 equilibrium mean bond-cosine target from Wave 62. Conditional on the eight exterior labels of a root bond, the Gibbs law sums all 36 internal assignments using the root bond and its ten spokes. A global K6 phase shift reduces the exterior scan to 279,936 patterns. The probe uses the equality in global expectation of normalized interior, spoke and boundary-edge histograms. It also compares elementary-face histograms with one or two sites on the root pair. Explicit finite-graph checks verified the multiplicities. The side-3 wrap geometry has seven exterior sites and requires its own incidence table.
+
+Each candidate dual subtracts a fixed linear combination of the zero-mean histogram differences from a signed conditional bond score. The global minimum over exterior patterns bounds the signed Gibbs mean. Independent scans agreed on all eight signed minima across the two geometries and both feature sets. An outward integer check reproduced every signed inequality using rounded rational coefficients, interval weights and checked integer range. The exact 3×3 mean, −0.431540206662, lies inside both of its checked intervals. Its 12 feature means are within 2.1×10⁻¹⁶ of zero in independent integration.
+
+| Side-13 check | Lower endpoint | Upper endpoint |
+|---|---:|---:|
+| Six bond features, guarded scan | −0.451386 | −0.138749 |
+| Twelve bond and face features, guarded scan | −0.449674 | −0.139010 |
+| Twelve features, outward integer verification | −0.449694 | −0.138990 |
+| Guarded two-site lower and Wave 62 fractional strip upper | −0.449674 | −0.202858 |
+
+The combined half-width is 0.123408, compared with 0.127378 in Wave 62 and the required 0.01. The conservative outward integer lower also yields a combined half-width of about 0.123418. The side-13 row generation took 6.61 s wall in A. Discovery of the two 12-feature duals took 0.229 s after row generation. B independently checked all four side-13 signs and feature choices in about 3.4 s wall. The outward integer verifier took 9.22 s wall in A. These are timings for the stated bound. The matched ±0.01 square runtime and physical rate remain unqualified. Neither gate advances, and the scalar earns zero canonical verified state-ID credit.
+
+## Wave 64 scope
+
+The next bounded CPU audit moves to the frozen N=1,024 binary-chain histogram. It compares a positive compiled count recurrence at the complete 1,025-bin RAM boundary and checks what a physical receiver would need to meet TV ≤0.01, including incorrect classifications, missed events and dependence among observations.
