@@ -277,3 +277,16 @@ Compare stopping at the first legal witness with continuing or restarting after 
 ## Wave 21 started
 
 Compare the full-budget first-legal policy with a capped initial search and a fresh outer restart following no witness. Retain the exact 65,536-label contract and one-second whole-batch boundary. Record the outer scheduling changes and the native solver's internal search cycles to establish what extra resets actually add.
+
+
+## Wave 21 results
+
+**Final CPU restart comparison.** On the fixed 5,341 programme with a one-second deadline and quota of 65,536 verified RAM labels, uninterrupted first-legal search completed 3 of 32 paired requests. The policy with two searches capped at 450 ms completed 4 of 32. One pair completed in both arms, two completed only with uninterrupted search, and three only with the new restart. All paid work came to 9.641 and 6.657 seconds per complete batch, a 1.45× point improvement. The five discordant pairs give a two-sided exact paired p-value of 1. Both ledgers and every delivered prefix passed full-factor and exact-byte rechecks. Timely partials bring the distinct per-arm totals to 222,208 and 336,896 with 91,136 overlapping.
+
+The first-legal policy made 32 outer calls and 16,465 native search cycles. The two-slice policy made 63 outer calls and 14,900 native cycles, including 29 restarts after no legal witness and two after insufficient support. The 29 consumed 11.821 paid solver seconds and produced four legal hits, of which three yielded full batches. Both insufficient-support restarts yielded no new witness. In the matched 10× arithmetic at an assumed 20 W, the faster arm leaves 11.646 J of allowable fully paid physical witness acquisition per completed batch after its actual successful silicon completion cost. The physical reset cost, timed witness distribution and wall-plug input are unmeasured. No gate advances.
+
+## Wave 22 started
+
+The restart comparison closes the fixed-programme CPU scheduling sub-loop. The next comparison traces the evidence from N=128 to N=1,024 and tests a prospective scalar log-partition-ratio contract at matched error, confidence and latency. This contract has independent output semantics from the verified-label ledger. Small odd antiferromagnetic rings supplied three exact exploratory controls, with independent transfer recurrences matching exhaustive enumeration. A binary equilibrium reporter returns the log odds of its branch occupancy corrected for a prequalified offset in the ideal joint model. At an assumed error target of ±0.2 kBT and occupancy between 0.1 and 0.9, the explicit illustrative error allocation gives a sufficient 31,002 independent Bernoulli observations. That is an error-budget condition with unqualified calibration, perturbation and effective count premises. Independent objective encoding and readout fidelity are the next Gate A checks, and the linear digital transfer solution is the comparator on these controls.
+
+The selected optical precedent demonstrates an emission-based indicator-displacement assay. A programmable reporter branch, its back action and full energy and time ledger remain unmeasured. [Primary optical readout study](https://pmc.ncbi.nlm.nih.gov/articles/PMC6628674/)
