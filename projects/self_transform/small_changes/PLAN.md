@@ -27,7 +27,7 @@ A group is usable if
 - **With 10 or 11, all of them are asked.** The rule keeps its numbers.
 - **With fewer than 10 there is no test.**
 
-**Supply figures from before the final inspection,** by an earlier marker and before anyone read the test files: 26 groups were fair to both readers and had a test whose runner names each test, 15 with node:test and 11 with vitest. Their requests had 515 to 4,934 tokens, and their true functions 128 to 2,831. 20 of them fit the limits, 12 and 8, from eight repositories, with at most 8 from one. The final count can be lower.
+**Supply figures from before the final inspection,** by an earlier marker: 26 groups were fair to both readers and had a test whose runner names each test, 15 with node:test and 11 with vitest. Their requests had 515 to 4,934 tokens, and their true functions 128 to 2,831. 20 of them fit the limits, 12 and 8, from eight repositories, with at most 8 from one. **The final count is 10,** so all of them are asked: [what is frozen](FROZEN.md).
 
 ## The two arms
 
