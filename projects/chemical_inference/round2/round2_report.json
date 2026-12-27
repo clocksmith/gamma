@@ -1095,7 +1095,7 @@
     "track3_fixed_hardware.py": "74b810471a1b453e0667b69bfabd41e1784fad74913a1ac51f1190202e498e0e",
     "track_a_notes.md": "653b339a0eaa8ad44a524512034b16f139b1c82ef3ff06534141441c4fd4c7e8"
   },
-  "status": "wave68_log_summary_CPU_checks_complete_wave69_quantized_LSE_probe_started",
+  "status": "wave69_quantized_LSE_range_support_failed_wave70_saved_range_repairs_started",
   "test_scorer_sha256": "eec26f6aadf0fa4fbf51eec50f9b5075a0fe2b558e3b6526cc8b878d64c4066c",
   "verification": {
     "project_tests_passed": 242,
@@ -346130,7 +346130,7 @@
     "canonical_C_verified_credit": 0
   },
   "wave69": {
-    "status": "fresh_CPU_quantized_LSE_fixture_preflight_started",
+    "status": "registered_quantized_LSE_model_range_aborted_reference_support",
     "scope": {
       "status": "prospective_8bit_CPU_transferred_LSE_falsifier",
       "steering_message": "m_my5sftgofcfbd34fd75d",
@@ -346189,6 +346189,145 @@
       "conditional_four_KL": 0.2361935481067816,
       "all_attempt_four_KL": 0.3483883192245568
     },
+    "evidence_qualified_gate_pass": false,
+    "wave68_published_commit": "bd457c087277a86ec742c381447bcc4ee25b8a84",
+    "source_pins": {
+      "/mnt/storage/scratch/tri6-a-counters.4mvpBq/wave69_quantized_lse/SHA256SUMS": "094c65baa28869f82886c297d7edac0c0ee8f688c87f82f3f51e8410d14aa7da",
+      "/mnt/storage/scratch/tri6-a-counters.4mvpBq/wave69_quantized_lse/wave69_6a_audit.json": "d4744b431e3e30582e74a58a96e8c632242114c3b8a9747d5994cad07f5ffb08",
+      "/mnt/storage/scratch/tri6-a-counters.4mvpBq/wave69_quantized_lse/wave69_live/wave69_6a_live_result.json": "cf5cea6c4b4cd8012d0963f2514939ebcd0282d4e790cdef63fcced186b6cb9c",
+      "/mnt/storage/scratch/tri6-b-wave69-quant.HRNtFH/SHA256SUMS": "0dd0d20faa24dd656da315893126a8ac9406f0938a89e1edafd2be87829c643d",
+      "/mnt/storage/scratch/tri6-b-wave69-quant.HRNtFH/wave69_b_live_replay.json": "c23e7de3583ab903aa4464ed0c1cfa8c38d1eeee5b8b0d5531e57733bc4dfdcd",
+      "/mnt/storage/scratch/tri6-b-wave69-quant.HRNtFH/wave69_b_crosscheck.json": "bb99fdb4a91a8205d9be8851804692556a1ba05529ca2ae4460f42647a808f4a",
+      "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave69_host_route_check.json": "4f4d0a2ebc0ab4ad46000fc61ba7785cc8eb71f00626298b5b674ff98ea7a40e",
+      "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave69_host_operands_check.json": "2154ec92e1da915612b040253a3e12d301ee37c4c91198a344057d13f422bc14",
+      "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave69_host_fixture_and_parity_check.json": "0dff55b153064e7f7d93f3c2c91e69d184ef747378da1d726f70b09a7654180c"
+    },
+    "observed_24_route_metrics": {
+      "exact_lse": {
+        "all_attempt_four_KL": 0.35509639625094747,
+        "clean_four": 0.894640695733855,
+        "conditional_four_KL": 0.24373045290926645
+      },
+      "quantized_lse": {
+        "all_attempt_four_KL": "infinite",
+        "clean_four": 0.857268172414111,
+        "conditional_four_KL": "undefined_on_zero_clean_mass_route"
+      }
+    },
+    "finite_23_route_subset_diagnostic": {
+      "all_attempt_four_KL": 0.35741205054447134,
+      "clean_four": 0.8945407016495072,
+      "conditional_four_KL": 0.2459330844605488
+    },
+    "range_failure_witnesses": [
+      {
+        "saved_operand_row": 106,
+        "usage": [
+          {
+            "case": "w69-copy-2",
+            "policy": "digital_fp16",
+            "rep": 0,
+            "zero_based_step": 2
+          }
+        ],
+        "violating_banks": [
+          {
+            "bank": 0,
+            "log_score_nat": 4.749886786067118,
+            "outside_range_margin_nat": 0.9126724229214647
+          }
+        ]
+      },
+      {
+        "saved_operand_row": 114,
+        "usage": [
+          {
+            "case": "w69-copy-2",
+            "policy": "resident_quantized_lse",
+            "rep": 1,
+            "zero_based_step": 2
+          },
+          {
+            "case": "w69-copy-2",
+            "policy": "resident_then_sticky_fp16",
+            "rep": 1,
+            "zero_based_step": 2
+          }
+        ],
+        "violating_banks": [
+          {
+            "bank": 0,
+            "log_score_nat": 5.377669742059259,
+            "outside_range_margin_nat": 0.2848894669293234
+          }
+        ]
+      }
+    ],
+    "observed_checked_completions": {
+      "digital_fp16": 24,
+      "resident_quantized_lse": 23,
+      "resident_then_sticky_fp16": 24
+    },
+    "observed_routes_per_policy": 24,
+    "unmeasured_routes_per_policy": 8,
+    "stop_proof": {
+      "completed_reference_routes": 24,
+      "optimistic_full_panel_yield": 0.8929511293105832,
+      "full_panel_conditional_KL_lower": null,
+      "full_panel_all_attempt_KL_lower": null,
+      "capped_completed_routes": 23,
+      "observed_capped_route_outcomes": 24,
+      "irreversible_failures": {
+        "support": true,
+        "yield": false,
+        "conditional_KL": false,
+        "all_attempt_KL": false,
+        "resident_complete_count": false
+      }
+    },
+    "charged_work": {
+      "path_steps": 287,
+      "head_stage_operations": 288,
+      "resident_head_attempts": 190,
+      "digital_head_attempts_including_fallback": 98,
+      "paid_fallback_digital_heads": 2,
+      "unique_saved_prefixes": 135,
+      "prepared_rows_without_offer": 0,
+      "CPU_wall_s": [
+        71.84477312,
+        155.6008083820343
+      ],
+      "setup_retry_CPU_reserve_s": 20
+    },
+    "corrected_rounding_preflight": "A half-up fixture declaration was replaced with authoritative nearest-even before checkpoint use or rollout.",
+    "reference_arithmetic": "binary64 accumulation of FP16 operands then one FP16 rounding, regardless of generic checkpoint metadata",
+    "numerical_checks": {
+      "FP16_logits_bit_exact": 138240,
+      "native_accepted_marks": 286,
+      "resident_fate_draws": 190,
+      "max_in_range_error_nat": 0.04812954723596263,
+      "max_all_attempt_KL_host_difference": 8.465450562766819e-16
+    },
+    "gate_status": "Under the registered converter range, the fresh CPU model has a reference-positive prefix with zero clean support. All-attempt KL is infinite; full conditional KL is undefined. Neither gate advances and physical fidelity/cost is unmeasured.",
+    "canonical_C_verified_credit": 0
+  },
+  "wave70": {
+    "status": "saved_row_range_repair_CPU_probe_started",
+    "scope_sha256": "23722fd75487cc6f7d1ad166e62cc11528f3aa9e81cf0edf9e180f6ff3772a3d",
+    "scope": {
+      "status": "provisional_saved_row_range_repair_desk_probe_after_Wave69",
+      "failure_to_address": "Wave69 locked 8-bit LSE converter aborts when any unquantized bank score is outside its archive-only window. Two fresh bank-0 readings below the floor caused one reference-prefix support failure and one pure-resident route abort. In-range transfer error stayed within the registered bound.",
+      "source_boundary": "Use only the frozen Wave69 reached FP16 inputs, frozen raw site scores, token laws and routes plus named prior archive range. Treat range repairs using Wave69 observations as retrospective scenario controls. Do not restore unseen prefix laws by assigning repaired tokens to old paths or resample new paths.",
+      "arms": [
+        "Reproduce original fixed converter with hard out-of-range aborts, exact log-sum-exp diagnostic and all known charged fallback.",
+        "Retain the same 256-level span, tie policy and fixed bank mismatches. Shift each pre-ADC log summary by a common paid 16-bank maximum reference so the largest bank lands at the old high endpoint minus 0.25 nat. Record reference/winner error, acquisition, held range, ratio normalization and capture/update costs. If any shifted bank remains outside the converter range, retain the original abort semantics.",
+        "As a separately charged static alternative, expand only the lower endpoint down by 1.0 nat and use ideal 512 endpoint-inclusive levels with the same ±.015 nat fixed offsets and unchanged upper endpoint. Treat this as a repair designed after seeing the range miss. Include the converter cost and parallelism question."
+      ],
+      "optional_range_policy": "Only if useful after the two primary repairs, derive a low-bank erasure bound with a hardware-observable below-range flag and certified true omitted signal fraction, retaining dark-driven terms and correct renormalization. Do not posit high-end clipping as a valid delivery. This is a desk sensitivity, not another rollout.",
+      "metrics": "Reconstruct the exact two failure witnesses. Report rescued in-range classification and finite all-attempt/conditional KL on the same measured digital reference prefixes, with no results for the eight unmeasured routes. Use a copied frozen probability/readout boundary and preserve status censoring. Quantify selected range, headroom, reference bias/settling and per-offer normalization work without assuming voltage or physical availability.",
+      "limits": "Zero new backbone forwards and only saved-prefix CPU computations. No checkpoint load, device, GPU, new physical timing or canonical C_verified claim. Exact-score changes can alter free path states, so the offline route diagnostic cannot certify repaired free histories."
+    },
+    "initial_saved_prefix_check_sha256": "e7a703613568326052a66021baefad6c66add7775c33da2b7a9831399ce1f667",
     "evidence_qualified_gate_pass": false
   }
 }

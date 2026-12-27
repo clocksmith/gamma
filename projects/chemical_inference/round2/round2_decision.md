@@ -1181,3 +1181,25 @@ The archived log-sum-exp bank scores run from 5.912559 to 22.317128 nat. An arch
 ## Wave 69 scope
 
 The next test uses fresh native K1024 prompts with a CPU-modeled 256-level log-score converter and fixed alternating ±0.015-nat bank offsets. The archive endpoints with a 0.25-nat margin are 5.662559 and 22.567128 nat. The nearest-rounding half-step plus the stipulated offset is bounded by 0.048146 nat for in-range scores. Range failures remain explicit aborts. All 512 saved reference bank scores were in range under this converter, and the eight-route saved arithmetic control scored 0.893886 four-valid probability with conditional and all-attempt KL of 0.236194 and 0.348388. Those results permit a bounded fresh CPU test under the stipulated model. They provide no measured hardware precision, rate, energy or cost. Neither gate advances.
+
+## Wave 69 results
+
+The fresh CPU rollout tested the registered resident K1024 log-sum-exp summary with a 256-level nearest-even converter, fixed alternating ±0.015-nat offsets and an explicit whole-offer range abort. The converter used only the archived range and the fixed margin. All 16 new prompts passed tokenizer and native-menu validation. The prelaunch metadata and implementation were reconciled to nearest-even before any model collection.
+
+The run stopped after 24 of 32 reference routes. At zero-indexed step 2 of case copy-2, replicate 0, bank 0 was **4.749887 nat** against the locked lower endpoint **5.662559 nat**. The quantized law assigned zero clean probability to the reference-positive native output on that prefix. Its conditional law is undefined and its all-attempt forward KL is infinite. Additional reference routes cannot make the registered full-panel all-attempt threshold pass. The largest absolute error on any in-range quantified score was 0.048130 nat, within the stipulated 0.048146-nat converter and offset envelope.
+
+A separate reached resident prefix in copy-2, replicate 1, step 2, produced bank 0 at **5.377670 nat**. The pure resident route aborted. The hybrid charged the failed resident attempt, switched to same-prefix digital fallback and paid the final digital head as well.
+
+| Policy | Observed complete four-token routes | Observed incomplete routes | Unmeasured routes |
+|---|---:|---:|---:|
+| Restricted FP16 reference | 24 | 0 | 8 |
+| Quantized resident LSE | 23 | 1 | 8 |
+| Quantized resident LSE with sticky digital fallback | 24 | 0 | 8 |
+
+The run charged 287 path steps and 288 head stages, comprising 190 resident attempts and 98 digital head calls, including two fallback calls. It saved 135 distinct reached prefixes. The reported execution used 71.845 measured combined CPU seconds and 155.601 wall seconds from lease start, including setup elapsed time. A separate conservative 20-CPU-second reserve covered the setup retry. The independent replays matched all 138,240 rounded FP16 logits, 286 native selections and 190 modeled resident fates, and reproduced both range-status witnesses.
+
+On the 23 fixed-reference routes with finite quantized laws, the observed means were 0.894541 four-valid probability, 0.245933 conditional KL and 0.357412 all-attempt KL. Those means exclude the support failure. The separate exact-LSE diagnostic on all 24 measured reference routes gave 0.894641, 0.243730 and 0.355096. Its eight remaining reference routes were unmeasured. Neither the finite subset nor the hybrid completion repairs the pure policy's structural failure. No physical fidelity, advantage or canonical verified state-ID credit was established.
+
+## Wave 70 scope
+
+The next desk check uses only saved reached-prefix scores. It compares an 8-bit converter with a paid common maximum reference against a static 9-bit lower-range expansion. Costs for range detection, reference generation and calibrated conversion are separate. Saved-prefix repair remains a retrospective comparison. It does not provide new free-running token histories or a physical service measurement.
