@@ -21,6 +21,7 @@ The earlier canonical C_verified work prices exact silicon-verified state IDs in
 | [71–75](#wave-71-results-and-wave-72-scope) | On 32 fresh Wave 71 routes the common-max 8-bit CPU law gave 0.89300 four-step clean mass and 0.24558/0.35881 nats conditional/all-attempt KL. Pure resident completed 28/32 and sticky fallback 32/32. All three policies scored 0/32 literal matches. Wave 72 validated the saved reference law across ±0.25 nat common error and forced hard abort at −0.251 nat. Wave 73 stopped at the development baseline floor. Restricted FP16 exact gold mass was 0.33581 and 10/32 draws matched. Wave 74's fixed two-example scaffold reached 0.35863 development gold mass and 12/32 correct draws. Wave 75 moved to key-value lookup and stopped at 0.15842 development gold mass, with 26/32 outputs outside the table. All three task waves stopped before held-out or resident work. | Finite token-law agreement is established on the Wave 71 cohort. Downstream accuracy parity needs a task interface where the full-menu digital sampler meets its prerequisite. |
 | [76](#wave-76-results) | Coupled continuous-phase CPU trajectories and separate Gibbs equilibrium controls for the local 13×13 antipodal scalar. Stationary bias intervals fit the 0.020-nat allocation. The two timestep results at v=2 leave kinetic uncertainty unresolved, and v≥4 failed the mixing checks. | A matched physical result still needs reciprocal coupling, measured phase relaxation, sector-label transfer, and timing on the checked scalar. |
 | [77](#wave-77-results) | Paired shallow and zero-pinning trajectories at two steps. All 13×13 depths cleared 424 effective draws at both steps. Stationary bias and synthetic receiver scalar shifts fit the allocation, while the combined dynamic intervals exceeded 0.020 nat. | The kinetic window remains unresolved. Measured phase mobility, receiver transfer and matched timing remain open. |
+| [78](#wave-78-results) | Larger clean unpinned Langevin run and 11 matched disorder contrasts. The clean finite-model precision screen passed. Reciprocal equilibrium controls fit the 0.020-nat allocation. | Dynamic disorder limits and matched physical timing remain open. |
 
 The matched physical test combines the [Wave 47 observation protocol](#wave-47-desk-requirements) with the [Wave 72 reference witness](#wave-72-results-and-wave-73-scope) for the K1024 head. The receiver needs independent source, arrival, ADC, guard, and checked-RAM receipts, including failed offers, reset, latency and wall-plug energy. Measured task accuracy, token-law fidelity, and exact verified state-ID yield each retain their own output and cost boundary.
 
@@ -1338,3 +1339,28 @@ All stationary intervals above and all four analogous 3×3 intervals fit ±0.020
 The normalized phase-diffusion rate screens with burn and the matched overhead are about 21,153 and 19,441 s⁻¹ at zero pinning and 134,451 and 139,563 s⁻¹ at depth 2. These figures use the largest observed chain autocorrelation at each step. Physical mobility and independently verified draw throughput remain unmeasured.
 
 Independent wrapped Gaussian receiver jitter was integrated over recorded endpoint phases. At 13×13 depth 0, jitter of 0.05 and 0.10 rad in the stationary control changed at least one endpoint label on 7.48% and 14.67% of draws, while shifting the aggregate scalar by +0.000161 and +0.000412 nat. At depth 2, the corresponding fractions were 0.47% and 1.21% and the shifts were +0.000027 and +0.000078 nat. Nearly offsetting event errors in this noise model explain the low aggregate bias. Both jitter settings passed the simulated scalar screen. A physical receiver needs an independent all-attempt calibration on this observable. Neither hardware gate advances. Canonical `C_verified` credit remains zero.
+
+
+## Wave 78 results
+
+The clean 13×13 test ran 64 independent paired starts at zero sixfold pinning, with stochastic Heun steps 1/512 and 1/1024. The scored common exposure was 320 normalized time units per pair, with 606,208 strictly post-burn observations per resolution. The coarse and fine estimates of the antipodal probability were 0.20892004 and 0.20935059. The resolutions gave 47,728 and 47,874 effective draws. The paired scalar difference was +0.000314 nat, with a nominal interval of [−0.004200, +0.004828] nat. The fine-to-discrete interval was [−0.002438, +0.007316] nat. The combined envelope was 0.012143 nat. The clean finite-model precision screen passed. Across observed chains the conditional normalized diffusion requirements were 11,643–23,834 s⁻¹ at the coarse step and 11,334–19,302 s⁻¹ at the fine step. These estimates charge burn and the matched overhead.
+
+The disorder arm tested eight quenched fields and three shared starts and Brownian streams per field. All 384 matched blocks reached the final 64-unit horizon. Independent replay verified 737,640 branch records and 1,530 direct recurrence checks. The table compares each coarse exposure with its matched clean control using the registered simultaneous cluster intervals. The percentages are bounds on relative symmetric bond variation and the full directed mismatch. Detuning is in normalized frequency units.
+
+| Disorder bound | Mean scalar shift, nat | Simultaneous interval, nat |
+|---|---:|---:|
+| Symmetric coupling 1% | +0.004583 | [−0.026294, +0.035460] |
+| Symmetric coupling 2% | +0.005421 | [−0.029311, +0.040152] |
+| Symmetric coupling 5% | -0.007755 | [−0.039104, +0.023593] |
+| Directed mismatch 1% | -0.007187 | [−0.022660, +0.008286] |
+| Directed mismatch 2% | -0.005090 | [−0.030402, +0.020223] |
+| Directed mismatch 5% | +0.004655 | [−0.021145, +0.030455] |
+| Normalized detuning 0.05 | +0.008978 | [−0.020012, +0.037968] |
+| Normalized detuning 0.10 | +0.003342 | [−0.024251, +0.030936] |
+| Normalized detuning 0.20 | +0.011938 | [−0.023117, +0.046992] |
+| Joint 2%, 2%, 0.10 | +0.006883 | [−0.019495, +0.033260] |
+| Joint 5%, 5%, 0.20 | +0.011219 | [−0.020569, +0.043006] |
+
+All dynamic contrast intervals crossed at least one 0.020-nat boundary. At the fine step the joint 5%, 5%, 0.20 interval was [−0.020312, +0.045021] nat. At the coarse step for that joint case, the conditional standard error was 0.03406 nat, above the observed between-field dispersion of 0.02190 nat. These data leave field variation unresolved. An independent reciprocal 13×13 equilibrium control retained 768,000 Gibbs configurations. Clean and all three symmetric bounds fit the stationary clock-bias allocation, including [−0.000811, +0.006094] nat at 5%. The independent reciprocal 3×3 control at 5% gave a shift span of [−0.002078, +0.002300] nat across 18 fields. These two controls describe reciprocal equilibrium. A dynamic tolerance across the stipulated disorder family remains unresolved.
+
+A physical result still requires measured phase relaxation on the matched coupling geometry, sensor transfer, and all-attempt timing. Neither hardware gate advances. Canonical `C_verified` credit remains zero.
