@@ -825,3 +825,29 @@ The resident path still acquires and retains all 1,024 scores, spends 655,360 si
 ## Wave 54 scope
 
 The next desk model tests whether a summed bank signal can supply the first-stage partition weight. It will compare the ideal sum, fixed-scale transfer with bounded current and background, and any paid correction under the same complete two-stage contract. Its acquisition ledger includes all 1,024 sites used to form bank summaries, independent of the 64-site second-stage race.
+
+
+## Wave 54 results
+
+The K1024 desk model evaluates 48 archived offers at 41 reached states, keeping Wave 53's resident second-stage race. The ideal bank current sums 64 terms exp(z−8) from raw signed scores z. Normalized current fractions reproduce mathematical resident bank log-sum-exp probabilities within 1.78e-15. The fixed direct gain preserves those fractions. Its total first-stage offered signal integral ranges from 0.42735 to 5,304.80 across offers, versus 2.52844 to 49.34768 for the Wave 53 affine anchor.
+
+The bounded case caps each site at exp(4) current units, adds 0.01 summary-background units per site, then caps each bank at 1,024 units. This summary current contributes to the modulated bank drive. The independent live-race dark rate stays separate. After both caps the known 0.64 background per bank can be subtracted and the result normalized across all 16 banks. The correction cannot recover lost signal. Under the bounded background settings, 2,793 element caps and 76 bank caps activate, with at least one element cap on each offer. The finite fixture has no zero-denominator acquisition faults. The prospective fault handling records an abort before either race and still charges summary acquisition.
+
+The table uses inherited race dark of 0.0025 per live site per T in each stage. KL is the mean four-term sum in nats. Four valid is the product over each of the 12 fixed routes. Monitor time includes both races, weighting the second by bank reach.
+
+| Bank transfer | Conditional KL | All-attempt KL | Mean four valid | Lowest four valid | Monitor per offer (T) |
+|---|---:|---:|---:|---:|---:|
+| Wave 53 LSE anchor | 0.27775 | 0.45066 | 0.84180 | 0.79247 | 1.15600 |
+| Ideal fixed gain | 0.26965 | 0.52870 | 0.79531 | 0.33607 | 0.96222 |
+| Bounded fixed gain with summary background | 3.23327 | 3.61438 | 0.72225 | 0.27053 | 1.21947 |
+| Bounded, background-subtracted and normalized | 3.23582 | 4.13355 | 0.40749 | 0.40550 | 1.29697 |
+| Bounded fixed gain with zero summary background | 3.22379 | 3.61152 | 0.71954 | 0.26032 | 1.21922 |
+| Ideal paid normalization | 0.30191 | 1.20095 | 0.40696 | 0.40047 | 1.23517 |
+
+The fixed-gain ideal case preserves bank fractions but lowers mean four-offer availability to 0.79531 and lowers the minimum to 0.33607. With bounded current, removing summary background alone leaves conditional KL at 3.22379 nats. The known subtraction plus paid normalization leaves conditional KL at 3.23582. Normalization to a total stage-one signal integral of 1.65909 produces a stage-one timeout probability of 0.18285 at this dark rate under both normalized weights. The difference in conditional KL between the ideal and capped normalized cases therefore survives the matched first-stage total.
+
+Independent replays cover 576 offers and 589,824 values in each joined mark array, including the four named controls. The ledger keeps 1,024 current-forming inputs, all 16 aggregates, gain or denominator work, reached-bank handoff, both clocks and guards, resets and output checks. No qualified physical transfer, timing, wall energy, price, or canonical exact-state output has been established. Neither gate advances.
+
+## Wave 55 scope
+
+The next CPU falsifier holds each normalized bank-weight law fixed while varying the total first-stage signal. It will check which departures from the Wave 53 anchor come from the arrival rate and which persist under capped weights. The fixed-route, dark, full-guard, second-stage and cost boundaries carry forward.
