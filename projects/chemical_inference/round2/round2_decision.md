@@ -2057,3 +2057,27 @@ The manufacturing sensitivity changed independently frozen body and full native-
 | chip-07 | 0.231415 | Yes | — |
 
 The primary simulated pass rate was **6/8** with a Wilson 95% interval of **40.9%–92.9%**. The lower mismatch setting recovered **2/2** selected failures, producing **8/8** under the modeled trim policy. Original per-chip worst signed KL4 had mean **0.249347 nat**, sample SD **0.021952**, and range **0.229082–0.285250**. The observed spread measures this simulation's fixed-cohort field sensitivity. Silicon yield, trim reachability, lifetime, energy and calibration stability require separate measurements. Gate A, Gate B and canonical C_verified receive zero new credit.
+
+## Wave 95 results
+
+### Shared zero-stress control
+
+The 32 teacher-forced offers across eight fresh blind prefixes used the Wave 92 converter ranges and the Wave 94 chip-00 trim setting of 0.75% body and 1% head mismatch. Both lanes produced identical digital references, raw head scores, thermal tapes, signed bank witnesses and paid receipts at zero new stress. Independent CPU replay agreed on all 8,388,608 exact native reference words and reproduced conditional KL4 at **0.365084, 0.368178 and 0.371556 nat**. All three exceed **0.277745 nat**, with 32/32 finite bank offers and P4 of 0.983331 at each sign. The worst sign comprised 0.273104 nat of bank KL4 and 0.098452 nat of leaf KL4.
+
+### Correlated gain and retention
+
+| Prespecified test | Completed cases | All-sign passes |
+| --- | ---: | ---: |
+| Gain sweep, including zero and both directions for head, body and joint stress | 37 | 0 |
+| Modeled gain-pilot correction and exact static inverse comparator | 4 | 0 |
+| Retention, including zero, pure rail loss, paired amplitude variation and combined stress | 26 | 0 |
+
+The six gain dose levels ran from 0.25% to 5% RMS on 18 body dies, 23 head dies or both, in two independently seeded directions. At 5%, worst signed head/body/joint KL4 was **0.707/0.425/0.723 nat** in direction 0 and **0.680/0.453/0.825 nat** in direction 1. Applying the 14-bit pilot at the first sampled head failures brought both directions close to the already failing zero control. Each modeled pilot requires 23 drives, captures and coefficient words plus one multiply per decoded native score, with no weight rewrites.
+
+All 25 aged samples failed at least one gate. The paired Gaussian amplitude snapshots had worst signed conditional KL4 of **0.565740 nat at 0.25%** and **24.586121 nat at 2%**. They measure sensitivity to a specified amplitude distribution. The simulations establish neither its physical rate nor a trajectory across elapsed times. The failed zero control censors every predeclared tolerance interval from zero. Wave 94 results apply to their own cohorts.
+
+### Refresh cost and decision
+
+At the assumed 20 million program pulses per second per die, the largest 183-bank die gives a modeled full-write service floor of **11.993 s** before dispatch or verification overhead. The existing economic and endurance assumptions require a minimum spacing of **21.2, 27.2 and 36.2 minutes** at prior baseline rates for the B4, B8 and B16 cases to reach their $100 lifetime counts. The B32 count already exceeds the prior calendar ceiling. These are conditional accounting limits. No observed tolerance can be converted to a validated refresh schedule.
+
+A follow-up gain or retention qualification requires a passing frozen zero control on a fresh cohort before evaluating positive doses, with independent time-dependent device data for any conversion to calendar time. This simulation advances no physical gate and adds zero canonical C_verified credit.
