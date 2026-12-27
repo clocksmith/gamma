@@ -2194,3 +2194,43 @@ A 12-position, 16-state workload has 281,474,976,710,656 nominal assignments. Co
 On the stiff ring, worst long-range upper TV was 0.204478 for local events, 0.183372 for compiled local Gibbs and 0.025815 for exact transfer. The two local routes also missed the frozen site-0 sector mixing gate. Their ESS values were approximately 163 and 145, with split Rhat of 1.067 and 1.088. The exact long-range target reached 0.856787 TV from its product marginals, and the exact transfer run passed all fixtures. The recorded stiff-case host times were 87.82 ms for local events, 17.35 ms for local Gibbs and 5.73 ms for exact transfer.
 
 The ring findings concern the registered finite observables and the fixed budget. The estimates do not certify full joint TV. Both studies were CPU simulations, with zero physical Gate A, Gate B, physical M1 or canonical C_verified advancement.
+
+## Wave 99 results
+
+### Hierarchical ChemSlot under the fixed Wave 98 slot
+
+The 16-bank by 16-leaf model used a proposed local sum with fixed 1/16 gain, an 18 ms bank cap, a full 2 µs bank guard, 8 µs routing delay and leaf acquisition until the original 30 ms deadline. The 32.502 ms slot and the versioned 256-address request and receipt formats stayed fixed. The bank subtotal is a simulation assumption requiring a physical transducer.
+
+| Stress | Flat 1.25/s worst upper TV | Hierarchy with 20/s leaves worst upper TV |
+| --- | ---: | ---: |
+| Baseline | 0.101586 | 0.254386 |
+| +0.25% offset | 0.101896 | 0.249574 |
+| −0.25% offset | 0.103734 | 0.258659 |
+| +1% offset | 0.123213 | 0.236556 |
+| −1% offset | 0.129708 | 0.271825 |
+| 2% within-bank mixture | 0.113198 | 0.269185 |
+| 2% between-bank mixture | 0.113281 | 0.268959 |
+| 2% independent reset failure | 0.117395 | 0.270352 |
+
+Neither baseline met the all-vector confidence gate. The paced flat baseline passed 23 of 24 vectors at the 0.10 upper limit and the hierarchy passed 14. In the hierarchy's worst vector, 3,886 bank timeouts and 2,617 leaf timeouts dominated 10 bank and three leaf coincidences per 32,768 paid offers. Unscaled flat 20/s had worst empirical TV 0.328499, with 10,719 coincidences on its worst vector. Two sequential waits replaced the flat coincidence penalty with timeout loss under the same paid-slot budget.
+
+The baseline swap had worst empirical TV 0.170227 and preregistered paired upper 0.181449. There were 9,992 baseline leaf timeouts after an admitted bank event and 81,478 across all eight hierarchy arms. Native status 2 preserves the v2 decoder contract and the no-event sentinel, so recovering those first bank timestamps requires the substage sidecar. Native-only timing interchange was not established.
+
+### Budgeted relaxation and replica tempering
+
+The exact-width CPU reference passed all fixtures, including the held 4×5 grid with 16 labels per site. All six methods passed the moderate 3×4 grid. The stiff ring and 4×5 grid each falsified the registered finite-observable gate for both annealing alone and the fixed-budget six-replica tempering run.
+
+| Fixture and method | Upper site TV | Upper edge TV | Upper long-range TV | Site-0 sector ESS |
+| --- | ---: | ---: | ---: | ---: |
+| Stiff ring, one-way anneal | 0.189417 | 0.194068 | 0.200204 | 111 |
+| Stiff ring, replica tempering | 0.054980 | 0.059568 | 0.061536 | 2374 |
+| Stiff ring, equal-update Gibbs | 0.088092 | 0.091394 | 0.093200 | 966 |
+| Stiff ring, exact-width transfer | 0.022143 | 0.024888 | 0.026535 | 32768 |
+| 4×5 grid, one-way anneal | 0.643881 | 0.673460 | 0.666126 | 7261 |
+| 4×5 grid, replica tempering | 0.164344 | 0.171306 | 0.169235 | 336 |
+| 4×5 grid, equal-update Gibbs | 0.668299 | 0.675752 | 0.674613 | 16 |
+| 4×5 grid, exact-width transfer | 0.024693 | 0.033982 | 0.038712 | 32768 |
+
+The stiff-ring site bound 0.054980 narrowly exceeded the 0.05 limit even as tempering improved the sector ESS. On 4×5 the three bounds still failed despite substantial improvement over Gibbs at equal attempted local updates. The comparison explicitly charges all six replicas and 783,360 global energy reads for swap proposals per case. CPU runtime and update counts are reported separately. Exact-width CPU transfer remains the matched reference within this tested scale.
+
+Each categorical and lattice result is a CPU model result at the specified controls and budget. Full joint TV, physical M1, device timing and wall-plug energy were not established. Wave 99 advances no physical gate and adds zero canonical C_verified credit.
