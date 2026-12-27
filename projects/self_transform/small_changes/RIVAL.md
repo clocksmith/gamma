@@ -124,6 +124,17 @@ They are the rows of the frozen second form for exactly these four, in its order
 
 It took 24 minutes 11 seconds with loading.
 
+### Before the reading and the verdicts are compared
+
+**2026-12-27. The host has read each request's last reply, and the marker has marked each last function that changed. Both are hashed here before they are compared.**
+
+| | sha256 |
+| --- | --- |
+| The host's reading of the ten last replies | `65b0de412b74d76f28f6a54ecebd946909387f1d6fec1abab1d5b61c139deb38` |
+| The marker's verdicts | `fcf859b3f50b4892441cb77c1ce2bf714d00392bde90b4ba0aab33c87fd29aa3` |
+
+The receipt check of the second run passed. All four second replies ended, and taking their functions out took 2.2 seconds.
+
 ## Limits
 
 - **The two sentences were written after we saw how these ten fail at once.** That favours the rival here. On fresh requests it may do worse.
