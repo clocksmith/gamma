@@ -3,7 +3,7 @@ Headroom check: with the thought closed at 100 tokens, 62 of 240 stored answers 
 
 # Plan: do Inkling's internal signals find the wrong answers that a closed thought leaves?
 
-**A replay of 240 stored thoughts, about 48 minutes of processor. It passes if one score, made of three internal signals, finds at least one more wrong answer in 60 reviews than the best ordinary ranking, keeps a lead without any one maker, and tells questions of the same maker apart better. A pass only earns fresh questions, where the bar is 6 in 100 reviews.** In our made-up runs, scores without a gain pass this step in at most 4.6% of runs. The replay hasn't run yet.
+**A replay of 240 stored thoughts, about 48 minutes of processor. It passes if one score, made of three internal signals, finds at least one more wrong answer in 60 reviews than the best ordinary ranking, keeps a lead without any one maker, and tells questions of the same maker apart better. A pass only earns fresh questions, where the bar is 6 in 100 reviews.** In our made-up runs, scores without a gain pass this step in at most 4.6% of runs. [The replay has run and is valid](#after-the-replay). The rule hasn't run on it yet.
 
 **The cheapest rival isn't a signal: it is letting the thought finish.** Then stock got [238 of these 240 right](../lora_function/swift/more/RESULT.md), at 24 seconds a question against about 18. So a win here is about the signals. It isn't yet a useful way to answer these questions.
 
@@ -48,7 +48,7 @@ The first two parts are [the signals of the last screen](../house_rules/G1-SCREE
 
 **The third condition makes an empty win rare.** A score that only knows which makers run long can lead on new makers too, because hard makers hold most wrong answers. It can't tell two questions of one maker apart. In our made-up runs a score that knows the maker alone leads by 8 in up to 50 of 100 runs, and passes all three conditions in at most 2.1 at a lead of 1. One that also sees part of what the ordinary numbers see leads by 8 in up to 53, and passes in at most 4.6.
 
-**A gain of exactly .05 fails.** It can't occur here: the questions of one maker give 174 pairs of a wrong and a right answer, so the gain moves in steps of 1 in 348, and .05 isn't one of them.
+**A gain of exactly .05 fails.** It can't occur here: across all 40 makers, 174 pairs have one wrong and one right answer from the same maker, so the gain moves in steps of 1 in 348, and .05 isn't one of them.
 
 **It is void, and nothing is marked,** if a stored thought doesn't encode to its published hash, if the replay doesn't give back the stored choice on 240 of 240, or if fewer than 98% of the thought's tokens are chosen again. The reader stops before it loads the model if the stored thoughts don't give the host's 211 cut, and the rule refuses if the marks don't give 62 wrong.
 
@@ -118,6 +118,16 @@ So step 3 takes about 3.5 hours with loading. The seconds were measured in earli
 **The count ran and loaded no model.** It found 240 answers, 211 of them cut. Every stored thought encodes to its published hash, and all 25 pinned files fit. There are 57,210 tokens to read, which the reader expects to take 2,695 seconds without loading.
 
 **Who has seen what.** The host has the key and used it once, for step 1's counts. The writer of the score and the scripts saw those counts and no mark of a single question. No number of the replay exists yet.
+
+### After the replay
+
+**The replay ran once, on 2026-12-27 from 15:18 to 16:02 ET, and it is valid. The key hasn't been used on its numbers.** This was pushed before the rule ran.
+
+- **The hash of its numbers:** `80bb5ed614d51fc4f5b8e920a3806506ec73ec502d2eb1a6e671318a30299a0d`.
+- **It is the stored run.** It gave back the stored choice on 240 of 240 answers, and Inkling chose every token of the thoughts again. The plan asked for all 240 and for 98%.
+- **Cost:** 57,210 tokens read at 0.0453 seconds a token. With loading it took 43 minutes 54 seconds and at most 21.6 GB of memory. The plan said 48 minutes.
+- The reader and the requests have the hashes above, and all 25 pinned files still fit.
+- Only the host has the numbers. It has looked at these totals and at no score beside a mark.
 
 ## What a win could not show
 
