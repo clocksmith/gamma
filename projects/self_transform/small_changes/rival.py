@@ -34,7 +34,7 @@ WORDS = dict(
     lead='the thought leads: a larger test asks with a thought, and the rival is its comparison on the same fresh requests',
     level='the rival keeps up for less: a larger test asks in the rival\'s way, and buys no thought',
     few='the rival keeps up for less, but leaves too few silent misses: no larger test in this form',
-    open='undecided: a larger test compares both ways on fresh requests first, and plans no signals before that')
+    open='undecided: no larger test. At most a fresh screen of both ways, once the count shows enough supply, and no signals are planned before that')
 
 
 def words(item, again=False):
@@ -129,7 +129,7 @@ def verdict(right, silent, unknown, minutes):
     if leads == {True}:
         return 'lead'
     if leads == {False} and minutes < THOUGHT['minutes']:
-        return 'level' if silent >= SILENT else 'few'
+        return 'level' if silent >= SILENT else 'few' if silent + unknown < SILENT else 'open'
     return 'open'
 
 
@@ -174,7 +174,7 @@ def rates(p, unknown=0.):
 
 
 def chance():
-    print('chance that a reply of the rival is right | that it is unknown | the thought leads | the rival keeps up | undecided')
+    print('chance that a reply of the rival is right, if it is not unknown | that it is unknown | the thought leads | the rival keeps up | undecided')
     for u in (0, .1):
         for p in (0, .1, .2, .3, .4, .5, .6, .7, .8, .9):
             print(f'{p:.0%} | {u:.0%} |', ' | '.join(f'{x:.1%}' for x in rates(p, u).values()))

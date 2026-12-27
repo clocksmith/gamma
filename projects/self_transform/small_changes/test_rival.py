@@ -125,7 +125,7 @@ class Takes(unittest.TestCase):
 def by_hand(right, silent, unknown, minutes):
     """Try every unknown reply on both sides as right and as wrong."""
     leads = {4 + sum(a) - right - sum(b) >= 2 for a in itertools.product((0, 1), repeat=4) for b in itertools.product((0, 1), repeat=unknown)}
-    return 'lead' if leads == {True} else 'open' if True in leads or minutes >= 104 else 'level' if silent >= 2 else 'few'
+    return 'lead' if leads == {True} else 'open' if True in leads or minutes >= 104 else 'level' if silent >= 2 else 'few' if silent + unknown < 2 else 'open'
 
 
 def agrees(module):
@@ -137,8 +137,9 @@ class Rule(unittest.TestCase):
         self.assertTrue(agrees(rival))
         self.assertEqual([rival.verdict(r, 2, 0, 90) for r in range(9)], ['lead']*3 + ['open']*4 + ['level']*2)
         self.assertEqual((rival.verdict(7, 1, 0, 90), rival.verdict(7, 2, 0, 104), rival.verdict(2, 2, 1, 90)), ('few', 'open', 'open'))
+        self.assertEqual((rival.verdict(7, 1, 2, 90), rival.verdict(7, 0, 1, 90), rival.verdict(8, 0, 2, 90)), ('open', 'few', 'open'))  # unknown replies could be the silent misses
         for old, new in (('LEAD, SILENT = 10, 2, 2', 'LEAD, SILENT = 10, 1, 2'), ('LEAD, SILENT = 10, 2, 2', 'LEAD, SILENT = 10, 2, 1'), ("range(THOUGHT['unknown'] + 1)", 'range(1)'), ('for b in range(unknown + 1)', 'for b in range(1)'),
-                         ("minutes < THOUGHT['minutes']", 'True'), ("minutes < THOUGHT['minutes']", "minutes <= THOUGHT['minutes']"), ('dict(right=4, unknown=4', 'dict(right=5, unknown=3')):
+                         ("minutes < THOUGHT['minutes']", 'True'), ("minutes < THOUGHT['minutes']", "minutes <= THOUGHT['minutes']"), ('dict(right=4, unknown=4', 'dict(right=5, unknown=3'), ('silent + unknown < SILENT', 'True')):
             self.assertFalse(agrees(planted(old, new)), new)
 
     def test_the_thought_arm_is_the_published_one(self):

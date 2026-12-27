@@ -12,7 +12,7 @@ Headroom check: [with a thought](RESULT.md) 4 of ten real code changes passed th
    > The function `NAME` has to change, and your reply is checked against the old version.
 
 2. **[A program](rival.py) takes the one function out of the reply,** whatever stands around it, and says whether it is still the old one: the same but for spaces, comments and kinds of quotes. It runs no test. If the reply holds no such function, or more than one, that is an open miss.
-3. **Second ask, only where a whole reply is still the old function:** the first ask, word for word, with this after it:
+3. **Second ask, only where a reply that wasn't cut is still the old function:** the first ask, word for word, with this after it:
 
    > You were asked this before, and `NAME` came back unchanged.
 
@@ -35,15 +35,15 @@ Every ask gets one greedy reply with the answer opened, so that Inkling can't th
 | Verdict | When | What a larger test has to use |
 | --- | --- | --- |
 | **The thought leads** | It has at least 2 more right in every way. So the rival's right and unknown replies together are at most 2 | Answers with a thought. The rival answers the same fresh requests as its comparison, and the thought has to lead there too |
-| **The rival keeps up** | The thought has a lead of 2 in no way, so the rival has at least 7 confirmed right. It took less than 104 minutes, and leaves at least 2 silent misses | Answers in the rival's way. No thought is bought |
-| **The rival keeps up, too few misses** | The same, with fewer than 2 silent misses | There is no larger test in this form, because too little is left to find |
-| **Undecided** | Anything else | Both ways on fresh requests first. No test of internal signals is planned before that is settled |
+| **The rival keeps up** | The thought has a lead of 2 in no way, so the rival has at least 7 confirmed right. It took less than 104 minutes, and leaves at least 2 confirmed silent misses | Answers in the rival's way. No thought is bought |
+| **The rival keeps up, too few misses** | The same, with fewer than 2 silent misses even if every unknown reply of the rival were one | There is no larger test in this form, because too little is left to find |
+| **Undecided** | Anything else | No larger test. At most a fresh screen of both ways, once the count shows enough supply. No test of internal signals is planned before that is settled |
 
-**The price** is the whole time of both runs, each with its loading and checks, against the thought's 104 minutes. The result also gives the tokens read and written for every ask, because the seconds for each token have varied between runs.
+**The price** is the whole time of both runs, each with its loading and checks, and of the program that takes the functions out. It isn't rounded, and it is held against 104 minutes, 2 seconds less than the thought took. If the rival takes 104 minutes or more, its first ask alone stays as a cheaper comparison for later, if that took less. The result also gives the tokens read and written for every ask, because the seconds for each token have varied between runs.
 
 **What ten can settle,** by exact sums for independent replies ([every row](rival_chance.txt)). Price and silent misses are left out.
 
-| Chance that a reply of the rival is right | The thought leads | The rival keeps up | Undecided |
+| Chance that a reply of the rival is right, if it isn't unknown | The thought leads | The rival keeps up | Undecided |
 | ---: | ---: | ---: | ---: |
 | 10% | 93% | 0% | 7% |
 | 20% | 68% | 0% | 32% |
@@ -75,9 +75,24 @@ These use the first arm's speed, and 2.5 minutes for loading. With all ten asked
 4. The first run. The hash of its answers is pushed.
 5. `rival.py take` on each reply, then `rival.py again ITEMS ANSWERS TAKES QUESTIONS2`. The hash of these questions is pushed before the second run, and that of its answers after it. **Nobody marks or reads a reply before both runs are over.**
 6. `marker.py mark --report` on each last reply that was taken out and isn't the old function. The host's reading and the verdicts are hashed, and then compared.
-7. `rival.py rule` prints the counts and the verdict.
+7. `rival.py rule` prints the counts and the verdict. It prints totals only, so the result also says, in counts, what became of each kind of reply: against the first arm and against the thought.
+
+**The host checks where each file comes from,** because the program compares ids only. Before a function is taken out, each run's receipt has to name the published hashes of its questions and of its answers, the arm `once` with the answer opened, and the count and limits above. The second questions have to be rows of the frozen second form, for exactly the replies that are still the old function, in the frozen order. Takes, functions taken out and marks of each run stay in a folder of their own.
 
 A run that is stopped is void, and no part of it is marked.
+
+## What is frozen
+
+**2026-12-27, before any reply of the rival exists.**
+
+| | sha256 |
+| --- | --- |
+| The ten first asks | `c3f3b964be9171454ace628bae7490e074a7db7df82372fbc92cd59ff8048f24` |
+| The second form of all ten, whose rows the second asks have to be | `43a839f31e0b78a9f587312567f21124f20c648c70f4f32cb9ec87c0e891f0da` |
+| rival.py | `ea04e8d58ad07a72ffc787c573315d44adb60d326c1249ef95435440354e8abe` |
+| marker.py, change.py, template.py, the engine's list of pins and the packages | as in [what was frozen for the ten](FROZEN.md#hashes) |
+
+The first asks have at most 3,564 tokens, and 24,435 in all. The second form has at most 3,579, and 24,594 in all. So every second ask fits the limit of 3,600. `change.py --count` counted them and loaded no model.
 
 ## Limits
 
