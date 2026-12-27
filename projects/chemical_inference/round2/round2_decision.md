@@ -2025,3 +2025,35 @@ The 41-weight-die model prices a fixed resident vector-module sensitivity with *
 | 32 | Infeasible | Infeasible | $88.71 |
 
 Perfect resource overlap would reopen $100 feasibility at B8 under the measured NEON speedup and at B16 under the separate resident-module scenario, at the listed modeled read endurances. Even free, instantaneous host offload leaves B32 capped near **$89.53 per die** at the calendar ceiling. The priced resident module leaves it near **$88.71** at that ceiling and **$12.66** at 10 billion read pulses. A per-token ready-cache round trip caps the module model near 46 calendar offers per second. Actual vector-unit throughput, physical life and wall-plug power require measurement. Gate A, Gate B and canonical C_verified receive no new credit.
+
+## Wave 94 results
+
+### Frozen-calibration task transfer
+
+The general-text Wave 92 converter fit was reused byte-for-byte with no new calibration rows. All 126 programmed matrices and the head used 1% modeled mismatch. W_down used fixed 12-bit converters at 0.01% full-scale receiver RMS. The remaining matrices used fixed 10-bit converters at 0.05%. Each provider returned one checked native token from the unrestricted vocabulary, with the split provider evaluated at each of three frozen reference-bias signs.
+
+| Held task | Digital exact | Split, each sign | Paired split minus exact, 95% interval | Worst signed conditional KL4 |
+| --- | ---: | ---: | --- | ---: |
+| Arrow copy | 30/32 | 29/32 | -3.125 pp [-9.375, 0] | 0.215277 nat |
+| Key-value lookup | 27/32 | 25/32 | -6.25 pp [-15.625, 0] | 0.233500 nat |
+
+Every paid held offer delivered a verified output, with zero retries or dark-origin accepts. Both task cohorts stayed below the 0.277745 conditional KL4 limit. The new arithmetic dev task scored **8/24** with exact digital against the preregistered **15/24** gate, leaving its held set unscored. The paired intervals include zero, and the task result applies to these two held families.
+
+ADC clip density rose from **15.40 per million** scalar conversions on the Wave 92 qualifying teacher cohort to **44.48** on arrow copy and **36.34** on key-value lookup. Individual ports exceeded twice their archived peaks. The fixed fit transferred on these fixtures while producing measurable saturation shifts.
+
+### Eight independently seeded virtual chips
+
+The manufacturing sensitivity changed independently frozen body and full native-head direction fields across eight virtual chips. Each chip retained the same blinded teacher inputs, archived ranges, converter widths, receiver-noise tape and signed controller. The acceptance screen required worst signed conditional KL4 at most 0.277745 nat, valid-delivery limits and all 32 heads with complete finite bank support.
+
+| Virtual chip | Worst signed KL4 at 1% body / 1% head | Primary pass | Same-field 0.75% body trim |
+| --- | ---: | --- | ---: |
+| chip-00 | 0.278483 | No | 0.261126 (pass) |
+| chip-01 | 0.232975 | Yes | — |
+| chip-02 | 0.237384 | Yes | — |
+| chip-03 | 0.229082 | Yes | — |
+| chip-04 | 0.256837 | Yes | — |
+| chip-05 | 0.285250 | No | 0.269847 (pass) |
+| chip-06 | 0.243351 | Yes | — |
+| chip-07 | 0.231415 | Yes | — |
+
+The primary simulated pass rate was **6/8** with a Wilson 95% interval of **40.9%–92.9%**. The lower mismatch setting recovered **2/2** selected failures, producing **8/8** under the modeled trim policy. Original per-chip worst signed KL4 had mean **0.249347 nat**, sample SD **0.021952**, and range **0.229082–0.285250**. The observed spread measures this simulation's fixed-cohort field sensitivity. Silicon yield, trim reachability, lifetime, energy and calibration stability require separate measurements. Gate A, Gate B and canonical C_verified receive zero new credit.
