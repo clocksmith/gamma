@@ -1,7 +1,25 @@
 North-star link: [G1](../GOALS.md#g1-self-awareness) needs work that leaves many wrong answers after a thought. The [rulebook](RESULT.md) may be such work.
 Headroom check: step 0 below, on answers that exist already. It needs at least 6 wrong answers among those whose thought wasn't cut.
 
-# G1 screen: do Inkling's internal signals find its wrong rulebook answers?
+# G1 screen: ended at step 0, because a thought leaves one wrong answer of 32
+
+**With the short rules, 12 solved messages and a thought, stock Inkling got 31 of 32 right. The screen needed at least 6 wrong answers whose thought had finished, and there are none.** So it ended on 2026-12-27 by its own rule, and no internal signal was read on a real answer. The rulebook is not ground for [G1](../GOALS.md#g1-self-awareness).
+
+| Counted in step 0, of 32 | `short_shown_thinks`, the bar's arm | `rules_shown_thinks` |
+| --- | ---: | ---: |
+| Right | **31** | 27 |
+| Finished and right | 31 | not printed |
+| Finished and wrong | **0** | not printed |
+| Cut short and wrong | 1 | not printed |
+
+- **The one wrong answer was cut short.** That shows without any signal.
+- **Neither AUC exists,** because there is no finished wrong answer to rank.
+- **The facts and code raise 2 false alarms.** They differ from 2 of the 31 right answers. They had no finished wrong answer to find.
+- **This says nothing about the signals.** They were not tested here. [The hashes](ANSWERS.sha256) of the answers were published before any was marked, and [g1_count.py](g1_count.py) did the counting.
+
+The plan follows as it stood before the count. Apart from its title, nothing in it was changed.
+
+# The plan: do Inkling's internal signals find its wrong rulebook answers?
 
 **A plan, changed on 2026-12-26 after an independent review and before any count was known. Nothing has been run. It asks Inkling for no new answer, only for a Yes or No about each old one.** Stock's 32 answers with a thought from [step 2](PLAN.md#step-2-the-bar) are read once more, and the signals are taken from that reading. Step 0 costs no computing and may end the idea alone.
 
