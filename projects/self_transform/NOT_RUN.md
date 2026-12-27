@@ -125,3 +125,41 @@ To match the 349 wrong answers of the last test, it would take 1,745 requests an
 **What reopens it.** A supply and a processor budget that are both within reach, at a gain that has been shown. A faster reader alone isn't enough: the plan's last step checked at most 300 changes, which is about 65 usable ones by the first guess. A larger gain alone isn't either: with a rise of .10 in AUC, the second row still asks for 325 to 550 requests.
 
 *Limits.* Only two numbers are measured on this work: 104 minutes for ten requests, and 2 silent misses among them. Everything else in the sums is supposed. [The script](small_changes/need.py) and [every row](small_changes/need.txt) are published. The reviewer's own simulations found 79 to 82% where the table says 80%. The sums are kind: requests are independent, there is one rival, the cutoff comes from made-up scores without a gain, and the time to read signals and to grade is left out. The number needed was searched as if power only rose with it. It dips wherever the cutoff goes up by one: in the reviewer's own run at a correlation of .50, from 85.6% at 119 silent misses to 80.0% at 120. The rate of silent misses comes from ten requests, 2 of the 6 with a finished thought, and could be far off. A paired test of the AUC itself would need fewer, 70 to 215 in the first row, but G1 asks about wrong answers caught.
+
+## G1: small code changes that we make up
+**2026-12-27. The idea was to write short code changes ourselves, with a program that knows every right answer. We don't run it. A free thought costs more than we allow a first screen, and a pass with a short one would only earn a plan to measure a gain that no test of ours has shown.** Inkling was asked nothing.
+
+**The first plan.** Eight families of changes to one function in a short file, 24 requests, and a free thought. It was forecast at 2.3 to 3.3 hours of processor. A pass would have led to a test of 14 to 180 hours at a supposed gain. [The last test](error_signals/RESULT.md) measured a gain of .005 in AUC.
+
+**The second plan.** Twelve requests, and a thought that the runner closes at a fixed length. It had two budgets and a rule:
+
+- **Time:** 45 minutes for all three launches (with the thought, at once, and second asks), with every limit reached.
+- **Price:** 4 minutes or less for each silent miss. Only the launch with the thought is counted, with its loading.
+- **Rule:** with the thought at least 4 right, at least 3 silent misses in at least 3 families, and 2 more right than at once.
+
+These are the longest thoughts that fit, in tokens, with a whole file in a request of 400:
+
+| What Inkling writes | Seconds a token written | In 45 minutes | If 3 silent misses have to pay for it | If there are 4 | If there are 5 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| The whole function | 0.172 | 207 | 46 | 163 | 279 |
+| The same | 0.25 | none | none | 79 | 159 |
+| Only the changed expression, at most 32 tokens | 0.172 | 606 | 114 | 231 | 347 |
+| The same | 0.25 | 381 | 67 | 147 | 227 |
+
+**So the budgets can be met, with a thought of 64 tokens. The reviewer found both forms:**
+
+| Longest answer | Silent misses needed | Minutes with the thought | For each silent miss | All three launches | For each silent miss, all charged |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 32 tokens, the changed expression alone | 3 | 11.84 | 3.95 | 29.12 | 9.71 |
+| 127 tokens | 5 | 16.59 | 3.32 | 43.37 | 8.67 |
+
+**Why we don't run either.**
+
+- **The gain is unproven at the full cost.** A pass would only earn a plan to measure a gain that three tests haven't shown. The budget's 4 minutes also leave out the answers at once, the signals and the grading.
+- **A pass would be weak evidence.** If 3 silent misses are enough and the twelve come from four families, the pilot passes 19 and 21 times in 100 in two scenes where the thought helps nothing. It passes 65 times if a thought of 64 tokens does as well as the ten's finished ones, two thirds right and one third silent, and nothing is right at once. If 3 in 10 are right at once, that falls to 56.
+- **Most thoughts would probably be broken off.** The host counted earlier ones: of 64 on [a shop's rulebook](house_rules/RESULT.md) none closed within 192 tokens and 2 within 256. Of the ten real changes, none closed within 256. Shorter requests may need less, which nobody has measured. G1 could be tested on thoughts of a fixed length too, but that is another question than the one the ten opened. In [an earlier test](lora_function/swift/more/RESULT.md) on other work, stock Inkling was right 238 times in 240 with a free thought, and 131 and 152 times when it was closed after 60 and 80 tokens.
+- **Our families would have to be written anew for the shorter answer.** In 300 draws of each, the true functions of only one of the eight change a stretch of 32 tokens or fewer. The others change 46 to 127. A shorter edit with the same effect may exist.
+
+**What reopens it.** Both of these: a gain of internal signals over ordinary ones that is believable, because it was shown on answers that exist, and a whole cost within reach, with the rival's answers, the signals and the grading. Speed alone doesn't do it: at 4 times the slower speed, a thought of 1,400 tokens still costs 5.0 minutes for each silent miss, if one reply in three is one.
+
+*Limits.* Every minute is a forecast. Reading at 0.053 seconds a token was measured in both runs of the ten. Of the two writing speeds, 0.172 is the slow end of earlier runs with 12 side by side, and 0.25 is from the first run of the ten, with six. The chances are *simulated* scenes with independent replies and no cut answer. Requests of one family are alike, so the real ones are less certain. [The script](small_changes/pilot.py) and [every row](small_changes/pilot.txt) are published. The first plan's families and checker aren't. The reviewer found three kinds of fault in the first plan's scripts, and they weren't mended: a boxed number passed as a plain one, some misses that show were counted as silent, and swapped files of the two ways could turn a stop into a pass.

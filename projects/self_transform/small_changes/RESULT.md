@@ -66,7 +66,7 @@ A pass still earns the count, because the rule says so. But any larger test has 
 
 **A free count of a public source of fresh commits, by the same checks.** It asks Inkling nothing. No larger test is earned without that count, and a larger test also has to beat the cheaper rival above.
 
-*Added the same day:* [the count isn't run](../NOT_RUN.md#g1-a-count-of-fresh-public-code-changes). The test of 44 requests that it was planned for is far too small for a test of G1.
+*Added the same day:* [the count isn't run](../NOT_RUN.md#g1-a-count-of-fresh-public-code-changes). The test of 44 requests that it was planned for is far too small for a test of G1. [Made-up changes in place of real ones](../NOT_RUN.md#g1-small-code-changes-that-we-make-up) aren't run either.
 
 ## Cost
 

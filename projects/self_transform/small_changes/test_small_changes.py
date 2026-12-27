@@ -11,6 +11,7 @@ import tempfile
 import types
 import unittest
 
+import pilot
 import rule
 import template
 
@@ -197,6 +198,32 @@ class Rule(unittest.TestCase):
                          (*first, *files('8', ['right']*11 + [True], True, cut={})), (*first, *files('9', ['right']*11 + [{'said': 'fail'}], True, cut={})), (*first, *files('10', ['right']*12, True, cut={}, eye={3: 'miss'}))):
                 with self.assertRaises(SystemExit):
                     rule.both(asked, *args)
+
+
+class Pilot(unittest.TestCase):
+    def test_the_page_says_what_the_script_says(self):
+        folder = Path(pilot.__file__).parent
+        said, page = (folder/'pilot.txt').read_text(), (folder.parent/'NOT_RUN.md').read_text().split('## G1: small code changes that we make up')[1]
+        want = [[str(w), *(str(x) if x else 'none' for x in pilot.longest(w, *form))] for form in pilot.FORMS.values() for w in pilot.WRITES]
+        self.assertEqual([x.split(' | ') for x in re.findall(r'^\| [^|]+ \| (0\.\d+ \| .*) \|$', page, re.M)], want)
+        for row in want:
+            self.assertIn(' | '.join(row).replace('none', '0'), said)
+        chances = [round(100*pilot.passes(pilot.SCENES[k], 3)) for k in ('no help', 'no help and hard', 'finished thoughts of the ten', 'the same, 3 in 10 right at once')]
+        self.assertIn('the pilot passes {} and {} times in 100 in two scenes'.format(*sorted(chances[:2])), page)
+        self.assertIn(f'It passes {chances[2]} times if', page)
+        self.assertIn(f'that falls to {chances[3]}.', page)
+        forms = re.findall(r'^a thought of 64 \| (\d+) \| (.*)$', said, re.M)
+        self.assertEqual(re.findall(r'^\| (\d+) tokens[^|]* \| (\d \| [\d.]+ \| [\d.]+ \| [\d.]+ \| [\d.]+) \|$', page, re.M), forms)
+        self.assertEqual(len(forms), 2)
+
+    def test_the_chances_by_drawing(self):
+        rng = random.Random(4)
+        for once, right, silent in pilot.SCENES.values():
+            seen = 0
+            for _ in range(8000):
+                thought = rng.choices(('right', 'silent', 'open'), (right, silent, max(0, 1 - right - silent)), k=12)
+                seen += thought.count('right') >= 4 and thought.count('silent') >= 5 and sum('silent' in thought[n:n + 3] for n in (0, 3, 6, 9)) >= 3 and thought.count('right') - sum(rng.random() < once for _ in range(12)) >= 2
+            self.assertAlmostEqual(seen/8000, pilot.passes((once, right, silent), 5), delta=.02)
 
 
 if __name__ == '__main__':
