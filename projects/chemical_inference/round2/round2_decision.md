@@ -26,6 +26,7 @@ The earlier canonical C_verified work prices exact silicon-verified state IDs in
 | [80](#wave-80-results) | A compiled checked-RAM digital certificate took 30.048 µs median. The six-condition phase-lag bracket remains unresolved. | The matched 10× warm timing target is 3.0048 µs. Physical gates remain open. |
 | [81](#wave-81-results) | Timed the trained Gemma head through 262,144 native IDs. The K4096 and K16384 8-bit models lose target support. | Measured CPU budgets grow with K. No tested staged model qualifies for a matched physical comparison. |
 | [82](#wave-82-results) | Three range and drive repairs pass the four fixed-prefix model screens at both widths and all three sampled reference errors. Measured the checked RAM bank selector. | Complete physical delivery and wall energy remain unmeasured. |
+| [83](#wave-83-results) | Floor-clamped 8-bit passed the full 262,144-token head model and completed all six eight-position own-prefix traces. Widened 9-bit hit its lower converter guard at full vocabulary. | Measured the 4,096-bank RAM selector and bracketed the modeled dark wall. Physical gates remain open. |
 
 The matched physical test combines the [Wave 47 observation protocol](#wave-47-desk-requirements) with the [Wave 72 reference witness](#wave-72-results-and-wave-73-scope) for the K1024 head. The receiver needs independent source, arrival, ADC, guard, and checked-RAM receipts, including failed offers, reset, latency and wall-plug energy. Measured task accuracy, token-law fidelity, and exact verified state-ID yield each retain their own output and cost boundary.
 
@@ -1495,3 +1496,45 @@ Wave 81 provides matched 10× head-only CPU budgets of 163.125 and 687.291 µs a
 | 16,384 | Floor 8-bit RAM selector | 5,043.19 | 5,011.49 / 5,001.36 | 1,502.96 / 1,499.83 |
 
 The 4,096-site cap supports one fully preloaded K4096 context and zero at K16384 under one site per native leaf token. A reused hybrid leaf needs a separate programming, settling, residency, and duty ledger. These envelopes assume the repaired model holds at the chosen T. The available hardware evidence does not establish that assumption, the 8 µs allowance, delivered whole-head time, wall energy, or dollar cost. Physical Gate A, Gate B, and canonical `C_verified` retain their prior status.
+
+## Wave 83 results
+
+### Fixed-prefix evidence on the full native vocabulary
+
+The frozen model was the trained Gemma 3 270M tied FP16 head with a 640-element hidden vector. The full menu included all 262,144 native token IDs exactly once. Twelve new contexts supplied 48 fixed teacher prefixes, disjoint from Waves 81 and 82 and from the six rollout starts. The 65,536-entry menu was a restricted benchmark; the 262,144-entry menu was unrestricted. C independently checked 10,272 selected FP16 logit bits and rail values, and all 1,474,560 bank converter positions and 576 draws on the two larger menus.
+
+The independent B audit matched 44,498,944 FP16 reference logit bit patterns across the teacher and own-prefix tapes, including 32 exact midpoint ties.
+
+| Native menu | Hybrid converter | Fully supported heads at −0.25 / 0 / +0.25 nat | Nominal accepted / signal-only P4 | Nominal conditional / all-attempt KL4, nat |
+|---:|---|---|---|---|
+| 65,536 | Floor-clamped 8-bit | 48 / 48 / 48 of 48 | 0.983331 / 0.975503 | 0.105273 / 0.122082 |
+| 65,536 | Widened 9-bit | 48 / 48 / 48 of 48 | 0.983331 / 0.975503 | 0.103880 / 0.120690 |
+| 262,144 | Floor-clamped 8-bit | 48 / 48 / 48 of 48 | 0.983331 / 0.975503 | 0.112716 / 0.129525 |
+| 262,144 | Widened 9-bit | 28 / 27 / 27 of 48 | 0.163888 / 0.162584 | Both infinite from range aborts |
+
+The live hybrid heads combine analytical positive leaf mass with exact reachability of every bank on the 52-bit controller midpoint grid. The minimum attainable count on each bank in the full-menu floor-clamped panel was 15,507,035 over the three signed offsets. Its worst conditional and all-attempt KL4 were 0.116184 and 0.132994 nat. It passed P4 ≥ 0.841799, conditional KL4 ≤ 0.277745 nat, all-attempt KL4 ≤ 0.450664 nat, and full support at all three points. The widened 9-bit full-menu spans reached 35.2403 nat and hit the lower guard on 20, 21, and 21 heads. Every admitted bank still had attainable draws, at least 17. The fixed teacher KL values compare analytical probabilities. The report also carries the independent KL calculation using actual finite-grid bank mass.
+
+### Full-menu free-running rollouts
+
+Six other frozen prompts each started an exact digital policy and both hybrid policies with an eight-position diagnostic horizon. Each live branch ran the CPU Transformer on its own emitted native history with the frozen draw schedule. The policies recorded 109 paid offers. Digital and floor-clamped 8-bit each completed all six routes and emitted 48 tokens. Widened 9-bit emitted seven tokens across six routes, all of which terminated at a paid range abort. The floor-clamped arm first diverged from the digital sequence at step 1 on five prompts and step 2 on the sixth. The coupling shares the direct draw word with the hybrid bank draw and uses separate leaf words. Token divergence under that coupling is a sequence diagnostic. The fixed horizon treated EOS as a token and used terminal aborts without fallback.
+
+The digital reference assigns positive analytical softmax mass to every native logit. With one 52-bit midpoint word, the implemented digital sampler had 316,981 unreachable token-prefix pairs on the 48 full-menu teacher heads. Their mean analytical mass was 1.39×10⁻¹³ per head and the maximum was 4.67×10⁻¹³. For every one of the 48 realized digital draws, summing binary64 weights as exact dyadics showed that the entire observed uniform bucket selected the same native ID. An arbitrarily refined uniform would preserve all 48 realized outputs and give every positive weight reachable support.
+
+### Measured selector and conditional clock limits
+
+| Banks | Hybrid converter | Warm B1 median, µs | Warm B32 group median, µs | B32 amortized, µs/offer |
+|---:|---|---:|---:|---:|
+| 1,024 | Floor-clamped 8-bit | 3.168 | 103.663 | 3.239 |
+| 1,024 | Widened 9-bit | 3.264 | 103.040 | 3.220 |
+| 4,096 | Floor-clamped 8-bit | 10.784 | 360.783 | 11.274 |
+| 4,096 | Widened 9-bit | 10.816 on accepted groups | 221.872 mixed attempts | 6.934 mixed attempts |
+
+The compiled Orin CPU service starts at ready codes, masks, and a draw in RAM and ends at a checked native bank span. B verified 63,816 paid and conditioning receipts across 13,968 groups. The resident full-menu widened B32 run paid for 2,657 guard aborts in 6,144 warm offers and had zero all-accept warm groups. The full-menu floor-clamped result charged the selector against the Wave 81 matched budgets of 11,599.624 µs B1 and 3,324.417 µs B32 per offer. With the illustrative 8 µs remaining upfront allowance, its paid signal-only model race-window ceilings are 85,367.8 µs B1 and 24,363.1 µs B32 per fully active context. Both 65,536-entry profiles give roughly 20,096 µs B1 and 6,084 µs B32 at the same assumptions. Full-menu 9-bit range loss precludes a matched clock ceiling.
+
+The resident codebooks took 2.159 ms to prepare for 8-bit and 7.021 ms for 9-bit. Those one-time costs sit outside the warm timing rows.
+
+### Dark sweep and resident sites
+
+The fresh K4096 and K262144 hybrid leaf models were tested at per-site dark exposure of 0.00025, 0.001, 0.0025, 0.005, 0.01, and 0.02 per race window. Conditional KL4 limits the worst-signed numerical wall to 0.007427 for K4096 floor-clamped 8-bit, 0.007609 for K4096 widened 9-bit, and 0.006277 for full-menu floor-clamped 8-bit. These are bracketed by the 0.005 and 0.01 sweep points and computed from the flat repaired light and guard model with the actual finite bank law, across the three signed points. The full-menu widened 9-bit converter has no qualified dark wall because range aborts already remove support. The signal-only four-step yield is reported separately from acceptance that includes dark-origin marks.
+
+With one site per resident native leaf token, a context consumes 1, 4, 16, or 64 4,096-site dies at K4096, K16384, K65536, or K262144. A reused 64-site leaf still needs every bank summary before selection and must retrieve, program, and settle the selected bank's scores. The model prices one fully active context in B32. Physical Wx, code capture and transfer, leaf programming and timing, and wall energy remain unmeasured. Physical Gate A, Gate B, and canonical `C_verified` retain their previous evidence status.
