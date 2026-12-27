@@ -695,3 +695,18 @@ The resident K256 model accounts for four synchronized 64-site banks, 640 input 
 ## Wave 49 started
 
 The next bounded CPU test follows fresh native K256 continuations with real autoregressive model forwards from each arm's own emitted tokens. It tests whether the resident D=8 and D=32 differences persist outside the K64-origin prefix bank. The trained menu, calibration, modeled physical rate and guard remain fixed. Every timeout, ambiguity, and absorbing abort stays in the ledger.
+
+
+## Wave 49 results
+
+The fresh K256 test locked six prompts with literal four-token gold continuations and two paired repetitions each. The digital FP16 arm and the two modeled resident arms continued from their own emitted native tokens. The sampler used separate shared uniforms for fate and mark selection. D=8 and D=32 used the same absolute background, 0.0025 per site per T, with no refit and the same full guard and one-bin quench. Independent checkpoint forwards reproduced every hidden FP16 value and all 25,600 gathered logits across 100 reached states.
+
+All 12 paths per arm completed four steps. Exact gold continuations were zero for FP16, one for D=8 and zero for D=32. Both resident arms matched the paired FP16 prefixes on 2, 1, 0 and 0 of 12 paths at depths one to four. The two resident arms matched each other on 4, 4, 2 and 1 of 12 at those depths. These outcomes describe a small locked cohort. The restricted K256 menu retained 17.30% of full-vocabulary probability at the prompt roots on average.
+
+The matched-prefix receipt cap left eight missing fourth-step terms per resident arm. On the complete first three steps across all 12 paired routes, mean summed conditional KL was 0.67490 nats at D=8 and 0.46200 at D=32. Mean sums including timeout and ambiguity probabilities were 0.72492 and 0.51831. On the four fully covered four-step routes, which were the two repetitions of each of cases w49-00 and w49-01, conditional sums averaged 0.78970 and 0.51679 nats. That subset is ordered by the diagnostic schedule.
+
+The independent model audit reproduced 132 unique resident receipts, 33,792 modeled conditional marks and all 144 accepted native-token bindings. The 48 free offers in each resident arm accounted for 19.56284T and 15.36570T of modeled monitoring at D=8 and D=32, and 384 µs each of modeled rail drive. A separate ledger tracks the reference-prefix diagnostics. No hardware timing, wall power, currency or canonical exact verification evidence was obtained. Neither gate advances.
+
+## Wave 50 started
+
+The next bounded CPU test reuses all 48 already reached digital reference prefixes at both D values and five predeclared absolute dark rates. It checks the nominal dark-rate bridge on the 40 previously evaluated terms per arm and computes the other eight from already recorded digital states. It measures the sensitivity of conditional mark fidelity and the full fate partition without new backbone inference. The milestone publication will add a first-page synthesis preserving the exact-state, aggregate and sampled-token contracts throughout Round 2.

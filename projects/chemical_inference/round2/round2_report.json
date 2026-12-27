@@ -1095,7 +1095,7 @@
     "track3_fixed_hardware.py": "74b810471a1b453e0667b69bfabd41e1784fad74913a1ac51f1190202e498e0e",
     "track_a_notes.md": "653b339a0eaa8ad44a524512034b16f139b1c82ef3ff06534141441c4fd4c7e8"
   },
-  "status": "wave48_trained_wide_head_CPU_checks_complete_wave49_fresh_k256_rollout_active",
+  "status": "wave49_fresh_k256_rollout_CPU_checks_complete_wave50_dark_attribution_and_synthesis_active",
   "test_scorer_sha256": "eec26f6aadf0fa4fbf51eec50f9b5075a0fe2b558e3b6526cc8b878d64c4066c",
   "verification": {
     "project_tests_passed": 242,
@@ -215837,7 +215837,1425 @@
     "wave47_published_commit": "12f446b4d6f9cbea4d4d9ce73e5541255b3c5ef9"
   },
   "wave49": {
+    "consolidated_pins": {
+      "/mnt/storage/scratch/tri6-a-counters.4mvpBq/wave49_fresh_k256/SHA256SUMS": "748a0df2f5961d7c4c716c07f8523f58b5ae1dbf9344e297479f25416b74cf55",
+      "/mnt/storage/scratch/tri6-a-counters.4mvpBq/wave49_fresh_k256/freeze_wave49_tokens.py": "3b8c79646e4fe0466f13b754bc67bb48161965986dc9dbfd6aadc668641ed52e",
+      "/mnt/storage/scratch/tri6-a-counters.4mvpBq/wave49_fresh_k256/run_wave49.py": "fdb0bb05874e618fbaa79ae7def1b1d219180e4182827eac8410bd8a631e7a4d",
+      "/mnt/storage/scratch/tri6-a-counters.4mvpBq/wave49_fresh_k256/verify_wave49_archive.py": "ac27278ee6f8db3a4e17f61d594d87d452dd15fb6a42ef0cf3361f4e9fd300c6",
+      "/mnt/storage/scratch/tri6-a-counters.4mvpBq/wave49_fresh_k256/wave49_6a_report.md": "3a994174d246eddb34aec9f18fc1a33f282e1172d8cd3383169968853ce954a9",
+      "/mnt/storage/scratch/tri6-a-counters.4mvpBq/wave49_fresh_k256/wave49_design.json": "c0f35205bb69ea2e061ceed9ea6539bd474ec8489f695196d5427da9b6ba3b94",
+      "/mnt/storage/scratch/tri6-a-counters.4mvpBq/wave49_fresh_k256/wave49_native_prefix_bank.npz": "07a5b225a7e751fc498d57984a8094b4057cc7a294592622e91b8c6405419697",
+      "/mnt/storage/scratch/tri6-a-counters.4mvpBq/wave49_fresh_k256/wave49_prereg.json": "c250efb6537d836c32f56e3ed6144066493ce933646963c9173ad34e1a557410",
+      "/mnt/storage/scratch/tri6-a-counters.4mvpBq/wave49_fresh_k256/wave49_resident_worker.py": "016c035c39a0676358a002a267532404d9d478f180d0b8e2568e671dc2ccfe77",
+      "/mnt/storage/scratch/tri6-a-counters.4mvpBq/wave49_fresh_k256/wave49_results.json": "b8d890d7275e184a7d016600ca2e46e40358e55e749420e8831dcc4107fcfc77",
+      "/mnt/storage/scratch/tri6-a-counters.4mvpBq/wave49_fresh_k256/wave49_rollout_replay.json.gz": "ab70118e84d79fb55b25f75436a72b5fe95109a708020f24a3f893924b5e1ade",
+      "/mnt/storage/scratch/tri6-a-counters.4mvpBq/wave49_fresh_k256/wave49_token_lock.json": "7d03be7bb162a47ab3f633f357bb1fefafbc93a38a158b1a3f91e792491c7874",
+      "/mnt/storage/scratch/tri6-a-counters.4mvpBq/wave49_fresh_k256/wave49_worker_bridge.json": "f4c2ba218843c1080b542f3312a7790b7f8ea65a7152356dff1f251ed24917be",
+      "/mnt/storage/scratch/tri6-b-wave49-live.MpgT25/SHA256SUMS": "ad7184ad33a67fd790073d964123a1f4272ea4be3c73671403f743997971dd2a",
+      "/mnt/storage/scratch/tri6-b-wave49-live.MpgT25/adapter_prereg.json": "ff41fa12e70c998ae6e309d41c0999d867d6217978e3bc08c847ee43ac41b455",
+      "/mnt/storage/scratch/tri6-b-wave49-live.MpgT25/audit_components.py": "81e2182385ef9ee64d80658e36343949e16b00bcf2de9d0d01228348ec2bcb87",
+      "/mnt/storage/scratch/tri6-b-wave49-live.MpgT25/audit_wave49.py": "a054b5bbd69c29696547ce1740b52fb3d5359f54c60825906cddb5ba7bc03df5",
+      "/mnt/storage/scratch/tri6-b-wave49-live.MpgT25/fresh_rollout_audit.md": "287dd925a2a3782cdcf5262ea983080787901455aaca8c89856697f7ebb86913",
+      "/mnt/storage/scratch/tri6-b-wave49-live.MpgT25/independent_oracle.py": "0c9c956906d49fc9b888a70da2dba22b8c6475fd5a4715e8e26bd3082b215d6a",
+      "/mnt/storage/scratch/tri6-b-wave49-live.MpgT25/reached_audit_plan.json": "8706f579e03611bcc6908e557a4be897102e0bb32dba89b9ff75f69b9b36f36e",
+      "/mnt/storage/scratch/tri6-b-wave49-live.MpgT25/resident_forward.py": "4b45217ab1ed9d3e420f299491fbbf089e8756eb033df5c70df7b7022d03d533",
+      "/mnt/storage/scratch/tri6-b-wave49-live.MpgT25/static_oracle_checks.json": "cb54096fd9babbfd03eaa3485f79b43f84358fce5ecd91b733dc22aa6a466702",
+      "/mnt/storage/scratch/tri6-b-wave49-live.MpgT25/test_audit_components.py": "4ddade54e88d0c7c8aace29890cc7fce8f01daa6fca23b8e1bc4a10ea4f2eb7b",
+      "/mnt/storage/scratch/tri6-b-wave49-live.MpgT25/test_resident_forward.py": "1be591be5ff3fde26443519ff282ed12522f124834dd3d0cf6b369dd533ac459",
+      "/mnt/storage/scratch/tri6-b-wave49-live.MpgT25/verify_static_oracle.py": "5f3914a5d95038e8fc4784d4c1b2f42d8ccd48e13a4a86c405c18b4f313d71cc",
+      "/mnt/storage/scratch/tri6-b-wave49-live.MpgT25/wave49_independent_checks.json": "c1103b2c5628ad30e0fb5cf438d368051c440f92cf1774b34dbda1f83e8826df",
+      "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave49_backbone_replay.json": "462698b204cfa3c729d0555708a5264ee562127b1dcd5e0e926d6d05f30bb6db",
+      "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave49_backbone_replay.py": "8bbe13a56934d5da935b88b5a077fad5d6c200db59e7d4a85b6d8b3f884e96a2",
+      "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave49_fixture_structure_replay.json": "586c8eb4f1cf08ef8edf0874e5a3f30469d2147c5c61794989ac7d6d6f8f1023",
+      "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave49_fresh_k256_rollout_scope.json": "03582354d055addc21afb2d0a63ad989d28934e982eaf7069c0718877f01f439"
+    },
     "evidence_qualified_gate_pass": false,
+    "fresh_native_route_results": {
+      "bank_sha256": "07a5b225a7e751fc498d57984a8094b4057cc7a294592622e91b8c6405419697",
+      "compare": {
+        "digital_fp16": {
+          "free_offer_outcomes": {
+            "accepted": 48
+          },
+          "gold_prefix_matches": {
+            "1": 1,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "native_depth_survival": {
+            "1": 12,
+            "2": 12,
+            "3": 12,
+            "4": 12
+          },
+          "native_prefix_matches_to_FP16": {
+            "1": 12,
+            "2": 12,
+            "3": 12,
+            "4": 12
+          },
+          "scheduled_trajectories": 12,
+          "unoffered_steps_after_absorbing_abort": 0
+        },
+        "resident_D32": {
+          "complete_reference_paths": [
+            {
+              "all_attempt_sum": 0.5441020657878463,
+              "case_id": "w49-00",
+              "conditional_sum": 0.4629130434282514,
+              "replicate": 0
+            },
+            {
+              "all_attempt_sum": 0.44369301279436313,
+              "case_id": "w49-00",
+              "conditional_sum": 0.30446723617172505,
+              "replicate": 1
+            },
+            {
+              "all_attempt_sum": 0.7077177796153248,
+              "case_id": "w49-01",
+              "conditional_sum": 0.6312103191196369,
+              "replicate": 0
+            },
+            {
+              "all_attempt_sum": 0.739830647513132,
+              "case_id": "w49-01",
+              "conditional_sum": 0.6685617546341637,
+              "replicate": 1
+            }
+          ],
+          "free_modeled_ledger": {
+            "dual_rail_resets": 24576,
+            "expected_native_delivery_opportunities": 47.1480948312119,
+            "global_common_mode_and_K_wide_race_offers": 48,
+            "known_physical_model_totals": {
+              "arrival_guard_signal": 0.36932362112490175,
+              "dark_events": 9.834044817718688,
+              "guard_starts": 47.81706697815605,
+              "monitor_T": 15.36569502768545,
+              "phase_model_drive_us": 384.0,
+              "quench_commands": 47.81706697815605,
+              "signal_events": 39.025168577291936
+            },
+            "modeled_offers": 48,
+            "resident_bank_feature_routes": 122880,
+            "resident_signed_MAC_positions": 7864320,
+            "resident_signed_input_conversions": 30720,
+            "unresolved_modeled_charges": 0
+          },
+          "free_offer_outcomes": {
+            "accepted": 48
+          },
+          "gold_prefix_matches": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "mean_reference_all_attempt_sum": 0.6088358764276666,
+          "mean_reference_conditional_sum": 0.5167880883384443,
+          "native_depth_survival": {
+            "1": 12,
+            "2": 12,
+            "3": 12,
+            "4": 12
+          },
+          "native_prefix_matches_to_FP16": {
+            "1": 2,
+            "2": 1,
+            "3": 0,
+            "4": 0
+          },
+          "reference_prefix_diagnostic_modeled_ledger": {
+            "dual_rail_resets": 20480,
+            "expected_native_delivery_opportunities": 39.21097373507623,
+            "global_common_mode_and_K_wide_race_offers": 40,
+            "known_physical_model_totals": {
+              "arrival_guard_signal": 0.3630577266988054,
+              "dark_events": 7.372752078759809,
+              "guard_starts": 39.822277284710225,
+              "monitor_T": 11.519925123062201,
+              "phase_model_drive_us": 320.0,
+              "quench_commands": 39.822277284710225,
+              "signal_events": 33.42394248544319
+            },
+            "modeled_offers": 40,
+            "resident_bank_feature_routes": 102400,
+            "resident_signed_MAC_positions": 6553600,
+            "resident_signed_input_conversions": 25600,
+            "unresolved_modeled_charges": 0
+          },
+          "reference_prefix_loss_by_step": [
+            {
+              "finite": 12,
+              "mean_all_attempt_KL_nats": 0.19729679778640277,
+              "mean_conditional_KL_nats": 0.1805132622855088,
+              "scheduled": 12,
+              "step": 0
+            },
+            {
+              "finite": 12,
+              "mean_all_attempt_KL_nats": 0.17231788285804842,
+              "mean_conditional_KL_nats": 0.15397875504356062,
+              "scheduled": 12,
+              "step": 1
+            },
+            {
+              "finite": 12,
+              "mean_all_attempt_KL_nats": 0.14869173767806268,
+              "mean_conditional_KL_nats": 0.127504159162389,
+              "scheduled": 12,
+              "step": 2
+            },
+            {
+              "finite": 4,
+              "mean_all_attempt_KL_nats": 0.10816319252095656,
+              "mean_conditional_KL_nats": 0.0775943162715346,
+              "scheduled": 12,
+              "step": 3
+            }
+          ],
+          "scheduled_trajectories": 12,
+          "unoffered_steps_after_absorbing_abort": 0
+        },
+        "resident_D8": {
+          "complete_reference_paths": [
+            {
+              "all_attempt_sum": 0.815048604635768,
+              "case_id": "w49-00",
+              "conditional_sum": 0.7446221875006613,
+              "replicate": 0
+            },
+            {
+              "all_attempt_sum": 0.6053506177826529,
+              "case_id": "w49-00",
+              "conditional_sum": 0.5179214143654421,
+              "replicate": 1
+            },
+            {
+              "all_attempt_sum": 1.0053218166609335,
+              "case_id": "w49-01",
+              "conditional_sum": 0.9371610383672635,
+              "replicate": 0
+            },
+            {
+              "all_attempt_sum": 1.0244356006936322,
+              "case_id": "w49-01",
+              "conditional_sum": 0.9590935537054834,
+              "replicate": 1
+            }
+          ],
+          "free_modeled_ledger": {
+            "dual_rail_resets": 24576,
+            "expected_native_delivery_opportunities": 47.19969799359944,
+            "global_common_mode_and_K_wide_race_offers": 48,
+            "known_physical_model_totals": {
+              "arrival_guard_signal": 0.33341011554038996,
+              "dark_events": 12.520218296363364,
+              "guard_starts": 47.83339118531793,
+              "monitor_T": 19.562841088067756,
+              "phase_model_drive_us": 384.0,
+              "quench_commands": 47.83339118531793,
+              "signal_events": 36.286755906006995
+            },
+            "modeled_offers": 48,
+            "resident_bank_feature_routes": 122880,
+            "resident_signed_MAC_positions": 7864320,
+            "resident_signed_input_conversions": 30720,
+            "unresolved_modeled_charges": 0
+          },
+          "free_offer_outcomes": {
+            "accepted": 48
+          },
+          "gold_prefix_matches": {
+            "1": 1,
+            "2": 1,
+            "3": 1,
+            "4": 1
+          },
+          "mean_reference_all_attempt_sum": 0.8625391599432466,
+          "mean_reference_conditional_sum": 0.7896995484847127,
+          "native_depth_survival": {
+            "1": 12,
+            "2": 12,
+            "3": 12,
+            "4": 12
+          },
+          "native_prefix_matches_to_FP16": {
+            "1": 2,
+            "2": 1,
+            "3": 0,
+            "4": 0
+          },
+          "reference_prefix_diagnostic_modeled_ledger": {
+            "dual_rail_resets": 20480,
+            "expected_native_delivery_opportunities": 39.32238113031407,
+            "global_common_mode_and_K_wide_race_offers": 40,
+            "known_physical_model_totals": {
+              "arrival_guard_signal": 0.28528530939218977,
+              "dark_events": 10.238717723414481,
+              "guard_starts": 39.857757196646396,
+              "monitor_T": 15.997996442835126,
+              "phase_model_drive_us": 320.0,
+              "quench_commands": 39.857757196646396,
+              "signal_events": 30.444580542058937
+            },
+            "modeled_offers": 40,
+            "resident_bank_feature_routes": 102400,
+            "resident_signed_MAC_positions": 6553600,
+            "resident_signed_input_conversions": 25600,
+            "unresolved_modeled_charges": 0
+          },
+          "reference_prefix_loss_by_step": [
+            {
+              "finite": 12,
+              "mean_all_attempt_KL_nats": 0.2645281499735519,
+              "mean_conditional_KL_nats": 0.24886893751825276,
+              "scheduled": 12,
+              "step": 0
+            },
+            {
+              "finite": 12,
+              "mean_all_attempt_KL_nats": 0.2435841409335288,
+              "mean_conditional_KL_nats": 0.22695018929755997,
+              "scheduled": 12,
+              "step": 1
+            },
+            {
+              "finite": 12,
+              "mean_all_attempt_KL_nats": 0.2168038047535351,
+              "mean_conditional_KL_nats": 0.19907664050865423,
+              "scheduled": 12,
+              "step": 2
+            },
+            {
+              "finite": 4,
+              "mean_all_attempt_KL_nats": 0.15985061824656552,
+              "mean_conditional_KL_nats": 0.1390255185290457,
+              "scheduled": 12,
+              "step": 3
+            }
+          ],
+          "scheduled_trajectories": 12,
+          "unoffered_steps_after_absorbing_abort": 0
+        }
+      },
+      "diagnostic_only_receipts_created": 48,
+      "fixed_scope": "Fresh restricted trained K256 closed-loop CPU rollout. Independent marks and checked delivery are model evidence. No physical rate/time, energy, USD or exact-target equivalence claim.",
+      "live_model": {
+        "bias": null,
+        "canonical_reference": "FP16 operands \u2192 explicit FP32 CPU linear \u2192 IEEE FP16 output, no transforms",
+        "class": "Gemma3ForCausalLM",
+        "final_logit_softcapping": null,
+        "final_rms_epsilon": 1e-06,
+        "implementation_file_sha256": "c09c26b868051cad52b812dfaa2ba14e3cbfdc487663c919a01e43fde8b3c35d",
+        "is_tied": true,
+        "kernel_input": "model.model(...).last_hidden_state at last active input position after model.norm",
+        "source_dtype": "BF16",
+        "source_tensor": "model.embed_tokens.weight"
+      },
+      "mean_restricted_full_vocab_menu_mass_at_roots": 0.1730133996742591,
+      "model_wall_s": 33.312456234009005,
+      "parent_cpu_s": 30.211449184,
+      "phases": {
+        "checkpoint_hash": {
+          "CPU_s": 0.56127824,
+          "wall_s": 0.5721600349934306
+        },
+        "checkpoint_read_and_tied_head": {
+          "CPU_s": 1.646946624,
+          "wall_s": 1.707524656012538
+        },
+        "four_native_rollout_steps": {
+          "CPU_s": 27.584953856,
+          "wall_s": 30.310509938004543
+        },
+        "imports": {
+          "CPU_s": 12.040441472,
+          "wall_s": 12.421288666999317
+        }
+      },
+      "prereg_sha256": "c250efb6537d836c32f56e3ed6144066493ce933646963c9173ad34e1a557410",
+      "reached_bank_rows": 100,
+      "replay_sha256": "ab70118e84d79fb55b25f75436a72b5fe95109a708020f24a3f893924b5e1ade",
+      "score_numerics": {
+        "FP16_scores_checked": 25600,
+        "candidate_vs_full_FP16_differences": 0,
+        "full_vocab_rows_scored": 100
+      },
+      "unique_modeled_receipts": 132,
+      "valid_bank_rows": 100,
+      "worker": {
+        "calls": 132,
+        "worker_cpu_s": 1.9770733440000001
+      },
+      "worker_init": {
+        "native_ids": [
+          2604,
+          3730,
+          3826,
+          7070,
+          11167,
+          16045,
+          2764,
+          2173,
+          12819,
+          8864,
+          9514,
+          10173,
+          5122,
+          14561,
+          8603,
+          8103,
+          17810,
+          24200,
+          58732,
+          39356,
+          38824,
+          21905,
+          26677,
+          74287,
+          5866,
+          4799,
+          37423,
+          41897,
+          10591,
+          11149,
+          10405,
+          24550,
+          32329,
+          41652,
+          11866,
+          27973,
+          45193,
+          101798,
+          29989,
+          78296,
+          32049,
+          18589,
+          52102,
+          80444,
+          11076,
+          73554,
+          99414,
+          76542,
+          8339,
+          8710,
+          13512,
+          11895,
+          3768,
+          16254,
+          4381,
+          6425,
+          6927,
+          7613,
+          6573,
+          12978,
+          9551,
+          9792,
+          12175,
+          9556,
+          506,
+          528,
+          529,
+          531,
+          532,
+          541,
+          544,
+          563,
+          569,
+          573,
+          577,
+          579,
+          580,
+          591,
+          600,
+          607,
+          608,
+          610,
+          611,
+          614,
+          615,
+          618,
+          625,
+          631,
+          636,
+          652,
+          653,
+          657,
+          659,
+          664,
+          668,
+          672,
+          674,
+          677,
+          678,
+          684,
+          690,
+          691,
+          692,
+          696,
+          699,
+          704,
+          711,
+          719,
+          723,
+          729,
+          732,
+          735,
+          740,
+          757,
+          759,
+          763,
+          766,
+          768,
+          770,
+          772,
+          775,
+          776,
+          777,
+          784,
+          786,
+          795,
+          798,
+          801,
+          810,
+          815,
+          817,
+          822,
+          834,
+          837,
+          840,
+          850,
+          853,
+          855,
+          861,
+          862,
+          863,
+          864,
+          865,
+          872,
+          877,
+          880,
+          886,
+          890,
+          892,
+          901,
+          908,
+          910,
+          912,
+          914,
+          919,
+          926,
+          929,
+          935,
+          939,
+          941,
+          944,
+          951,
+          959,
+          964,
+          967,
+          974,
+          981,
+          990,
+          992,
+          993,
+          994,
+          1001,
+          1003,
+          1006,
+          1008,
+          1009,
+          1010,
+          1012,
+          1015,
+          1016,
+          1022,
+          1023,
+          1024,
+          1027,
+          1028,
+          1029,
+          1032,
+          1036,
+          1041,
+          1047,
+          1051,
+          1053,
+          1054,
+          1055,
+          1056,
+          1060,
+          1061,
+          1063,
+          1067,
+          1070,
+          1076,
+          1082,
+          1091,
+          1092,
+          1093,
+          1096,
+          1098,
+          1103,
+          1105,
+          1115,
+          1116,
+          1118,
+          1120,
+          1122,
+          1125,
+          1127,
+          1130,
+          1131,
+          1133,
+          1134,
+          1135,
+          1138,
+          1142,
+          1144,
+          1146,
+          1149,
+          1151,
+          1152,
+          1156,
+          1157,
+          1159,
+          1161,
+          1162,
+          1164,
+          1171,
+          1175,
+          1176,
+          1183,
+          1186,
+          1188,
+          1189,
+          1197,
+          1202,
+          1206,
+          1207,
+          1208,
+          1217,
+          1218,
+          1221,
+          1226,
+          1227,
+          1237,
+          1239,
+          1262,
+          1265,
+          1267
+        ],
+        "ready": true,
+        "static_bridge_sha256": "f4c2ba218843c1080b542f3312a7790b7f8ea65a7152356dff1f251ed24917be",
+        "weights_fp16_bytes_sha256": "cf2bec9f8a518a0b55445140d57b0090bfd56e85f499aa9cd0102376e4afdc6f",
+        "worker_init_cpu_s": 0.082295008
+      }
+    },
+    "gate_status": "Actual trained K256 CPU forwards followed each arm's own emitted native tokens; resident weight accumulation and event outcomes remain simulated. No measured device, wall-plug, USD, or canonical exact-target-state equivalence earns gate credit.",
+    "host_byte_identical_path_device_audit_sha256": "c1103b2c5628ad30e0fb5cf438d368051c440f92cf1774b34dbda1f83e8826df",
+    "independent_all_reached_state_backbone_reconstruction": {
+      "bank_sha256": "07a5b225a7e751fc498d57984a8094b4057cc7a294592622e91b8c6405419697",
+      "exact_FP16_gather_score_disagreements": 0,
+      "exact_FP16_hidden_disagreements": 0,
+      "max_hidden_absolute_difference": 0.0,
+      "max_logit_absolute_difference": 0.0,
+      "max_retained_menu_mass_absolute_difference": 1.5465839720008034e-10,
+      "sampling_scope": "Every valid reached state, using independently grouped checkpoint forwards with a different batch width. No extra branch states or teacher forced golds.",
+      "verified": {
+        "depth_three_rows": 34,
+        "literal_continuations_including_gold": 1542,
+        "replayed_rows": 100,
+        "scores": 25600,
+        "source_weight_rows": 256
+      }
+    },
+    "independent_device_event_addresses_and_route_replay": {
+      "all_live_accepted_native_receipts": 144,
+      "all_live_candidate_attempts": 144,
+      "candidate_logits_precision": {
+        "FP32_accumulation_interval_violations": 0,
+        "max_total_variation_from_once_rounded_FP64": 3.6676358745775835e-05,
+        "maximum_absolute_logit_difference": 0.0078125,
+        "model_FP16_word_count": 25600,
+        "rounded_FP64_disagreements": 8
+      },
+      "canonical_C_verified": 0,
+      "checked_conditional_mark_probabilities": 33792,
+      "full_vocab_argmax_in_K256_rows": 52,
+      "input_pins": {
+        "A_bank": "07a5b225a7e751fc498d57984a8094b4057cc7a294592622e91b8c6405419697",
+        "A_prereg": "c250efb6537d836c32f56e3ed6144066493ce933646963c9173ad34e1a557410",
+        "A_replay": "ab70118e84d79fb55b25f75436a72b5fe95109a708020f24a3f893924b5e1ade",
+        "A_summary": "b8d890d7275e184a7d016600ca2e46e40358e55e749420e8831dcc4107fcfc77"
+      },
+      "live_resident_ledgers": {
+        "32": {
+          "deduplicated_live_offer_rows": 42,
+          "drive_windows": 192,
+          "expected_model_totals": {
+            "arrival_guard_signal": 0.3693236211249018,
+            "dark_events": 9.834044817718684,
+            "guard_fail": 0.6689721469441429,
+            "guard_starts": 47.81706697815604,
+            "monitor_T": 15.365695027685444,
+            "q": 47.14809483121191,
+            "quench_commands": 47.81706697815604,
+            "same_bin": 0.1829330218439612,
+            "signal_events": 39.02516857729194,
+            "timeout": 1.2925239415572845e-17
+          },
+          "live_attempts": 48,
+          "measured_wall_plug_J_and_USD": null,
+          "modeled_drive_total_us": 384,
+          "modeled_monitor_total_us_at_T60": 921.9417016611267,
+          "paid_rail_reset_opportunities": 24576,
+          "paid_signed_product_positions": 7864320,
+          "physically_verified_wall_time": null
+        },
+        "8": {
+          "deduplicated_live_offer_rows": 42,
+          "drive_windows": 192,
+          "expected_model_totals": {
+            "arrival_guard_signal": 0.3334101155403899,
+            "dark_events": 12.52021829636336,
+            "guard_fail": 0.6336931917184848,
+            "guard_starts": 47.833391185317936,
+            "monitor_T": 19.562841088067753,
+            "q": 47.19969799359944,
+            "quench_commands": 47.833391185317936,
+            "same_bin": 0.1666014714334199,
+            "signal_events": 36.286755906006995,
+            "timeout": 7.343248647269174e-06
+          },
+          "live_attempts": 48,
+          "measured_wall_plug_J_and_USD": null,
+          "modeled_drive_total_us": 384,
+          "modeled_monitor_total_us_at_T60": 1173.7704652840653,
+          "paid_rail_reset_opportunities": 24576,
+          "paid_signed_product_positions": 7864320,
+          "physically_verified_wall_time": null
+        }
+      },
+      "matched_reference_prefix_diagnostics": {
+        "resident_D32": {
+          "evaluated_fates": {
+            "accepted": 40,
+            "ambiguous_first_bin": 0,
+            "ambiguous_guard": 0,
+            "timeout": 0
+          },
+          "finite_complete_reference_routes": 4,
+          "finite_visits_by_step": {
+            "0": 12,
+            "1": 12,
+            "2": 12,
+            "3": 4
+          },
+          "mean_all_attempt_four_KL": 0.6088358764276646,
+          "mean_conditional_TV": 0.18048050786440153,
+          "mean_conditional_four_KL": 0.5167880883384417,
+          "mean_first_three_all_attempt_KL_all_12": 0.5183064183225122,
+          "mean_first_three_conditional_KL_all_12": 0.46199617649145713,
+          "mean_four_clean_probability_fixed_reference": 0.9124021079433656,
+          "unique_prefix_rows": 33,
+          "unresolved_diagnostic_offers": [
+            {
+              "case": "w49-02",
+              "reason": "reference_diagnostic_cap",
+              "replicate": 0,
+              "step": 3
+            },
+            {
+              "case": "w49-02",
+              "reason": "reference_diagnostic_cap",
+              "replicate": 1,
+              "step": 3
+            },
+            {
+              "case": "w49-03",
+              "reason": "reference_diagnostic_cap",
+              "replicate": 0,
+              "step": 3
+            },
+            {
+              "case": "w49-03",
+              "reason": "reference_diagnostic_cap",
+              "replicate": 1,
+              "step": 3
+            },
+            {
+              "case": "w49-04",
+              "reason": "reference_diagnostic_cap",
+              "replicate": 0,
+              "step": 3
+            },
+            {
+              "case": "w49-04",
+              "reason": "reference_diagnostic_cap",
+              "replicate": 1,
+              "step": 3
+            },
+            {
+              "case": "w49-05",
+              "reason": "reference_diagnostic_cap",
+              "replicate": 0,
+              "step": 3
+            },
+            {
+              "case": "w49-05",
+              "reason": "reference_diagnostic_cap",
+              "replicate": 1,
+              "step": 3
+            }
+          ],
+          "visits": 40
+        },
+        "resident_D8": {
+          "evaluated_fates": {
+            "accepted": 40,
+            "ambiguous_first_bin": 0,
+            "ambiguous_guard": 0,
+            "timeout": 0
+          },
+          "finite_complete_reference_routes": 4,
+          "finite_visits_by_step": {
+            "0": 12,
+            "1": 12,
+            "2": 12,
+            "3": 4
+          },
+          "mean_all_attempt_four_KL": 0.8625391599432437,
+          "mean_conditional_TV": 0.23435597190098312,
+          "mean_conditional_four_KL": 0.7896995484847102,
+          "mean_first_three_all_attempt_KL_all_12": 0.7249160956606144,
+          "mean_first_three_conditional_KL_all_12": 0.6748957673244659,
+          "mean_four_clean_probability_fixed_reference": 0.9297843322512959,
+          "unique_prefix_rows": 33,
+          "unresolved_diagnostic_offers": [
+            {
+              "case": "w49-02",
+              "reason": "reference_diagnostic_cap",
+              "replicate": 0,
+              "step": 3
+            },
+            {
+              "case": "w49-02",
+              "reason": "reference_diagnostic_cap",
+              "replicate": 1,
+              "step": 3
+            },
+            {
+              "case": "w49-03",
+              "reason": "reference_diagnostic_cap",
+              "replicate": 0,
+              "step": 3
+            },
+            {
+              "case": "w49-03",
+              "reason": "reference_diagnostic_cap",
+              "replicate": 1,
+              "step": 3
+            },
+            {
+              "case": "w49-04",
+              "reason": "reference_diagnostic_cap",
+              "replicate": 0,
+              "step": 3
+            },
+            {
+              "case": "w49-04",
+              "reason": "reference_diagnostic_cap",
+              "replicate": 1,
+              "step": 3
+            },
+            {
+              "case": "w49-05",
+              "reason": "reference_diagnostic_cap",
+              "replicate": 0,
+              "step": 3
+            },
+            {
+              "case": "w49-05",
+              "reason": "reference_diagnostic_cap",
+              "replicate": 1,
+              "step": 3
+            }
+          ],
+          "visits": 40
+        }
+      },
+      "maximum_absolute_replay_differences": {
+        "archive_reference_log_prob": 3.552713678800501e-15,
+        "arrival_guard_signal": 1.734723475976807e-16,
+        "clipped_slots": 0.0,
+        "commanded_field": 9.325873406851315e-15,
+        "conditional_delivery_T": 9.43689570931383e-16,
+        "conditional_marks": 2.3869795029440866e-15,
+        "dark_events": 4.718447854656915e-16,
+        "full_window_signal": 8.36735125631094e-11,
+        "guard_fail": 1.5265566588595902e-16,
+        "guard_starts": 1.6653345369377348e-15,
+        "logged_selected_mark_log_probability": 1.1546319456101628e-14,
+        "matched_mean_all_attempt_four_KL": 2.886579864025407e-15,
+        "matched_mean_conditional_four_KL": 2.55351295663786e-15,
+        "matched_prefix_all_attempt_KL": 4.08006961549745e-15,
+        "matched_prefix_conditional_KL": 3.635980405647388e-15,
+        "mean_available_equivalent_e_per_offer": 1.1641532182693481e-10,
+        "mean_lost_headroom_equivalent_e_per_offer": 3.637978807091713e-12,
+        "mean_lost_leak_equivalent_e_per_offer": 1.8189894035458565e-12,
+        "mean_stored_equivalent_e_per_offer": 1.1641532182693481e-10,
+        "model_observer_clock_T60": 4.263256414560601e-14,
+        "monitor_T": 7.216449660063518e-16,
+        "offer_full_vocab_menu_mass": 0.0,
+        "prebias_z": 2.653433028854124e-14,
+        "q": 1.2212453270876722e-15,
+        "quench_commands": 1.6653345369377348e-15,
+        "root_full_vocabulary_menu_mass_mean": 0.0,
+        "same_bin": 3.9300160348254565e-15,
+        "signal_events": 1.2212453270876722e-15,
+        "timeout": 6.606856988583543e-20
+      },
+      "maximum_independent_rail_balance_error_equiv_e": 4.689582056016661e-13,
+      "native_address_resolved_on_live_offers": true,
+      "native_prefixes_verified": 100,
+      "paired_D8_D32": {
+        "both_complete": 12,
+        "both_complete_same_tokens": 1
+      },
+      "registered_trials": 12,
+      "root_full_vocab_menu_mass": [
+        0.1821919401398503,
+        0.1330466385787382,
+        0.1384083555772006,
+        0.21520041183595584,
+        0.21311533439057034,
+        0.15611771752323925
+      ],
+      "route_results": {
+        "w49-00|0": {
+          "digital_fp16": {
+            "full": true,
+            "gold_prefix": 0,
+            "terminal": "complete",
+            "tokens": [
+              573,
+              506,
+              1063,
+              529
+            ]
+          },
+          "resident_D32": {
+            "full": true,
+            "gold_prefix": 0,
+            "terminal": "complete",
+            "tokens": [
+              531,
+              506,
+              776,
+              531
+            ]
+          },
+          "resident_D8": {
+            "full": true,
+            "gold_prefix": 0,
+            "terminal": "complete",
+            "tokens": [
+              531,
+              506,
+              719,
+              532
+            ]
+          }
+        },
+        "w49-00|1": {
+          "digital_fp16": {
+            "full": true,
+            "gold_prefix": 0,
+            "terminal": "complete",
+            "tokens": [
+              974,
+              1063,
+              528,
+              990
+            ]
+          },
+          "resident_D32": {
+            "full": true,
+            "gold_prefix": 0,
+            "terminal": "complete",
+            "tokens": [
+              1006,
+              855,
+              528,
+              614
+            ]
+          },
+          "resident_D8": {
+            "full": true,
+            "gold_prefix": 0,
+            "terminal": "complete",
+            "tokens": [
+              1029,
+              992,
+              6927,
+              992
+            ]
+          }
+        },
+        "w49-01|0": {
+          "digital_fp16": {
+            "full": true,
+            "gold_prefix": 0,
+            "terminal": "complete",
+            "tokens": [
+              861,
+              6927,
+              52102,
+              4799
+            ]
+          },
+          "resident_D32": {
+            "full": true,
+            "gold_prefix": 0,
+            "terminal": "complete",
+            "tokens": [
+              1138,
+              861,
+              532,
+              861
+            ]
+          },
+          "resident_D8": {
+            "full": true,
+            "gold_prefix": 0,
+            "terminal": "complete",
+            "tokens": [
+              1144,
+              691,
+              834,
+              865
+            ]
+          }
+        },
+        "w49-01|1": {
+          "digital_fp16": {
+            "full": true,
+            "gold_prefix": 0,
+            "terminal": "complete",
+            "tokens": [
+              951,
+              886,
+              691,
+              993
+            ]
+          },
+          "resident_D32": {
+            "full": true,
+            "gold_prefix": 0,
+            "terminal": "complete",
+            "tokens": [
+              1159,
+              759,
+              664,
+              1115
+            ]
+          },
+          "resident_D8": {
+            "full": true,
+            "gold_prefix": 0,
+            "terminal": "complete",
+            "tokens": [
+              1164,
+              1003,
+              580,
+              1015
+            ]
+          }
+        },
+        "w49-02|0": {
+          "digital_fp16": {
+            "full": true,
+            "gold_prefix": 1,
+            "terminal": "complete",
+            "tokens": [
+              1134,
+              1134,
+              1134,
+              1134
+            ]
+          },
+          "resident_D32": {
+            "full": true,
+            "gold_prefix": 0,
+            "terminal": "complete",
+            "tokens": [
+              1156,
+              1186,
+              1156,
+              1186
+            ]
+          },
+          "resident_D8": {
+            "full": true,
+            "gold_prefix": 0,
+            "terminal": "complete",
+            "tokens": [
+              1164,
+              1217,
+              901,
+              1183
+            ]
+          }
+        },
+        "w49-02|1": {
+          "digital_fp16": {
+            "full": true,
+            "gold_prefix": 0,
+            "terminal": "complete",
+            "tokens": [
+              2604,
+              532,
+              3730,
+              3730
+            ]
+          },
+          "resident_D32": {
+            "full": true,
+            "gold_prefix": 0,
+            "terminal": "complete",
+            "tokens": [
+              3730,
+              1134,
+              3826,
+              3730
+            ]
+          },
+          "resident_D8": {
+            "full": true,
+            "gold_prefix": 0,
+            "terminal": "complete",
+            "tokens": [
+              3730,
+              1134,
+              3826,
+              3730
+            ]
+          }
+        },
+        "w49-03|0": {
+          "digital_fp16": {
+            "full": true,
+            "gold_prefix": 0,
+            "terminal": "complete",
+            "tokens": [
+              506,
+              3768,
+              532,
+              16254
+            ]
+          },
+          "resident_D32": {
+            "full": true,
+            "gold_prefix": 0,
+            "terminal": "complete",
+            "tokens": [
+              506,
+              16254,
+              563,
+              2173
+            ]
+          },
+          "resident_D8": {
+            "full": true,
+            "gold_prefix": 0,
+            "terminal": "complete",
+            "tokens": [
+              506,
+              16254,
+              563,
+              9514
+            ]
+          }
+        },
+        "w49-03|1": {
+          "digital_fp16": {
+            "full": true,
+            "gold_prefix": 0,
+            "terminal": "complete",
+            "tokens": [
+              528,
+              822,
+              2173,
+              16254
+            ]
+          },
+          "resident_D32": {
+            "full": true,
+            "gold_prefix": 0,
+            "terminal": "complete",
+            "tokens": [
+              618,
+              914,
+              580,
+              990
+            ]
+          },
+          "resident_D8": {
+            "full": true,
+            "gold_prefix": 0,
+            "terminal": "complete",
+            "tokens": [
+              625,
+              1053,
+              607,
+              1061
+            ]
+          }
+        },
+        "w49-04|0": {
+          "digital_fp16": {
+            "full": true,
+            "gold_prefix": 0,
+            "terminal": "complete",
+            "tokens": [
+              580,
+              2604,
+              531,
+              8339
+            ]
+          },
+          "resident_D32": {
+            "full": true,
+            "gold_prefix": 0,
+            "terminal": "complete",
+            "tokens": [
+              580,
+              2604,
+              11866,
+              653
+            ]
+          },
+          "resident_D8": {
+            "full": true,
+            "gold_prefix": 0,
+            "terminal": "complete",
+            "tokens": [
+              580,
+              2604,
+              38824,
+              607
+            ]
+          }
+        },
+        "w49-04|1": {
+          "digital_fp16": {
+            "full": true,
+            "gold_prefix": 0,
+            "terminal": "complete",
+            "tokens": [
+              580,
+              11167,
+              684,
+              770
+            ]
+          },
+          "resident_D32": {
+            "full": true,
+            "gold_prefix": 0,
+            "terminal": "complete",
+            "tokens": [
+              763,
+              1008,
+              759,
+              1226
+            ]
+          },
+          "resident_D8": {
+            "full": true,
+            "gold_prefix": 0,
+            "terminal": "complete",
+            "tokens": [
+              817,
+              1024,
+              532,
+              1217
+            ]
+          }
+        },
+        "w49-05|0": {
+          "digital_fp16": {
+            "full": true,
+            "gold_prefix": 0,
+            "terminal": "complete",
+            "tokens": [
+              2764,
+              653,
+              3826,
+              653
+            ]
+          },
+          "resident_D32": {
+            "full": true,
+            "gold_prefix": 0,
+            "terminal": "complete",
+            "tokens": [
+              10173,
+              1015,
+              563,
+              699
+            ]
+          },
+          "resident_D8": {
+            "full": true,
+            "gold_prefix": 0,
+            "terminal": "complete",
+            "tokens": [
+              5122,
+              1131,
+              6927,
+              653
+            ]
+          }
+        },
+        "w49-05|1": {
+          "digital_fp16": {
+            "full": true,
+            "gold_prefix": 0,
+            "terminal": "complete",
+            "tokens": [
+              992,
+              8864,
+              531,
+              5122
+            ]
+          },
+          "resident_D32": {
+            "full": true,
+            "gold_prefix": 0,
+            "terminal": "complete",
+            "tokens": [
+              1135,
+              2173,
+              532,
+              10173
+            ]
+          },
+          "resident_D8": {
+            "full": true,
+            "gold_prefix": 4,
+            "terminal": "complete",
+            "tokens": [
+              1138,
+              9551,
+              531,
+              12175
+            ]
+          }
+        }
+      },
+      "rows_invalid": 0,
+      "summary_by_arm": {
+        "digital_fp16": {
+          "emitted_tokens": 48,
+          "gold_full": 0,
+          "gold_prefix_length_histogram": {
+            "0": 11,
+            "1": 1,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "no_accepted_tokens": 0,
+          "routes_completed": 12,
+          "routes_started": 12,
+          "stop_statuses": {
+            "complete": 12
+          }
+        },
+        "resident_D32": {
+          "emitted_tokens": 48,
+          "gold_full": 0,
+          "gold_prefix_length_histogram": {
+            "0": 12,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "no_accepted_tokens": 0,
+          "paired_both_complete": 12,
+          "paired_full_native_match": 0,
+          "paired_length_histogram_first_match": {
+            "0": 10,
+            "1": 1,
+            "2": 1,
+            "3": 0,
+            "4": 0
+          },
+          "routes_completed": 12,
+          "routes_started": 12,
+          "stop_statuses": {
+            "complete": 12
+          }
+        },
+        "resident_D8": {
+          "emitted_tokens": 48,
+          "gold_full": 1,
+          "gold_prefix_length_histogram": {
+            "0": 11,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 1
+          },
+          "no_accepted_tokens": 0,
+          "paired_both_complete": 12,
+          "paired_full_native_match": 0,
+          "paired_length_histogram_first_match": {
+            "0": 10,
+            "1": 1,
+            "2": 1,
+            "3": 0,
+            "4": 0
+          },
+          "routes_completed": 12,
+          "routes_started": 12,
+          "stop_statuses": {
+            "complete": 12
+          }
+        }
+      },
+      "total_unique_resident_cache_receipts": 132,
+      "unique_reached_hidden_rows": 100
+    },
+    "independent_token_lock_structure_replay": {
+      "extended_menu_gold_positions": [
+        4,
+        1,
+        1,
+        2,
+        2,
+        2
+      ],
+      "frozen_gold_positions": 24,
+      "new_distinct_frozen_prompt_ids": 6,
+      "ordered_native_tokens": 256,
+      "pins": {
+        "wave41_token_lock.json": "451c01baa2a4ffcfbbb905aceb8323fc58e7a1f69ee20a4e279a0f3147a651bb",
+        "wave46_fixture_manifest.json": "9cb9889896332f513aca66475c3a36bdd29ad5a28701685db337909f28400b41",
+        "wave49_design.json": "c0f35205bb69ea2e061ceed9ea6539bd474ec8489f695196d5427da9b6ba3b94",
+        "wave49_token_lock.json": "7d03be7bb162a47ab3f633f357bb1fefafbc93a38a158b1a3f91e792491c7874"
+      },
+      "plan_primary_offers_per_arm": 48,
+      "plan_trajectories_per_arm": 12,
+      "predeclared_modeled_receipt_cap": 144,
+      "scope": "Independent registration, duplicate control and exact token/menu/held-out gold mapping. This does not rerun the local tokenizer or checkpoint."
+    },
+    "matched_diagnostics_missingness": "The frozen 48-receipt diagnostic-only reserve was exhausted during step four. Each resident arm retained 40 of 48 matched terms. All twelve routes have the first three terms. Four complete fourth-step routes are both repetitions of cases w49-00 and w49-01. Their means only describe that ordered subset. The absorbing free-path experiment is complete.",
     "next_falsifier": {
       "arms": [
         "Restricted trained K256 FP16 digital reference with separate full-vocabulary coverage diagnostics where available.",
@@ -215854,10 +217272,163 @@
       "wave48_primary_summary_sha256": "a19511648d9ad668f7abd149076e64ede2bf660990b75ab98aec05d8bc74ff69",
       "wave48_resident_prefield_sha256": "5c7295f2f2c4444238d803141db6804d3c7aca502f1ac61a237dc468580811ba"
     },
+    "preregistered_runner_and_offer_caps": {
+      "artifacts": [
+        "wave49_results.json",
+        "wave49_native_prefix_bank.npz",
+        "wave49_rollout_replay.json.gz"
+      ],
+      "assignment": "m_my5liqen7198daf20d32",
+      "execution": "Single Orin core 0. Pin full original checkpoint before model load under active read-only lease. No GPU, no lab, no retries, no fit.",
+      "external_kernel": {
+        "path": "/mnt/storage/scratch/tri6-b-wave49-live.MpgT25/resident_forward.py",
+        "prereg_sha256": "ff41fa12e70c998ae6e309d41c0999d867d6217978e3bc08c847ee43ac41b455",
+        "sha256": "4b45217ab1ed9d3e420f299491fbbf089e8756eb033df5c70df7b7022d03d533"
+      },
+      "ledgers": "Separate full free-path and hypothetical reference-prefix device ledgers. Count every logically offered native arm and diagnostic opportunity, with deterministic receipt reuse deduplicated only for CPU simulation work. The adapter physical ledger retains programming/reuse obligations, phase supplies, mean transfer, servo and rail resets. Separate recorded offline CPU timing from dimensionless physical model time. No wall energy, USD or canonical exact verdict.",
+      "maximum_new_reference_only_model_receipts": 48,
+      "paired_schedule_confirmation": "m_my5llzl326c1bfa9be96",
+      "pins": {
+        "bridge": "f4c2ba218843c1080b542f3312a7790b7f8ea65a7152356dff1f251ed24917be",
+        "checkpoint": "ca24d64fc0f23ebe743aa4eb85021d22b560682d080a691a28cd8e81087be3d1",
+        "design": "c0f35205bb69ea2e061ceed9ea6539bd474ec8489f695196d5427da9b6ba3b94",
+        "gemma_code": "e744cc8bf6e86cf81ba378185918730ca19261f5dd68a5587466e4078974aacf",
+        "runner": "fdb0bb05874e618fbaa79ae7def1b1d219180e4182827eac8410bd8a631e7a4d",
+        "scope": "03582354d055addc21afb2d0a63ad989d28934e982eaf7069c0718877f01f439",
+        "token_lock": "7d03be7bb162a47ab3f633f357bb1fefafbc93a38a158b1a3f91e792491c7874",
+        "trained_arrays": "1237859cf8e0d60eaf38316b6a6442029fe5bef99f043d56698bf05a5cbc8656",
+        "worker": "016c035c39a0676358a002a267532404d9d478f180d0b8e2568e671dc2ccfe77"
+      },
+      "reference_law": "Full-vocabulary FP16 rounded output under FP16 X/W with FP32 dot, gathered onto the exact pinned K256 native token menu. Independently gathered K-only computation uses the same operands and audit bound. Full-vocab menu mass is reported for reached states. Golds are literal validation and completion witnesses, never a teacher-only model walk.",
+      "reserve_free_path_receipts": 96,
+      "samplers": "Same frozen case/replicate/step fate and mark draws. B adapter checked across 512 archived offers before new forwards. Timeout, first-bin ambiguity and guard ambiguity preserve explicit absorbing statuses. Native token append from verified K256 index only on acceptance. Both matched-prefix loss terms remain numeric for a modeled-fate abort when the receipt probabilities are present.",
+      "status": "Wave49 preregistered closed-loop trained K256 CPU rollout",
+      "structure": "Bank ID = case and actual native prefix, pooled across arms/replicates. Exact deterministic modeled receipt ID = bank ID and fixed D. One shared mathematical receipt can be referenced for distinct actual offers and its component exposure is charged each time. All native free arm offers proceed before current step diagnostics. Reserve 96 of 144 simulator receipts for free arms across all four steps; diagnostics may consume at most 48 additional distinct receipts. Missing matched terms are incomplete."
+    },
+    "prospective_case_design": {
+      "K": 256,
+      "allowed_prefixes": "Only native token histories genuinely reached by any live arm, deduplicated by case and step. Reference-prefix losses reuse states visited by the live digital reference. No teacher-only forwards.",
+      "backbone_batch": 8,
+      "cases": [
+        {
+          "family": "literal",
+          "gold_words": [
+            "go",
+            "back",
+            "in",
+            "time"
+          ],
+          "id": "w49-00",
+          "prompt": "Copy the four-word passphrase exactly.\nPassphrase: go back in time\nAnswer:"
+        },
+        {
+          "family": "reverse",
+          "gold_words": [
+            "rain",
+            "new",
+            "dog",
+            "maple"
+          ],
+          "id": "w49-01",
+          "prompt": "Write the four words in reverse order.\nWords: maple dog new rain\nAnswer:"
+        },
+        {
+          "family": "sort",
+          "gold_words": [
+            "act",
+            "blue",
+            "pine",
+            "wind"
+          ],
+          "id": "w49-02",
+          "prompt": "Sort these four words from A to Z.\nWords: wind pine blue act\nAnswer:"
+        },
+        {
+          "family": "lookup",
+          "gold_words": [
+            "over",
+            "the",
+            "white",
+            "moon"
+          ],
+          "id": "w49-03",
+          "prompt": "Copy the code listed for Archive.\nArchive: over the white moon\nCabinet: oak apple wind silver\nAnswer:"
+        },
+        {
+          "family": "swap",
+          "gold_words": [
+            "red",
+            "on",
+            "by",
+            "north"
+          ],
+          "id": "w49-04",
+          "prompt": "Swap the first two words and keep the last two as written.\nWords: on red by north\nAnswer:"
+        },
+        {
+          "family": "lookup by exclusion",
+          "gold_words": [
+            "add",
+            "salt",
+            "to",
+            "bread"
+          ],
+          "id": "w49-05",
+          "prompt": "Copy the code for the item that is neither paper nor glass.\nPaper: fox gold into rain\nGlass: come blue lily east\nWood: add salt to bread\nAnswer:"
+        }
+      ],
+      "checkpoint_pin_ledger_sha256": "ca24d64fc0f23ebe743aa4eb85021d22b560682d080a691a28cd8e81087be3d1",
+      "digital": "Use stored FP16 hidden and trained FP16 head operands, FP32 dot and FP16 rounding. Restricted and full-vocabulary logits computed from the same reached states; validate candidate-vs-full and rounded FP64 agreement.",
+      "execution": "Read-only pinned local checkpoint under bus lease. CPU core zero only, no GPU or physical work. On upstream, capacity or invalid model evidence abort without fallback, preserve all earlier receipts and mark the affected later route incomplete/absorbed. Tokenizer-only validation must precede all forwards.",
+      "fate_partition_order": [
+        "timeout",
+        "ambiguous_first_bin",
+        "ambiguous_guard",
+        "accepted"
+      ],
+      "horizon": 4,
+      "max_model_and_driver_process_CPU_s": 140,
+      "max_modeled_exposure_receipts": 144,
+      "max_unique_backbone_rows": 144,
+      "no_retries": true,
+      "random_streams": [
+        "fate",
+        "mark"
+      ],
+      "repetitions_per_prompt": 2,
+      "resident": "Inherited nominal Wave48 finite rails, full-width mean and neighbor mix, locked gain .35/bias -0.5506101933488516 and favorable 1/.35 slope with \u00b14. Exact Wave45 bin/guard quench math, R4096, 1024 bins, .01 T full guard, one-bin delay and .01 residual. Dark exposure .0025 T per site for both D8 and D32, i.e. .64 T across K256. Calibrate nothing on prospective outcomes.",
+      "scope_sha256": "03582354d055addc21afb2d0a63ad989d28934e982eaf7069c0718877f01f439",
+      "seed_domain": "tri6a/wave49/fresh-k256/v1",
+      "seed_encoding": "Use each stream's SHA-256 of UTF-8 domain/stream/case/replicate/step. The top 52 bits plus .5 divided by 2**52 define an interior shared uniform.",
+      "status": "prospective design frozen before tokenizer validation and model forwards",
+      "wave41_token_lock_sha256": "451c01baa2a4ffcfbbb905aceb8323fc58e7a1f69ee20a4e279a0f3147a651bb",
+      "wave46_trained_arrays_sha256": "1237859cf8e0d60eaf38316b6a6442029fe5bef99f043d56698bf05a5cbc8656",
+      "wave46_trained_manifest_sha256": "9cb9889896332f513aca66475c3a36bdd29ad5a28701685db337909f28400b41",
+      "wave48_resident_prefield_sha256": "5c7295f2f2c4444238d803141db6804d3c7aca502f1ac61a237dc468580811ba",
+      "wave48_results_sha256": "a19511648d9ad668f7abd149076e64ede2bf660990b75ab98aec05d8bc74ff69"
+    },
     "source_pins": {
       "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave49_fresh_k256_rollout_scope.json": "03582354d055addc21afb2d0a63ad989d28934e982eaf7069c0718877f01f439"
     },
-    "status": "fresh_closed_loop_trained_K256_CPU_falsifier_active"
+    "static_pre_forward_device_bridge": {
+      "adapter_prereg_sha256": "ff41fa12e70c998ae6e309d41c0999d867d6217978e3bc08c847ee43ac41b455",
+      "adapter_sha256": "4b45217ab1ed9d3e420f299491fbbf089e8756eb033df5c70df7b7022d03d533",
+      "max_differences": {
+        "conditional_delivery_T": 8.604228440844963e-16,
+        "conditional_marks": 3.0531133177191805e-15,
+        "dark_events": 6.522560269672795e-16,
+        "guard_fail": 1.0408340855860843e-16,
+        "monitor_T": 9.992007221626409e-16,
+        "q": 1.7763568394002505e-15,
+        "same_bin": 1.0000680839006293e-15,
+        "signal_events": 1.1102230246251565e-15,
+        "timeout": 2.879912020664621e-19
+      },
+      "num_offers": 512,
+      "scope": "archived Wave48 actual hidden operands only, no checkpoint or forward"
+    },
+    "status": "fresh_trained_K256_closed_loop_and_independent_live_state_replays_complete",
+    "wave48_published_commit": "906ed8456fd1923d1bc33f9263b7f4343a6cfa8b"
   },
   "wave5": {
     "cached_field_perturbation_control": {
@@ -219405,6 +220976,32 @@
       "sha256": "078602467a8f17124a27f96fb95bf8d8be7a066e26e199265870625b7290c102"
     },
     "wave4_published_commit": "674687ec67c8410d41bee534026658d5e61f214b"
+  },
+  "wave50": {
+    "evidence_qualified_gate_pass": false,
+    "executive_synthesis_scope": {
+      "report_boundary": "Owned Round 2 decision and machine-readable report. Add a concise executive synthesis and milestone table at the top of round2_decision.md, replace the stale early-wave status banner, and retain historical wave notes as dated evidence. Do not assert Wave49 or Wave50 outcomes until independently checked.",
+      "status": "queued_for_after_wave49_freeze_and_challenge",
+      "synthesis": "Cover verified evidence through Wave50: early exact distributions and GPU/CPU comparator/verified-output controls, transition to real reduced-precision trained heads, state-readout and bench desk preregistration, bounded closed-loop native rollouts, first-arrival/clock/dark/guard/ramp/quench, resident signed Wx and matched system costs. Organize by milestone and gate relevance, with explicit measured digital, simulated physical and desk authority columns. Include measured-vs-modeled boundaries, which output contract each row answers, negative findings, unresolved physical evidence, and next decisive test. Preserve the original matched exact target IDs in canonical C_verified.",
+      "technical_check_choice": "After Wave49 independent replay, freeze one bounded falsifier addressing its largest unresolved difference. Prefer a predeclared dark-count requirement/control on independently logged fresh K256 reference prefixes if dark/fidelity remains limiting, or a pretrigger/guard/rail attribution check if another cause dominates. Document the reason and fixture, compare favorable and failing cases, and charge all omitted stages. No hardware operations, additional GPU lease, fabricated yield, or cross-contract speed ratio."
+    },
+    "next_falsifier": {
+      "costs": "Retain absolute dark background and your measured-vs-modeled labels. Lower assumed dark changes the event-rate contract and is not credited to physical filtering or electronics without separate evidence. Price scope in normalized monitoring time, signal/background event and reset/rail obligations, with physical currency and wall power unknown. No new GPU, bench work, or Gate A/B passage.",
+      "dependency": "Begin scoring only after Wave49 independent native receipt and checkpoint replay. Freeze this fixed-prefix sweep before computing its results. It makes no new checkpoint forward, K64 benchmark, rollout or physical measurement.",
+      "fixture": "All 48 scheduled Wave49 digital reference-prefix opportunities, retained in case/replicate/step order with repeats and original special statuses. Use same-row resident signed score, calibrated gain/bias, K256 menu, 1024 bins, R4096 waveform, .01T full guard, one-bin delay and .01 residual. Both D8 and D32 use the same absolute fixed dark-exposure schedule: 0, .0003125, .000625, .00125, .0025 per site per T. The nonzero .000625 diagnostic matches .16 aggregate K256 dark. No re-fit or coefficient change.",
+      "metrics": "Keep complete conditional mark distributions and unconditional winner/timeout/bin/guard masses, origin-dark fraction, verified address mapping and matched FP16 conditional and all-attempt KL. Add fixed four-offer route validity and means over the 12 registered route opportunities. Reproduce frozen .0025 D8/D32 Wave49 reference diagnostics wherever receipts are available. Distinguish a deterministic law comparison or replayed common draw at an already witnessed prefix from an independently executed native continuation.",
+      "publication": "Add compact first-page Wave1\u201350 executive milestone table in the owned Round2 decision.md and immutable report pins. Use measured digital, CPU-modeled physical and desk preregistration labels. Preserve vector, scalar, sampled-token and exact verified-target contracts.",
+      "reason": "Fresh simulated K256 resident continuations and the digital reference reached different native histories. Raising neutral aggregate exposure from D8 to D32 reduced matched-reference conditional KL on the Wave49 cohort but did not restore paired four-token agreement. The Wave48 fixed-prefix model suggested dark events change mark law strongly at K256. Test that explanation on fresh recorded reference prefixes while holding everything else pinned.",
+      "status": "prospective_fixed_fresh_K256_dark_attribution_and_executive_synthesis",
+      "synthesis_scope_sha256": "4465334ac901e298a379f0af3984cac18ed1ce58810ffcdfff17e432a0759c90",
+      "wave49_live_bank_sha256": "07a5b225a7e751fc498d57984a8094b4057cc7a294592622e91b8c6405419697",
+      "wave49_native_receipts_sha256": "ab70118e84d79fb55b25f75436a72b5fe95109a708020f24a3f893924b5e1ade"
+    },
+    "source_pins": {
+      "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave50_dark_attribution_scope.json": "a34844e749909af452d71798ef55ad8b18cc65e93015b716daa502159890081d",
+      "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave50_executive_synthesis_scope.json": "4465334ac901e298a379f0af3984cac18ed1ce58810ffcdfff17e432a0759c90"
+    },
+    "status": "frozen_fresh_prefix_dark_attribution_CPU_active_with_executive_synthesis"
   },
   "wave6": {
     "consolidated_evidence": {
