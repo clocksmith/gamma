@@ -1,23 +1,24 @@
 """Is a commit's change one whole function, does its test tell the old one from the new one, and does a reply's function pass that test?
 
 usage: marker.py one-function REPOSITORY COMMIT FILE
-       marker.py separates REPOSITORY COMMIT FILE [--packages] [--python PYTHON]
-       marker.py mark REPOSITORY COMMIT FILE REPLY.txt [--packages] [--python PYTHON]
+       marker.py separates REPOSITORY COMMIT FILE [--packages FOLDER] [--python PYTHON]
+       marker.py mark REPOSITORY COMMIT FILE REPLY.txt [--packages FOLDER] [--python PYTHON]
 Prints one line of JSON: `said`, and a `why` from REASONS. `one-function` also gives the function's name, its lines before and after, and its bytes.
 It never prints a file's text, a path, a test's name or what a test wrote. JavaScript (.js .mjs .cjs) and Python only.
 
 The repository is only read. Tests run in a throwaway copy of the commit's tree, made by git archive, in macOS's sandbox: no network, no graphics
 processor, no app, no write outside the copy, none of the caller's environment, and at most 60 seconds each. Every run gets a fresh copy and a
-fresh home. Nothing is installed.
+fresh home. Nothing is installed. The copies share their blocks on the disk with the first one, so they take little room.
 
-An exit without an error is not enough for a pass. The run also has to show what the true function's run showed: as many passed tests, or for a
-plain script its own end or else its last printed line. `separates` tries that evidence on the test itself: a function that ends the process at
-once and one that does nothing must both miss.
---packages links the repository's own node_modules into the copy, to read. --python names another Python, such as the repository's own.
+A mark rests on the names of the tests that ran, so only node:test, vitest and Python's unittest count. With the true function the same tests have to pass
+twice, and nothing may be skipped. With the old one a test of these has to fail, by name and twice. A reply passes if exactly these tests pass.
+`separates` also tries functions that return nothing, that end the process and, if the true one is async, that never come back. All have to miss.
+`mark` calls a miss silent if the function fits, the file parses with it, it isn't the old one again, and a test fails by name.
+--packages links FOLDER's node_modules into the copy, to read. vitest comes from there. --python names another Python.
 """
 import argparse
 import ast
-from collections import namedtuple
+from collections import Counter, namedtuple
 import json
 import os
 from pathlib import Path
@@ -28,6 +29,7 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import traceback
 
 SECONDS = 60
 SCRIPT, PYTHON = ('.js', '.mjs', '.cjs'), ('.py',)
@@ -44,21 +46,23 @@ REASONS = {
     'twice': 'the function around the change shares its name with another',
     'no test': 'no changed test file is left in the tree',
     'test language': 'a changed test file is of a kind that does not run here',
+    'uncertified': 'a changed test file uses a plain script or another runner, or checks something outside its named tests',
+    'uncertain': 'the test files define tests that need not run, or a test is skipped, or one that a file names did not run',
     'package': 'the test does not pass with the new function, and a package is missing',
     'new fails': 'the test does not pass with the new function',
-    'uncertain': 'the test passes, but nothing shows that all of its tests ran to their end',
-    'weak': 'the test also passes with a function that does nothing, or that ends the process at once',
-    'round trip': 'the true or the old function does not come back whole from a code block',
     'old passes': 'the test passes with the old function too',
+    'old unclear': 'with the old function no named test fails twice, but the test does not pass either',
+    'weak': 'the test also passes with a function that returns nothing, ends the process or never comes back',
+    'round trip': 'the true or the old function does not come back whole from a code block',
     'unsteady': 'the same function passes once and fails once',
     'slow': 'a test takes over 60 seconds',
     'no function': 'the reply holds no such function in a form that fits',
     'several': 'the reply holds the function more than once',
     'broken': 'the file does not parse with the reply in it',
+    'unchanged': 'the reply gives the old function back',
     'fails': 'the test fails with the reply',
     'reply slow': 'the test takes over 60 seconds with the reply',
-    'unfinished': 'with the reply the test ends without an error before all of it has run',
-    'unclear': 'the test ends without an error, but its last line differs from the one with the new function',
+    'unfinished': 'with the reply not every test runs to its end, though none fails by name',
 }
 # acorn is part of Node. Units are what can be replaced as a whole, with byte offsets. An `export` before one is not part of it.
 PARSE = r'''
@@ -66,7 +70,7 @@ const { parse } = require('internal/deps/acorn/acorn/dist/acorn'), text = requir
 const options = { ecmaVersion: 'latest', allowHashBang: true, allowReturnOutsideFunction: true, allowAwaitOutsideFunction: true, checkPrivateFields: false };
 let tree; try { tree = parse(text, { ...options, sourceType: 'module' }); } catch { try { tree = parse(text, { ...options, sourceType: 'script' }); } catch { console.log('null'); process.exit(); } }
 const is = n => n && ['FunctionExpression', 'ArrowFunctionExpression'].includes(n.type), key = n => n.computed ? null : (n.key.type === 'PrivateIdentifier' ? '#' : '') + (n.key.name ?? n.key.value);
-const at = n => Buffer.byteLength(text.slice(0, n)), add = (kind, name, n, f) => name && units.push({ kind, name: String(name), start: at(n.start), end: at(n.end), body: at(f.body.start), stop: at(f.body.end), block: f.body.type === 'BlockStatement' });
+const at = n => Buffer.byteLength(text.slice(0, n)), add = (kind, name, n, f) => name && units.push({ kind, name: String(name), start: at(n.start), end: at(n.end), body: at(f.body.start), stop: at(f.body.end), block: f.body.type === 'BlockStatement', waits: f.async });
 const walk = n => {
   if (Array.isArray(n)) return n.forEach(walk);
   if (!n || typeof n.type !== 'string') return;
@@ -81,13 +85,63 @@ walk(tree); console.log(JSON.stringify(units));
 '''
 
 
+# What a JavaScript test file is: does it use node:test or vitest and no other runner, does it define a function called test…, does it assert outside
+# any function, and which tests does it name in so many words? Comments and other text play no part.
+INSPECT = r'''
+const { parse } = require('internal/deps/acorn/acorn/dist/acorn'), text = require('fs').readFileSync(0, 'utf8'), from = new Set(), asserts = new Set(), names = [];
+const options = { ecmaVersion: 'latest', allowHashBang: true, allowReturnOutsideFunction: true, allowAwaitOutsideFunction: true };
+let tree, own = false, loose = false; try { tree = parse(text, { ...options, sourceType: 'module' }); } catch { try { tree = parse(text, { ...options, sourceType: 'script' }); } catch { console.log('null'); process.exit(); } }
+const isTest = n => n?.type === 'Identifier' && /^[tT]est(?![a-z])/.test(n.name), isFunction = n => /Function/.test(n?.type), isAssert = x => /^(node:)?assert(\/strict)?$/.test(x);
+const root = n => n.type === 'MemberExpression' ? root(n.object) : n.type === 'CallExpression' ? root(n.callee) : n, required = n => n?.type === 'CallExpression' && n.callee.name === 'require' ? n.arguments[0]?.value : n?.type === 'MemberExpression' ? required(n.object) : null;
+const bind = n => n.type === 'Identifier' ? asserts.add(n.name) : n.type === 'ObjectPattern' && n.properties.forEach(p => bind(p.value ?? p.argument));
+const each = (n, f) => { for (const k in n) if (n[k] && typeof n[k] === 'object') for (const c of [n[k]].flat()) if (typeof c?.type === 'string') f(c); };
+const look = n => {
+  if (n.type === 'ImportDeclaration') { from.add(n.source.value); if (isAssert(n.source.value)) n.specifiers.forEach(x => asserts.add(x.local.name)); if (n.source.value === 'vitest') n.specifiers.forEach(x => ['expect', 'assert'].includes(x.imported?.name) && asserts.add(x.local.name)); }
+  if (n.type === 'ImportExpression') from.add(n.source.value);
+  if (required(n)) from.add(required(n));
+  if (n.type === 'VariableDeclarator' && isAssert(required(n.init))) bind(n.id);
+  if (n.type === 'FunctionDeclaration' && isTest(n.id) || n.type === 'VariableDeclarator' && isTest(n.id) && isFunction(n.init)) own = true;
+  if (n.type === 'CallExpression' && n.arguments.some(isFunction) && /^(test|it|only)$/.test(n.callee.name ?? n.callee.property?.name)) { const a = n.arguments[0]; if (typeof a.value === 'string') names.push(a.value); else if (a.type === 'TemplateLiteral' && !a.expressions.length) names.push(a.quasis[0].value.cooked); }
+  each(n, look);
+};
+const top = n => { if (isFunction(n)) return; if (n.type === 'CallExpression' && asserts.has(root(n).name)) loose = true; each(n, top); };
+look(tree); top(tree);
+const other = [...from].some(x => /^(jest|@jest\/|mocha|ava|tap|uvu|jasmine|bun:test|@playwright\/test)/.test(x));
+const runner = other || loose || from.has('node:test') === from.has('vitest') ? null : from.has('vitest') ? 'vitest' : 'node';
+console.log(JSON.stringify({ runner, own, names }));
+'''
+# Node's own runner hands each result to this reporter. Nothing a test prints gets in here.
+JS_REPORT = """export default async function* (events) {
+  for await (const { type, data: d } of events) if (type === 'test:stderr') process.stderr.write(d.message); else if (type === 'test:pass' || type === 'test:fail')
+    yield JSON.stringify({ id: [d.nesting, d.name, d.line, d.column], name: d.name, pass: type === 'test:pass', odd: d.skip !== undefined || d.todo !== undefined, failure: d.details?.error?.failureType ?? null }) + '\\n';
+}
+"""
+PY_REPORT = """import json, sys, unittest
+file, out, rows = sys.argv[1], sys.argv[2], []
+class Result(unittest.TestResult):
+    def addSuccess(self, test): rows.append([test.id(), 'pass'])
+    def addFailure(self, test, error): super().addFailure(test, error); rows.append([test.id(), 'fail'])
+    def addError(self, test, error): super().addError(test, error); rows.append([test.id(), 'fail'])
+    def addSubTest(self, test, part, error): super().addSubTest(test, part, error); error and rows.append([test.id(), 'fail'])
+    def addSkip(self, test, why): rows.append([test.id(), 'odd'])
+    def addExpectedFailure(self, test, error): rows.append([test.id(), 'odd'])
+    def addUnexpectedSuccess(self, test): rows.append([test.id(), 'odd'])
+class Runner:
+    def run(self, tests): result = Result(); tests.run(result); return result
+sys.argv, sys.path[0] = [file], ''
+done = unittest.main(module=None, argv=['test', file], testRunner=Runner, exit=False).result
+with open(out, 'w') as f: json.dump(rows, f)
+sys.exit(not done.wasSuccessful())
+"""
+
+
 class Stop(Exception):
     """Ends a use with one of REASONS."""
 
 
-def git(repo, *words, **how):
+def git(repo, *words, start=subprocess.run, **how):
     env = dict(PATH=os.environ['PATH'], GIT_OPTIONAL_LOCKS='0', GIT_NO_LAZY_FETCH='1', GIT_CONFIG_NOSYSTEM='1', GIT_CONFIG_GLOBAL='/dev/null')
-    return subprocess.run(['git', '-C', str(repo), *words], stdin=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env=env, **how)
+    return start(['git', '-C', str(repo), *words], stdin=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env=env, **how)
 
 
 def version(repo, commit, path):
@@ -122,7 +176,7 @@ def units(text, script):
             one = n.body[0]
             body = lines[min([one.lineno, *(d.lineno for d in getattr(one, 'decorator_list', []))]) - 1] + one.col_offset
             if not text[start:lines[n.lineno - 1] + n.col_offset].strip() or n.decorator_list:  # nothing else before it on its line
-                out.append(dict(kind='statement', name=n.name, start=start, end=end, body=body))
+                out.append(dict(kind='statement', name=n.name, start=start, end=end, body=body, waits=isinstance(n, ast.AsyncFunctionDef)))
     return out
 
 
@@ -211,59 +265,60 @@ def written(reply, unit, script, indent):
     return found[0]
 
 
-def probe(text, u, script, quits):
-    """The file with a function that ends the process at once, or that does nothing and, if it is waited for, never comes back."""
+def probe(text, u, script, does):
+    """The file with a function that returns nothing, that ends the process, or that never comes back to those who wait for it."""
     if not script:
         indent = re.search(rb'[^\n]*\Z', text[:u['body']])[0]
-        do = b"__import__('os')._exit(0)" if quits else b'return'
+        do = dict(nothing=b'return', exit=b"__import__('os')._exit(0)", wait=b"await __import__('asyncio').Event().wait()")[does]
         return text[:u['body']] + do + (b'; ' if indent.strip() else b'\n' + indent) + text[u['body']:]
-    do, inner = b'process.exit(0)' if quits else b'new Promise(() => {})', text[u['body']:u['stop']]
+    do, inner = dict(nothing=b'void 0', exit=b'process.exit(0)', wait=b'new Promise(() => {})')[does], text[u['body']:u['stop']]
     if u['block']:
-        return text[:u['body'] + 1] + (b' ' if quits else b' return ') + do + b';' + text[u['body'] + 1:]
-    return text[:u['body']] + (b'(' + do + b', (' + inner + b'))' if quits else do) + text[u['stop']:]
+        return text[:u['body'] + 1] + (b' ' if does == 'exit' else b' return ') + do + b';' + text[u['body'] + 1:]
+    return text[:u['body']] + (b'(' + do + b', (' + inner + b'))' if does == 'exit' else do) + text[u['stop']:]
 
 
-Way = namedtuple('Way', 'folder words kind')  # kind: tap, unittest, pytest or plain
-Run = namedtuple('Run', 'clean count sure end last missing')
-JS_END = """if (process.argv[1] === process.env.MARKER_TEST) process.once('beforeExit', () => require('fs').writeFileSync(process.env.MARKER_END, ''));"""  # process.exit() skips this event
-PY_END = """import os, runpy, sys
-end, file = os.environ['MARKER_END'], sys.argv[1]
-sys.argv, sys.path[0] = [file], os.path.dirname(os.path.abspath(file))
-runpy.run_path(file, run_name='__main__')
-open(end, 'w').close()
-"""
+def named(text, script):
+    """A test file's runner and the tests that the file names, or a reason why no runner can vouch for them."""
+    if script:
+        got = json.loads(subprocess.run(['node', '--expose-internals', '-e', INSPECT], input=text, capture_output=True, check=True, env=dict(PATH=os.environ['PATH'])).stdout)
+        if not got or not got['runner']:
+            raise Stop('uncertified')
+        if got['own']:
+            raise Stop('uncertain')
+        return got['runner'], set(got['names'])
+    try:
+        tree = ast.parse(text)
+    except (SyntaxError, ValueError):
+        raise Stop('uncertified') from None
+    nodes, names, classes = list(ast.walk(tree)), [], [n for n in tree.body if isinstance(n, ast.ClassDef)]
+    sources = {a.name.split('.')[0] for n in nodes if isinstance(n, ast.Import) for a in n.names} | {(n.module or '').split('.')[0] for n in nodes if isinstance(n, ast.ImportFrom)}
+
+    def loose(n):
+        return isinstance(n, ast.Assert) or not isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda)) and any(map(loose, ast.iter_child_nodes(n)))
+    if 'unittest' not in sources or sources & {'pytest', 'nose', 'nose2', 'hypothesis'} or loose(tree):
+        raise Stop('uncertified')
+
+    def gives(n):  # a test that yields or returns something may hand its work to nobody
+        return isinstance(n, (ast.Yield, ast.YieldFrom)) or isinstance(n, ast.Return) and n.value is not None or not isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda)) and any(map(gives, ast.iter_child_nodes(n)))
+    for c in classes:
+        names += [(c.name, n.name) for n in c.body if isinstance(n, ast.FunctionDef) and n.name.startswith('test') and not any(map(gives, n.body))]
+    every = [n for n in nodes if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) and n.name.startswith(('test', 'load_tests'))]
+    if len(every) != len(names) or len(set(names)) != len(names) or len({c.name for c in classes}) != len(classes):
+        raise Stop('uncertain')
+    return 'unittest', set(names)
 
 
-def intended(text):
-    """The tests that a Python file defines, as (class or '', name)."""
-    out = set()
-
-    def walk(node, name):
-        for n in ast.iter_child_nodes(node):
-            if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)):
-                if n.name.startswith('test'):
-                    out.add((name, n.name))
-            else:
-                walk(n, n.name if isinstance(n, ast.ClassDef) else name)
-    walk(ast.parse(text), '')
-    return out
-
-
-def idle(text):
-    """Does the file define a test function that nothing in it names again?"""
-    names = re.findall(r'\b(?:function\*?|def|const|let|var)\s+([tT]est\w*)', text)
-    return any(len(re.findall(rf'(?<![\w$]){re.escape(n)}(?![\w$])', text)) == 1 for n in names)
+Way = namedtuple('Way', 'folder words')
+Run = namedtuple('Run', 'clean passed failed odd missing')  # which tests passed and failed by name, and was one skipped, cancelled or out of time?
 
 
 def judged(got, want):
     """One run against the true function's."""
     if got is None:
         return 'slow'
-    if not got.clean:
-        return 'fails'
-    if got.count < want.count or want.end and not got.end:
-        return 'unfinished'
-    return 'pass' if want.count or want.end or got.last == want.last else 'unclear'
+    if got.clean and not got.odd and got.passed == want.passed:
+        return 'pass'
+    return 'fails' if got.failed & set(want.passed) else 'unfinished'
 
 
 class Tree:
@@ -271,19 +326,24 @@ class Tree:
 
     def __init__(self, repo, commit, path, folder, packages, python):
         self.folder, self.home, self.root, self.clean, self.path, self.python = folder, folder/'home', folder/'tree', folder/'clean', path, python
-        self.pytest = Path(path).suffix in PYTHON and not subprocess.run([python, '-c', 'import pytest'], capture_output=True, env=dict(PATH=os.environ['PATH'])).returncode
         self.clean.mkdir()
-        (folder/'end.cjs').write_text(JS_END)
-        (folder/'end.py').write_text(PY_END)
-        with (folder/'tree.tar').open('wb') as f:
-            if git(repo, 'archive', '--format=tar', commit, stdout=f).returncode:
-                raise Stop('not here')
-        with tarfile.open(folder/'tree.tar') as t:
-            t.extractall(self.clean, filter='tar')
-        (folder/'tree.tar').unlink()
+        (folder/'report.mjs').write_text(JS_REPORT)
+        (folder/'report.py').write_text(PY_REPORT)
+        with git(repo, 'archive', '--format=tar', commit, start=subprocess.Popen, stdout=subprocess.PIPE) as p:  # never a whole archive on the disk
+            broken = None
+            try:
+                with tarfile.open(fileobj=p.stdout, mode='r|') as t:
+                    t.extractall(self.clean, filter='tar')
+            except tarfile.TarError as e:
+                broken = e
+            p.stdout.read()
+        if p.returncode:
+            raise Stop('not here')
+        if broken:
+            raise broken
         if packages:
-            for x in [Path(repo)/'node_modules', *Path(repo).glob('*/node_modules'), *Path(repo).glob('*/*/node_modules')]:
-                place = self.clean/x.relative_to(repo)
+            for x in [packages/'node_modules', *packages.glob('*/node_modules'), *packages.glob('*/*/node_modules')]:
+                place = self.clean/x.relative_to(packages)
                 if x.is_dir() and place.parent.is_dir() and not place.exists():
                     place.symlink_to(x.resolve())
         self.rules = folder/'rules.sb'
@@ -302,22 +362,20 @@ class Tree:
             raise Stop('no test')
         if any(Path(n).suffix not in SCRIPT + PYTHON for n in self.tests):
             raise Stop('test language')
+        self.names = {n: named((self.clean/n).read_bytes(), Path(n).suffix in SCRIPT) for n in self.tests}
 
     def ways(self, test):
         """How a test file may be run: from the tree, then from the nearest package."""
         file, held = self.root/test, self.clean/test
         near = next((d for d in held.parents if (d/'package.json').is_file() or (d/'pyproject.toml').is_file() or d == self.clean), self.clean)
-        for folder in dict.fromkeys((self.root, self.root/near.relative_to(self.clean))):
-            local = str(file.relative_to(folder))
-            if file.suffix in SCRIPT:
-                yield Way(folder, ['node', '--test', '--test-reporter=tap', local], 'tap')
-                yield Way(folder, ['node', local], 'plain')
-            else:
-                if self.pytest:
-                    yield Way(folder, [self.python, '-m', 'pytest', '-v', '--color=no', '-p', 'no:cacheprovider', local], 'pytest')
-                yield Way(folder, [self.python, '-m', 'unittest', '-v', local], 'unittest')
-                if not any(c for c, _ in intended(held.read_bytes())):  # a plain run would only define them
-                    yield Way(folder, [self.python, str(self.folder/'end.py'), local], 'plain')
+        runner, folders = self.names[test][0], [self.root, self.root/near.relative_to(self.clean)]
+        if runner == 'unittest':
+            folders += [file.parent.parent, file.parent]  # where the modules under test may lie
+        for folder in dict.fromkeys(x for x in folders if x.is_relative_to(self.root)):
+            local, out = str(file.relative_to(folder)), self.home/'tests'
+            yield Way(folder, dict(node=['node', '--test', f'--test-reporter={self.folder/"report.mjs"}', f'--test-reporter-destination={out}', local],
+                                   vitest=['node', str(self.root/'node_modules/vitest/vitest.mjs'), 'run', str(file), '--reporter=json', f'--outputFile={out}'],
+                                   unittest=[self.python, str(self.folder/'report.py'), local, str(out)])[runner])
 
     def fresh(self, text):
         for x in (self.root, self.home):
@@ -331,12 +389,9 @@ class Tree:
     def run(self, test, way, text):
         """One run on a fresh copy with this text in the file. None if it takes too long."""
         self.fresh(text)
-        file, end = self.root/test, self.home/'end'
-        env = dict(PATH=os.environ['PATH'], HOME=str(self.home), TMPDIR=str(self.home), LANG='en_US.UTF-8', NO_COLOR='1', PYTHONDONTWRITEBYTECODE='1', PYTHONPATH=str(way.folder), MARKER_END=str(end))
-        if way.kind == 'plain' and file.suffix in SCRIPT:
-            env |= dict(NODE_OPTIONS='--require ' + json.dumps(str(self.folder/'end.cjs')), MARKER_TEST=str(file))
-        with (self.folder/'out').open('wb') as out, (self.folder/'errors').open('wb') as errors:
-            p = subprocess.Popen(['sandbox-exec', '-f', str(self.rules), *way.words], cwd=way.folder, stdin=subprocess.DEVNULL, stdout=out, stderr=errors, env=env, start_new_session=True)
+        env = dict(PATH=os.environ['PATH'], HOME=str(self.home), TMPDIR=str(self.home), LANG='en_US.UTF-8', NO_COLOR='1', PYTHONDONTWRITEBYTECODE='1', PYTHONPATH=str(way.folder))
+        with (self.folder/'output').open('wb') as out:
+            p = subprocess.Popen(['sandbox-exec', '-f', str(self.rules), *way.words], cwd=way.folder, stdin=subprocess.DEVNULL, stdout=out, stderr=out, env=env, start_new_session=True)
             try:
                 code = p.wait(SECONDS)
             except subprocess.TimeoutExpired:
@@ -347,34 +402,31 @@ class Tree:
                 except (ProcessLookupError, PermissionError):
                     pass
                 p.wait()
-        out, errors = ((self.folder/x).read_text(errors='replace') for x in ('out', 'errors'))
-        missing = bool(re.search(r"ERR_MODULE_NOT_FOUND|Cannot find (?:module|package)|ModuleNotFoundError|No module named", out + errors))
-        count, sure, last = 0, False, ''
-        if way.kind == 'tap':
-            number = lambda k: int((re.findall(rf'^# {k} (\d+)$', out, re.M) or ['0'])[-1])
-            names = re.findall(r'^\s*ok \d+ - (.*)$', out, re.M)
-            plain = len(names) == 1 and Path(names[0]).name == file.name  # a file without tests is reported as one test
-            count, last = 0 if plain else number('pass'), '' if plain else 'has tests'
-            sure = count > 0 and not number('skipped') + number('todo') + number('cancelled')
-        elif way.kind == 'plain':
-            sure, last = True, (out.strip().split('\n') or [''])[-1].strip()
+        missing = bool(re.search(r"ERR_MODULE_NOT_FOUND|Cannot find (?:module|package)|ModuleNotFoundError|No module named", (self.folder/'output').read_text(errors='replace')))
+        found = self.home/'tests'
+        text = found.read_text() if found.exists() else ''
+        runner, expected = self.names[test]
+        if runner == 'node':
+            rows = [json.loads(x) for x in text.splitlines()]
+            passed = Counter((*x['id'], x['name']) for x in rows if x['pass'])
+            failed = {(*x['id'], x['name']) for x in rows if x['failure'] == 'testCodeFailure'}
+            odd, names = any(x['odd'] or x['failure'] not in (None, 'testCodeFailure', 'subtestsFailed') for x in rows), {x['name'] for x in rows if x['pass']}
+        elif runner == 'vitest':
+            files = json.loads(text)['testResults'] if text else []
+            rows = [((*x['ancestorTitles'], x['title']), x['status'], ''.join(x.get('failureMessages') or [])) for f in files for x in f['assertionResults']]
+            # vitest reports a test or hook that ran out of time with the first of these words
+            passed, late = Counter(i for i, what, _ in rows if what == 'passed'), {i for i, what, why in rows if what == 'failed' and re.match(r'Error: (?:STACK_TRACE_ERROR|(?:Test|Hook) timed out in )', why)}
+            failed = {i for i, what, _ in rows if what == 'failed'} - late
+            odd, names = bool(late) or any(what not in ('passed', 'failed') for _, what, _ in rows) or any(Path(f['name']).resolve() != self.root/test for f in files), {i[-1] for i in passed}
         else:
-            if way.kind == 'pytest':
-                seen = [(c or '', n) for c, n in re.findall(r'^\S+?\.py::(?:(?:\w+::)*(\w+)::)?(\w+)(?:\[.*\])? PASSED', out, re.M)]
-                other = re.search(r'\b(?:skipped|xfailed|xpassed|deselected)\b', (out.strip().split('\n') or [''])[-1])
-            else:
-                seen = [((d.removesuffix('.' + n)).split('.')[-1], n) for n, d in re.findall(r'^(test\w*) \(([\w.]+)\)', errors, re.M)]
-                other = (errors.strip().split('\n') or [''])[-1] != 'OK'
-            count = 0 if way.kind == 'unittest' and other else len(seen)  # unittest names a test when it starts
-            sure = count > 0 and not other and intended((self.clean/test).read_bytes()) <= set(seen)
-        text = (self.clean/test).read_text(errors='replace')
-        if way.kind in ('tap', 'plain'):
-            sure = sure and not idle(text)
-        return Run(code == 0, count, sure, way.kind == 'plain' and end.exists(), last, missing)
+            rows = json.loads(text or '[]')
+            passed, failed = Counter(i for i, what in rows if what == 'pass'), {i for i, what in rows if what == 'fail'}
+            odd, names = any(what == 'odd' for _, what in rows), {tuple(i.split('.')[-2:]) for i in passed}
+        return Run(code == 0 and bool(passed), passed, failed, odd or code == 0 and not expected <= names, missing)
 
 
 def separates(tree, old, new, unit, script):
-    """For each changed test file the way in which it surely passes with the new function, and that run. One file has to miss with the old one."""
+    """For each changed test file the way in which it passes with the new function, and that run. One file has to fail by name with the old one."""
     good, tells = [], False
     for test in tree.tests:
         why, passed = set(), None
@@ -383,34 +435,29 @@ def separates(tree, old, new, unit, script):
             if None in (a, b):
                 why.add('slow')
                 continue
-            if not a.clean or not b.clean:
-                if a.clean != b.clean:
-                    raise Stop('unsteady')
+            if a.clean != b.clean or a.passed != b.passed:
+                raise Stop('unsteady')
+            if not a.clean:
                 why.add('package' if a.missing else 'new fails')
                 continue
-            if not a.sure or not b.sure or (a.count, a.end) != (b.count, b.end) or not a.count and not a.end and (not a.last or a.last != b.last):
-                why.add('uncertain')
-                if way.kind == 'tap' and a.last:  # as a plain script it would hide what was skipped
-                    break
-                continue
-            c, d = (judged(tree.run(test, way, old), a) for _ in range(2))
-            if c != d:
-                raise Stop('unsteady')
-            if c == 'unclear':
-                why.add('uncertain')
-                continue
-            if c != 'pass':
-                tried = [tree.run(test, way, probe(new, unit, script, quits)) for quits in (True, False)]
-                wants = [a] + [a._replace(end=False)] * (way.kind == 'plain' and a.last != '' and a.last == b.last)  # its end may not be enough, but its last line
-                a = next((want for want in wants if all(judged(x, want) != 'pass' for x in tried)), None)
-                if a is None:
-                    raise Stop('weak')
-                tells = True
+            if a.odd or b.odd:
+                raise Stop('uncertain')
             passed = test, way, a
             break
         if not passed:
-            raise Stop(next(k for k in ('uncertain', 'slow', 'package', 'new fails') if k in why))
+            raise Stop(next(k for k in ('slow', 'package', 'new fails') if k in why))
         good.append(passed)
+        runs = [tree.run(test, way, old) for _ in range(2)]
+        said = {judged(x, a) for x in runs}
+        if said == {'pass'}:
+            continue
+        if said == {'pass', 'fails'}:
+            raise Stop('unsteady')
+        if said != {'fails'} or any(x.odd for x in runs) or not runs[0].failed & runs[1].failed & set(a.passed):
+            raise Stop('old unclear')
+        if any(judged(tree.run(test, way, probe(new, unit, script, does)), a) == 'pass' for does in ('nothing', 'exit') + ('wait',) * unit['waits']):
+            raise Stop('weak')
+        tells = True
     if not tells:
         raise Stop('old passes')
     return good
@@ -435,17 +482,19 @@ def use(args):
                 raise Stop('round trip')
         ways = separates(tree, old, new, b, script)
         if args.use == 'separates':
-            return dict(said='yes', test_files=len(ways), tests=sum(x.count for _, _, x in ways))
+            return dict(said='yes', test_files=len(ways), tests=sum(sum(x.passed.values()) for _, _, x in ways))
         try:
             text = place(args.reply.read_text())
             if units(text, script) is None:
                 raise Stop('broken')
+            if b''.join(text.split()) == b''.join(old.split()):
+                raise Stop('unchanged')
             for test, way, want in ways:
                 said = judged(tree.run(test, way, text), want)
                 if said != 'pass':
                     raise Stop('reply slow' if said == 'slow' else said)
         except Stop as why:
-            return dict(said="can't run" if str(why) == 'unclear' else 'fail', why=REASONS[str(why)])
+            return dict(said='fail', silent=str(why) == 'fails', why=REASONS[str(why)])
         return dict(said='pass')
 
 
@@ -460,15 +509,16 @@ def command(words):
         if name == 'mark':
             q.add_argument('reply', type=Path)
         if name != 'one-function':
-            q.add_argument('--packages', action='store_true')
+            q.add_argument('--packages', type=lambda x: Path(x).resolve())
             q.add_argument('--python', default=sys.executable)
     args = p.parse_args(words)
     try:
         out = use(args)
     except Stop as why:
         out = dict(said="can't run" if args.use == 'mark' else 'no', why=REASONS[str(why)])
-    except Exception:  # its words could name a file or quote one
-        raise SystemExit('stopped by an unexpected error, which is not shown because it could name a file or quote an item') from None
+    except Exception as e:  # its words could name a file or quote one, so only its kind and this script's lines are shown
+        lines = [x.lineno for x in traceback.extract_tb(e.__traceback__) if x.filename == __file__]
+        raise SystemExit(f'stopped by an unexpected error, {type(e).__name__} at lines {lines}. Its words could quote an item and are not shown') from None
     print(json.dumps(out))
 
 
