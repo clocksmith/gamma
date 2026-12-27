@@ -1238,3 +1238,20 @@ The ledger records 379 path steps and 383 head stages, comprising 246 resident a
 Across the 186 distinct common-max checks, the largest bank span was 10.004568 nat against an ideal limit of 16.654568 nat. The largest observed ADC-plus-offset error was 0.048146 nat. The reached-set common-reference error interval [−0.25, +6.650000] nat describes converter clipping; rounding and likelihoods can change within it. Physical acquisition, reference hold, fanout, settling, ADC effective resolution, wall-plug energy, and price remain unmeasured. Neither hardware gate advances and canonical `C_verified` credit remains zero.
 
 Wave 72 starts a saved-prefix reference error and acquisition check. It evaluates bias on the frozen converter, including code transitions and hard range boundaries, on the fresh reference paths and the separate Wave 69 failure cohort. The check includes both a common bias across the cohort and independently varying error between offers. A separate acquisition witness specifies the observations needed for 16 pre-ADC summaries, maximum capture, common hold, reference distribution, range flags and settling. The scope permits only bounded offline CPU replay.
+
+## Wave 72 results and Wave 73 scope
+
+Two independent sweeps evaluated the signed common-reference error interval [−0.25, +0.25] nat using only saved digital-reference prefixes. The sweeps retained nearest-even ties, the fixed bank offsets and the same guard, dark and conditioned site stage. The largest difference over 24 independently reproduced extrema was 1.35×10⁻¹⁴. The table gives the lowest clean mass and the highest KL within the interval. The extrema for different metrics can occur at different errors.
+
+| Saved cohort and reference error | Minimum mean four-step clean mass | Maximum conditional KL, nat | Maximum all-attempt KL, nat |
+|---|---:|---:|---:|
+| Wave 71, shared across all offers | 0.892962 | 0.249376 | 0.362596 |
+| Wave 71, independently varying per offer | 0.892950 | 0.250523 | 0.363743 |
+| Wave 69 observed, shared across all offers | 0.894622 | 0.254292 | 0.365639 |
+| Wave 69 observed, independently varying per offer | 0.894615 | 0.254784 | 0.366134 |
+
+The Wave 71 saved laws remained within all three finite reference thresholds throughout the signed interval. The 24 observed Wave 69 routes also stayed within those numerical limits after repair, with eight routes still unmeasured. Both archived below-range witnesses entered the window under the repair. At −0.25 nat, the recentered maximum is on the inclusive upper endpoint. At −0.251 nat, every saved reference offer and both archived witnesses hard-abort. Quantization plus the fixed residual leaves 0.001854 nat of the prior differential error budget. Requiring range for every direction of that extra error tightens the Wave 71 signed shared-error interval to [−0.248146, +6.648146] nat. Common bias and per-bank error therefore require separate calibration and a joint range check.
+
+The measurement witness specifies 16 simultaneous pre-ADC score acquisitions, one maximum capture, a held reference shared across 16 shifts, and time-aligned settle and range flags before conversion. It includes tied maxima, mixed-parity ties, both archived failures, signed edges and the widest reached bank span. Ledger charges apply to every resident attempt, including hard aborts, with separate sticky fallback charges. Physical accuracy, timing, wall-plug energy, and price are unmeasured. Neither physical gate advances and canonical `C_verified` credit remains zero.
+
+Wave 73 tests one-token factual completion with the unchanged trained K1024 menu and the Wave 71 common-max law. It freezes disjoint development and held-out items before model use, checks that restricted FP16 reaches a meaningful accuracy floor, and measures paired task accuracy with missed deliveries included. It will report exact gold-token mass, sampled accuracy, and fixed-prefix KL alongside the attempt ledger.
