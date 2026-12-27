@@ -74,6 +74,20 @@ By [the plan's measured rates](PLAN.md#cost), and if answers are as long as the 
 | sha256 of the host's own reading of the ten replies, made before the marker's verdicts were opened | `80d9832e00fd04ff600d131888515515aa376596d7e8fa8fa4d7d2201db1d050` |
 | sha256 of the marker's verdicts, pushed before the two were compared | `9bb289d240fcd344ac966db4c7ac1387d134ba12501532b4a7d4f2f561bb1ab7` |
 
+## After the second arm
+
+**The second arm ran on 2026-12-27 from 11:16 to 13:00 Eastern time. The hash of its answers was pushed before any of them was marked.**
+
+| | |
+| --- | --- |
+| Answers | 10. All ended before the limit |
+| Thoughts | 10 started. 6 closed, and 4 reached the limit of 2,415 tokens. By [the plan](PLAN.md#the-marks) those four replies are unknown, whatever they are worth |
+| Tokens of a thought | 299 to 2,415, median 1,555, and 15,442 in all |
+| Tokens of an answer | 161 to 1,720, 6,908 in all |
+| sha256 of the answers file | `c61a5943ad68f642c584188b26c3627b34eceb2c1b8eb1d18a8ca53393369e33` |
+| Time | 1 hour 44 minutes 2 seconds. Reading took 0.0525 seconds a token. Writing took 0.183 with six side by side and 0.262 with four |
+| Memory at the peak | 46.7 GB |
+
 What the first arm found, and how a gain with a thought will be read, is in [the result's frame](RESULT.md). It was published before any answer of the second arm was marked.
 
 ## Limits of this count
