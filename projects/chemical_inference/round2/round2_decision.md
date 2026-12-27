@@ -979,3 +979,33 @@ Nominal intervals widen for the sparse rival across both burn designs and both s
 ## Wave 60 scope
 
 The next desk audit checks the physical metrology required for the seam ratio at sides 13, 18 and 24 before another sampler change. It will compare the sufficient normalized cosine-bias budget with calibrated primary optical and chemical evidence, and check alternative bulk observables against their own digital costs and output contracts.
+
+## Wave 60 results
+
+The registered g=2.02 K6 contrast changes the L horizontal and L diagonal bonds that cross the x boundary. Along the amplitude path, a uniform error of at most ε in each normalized bond cosine contributes at most 2g(2L)ε nats to the integral. The phase path integrates a sine over an angle of π and uses different intermediate ensembles. The table assigns the full 0.020-nat allowance to each error source in turn. With multiple sources, their contributions must fit within a shared allowance.
+
+| Side | Sites | Edges | Seam edges | Amplitude cosine bias | Phase sine bias | Amplitude ensemble TV if it consumes the allocation |
+|---:|---:|---:|---:|---:|---:|---:|
+| 13 | 169 | 507 | 26 | 1.90404e-4 | 1.21215e-4 | 9.52018e-5 |
+| 18 | 324 | 972 | 36 | 1.37514e-4 | 8.75440e-5 | 6.87569e-5 |
+| 24 | 576 | 1,728 | 48 | 1.03135e-4 | 6.56580e-5 | 5.15677e-5 |
+
+A coherent cosine offset of 0.001 across edges and amplitudes would contribute 0.10504 nats at side 13. In one hypothetical side-13 calibration with known visibility 0.8, independent binary observations and zero background offset, Hoeffding's inequality gives a sufficient 997,484,051 detected trials per cell across 26 edges, six states and 17 knots for simultaneous 95% coverage. The calculation covers sampling error on that grid under those assumptions. Drift, crosstalk, interpolation and the Gibbs law require their own validation.
+
+A periodic displacement-only magnitude kernel and site phase relabeling cannot change the amplitude of wrap bonds independently of their corresponding interior bonds. At the π endpoint a uniform directional Z6 link can realize x-winding phase step 3 at side 13. There is no uniform Z6 link realizing that winding at sides 18 or 24. Architectures that independently address the wrap bonds remain open.
+
+The Fourier experiment measured a continuous 12×12 triangular XY model via optical energy evaluation and Metropolis feedback. Its whole-energy residual is at a different measurement boundary from the signed K6 bond calibration. The reciprocal and 10 GHz oscillator experiments report phase and energy statistics in one-dimensional continuous XY networks. One measures acquisition times and the other reports an optical clock, with independent Gibbs draws for the seam still unmeasured. The spatial Ising experiment measures aggregate and single-flip energy errors. [Fourier XY](https://arxiv.org/html/2503.24363v3), [reciprocal NOPO](https://arxiv.org/abs/1705.03611), [10 GHz NOPO](https://arxiv.org/abs/2307.03333), [spatial Ising](https://journals.aps.org/prapplied/abstract/10.1103/dgf5-pcc1)
+
+The chemical oscillator study measures intensity-derived phase patterns. The nanogap experiment measures individual redox current events under a documented bandwidth cutoff. Neither supplies calibrated K6 responses or equilibrium populations for the signed seam. A small seam falsification would use the exact periodic 3×3 fixture, a relocated seam and deliberate missing wrap edges, with blinded checks for both horizontal and diagonal bonds. [Chemical oscillators](https://pmc.ncbi.nlm.nih.gov/articles/PMC4457659/), [nanogap redox](https://doi.org/10.1039/C6FD00075D)
+
+| Rank by availability of a decisive control | Output in RAM | Digital benchmark |
+|---:|---|---|
+| 1 | Wave 31 local antipodal-penalty log ratio on the side-13 periodic K6 graph at g=0.35, ±0.10 nat | Certified half-width 0.086377 nat, median 182.590 ms wall. Matching it at 10× requires at most 18.259 ms wall. |
+| 2 | Mean normalized equilibrium bond cosine of the specified graph at g=2.02, prospective ±0.01 at 95% coverage | No qualified whole-equilibrium runtime. Bounded detector error contributes directly to the normalized mean. |
+| 3 | Complete 1,025-bin normalized up-spin histogram for the registered N=1,024 binary chain, prospective TV ≤0.01 | Structured recurrence measured 0.832914 CPU s. Matched wall timing remains open. |
+
+The host verified both peer manifests, replayed both reductions and checked the 45 shared arithmetic values. The reviewed sources leave both the physical seam and its end-to-end cost unqualified. No full-square digital run has qualified at the registered seam accuracy. Neither gate advances, and the three alternative outputs earn zero canonical verified state-ID credit.
+
+## Wave 61 scope
+
+The local Wave 31 control is the first candidate for desk falsification. Its scalar depends on the probability that the fixed pair is antipodal. The next check covers all six one-site phases and all 36 ordered pairs, includes missed observations and challenges the receiver with a held-out exact triangular law. The third relative-phase harmonic contributes to the antipodal probability. A matched wall measurement would include setup, capture, reduction, delivery to RAM and retries within the reused-service boundary.
