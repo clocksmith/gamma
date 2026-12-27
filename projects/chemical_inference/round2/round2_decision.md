@@ -2577,3 +2577,43 @@ Correlated coupling shifts were frozen at requested amplitudes of 0.5%, 1%, and 
 For the identical complete set of unique silicon-verified digital IDs in RAM, let Q = N(1 − p_retry) be the effective number of outputs per paid attempt. For each unit u in {wall-plug J, USD}, let C_cpu,u be the measured CPU cost per solution at the same verified boundary. Let F_u include preparation per reuse, calibration, fixed drive and enrichment, and idle and startup outside already charged intervals. With M paid candidates, per-candidate read, check and delivery cost r_u, and 64-site dynamics cost per second 64s_u + h_u, the device must satisfy F_u + M r_u + t(64s_u + h_u) ≤ Q C_cpu,u / 10 in both units.
 
 If either unit has a negative budget after charging fixed and candidate costs, free dynamics still misses 10×. For positive budgets and rates, the smaller of the two remaining-budget-to-rate ratios sets the maximum time. A zero effective verified yield makes per-solution cost unavailable. The CPU timings and assumed local clock place conditional bounds on the tradeoff. The audit supplies no measured device wall energy, spend, relaxation clock or verified-solution yield. The canonical GPU comparison and physical gates receive zero credit.
+
+## Wave 107 results
+
+### Non-isothermal local dynamics in the cold 3D fixtures
+
+The CPU model held the assumed 180 kHz local attempt clocks, reset classes, paid read times and total attempt counts fixed across four bath schedules. The constant cold schedule reproduced all three Wave 106 tapes byte-for-byte. A startup-only arm swept the dimensionless bath proxy through β = 0.10, 0.25, 0.45, 0.65 and 0.85 during burn, then held at β = 1. Two periodic arms followed the same startup and inserted a prescribed warm-up and cooldown pulse every 4 or 16 paid reads. Each pulse window ended with 32 of its 48 time quanta at β = 1. The non-isothermal simulator used only single-site conditional draws. It allocated each common Poisson window total to the programmed shelves by conditional multinomial draws and retained the controller work separately.
+
+C replayed 393,216 ordered outputs and all phase and clock receipts. Independent transfer references, finite scoring and cold-sector diagnostics matched B to at most 2.06 × 10⁻¹⁵ for finite TV and 9.21 × 10⁻¹² for ESS. Normalized stationary flux agreed independently across the 25,344 compiled conditional rows for the six fixed-beta shelves. Composition of those shelves changes the distribution. On the small exact four-state generator, one pulse from cold equilibrium reached TV 0.763963 at the hottest shelf and retained TV 0.014426 after the final cold hold. This is a modeled finite-state example.
+
+| Reference fixture and schedule | Site upper TV | Far upper TV | Minimum ESS | Maximum split R̂ |
+| --- | ---: | ---: | ---: | ---: |
+| K2 4×4×4 cold | 0.251892 | 0.255389 | 31.5 | 1.463 |
+| K2 4×4×4 warm startup | 0.312714 | 0.312910 | 29.8 | 1.494 |
+| K2 4×4×4 pulse every 16 | 0.062012 | 0.309026 | 1,335 | 1.017 |
+| K2 4×4×4 pulse every 4 | 0.026184 | 0.356572 | 6,078 | 1.002 |
+| K4 3×3×4 cold | 0.112916 | 0.125109 | 382 | 1.038 |
+| K4 3×3×4 warm startup | 0.138263 | 0.142807 | 350 | 1.036 |
+| K4 3×3×4 pulse every 16 | 0.121811 | 0.213119 | 3,894 | 1.004 |
+| K4 3×3×4 pulse every 4 | 0.120466 | 0.297634 | 10,836 | 1.001 |
+
+Both periodic schedules passed the registered ESS and split-R̂ screen on all three fixtures. Every exact-referenced dynamics row missed both finite-accuracy gates. On K2, frequent reheating improved the one-site estimate while worsening the far-pair estimate against the same cold law. K4 4×4×4 had no exact target reference and contributes only mixing and empirical relative diagnostics. The compiled PT-ICM comparison had upper site/far TV 0.060577/0.061359 for K2 and 0.049494/0.064786 for K4 3×3×4. The latter passed the legacy gate and missed the Wave 107 joint 0.05 criterion. The two tested pulse cadences charged 20,560 and 82,000 beta changes per full corpus. Real bath slew, power, and readout remain unmeasured. The accuracy verdict covers the tested schedules.
+
+### Compiled CPU scaling and the conditional 10× boundary
+
+All six timed PT-ICM runs completed within the registered single-core limits. The legacy and multiword implementations reproduced both original anchor tapes byte-for-byte. Independent checks exercised components across 63/64, 127/128 and 191/192, and replayed native labels, integer Q8 objectives and structural uniqueness. Every selected service processed 32,768 ordered candidates and charged the native read, check and RAM deduplication. Target qualification was available only on the 36-site fixture, which missed the joint site-and-far 0.05 criterion at far upper TV 0.064786.
+
+| K4 fixture | Sites | CPU service wall time with RAM check, s | Distinct structural IDs | Scenarios failing 10× at zero mixing / 324 | Largest conditional mix s per bank wave |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 3×3×4 | 36 | 6.634 | 15,262 | 141 | 4.689 |
+| 4×4×4 | 64 | 13.094 | 29,342 | 126 | 5.468 |
+| 5×5×5 | 125 | 32.732 | 32,713 | 126 | 6.838 |
+| 6×6×6 | 216 | 61.994 | 32,768 | 122 | 6.477 |
+
+The 216-site run missed the ESS threshold on four of its five cold-sector probes, with ESS 193 to 306 across the misses. Target accuracy remains unavailable for all three larger fixtures.
+
+Orin wall time is measured. Calibrated AC inlet energy and allocated spend are unavailable. The read-only INA3221 channels provide timestamped shared DC rail diagnostics. The model uses declared 10 or 30 W AC and USD 0.10 or 1.00 per hour non-electric CPU allocations, with the electrical tariff charged separately. The modeled prepared devices distinguish installed die count from active dies, readout bank waves, energized TIA duration, latch and reset energy, transport, checks, idle, and complete-set retries. [INA3221 kernel interface](https://docs.kernel.org/hwmon/ina3221.html)
+
+Each of 1,296 rated rows assumes the same required complete set of 4,096 unique silicon-verified IDs in RAM. Each side's complete-set probability reduces its credited output for each paid attempt. The 10× condition requires both unit budgets to cover fixed setup, candidate costs and the charged mixing interval. C independently recomputed the surfaces and all modeled time and readout slices. The 515 infeasible rows already fail at zero mixing time. This includes all 432 loaded 256-die scenarios, whether 16 or 256 dies were active and whether readout used the latch or the TIA scenario. Across the lighter allocations and remaining single-die cases, 781 rows had nonnegative budgets in both units at zero mixing.
+
+For the 216-site latch scenario with all 256 dies active, 32,768 paid candidates, the 10 W CPU allocation and zero attempt failures, the zero-preparation case permits 0.072002 s per wave over 32 waves. With loaded preparation and allocation the same case has USD −0.025493 of residual budget at zero mixing and +60.911 J of residual energy. At 1 ms per wave the signed allowance for incremental readout spend is USD −7.78 × 10⁻⁷ per paid candidate. These signed limits depend on the stated rate, yield and amortization inputs. Physical and canonical C_verified credit remain zero.
