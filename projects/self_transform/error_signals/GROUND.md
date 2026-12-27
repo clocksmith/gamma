@@ -1,6 +1,6 @@
 # G1 has ground for one small screen: database queries after a thought
 
-**Of the first 64 queries, 9 are wrong although nothing outside shows it, and the three simple rankings catch at most 3 of them in 15 reviews. So by [the rule](#the-free-first-count), fixed beforehand, one screen may be planned.** The count ran once, on 2026-12-27, on answers that exist. No model ran, and no internal signal has been read. [Everything it printed](evidence/ground_count.json) · [Goal G1](../GOALS.md#g1-self-awareness)
+**Of 62 finished queries that returned rows, nine were wrong. The best simple ranking caught about three in 15 reviews. So by [the rule](#the-free-first-count), fixed beforehand, one screen may be planned.** The count ran once, on 2026-12-27, on answers that exist. The 62 are from the first 64 questions, which decide. No model ran, and no internal signal has been read. [Everything it printed](evidence/ground_count.json) · [Goal G1](../GOALS.md#g1-self-awareness)
 
 | | First 64, which decide | All 128, for description |
 | --- | ---: | ---: |
@@ -10,19 +10,29 @@
 | AUC: rows that differ from `fast`'s first | .564 | .645 |
 | AUC: both together | .638 | .802 |
 | Reviews, a quarter of the eligible | 15 | 30 |
-| Wrong ones caught by the three, in that order | 2.0, 3.0, 3.0 | 11, 9.1, 11 |
-| **Room:** what a perfect ranking would add | **6.0** | 9 |
-| Reading the eligible answers again | 46 minutes | 97 minutes |
+| Wrong ones caught by the three, in that order | 2.00, 3.02, 3.00 | 11.00, 9.07, 11.00 |
+| **Room:** what a perfect ranking would add | **5.98** | 9.00 |
+| Reading the eligible answers again, an estimate before the reader's own overhead | 46 minutes | 97 minutes |
 
 *Eligible* means that the thought closed, the answer ended, and the query ran and returned rows.
 
 **Three things the rule didn't ask about, and they weaken this ground:**
 
-- **6 of the 9 wrong ones count as right under the loose grader,** which forgives extra columns, repeated rows and their order. Only 3 are wrong under both graders. So a signal would mostly have to find answers in another form than the key's.
+- **6 of the 9 wrong ones count as right under the loose grader,** which forgives extra columns, repeated rows and their order. Only 3 are wrong under both graders.
 - **4 of the 9 are in one database.** The 62 eligible answers come from 8.
-- **The length of the thought says much more over all 128 than in the first 64,** .780 against .609. The second half must be where it works. So the simple rankings look weaker in the 64 that decide than they may be elsewhere, and a lead over them there may not hold.
+- **The length of the thought looks weaker in the 64 that decide:** its AUC is .609 there and .780 over all 128. The second half alone wasn't counted. The AUC over all also compares answers across the halves, so it can't be had by subtraction.
 
-`fast`, which doesn't think, returns the same rows as `both` on 7 of the 9 wrong ones.
+**The two halves differ.** These counts can be subtracted, and they are kept apart here:
+
+| Eligible answers | First 64 | The other 64 |
+| --- | ---: | ---: |
+| Wrong | 9 | 11 |
+| Of these, right under the loose grader | 6 | 1 |
+| Of these, rows differ from `fast`'s | 2 | 5 |
+| Right | 53 | 47 |
+| Of these, rows differ from `fast`'s | 5 | 1 |
+
+So `fast`, which doesn't think, returns the same rows as `both` on 7 of the first 9 wrong ones.
 
 **What follows:** a plan for one screen on these 62 answers. A pass would earn a fresh test and nothing more.
 
