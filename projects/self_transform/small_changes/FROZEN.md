@@ -60,6 +60,18 @@ The runner counted the prompts before any model was loaded: 10 questions, the lo
 
 By [the plan's measured rates](PLAN.md#cost), and if answers are as long as the true functions: the first arm takes about 43 to 51 minutes. The second takes about 79 to 110 if a thought has 1,400 tokens. Six side by side weren't measured, so neither is a bound.
 
+## After the first arm
+
+**The first arm ran on 2026-12-27 from 10:12 to 11:07 Eastern time. The hash of its answers was pushed before any of them was marked.**
+
+| | |
+| --- | --- |
+| Answers | 10. All ended before the limit, and none has a thought |
+| Tokens of an answer | 150 to 1,720, 6,785 in all |
+| sha256 of the answers file | `523803c7f5bef69cb1c0601bd3d8e5f9da65ec9787975e099d2a3e0a73e9659f` |
+| Time | 54 minutes 55 seconds. Reading took 0.0527 seconds a token. Writing took 0.250 with six side by side and 0.306 with four, more than the plan's range |
+| Memory at the peak | 46.7 GB |
+
 ## Limits of this count
 
 - **The sealed copy leaves some tests out.** Eleven of the 17 groups whose test doesn't pass here use vitest. We looked at five of those: all pass outside the sealed copy. One listens on a local address, which the copy forbids. The copy stays as it is.
