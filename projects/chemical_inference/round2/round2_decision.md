@@ -428,3 +428,16 @@ The next benchmark uses a homogeneous antiferromagnetic clock interaction rather
 ## Wave 32 started
 
 The next scalar is the log partition-function ratio for a common π twist on the x seam of the K=6 torus. The candidate changes 26 of 507 native couplings. Exact 3×3 controls with six twisted edges yield +0.008791, −0.193532 and −0.775928 nats at g = 0.35, 0.70 and 1.05. The full-size accuracy, cost and physical seam implementation require their own assessment.
+
+
+## Wave 32 results
+
+**The full-size seam diagnostic leaves qualifying cost unresolved.** On the g = 0.70 K=6 torus, 12 independently seeded parallel-tempering replicas, 17 bridge values and 68,952,000 site updates gave a symmetric stepping-stone point estimate of −0.001611 nats and a nominal interval of [−0.021944, 0.018723]. The full-size sampler took 5.220 wall seconds and 5.143 CPU seconds. The complete audit took 5.368 CPU seconds plus 1.275 CPU seconds for the build. Forward, reverse and Simpson estimates were −0.003409, +0.000187 and −0.004805 nats. Replaying the run reproduced its statistics. The nominal interval captures between-replica dispersion and lacks a verified bound for equilibrium and nonlinear ratio bias. The deterministic star enclosure is ±32.738581 nats, compared with the simple ±36.4-nat bound. It misses both the ±0.10- and ±0.20-nat targets.
+
+**The twisted topology and normalization have falsifiable controls.** All 338 triangular faces have even twist parity while an x-winding loop has odd parity. Moving the full seam preserves the partition function. Two parallel seams cancel by a clock shift on a strip, and a genuinely open cut removes the winding constraint. Removing one sign flip on the exact 3×3 fixture at g = 0.70 shifts the response from −0.193532 to −0.027449 nats, a 0.166083-nat error. The zero endpoint phase slopes coexist with a nonzero integral. Isolated normalized endpoint reads leave the partition-function ratio undetermined, so a measurement needs a conjugate observable along a calibrated continuation, validated bridge overlap, or a calibrated common-ensemble branch ratio.
+
+**The physical comparison still needs seam calibration and equilibrium evidence.** For 26 seam edges at g = 0.70, a 0.020-nat detector budget gives sufficient uniform normalized cosine and sine bias caps of 0.000549 and 0.000350 respectively under the corresponding integration paths. A conservative independent-snapshot screen for the amplitude path uses about 8.46 million snapshots with 0.035 nats allocated to sampling and 0.04 risk. That screen assumes independent, equilibrated observations and does not establish required throughput. Include sign and temperature control, programming, relaxation, eligible observations and failed attempts in hardware measurement. Neither gate advances.
+
+## Wave 33 started
+
+Exact transfer identities on thinner periodic tori provide controls for the global ratio without opening the seam. Direct transfer and global-shift sectors agree with the 3×3 enumeration within 2×10⁻¹² nats. At x-length 13 and g = 0.70 the double-precision strip references have opposite signs at widths 3 and 4, +1.98×10⁻⁵ and −3.85×10⁻⁵ nats. The finite-width study now tests sampler bias and interval coverage against these references. Any full-width qualification still needs an independent bias bound.
