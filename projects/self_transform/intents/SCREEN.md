@@ -112,6 +112,19 @@ So the SVM alone would stop the idea about one time in five, if 280 of 320 is it
 | states-8.jsonl | `fa6025996fc03a6ed16bb0af20f6910ac02ac29331897aff6c4fd26d0bab2916` |
 | states-9.jsonl | `1444bb374c25e8073167469a8af3e44d228f5699ae2767e24c8031e60dade63b` |
 
+## After `once` ran
+
+**Stock Inkling at once ran on 2026-12-27 from 17:45 to 17:57 ET. All 32 answers could be used. They aren't marked yet.** These hashes were pushed before the marker ran on them.
+
+| File | sha256 |
+| --- | --- |
+| answers.jsonl, Inkling's 32 answers | `1ea48968ec74788680ad21a94900dc849627c9fa0d455bd1f61c6f5745622155` |
+| once.json, the intents read from them | `3378d14a0d29017591f410146947da04f5ce4159eb22833b7df87ab6b175a464` |
+
+- **Every answer was one number from the list and nothing else.** None had a thought.
+- **Cost:** 700 tokens read once, 4,319 read beside them and 64 written, in 11 minutes 45 seconds with loading. That is 14.2 seconds a question without loading, and at most 38.2 GB of memory.
+- The questions still have the hash pushed before, on both machines.
+
 ## Limits
 
 - **The marks are agreement with the published labels,** [and nothing more](COUNT.md#the-messages).
