@@ -441,3 +441,14 @@ The next scalar is the log partition-function ratio for a common π twist on the
 ## Wave 33 started
 
 Exact transfer identities on thinner periodic tori provide controls for the global ratio without opening the seam. Direct transfer and global-shift sectors agree with the 3×3 enumeration within 2×10⁻¹² nats. At x-length 13 and g = 0.70 the double-precision strip references have opposite signs at widths 3 and 4, +1.98×10⁻⁵ and −3.85×10⁻⁵ nats. The finite-width study now tests sampler bias and interval coverage against these references. Any full-width qualification still needs an independent bias bound.
+
+
+## Wave 33 results
+
+**All 27 finite-strip references resolved the sign within the stated arithmetic bounds.** The exact-in-model ladder used widths 3, 4 and 5, lengths 3, 7 and 13, and couplings 0.35, 0.70 and 1.05. The maximum numerical half-width was 4.803×10⁻⁹ nats. An independent positive-transfer calculation matched all 18 width-3 and width-4 cases under the stated floating-point assumptions. At g = 0.70 and x-length 13, the width-3, width-4 and width-5 responses were +1.97950×10⁻⁵, −3.85268×10⁻⁵ and −5.64618×10⁻⁶ nats. Opening the transverse boundary on a different width-4 control reversed its sign. The tiny periodic responses sit well within ±0.10 nats, so coverage here measures pilot behavior and cannot establish that the sampler resolves those signs.
+
+**The repeated pilot leaves sampler coverage at full width unresolved.** Among 30 predeclared independent batches over six strip cases, the nominal symmetric, forward, reverse and Simpson intervals covered their finite reference in 29, 28, 30 and 28 batches respectively. A width-five start-family gap reached 0.09348 nats at g = 1.05 and x-length 13, with just three replicas per family. The frozen one-core audit used 68.858 CPU seconds plus 1.537 CPU seconds for the build. At full width the same explicit dense representation requires 2.177 billion states per shift sector. The untwisted endpoint also fails the sufficient uniform single-site contraction check. An unsampled state-space sector can shift the branch ratio even when the sampled sector appears equilibrated. Full-width precision and cost remain unqualified. Neither gate advances.
+
+## Wave 34 started
+
+The stronger-coupling screen now uses the same uniform antiferromagnetic clock interaction and compares sizes that accommodate three-sublattice order to the length-13 geometry. Published transition estimates for that interaction place the thermodynamic coupling anchors near g = 1.93–2.02 after converting to J/(kBT). Finite-strip preflight at g = 2.02 gives −0.585 and +0.235 nats at width 3 for lengths 12 and 13, and +0.793 and −0.463 nats at width 4. These are finite numerical controls. The larger-system audit will need a reproducible nonzero signal and independent evidence on equilibrium bias. [Wang–Landau study of the frustrated six-state clock model](https://arxiv.org/abs/cond-mat/0402613).

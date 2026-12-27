@@ -1095,7 +1095,7 @@
     "track3_fixed_hardware.py": "74b810471a1b453e0667b69bfabd41e1784fad74913a1ac51f1190202e498e0e",
     "track_a_notes.md": "653b339a0eaa8ad44a524512034b16f139b1c82ef3ff06534141441c4fd4c7e8"
   },
-  "status": "wave32_cpu_checks_complete_wave33_active",
+  "status": "wave33_cpu_checks_complete_wave34_active",
   "test_scorer_sha256": "eec26f6aadf0fa4fbf51eec50f9b5075a0fe2b558e3b6526cc8b878d64c4066c",
   "verification": {
     "project_tests_passed": 242,
@@ -89856,7 +89856,2982 @@
     "wave31_published_commit": "6c0fe03f55e872c0c4083b6ee68e6b3025331066"
   },
   "wave33": {
+    "C_strip_replay_sha256": "474f804865c64cae3c7e976403008ba5f0adbe69b161791e6a2b28d5bf1e287a",
+    "consolidated_pins": {
+      "/mnt/storage/scratch/tri6-a-counters.4mvpBq/local_strip_wave33.cpp": "da33b0dfebe128d2af1685310a2f9d3e8ca8d66fc169ef50b056169b541bde5f",
+      "/mnt/storage/scratch/tri6-a-counters.4mvpBq/local_strip_wave33.so": "9e3d3eff7610d09dd394e5caafb4c2e0af6af6f73423f27f7b2b86b163d1ccc8",
+      "/mnt/storage/scratch/tri6-a-counters.4mvpBq/terminal_periodic_strip_wave33.py": "27ccaf0d270af7d4456d22dd7df1d7f6995c044e2468af139287555a67554971",
+      "/mnt/storage/scratch/tri6-a-counters.4mvpBq/wave33_strip_build.json": "8a4e55caf85456c4f46ba1cfc5f77e771ef6edaa0ef0747331d86ca72951efea",
+      "/mnt/storage/scratch/tri6-a-counters.4mvpBq/wave33_strip_design.json": "d2685a0033fdb25f73f4a1083aa4aad302d137922ab05ea4ac964165fc8b1d23",
+      "/mnt/storage/scratch/tri6-a-counters.4mvpBq/wave33_terminal_periodic_strip.json": "f158a33c61d3f0c31ce2e86bcee60f62a3b6d9931b532b690d3a2106704c930a",
+      "/mnt/storage/scratch/tri6-b-wave33-strip-transport.lzGuEX/strip_transport_audit.json": "d207b05881b0edceef12c719203676a0cb3a52015a15a89339da3b48cd509e86",
+      "/mnt/storage/scratch/tri6-b-wave33-strip-transport.lzGuEX/strip_transport_audit.md": "bbba70f94f719bf5cfa3678e4375c38a17cee9d0ca014e1921690d2542afac07",
+      "/mnt/storage/scratch/tri6-b-wave33-strip-transport.lzGuEX/strip_transport_audit.py": "3f4b084a9107dd3a4342c7845aefcc720727f351b5d61580eee4c5af05eb08af",
+      "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave33_strip_transport_replay.json": "d207b05881b0edceef12c719203676a0cb3a52015a15a89339da3b48cd509e86"
+    },
     "evidence_qualified_gate_pass": false,
+    "finite_strip_certificates_and_batch_diagnostics": {
+      "build": {
+        "CPU_s": 1.5369490000000001,
+        "argv": [
+          "g++",
+          "-std=c++17",
+          "-O3",
+          "-Wall",
+          "-Wextra",
+          "-fPIC",
+          "-shared",
+          "/mnt/storage/scratch/tri6-a-counters.4mvpBq/local_strip_wave33.cpp",
+          "-o",
+          "/mnt/storage/scratch/tri6-a-counters.4mvpBq/local_strip_wave33.so"
+        ],
+        "maximum_RSS_KiB": 133936,
+        "wall_s": 1.5813065270049265
+      },
+      "coverage_methods_order": [
+        "symmetric_stepping_stone",
+        "forward_stepping_stone",
+        "reverse_stepping_stone",
+        "composite_Simpson_TI"
+      ],
+      "design": {
+        "contract": "Clock6 periodic rectangular strip, x length L and y width W, same homogeneous AF g*cos and pi phase change on exactly 2W x-wrap edges. Scalar log Z_pi/Z_0. Preserve the two precision goals +/-0.10 and +/-0.20, separate from nominal intervals.",
+        "diagnostics": {
+          "batches_per_cell": 5,
+          "burn_sweeps": 400,
+          "cells_W_L_g": [
+            [
+              3,
+              3,
+              "0.70"
+            ],
+            [
+              3,
+              13,
+              "0.70"
+            ],
+            [
+              4,
+              7,
+              "0.70"
+            ],
+            [
+              4,
+              13,
+              "1.05"
+            ],
+            [
+              5,
+              13,
+              "0.70"
+            ],
+            [
+              5,
+              13,
+              "1.05"
+            ]
+          ],
+          "independent_replicas_per_batch": 9,
+          "measurement": "Use the fixed Wave32 symmetric forward/reverse stepping-stone ratio and Simpson TI, complete batches and their nominal jackknife confidence, report exact-reference coverage only on these independent verification batches. No post-result choices or retuning.",
+          "points": 17,
+          "sample_sweeps": 600,
+          "seed_domain": "triangle6/a/wave33/20261227/v1",
+          "start_families": [
+            "random uniform",
+            "helical modulo six",
+            "helical plus 3 in the second half of x"
+          ]
+        },
+        "exact": {
+          "arithmetic_proof": "Use nonnegative zero-sector majorant for Fourier input, complex matrix multiplications and traces; bound errors relative to its own positive trace, not an absolute count. Keep exact direct W3 controls and independently matched C rows.",
+          "couplings": [
+            "0.35",
+            "0.70",
+            "1.05"
+          ],
+          "lengths": [
+            3,
+            7,
+            13
+          ],
+          "max_sector_dimension": 1296,
+          "max_sector_transfer_CPU_s": 90,
+          "widths": [
+            3,
+            4,
+            5
+          ]
+        },
+        "full_size": "Use computational representation limits and explicit valid or failed bias screens. No transfer of finite strip outcomes to the 13x13 certificate, elapsed cost, or optical performance.",
+        "resources": "Single CPU core, no GPU or laboratory operation. Respect sector and fixed sampler caps. Record all earned references and failure if any."
+      },
+      "finite_certificates": [
+        {
+          "CPU_s": 0.029067167999999977,
+          "g": 0.35,
+          "rows": [
+            {
+              "abs_difference_from_independent_C_numerical_control": 8.673617379884035e-18,
+              "g": 0.35,
+              "halfwidth_nats": 3.4882604617314517e-11,
+              "length": 3,
+              "normalized_imaginary_trace_errors": [
+                0.0,
+                1.7217847303734623e-19,
+                7.768244178207897e-21,
+                0.0
+              ],
+              "numerically_certified_interval_nats": [
+                0.008790704423349725,
+                0.008790704493114934
+              ],
+              "point_nats": 0.008790704458232181,
+              "positive_majorant_log_entry_lower_bound_through_power_13": -118.83897556117904,
+              "relative_abs_error_to_positive_trace": 1.6847723092436246e-12,
+              "seam_count": 6,
+              "sector_size": 36,
+              "width": 3
+            },
+            {
+              "abs_difference_from_independent_C_numerical_control": 5.421010862427522e-20,
+              "g": 0.35,
+              "halfwidth_nats": 7.98227640669974e-11,
+              "length": 7,
+              "normalized_imaginary_trace_errors": [
+                0.0,
+                2.4690333226811663e-22,
+                2.589623316250131e-25,
+                0.0
+              ],
+              "numerically_certified_interval_nats": [
+                0.00029103680972827125,
+                0.0002910369693737994
+              ],
+              "point_nats": 0.00029103688955104,
+              "positive_majorant_log_entry_lower_bound_through_power_13": -118.83897556117904,
+              "relative_abs_error_to_positive_trace": 3.9311353882395386e-12,
+              "seam_count": 6,
+              "sector_size": 36,
+              "width": 3
+            },
+            {
+              "abs_difference_from_independent_C_numerical_control": 1.3234889800848443e-23,
+              "g": 0.35,
+              "halfwidth_nats": 1.4721369809735048e-10,
+              "length": 13,
+              "normalized_imaginary_trace_errors": [
+                0.0,
+                1.6472598846178745e-25,
+                2.417662146783346e-32,
+                0.0
+              ],
+              "numerically_certified_interval_nats": [
+                6.626605808790311e-08,
+                6.656048548409781e-08
+              ],
+              "point_nats": 6.641327189772435e-08,
+              "positive_majorant_log_entry_lower_bound_through_power_13": -118.83897556117904,
+              "relative_abs_error_to_positive_trace": 7.300680006742874e-12,
+              "seam_count": 6,
+              "sector_size": 36,
+              "width": 3
+            }
+          ],
+          "w": 3,
+          "wall_s": 0.029141599996364675
+        },
+        {
+          "CPU_s": 0.023407167999999978,
+          "g": 0.7,
+          "rows": [
+            {
+              "abs_difference_from_independent_C_numerical_control": 1.1102230246251565e-16,
+              "g": 0.7,
+              "halfwidth_nats": 3.496079814535591e-11,
+              "length": 3,
+              "normalized_imaginary_trace_errors": [
+                0.0,
+                5.260556229569576e-19,
+                1.4151820777364087e-19,
+                0.0
+              ],
+              "numerically_certified_interval_nats": [
+                -0.19353182634213129,
+                -0.1935318262722097
+              ],
+              "point_nats": -0.19353182630717067,
+              "positive_majorant_log_entry_lower_bound_through_power_13": -170.06748291340446,
+              "relative_abs_error_to_positive_trace": 1.6847723092436246e-12,
+              "seam_count": 6,
+              "sector_size": 36,
+              "width": 3
+            },
+            {
+              "abs_difference_from_independent_C_numerical_control": 8.673617379884035e-18,
+              "g": 0.7,
+              "halfwidth_nats": 7.982370103451486e-11,
+              "length": 7,
+              "normalized_imaginary_trace_errors": [
+                0.0,
+                7.835204777892779e-20,
+                1.1139781609193834e-22,
+                0.0
+              ],
+              "numerically_certified_interval_nats": [
+                0.007655647174850528,
+                0.00765564733449793
+              ],
+              "point_nats": 0.007655647254674092,
+              "positive_majorant_log_entry_lower_bound_through_power_13": -170.06748291340446,
+              "relative_abs_error_to_positive_trace": 3.9311353882395386e-12,
+              "seam_count": 6,
+              "sector_size": 36,
+              "width": 3
+            },
+            {
+              "abs_difference_from_independent_C_numerical_control": 5.421010862427522e-20,
+              "g": 0.7,
+              "halfwidth_nats": 1.4721370005183268e-10,
+              "length": 13,
+              "normalized_imaginary_trace_errors": [
+                0.0,
+                2.8465052687707878e-22,
+                1.6611739583807308e-27,
+                0.0
+              ],
+              "numerically_certified_interval_nats": [
+                1.9794902015407686e-05,
+                1.979519644280779e-05
+              ],
+              "point_nats": 1.9795049229075304e-05,
+              "positive_majorant_log_entry_lower_bound_through_power_13": -170.06748291340446,
+              "relative_abs_error_to_positive_trace": 7.300680006742874e-12,
+              "seam_count": 6,
+              "sector_size": 36,
+              "width": 3
+            }
+          ],
+          "w": 3,
+          "wall_s": 0.023449472995707765
+        },
+        {
+          "CPU_s": 0.02873401600000003,
+          "g": 1.05,
+          "rows": [
+            {
+              "abs_difference_from_independent_C_numerical_control": 0.0,
+              "g": 1.05,
+              "halfwidth_nats": 3.8644476507698755e-11,
+              "length": 3,
+              "normalized_imaginary_trace_errors": [
+                0.0,
+                2.3062293744553237e-18,
+                4.686509952092241e-19,
+                0.0
+              ],
+              "numerically_certified_interval_nats": [
+                -0.7759281851772136,
+                -0.7759281850999247
+              ],
+              "point_nats": -0.7759281851385694,
+              "positive_majorant_log_entry_lower_bound_through_power_13": -223.29365338128574,
+              "relative_abs_error_to_positive_trace": 1.6847723092436246e-12,
+              "seam_count": 6,
+              "sector_size": 36,
+              "width": 3
+            },
+            {
+              "abs_difference_from_independent_C_numerical_control": 6.938893903907228e-18,
+              "g": 1.05,
+              "halfwidth_nats": 7.986558983597014e-11,
+              "length": 7,
+              "normalized_imaginary_trace_errors": [
+                0.0,
+                1.286238628354492e-19,
+                2.009747856803894e-21,
+                0.0
+              ],
+              "numerically_certified_interval_nats": [
+                0.04599360523690187,
+                0.04599360539663305
+              ],
+              "point_nats": 0.04599360531676754,
+              "positive_majorant_log_entry_lower_bound_through_power_13": -223.29365338128574,
+              "relative_abs_error_to_positive_trace": 3.9311353882395386e-12,
+              "seam_count": 6,
+              "sector_size": 36,
+              "width": 3
+            },
+            {
+              "abs_difference_from_independent_C_numerical_control": 1.0842021724855044e-19,
+              "g": 1.05,
+              "halfwidth_nats": 1.472137416851961e-10,
+              "length": 13,
+              "normalized_imaginary_trace_errors": [
+                0.0,
+                8.435772308473937e-21,
+                1.2871967023428248e-25,
+                0.0
+              ],
+              "numerically_certified_interval_nats": [
+                0.000714787184484438,
+                0.0007147874789119213
+              ],
+              "point_nats": 0.0007147873316982148,
+              "positive_majorant_log_entry_lower_bound_through_power_13": -223.29365338128574,
+              "relative_abs_error_to_positive_trace": 7.300680006742874e-12,
+              "seam_count": 6,
+              "sector_size": 36,
+              "width": 3
+            }
+          ],
+          "w": 3,
+          "wall_s": 0.02941355700022541
+        },
+        {
+          "CPU_s": 0.11381132800000004,
+          "g": 0.35,
+          "rows": [
+            {
+              "abs_difference_from_independent_C_numerical_control": 2.6020852139652106e-18,
+              "g": 0.35,
+              "halfwidth_nats": 1.8832344017560843e-10,
+              "length": 3,
+              "normalized_imaginary_trace_errors": [
+                0.0,
+                0.0,
+                1.1562626599612131e-20,
+                0.0
+              ],
+              "numerically_certified_interval_nats": [
+                -0.005882128750833772,
+                -0.005882128374186892
+              ],
+              "point_nats": -0.005882128562510416,
+              "positive_majorant_log_entry_lower_bound_through_power_13": -165.97149252985886,
+              "relative_abs_error_to_positive_trace": 9.35863385550882e-12,
+              "seam_count": 8,
+              "sector_size": 216,
+              "width": 4
+            },
+            {
+              "abs_difference_from_independent_C_numerical_control": 1.0842021724855044e-19,
+              "g": 0.35,
+              "halfwidth_nats": 4.3793636241278716e-10,
+              "length": 7,
+              "normalized_imaginary_trace_errors": [
+                0.0,
+                2.7851187897495005e-21,
+                1.6999016050717166e-25,
+                0.0
+              ],
+              "numerically_certified_interval_nats": [
+                0.0004527211074753651,
+                0.0004527219833480899
+              ],
+              "point_nats": 0.00045272154541161247,
+              "positive_majorant_log_entry_lower_bound_through_power_13": -165.97149252985886,
+              "relative_abs_error_to_positive_trace": 2.183681232965682e-11,
+              "seam_count": 8,
+              "sector_size": 216,
+              "width": 4
+            },
+            {
+              "abs_difference_from_independent_C_numerical_control": 3.3087224502121107e-23,
+              "g": 0.35,
+              "halfwidth_nats": 8.122816802567735e-10,
+              "length": 13,
+              "normalized_imaginary_trace_errors": [
+                0.0,
+                0.0,
+                3.380659898991502e-33,
+                0.0
+              ],
+              "numerically_certified_interval_nats": [
+                3.397533339131501e-08,
+                3.5599896751828556e-08
+              ],
+              "point_nats": 3.478761510246883e-08,
+              "positive_majorant_log_entry_lower_bound_through_power_13": -165.97149252985886,
+              "relative_abs_error_to_positive_trace": 4.055408004117077e-11,
+              "seam_count": 8,
+              "sector_size": 216,
+              "width": 4
+            }
+          ],
+          "w": 4,
+          "wall_s": 0.11453803299809806
+        },
+        {
+          "CPU_s": 0.11715046400000007,
+          "g": 0.7,
+          "rows": [
+            {
+              "abs_difference_from_independent_C_numerical_control": 5.551115123125783e-17,
+              "g": 0.7,
+              "halfwidth_nats": 1.8917645228100355e-10,
+              "length": 3,
+              "normalized_imaginary_trace_errors": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "numerically_certified_interval_nats": [
+                -0.16952703906145627,
+                -0.16952703868310337
+              ],
+              "point_nats": -0.16952703887227985,
+              "positive_majorant_log_entry_lower_bound_through_power_13": -238.77149252985885,
+              "relative_abs_error_to_positive_trace": 9.35863385550882e-12,
+              "seam_count": 8,
+              "sector_size": 216,
+              "width": 4
+            },
+            {
+              "abs_difference_from_independent_C_numerical_control": 6.938893903907228e-18,
+              "g": 0.7,
+              "halfwidth_nats": 4.3795950459973865e-10,
+              "length": 7,
+              "normalized_imaginary_trace_errors": [
+                0.0,
+                1.2505129563505607e-19,
+                2.442408117872189e-22,
+                0.0
+              ],
+              "numerically_certified_interval_nats": [
+                0.01556900224050421,
+                0.01556900311642322
+              ],
+              "point_nats": 0.01556900267846383,
+              "positive_majorant_log_entry_lower_bound_through_power_13": -238.77149252985885,
+              "relative_abs_error_to_positive_trace": 2.183681232965682e-11,
+              "seam_count": 8,
+              "sector_size": 216,
+              "width": 4
+            },
+            {
+              "abs_difference_from_independent_C_numerical_control": 6.098637220230962e-20,
+              "g": 0.7,
+              "halfwidth_nats": 8.122817111655086e-10,
+              "length": 13,
+              "normalized_imaginary_trace_errors": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "numerically_certified_interval_nats": [
+                -3.852758176344785e-05,
+                -3.852595720002552e-05
+              ],
+              "point_nats": -3.8526769481668525e-05,
+              "positive_majorant_log_entry_lower_bound_through_power_13": -238.77149252985885,
+              "relative_abs_error_to_positive_trace": 4.055408004117077e-11,
+              "seam_count": 8,
+              "sector_size": 216,
+              "width": 4
+            }
+          ],
+          "w": 4,
+          "wall_s": 0.11821558399242349
+        },
+        {
+          "CPU_s": 0.12927680000000008,
+          "g": 1.05,
+          "rows": [
+            {
+              "abs_difference_from_independent_C_numerical_control": 2.220446049250313e-16,
+              "g": 1.05,
+              "halfwidth_nats": 2.0207790996096264e-10,
+              "length": 3,
+              "normalized_imaginary_trace_errors": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "numerically_certified_interval_nats": [
+                -0.5628898598698845,
+                -0.5628898594657287
+              ],
+              "point_nats": -0.5628898596678066,
+              "positive_majorant_log_entry_lower_bound_through_power_13": -311.57149252985886,
+              "relative_abs_error_to_positive_trace": 9.35863385550882e-12,
+              "seam_count": 8,
+              "sector_size": 216,
+              "width": 4
+            },
+            {
+              "abs_difference_from_independent_C_numerical_control": 4.163336342344337e-17,
+              "g": 1.05,
+              "halfwidth_nats": 4.3893767787128724e-10,
+              "length": 7,
+              "normalized_imaginary_trace_errors": [
+                0.0,
+                0.0,
+                1.2533410549010107e-20,
+                0.0
+              ],
+              "numerically_certified_interval_nats": [
+                0.10007404270671402,
+                0.10007404358458938
+              ],
+              "point_nats": 0.1000740431456517,
+              "positive_majorant_log_entry_lower_bound_through_power_13": -311.57149252985886,
+              "relative_abs_error_to_positive_trace": 2.183681232965682e-11,
+              "seam_count": 8,
+              "sector_size": 216,
+              "width": 4
+            },
+            {
+              "abs_difference_from_independent_C_numerical_control": 8.673617379884035e-19,
+              "g": 1.05,
+              "halfwidth_nats": 8.122826872930533e-10,
+              "length": 13,
+              "normalized_imaginary_trace_errors": [
+                0.0,
+                3.849941405683576e-20,
+                1.4098906514954503e-23,
+                0.0
+              ],
+              "numerically_certified_interval_nats": [
+                -0.002186181880897021,
+                -0.0021861802563316463
+              ],
+              "point_nats": -0.0021861810686143106,
+              "positive_majorant_log_entry_lower_bound_through_power_13": -311.57149252985886,
+              "relative_abs_error_to_positive_trace": 4.055408004117077e-11,
+              "seam_count": 8,
+              "sector_size": 216,
+              "width": 4
+            }
+          ],
+          "w": 4,
+          "wall_s": 0.13136885499989148
+        },
+        {
+          "CPU_s": 17.904996384,
+          "g": 0.35,
+          "rows": [
+            {
+              "abs_difference_from_independent_C_numerical_control": null,
+              "g": 0.35,
+              "halfwidth_nats": 1.1093307010837106e-09,
+              "length": 3,
+              "normalized_imaginary_trace_errors": [
+                0.0,
+                0.0,
+                3.589375710300215e-21,
+                0.0
+              ],
+              "numerically_certified_interval_nats": [
+                0.014303424244766867,
+                0.014303426463428269
+              ],
+              "point_nats": 0.014303425354097411,
+              "positive_majorant_log_entry_lower_bound_through_power_13": -201.82472176110846,
+              "relative_abs_error_to_positive_trace": 5.540180313474886e-11,
+              "seam_count": 10,
+              "sector_size": 1296,
+              "width": 5
+            },
+            {
+              "abs_difference_from_independent_C_numerical_control": null,
+              "g": 0.35,
+              "halfwidth_nats": 2.586617532670892e-09,
+              "length": 7,
+              "normalized_imaginary_trace_errors": [
+                0.0,
+                0.0,
+                3.7266056499725624e-26,
+                0.0
+              ],
+              "numerically_certified_interval_nats": [
+                0.0001295207470266727,
+                0.00012952592026173803
+              ],
+              "point_nats": 0.0001295233336441962,
+              "positive_majorant_log_entry_lower_bound_through_power_13": -201.82472176110846,
+              "relative_abs_error_to_positive_trace": 1.2927087398585525e-10,
+              "seam_count": 10,
+              "sector_size": 1296,
+              "width": 5
+            },
+            {
+              "abs_difference_from_independent_C_numerical_control": null,
+              "g": 0.35,
+              "halfwidth_nats": 4.802689742883851e-09,
+              "length": 13,
+              "normalized_imaginary_trace_errors": [
+                0.0,
+                6.692574241672853e-25,
+                2.181530915745998e-33,
+                0.0
+              ],
+              "numerically_certified_interval_nats": [
+                3.51142591944953e-08,
+                4.4719638680263e-08
+              ],
+              "point_nats": 3.991694893318383e-08,
+              "positive_majorant_log_entry_lower_bound_through_power_13": -201.82472176110846,
+              "relative_abs_error_to_positive_trace": 2.40074480272746e-10,
+              "seam_count": 10,
+              "sector_size": 1296,
+              "width": 5
+            }
+          ],
+          "w": 5,
+          "wall_s": 18.275113237003097
+        },
+        {
+          "CPU_s": 17.628120128000003,
+          "g": 0.7,
+          "rows": [
+            {
+              "abs_difference_from_independent_C_numerical_control": null,
+              "g": 0.7,
+              "halfwidth_nats": 1.114725381445858e-09,
+              "length": 3,
+              "normalized_imaginary_trace_errors": [
+                0.0,
+                0.0,
+                8.768236941011735e-20,
+                0.0
+              ],
+              "numerically_certified_interval_nats": [
+                -0.07843129468300193,
+                -0.07843129245355117
+              ],
+              "point_nats": -0.07843129356827658,
+              "positive_majorant_log_entry_lower_bound_through_power_13": -289.45322911333386,
+              "relative_abs_error_to_positive_trace": 5.540180313474886e-11,
+              "seam_count": 10,
+              "sector_size": 1296,
+              "width": 5
+            },
+            {
+              "abs_difference_from_independent_C_numerical_control": null,
+              "g": 0.7,
+              "halfwidth_nats": 2.586626057928757e-09,
+              "length": 7,
+              "normalized_imaginary_trace_errors": [
+                0.0,
+                0.0,
+                8.148896197218489e-23,
+                0.0
+              ],
+              "numerically_certified_interval_nats": [
+                -0.0006271452040966682,
+                -0.0006271400308445524
+              ],
+              "point_nats": -0.0006271426174707166,
+              "positive_majorant_log_entry_lower_bound_through_power_13": -289.45322911333386,
+              "relative_abs_error_to_positive_trace": 1.2927087398585525e-10,
+              "seam_count": 10,
+              "sector_size": 1296,
+              "width": 5
+            },
+            {
+              "abs_difference_from_independent_C_numerical_control": null,
+              "g": 0.7,
+              "halfwidth_nats": 4.802689678688382e-09,
+              "length": 13,
+              "normalized_imaginary_trace_errors": [
+                0.0,
+                6.4092252236839615e-22,
+                3.259900524741598e-27,
+                0.0
+              ],
+              "numerically_certified_interval_nats": [
+                -5.65098377648465e-06,
+                -5.641378397127273e-06
+              ],
+              "point_nats": -5.646181086713756e-06,
+              "positive_majorant_log_entry_lower_bound_through_power_13": -289.45322911333386,
+              "relative_abs_error_to_positive_trace": 2.40074480272746e-10,
+              "seam_count": 10,
+              "sector_size": 1296,
+              "width": 5
+            }
+          ],
+          "w": 5,
+          "wall_s": 18.00043530399853
+        },
+        {
+          "CPU_s": 17.658411904000005,
+          "g": 1.05,
+          "rows": [
+            {
+              "abs_difference_from_independent_C_numerical_control": null,
+              "g": 1.05,
+              "halfwidth_nats": 1.1680969524974216e-09,
+              "length": 3,
+              "normalized_imaginary_trace_errors": [
+                0.0,
+                0.0,
+                3.2429397225341283e-19,
+                0.0
+              ],
+              "numerically_certified_interval_nats": [
+                -0.4037630261690336,
+                -0.4037630238328397
+              ],
+              "point_nats": -0.40376302500093664,
+              "positive_majorant_log_entry_lower_bound_through_power_13": -379.07939958121517,
+              "relative_abs_error_to_positive_trace": 5.540180313474886e-11,
+              "seam_count": 10,
+              "sector_size": 1296,
+              "width": 5
+            },
+            {
+              "abs_difference_from_independent_C_numerical_control": null,
+              "g": 1.05,
+              "halfwidth_nats": 2.5870463080807093e-09,
+              "length": 7,
+              "normalized_imaginary_trace_errors": [
+                0.0,
+                0.0,
+                1.7658234532690418e-21,
+                0.0
+              ],
+              "numerically_certified_interval_nats": [
+                -0.01871034916661996,
+                -0.018710343992527342
+              ],
+              "point_nats": -0.018710346579573642,
+              "positive_majorant_log_entry_lower_bound_through_power_13": -379.07939958121517,
+              "relative_abs_error_to_positive_trace": 1.2927087398585525e-10,
+              "seam_count": 10,
+              "sector_size": 1296,
+              "width": 5
+            },
+            {
+              "abs_difference_from_independent_C_numerical_control": null,
+              "g": 1.05,
+              "halfwidth_nats": 4.802689916469588e-09,
+              "length": 13,
+              "normalized_imaginary_trace_errors": [
+                0.0,
+                4.04099305335329e-21,
+                9.865705696663305e-25,
+                0.0
+              ],
+              "numerically_certified_interval_nats": [
+                -0.00027102181129352545,
+                -0.0002710122059136925
+              ],
+              "point_nats": -0.0002710170086036337,
+              "positive_majorant_log_entry_lower_bound_through_power_13": -379.07939958121517,
+              "relative_abs_error_to_positive_trace": 2.40074480272746e-10,
+              "seam_count": 10,
+              "sector_size": 1296,
+              "width": 5
+            }
+          ],
+          "w": 5,
+          "wall_s": 18.0622323990101
+        }
+      ],
+      "full_13x13_cpu_status": {
+        "Dobrushin_row_sum_lower_witness": 2.6155596515319934,
+        "changed_neighbor_labels": [
+          1,
+          4
+        ],
+        "full_width_rotation_sector_dimension": 2176782336,
+        "scope": "This explicit dense sector cannot be used at full width under the cap; the single-site sufficient uniform contraction criterion fails already at the untwisted endpoint. Neither statement excludes other methods. Strip coverage and small signed traces cannot bound full-size bias or establish full-size cost.",
+        "single_dense_complex128_sector_storage_bytes": 75814101413145870336,
+        "uniform_endpoint_one_neighbor_max_TV_rational_weight_enclosure": [
+          0.43592660858866555,
+          0.4359266085906655
+        ],
+        "witness_other_labels": [
+          0,
+          0,
+          2,
+          3,
+          4
+        ]
+      },
+      "input_sha256": {
+        "/mnt/storage/scratch/tri6-a-counters.4mvpBq/local_strip_wave33.cpp": "da33b0dfebe128d2af1685310a2f9d3e8ca8d66fc169ef50b056169b541bde5f",
+        "/mnt/storage/scratch/tri6-a-counters.4mvpBq/local_strip_wave33.so": "9e3d3eff7610d09dd394e5caafb4c2e0af6af6f73423f27f7b2b86b163d1ccc8",
+        "/mnt/storage/scratch/tri6-a-counters.4mvpBq/local_twist_wave32.cpp": "6197b9863ea1c3430d317b974008923bd5ed34425706a0e1da3a686fac672b41",
+        "/mnt/storage/scratch/tri6-a-counters.4mvpBq/wave32_terminal_native_twist.json": "600d5cebbd066730146bddbfa86cd3b575c6ce2caf2571396d976b40aa1d7cdb",
+        "/mnt/storage/scratch/tri6-a-counters.4mvpBq/wave33_strip_build.json": "8a4e55caf85456c4f46ba1cfc5f77e771ef6edaa0ef0747331d86ca72951efea",
+        "/mnt/storage/scratch/tri6-a-counters.4mvpBq/wave33_strip_design.json": "d2685a0033fdb25f73f4a1083aa4aad302d137922ab05ea4ac964165fc8b1d23",
+        "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave33_periodic_strip_preflight.json": "e15be37b1f8c9ab7bbd40ab8694f1e552fe7cd708c73b924ef9334d4a7b7a96d"
+      },
+      "number_of_batches_with_exact_reference": 30,
+      "number_of_nominal_intervals_covering_exact_reference": [
+        29,
+        28,
+        30,
+        28
+      ],
+      "periodic_strip_coverage_diagnostics": [
+        {
+          "batches": [
+            {
+              "contrast_points_nats": [
+                -0.2017993681576965,
+                -0.20437338760074203,
+                -0.199225348714651,
+                -0.2046662808641976
+              ],
+              "empirical_knot_TIs_left_right_rectangles_diagnostic_only": [
+                -0.3212141203703704,
+                -0.08137500000000006
+              ],
+              "exact_TI_quadrature_bracket_scope": "With true means, logZ convexity puts the exact integral between rectangles. Width equals the endpoint derivative gap divided by 16. These rectangles use empirical means, so provide no finite equilibrium bound.",
+              "finite_coverage_scope": "Independent seeds support between-replica dispersion. Coupled within-replica draws, nonstationary starts and nonlinear log mean estimates admit bias. No verified equilibration or finite-sample qualifying interval.",
+              "method_order": [
+                "symmetric_stepping_stone",
+                "forward_stepping_stone",
+                "reverse_stepping_stone",
+                "composite_Simpson_TI"
+              ],
+              "minimum_maximum_adjacent_exchange_fraction": [
+                0.9204444444444444,
+                0.9448888888888889
+              ],
+              "nominal_independent_replica_jackknife_t_intervals_nats": [
+                [
+                  -0.21697645106302574,
+                  -0.18662228525236726
+                ],
+                [
+                  -0.21987163876245713,
+                  -0.18887513643902692
+                ],
+                [
+                  -0.21431929597040428,
+                  -0.18413140145889773
+                ],
+                [
+                  -0.2225472866981985,
+                  -0.1867852750301967
+                ]
+              ],
+              "nominal_intervals_cover_full_reference_envelope": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "nominal_jackknife_t_halfwidths_nats": [
+                0.015177082905329244,
+                0.015498251161715108,
+                0.015093947255753276,
+                0.017881005834000915
+              ],
+              "three_start_family_point_estimates_in_preregistered_order": [
+                -0.21219493981882243,
+                -0.2012833028282019,
+                -0.1919238983131028
+              ],
+              "time_half_symmetric_stepping_stone": [
+                -0.1963644254327956,
+                -0.20723474863286834
+              ]
+            },
+            {
+              "contrast_points_nats": [
+                -0.18778355611303987,
+                -0.18772786309327447,
+                -0.1878392491328053,
+                -0.1880088734567902
+              ],
+              "empirical_knot_TIs_left_right_rectangles_diagnostic_only": [
+                -0.30553703703703716,
+                -0.06918171296296302
+              ],
+              "exact_TI_quadrature_bracket_scope": "With true means, logZ convexity puts the exact integral between rectangles. Width equals the endpoint derivative gap divided by 16. These rectangles use empirical means, so provide no finite equilibrium bound.",
+              "finite_coverage_scope": "Independent seeds support between-replica dispersion. Coupled within-replica draws, nonstationary starts and nonlinear log mean estimates admit bias. No verified equilibration or finite-sample qualifying interval.",
+              "method_order": [
+                "symmetric_stepping_stone",
+                "forward_stepping_stone",
+                "reverse_stepping_stone",
+                "composite_Simpson_TI"
+              ],
+              "minimum_maximum_adjacent_exchange_fraction": [
+                0.9253333333333333,
+                0.9486666666666667
+              ],
+              "nominal_independent_replica_jackknife_t_intervals_nats": [
+                [
+                  -0.1986282897330438,
+                  -0.17693882249303594
+                ],
+                [
+                  -0.20012676927598186,
+                  -0.17532895691056707
+                ],
+                [
+                  -0.1984410195547309,
+                  -0.17723747871087972
+                ],
+                [
+                  -0.19963592609012923,
+                  -0.1763818208234512
+                ]
+              ],
+              "nominal_intervals_cover_full_reference_envelope": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "nominal_jackknife_t_halfwidths_nats": [
+                0.010844733620003924,
+                0.01239890618270738,
+                0.01060177042192559,
+                0.011627052633339028
+              ],
+              "three_start_family_point_estimates_in_preregistered_order": [
+                -0.18356538717383336,
+                -0.20378069100584323,
+                -0.17600315423288182
+              ],
+              "time_half_symmetric_stepping_stone": [
+                -0.1809459365759437,
+                -0.19461507224734514
+              ]
+            },
+            {
+              "contrast_points_nats": [
+                -0.18616148154687343,
+                -0.1856202879495727,
+                -0.18670267514417416,
+                -0.18665856481481488
+              ],
+              "empirical_knot_TIs_left_right_rectangles_diagnostic_only": [
+                -0.30355208333333333,
+                -0.06805555555555562
+              ],
+              "exact_TI_quadrature_bracket_scope": "With true means, logZ convexity puts the exact integral between rectangles. Width equals the endpoint derivative gap divided by 16. These rectangles use empirical means, so provide no finite equilibrium bound.",
+              "finite_coverage_scope": "Independent seeds support between-replica dispersion. Coupled within-replica draws, nonstationary starts and nonlinear log mean estimates admit bias. No verified equilibration or finite-sample qualifying interval.",
+              "method_order": [
+                "symmetric_stepping_stone",
+                "forward_stepping_stone",
+                "reverse_stepping_stone",
+                "composite_Simpson_TI"
+              ],
+              "minimum_maximum_adjacent_exchange_fraction": [
+                0.9226666666666666,
+                0.9424444444444444
+              ],
+              "nominal_independent_replica_jackknife_t_intervals_nats": [
+                [
+                  -0.20257177567300652,
+                  -0.16975118742074033
+                ],
+                [
+                  -0.2024050315718459,
+                  -0.1688355443272995
+                ],
+                [
+                  -0.2030157001685308,
+                  -0.17038965011981752
+                ],
+                [
+                  -0.20454533539413328,
+                  -0.1687717942354965
+                ]
+              ],
+              "nominal_intervals_cover_full_reference_envelope": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "nominal_jackknife_t_halfwidths_nats": [
+                0.016410294126133106,
+                0.016784743622273206,
+                0.01631302502435664,
+                0.01788677057931838
+              ],
+              "three_start_family_point_estimates_in_preregistered_order": [
+                -0.19692215156406603,
+                -0.17472682255599845,
+                -0.1868411035759628
+              ],
+              "time_half_symmetric_stepping_stone": [
+                -0.18572250104406846,
+                -0.1866004136246869
+              ]
+            },
+            {
+              "contrast_points_nats": [
+                -0.18542256329736553,
+                -0.18386947799302866,
+                -0.1869756486017024,
+                -0.18137345679012343
+              ],
+              "empirical_knot_TIs_left_right_rectangles_diagnostic_only": [
+                -0.3029363425925926,
+                -0.06705902777777778
+              ],
+              "exact_TI_quadrature_bracket_scope": "With true means, logZ convexity puts the exact integral between rectangles. Width equals the endpoint derivative gap divided by 16. These rectangles use empirical means, so provide no finite equilibrium bound.",
+              "finite_coverage_scope": "Independent seeds support between-replica dispersion. Coupled within-replica draws, nonstationary starts and nonlinear log mean estimates admit bias. No verified equilibration or finite-sample qualifying interval.",
+              "method_order": [
+                "symmetric_stepping_stone",
+                "forward_stepping_stone",
+                "reverse_stepping_stone",
+                "composite_Simpson_TI"
+              ],
+              "minimum_maximum_adjacent_exchange_fraction": [
+                0.9222222222222223,
+                0.944
+              ],
+              "nominal_independent_replica_jackknife_t_intervals_nats": [
+                [
+                  -0.20009947730121935,
+                  -0.17074564929351171
+                ],
+                [
+                  -0.19668827931947766,
+                  -0.17105067666657967
+                ],
+                [
+                  -0.2040066079924428,
+                  -0.169944689210962
+                ],
+                [
+                  -0.1962010389507524,
+                  -0.16654587462949447
+                ]
+              ],
+              "nominal_intervals_cover_full_reference_envelope": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "nominal_jackknife_t_halfwidths_nats": [
+                0.014676914003853814,
+                0.012818801326448989,
+                0.017030959390740397,
+                0.01482758216062896
+              ],
+              "three_start_family_point_estimates_in_preregistered_order": [
+                -0.18849452549205156,
+                -0.1681014158659532,
+                -0.19967165568513295
+              ],
+              "time_half_symmetric_stepping_stone": [
+                -0.18386353154490762,
+                -0.18698237078854715
+              ]
+            },
+            {
+              "contrast_points_nats": [
+                -0.1966370890265395,
+                -0.19422521241431928,
+                -0.19904896563875973,
+                -0.20096373456790126
+              ],
+              "empirical_knot_TIs_left_right_rectangles_diagnostic_only": [
+                -0.3127233796296296,
+                -0.0795196759259259
+              ],
+              "exact_TI_quadrature_bracket_scope": "With true means, logZ convexity puts the exact integral between rectangles. Width equals the endpoint derivative gap divided by 16. These rectangles use empirical means, so provide no finite equilibrium bound.",
+              "finite_coverage_scope": "Independent seeds support between-replica dispersion. Coupled within-replica draws, nonstationary starts and nonlinear log mean estimates admit bias. No verified equilibration or finite-sample qualifying interval.",
+              "method_order": [
+                "symmetric_stepping_stone",
+                "forward_stepping_stone",
+                "reverse_stepping_stone",
+                "composite_Simpson_TI"
+              ],
+              "minimum_maximum_adjacent_exchange_fraction": [
+                0.9222222222222223,
+                0.944
+              ],
+              "nominal_independent_replica_jackknife_t_intervals_nats": [
+                [
+                  -0.21120615416020608,
+                  -0.18206802389287294
+                ],
+                [
+                  -0.2089335500618417,
+                  -0.17951687476679687
+                ],
+                [
+                  -0.21366434619664795,
+                  -0.18443358508087151
+                ],
+                [
+                  -0.21711054105009925,
+                  -0.18481692808570327
+                ]
+              ],
+              "nominal_intervals_cover_full_reference_envelope": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "nominal_jackknife_t_halfwidths_nats": [
+                0.01456906513366658,
+                0.014708337647522402,
+                0.014615380557888212,
+                0.016146806482197976
+              ],
+              "three_start_family_point_estimates_in_preregistered_order": [
+                -0.1884649889830279,
+                -0.19797506599410386,
+                -0.20347881737444906
+              ],
+              "time_half_symmetric_stepping_stone": [
+                -0.18961265493220614,
+                -0.20366503263013375
+              ]
+            }
+          ],
+          "complete_cell_CPU_s": 0.5688865280000002,
+          "complete_cell_wall_s": 0.5854790960001992,
+          "g": 0.7,
+          "length": 3,
+          "reference": {
+            "abs_difference_from_independent_C_numerical_control": 1.1102230246251565e-16,
+            "g": 0.7,
+            "halfwidth_nats": 3.496079814535591e-11,
+            "length": 3,
+            "normalized_imaginary_trace_errors": [
+              0.0,
+              5.260556229569576e-19,
+              1.4151820777364087e-19,
+              0.0
+            ],
+            "numerically_certified_interval_nats": [
+              -0.19353182634213129,
+              -0.1935318262722097
+            ],
+            "point_nats": -0.19353182630717067,
+            "positive_majorant_log_entry_lower_bound_through_power_13": -170.06748291340446,
+            "relative_abs_error_to_positive_trace": 1.6847723092436246e-12,
+            "seam_count": 6,
+            "sector_size": 36,
+            "width": 3
+          },
+          "total_site_updates": 6885000,
+          "w": 3
+        },
+        {
+          "batches": [
+            {
+              "contrast_points_nats": [
+                0.0021933759981393602,
+                0.002420024180592728,
+                0.0019667278156859924,
+                7.021604938266719e-05
+              ],
+              "empirical_knot_TIs_left_right_rectangles_diagnostic_only": [
+                -0.11411458333333332,
+                0.11834374999999997
+              ],
+              "exact_TI_quadrature_bracket_scope": "With true means, logZ convexity puts the exact integral between rectangles. Width equals the endpoint derivative gap divided by 16. These rectangles use empirical means, so provide no finite equilibrium bound.",
+              "finite_coverage_scope": "Independent seeds support between-replica dispersion. Coupled within-replica draws, nonstationary starts and nonlinear log mean estimates admit bias. No verified equilibration or finite-sample qualifying interval.",
+              "method_order": [
+                "symmetric_stepping_stone",
+                "forward_stepping_stone",
+                "reverse_stepping_stone",
+                "composite_Simpson_TI"
+              ],
+              "minimum_maximum_adjacent_exchange_fraction": [
+                0.9242222222222222,
+                0.9446666666666667
+              ],
+              "nominal_independent_replica_jackknife_t_intervals_nats": [
+                [
+                  -0.015765633927960567,
+                  0.020152385924239288
+                ],
+                [
+                  -0.01627712537724469,
+                  0.021117173738430146
+                ],
+                [
+                  -0.016021453384647118,
+                  0.019954909016019103
+                ],
+                [
+                  -0.01904622815896057,
+                  0.0191866602577259
+                ]
+              ],
+              "nominal_intervals_cover_full_reference_envelope": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "nominal_jackknife_t_halfwidths_nats": [
+                0.017959009926099927,
+                0.01869714955783742,
+                0.01798818120033311,
+                0.019116444208343235
+              ],
+              "three_start_family_point_estimates_in_preregistered_order": [
+                0.005358446572467812,
+                -0.007532434294514528,
+                0.008765336119557487
+              ],
+              "time_half_symmetric_stepping_stone": [
+                0.004818585520706853,
+                -0.00043090326761233144
+              ]
+            },
+            {
+              "contrast_points_nats": [
+                0.004052113984183842,
+                0.004361910102409855,
+                0.0037423178659578282,
+                0.004018518518518449
+              ],
+              "empirical_knot_TIs_left_right_rectangles_diagnostic_only": [
+                -0.11256712962962967,
+                0.12092824074074071
+              ],
+              "exact_TI_quadrature_bracket_scope": "With true means, logZ convexity puts the exact integral between rectangles. Width equals the endpoint derivative gap divided by 16. These rectangles use empirical means, so provide no finite equilibrium bound.",
+              "finite_coverage_scope": "Independent seeds support between-replica dispersion. Coupled within-replica draws, nonstationary starts and nonlinear log mean estimates admit bias. No verified equilibration or finite-sample qualifying interval.",
+              "method_order": [
+                "symmetric_stepping_stone",
+                "forward_stepping_stone",
+                "reverse_stepping_stone",
+                "composite_Simpson_TI"
+              ],
+              "minimum_maximum_adjacent_exchange_fraction": [
+                0.9237777777777778,
+                0.9448888888888889
+              ],
+              "nominal_independent_replica_jackknife_t_intervals_nats": [
+                [
+                  -0.011635587498280937,
+                  0.01973981546664862
+                ],
+                [
+                  -0.012514634750776514,
+                  0.021238454955596224
+                ],
+                [
+                  -0.01094199702213163,
+                  0.018426632754047288
+                ],
+                [
+                  -0.013623065113460925,
+                  0.021660102150497823
+                ]
+              ],
+              "nominal_intervals_cover_full_reference_envelope": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "nominal_jackknife_t_halfwidths_nats": [
+                0.01568770148246478,
+                0.01687654485318637,
+                0.014684314888089458,
+                0.017641583631979374
+              ],
+              "three_start_family_point_estimates_in_preregistered_order": [
+                -0.004090089590215687,
+                0.02228495033721023,
+                -0.0060566742212176256
+              ],
+              "time_half_symmetric_stepping_stone": [
+                0.010979944509907802,
+                -0.0028781591188079825
+              ]
+            },
+            {
+              "contrast_points_nats": [
+                -0.0008946538054910302,
+                -0.0017730989695509125,
+                -1.6208641431147974e-05,
+                -0.00025385802469142976
+              ],
+              "empirical_knot_TIs_left_right_rectangles_diagnostic_only": [
+                -0.11783333333333343,
+                0.11611574074074066
+              ],
+              "exact_TI_quadrature_bracket_scope": "With true means, logZ convexity puts the exact integral between rectangles. Width equals the endpoint derivative gap divided by 16. These rectangles use empirical means, so provide no finite equilibrium bound.",
+              "finite_coverage_scope": "Independent seeds support between-replica dispersion. Coupled within-replica draws, nonstationary starts and nonlinear log mean estimates admit bias. No verified equilibration or finite-sample qualifying interval.",
+              "method_order": [
+                "symmetric_stepping_stone",
+                "forward_stepping_stone",
+                "reverse_stepping_stone",
+                "composite_Simpson_TI"
+              ],
+              "minimum_maximum_adjacent_exchange_fraction": [
+                0.9251111111111111,
+                0.9406666666666667
+              ],
+              "nominal_independent_replica_jackknife_t_intervals_nats": [
+                [
+                  -0.02017063531468839,
+                  0.01838132770370633
+                ],
+                [
+                  -0.020358834444072875,
+                  0.01681263650497105
+                ],
+                [
+                  -0.020294778299533526,
+                  0.02026236101667123
+                ],
+                [
+                  -0.0188450069624619,
+                  0.018337290913079042
+                ]
+              ],
+              "nominal_intervals_cover_full_reference_envelope": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "nominal_jackknife_t_halfwidths_nats": [
+                0.01927598150919736,
+                0.018585735474521962,
+                0.020278569658102378,
+                0.01859114893777047
+              ],
+              "three_start_family_point_estimates_in_preregistered_order": [
+                0.002009275031493424,
+                0.008829726346080424,
+                -0.013516391887978901
+              ],
+              "time_half_symmetric_stepping_stone": [
+                0.002723431017319783,
+                -0.004511555474017742
+              ]
+            },
+            {
+              "contrast_points_nats": [
+                0.0034563670064755025,
+                0.0033300491195505377,
+                0.0035826848934004674,
+                0.007315972222222235
+              ],
+              "empirical_knot_TIs_left_right_rectangles_diagnostic_only": [
+                -0.11305324074074072,
+                0.1198993055555555
+              ],
+              "exact_TI_quadrature_bracket_scope": "With true means, logZ convexity puts the exact integral between rectangles. Width equals the endpoint derivative gap divided by 16. These rectangles use empirical means, so provide no finite equilibrium bound.",
+              "finite_coverage_scope": "Independent seeds support between-replica dispersion. Coupled within-replica draws, nonstationary starts and nonlinear log mean estimates admit bias. No verified equilibration or finite-sample qualifying interval.",
+              "method_order": [
+                "symmetric_stepping_stone",
+                "forward_stepping_stone",
+                "reverse_stepping_stone",
+                "composite_Simpson_TI"
+              ],
+              "minimum_maximum_adjacent_exchange_fraction": [
+                0.9255555555555556,
+                0.9415555555555556
+              ],
+              "nominal_independent_replica_jackknife_t_intervals_nats": [
+                [
+                  -0.0008436995352330019,
+                  0.007756433548184007
+                ],
+                [
+                  -0.002172241973441189,
+                  0.008832340212542264
+                ],
+                [
+                  -0.0008944409667033743,
+                  0.008059810753504308
+                ],
+                [
+                  0.0016689351080075862,
+                  0.012963009336436883
+                ]
+              ],
+              "nominal_intervals_cover_full_reference_envelope": [
+                true,
+                true,
+                true,
+                false
+              ],
+              "nominal_jackknife_t_halfwidths_nats": [
+                0.004300066541708504,
+                0.005502291092991727,
+                0.004477125860103842,
+                0.005647037114214649
+              ],
+              "three_start_family_point_estimates_in_preregistered_order": [
+                0.0022018001007226284,
+                0.004609942809651796,
+                0.003556010424479908
+              ],
+              "time_half_symmetric_stepping_stone": [
+                0.012997004600591444,
+                -0.006081844342163398
+              ]
+            },
+            {
+              "contrast_points_nats": [
+                0.0031844353982721507,
+                0.0027085077114643585,
+                0.003660363085079943,
+                0.0035513117283950354
+              ],
+              "empirical_knot_TIs_left_right_rectangles_diagnostic_only": [
+                -0.11458449074074073,
+                0.12071759259259257
+              ],
+              "exact_TI_quadrature_bracket_scope": "With true means, logZ convexity puts the exact integral between rectangles. Width equals the endpoint derivative gap divided by 16. These rectangles use empirical means, so provide no finite equilibrium bound.",
+              "finite_coverage_scope": "Independent seeds support between-replica dispersion. Coupled within-replica draws, nonstationary starts and nonlinear log mean estimates admit bias. No verified equilibration or finite-sample qualifying interval.",
+              "method_order": [
+                "symmetric_stepping_stone",
+                "forward_stepping_stone",
+                "reverse_stepping_stone",
+                "composite_Simpson_TI"
+              ],
+              "minimum_maximum_adjacent_exchange_fraction": [
+                0.9215555555555556,
+                0.9442222222222222
+              ],
+              "nominal_independent_replica_jackknife_t_intervals_nats": [
+                [
+                  -0.01496068573232201,
+                  0.02132955652886631
+                ],
+                [
+                  -0.014801620138651588,
+                  0.020218635561580305
+                ],
+                [
+                  -0.015246937911314831,
+                  0.022567664081474717
+                ],
+                [
+                  -0.016673088002360163,
+                  0.023775711459150237
+                ]
+              ],
+              "nominal_intervals_cover_full_reference_envelope": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "nominal_jackknife_t_halfwidths_nats": [
+                0.01814512113059416,
+                0.017510127850115947,
+                0.018907300996394774,
+                0.0202243997307552
+              ],
+              "three_start_family_point_estimates_in_preregistered_order": [
+                -0.002311446332564207,
+                -0.013001462755211662,
+                0.024866308016672514
+              ],
+              "time_half_symmetric_stepping_stone": [
+                0.00782253792523864,
+                -0.001458438329503764
+              ]
+            }
+          ],
+          "complete_cell_CPU_s": 2.3064332479999976,
+          "complete_cell_wall_s": 2.3985949639900355,
+          "g": 0.7,
+          "length": 13,
+          "reference": {
+            "abs_difference_from_independent_C_numerical_control": 5.421010862427522e-20,
+            "g": 0.7,
+            "halfwidth_nats": 1.4721370005183268e-10,
+            "length": 13,
+            "normalized_imaginary_trace_errors": [
+              0.0,
+              2.8465052687707878e-22,
+              1.6611739583807308e-27,
+              0.0
+            ],
+            "numerically_certified_interval_nats": [
+              1.9794902015407686e-05,
+              1.979519644280779e-05
+            ],
+            "point_nats": 1.9795049229075304e-05,
+            "positive_majorant_log_entry_lower_bound_through_power_13": -170.06748291340446,
+            "relative_abs_error_to_positive_trace": 7.300680006742874e-12,
+            "seam_count": 6,
+            "sector_size": 36,
+            "width": 3
+          },
+          "total_site_updates": 29835000,
+          "w": 3
+        },
+        {
+          "batches": [
+            {
+              "contrast_points_nats": [
+                0.025634305638705196,
+                0.02364722350040621,
+                0.02762138777700418,
+                0.029871527777777723
+              ],
+              "empirical_knot_TIs_left_right_rectangles_diagnostic_only": [
+                -0.11845717592592603,
+                0.1695231481481481
+              ],
+              "exact_TI_quadrature_bracket_scope": "With true means, logZ convexity puts the exact integral between rectangles. Width equals the endpoint derivative gap divided by 16. These rectangles use empirical means, so provide no finite equilibrium bound.",
+              "finite_coverage_scope": "Independent seeds support between-replica dispersion. Coupled within-replica draws, nonstationary starts and nonlinear log mean estimates admit bias. No verified equilibration or finite-sample qualifying interval.",
+              "method_order": [
+                "symmetric_stepping_stone",
+                "forward_stepping_stone",
+                "reverse_stepping_stone",
+                "composite_Simpson_TI"
+              ],
+              "minimum_maximum_adjacent_exchange_fraction": [
+                0.9153333333333333,
+                0.9355555555555556
+              ],
+              "nominal_independent_replica_jackknife_t_intervals_nats": [
+                [
+                  0.00910182323023279,
+                  0.042166788047177606
+                ],
+                [
+                  0.007038938647241037,
+                  0.04025550835357139
+                ],
+                [
+                  0.01064175601797875,
+                  0.044601019536029615
+                ],
+                [
+                  0.011874110860022932,
+                  0.04786894469553252
+                ]
+              ],
+              "nominal_intervals_cover_full_reference_envelope": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "nominal_jackknife_t_halfwidths_nats": [
+                0.016532482408472406,
+                0.016608284853165175,
+                0.01697963175902543,
+                0.01799741691775479
+              ],
+              "three_start_family_point_estimates_in_preregistered_order": [
+                0.013761788123244856,
+                0.03615819805121079,
+                0.026989853743366293
+              ],
+              "time_half_symmetric_stepping_stone": [
+                0.03708743240109738,
+                0.014180553763150638
+              ]
+            },
+            {
+              "contrast_points_nats": [
+                0.009040949879283194,
+                0.008672048652528519,
+                0.00940985110603787,
+                0.0068919753086420605
+              ],
+              "empirical_knot_TIs_left_right_rectangles_diagnostic_only": [
+                -0.13321874999999997,
+                0.15086458333333336
+              ],
+              "exact_TI_quadrature_bracket_scope": "With true means, logZ convexity puts the exact integral between rectangles. Width equals the endpoint derivative gap divided by 16. These rectangles use empirical means, so provide no finite equilibrium bound.",
+              "finite_coverage_scope": "Independent seeds support between-replica dispersion. Coupled within-replica draws, nonstationary starts and nonlinear log mean estimates admit bias. No verified equilibration or finite-sample qualifying interval.",
+              "method_order": [
+                "symmetric_stepping_stone",
+                "forward_stepping_stone",
+                "reverse_stepping_stone",
+                "composite_Simpson_TI"
+              ],
+              "minimum_maximum_adjacent_exchange_fraction": [
+                0.9128888888888889,
+                0.9326666666666666
+              ],
+              "nominal_independent_replica_jackknife_t_intervals_nats": [
+                [
+                  -0.002001456401708417,
+                  0.020083356160274804
+                ],
+                [
+                  -0.0015193513604556657,
+                  0.018863448665512705
+                ],
+                [
+                  -0.0032532741598193735,
+                  0.022072976371895113
+                ],
+                [
+                  -0.006920482374016385,
+                  0.020704432991300505
+                ]
+              ],
+              "nominal_intervals_cover_full_reference_envelope": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "nominal_jackknife_t_halfwidths_nats": [
+                0.011042406280991611,
+                0.010191400012984185,
+                0.012663125265857243,
+                0.013812457682658446
+              ],
+              "three_start_family_point_estimates_in_preregistered_order": [
+                0.02446938826428474,
+                -0.003622908411816672,
+                0.006275395711048626
+              ],
+              "time_half_symmetric_stepping_stone": [
+                0.02156888732568521,
+                -0.0034874464891589962
+              ]
+            },
+            {
+              "contrast_points_nats": [
+                -0.0011371349641159934,
+                -0.004063343118580809,
+                0.0017890731903488222,
+                -0.0037835648148148624
+              ],
+              "empirical_knot_TIs_left_right_rectangles_diagnostic_only": [
+                -0.14617361111111116,
+                0.14341087962962962
+              ],
+              "exact_TI_quadrature_bracket_scope": "With true means, logZ convexity puts the exact integral between rectangles. Width equals the endpoint derivative gap divided by 16. These rectangles use empirical means, so provide no finite equilibrium bound.",
+              "finite_coverage_scope": "Independent seeds support between-replica dispersion. Coupled within-replica draws, nonstationary starts and nonlinear log mean estimates admit bias. No verified equilibration or finite-sample qualifying interval.",
+              "method_order": [
+                "symmetric_stepping_stone",
+                "forward_stepping_stone",
+                "reverse_stepping_stone",
+                "composite_Simpson_TI"
+              ],
+              "minimum_maximum_adjacent_exchange_fraction": [
+                0.9191111111111111,
+                0.9302222222222222
+              ],
+              "nominal_independent_replica_jackknife_t_intervals_nats": [
+                [
+                  -0.016866942161165414,
+                  0.014592672232933427
+                ],
+                [
+                  -0.021227436899839823,
+                  0.013100750662678205
+                ],
+                [
+                  -0.013057677240007781,
+                  0.016635823620705426
+                ],
+                [
+                  -0.019099205017128345,
+                  0.01153207538749862
+                ]
+              ],
+              "nominal_intervals_cover_full_reference_envelope": [
+                false,
+                false,
+                true,
+                false
+              ],
+              "nominal_jackknife_t_halfwidths_nats": [
+                0.01572980719704942,
+                0.017164093781259014,
+                0.014846750430356603,
+                0.015315640202313482
+              ],
+              "three_start_family_point_estimates_in_preregistered_order": [
+                -0.009801858708475664,
+                -0.0031797222855315666,
+                0.009556741346421455
+              ],
+              "time_half_symmetric_stepping_stone": [
+                0.011280075792920896,
+                -0.013555689611772004
+              ]
+            },
+            {
+              "contrast_points_nats": [
+                0.01640241323524419,
+                0.01685312247852866,
+                0.01595170399195972,
+                0.016052469135802588
+              ],
+              "empirical_knot_TIs_left_right_rectangles_diagnostic_only": [
+                -0.12519791666666663,
+                0.1581238425925926
+              ],
+              "exact_TI_quadrature_bracket_scope": "With true means, logZ convexity puts the exact integral between rectangles. Width equals the endpoint derivative gap divided by 16. These rectangles use empirical means, so provide no finite equilibrium bound.",
+              "finite_coverage_scope": "Independent seeds support between-replica dispersion. Coupled within-replica draws, nonstationary starts and nonlinear log mean estimates admit bias. No verified equilibration or finite-sample qualifying interval.",
+              "method_order": [
+                "symmetric_stepping_stone",
+                "forward_stepping_stone",
+                "reverse_stepping_stone",
+                "composite_Simpson_TI"
+              ],
+              "minimum_maximum_adjacent_exchange_fraction": [
+                0.9177777777777778,
+                0.9368888888888889
+              ],
+              "nominal_independent_replica_jackknife_t_intervals_nats": [
+                [
+                  -0.0003528100133946173,
+                  0.03315763648388299
+                ],
+                [
+                  -0.0016243571865930777,
+                  0.0353306021436504
+                ],
+                [
+                  0.00034822234944022375,
+                  0.03155518563447922
+                ],
+                [
+                  -0.0007052497591246674,
+                  0.03281018803072984
+                ]
+              ],
+              "nominal_intervals_cover_full_reference_envelope": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "nominal_jackknife_t_halfwidths_nats": [
+                0.016755223248638807,
+                0.018477479665121737,
+                0.015603481642519497,
+                0.016757718894927255
+              ],
+              "three_start_family_point_estimates_in_preregistered_order": [
+                0.0075800070122712115,
+                0.013551197461909886,
+                0.028065244096431713
+              ],
+              "time_half_symmetric_stepping_stone": [
+                0.0006044700502093048,
+                0.03220135326441448
+              ]
+            },
+            {
+              "contrast_points_nats": [
+                0.019659341541946013,
+                0.020078621744024194,
+                0.01924006133986783,
+                0.019006944444444434
+              ],
+              "empirical_knot_TIs_left_right_rectangles_diagnostic_only": [
+                -0.1219085648148148,
+                0.16105671296296303
+              ],
+              "exact_TI_quadrature_bracket_scope": "With true means, logZ convexity puts the exact integral between rectangles. Width equals the endpoint derivative gap divided by 16. These rectangles use empirical means, so provide no finite equilibrium bound.",
+              "finite_coverage_scope": "Independent seeds support between-replica dispersion. Coupled within-replica draws, nonstationary starts and nonlinear log mean estimates admit bias. No verified equilibration or finite-sample qualifying interval.",
+              "method_order": [
+                "symmetric_stepping_stone",
+                "forward_stepping_stone",
+                "reverse_stepping_stone",
+                "composite_Simpson_TI"
+              ],
+              "minimum_maximum_adjacent_exchange_fraction": [
+                0.9173333333333333,
+                0.9344444444444444
+              ],
+              "nominal_independent_replica_jackknife_t_intervals_nats": [
+                [
+                  0.006689230921167048,
+                  0.032629452162724976
+                ],
+                [
+                  0.006856369496330851,
+                  0.033300873991717536
+                ],
+                [
+                  0.0059253016335428284,
+                  0.03255482104619283
+                ],
+                [
+                  0.005395054559479213,
+                  0.03261883432940965
+                ]
+              ],
+              "nominal_intervals_cover_full_reference_envelope": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "nominal_jackknife_t_halfwidths_nats": [
+                0.012970110620778965,
+                0.013222252247693344,
+                0.013314759706325003,
+                0.013611889884965221
+              ],
+              "three_start_family_point_estimates_in_preregistered_order": [
+                0.02437945550467882,
+                0.02545720897273318,
+                0.009144736847793405
+              ],
+              "time_half_symmetric_stepping_stone": [
+                0.021636279740718828,
+                0.017686324554418376
+              ]
+            }
+          ],
+          "complete_cell_CPU_s": 1.673620960000001,
+          "complete_cell_wall_s": 1.7229973420035094,
+          "g": 0.7,
+          "length": 7,
+          "reference": {
+            "abs_difference_from_independent_C_numerical_control": 6.938893903907228e-18,
+            "g": 0.7,
+            "halfwidth_nats": 4.3795950459973865e-10,
+            "length": 7,
+            "normalized_imaginary_trace_errors": [
+              0.0,
+              1.2505129563505607e-19,
+              2.442408117872189e-22,
+              0.0
+            ],
+            "numerically_certified_interval_nats": [
+              0.01556900224050421,
+              0.01556900311642322
+            ],
+            "point_nats": 0.01556900267846383,
+            "positive_majorant_log_entry_lower_bound_through_power_13": -238.77149252985885,
+            "relative_abs_error_to_positive_trace": 2.183681232965682e-11,
+            "seam_count": 8,
+            "sector_size": 216,
+            "width": 4
+          },
+          "total_site_updates": 21420000,
+          "w": 4
+        },
+        {
+          "batches": [
+            {
+              "contrast_points_nats": [
+                -0.007869124077068357,
+                -0.00471213968401063,
+                -0.011026108470126084,
+                -0.010990162037036974
+              ],
+              "empirical_knot_TIs_left_right_rectangles_diagnostic_only": [
+                -0.2803159722222224,
+                0.26406770833333343
+              ],
+              "exact_TI_quadrature_bracket_scope": "With true means, logZ convexity puts the exact integral between rectangles. Width equals the endpoint derivative gap divided by 16. These rectangles use empirical means, so provide no finite equilibrium bound.",
+              "finite_coverage_scope": "Independent seeds support between-replica dispersion. Coupled within-replica draws, nonstationary starts and nonlinear log mean estimates admit bias. No verified equilibration or finite-sample qualifying interval.",
+              "method_order": [
+                "symmetric_stepping_stone",
+                "forward_stepping_stone",
+                "reverse_stepping_stone",
+                "composite_Simpson_TI"
+              ],
+              "minimum_maximum_adjacent_exchange_fraction": [
+                0.8857777777777778,
+                0.908
+              ],
+              "nominal_independent_replica_jackknife_t_intervals_nats": [
+                [
+                  -0.024549448128011596,
+                  0.008811199973874882
+                ],
+                [
+                  -0.021500816460610733,
+                  0.012076537092589473
+                ],
+                [
+                  -0.028754440527813153,
+                  0.006702223587560986
+                ],
+                [
+                  -0.028916130831010814,
+                  0.006935806756936868
+                ]
+              ],
+              "nominal_intervals_cover_full_reference_envelope": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "nominal_jackknife_t_halfwidths_nats": [
+                0.01668032405094324,
+                0.016788676776600103,
+                0.01772833205768707,
+                0.017925968793973842
+              ],
+              "three_start_family_point_estimates_in_preregistered_order": [
+                0.004332568558379102,
+                -0.028227041540204167,
+                0.00028037846674289213
+              ],
+              "time_half_symmetric_stepping_stone": [
+                -0.019400681320801805,
+                0.0036425274956407017
+              ]
+            },
+            {
+              "contrast_points_nats": [
+                -0.008921437477905414,
+                -0.010356040689084023,
+                -0.007486834266726805,
+                -0.009633101851851955
+              ],
+              "empirical_knot_TIs_left_right_rectangles_diagnostic_only": [
+                -0.2846302083333334,
+                0.26630381944444437
+              ],
+              "exact_TI_quadrature_bracket_scope": "With true means, logZ convexity puts the exact integral between rectangles. Width equals the endpoint derivative gap divided by 16. These rectangles use empirical means, so provide no finite equilibrium bound.",
+              "finite_coverage_scope": "Independent seeds support between-replica dispersion. Coupled within-replica draws, nonstationary starts and nonlinear log mean estimates admit bias. No verified equilibration or finite-sample qualifying interval.",
+              "method_order": [
+                "symmetric_stepping_stone",
+                "forward_stepping_stone",
+                "reverse_stepping_stone",
+                "composite_Simpson_TI"
+              ],
+              "minimum_maximum_adjacent_exchange_fraction": [
+                0.8851111111111111,
+                0.9075555555555556
+              ],
+              "nominal_independent_replica_jackknife_t_intervals_nats": [
+                [
+                  -0.0364172683267527,
+                  0.01857439337094187
+                ],
+                [
+                  -0.0403483534945435,
+                  0.019636272116375454
+                ],
+                [
+                  -0.033064472247065366,
+                  0.018090803713611752
+                ],
+                [
+                  -0.03865021050146632,
+                  0.019384006797762407
+                ]
+              ],
+              "nominal_intervals_cover_full_reference_envelope": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "nominal_jackknife_t_halfwidths_nats": [
+                0.027495830848847283,
+                0.029992312805459477,
+                0.025577637980338557,
+                0.029017108649614362
+              ],
+              "three_start_family_point_estimates_in_preregistered_order": [
+                -0.023892238529263032,
+                -0.002764666412211181,
+                -0.00010971117135216701
+              ],
+              "time_half_symmetric_stepping_stone": [
+                -0.013422476560105201,
+                -0.004441766992161533
+              ]
+            },
+            {
+              "contrast_points_nats": [
+                0.0013773736144595539,
+                -7.024993854476413e-05,
+                0.002824997167463872,
+                0.004119791666666613
+              ],
+              "empirical_knot_TIs_left_right_rectangles_diagnostic_only": [
+                -0.27660937500000016,
+                0.2800972222222223
+              ],
+              "exact_TI_quadrature_bracket_scope": "With true means, logZ convexity puts the exact integral between rectangles. Width equals the endpoint derivative gap divided by 16. These rectangles use empirical means, so provide no finite equilibrium bound.",
+              "finite_coverage_scope": "Independent seeds support between-replica dispersion. Coupled within-replica draws, nonstationary starts and nonlinear log mean estimates admit bias. No verified equilibration or finite-sample qualifying interval.",
+              "method_order": [
+                "symmetric_stepping_stone",
+                "forward_stepping_stone",
+                "reverse_stepping_stone",
+                "composite_Simpson_TI"
+              ],
+              "minimum_maximum_adjacent_exchange_fraction": [
+                0.8877777777777778,
+                0.9048888888888889
+              ],
+              "nominal_independent_replica_jackknife_t_intervals_nats": [
+                [
+                  -0.02473611577602333,
+                  0.027490863004942436
+                ],
+                [
+                  -0.025025051333693597,
+                  0.02488455145660407
+                ],
+                [
+                  -0.02724580849781214,
+                  0.03289580283273988
+                ],
+                [
+                  -0.023101892501468345,
+                  0.03134147583480157
+                ]
+              ],
+              "nominal_intervals_cover_full_reference_envelope": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "nominal_jackknife_t_halfwidths_nats": [
+                0.026113489390482882,
+                0.024954801395148832,
+                0.03007080566527601,
+                0.027221684168134957
+              ],
+              "three_start_family_point_estimates_in_preregistered_order": [
+                0.01474587331129018,
+                0.0010169453085474012,
+                -0.011626297324409118
+              ],
+              "time_half_symmetric_stepping_stone": [
+                -0.0029336293485831,
+                0.005688740765008415
+              ]
+            },
+            {
+              "contrast_points_nats": [
+                -0.005818133852784846,
+                -0.006810405108529705,
+                -0.004825862597039987,
+                -0.006420717592592495
+              ],
+              "empirical_knot_TIs_left_right_rectangles_diagnostic_only": [
+                -0.28280729166666674,
+                0.271201388888889
+              ],
+              "exact_TI_quadrature_bracket_scope": "With true means, logZ convexity puts the exact integral between rectangles. Width equals the endpoint derivative gap divided by 16. These rectangles use empirical means, so provide no finite equilibrium bound.",
+              "finite_coverage_scope": "Independent seeds support between-replica dispersion. Coupled within-replica draws, nonstationary starts and nonlinear log mean estimates admit bias. No verified equilibration or finite-sample qualifying interval.",
+              "method_order": [
+                "symmetric_stepping_stone",
+                "forward_stepping_stone",
+                "reverse_stepping_stone",
+                "composite_Simpson_TI"
+              ],
+              "minimum_maximum_adjacent_exchange_fraction": [
+                0.8844444444444445,
+                0.9071111111111111
+              ],
+              "nominal_independent_replica_jackknife_t_intervals_nats": [
+                [
+                  -0.023118394766933045,
+                  0.011482127061363354
+                ],
+                [
+                  -0.02348523414067086,
+                  0.009864423923611452
+                ],
+                [
+                  -0.024055018702210284,
+                  0.01440329350813031
+                ],
+                [
+                  -0.02589185993616565,
+                  0.013050424750980661
+                ]
+              ],
+              "nominal_intervals_cover_full_reference_envelope": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "nominal_jackknife_t_halfwidths_nats": [
+                0.0173002609141482,
+                0.016674829032141156,
+                0.019229156105170297,
+                0.019471142343573156
+              ],
+              "three_start_family_point_estimates_in_preregistered_order": [
+                -0.029414219048867374,
+                0.018557113568367978,
+                -0.0065921286117527345
+              ],
+              "time_half_symmetric_stepping_stone": [
+                -0.002994054561360482,
+                -0.008641747084768614
+              ]
+            },
+            {
+              "contrast_points_nats": [
+                0.014839460322777609,
+                0.015207397334239925,
+                0.014471523311315293,
+                0.020262731481481427
+              ],
+              "empirical_knot_TIs_left_right_rectangles_diagnostic_only": [
+                -0.26341145833333335,
+                0.29238368055555564
+              ],
+              "exact_TI_quadrature_bracket_scope": "With true means, logZ convexity puts the exact integral between rectangles. Width equals the endpoint derivative gap divided by 16. These rectangles use empirical means, so provide no finite equilibrium bound.",
+              "finite_coverage_scope": "Independent seeds support between-replica dispersion. Coupled within-replica draws, nonstationary starts and nonlinear log mean estimates admit bias. No verified equilibration or finite-sample qualifying interval.",
+              "method_order": [
+                "symmetric_stepping_stone",
+                "forward_stepping_stone",
+                "reverse_stepping_stone",
+                "composite_Simpson_TI"
+              ],
+              "minimum_maximum_adjacent_exchange_fraction": [
+                0.882,
+                0.9115555555555556
+              ],
+              "nominal_independent_replica_jackknife_t_intervals_nats": [
+                [
+                  -0.006410471188032129,
+                  0.03608939183358735
+                ],
+                [
+                  -0.007812920983018331,
+                  0.038227715651498184
+                ],
+                [
+                  -0.006353611248089381,
+                  0.035296657870719964
+                ],
+                [
+                  -0.002284690535383962,
+                  0.04281015349834681
+                ]
+              ],
+              "nominal_intervals_cover_full_reference_envelope": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "nominal_jackknife_t_halfwidths_nats": [
+                0.021249931510809738,
+                0.023020318317258256,
+                0.020825134559404674,
+                0.02254742201686539
+              ],
+              "three_start_family_point_estimates_in_preregistered_order": [
+                0.02559963123112946,
+                0.011804529232028182,
+                0.007121299861121699
+              ],
+              "time_half_symmetric_stepping_stone": [
+                0.009949677453793604,
+                0.019730105504087048
+              ]
+            }
+          ],
+          "complete_cell_CPU_s": 3.0413249600000043,
+          "complete_cell_wall_s": 3.0959797440009424,
+          "g": 1.05,
+          "length": 13,
+          "reference": {
+            "abs_difference_from_independent_C_numerical_control": 8.673617379884035e-19,
+            "g": 1.05,
+            "halfwidth_nats": 8.122826872930533e-10,
+            "length": 13,
+            "normalized_imaginary_trace_errors": [
+              0.0,
+              3.849941405683576e-20,
+              1.4098906514954503e-23,
+              0.0
+            ],
+            "numerically_certified_interval_nats": [
+              -0.002186181880897021,
+              -0.0021861802563316463
+            ],
+            "point_nats": -0.0021861810686143106,
+            "positive_majorant_log_entry_lower_bound_through_power_13": -311.57149252985886,
+            "relative_abs_error_to_positive_trace": 4.055408004117077e-11,
+            "seam_count": 8,
+            "sector_size": 216,
+            "width": 4
+          },
+          "total_site_updates": 39780000,
+          "w": 4
+        },
+        {
+          "batches": [
+            {
+              "contrast_points_nats": [
+                -0.013080355559944495,
+                -0.014311506009117514,
+                -0.011849205110771477,
+                -0.011050925925925936
+              ],
+              "empirical_knot_TIs_left_right_rectangles_diagnostic_only": [
+                -0.1902233796296296,
+                0.16424884259259254
+              ],
+              "exact_TI_quadrature_bracket_scope": "With true means, logZ convexity puts the exact integral between rectangles. Width equals the endpoint derivative gap divided by 16. These rectangles use empirical means, so provide no finite equilibrium bound.",
+              "finite_coverage_scope": "Independent seeds support between-replica dispersion. Coupled within-replica draws, nonstationary starts and nonlinear log mean estimates admit bias. No verified equilibration or finite-sample qualifying interval.",
+              "method_order": [
+                "symmetric_stepping_stone",
+                "forward_stepping_stone",
+                "reverse_stepping_stone",
+                "composite_Simpson_TI"
+              ],
+              "minimum_maximum_adjacent_exchange_fraction": [
+                0.9095555555555556,
+                0.9244444444444444
+              ],
+              "nominal_independent_replica_jackknife_t_intervals_nats": [
+                [
+                  -0.029774905443149962,
+                  0.003614194323260971
+                ],
+                [
+                  -0.032831811347520896,
+                  0.004208799329285869
+                ],
+                [
+                  -0.027607533366192347,
+                  0.003909123144649394
+                ],
+                [
+                  -0.03057516162312369,
+                  0.008473309771271819
+                ]
+              ],
+              "nominal_intervals_cover_full_reference_envelope": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "nominal_jackknife_t_halfwidths_nats": [
+                0.016694549883205467,
+                0.018520305338403383,
+                0.01575832825542087,
+                0.019524235697197755
+              ],
+              "three_start_family_point_estimates_in_preregistered_order": [
+                -0.013383964303982615,
+                -0.01158666230906158,
+                -0.01425702939031831
+              ],
+              "time_half_symmetric_stepping_stone": [
+                -0.021213019698019864,
+                -0.0049576561015504395
+              ]
+            },
+            {
+              "contrast_points_nats": [
+                0.003863998459557816,
+                0.006619250288868506,
+                0.001108746630247126,
+                0.008037037037037
+              ],
+              "empirical_knot_TIs_left_right_rectangles_diagnostic_only": [
+                -0.1699849537037037,
+                0.1772928240740741
+              ],
+              "exact_TI_quadrature_bracket_scope": "With true means, logZ convexity puts the exact integral between rectangles. Width equals the endpoint derivative gap divided by 16. These rectangles use empirical means, so provide no finite equilibrium bound.",
+              "finite_coverage_scope": "Independent seeds support between-replica dispersion. Coupled within-replica draws, nonstationary starts and nonlinear log mean estimates admit bias. No verified equilibration or finite-sample qualifying interval.",
+              "method_order": [
+                "symmetric_stepping_stone",
+                "forward_stepping_stone",
+                "reverse_stepping_stone",
+                "composite_Simpson_TI"
+              ],
+              "minimum_maximum_adjacent_exchange_fraction": [
+                0.9106666666666666,
+                0.9255555555555556
+              ],
+              "nominal_independent_replica_jackknife_t_intervals_nats": [
+                [
+                  -0.021032371320252777,
+                  0.02876036823936841
+                ],
+                [
+                  -0.01989827615624986,
+                  0.03313677673398687
+                ],
+                [
+                  -0.02271407122496137,
+                  0.024931564485455623
+                ],
+                [
+                  -0.016311026913325817,
+                  0.032385100987399815
+                ]
+              ],
+              "nominal_intervals_cover_full_reference_envelope": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "nominal_jackknife_t_halfwidths_nats": [
+                0.024896369779810593,
+                0.026517526445118365,
+                0.023822817855208497,
+                0.024348063950362816
+              ],
+              "three_start_family_point_estimates_in_preregistered_order": [
+                0.012424892526673753,
+                0.007243061499574377,
+                -0.008068677203729141
+              ],
+              "time_half_symmetric_stepping_stone": [
+                -0.0032180341591274975,
+                0.010946821258108558
+              ]
+            },
+            {
+              "contrast_points_nats": [
+                0.004191709156060847,
+                0.0075624780032400585,
+                0.0008209403088816347,
+                0.004790895061728473
+              ],
+              "empirical_knot_TIs_left_right_rectangles_diagnostic_only": [
+                -0.16842939814814817,
+                0.17661226851851847
+              ],
+              "exact_TI_quadrature_bracket_scope": "With true means, logZ convexity puts the exact integral between rectangles. Width equals the endpoint derivative gap divided by 16. These rectangles use empirical means, so provide no finite equilibrium bound.",
+              "finite_coverage_scope": "Independent seeds support between-replica dispersion. Coupled within-replica draws, nonstationary starts and nonlinear log mean estimates admit bias. No verified equilibration or finite-sample qualifying interval.",
+              "method_order": [
+                "symmetric_stepping_stone",
+                "forward_stepping_stone",
+                "reverse_stepping_stone",
+                "composite_Simpson_TI"
+              ],
+              "minimum_maximum_adjacent_exchange_fraction": [
+                0.9106666666666666,
+                0.9251111111111111
+              ],
+              "nominal_independent_replica_jackknife_t_intervals_nats": [
+                [
+                  -0.01580464580078817,
+                  0.024188064112909864
+                ],
+                [
+                  -0.013886860054406723,
+                  0.02901181606088684
+                ],
+                [
+                  -0.017820743480054232,
+                  0.019462624097817502
+                ],
+                [
+                  -0.017607484403126445,
+                  0.02718927452658339
+                ]
+              ],
+              "nominal_intervals_cover_full_reference_envelope": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "nominal_jackknife_t_halfwidths_nats": [
+                0.019996354956849018,
+                0.02144933805764678,
+                0.018641683788935867,
+                0.022398379464854918
+              ],
+              "three_start_family_point_estimates_in_preregistered_order": [
+                -0.017954682613930323,
+                0.018392940492333032,
+                0.012143512793065941
+              ],
+              "time_half_symmetric_stepping_stone": [
+                0.011867584058092934,
+                -0.003483780226526012
+              ]
+            },
+            {
+              "contrast_points_nats": [
+                -0.012049174448353767,
+                -0.014852572285907972,
+                -0.009245776610799561,
+                -0.011807098765432086
+              ],
+              "empirical_knot_TIs_left_right_rectangles_diagnostic_only": [
+                -0.18938888888888877,
+                0.1649699074074074
+              ],
+              "exact_TI_quadrature_bracket_scope": "With true means, logZ convexity puts the exact integral between rectangles. Width equals the endpoint derivative gap divided by 16. These rectangles use empirical means, so provide no finite equilibrium bound.",
+              "finite_coverage_scope": "Independent seeds support between-replica dispersion. Coupled within-replica draws, nonstationary starts and nonlinear log mean estimates admit bias. No verified equilibration or finite-sample qualifying interval.",
+              "method_order": [
+                "symmetric_stepping_stone",
+                "forward_stepping_stone",
+                "reverse_stepping_stone",
+                "composite_Simpson_TI"
+              ],
+              "minimum_maximum_adjacent_exchange_fraction": [
+                0.91,
+                0.9226666666666666
+              ],
+              "nominal_independent_replica_jackknife_t_intervals_nats": [
+                [
+                  -0.027166432958427737,
+                  0.0030680840617202023
+                ],
+                [
+                  -0.02953305659559364,
+                  -0.0001720879762223057
+                ],
+                [
+                  -0.02567380381799611,
+                  0.0071822505963969885
+                ],
+                [
+                  -0.028971306294828685,
+                  0.005357108763964514
+                ]
+              ],
+              "nominal_intervals_cover_full_reference_envelope": [
+                true,
+                false,
+                true,
+                true
+              ],
+              "nominal_jackknife_t_halfwidths_nats": [
+                0.015117258510073969,
+                0.014680484309685667,
+                0.01642802720719655,
+                0.0171642075293966
+              ],
+              "three_start_family_point_estimates_in_preregistered_order": [
+                -0.002930990232716507,
+                -0.01361135950352127,
+                -0.019610941084774625
+              ],
+              "time_half_symmetric_stepping_stone": [
+                -0.0020820310437276446,
+                -0.02201242441428264
+              ]
+            },
+            {
+              "contrast_points_nats": [
+                0.009743929974280835,
+                0.01147544351239621,
+                0.00801241643616546,
+                0.010216435185185085
+              ],
+              "empirical_knot_TIs_left_right_rectangles_diagnostic_only": [
+                -0.16385995370370365,
+                0.18404166666666666
+              ],
+              "exact_TI_quadrature_bracket_scope": "With true means, logZ convexity puts the exact integral between rectangles. Width equals the endpoint derivative gap divided by 16. These rectangles use empirical means, so provide no finite equilibrium bound.",
+              "finite_coverage_scope": "Independent seeds support between-replica dispersion. Coupled within-replica draws, nonstationary starts and nonlinear log mean estimates admit bias. No verified equilibration or finite-sample qualifying interval.",
+              "method_order": [
+                "symmetric_stepping_stone",
+                "forward_stepping_stone",
+                "reverse_stepping_stone",
+                "composite_Simpson_TI"
+              ],
+              "minimum_maximum_adjacent_exchange_fraction": [
+                0.9028888888888889,
+                0.9277777777777778
+              ],
+              "nominal_independent_replica_jackknife_t_intervals_nats": [
+                [
+                  -0.010919513341521081,
+                  0.03040737329008275
+                ],
+                [
+                  -0.010078097335377224,
+                  0.03302898436016964
+                ],
+                [
+                  -0.012206667844950402,
+                  0.02823150071728132
+                ],
+                [
+                  -0.010920946406752785,
+                  0.031353816777122956
+                ]
+              ],
+              "nominal_intervals_cover_full_reference_envelope": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "nominal_jackknife_t_halfwidths_nats": [
+                0.020663443315801916,
+                0.021553540847773434,
+                0.02021908428111586,
+                0.02113738159193787
+              ],
+              "three_start_family_point_estimates_in_preregistered_order": [
+                0.013904429423926584,
+                -0.00045751528643819817,
+                0.01578753946045247
+              ],
+              "time_half_symmetric_stepping_stone": [
+                0.011296049043010042,
+                0.008193597060494245
+              ]
+            }
+          ],
+          "complete_cell_CPU_s": 3.8173766080000036,
+          "complete_cell_wall_s": 3.9013098839932354,
+          "g": 0.7,
+          "length": 13,
+          "reference": {
+            "abs_difference_from_independent_C_numerical_control": null,
+            "g": 0.7,
+            "halfwidth_nats": 4.802689678688382e-09,
+            "length": 13,
+            "normalized_imaginary_trace_errors": [
+              0.0,
+              6.4092252236839615e-22,
+              3.259900524741598e-27,
+              0.0
+            ],
+            "numerically_certified_interval_nats": [
+              -5.65098377648465e-06,
+              -5.641378397127273e-06
+            ],
+            "point_nats": -5.646181086713756e-06,
+            "positive_majorant_log_entry_lower_bound_through_power_13": -289.45322911333386,
+            "relative_abs_error_to_positive_trace": 2.40074480272746e-10,
+            "seam_count": 10,
+            "sector_size": 1296,
+            "width": 5
+          },
+          "total_site_updates": 49725000,
+          "w": 5
+        },
+        {
+          "batches": [
+            {
+              "contrast_points_nats": [
+                0.008817780014547527,
+                0.010388670600991357,
+                0.007246889428103698,
+                0.013161458333333357
+              ],
+              "empirical_knot_TIs_left_right_rectangles_diagnostic_only": [
+                -0.3073315972222222,
+                0.3241388888888891
+              ],
+              "exact_TI_quadrature_bracket_scope": "With true means, logZ convexity puts the exact integral between rectangles. Width equals the endpoint derivative gap divided by 16. These rectangles use empirical means, so provide no finite equilibrium bound.",
+              "finite_coverage_scope": "Independent seeds support between-replica dispersion. Coupled within-replica draws, nonstationary starts and nonlinear log mean estimates admit bias. No verified equilibration or finite-sample qualifying interval.",
+              "method_order": [
+                "symmetric_stepping_stone",
+                "forward_stepping_stone",
+                "reverse_stepping_stone",
+                "composite_Simpson_TI"
+              ],
+              "minimum_maximum_adjacent_exchange_fraction": [
+                0.8793333333333333,
+                0.8991111111111111
+              ],
+              "nominal_independent_replica_jackknife_t_intervals_nats": [
+                [
+                  -0.012306704641100296,
+                  0.02994226467019535
+                ],
+                [
+                  -0.011861492135039297,
+                  0.032638833337022014
+                ],
+                [
+                  -0.014253424392821987,
+                  0.028747203249029383
+                ],
+                [
+                  -0.011119329366725434,
+                  0.03744224603339215
+                ]
+              ],
+              "nominal_intervals_cover_full_reference_envelope": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "nominal_jackknife_t_halfwidths_nats": [
+                0.021124484655647823,
+                0.022250162736030654,
+                0.021500313820925685,
+                0.02428078770005879
+              ],
+              "three_start_family_point_estimates_in_preregistered_order": [
+                -0.007702816409599744,
+                0.03543228464517112,
+                -0.00128638443593726
+              ],
+              "time_half_symmetric_stepping_stone": [
+                0.013628678021612883,
+                0.00401447332735716
+              ]
+            },
+            {
+              "contrast_points_nats": [
+                0.002479931861724627,
+                0.0069667944974153295,
+                -0.0020069307739660758,
+                0.009957175925926006
+              ],
+              "empirical_knot_TIs_left_right_rectangles_diagnostic_only": [
+                -0.31264236111111116,
+                0.31684722222222217
+              ],
+              "exact_TI_quadrature_bracket_scope": "With true means, logZ convexity puts the exact integral between rectangles. Width equals the endpoint derivative gap divided by 16. These rectangles use empirical means, so provide no finite equilibrium bound.",
+              "finite_coverage_scope": "Independent seeds support between-replica dispersion. Coupled within-replica draws, nonstationary starts and nonlinear log mean estimates admit bias. No verified equilibration or finite-sample qualifying interval.",
+              "method_order": [
+                "symmetric_stepping_stone",
+                "forward_stepping_stone",
+                "reverse_stepping_stone",
+                "composite_Simpson_TI"
+              ],
+              "minimum_maximum_adjacent_exchange_fraction": [
+                0.8751111111111111,
+                0.8971111111111111
+              ],
+              "nominal_independent_replica_jackknife_t_intervals_nats": [
+                [
+                  -0.01688940896800393,
+                  0.021849272691453182
+                ],
+                [
+                  -0.014594852475396377,
+                  0.028528441470227036
+                ],
+                [
+                  -0.020338884701660873,
+                  0.01632502315372872
+                ],
+                [
+                  -0.010421572407790415,
+                  0.030335924259642426
+                ]
+              ],
+              "nominal_intervals_cover_full_reference_envelope": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "nominal_jackknife_t_halfwidths_nats": [
+                0.019369340829728555,
+                0.021561646972811706,
+                0.018331953927694798,
+                0.02037874833371642
+              ],
+              "three_start_family_point_estimates_in_preregistered_order": [
+                0.0029320156972239553,
+                0.012098848794162287,
+                -0.007593350476981342
+              ],
+              "time_half_symmetric_stepping_stone": [
+                -0.015034539878803821,
+                0.01996575270247325
+              ]
+            },
+            {
+              "contrast_points_nats": [
+                -0.007088030926878042,
+                -0.008641692681018887,
+                -0.005534369172737197,
+                -0.006181712962962771
+              ],
+              "empirical_knot_TIs_left_right_rectangles_diagnostic_only": [
+                -0.325925347222222,
+                0.31056423611111117
+              ],
+              "exact_TI_quadrature_bracket_scope": "With true means, logZ convexity puts the exact integral between rectangles. Width equals the endpoint derivative gap divided by 16. These rectangles use empirical means, so provide no finite equilibrium bound.",
+              "finite_coverage_scope": "Independent seeds support between-replica dispersion. Coupled within-replica draws, nonstationary starts and nonlinear log mean estimates admit bias. No verified equilibration or finite-sample qualifying interval.",
+              "method_order": [
+                "symmetric_stepping_stone",
+                "forward_stepping_stone",
+                "reverse_stepping_stone",
+                "composite_Simpson_TI"
+              ],
+              "minimum_maximum_adjacent_exchange_fraction": [
+                0.8806666666666667,
+                0.8973333333333333
+              ],
+              "nominal_independent_replica_jackknife_t_intervals_nats": [
+                [
+                  -0.029762368130396115,
+                  0.015586306276640031
+                ],
+                [
+                  -0.035167358596819756,
+                  0.017883973234781986
+                ],
+                [
+                  -0.0254038713053645,
+                  0.014335132959890105
+                ],
+                [
+                  -0.035371074374511924,
+                  0.023007648448586385
+                ]
+              ],
+              "nominal_intervals_cover_full_reference_envelope": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "nominal_jackknife_t_halfwidths_nats": [
+                0.022674337203518073,
+                0.026525665915800873,
+                0.019869502132627302,
+                0.029189361411549156
+              ],
+              "three_start_family_point_estimates_in_preregistered_order": [
+                0.012825491402309153,
+                -0.03349418956812794,
+                -0.00062206057144365
+              ],
+              "time_half_symmetric_stepping_stone": [
+                0.007875943648430417,
+                -0.022064632160731013
+              ]
+            },
+            {
+              "contrast_points_nats": [
+                0.006476657145850329,
+                0.0026023463791448043,
+                0.010350967912555853,
+                0.007340277777777886
+              ],
+              "empirical_knot_TIs_left_right_rectangles_diagnostic_only": [
+                -0.3156562499999998,
+                0.3290243055555556
+              ],
+              "exact_TI_quadrature_bracket_scope": "With true means, logZ convexity puts the exact integral between rectangles. Width equals the endpoint derivative gap divided by 16. These rectangles use empirical means, so provide no finite equilibrium bound.",
+              "finite_coverage_scope": "Independent seeds support between-replica dispersion. Coupled within-replica draws, nonstationary starts and nonlinear log mean estimates admit bias. No verified equilibration or finite-sample qualifying interval.",
+              "method_order": [
+                "symmetric_stepping_stone",
+                "forward_stepping_stone",
+                "reverse_stepping_stone",
+                "composite_Simpson_TI"
+              ],
+              "minimum_maximum_adjacent_exchange_fraction": [
+                0.8768888888888889,
+                0.8946666666666667
+              ],
+              "nominal_independent_replica_jackknife_t_intervals_nats": [
+                [
+                  -0.03831742461415229,
+                  0.051270738905852944
+                ],
+                [
+                  -0.046366033796116375,
+                  0.051570726554405984
+                ],
+                [
+                  -0.030571263493788838,
+                  0.05127319931890054
+                ],
+                [
+                  -0.037076684025902695,
+                  0.05175723958145846
+                ]
+              ],
+              "nominal_intervals_cover_full_reference_envelope": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "nominal_jackknife_t_halfwidths_nats": [
+                0.044794081760002616,
+                0.04896838017526118,
+                0.04092223140634469,
+                0.04441696180368058
+              ],
+              "three_start_family_point_estimates_in_preregistered_order": [
+                -0.03837861028560041,
+                0.05510256882273906,
+                0.002743045743037298
+              ],
+              "time_half_symmetric_stepping_stone": [
+                0.004553089577801095,
+                0.00839973213549633
+              ]
+            },
+            {
+              "contrast_points_nats": [
+                0.012587995801938812,
+                0.011116185944203938,
+                0.014059805659673685,
+                0.016507523148148424
+              ],
+              "empirical_knot_TIs_left_right_rectangles_diagnostic_only": [
+                -0.3069184027777776,
+                0.3329131944444447
+              ],
+              "exact_TI_quadrature_bracket_scope": "With true means, logZ convexity puts the exact integral between rectangles. Width equals the endpoint derivative gap divided by 16. These rectangles use empirical means, so provide no finite equilibrium bound.",
+              "finite_coverage_scope": "Independent seeds support between-replica dispersion. Coupled within-replica draws, nonstationary starts and nonlinear log mean estimates admit bias. No verified equilibration or finite-sample qualifying interval.",
+              "method_order": [
+                "symmetric_stepping_stone",
+                "forward_stepping_stone",
+                "reverse_stepping_stone",
+                "composite_Simpson_TI"
+              ],
+              "minimum_maximum_adjacent_exchange_fraction": [
+                0.874,
+                0.9011111111111111
+              ],
+              "nominal_independent_replica_jackknife_t_intervals_nats": [
+                [
+                  -0.015468512252009202,
+                  0.040644503855886825
+                ],
+                [
+                  -0.017223238799757533,
+                  0.03945561068816541
+                ],
+                [
+                  -0.014986542401328174,
+                  0.04310615372067554
+                ],
+                [
+                  -0.012736821269395935,
+                  0.045751867565692786
+                ]
+              ],
+              "nominal_intervals_cover_full_reference_envelope": [
+                true,
+                true,
+                true,
+                true
+              ],
+              "nominal_jackknife_t_halfwidths_nats": [
+                0.028056508053948014,
+                0.02833942474396147,
+                0.02904634806100186,
+                0.02924434441754436
+              ],
+              "three_start_family_point_estimates_in_preregistered_order": [
+                0.03421792861795636,
+                0.0004131783499817798,
+                0.003105511983111542
+              ],
+              "time_half_symmetric_stepping_stone": [
+                -0.017803336581772022,
+                0.04301481403356122
+              ]
+            }
+          ],
+          "complete_cell_CPU_s": 3.793099168000012,
+          "complete_cell_wall_s": 3.8670983430056367,
+          "g": 1.05,
+          "length": 13,
+          "reference": {
+            "abs_difference_from_independent_C_numerical_control": null,
+            "g": 1.05,
+            "halfwidth_nats": 4.802689916469588e-09,
+            "length": 13,
+            "normalized_imaginary_trace_errors": [
+              0.0,
+              4.04099305335329e-21,
+              9.865705696663305e-25,
+              0.0
+            ],
+            "numerically_certified_interval_nats": [
+              -0.00027102181129352545,
+              -0.0002710122059136925
+            ],
+            "point_nats": -0.0002710170086036337,
+            "positive_majorant_log_entry_lower_bound_through_power_13": -379.07939958121517,
+            "relative_abs_error_to_positive_trace": 2.40074480272746e-10,
+            "seam_count": 10,
+            "sector_size": 1296,
+            "width": 5
+          },
+          "total_site_updates": 49725000,
+          "w": 5
+        }
+      ],
+      "process_max_RSS_KiB": 366560,
+      "qualification_scope": "Finite-width arithmetic bounds are deterministic and model-specific. Nominal coverage checks across heterogeneous smaller cells do not establish full-width confidence or cost. No GPU or device output.",
+      "total_audit_CPU_s_excluding_imports_build_and_serialization": 68.858018304,
+      "total_audit_wall_s_same_scope": 70.38047650799854,
+      "transfer_cap_failures": []
+    },
+    "frozen_design": {
+      "contract": "Clock6 periodic rectangular strip, x length L and y width W, same homogeneous AF g*cos and pi phase change on exactly 2W x-wrap edges. Scalar log Z_pi/Z_0. Preserve the two precision goals +/-0.10 and +/-0.20, separate from nominal intervals.",
+      "diagnostics": {
+        "batches_per_cell": 5,
+        "burn_sweeps": 400,
+        "cells_W_L_g": [
+          [
+            3,
+            3,
+            "0.70"
+          ],
+          [
+            3,
+            13,
+            "0.70"
+          ],
+          [
+            4,
+            7,
+            "0.70"
+          ],
+          [
+            4,
+            13,
+            "1.05"
+          ],
+          [
+            5,
+            13,
+            "0.70"
+          ],
+          [
+            5,
+            13,
+            "1.05"
+          ]
+        ],
+        "independent_replicas_per_batch": 9,
+        "measurement": "Use the fixed Wave32 symmetric forward/reverse stepping-stone ratio and Simpson TI, complete batches and their nominal jackknife confidence, report exact-reference coverage only on these independent verification batches. No post-result choices or retuning.",
+        "points": 17,
+        "sample_sweeps": 600,
+        "seed_domain": "triangle6/a/wave33/20261227/v1",
+        "start_families": [
+          "random uniform",
+          "helical modulo six",
+          "helical plus 3 in the second half of x"
+        ]
+      },
+      "exact": {
+        "arithmetic_proof": "Use nonnegative zero-sector majorant for Fourier input, complex matrix multiplications and traces; bound errors relative to its own positive trace, not an absolute count. Keep exact direct W3 controls and independently matched C rows.",
+        "couplings": [
+          "0.35",
+          "0.70",
+          "1.05"
+        ],
+        "lengths": [
+          3,
+          7,
+          13
+        ],
+        "max_sector_dimension": 1296,
+        "max_sector_transfer_CPU_s": 90,
+        "widths": [
+          3,
+          4,
+          5
+        ]
+      },
+      "full_size": "Use computational representation limits and explicit valid or failed bias screens. No transfer of finite strip outcomes to the 13x13 certificate, elapsed cost, or optical performance.",
+      "resources": "Single CPU core, no GPU or laboratory operation. Respect sector and fixed sampler caps. Record all earned references and failure if any."
+    },
+    "gate_status": "Finite arithmetic certificates and held-out sampling diagnostics leave full-width equilibrium bias and physical measurement unresolved. Neither gate advances.",
     "independent_finite_periodic_shift_sector_preflight": {
       "cases": [
         {
@@ -90378,12 +93353,1306 @@
       "enumeration_reference_sha256": "9b848dfc32398eed4afed94795b81e8f37ab453c4d8e3b115ff64c308ec31108",
       "scope": "Model arithmetic in double precision on small-width periodic tori. Width trends are diagnostics. No interval certification or inference on width 13."
     },
+    "independent_positive_transfer_and_transport_challenge": {
+      "coverage_planning": {
+        "eighteen_prespecified_contexts_each_zero_failures_family_adjusted": 115,
+        "experimental_coverage_measured": false,
+        "one_context_zero_failures_releases_for_95_coverage_with_95_confidence": 59
+      },
+      "full_size_proof_scope_and_counterexample": {
+        "K6_full_width13_exact_rotation_sector_dimension": 2176782336,
+        "firm_full_width_odd_over_even_bound_sufficient_for_zero_center_at_point_10_nats": 0.04995837495787998,
+        "firm_full_width_odd_over_even_bound_sufficient_for_zero_center_at_point_20_nats": 0.09966799462495582,
+        "synthetic_unseen_sector": {
+          "base_unseen_relative_mass": 0.0009118819655545162,
+          "g": 0.7,
+          "ordinary_sector_log_ratio": 0.0,
+          "true_log_ratio": 0.692235714106171,
+          "twist_unseen_relative_mass": 1.0,
+          "unseen_sector_seam_cosine_sum": 5.0
+        }
+      },
+      "matched_positive_transfer_rows": [
+        {
+          "g": 0.35,
+          "rows": [
+            {
+              "conditional_IEEE_roundoff_log_interval": [
+                0.0087907044581869,
+                0.008790704458277497
+              ],
+              "length": 3,
+              "odd_over_even_interval": [
+                -0.004395323924576639,
+                -0.004395323924531341
+              ],
+              "peer_odd_sector_terms_cancellation_condition": 1.0,
+              "peer_reported_log_ratio": 0.00879070445823219,
+              "positive_vs_fourier_abs_delta": 7.979727989493313e-17,
+              "q_positive_trace": 0.00879070445823211,
+              "sector_dimension": 36
+            },
+            {
+              "conditional_IEEE_roundoff_log_interval": [
+                0.0002910368894328567,
+                0.00029103688966911225
+              ],
+              "length": 7,
+              "odd_over_even_interval": [
+                -0.0001455184438074085,
+                -0.0001455184436892807
+              ],
+              "peer_odd_sector_terms_cancellation_condition": 1.0,
+              "peer_reported_log_ratio": 0.00029103688955104003,
+              "positive_vs_fourier_abs_delta": 1.1568437180420332e-16,
+              "q_positive_trace": 0.00029103688955092435,
+              "sector_dimension": 36
+            },
+            {
+              "conditional_IEEE_roundoff_log_interval": [
+                6.641304461143281e-08,
+                6.641349935878373e-08
+              ],
+              "length": 13,
+              "odd_over_even_interval": [
+                -3.3206749679391856e-08,
+                -3.32065223057164e-08
+              ],
+              "peer_odd_sector_terms_cancellation_condition": 1.0,
+              "peer_reported_log_ratio": 6.641327189772434e-08,
+              "positive_vs_fourier_abs_delta": 1.1033140151024196e-16,
+              "q_positive_trace": 6.641327200805574e-08,
+              "sector_dimension": 36
+            }
+          ],
+          "width": 3
+        },
+        {
+          "g": 0.7,
+          "rows": [
+            {
+              "conditional_IEEE_roundoff_log_interval": [
+                -0.19353182630721621,
+                -0.19353182630712557
+              ],
+              "length": 3,
+              "odd_over_even_interval": [
+                0.096465012990692,
+                0.09646501299073691
+              ],
+              "peer_odd_sector_terms_cancellation_condition": 1.0030559586037122,
+              "peer_reported_log_ratio": -0.19353182630717056,
+              "positive_vs_fourier_abs_delta": 3.3306690738754696e-16,
+              "q_positive_trace": -0.1935318263071709,
+              "sector_dimension": 36
+            },
+            {
+              "conditional_IEEE_roundoff_log_interval": [
+                0.0076556472545559594,
+                0.007655647254792217
+              ],
+              "length": 7,
+              "odd_over_even_interval": [
+                -0.003827804932116867,
+                -0.00382780493199874
+              ],
+              "peer_odd_sector_terms_cancellation_condition": 1.0,
+              "peer_reported_log_ratio": 0.007655647254674084,
+              "positive_vs_fourier_abs_delta": 3.469446951953614e-17,
+              "q_positive_trace": 0.007655647254674118,
+              "sector_dimension": 36
+            },
+            {
+              "conditional_IEEE_roundoff_log_interval": [
+                1.9795049001669397e-05,
+                1.9795049456416755e-05
+              ],
+              "double_seam_log_ratio": 0.0,
+              "length": 13,
+              "odd_over_even_interval": [
+                -9.897524727885187e-06,
+                -9.897524500511508e-06
+              ],
+              "one_missing_seam_bond_bias": 0.15839911658968797,
+              "one_missing_seam_bond_log_ratio": 0.15841891163891708,
+              "peer_odd_sector_terms_cancellation_condition": 1.0,
+              "peer_reported_log_ratio": 1.979504922907525e-05,
+              "positive_vs_fourier_abs_delta": 3.2498960120252995e-17,
+              "q_positive_trace": 1.979504922910775e-05,
+              "relocated_log_ratio": 1.979504922910775e-05,
+              "sector_dimension": 36
+            }
+          ],
+          "width": 3
+        },
+        {
+          "g": 1.05,
+          "rows": [
+            {
+              "conditional_IEEE_roundoff_log_interval": [
+                -0.7759281851386145,
+                -0.7759281851385237
+              ],
+              "length": 3,
+              "odd_over_even_interval": [
+                0.36960376366363074,
+                0.36960376366367
+              ],
+              "peer_odd_sector_terms_cancellation_condition": 1.0,
+              "peer_reported_log_ratio": -0.7759281851385694,
+              "positive_vs_fourier_abs_delta": 3.3306690738754696e-16,
+              "q_positive_trace": -0.7759281851385691,
+              "sector_dimension": 36
+            },
+            {
+              "conditional_IEEE_roundoff_log_interval": [
+                0.04599360531664912,
+                0.045993605316885386
+              ],
+              "length": 7,
+              "odd_over_even_interval": [
+                -0.02299274954033379,
+                -0.02299274954021572
+              ],
+              "peer_odd_sector_terms_cancellation_condition": 1.0000047465084134,
+              "peer_reported_log_ratio": 0.04599360531676755,
+              "positive_vs_fourier_abs_delta": 1.942890293094024e-16,
+              "q_positive_trace": 0.045993605316767355,
+              "sector_dimension": 36
+            },
+            {
+              "conditional_IEEE_roundoff_log_interval": [
+                0.000714787331470672,
+                0.0007147873319254196
+              ],
+              "length": 13,
+              "odd_over_even_interval": [
+                -0.0003573936507460519,
+                -0.00035739365051867816
+              ],
+              "peer_odd_sector_terms_cancellation_condition": 1.000000000733276,
+              "peer_reported_log_ratio": 0.0007147873316982147,
+              "positive_vs_fourier_abs_delta": 2.5695591487906455e-16,
+              "q_positive_trace": 0.0007147873316979578,
+              "sector_dimension": 36
+            }
+          ],
+          "width": 3
+        },
+        {
+          "g": 0.35,
+          "rows": [
+            {
+              "conditional_IEEE_roundoff_log_interval": [
+                -0.00588212856275559,
+                -0.005882128562265314
+              ],
+              "length": 3,
+              "odd_over_even_interval": [
+                0.002941055801231446,
+                0.002941055801476582
+              ],
+              "peer_odd_sector_terms_cancellation_condition": 1.0033731984990282,
+              "peer_reported_log_ratio": -0.005882128562510419,
+              "positive_vs_fourier_abs_delta": 2.5153490401663703e-17,
+              "q_positive_trace": -0.005882128562510444,
+              "sector_dimension": 216
+            },
+            {
+              "conditional_IEEE_roundoff_log_interval": [
+                0.00045272154477402494,
+                0.00045272154604944926
+              ],
+              "length": 7,
+              "odd_over_even_interval": [
+                -0.0002263607691585431,
+                -0.00022636076852083098
+              ],
+              "peer_odd_sector_terms_cancellation_condition": 1.0,
+              "peer_reported_log_ratio": 0.0004527215454116126,
+              "positive_vs_fourier_abs_delta": 2.259477327459791e-16,
+              "q_positive_trace": 0.00045272154541183853,
+              "sector_dimension": 216
+            },
+            {
+              "conditional_IEEE_roundoff_log_interval": [
+                3.478638854464294e-08,
+                3.478884169343817e-08
+              ],
+              "length": 13,
+              "odd_over_even_interval": [
+                -1.7394420846719083e-08,
+                -1.7393194272321468e-08
+              ],
+              "peer_odd_sector_terms_cancellation_condition": 1.0,
+              "peer_reported_log_ratio": 3.4787615102468864e-08,
+              "positive_vs_fourier_abs_delta": 3.056799631575411e-17,
+              "q_positive_trace": 3.478761507190087e-08,
+              "sector_dimension": 216
+            }
+          ],
+          "width": 4
+        },
+        {
+          "g": 0.7,
+          "rows": [
+            {
+              "conditional_IEEE_roundoff_log_interval": [
+                -0.16952703887252482,
+                -0.1695270388720345
+              ],
+              "length": 3,
+              "odd_over_even_interval": [
+                0.08456109665707322,
+                0.08456109665731663
+              ],
+              "peer_odd_sector_terms_cancellation_condition": 1.010197206253875,
+              "peer_reported_log_ratio": -0.1695270388722798,
+              "positive_vs_fourier_abs_delta": 1.1102230246251565e-16,
+              "q_positive_trace": -0.16952703887227968,
+              "sector_dimension": 216
+            },
+            {
+              "conditional_IEEE_roundoff_log_interval": [
+                0.015569002677826146,
+                0.015569002679101574
+              ],
+              "length": 7,
+              "odd_over_even_interval": [
+                -0.007784344100428282,
+                -0.007784344099790607
+              ],
+              "peer_odd_sector_terms_cancellation_condition": 1.0,
+              "peer_reported_log_ratio": 0.015569002678463824,
+              "positive_vs_fourier_abs_delta": 0.0,
+              "q_positive_trace": 0.015569002678463824,
+              "sector_dimension": 216
+            },
+            {
+              "conditional_IEEE_roundoff_log_interval": [
+                -3.8526770708267866e-05,
+                -3.852676825511906e-05
+              ],
+              "double_seam_log_ratio": 2.2204460492503128e-16,
+              "length": 13,
+              "odd_over_even_interval": [
+                1.926338412517679e-05,
+                1.9263385351751195e-05
+              ],
+              "one_missing_seam_bond_bias": 0.18617559200464506,
+              "one_missing_seam_bond_log_ratio": 0.18613706523516338,
+              "peer_odd_sector_terms_cancellation_condition": 1.0000000000174412,
+              "peer_reported_log_ratio": -3.8526769481668464e-05,
+              "positive_vs_fourier_abs_delta": 1.2380233557068854e-17,
+              "q_positive_trace": -3.8526769481680844e-05,
+              "relocated_log_ratio": -3.8526769481569815e-05,
+              "sector_dimension": 216
+            }
+          ],
+          "width": 4
+        },
+        {
+          "g": 1.05,
+          "rows": [
+            {
+              "conditional_IEEE_roundoff_log_interval": [
+                -0.562889859668052,
+                -0.5628898596675616
+              ],
+              "length": 3,
+              "odd_over_even_interval": [
+                0.27424186802928624,
+                0.27424186802951306
+              ],
+              "peer_odd_sector_terms_cancellation_condition": 1.0372588353270098,
+              "peer_reported_log_ratio": -0.5628898596678068,
+              "positive_vs_fourier_abs_delta": 1.1102230246251565e-16,
+              "q_positive_trace": -0.5628898596678069,
+              "sector_dimension": 216
+            },
+            {
+              "conditional_IEEE_roundoff_log_interval": [
+                0.10007404314501406,
+                0.10007404314628951
+              ],
+              "length": 7,
+              "odd_over_even_interval": [
+                -0.04999530406281153,
+                -0.0499953040621754
+              ],
+              "peer_odd_sector_terms_cancellation_condition": 1.000040489597969,
+              "peer_reported_log_ratio": 0.10007404314565174,
+              "positive_vs_fourier_abs_delta": 5.551115123125783e-17,
+              "q_positive_trace": 0.1000740431456518,
+              "sector_dimension": 216
+            },
+            {
+              "conditional_IEEE_roundoff_log_interval": [
+                -0.0021861810698408177,
+                -0.002186181067387668
+              ],
+              "length": 13,
+              "odd_over_even_interval": [
+                0.0010930900983354248,
+                0.0010930900995619983
+              ],
+              "peer_odd_sector_terms_cancellation_condition": 1.000000016008942,
+              "peer_reported_log_ratio": -0.0021861810686143114,
+              "positive_vs_fourier_abs_delta": 8.933825901280557e-17,
+              "q_positive_trace": -0.002186181068614222,
+              "sector_dimension": 216
+            }
+          ],
+          "width": 4
+        }
+      ],
+      "peer_pins": {
+        "wave33_periodic_strip_preflight.json": "e15be37b1f8c9ab7bbd40ab8694f1e552fe7cd708c73b924ef9334d4a7b7a96d",
+        "wave33_periodic_strip_preflight.py": "f9ad3bd7d69c0c101d5ce2259aa8fb9c718464e42c26bd522e25ee110509500f"
+      },
+      "scope": "Finite transfer enclosures conditional on standard IEEE-754 positive GEMM arithmetic; independent exact input exponent brackets. No full-width extrapolation, device or sampler certificate.",
+      "transverse_open_width4_g_point7_control": [
+        {
+          "conditional_IEEE_roundoff_log_interval": [
+            0.014294679892183727,
+            0.014294679892674005
+          ],
+          "length": 3,
+          "odd_over_even_interval": [
+            -0.007147218242803541,
+            -0.007147218242558414
+          ],
+          "q_positive_trace": 0.014294679892428778,
+          "sector_dimension": 216
+        },
+        {
+          "conditional_IEEE_roundoff_log_interval": [
+            0.00019870358072252156,
+            0.00019870358199794582
+          ],
+          "length": 7,
+          "odd_over_even_interval": [
+            -9.935179067207973e-05,
+            -9.935179003436762e-05
+          ],
+          "q_positive_trace": 0.00019870358136017652,
+          "sector_dimension": 216
+        },
+        {
+          "conditional_IEEE_roundoff_log_interval": [
+            -3.5147190661341034e-06,
+            -3.5147166129853074e-06
+          ],
+          "double_seam_log_ratio": 0.0,
+          "length": 13,
+          "odd_over_even_interval": [
+            1.7573583064908446e-06,
+            1.7573595330652427e-06
+          ],
+          "one_missing_seam_bond_bias": 0.09674010756559026,
+          "one_missing_seam_bond_log_ratio": 0.09673659284775071,
+          "q_positive_trace": -3.514717839546555e-06,
+          "relocated_log_ratio": -3.514717839546555e-06,
+          "sector_dimension": 216
+        }
+      ]
+    },
     "next": "Use a bounded period-preserving width ladder with independent normalizer controls and predeclared repeated sampler diagnostics. Test whether measured bias and coverage on the finite controls are consistent with the nominal intervals. Require an independent bias bound for any full-width qualification.",
     "source_pins": {
       "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave33_periodic_strip_preflight.json": "e15be37b1f8c9ab7bbd40ab8694f1e552fe7cd708c73b924ef9334d4a7b7a96d",
       "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave33_periodic_strip_preflight.py": "f9ad3bd7d69c0c101d5ce2259aa8fb9c718464e42c26bd522e25ee110509500f"
     },
-    "status": "finite_periodic_strip_sampler_calibration_started"
+    "status": "finite_periodic_strip_certificates_and_sampler_diagnostics_replayed",
+    "verification": "Single-core finite strip and sampler replay matched deterministic arrays and nominal-coverage statistics. Independent positive-transfer challenge matched byte for byte. Timings and peak memory are machine observations rather than equality targets.",
+    "wave32_published_commit": "4ec9eda567c09295a5bb1323e3e45722213c99c5"
+  },
+  "wave34": {
+    "evidence_qualified_gate_pass": false,
+    "independent_high_coupling_strip_preflight": {
+      "literature_regime_anchor": "https://arxiv.org/abs/cond-mat/0402613",
+      "method": "Global-shift-sector transfer in floating point",
+      "rows": [
+        {
+          "CPU_s": 0.004804032000000014,
+          "estimates": [
+            {
+              "g": 1.7,
+              "length": 3,
+              "log_Z_pi_minus_log_Z_0": -2.6745000266487904,
+              "seam_edges": 6,
+              "sector_dimension": 36,
+              "trace_ratios_to_zero_sector": [
+                [
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.5464298986667283,
+                  -1.5405737047488305e-17
+                ],
+                [
+                  0.16633767271380684,
+                  -9.563493234600754e-19
+                ],
+                [
+                  0.0679139543168893,
+                  -1.0238587454596913e-33
+                ]
+              ],
+              "width": 3
+            },
+            {
+              "g": 1.7,
+              "length": 12,
+              "log_Z_pi_minus_log_Z_0": -0.15138832017759465,
+              "seam_edges": 6,
+              "sector_dimension": 36,
+              "trace_ratios_to_zero_sector": [
+                [
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.03779305695890399,
+                  -1.8825504938215707e-18
+                ],
+                [
+                  0.00028736172995879906,
+                  -5.1655370269623926e-21
+                ],
+                [
+                  7.231139428668637e-06,
+                  3.6621496217997997e-37
+                ]
+              ],
+              "width": 3
+            },
+            {
+              "g": 1.7,
+              "length": 13,
+              "log_Z_pi_minus_log_Z_0": 0.05446312937510481,
+              "seam_edges": 6,
+              "sector_dimension": 36,
+              "trace_ratios_to_zero_sector": [
+                [
+                  1.0,
+                  0.0
+                ],
+                [
+                  -0.013611825626157098,
+                  -1.0759195028833453e-17
+                ],
+                [
+                  -6.888606453229055e-05,
+                  0.0
+                ],
+                [
+                  2.566654847088761e-06,
+                  8.234218323145744e-37
+                ]
+              ],
+              "width": 3
+            },
+            {
+              "g": 1.7,
+              "length": 15,
+              "log_Z_pi_minus_log_Z_0": -0.05636717187887878,
+              "seam_edges": 6,
+              "sector_dimension": 36,
+              "trace_ratios_to_zero_sector": [
+                [
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.01408879280199218,
+                  -1.0524080545703757e-18
+                ],
+                [
+                  3.1641222220673446e-05,
+                  -2.0433736449259185e-21
+                ],
+                [
+                  3.235492855989244e-07,
+                  9.61737052562273e-38
+                ]
+              ],
+              "width": 3
+            }
+          ]
+        },
+        {
+          "CPU_s": 0.004040320000000014,
+          "estimates": [
+            {
+              "g": 1.94,
+              "length": 3,
+              "log_Z_pi_minus_log_Z_0": -3.598051430318927,
+              "seam_edges": 6,
+              "sector_dimension": 36,
+              "trace_ratios_to_zero_sector": [
+                [
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.6537833149312868,
+                  4.01185312948174e-17
+                ],
+                [
+                  0.26867379600029,
+                  6.429784677387098e-18
+                ],
+                [
+                  0.1478480596822383,
+                  -8.729599194477e-33
+                ]
+              ],
+              "width": 3
+            },
+            {
+              "g": 1.94,
+              "length": 12,
+              "log_Z_pi_minus_log_Z_0": -0.4319777719185254,
+              "seam_edges": 6,
+              "sector_dimension": 36,
+              "trace_ratios_to_zero_sector": [
+                [
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.10683841429994723,
+                  4.736228943521973e-17
+                ],
+                [
+                  0.0028973758745152794,
+                  3.364573121153799e-19
+                ],
+                [
+                  0.0002473530792404095,
+                  5.721157600750663e-35
+                ]
+              ],
+              "width": 3
+            },
+            {
+              "g": 1.94,
+              "length": 13,
+              "log_Z_pi_minus_log_Z_0": 0.1698715050362661,
+              "seam_edges": 6,
+              "sector_dimension": 36,
+              "trace_ratios_to_zero_sector": [
+                [
+                  1.0,
+                  0.0
+                ],
+                [
+                  -0.042353289002048045,
+                  1.7361452479825345e-17
+                ],
+                [
+                  -0.0008503409008827586,
+                  -7.233938533260561e-19
+                ],
+                [
+                  0.0001185846564865174,
+                  9.369832638073844e-35
+                ]
+              ],
+              "width": 3
+            },
+            {
+              "g": 1.94,
+              "length": 15,
+              "log_Z_pi_minus_log_Z_0": -0.2123716085941274,
+              "seam_edges": 6,
+              "sector_dimension": 36,
+              "trace_ratios_to_zero_sector": [
+                [
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.052942322972441565,
+                  2.7078928798257847e-17
+                ],
+                [
+                  0.0005826657606488332,
+                  4.0757477458097564e-20
+                ],
+                [
+                  2.713214950303102e-05,
+                  0.0
+                ]
+              ],
+              "width": 3
+            }
+          ]
+        },
+        {
+          "CPU_s": 0.003946079999999991,
+          "estimates": [
+            {
+              "g": 2.02,
+              "length": 3,
+              "log_Z_pi_minus_log_Z_0": -3.928814645250463,
+              "seam_edges": 6,
+              "sector_dimension": 36,
+              "trace_ratios_to_zero_sector": [
+                [
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.6850723550761041,
+                  7.798200904057113e-18
+                ],
+                [
+                  0.3077000058160797,
+                  -2.080689877991895e-17
+                ],
+                [
+                  0.1829407885820585,
+                  5.043055719279405e-33
+                ]
+              ],
+              "width": 3
+            },
+            {
+              "g": 2.02,
+              "length": 12,
+              "log_Z_pi_minus_log_Z_0": -0.5846695891179694,
+              "seam_edges": 6,
+              "sector_dimension": 36,
+              "trace_ratios_to_zero_sector": [
+                [
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.14340950891150625,
+                  1.8715374981060023e-17
+                ],
+                [
+                  0.005627790424377918,
+                  -2.3921612575158364e-18
+                ],
+                [
+                  0.0006630839503205929,
+                  7.4342534367376936e-34
+                ]
+              ],
+              "width": 3
+            },
+            {
+              "g": 2.02,
+              "length": 13,
+              "log_Z_pi_minus_log_Z_0": 0.23549765147891485,
+              "seam_edges": 6,
+              "sector_dimension": 36,
+              "trace_ratios_to_zero_sector": [
+                [
+                  1.0,
+                  0.0
+                ],
+                [
+                  -0.05857148899833327,
+                  2.9171920863376935e-17
+                ],
+                [
+                  -0.0017549145572663021,
+                  1.5193708783008822e-19
+                ],
+                [
+                  0.0003467172902767369,
+                  7.084730234545261e-34
+                ]
+              ],
+              "width": 3
+            },
+            {
+              "g": 2.02,
+              "length": 15,
+              "log_Z_pi_minus_log_Z_0": -0.3123913893333592,
+              "seam_edges": 6,
+              "sector_dimension": 36,
+              "trace_ratios_to_zero_sector": [
+                [
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.07763183626976189,
+                  9.431547206378633e-18
+                ],
+                [
+                  0.00135596861470639,
+                  -6.407986390682084e-19
+                ],
+                [
+                  9.423797816216453e-05,
+                  1.8631851784149693e-34
+                ]
+              ],
+              "width": 3
+            }
+          ]
+        },
+        {
+          "CPU_s": 0.003870079999999998,
+          "estimates": [
+            {
+              "g": 2.2,
+              "length": 3,
+              "log_Z_pi_minus_log_Z_0": -4.7097558475462815,
+              "seam_edges": 6,
+              "sector_dimension": 36,
+              "trace_ratios_to_zero_sector": [
+                [
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.7478918021064299,
+                  1.632787081643348e-17
+                ],
+                [
+                  0.40153063180841286,
+                  1.2804107646555737e-18
+                ],
+                [
+                  0.27508733642298244,
+                  1.9387639810281385e-33
+                ]
+              ],
+              "width": 3
+            },
+            {
+              "g": 2.2,
+              "length": 12,
+              "log_Z_pi_minus_log_Z_0": -1.0545757391932993,
+              "seam_edges": 6,
+              "sector_dimension": 36,
+              "trace_ratios_to_zero_sector": [
+                [
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.24934325740074342,
+                  3.5030518166013536e-17
+                ],
+                [
+                  0.02040821666548231,
+                  5.462435397841281e-18
+                ],
+                [
+                  0.004345475903206081,
+                  -5.3869117599749866e-34
+                ]
+              ],
+              "width": 3
+            },
+            {
+              "g": 2.2,
+              "length": 13,
+              "log_Z_pi_minus_log_Z_0": 0.44043830515147286,
+              "seam_edges": 6,
+              "sector_dimension": 36,
+              "trace_ratios_to_zero_sector": [
+                [
+                  1.0,
+                  0.0
+                ],
+                [
+                  -0.10815245300459812,
+                  8.361777003479759e-17
+                ],
+                [
+                  -0.007185565997591374,
+                  3.658277439022394e-18
+                ],
+                [
+                  0.0026925870647668544,
+                  -2.3208593390110938e-34
+                ]
+              ],
+              "width": 3
+            },
+            {
+              "g": 2.2,
+              "length": 15,
+              "log_Z_pi_minus_log_Z_0": -0.6626743502509468,
+              "seam_edges": 6,
+              "sector_dimension": 36,
+              "trace_ratios_to_zero_sector": [
+                [
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.16160951996238793,
+                  2.7226000116480163e-17
+                ],
+                [
+                  0.007075024401599089,
+                  2.6356718067998053e-18
+                ],
+                [
+                  0.00102681484345215,
+                  -1.9246106621327454e-34
+                ]
+              ],
+              "width": 3
+            }
+          ]
+        },
+        {
+          "CPU_s": 0.5110608,
+          "estimates": [
+            {
+              "g": 1.7,
+              "length": 3,
+              "log_Z_pi_minus_log_Z_0": -1.8124942415587484,
+              "seam_edges": 8,
+              "sector_dimension": 216,
+              "trace_ratios_to_zero_sector": [
+                [
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.39583979472346176,
+                  -2.499142499260894e-17
+                ],
+                [
+                  -0.006474435937228342,
+                  -1.249571249630447e-17
+                ],
+                [
+                  -0.08166793950457732,
+                  0.0
+                ]
+              ],
+              "width": 4
+            },
+            {
+              "g": 1.7,
+              "length": 12,
+              "log_Z_pi_minus_log_Z_0": 0.23899767355985974,
+              "seam_edges": 8,
+              "sector_dimension": 216,
+              "trace_ratios_to_zero_sector": [
+                [
+                  1.0,
+                  0.0
+                ],
+                [
+                  -0.05958346821064459,
+                  4.92158059651461e-19
+                ],
+                [
+                  0.001031243787451073,
+                  -4.4562296697184036e-20
+                ],
+                [
+                  -1.1615753467637742e-05,
+                  0.0
+                ]
+              ],
+              "width": 4
+            },
+            {
+              "g": 1.7,
+              "length": 13,
+              "log_Z_pi_minus_log_Z_0": -0.12625031199591105,
+              "seam_edges": 8,
+              "sector_dimension": 216,
+              "trace_ratios_to_zero_sector": [
+                [
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.031522206482371,
+                  1.1685212053826967e-18
+                ],
+                [
+                  7.921580261034698e-07,
+                  0.0
+                ],
+                [
+                  -2.870391575833744e-06,
+                  0.0
+                ]
+              ],
+              "width": 4
+            },
+            {
+              "g": 1.7,
+              "length": 15,
+              "log_Z_pi_minus_log_Z_0": 0.07108223267421575,
+              "seam_edges": 8,
+              "sector_dimension": 216,
+              "trace_ratios_to_zero_sector": [
+                [
+                  1.0,
+                  0.0
+                ],
+                [
+                  -0.01776328463830633,
+                  1.2260908800585451e-18
+                ],
+                [
+                  9.2785702098946e-07,
+                  -1.9157670000914768e-20
+                ],
+                [
+                  3.4429095344780423e-07,
+                  1.6616629947801733e-38
+                ]
+              ],
+              "width": 4
+            }
+          ]
+        },
+        {
+          "CPU_s": 0.4828949120000001,
+          "estimates": [
+            {
+              "g": 1.94,
+              "length": 3,
+              "log_Z_pi_minus_log_Z_0": -2.4242615062444237,
+              "seam_edges": 8,
+              "sector_dimension": 216,
+              "trace_ratios_to_zero_sector": [
+                [
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.4723320320103878,
+                  -4.064795776600537e-17
+                ],
+                [
+                  -0.0250456940996205,
+                  0.0
+                ],
+                [
+                  -0.14928895309796528,
+                  -1.1282074653952527e-33
+                ]
+              ],
+              "width": 4
+            },
+            {
+              "g": 1.94,
+              "length": 12,
+              "log_Z_pi_minus_log_Z_0": 0.6072765584570297,
+              "seam_edges": 8,
+              "sector_dimension": 216,
+              "trace_ratios_to_zero_sector": [
+                [
+                  1.0,
+                  0.0
+                ],
+                [
+                  -0.1491531436459024,
+                  1.5983237197095333e-18
+                ],
+                [
+                  0.006533817068716951,
+                  -2.7805343773998887e-19
+                ],
+                [
+                  -0.0001825385322144972,
+                  0.0
+                ]
+              ],
+              "width": 4
+            },
+            {
+              "g": 1.94,
+              "length": 13,
+              "log_Z_pi_minus_log_Z_0": -0.34676313847273593,
+              "seam_edges": 8,
+              "sector_dimension": 216,
+              "trace_ratios_to_zero_sector": [
+                [
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.08586079884171896,
+                  -1.1254863426572078e-17
+                ],
+                [
+                  -6.464965095856105e-07,
+                  -4.689526427738366e-19
+                ],
+                [
+                  -5.696167959778988e-05,
+                  0.0
+                ]
+              ],
+              "width": 4
+            },
+            {
+              "g": 1.94,
+              "length": 15,
+              "log_Z_pi_minus_log_Z_0": 0.22809285605902863,
+              "seam_edges": 8,
+              "sector_dimension": 216,
+              "trace_ratios_to_zero_sector": [
+                [
+                  1.0,
+                  0.0
+                ],
+                [
+                  -0.0567830410476156,
+                  -5.8975400433433725e-18
+                ],
+                [
+                  2.6488361775887554e-06,
+                  0.0
+                ],
+                [
+                  1.0945135905389355e-05,
+                  0.0
+                ]
+              ],
+              "width": 4
+            }
+          ]
+        },
+        {
+          "CPU_s": 0.480567744,
+          "estimates": [
+            {
+              "g": 2.02,
+              "length": 3,
+              "log_Z_pi_minus_log_Z_0": -2.6439650238921693,
+              "seam_edges": 8,
+              "sector_dimension": 216,
+              "trace_ratios_to_zero_sector": [
+                [
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.4925286492017124,
+                  4.727269533723881e-17
+                ],
+                [
+                  -0.03319781830376007,
+                  2.3636347668619405e-17
+                ],
+                [
+                  -0.17536454282750677,
+                  -1.3120808699873202e-33
+                ]
+              ],
+              "width": 4
+            },
+            {
+              "g": 2.02,
+              "length": 12,
+              "log_Z_pi_minus_log_Z_0": 0.7933079021973233,
+              "seam_edges": 8,
+              "sector_dimension": 216,
+              "trace_ratios_to_zero_sector": [
+                [
+                  1.0,
+                  0.0
+                ],
+                [
+                  -0.19242952371381908,
+                  -4.290130230830919e-18
+                ],
+                [
+                  0.010827885868244028,
+                  3.246284568459793e-19
+                ],
+                [
+                  -0.0003892804953279742,
+                  4.290726474762036e-35
+                ]
+              ],
+              "width": 4
+            },
+            {
+              "g": 2.02,
+              "length": 13,
+              "log_Z_pi_minus_log_Z_0": -0.4626629310470942,
+              "seam_edges": 8,
+              "sector_dimension": 216,
+              "trace_ratios_to_zero_sector": [
+                [
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.11371009442073586,
+                  -8.300964831595177e-18
+                ],
+                [
+                  -2.5353012118468025e-06,
+                  0.0
+                ],
+                [
+                  -0.00012992740431316837,
+                  2.879975713325203e-35
+                ]
+              ],
+              "width": 4
+            },
+            {
+              "g": 2.02,
+              "length": 15,
+              "log_Z_pi_minus_log_Z_0": 0.3189072661563863,
+              "seam_edges": 8,
+              "sector_dimension": 216,
+              "trace_ratios_to_zero_sector": [
+                [
+                  1.0,
+                  0.0
+                ],
+                [
+                  -0.0790727157342698,
+                  -3.715914195766367e-18
+                ],
+                [
+                  3.222952305140815e-06,
+                  0.0
+                ],
+                [
+                  2.8569312301150188e-05,
+                  -3.2230417950556966e-36
+                ]
+              ],
+              "width": 4
+            }
+          ]
+        },
+        {
+          "CPU_s": 0.47964358399999996,
+          "estimates": [
+            {
+              "g": 2.2,
+              "length": 3,
+              "log_Z_pi_minus_log_Z_0": -3.1635747843020465,
+              "seam_edges": 8,
+              "sector_dimension": 216,
+              "trace_ratios_to_zero_sector": [
+                [
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.5281796496745483,
+                  0.0
+                ],
+                [
+                  -0.05404257612385793,
+                  -3.2789725682643045e-17
+                ],
+                [
+                  -0.23679607295043106,
+                  0.0
+                ]
+              ],
+              "width": 4
+            },
+            {
+              "g": 2.2,
+              "length": 12,
+              "log_Z_pi_minus_log_Z_0": 1.3274443315795856,
+              "seam_edges": 8,
+              "sector_dimension": 216,
+              "trace_ratios_to_zero_sector": [
+                [
+                  1.0,
+                  0.0
+                ],
+                [
+                  -0.30549789051313864,
+                  3.449450426869651e-18
+                ],
+                [
+                  0.02734427657479332,
+                  2.4923001527219727e-18
+                ],
+                [
+                  -0.0016044199130050806,
+                  9.872537803563974e-35
+                ]
+              ],
+              "width": 4
+            },
+            {
+              "g": 2.2,
+              "length": 13,
+              "log_Z_pi_minus_log_Z_0": -0.7999194294796533,
+              "seam_edges": 8,
+              "sector_dimension": 216,
+              "trace_ratios_to_zero_sector": [
+                [
+                  1.0,
+                  0.0
+                ],
+                [
+                  0.19025815590981884,
+                  1.0999413953658799e-17
+                ],
+                [
+                  -1.1230343075588205e-05,
+                  -2.7498534884146996e-18
+                ],
+                [
+                  -0.0006103528632891772,
+                  5.724282482219636e-35
+                ]
+              ],
+              "width": 4
+            },
+            {
+              "g": 2.2,
+              "length": 15,
+              "log_Z_pi_minus_log_Z_0": 0.6039608949371097,
+              "seam_edges": 8,
+              "sector_dimension": 216,
+              "trace_ratios_to_zero_sector": [
+                [
+                  1.0,
+                  0.0
+                ],
+                [
+                  -0.14665034941247534,
+                  -1.3052611620833426e-17
+                ],
+                [
+                  3.6660362054594278e-06,
+                  4.078941131510445e-18
+                ],
+                [
+                  0.0001746038673531512,
+                  -5.660667950366857e-36
+                ]
+              ],
+              "width": 4
+            }
+          ]
+        }
+      ],
+      "scope": "Finite thin periodic controls only. Commensurate lengths 12 and 15 versus length 13 probe finite-size geometry. The thermodynamic regime estimates do not certify order or a nonzero response on any finite geometry."
+    },
+    "next": "Freeze bounded same-Hamiltonian high-coupling and commensurate-versus-mismatched geometry controls. Probe nonzero seam signals from distinct chiral and twisted starts. Require separate evidence for equilibrium bias, physical realization and a measured axis.",
+    "source_pins": {
+      "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave34_critical_coupling_preflight.json": "87cf8a226bc8e1e05147382610ea8726e140ef6caeaad7d75baf17edcc9e5017",
+      "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave34_critical_coupling_preflight.py": "d6d9b44cb8f27fda4c6831b3b48504a092e9af40f4a0cd6a79cca1ec2c6ad040"
+    },
+    "status": "high_coupling_seam_and_geometry_CPU_benchmark_started"
   },
   "wave4": {
     "consolidated_evidence": {
