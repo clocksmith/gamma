@@ -1,7 +1,31 @@
 North-star link: [G1](../GOALS.md#g1-self-awareness) wants more wrong answers caught at the same review budget than simple confidence catches. This is the first ground with enough wrong answers left after a thought.
-Headroom check: 9 of 62 queries are wrong, and simple rankings catch 3.02 of them in 15 reviews, so [5.98 are left](GROUND.md). Step 0 below checks this again against more rivals, for free.
+Headroom check: 9 of 62 queries are wrong. The strongest cheap ranking, the number of columns returned, catches 4.74 of them in 15 reviews. So 4.26 are left, where [the first count](GROUND.md) with fewer rivals left 5.98.
 
-# Plan: do Inkling's signals during a thought find its wrong queries?
+# Queries after a thought: a perfect score could pass, but nothing more is read on these answers
+
+**Step 0 says "open": a perfect score could pass. Nothing more is read on these 62 answers, because a real score could hardly be measured on 9 wrong ones.** A list with all 9 would lead every cheap rival by at least 4.26, where the rule asked for 2. Without any one database it would still lead by at least 2.00, where the rule asked for more than nothing. Step 0 ran once, on 2026-12-27, on answers that exist. No model ran, and no internal signal has been read. [Everything it printed](evidence/thought_count.json) · [the script](thought_count.py) · [Goal G1](../GOALS.md#g1-self-awareness)
+
+| Cheap rival | Wrong ones caught, of 9 in 15 reviews | A perfect list leads by | Without one database, by at least |
+| --- | ---: | ---: | ---: |
+| **More columns returned** | **4.74** | **4.26** | 2.63 |
+| Rows differ from `fast`'s | 3.02 | 5.98 | 2.56 |
+| Rows differ, then longer thought | 3.00 | 6.00 | **2.00** |
+| More of the tables out of view | 2.79 | 6.21 | 3.55 |
+| Longer thought | 2.00 | 7.00 | 4.00 |
+| Longer answer | 2.00 | 7.00 | 4.00 |
+| Repeated rows or a NULL | 1.83 | 7.17 | 3.98 |
+| More parts in the query | 1.80 | 7.20 | 4.40 |
+
+- **"Open" says only that a pass is possible.** It says nothing about Inkling's signals.
+- **Counting columns finds more than the three rankings of the first count.** It needs one run of the query and no model. Any later score has to beat it too.
+
+## What follows
+
+**1C's decision, 2026-12-27: nothing more is read on these 62 answers.** Step 0 shows that a perfect score could pass, not that a real one could be measured. With the columns rival at 4.74, the withdrawn rule would need 7 of the 9 in 15 reviews. A smaller reading, New against its own control over all pairs of a wrong and a right answer, would see a real lift of .05 only one time in four to one time in three by the reviewer's simulation, too weak to decide any spending. So signals over a thought stay untested here. They would need ground with many more wrong answers, and whether G1 gets that is a separate decision.
+
+The plan follows as it stood before step 0 ran.
+
+# The plan: do Inkling's signals during a thought find its wrong queries?
 
 **Only step 0 will run. It is free, uses no model and asks whether even a perfect score could pass. Step 1, reading 62 old answers once more, is withdrawn and doesn't run, whatever step 0 says.** Its rule could see only a very strong signal: if each of the two signals has an AUC of .70, it [passes at most 4 times in 100](#what-the-screen-can-and-cannot-see). The reviewer came to the same answer before opening this plan. Nothing has been run yet.
 
