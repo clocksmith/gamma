@@ -1,0 +1,109 @@
+# Screen: Inkling reads, a program finds the kit
+
+North-star link: [G4](../GOALS.md#g4-specialization) needs a skill that a weight change adds and that stock Inkling with cheap help doesn't have. This asks the cheapest help first.
+Headroom check: [step 0](STEP0.md#after-the-marker)'s program alone got 27 of 32. If stock Inkling as its reader gets 30, an adapter could match it and never win clearly.
+
+**Stock Inkling reads each of 32 fresh messages and names four facts. A program looks up the kit. With 30 or more right the made-up catalog is dropped, and nothing is trained.** Nothing has been drawn or asked yet.
+
+**A stop is a decision on spending.** A model that reads has a cost too. So a stop wouldn't show that an adapter could never save time.
+
+## The one arm
+
+1. **Inkling gets [one prompt](prompt.txt) with the message in it,** and answers at once: greedy, effort 0.2, its answer opened so that it can't think. It never sees the catalog.
+2. **It names four facts** as one JSON object: the machine, the serial number, the job, and the options that are fitted.
+3. **[The program](behind.py) finds the kit** from these four facts alone. It never goes back to the message.
+
+**Fair access.** The prompt was written by a separate session of a language model. It had one public catalog, solved cases in wording A and the tokenizer, and was told to open nothing else. Nothing enforced that: it is the session's own report. Those are the means that `lookup`'s author had. No model was run on it. Three solved messages stand in it. This page's author has seen wording B, and didn't touch the prompt.
+
+## From the four facts to the kit
+
+| Fact | How it reaches the catalog |
+| --- | --- |
+| `machine` | The name matching of [`lookup`](lookup.py), unchanged: the nearest name, older name or plate code. No match within its limits means no kit |
+| `serial` | A whole number, or a text of digits alone. The revision is the last one that starts at or below it. Below the first there is no kit |
+| `job` | Exactly one of the eight names |
+| `options` | A list of any of the four names. If the machine has an exception for this job and a listed option, its kit counts |
+
+At the end a withdrawn kit is replaced by its successor.
+
+**What can't be used counts as wrong,** and is never asked again or mended by hand:
+
+- an answer that is unfinished after 100 tokens. One that ends at exactly 100 counts
+- anything but one JSON object with exactly these four keys. One code fence around it is allowed, and no word beside it
+- a value of another kind than the table takes
+- a machine that matches nothing, or a serial number below the machine's first
+
+The program prints how many answers fell out for each reason. It refuses a run with other questions, other settings, a missing or doubled answer, or a thought.
+
+## The rule
+
+[The marker](judge.py) prints totals only.
+
+| Right of 32 | What follows |
+| --- | --- |
+| 30 or more | The catalog is dropped. Nothing is trained on it |
+| 29 or fewer | Nothing is shown for an adapter. The arms where Inkling answers from looked-up passages, at once and with a thought, get their own page and fresh pairs |
+
+The 30 is step 0's bar, for the same reason: [the goal](../GOALS.md#g4-specialization) calls two fewer right a match.
+
+**`lookup` alone answers the same 32,** for comparison. The marker counts the requests that only one of the two got right. This isn't another draw for step 0, and it can't stop anything.
+
+**How often luck decides,** if each request were independent of the others. The two of a pair share their wording, so the true spread is probably wider.
+
+| True share right | 99% | 97% | 95% | 92% | 90% | 85% |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Chance of 30 or more | 99.6% | 93% | 79% | 52% | 37% | 12% |
+
+## Cost
+
+The prompt has 793 tokens before a message is put in. On three public draws the 32 whole prompts take 27,522 to 27,651 tokens, the longest 885. Inkling reads the common part anew for each message. Sharing it would save time, and needs a runner that this screen doesn't have.
+
+| | Practice, 4 messages | The test, 32 messages |
+| --- | ---: | ---: |
+| Tokens read | 3,375 | about 27,600 |
+| Tokens written, at about 50 an answer | 200 | 1,600 |
+| Minutes | 6 to 7 | 28 to 33 |
+| Minutes if every answer takes 100 tokens | 7 to 8 | 33 to 41 |
+
+- **Rates measured in earlier runs:** reading 0.047 to 0.055 seconds a token, writing 0.156 to 0.172 with 12 side by side and about 0.25 to 0.31 with four to six. Loading and the reader's own checks take about 2.5 minutes, counted in each column.
+- **Not measured:** this window of 2,048 tokens, and how long the answers are. So these are estimates, not bounds. The run is cut at 60 minutes, and a cut run is void.
+- **Memory:** about 40 GB is projected, from a peak of 46.7 GB for six windows of 8,192 tokens. The run has a hard cap of 50 GB. It starts only with 80 GB available and stops itself under 30 GB.
+
+## Order
+
+1. The reviewer reads this page and its scripts.
+2. **Practice, on four public messages in wording A.** It only shows whether the answers can be used. If one can't, only the prompt's words on the form of the answer may change, by the prompt's author, and practice is run once more. That one change is for a fault of form alone: no JSON, other keys, or a value of another kind. A wrong fact or a machine that the catalog lacks changes nothing. The prompt is frozen after it.
+3. The host draws the pairs with a new seed that it keeps. The hashes of the draw, the prompt, the questions and `lookup`'s answers are pushed. Every draw names its requests alike, so each later step is checked against these hashes.
+4. The test runs once, when G1 leaves the processor idle.
+5. The hashes of Inkling's answers and of the kits found from them are pushed. Then the marker runs once.
+
+## How to run it
+
+`KIT` is a folder on Jupiter with the files that [KIT-PINS.sha256](KIT-PINS.sha256) names, and that list. All but [kit_read.py](kit_read.py) and [kit_read.sh](kit_read.sh) are the reader's files of [an earlier run](../weak_spots/MADE.sha256).
+
+Practice, first here, then on Jupiter in `KIT`, then here again with the folder `practice` copied back as `RUN`:
+
+    python3 behind.py practice prompt.txt OUT
+    MODEL=... ./kit_read.sh count questions.jsonl
+    MODEL=... ./kit_read.sh read practice questions.jsonl
+    python3 behind.py find OUT/catalog.json OUT/questions.jsonl RUN OUT/practice.json
+
+The test:
+
+    python3 catalog.py SEED OUT
+    python3 lookup.py OUT/catalog.json OUT/requests.jsonl OUT/lookup.json
+    python3 behind.py ask prompt.txt OUT/requests.jsonl OUT/questions.jsonl
+    MODEL=... ./kit_read.sh count questions.jsonl
+    MODEL=... ./kit_read.sh read test questions.jsonl
+    python3 behind.py find OUT/catalog.json OUT/questions.jsonl RUN OUT/reader.json
+    python3 judge.py OUT/key.json OUT/reader.json OUT/lookup.json
+
+Only `questions.jsonl` goes to Jupiter: no catalog, no key. `count` loads no model and refuses a prompt that leaves no room for a whole answer in the window. [The tests](test_screen.py) take the tokenizer as their argument.
+
+## Limits
+
+- **The catalog and the wording are ours.** A stop or a pass speaks for this made-up task only.
+- Wording B has four sentences for each trouble, and the pairs are new combinations of them.
+- **One line of the prompt comes close to wording B by chance.** A solved message says "It has just one paper drawer", and one sentence of wording B says nearly that. It can only help Inkling, on the few requests that hold the sentence. It stays, because changing it would take someone who knows wording B.
+- One prompt is tried, and nobody has tuned it with the model. Another might do better.
+- 32 requests can't tell 28 from 31 with any safety.

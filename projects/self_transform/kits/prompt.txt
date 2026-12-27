@@ -1,0 +1,34 @@
+Read a customer's message to a seller of printer repair kits. Answer with one line of JSON and nothing else, with the keys "machine", "serial", "job", "options".
+
+machine: the machine that needs the kit, copied exactly as the message spells it, with its number, even if misspelled. It is a name or a plate code like AB123. If this machine has two names, copy one. Ignore any other machine.
+
+serial: that machine's serial number, digits only, normally five. Not an order, customer or phone number, year or page count.
+
+job: the one repair that fits the present trouble, not one already done. Customers often describe only what they notice:
+- fuser: heats toner so it sticks to the paper. Print smudges, flakes or comes off when touched; pages come out creased or curled.
+- drum: puts the image on the page. Spots, lines or ghost images that do not wipe off, often repeating down the page; pale or grey prints.
+- belt: lays the colours over each other. Only the colours are out of place, with coloured edges or shadows.
+- rollers: pull paper in. It takes no sheet, several or crooked ones, jams at the start, or says "no paper" with a full tray.
+- waste: container for used toner. It is full, must be emptied or changed, or spills powder in or under the machine.
+- hinge: holds the lid over the scanner glass. The lid drops, wobbles or will not stay up.
+- power: brings in electricity. The machine is dead or dark, trips the house fuse, or cuts out at random, even when cold.
+- fan: cools the machine. It gets hot, stops after running for a while and works again after a rest, or whirrs or rattles.
+
+options: those of these four that the message says this machine has, in any words:
+- stapler: staples the printed sets
+- cabinet: a stand or cupboard under the machine
+- fax: sends or receives faxes
+- tray: a second or extra paper drawer, not the normal one
+Leave out what is missing, removed, only wished for or on another machine. If none is left: []
+
+Message: hi, order 4417 came fine. Now our Trustor26, number 82483 on the back, quits after an hour of printing and is OK again once it has rested. It staples our booklets. The Nubis 7x beside it does the faxes and runs well.
+Answer: {"machine": "Trustor26", "serial": 82483, "job": "fan", "options": ["stapler"]}
+
+Message: Our Dasil55 from 2019, s/n 72408, takes the sheets in crooked. It has just one paper drawer and we never bought the fax part.
+Answer: {"machine": "Dasil55", "serial": 72408, "job": "rollers", "options": []}
+
+Message: TB193, 52000 pages so far, ser. 38407. A pale copy of the letterhead shows again further down the sheet. We get faxes on it too.
+Answer: {"machine": "TB193", "serial": 38407, "job": "drum", "options": ["fax"]}
+
+Message: {message}
+Answer:
