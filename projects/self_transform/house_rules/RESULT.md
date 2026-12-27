@@ -30,3 +30,5 @@ One answer can be wrong in several ways. Two answers of `short` held no decision
 ## Next
 
 Training runs since 2026-12-26, 16:54 ET. A first start at 16:33 stopped itself after 13 of 253 updates. [Step 2](PLAN.md#step-2-the-bar) ran beside it, and the engine wants 32 GB free at every update. So the two run one after the other: the training, the LoRA's first 32 answers, then stock with a thought. Nothing of the stopped runs was marked.
+
+**Which arms go on, said before the LoRA or the bar is read.** Two prompts are level at 13. If the LoRA isn't closed after 32, `short_shown` is the prompt at once that is asked the other 96 messages, because it reads less. If the two arms with a thought are level too, `short_shown_thinks` goes on, for the same reason.
