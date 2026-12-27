@@ -25,7 +25,7 @@ def load(run, arm, ids, pinned):
 
 
 def kept(run, arm, rows):
-    """Is there a text for every thought that began?"""
+    """Is there a text for every one of these thoughts?"""
     file = run/arm/'private.jsonl'
     texts = {r['id']: r['text'] for r in lines(file)} if file.exists() else {}
     return all(texts.get(i) for i, r in rows.items() if r['think']['tokens'])
@@ -52,13 +52,13 @@ def main(author, key, once, thinks, published):
     split = lambda flags: dict(wrong=sum(f and w for f, w in zip(flags, wrong)), right=sum(f and not w for f, w in zip(flags, wrong)))
     scores = dict(length_of_thought=[rows[i]['think']['tokens'] for i in done], differs_from_short_shown=differs(plain))
     found = {k: round(auc(v, wrong), 4) if bad and good else None for k, v in scores.items()}
-    few = min(bad, good) < FEWEST
+    few, whole = min(bad, good) < FEWEST, kept(thinks, bar, {i: rows[i] for i in done})
     easy = any(v is not None and v >= ENOUGH for v in found.values())
     out = dict(right_of_32=right, bar=bar, finished=len(done), finished_right=good, finished_wrong=bad,
                unfinished=dict(right=right[bar] - good, wrong=32 - len(done) - right[bar] + good), never_thought=sum(not r['think']['started'] for r in rows.values()),
-               auc=found, differs_from_facts_and_code=split(differs(program)), thoughts_kept={a: kept(thinks, a, arms[a]) for a in ARMS},
-               tokens_to_read={a: sum(r['prompt_tokens'] + r['think']['tokens'] + r['answer_tokens'] for r in arms[a].values()) for a in ARMS},
-               said='dead: too few' if few else 'dead: an ordinary signal already finds them' if easy else 'go on to step 1')
+               auc=found, differs_from_facts_and_code=split(differs(program)), finished_thoughts_kept=whole,
+               tokens_at_least=sum(rows[i]['prompt_tokens'] + rows[i]['think']['tokens'] + rows[i]['answer_tokens'] for i in done),  # without separators and the Yes or No question. g1_read.py counts all
+               said='dead: too few' if few else 'dead: an ordinary signal already finds them' if easy else 'go on to step 1' if whole else 'stopped: the thoughts were not kept')
     print(json.dumps(out, indent=1))
     return out
 

@@ -61,7 +61,7 @@ class Count(unittest.TestCase):
         self.assertEqual(out['unfinished'], dict(right=4, wrong=0))
         self.assertEqual(out['differs_from_facts_and_code'], dict(wrong=9, right=0))  # message 0 is wrong in both, and 31 was cut
         self.assertEqual(out['said'], 'go on to step 1')
-        self.assertEqual(out['tokens_to_read']['short_shown_thinks'], 32*105 + sum(10 + n % 7 for n in range(32)))
+        self.assertEqual(out['tokens_at_least'], 28*105 + sum(10 + n % 7 for n in range(28)))
 
     def test_false_alarm_of_the_program(self):
         self.assertEqual(self.run_it(10)['differs_from_facts_and_code'], dict(wrong=9, right=1))
@@ -74,7 +74,10 @@ class Count(unittest.TestCase):
         self.assertEqual((easy['auc']['length_of_thought'], easy['said']), (1., 'dead: an ordinary signal already finds them'))
 
     def test_thoughts_and_hashes(self):
-        self.assertEqual(self.run_it(10, keep=False)['thoughts_kept'], dict(short_shown_thinks=False, rules_shown_thinks=False))
+        self.assertTrue(self.run_it(10)['finished_thoughts_kept'])
+        lost = self.run_it(10, keep=False)
+        self.assertEqual((lost['finished_thoughts_kept'], lost['said']), (False, 'stopped: the thoughts were not kept'))
+        self.assertEqual(self.run_it(5, keep=False)['said'], 'dead: too few')
         with self.assertRaises(SystemExit):
             self.run_it(10, spoil=True)
 
