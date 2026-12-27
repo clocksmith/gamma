@@ -263,3 +263,17 @@ Three first witnesses supported only 4,096 to 49,152 labels. A fourth underfulfi
 ## Wave 20 started
 
 Compare stopping at the first legal witness with continuing or restarting after an undersized witness. Keep the exact certificate checker, known programme, 65,536-label quota, one-second service boundary and exact partial-output credit. Use prospective paired seeds to check whether additional paid search increases complete batches.
+
+
+## Wave 20 results
+
+**Prospective qualification policy.** Both CPU arms completed the same 2 of 24 one-second batches of 65,536 verified RAM labels. There were 131,072 exact distinct labels across both arms because the successful pairs delivered identical bytes. With all 44 deadline misses charged, the first-legal arm cost 11.67383 paid seconds per full batch and the support-qualified arm 11.67263. The two first witnesses already supported the quota. The support-qualified arm paid 4.586 ms for two capacity probes and never triggered continuation. The prospective result therefore estimates the implemented policies on this cohort and leaves the effect of a triggered continuation unresolved.
+
+**Targeted continuation controls.** Three RNG seeds were selected in advance from Wave 19 because their first witness supported fewer than 65,536 labels. Both arms regenerated each witness from its seed and returned the same three timely partial payloads, of 32,768, 49,152 and 4,096 labels. Continuation triggered once per query. All three added searches reached their cutoff without a legal witness. The first-legal arm paid 1.362 s across the controls and the continuation arm paid 2.853 s. The six selected queries test whether the restart and partial fallback execute on the real fixture. They do not enter the prospective hit rate or cost per full batch.
+
+
+**Sequential physical witness screen.** The Wave 19 cohort recorded witness arrival, support qualification and exact completion as separate stages. Independent full-factor and byte rechecks reproduced its three timely batches out of 24. A sensitivity model with identical per-attempt marginals gives 86.1% timely completion when retries redraw an independent qualification flag and 33.3% when that flag persists along a route. The modeled advantage depends on actual fresh qualifying opportunities after paid reset. Neither rate is observed chemical performance. No gate advances.
+
+## Wave 21 started
+
+Compare the full-budget first-legal policy with a capped initial search and a fresh outer restart following no witness. Retain the exact 65,536-label contract and one-second whole-batch boundary. Record the outer scheduling changes and the native solver's internal search cycles to establish what extra resets actually add.
