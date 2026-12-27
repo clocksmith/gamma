@@ -1139,3 +1139,25 @@ Independent auditors replayed the locked native draws, fates, path appends and p
 ## Wave 67 scope
 
 A saved-row desk follow-up will test a common pre-cap attenuation fixed from the archived offers, then check the modeled bank-summary residual the eight measured reference routes can tolerate. The preliminary clip-range scout saw both archive and fresh operands. The scoring check keeps those observations explicit, keeps stage two and the total stage-one model drive fixed, and adds no backbone forwards or physical rate claims.
+
+## Wave 67 results
+
+The saved-row audit keeps the eight measured Wave 66 reference routes, comprising 32 offers, and makes no new backbone calls. The same stage-two law, dark setting, guard and gain-8 normalized stage-one total are used throughout. The clip-free limit on a common pre-cap scale was 3.72513×10⁻⁵ on the archived inputs. The test uses half that value, 1.86256×10⁻⁵, as one fixed scale for all rows. A feasibility scout had already inspected the fresh clipping range. The replay is a retrospective control, with the other 24 Wave 66 routes still unmeasured.
+
+The original capped law yielded 0.897398 four-valid probability and conditional/all-attempt KL of 2.949813/3.058069 nats on these eight routes. With attenuation and exactly removed nominal background, the normalized transfer reproduced the ideal bank law on the 32 measured offers. Its observed-route scores were 0.893904 and 0.234655/0.346830. On these offers, the attenuation left corrected 16-bank totals from 0.014340 to 15.650570 model units. Restoring the fixed modeled total of 13.272724 requires factors from 0.8481 to 925.5542.
+
+| Independent per-bank residual relative to nominal background | Absolute residual in model units | Worst mean four-valid probability | Worst conditional KL (nats) | Worst all-attempt KL (nats) |
+|---:|---:|---:|---:|---:|
+| 0 | 0 | 0.893904 | 0.234655 | 0.346830 |
+| 10⁻⁶ | 0.00000064 | 0.893904 | 0.234741 | 0.346915 |
+| 10⁻⁵ | 0.0000064 | 0.893902 | 0.235519 | 0.347694 |
+| 10⁻⁴ | 0.000064 | 0.893881 | 0.243951 | 0.356126 |
+| 10⁻³ | 0.00064 | 0.893673 | 0.384590 | 0.496728 |
+
+The independent corner scans tested all 65,536 vertices of each nonzero 16-bank residual box. The corrected summaries remain nonnegative. Normalizing positive totals and conditioning on clean output maps each interior point to a convex mixture of the mapped corners. Clean probability is linear and forward KL is convex in its compared law, which gives the reported worst-case scores. An all-zero corrected summary is an abort. The largest tested passing residual was 10⁻⁴ of nominal background. At that setting, the required restoring factors extend to 996.728. If uniform rounding used the entire residual allowance, an ideal fixed-scale converter would need 17 bits for the observed range or 23 bits for a range of 0 to 1,024 model units. The 10⁻³ setting fails both KL limits. The grid gives a bracket for this stopped sample, with no claim about intervening thresholds or unseen routes.
+
+The control exchanges clipping for tighter absolute summary accuracy and a wide restoration range. No physical receiver, normalization gain, settling time, energy or cost was measured. Neither gate advances.
+
+## Wave 68 scope
+
+Compare a bank-peak summary and a log-sum-exp bank-score summary on the same saved offers. Include differential offset and mismatch, normalization, prior receiver primitives and the full conversion and delivery ledger. Preserve the known stage-two law and keep all calculations on CPU without new model forwards.
