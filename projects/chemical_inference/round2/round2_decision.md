@@ -491,3 +491,16 @@ The next CPU audit tests whether calibration on balancing controls reduces sensi
 ## Wave 37 started
 
 The next CPU audit follows short autoregressive continuations through the trained restricted head. It will record conditional KL on reference prefixes and paired downstream outcomes from free rollouts in which each arm carries forward its own decoded prefix. Candidate menus and the primary calibration policy will be frozen before the holdout. The larger menu scope requires its own calibration and accounting.
+
+
+## Wave 37 results
+
+**The two-token reference now has every native successor state.** The independently rebuilt Gemma bank contains 536 valid states. Each of eight held-out prompts has a root and all 64 appended-token successors. All 34,304 restricted comparator scores match the full-vocabulary gather in FP16. Three separately recomputed uncached token prefixes agree with their cached states. The exact FP16 gold-pair probability averages 27.61% under the fixed menu and 4.11% over the full vocabulary. The fixed menu retains 18.80% of full vocabulary probability at the root on average. Keep those output scopes distinct in interpreting the results.
+
+**The calibrated model still has a large two-step task gap.** Integrating every outcome at fixed modeled read seed 20363711 gives exact reference-to-model path KL of 1.66879 nats for the raw model and 1.51521 for the timed decoder. The exact gold-pair probabilities are 2.64% and 3.40%, compared with 27.61% for the restricted FP16 reference. All 520 modeled reads in the exact successor sweep were eligible. In the separate coupled evaluation over 128 sampled paths per arm, FP16 produced 35 gold pairs, raw produced 3 and timed produced 2. The raw and timed arms reached different true second-step prefixes in 55 trials. Mean summed sampled reference-prefix KL was 1.63688 nats for raw and 1.47865 for timed. The sampled path results and the exact fixed-field calculation answer different estimands.
+
+**The next falsifier is headroom and state readout.** The exact modeled sweep clipped 2,517 of 33,280 candidate voltages, about 7.6%. The timing-aware fit used 2,048 calibration observations and 536,870,912 modeled effective counts. Independent checks replayed native prefix addresses, shared draws, abort support and raw charges. The model-to-task fidelity gap leaves a physical head unqualified. Neither gate advances.
+
+## Wave 38 started
+
+A CPU ablation will use the fixed K64 bank to distinguish rail losses, DAC range, voltage clipping and finite read noise. A separate desk preregistration will define a held-out state-readout falsifier for a candidate Pt nanogap redox cell. The published geometry provides an instrumentation reference. Transfer from electrode current to the occupancy used by the odds decoder requires independent validation. Actual hardware work requires separate lab approval. [Primary Pt nanogap redox-cycling study](https://kmathwig.com/wp-content/uploads/2013/06/analchem85_2013_6053.pdf).
