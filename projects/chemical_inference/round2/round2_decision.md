@@ -1077,3 +1077,22 @@ The combined half-width is 0.123408, compared with 0.127378 in Wave 62 and the r
 ## Wave 64 scope
 
 The next bounded CPU audit moves to the frozen N=1,024 binary-chain histogram. It compares a positive compiled count recurrence at the complete 1,025-bin RAM boundary and checks what a physical receiver would need to meet TV ≤0.01, including incorrect classifications, missed events and dependence among observations.
+
+## Wave 64 results
+
+The target is all 1,025 normalized up-spin-count probabilities of the frozen N=1,024 open binary chain in RAM. The accuracy target is total variation at most 0.01, with 95% coverage for a sampled implementation. The compiled positive recurrence uses binomial-scaled binary64 working cells and binary128 reconstruction. It returned 1,025 positive probabilities. The independent full-output total variation was 1.06143×10⁻¹⁶ against higher precision, and the conservative arithmetic error allowance is 4.570×10⁻¹². The original Python returned 57 zeros with less than 1.8×10⁻³²⁴ total reference mass in those bins.
+
+| Same warmed request | Median wall ms | Median CPU ms |
+|---|---:|---:|
+| Original Python | 832.036 | 818.556 |
+| Compiled positive recurrence | 3.433 | 3.276 |
+
+Both measured paths start from the same serialized input in RAM and charge input decoding, validation, fresh computation, normalized output assembly and RAM validation. The independent C++ implementation measured 3.864 ms median warm wall for its complete returned histogram, using its own serialized format and bounded pruning. Its arithmetic allowance is 8.22×10⁻¹² with a separate cumulative pruning mass bound of 1.27×10⁻²⁷³. An independent wrapper for the same compiled kernel, starting from the same JSON bytes and validating its RAM output, measured 2.826 ms median wall over 21 trials. The prospective matched 10× wall target is **0.2826 ms** on that wrapper or 0.3433 ms on the paired benchmark boundary. Completed-answer reuse, if allowed, must be available on both sides.
+
+Receiver planning allocates 0.002 TV to count-label errors, 0.003 to equilibrium fidelity and 0.005 to sampling. A decoder that loses the modal bin 510 incurs about 0.024562 TV both when it renormalizes only valid outputs and when it puts erasures into bin zero. With exact valid labels and unrestricted unresolved mass, spreading that mass uniformly over the 1,025 bins minimizes the worst-case TV radius from unresolved observations alone. A conditional 4,100-cell calibration requires 6,456 independent zero-error attempts per cell for the prospective simultaneous receiver budget. These calculations require class transfer and independent truth measurements.
+
+For exact stationary independent count observations, a sufficient full-profile sampling screen uses 1,380,788 attempts at the frozen law, or 1,910,611 if the pre-observation law can vary within 0.005 TV of it. Meeting the latter sufficient screen in 0.2826 ms with zero overhead would require about 6.76 billion independent eligible observations per second. This is a conditional requirement for that sampling procedure. Physical preparation, correlation, count fidelity and complete service cost remain unmeasured. Neither gate advances, and the histogram earns zero canonical verified state-ID credit.
+
+## Wave 65 scope
+
+Compare the trained resident language-model head, the local antipodal scalar, the intensive bond cosine and the complete chain histogram side by side. Keep each digital and physical comparison on the same output and accounting boundary. Use the measured digital barrier, physical witness, laboratory blocker and Gate A and Gate B implications to select and start one bounded computational falsifier.
