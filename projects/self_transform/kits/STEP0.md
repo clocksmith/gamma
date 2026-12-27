@@ -3,7 +3,7 @@ Headroom check: this is the headroom check. If a table fits Inkling's window, or
 
 # Step 0: is a kit catalog too large for a prompt, and too hard for a small program?
 
-**No model runs here. The catalog is made up by a program: 200 office machines, about 3,000 repair kits. A customer writes in plain words, and the answer is one kit number.** Nothing has been drawn for the test yet, and no adapter is planned before this step is passed.
+**No model runs here. The catalog is made up by a program: 200 office machines, about 3,000 repair kits. A customer writes in plain words, and the answer is one kit number.** [The draw is made and marked](#after-the-marker): neither stop holds. No adapter is planned before a screen with the model.
 
 ## The knowledge
 
@@ -61,6 +61,21 @@ So a request usually takes two linked facts at least: the serial number gives th
 - The drawn catalog has 200 machines, 588 revisions, 2,952 kits, 225 exceptions and 147 withdrawn kits. There are 10,720 solved cases and 32 requests.
 - **First stop: no table fits.** The shortest of 294 joined tables takes 14,249 tokens, and the shortest of 105 separate ones 17,098. The window is 8,192. The kit numbers alone take 8,856.
 - The scripts ran as published in commit cbe82a62.
+
+## After the marker
+
+**Neither stop holds, so this step doesn't drop the catalog. `lookup` got 27 of 32 requests right and `nearest` got 2. The stop was 30.** The marker ran once, at 15:56 ET, on the two answer files whose hashes stand above.
+
+| Solver | Right of 32 | Whole pairs of 16 | Serial | Option | Machine | Job |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `lookup` | 27 | 11 | 8 | 5 | 7 | 7 |
+| `nearest` | 2 | 0 | 0 | 1 | 0 | 1 |
+
+The last four columns count the right answers among the eight requests whose pair differs in that fact.
+
+- **It earns a screen with the model, and nothing more.** That screen gets its own page, a review and fresh pairs.
+- **The first rival there is stock Inkling as the reader, with `lookup` behind it.** Stock names the machine, the serial number, the trouble and the options, and the program finds the kit. If that gets 30 of 32, the catalog is dropped and nothing is trained. That would be a decision on spending. A model that reads has a cost too, so it wouldn't show that an adapter could never save time.
+- **It says nothing for an adapter.** The 27 is what practice gave, 27.7 on average. In practice, what `lookup` missed, it missed in the wording. Here three of its five misses are in the pairs that differ in an option, and the marker doesn't say which fact was misread.
 
 ## Limits
 
