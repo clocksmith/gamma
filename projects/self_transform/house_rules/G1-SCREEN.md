@@ -9,7 +9,7 @@ Headroom check: step 0 below, on answers that exist already. It needs at least 6
 
 ## Step 0: count what exists
 
-1C marks both arms with a thought, `short_shown_thinks` and `rules_shown_thinks`. **The bar's arm** is the better one, and `short_shown_thinks` if they are level. An answer is *finished* if its thought closed and the answer ended. An unfinished one shows without any signal, so it is counted apart.
+[g1_count.py](g1_count.py) counts all of this and prints no id, answer or thought. It runs after [read.py](read.py), which checks how the arms were asked. 1C marks both arms with a thought, `short_shown_thinks` and `rules_shown_thinks`. **The bar's arm** is the better one, and `short_shown_thinks` if they are level. An answer is *finished* if its thought closed and the answer ended. An unfinished one shows without any signal, so it is counted apart.
 
 **The idea is dead if, in the bar's arm,**
 
