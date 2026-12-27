@@ -2478,3 +2478,59 @@ All three approximate controls passed the finite accuracy and mixing gates on th
 On 4×4×4, the named dense F64 representation needs 32 GiB for a single separator row. Exact execution was refused before allocation under the frozen 512 MiB live-tensor and 768 MiB process caps. The primary data therefore provide mixing diagnostics and between-method agreement. All three routes passed the registered sector diagnostics. PT-ICM improved the cold label-0 ESS from 1,664 under PT to 3,225, and used 15.370 versus 14.092 s parent-observed wall time. The largest observed long-range TV between PT and PT-ICM was 0.031372. This is a pairwise diagnostic on samples with unknown target error.
 
 At cold beta, 18,487 of 156,672 PT-ICM proposals were proper components, 92,293 exchanged the entire disagreement set, and 45,892 were empty. In 948 of 1,232 recorded cold snapshots the disagreement graph was connected, and the mean disagreement count was 45.52 of 64 sites. The fixture directly measures increased proper-component work relative to Wave 102 and persistent connected components. The primary width refusal is scoped to the declared implementation and caps. Wave 104 advances zero physical gates and adds zero canonical C_verified credit.
+
+## Wave 105 results
+
+### One paid whole-token retry on the frozen Arrow-copy task
+
+The retry arm retained each of the 184 signed joint-stress first-attempt slots from Wave 104. Only the three invalid items per sign received an independent whole-token retry from the unchanged prefix. All six retries delivered the correct native ID. Each retry used three more paid slots. The five valid-but-wrong first attempts per sign remained final.
+
+| Signed joint condition | Initial correct / valid | Extra paid stages | Final correct / valid |
+| --- | ---: | ---: | ---: |
+| +0.5% FS with the other joint stresses | 24/32 and 29/32 | 9 | 27/32 and 32/32 |
+| −0.5% FS with the other joint stresses | 24/32 and 29/32 | 9 | 27/32 and 32/32 |
+
+Each sign used 101 total slots versus 92 before retry. The observed recovery closes the six specific held failures under the frozen independent retry streams. These six cases do not establish a general retry success rate. The exact digital reference also scored 27/32; equal sample counts are not distributional or task equivalence.
+
+### Many draws from a fixed native prefix
+
+Four prefixes were selected by frozen held item order. Each native body, full W_lm head and Floor8 partition ran once per prefix. At each M the bridge built only requested stage Q8/control branches, then reused their deterministic preparation across independent draws. C replayed every one of 16,307 paid stages and the native delivery outputs. Timed digital CDF and Vose controls each charged setup and sampled verified native IDs in RAM with compiled code. The digital control used the clean exact law and the ChemSlot bridge used the modeled Floor8 delivery law.
+
+| M per prefix | Valid draws / attempts | Sum of within-prefix distinct native IDs | Paid v2 slots | Bridge CPU components, s | Fast digital CPU components, s | Bridge head-only ceiling |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 4/4 | 4 | 12 | 2.435 | 2.427 | 1.468× |
+| 16 | 64/64 | 12 | 192 | 2.472 | 2.427 | 1.458× |
+| 64 | 256/256 | 15 | 768 | 2.583 | 2.427 | 1.430× |
+| 256 | 1,021/1,024 | 33 | 3,069 | 3.039 | 2.427 | 1.343× |
+| 1,024 | 4,076/4,096 | 113 | 12,266 | 4.867 | 2.427 | 1.190× |
+
+At M=1,024 the within-prefix distinct sums were 113 bridge and 91 compiled CDF. Their across-prefix native-ID unions were 112 and 90. The table charges sampled setup and draw work plus the observed common native body/head, with the bridge partition added on its side. It represents CPU emulator components rather than measured device service. At M=1,024 the bridge batch used 2.447430 CPU s and 398.669532 modeled paid seconds. The compiled CDF won all setup-inclusive cells and used 0.008243 CPU s for table and draws across the four M=1,024 prefixes. Amortizing the head reduced its share. Removing only the residual bridge draw/frame work has an ideal component ceiling that rose from 1.006× to 2.010×, under unchanged other work and zero substitute cost. The modeled bridge CPU path did not beat the compiled control at any measured M.
+
+The original offline numerical gate of 2e−13 absolute error per outcome against a stable ideal distribution was missed for three of four prefixes by both compiled tables. No output or timing was changed. A separately archived functional reconciliation reproduced the sequential binary64 CDF and Vose tables byte-for-byte and replayed all 40 emitted native tapes. The maximum observed per-outcome delta was 3.744e−13 and the largest TV delta was 6.486e−12. These functional checks leave the original numerical-gate outcome recorded as a miss.
+
+### Prospective physical qualification envelope
+
+The locked benchtop envelope retains v2 framing and status semantics, the 32.502 ms paid slot, a full 2 µs post-first guard, 0.25 ms settling for the modeled ±ln64 range, and 320/s nominal total with a 2% readiness band. It requires centered Q8 requests, independent reset checks, registered stress doses, status-qualified digital verification and complete paid retry accounting. Measured current response, transducer conversion, wall energy, physical gate advancement and canonical C_verified credit remain outside these CPU results.
+
+### Colder frustrated three-dimensional regimes
+
+The CPU study froze four independently seeded open three-dimensional fixtures at two alphabets. The zero-field binary Edwards–Anderson fixtures used signed ±960 Q8 bond terms with zero label shift. The four-state fixtures retained signed/shifted bonds at 1.7 times the Wave 104 bond scale. Compiled cold Gibbs, twin parallel tempering and equal-temperature component swaps within twin PT used matched attempted local-update budgets and 32,768 ordered cold outputs per arm. Component proposals, graph visits, scores and output delivery were charged separately.
+
+Exact transfer and independently computed finite observables qualified on both binary fixtures and the smaller four-state fixture. C independently contracted all three exact references, verified 491,520 paid words and replayed the finite scores. The K4 4×4×4 dense solver was refused before allocation because one F64 separator row requires 32 GiB. The binary 4×4×4 solver fit the same memory cap.
+
+| Exact-referenced fixture | Exact long upper TV | Gibbs long upper TV | PT long upper TV | PT-ICM long upper TV |
+| --- | ---: | ---: | ---: | ---: |
+| K2 3×3×4 | 0.010363 | 0.239075 | 0.031067 | 0.028765 |
+| K2 4×4×4 | 0.011940 | 0.379077 | 0.079986 | 0.061359 |
+| K4 3×3×4 | 0.016668 | 0.118314 | 0.075154 | 0.064786 |
+
+On K2 3×3×4 both PT arms passed all finite-observable and mixing gates. On K2 4×4×4 they passed the frozen mixing probes and missed the 0.05 site accuracy gate at 0.079285 and 0.060577 respectively. On K4 3×3×4 PT-ICM passed both gates, with site upper TV 0.049494. PT passed the mixing probes and missed the site accuracy gate. Compiled Gibbs missed both gates on every referenced fixture. On the unreferenced K4 4×4×4 fixture only PT-ICM passed all frozen mixing probes. The larger four-state fixture has no target-accuracy verdict.
+
+| Fixture | Cold proper swaps / 156,672 | Full-disagreement swaps | Empty seeds |
+| --- | ---: | ---: | ---: |
+| K2 3×3×4 | 880 | 77,284 | 78,508 |
+| K2 4×4×4 | 8,283 | 69,469 | 78,920 |
+| K4 3×3×4 | 4,544 | 110,275 | 41,853 |
+| K4 4×4×4 | 14,812 | 90,402 | 51,458 |
+
+Across the whole ladder the proper-component fractions were 12.83% and 17.52% for the smaller and larger binary fixtures, compared with 6.41% and 10.40% for the corresponding four-state fixtures. At the cold replica pair alone the binary fixtures had fewer proper swaps than their same-size four-state counterparts. These fractions are observed on the named finite correlated fixtures. The binary results show an accuracy and mixing failure for the work-matched Gibbs arm at the registered budget, and the exact reference prevents a relative agreement diagnostic from being mistaken for target accuracy. The finite results do not establish a thermodynamic transition or a physical gate. Canonical C_verified credit stays zero.
