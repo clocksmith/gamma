@@ -18,6 +18,7 @@ same time on different machines. Report elapsed time, the measured gap to the go
 blocker. For a running experiment, prepare the next independent test without
 competing for its resources.
 
+<!-- goals: from GOALS.json, edit there -->
 ## G1. Self-awareness
 
 **Hypothesis:** Inkling's internal signals can identify its errors better than
@@ -102,6 +103,7 @@ fit and when to leave weights unchanged.
 **Goal:** Show that a learned strategy reaches fixed quality on unfamiliar
 specialties with less feedback, time or compute than frozen and reset
 strategies under the [Rung 4 controls](INTENT.md#rung-4-recursive-learning-improvement).
+<!-- end goals -->
 
 ## Where the evidence stands
 
