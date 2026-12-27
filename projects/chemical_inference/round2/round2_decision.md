@@ -1,0 +1,45 @@
+# Triangle 6 Round 2
+
+**Wave 1 is complete and Wave 2 is running.** Neither gate has qualified evidence. The old ledger priced batches of individually verified states. The continuation tests a different deliverable, one useful distribution in RAM after a single aggregate boundary read. The [project gates](../GOALS.md#gates) apply. Gate A tests whether the physical model delivers the requested distribution. Gate B screens for a matched gain on any declared axis, with measurements or equivalent qualified evidence needed to support a gate claim.
+
+## Which workload to try first
+
+Continue with a fixed histogram from programmed sampling. For the development control, the output is the normalized distribution of the number of up spins. Small public frustrated Ising cases use exact digital marginalization as the matched reference. The histogram is a task-specific observable. It cannot certify the full Ising distribution or recover individual configurations. A many-bin output counts as one verified distribution for this task. One scalar mean cannot recover it. For 16 spins, a 50/50 mixture at counts 0 and 16 and a point mass at 8 share the same mean and have TV 1. The bulk read needs independently resolved bins or a justified lower-dimensional target.
+
+The old USD 2.75e-7 read and USD 1.67e-9 per-solution budget imply 165 whole deliverable-equivalents per read in that old workload. In the new workload, establish a fresh budget by pricing equal-quality histograms ready in RAM. Charge the full path from encoded input through acquisition, calibration, and digitization. Compare exact structured algorithms where they apply, an optimized stochastic digital sampler on harder graphs, and analog silicon for the softmax block.
+
+## First controls
+
+- **Bulk histogram.** In single-core Model A equilibrium runs with 2% dosing CV, 2% adjacent-bin confusion and zero modeled binding spread, median histogram TV was 0.00890 on K3,3 and 0.01193 on the 16-spin cube. At 0.15 kcal/mol modeled binding spread, it rose to 0.1755 and 0.2206 before finite-count noise. Eleven of twelve seeds in each case exceeded the development TV budget of 0.05. Increasing detection count can reduce count variation. Correcting model bias requires a different calibration or encoding intervention.
+- **Shared bath.** In an ideal symmetric Butler–Volmer check with an eight-nat logit span and a total current of sixteen exchange-current units per channel, 24 of 64 and 96 of 256 net branch currents were negative. The ideal model needed about 390 and 377 exchange-current units per channel respectively to make all net branches nonnegative and satisfy TV ≤0.05 and KL ≤0.02 nats. Forward events alone have the desired normalized law in this idealization. A physical design needs direction-selective detection or evidence that reverse current is negligible in the operating regime. The analog baseline must implement the same observable. [Electrode kinetics reference](https://iopscience.iop.org/article/10.1149/1945-7111/adc76c) · [Fabricated CMOS soft-max circuit](https://papers.neurips.cc/paper/1725-a-winner-take-all-circuit-with-controllable-soft-max-property.pdf)
+- **Digital scale control.** A CPU transfer recurrence matched the 16-spin exhaustive chain histogram to 8.6e-16 TV and produced the complete N=1024 chain histogram in a median 0.83 CPU seconds in five runs. These timings are for structured chain inputs. They establish a direct histogram comparator for that family. A crossover claim on frustrated or dense graphs needs its own matched and timed implementation.
+
+## Measured GPU sampler control
+
+6B completed and released a short Orin GPU lease. The 48 fixed-budget cells each ran 1,024 starts and verified returned witnesses independently on CPU. For N=128, K=256, pooled descriptively across three planted cases per family, Gibbs hit 9/3,072 on scalar equality and 0/3,072 on dense. Four-replica parallel tempering hit 18/3,072 and 32/3,072 respectively. Equality Gibbs includes one zero-hit instance, so the pooled value cannot certify a restart budget across the individual cases. Energy samples came from module rails. Whole-system wall energy remains open.
+
+A CPU unary argmin reproduced the exact target in independently replayed cases from both families. The fixture construction exposes that shortcut. The measurements characterize these fixed sampling runs. A strongest-solver claim or a crossover fit needs a reference family with comparably hard verified outputs and a matched sampling or solution task.
+
+The signed/frustrated follow-up used a frozen per-case cutoff from an independently scored attainable CPU state. All 49,152 GPU starts met it. The result demonstrates threshold sensitivity. A useful second GPU anchor needs a tighter target or a matched sampling-fidelity measure.
+
+## Calibration iteration started
+
+The first follow-up reran the two histogram cases on 16 new design seeds at 0.15 kcal/mol modeled binding spread. With 0.01 kcal/mol modeled calibration uncertainty, maximum histogram TV was 0.0293 on K3,3 and 0.0435 on the cube before finite-count noise. At 0.03 kcal/mol, one K3,3 seed and six cube seeds exceeded 0.05. Eight additional seeds gave one cube failure at 0.01 kcal/mol with independent calibration errors. A 0.75 common-component correlation scenario on those same draws gave no failures at 0.01 and three cube failures at 0.03. Use 0.01 kcal/mol as a sensitivity point. Calibration accuracy, the error covariance and the full cost still need evidence.
+
+## Wave 1 inference and scaling results
+
+The learned document-layout head used disjoint public development files and a matched centered FP16 distribution. None of the 288 default ODE rows met the development TV and KL thresholds of 0.05. Every row had a negative net branch and 50 exceeded the modeled voltage limit. The higher-inventory and faster-driver sensitivities improved the conditional forward-event law. In the first K=256, 20 kHz high-inventory case, TV was 0.00359 and KL was 0.000892 nats before count noise, with 234 negative net-current channels. These conditional probabilities depend on the assumed directional detector. [Learned-head and bulk evidence](track_a_notes.md)
+
+The four nominal bulk histograms need about 23,000–132,000 effective independent events for the combined TV and KL budget. Exact digital marginalization wins the modeled small-case comparison. The Potts crossover screen uses empirical N=96 and N=128 sampler anchors and projects to N=512. Sixty-six favorable rows exceed 10× on an axis against fitted samplers across both rate-tail models and all comparator groups. The exact unary shortcut keeps the modeled advantage below 0.028× on both axes on the planted fixture family. The conclusion remains open for a hard matched sampling workload or a search family without that shortcut. [Crossover evidence and replay](track_a_notes.md)
+
+The banked 256-die redox sensitivity gives 5.89× energy and 0.00986× USD at N=128, K=256 with loaded fabrication and an assumed one-frame receiver. That representative receiver misses its illustrative error budget. The receiver-sized, longer-integration case clears the receiver screen and remains below parity on energy throughout the tested grid. The price and energy-density identity holds on equal full-cost boundaries. Neither a 5 fJ comparator estimate nor a longer cycling-life assumption establishes the full receiver energy or endurance. [Independent hardware and adversarial replay](challenge_round2.md)
+
+## Directional readout iteration started
+
+A mixture bound on the first favorable K=256 profile yields a sufficient 39.7× forward-to-reverse detection efficiency. The independent six-crop, two-lot extension finds 166.7× at the limiting modeled reverse-bin profile and 243.8× as a sufficient margin for arbitrary reverse-bin contamination on that profile. The limiting crop sits near the TV threshold before contamination. Carry the higher-inventory 20 kHz case into a direction-selectivity model with separate per-bin efficiency, voltage compliance, and event-count checks. In parallel, carry the public bulk calibration cases into a correlated-error and cost sensitivity. These two follow-ups had CPU checks in this wave.
+
+## Verification and next workload
+
+Wave 1 ran 52 focused tests and all 242 existing project checks. Both GPU leases were released after the bounded measurements. 6B independently reproduced the three frozen 6A replay hashes, and 6C verified all 318 head distribution pairs and 1,078 banked ledger rows across both GPU prices. The [machine-readable report](round2_report.json) holds the pins and checks.
+
+6A is extending the directional detector and inventory stress on the fixed layout target. 6B is designing a matched CPU-verified target that avoids both the planted unary shortcut and the all-hit cutoff. 6C has started the correlated calibration comparison and independently reproduced the direction-selectivity limit across all 12 profiles. For the next bulk test, choose an output whose bins are independently observable and whose exact or approximate digital counterpart can be timed at matched precision.
