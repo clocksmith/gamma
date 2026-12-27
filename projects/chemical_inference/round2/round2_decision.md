@@ -1953,3 +1953,36 @@ The 41-weight-die conditional frontier uses the Wave 89 measured 100.700 and 102
 | 256, retained CPU draw proxy | Infeasible | 45,284,980,087 | $22.0824 |
 
 The geometric maximum is **1.02293558 µm² per cell** for 23 head dies and 18 dedicated body dies. All four $100 and 10-billion-pulse cases fail the joint modeled economic gate across that fixed stock. The native-receipt wall-plug J advantages are **27.45×** and **19.29×**, with **2.86×** modeled USD advantage at both contexts. At $100 and 256 tokens the calendar limit stops amortization before the required number of offers, even with higher read endurance. The decision remains tied to measured physical service and matched checked digital output in RAM. Gate A, Gate B and canonical C_verified receive zero new credit.
+
+## Wave 92 results
+
+### Split body converters on a fresh blind cohort
+
+All 126 programmed body matrices used fixed, non-oracle converters. The 18 W_down matrices used 12-bit DAC and ADC conversion, covering 11,520 output slots per token. The other 108 matrices cover 112,896 slots and used fixed 9-bit or 10-bit converters. Thirty-two exact teacher prefixes and 96 separate calibration rows were frozen before scoring. Fidelity required all three reference-bias signs to meet the KL4 and valid-delivery gates with finite bank support. All 44 registered cases completed.
+
+| Body precision and mismatch | W_down added RMS | Other projections | Scored | All signs passed | Rest RMS last pass → first fail |
+| --- | ---: | ---: | ---: | ---: | --- |
+| 1% body / 1% head | 0% FS | 10 bit | 7 | 4 | 0.1% → 0.2% |
+| 1% body / 1% head | 0.01% FS | 10 bit | 7 | 3 | 0.05% → 0.1% |
+| 0.5% body / 1% head | 0% FS | 9 bit | 7 | 0 | Zero-rest anchor failed |
+| 0.5% body / 1% head | 0.01% FS | 9 bit | 7 | 0 | Zero-rest anchor failed |
+| 1% body / 1% head | 0% FS | 9 bit | 7 | 0 | Zero-rest anchor failed |
+| 1% body / 1% head | 0.01% FS | 9 bit | 7 | 0 | Zero-rest anchor failed |
+
+The W_down 0.01% and rest 0.05% setting reached worst signed conditional KL4 **0.255328 nat**, with 32/32 supported teacher heads. The first sampled miss was 0.10% rest RMS at 0.278510 nat against the 0.277745 limit. With zero added W_down noise, 0.10% rest RMS passed at 0.270154 nat and 0.20% failed at 0.339610. Relative to the 0.0125% first failing sample of the Wave 90 uniform fixed12 study, the demonstrated passing rest doses were 4× and 8× higher on these controls. Both split10 ladders stayed beyond the limit at subsequent sampled doses. These are synthetic receiver brackets on frozen inputs and model parameters.
+
+### Measured grouped native service and modeled calendar caps
+
+The compiled native CPU comparison verified 1,220 receipts, including 976 from 80 paid groups. Both group modes delivered the same native checked token contract with independent prepared KV caches. The fused variant executes serial model bodies and groups the full packed native head. At 256 tokens, B32 delivered **18.57 outputs/s** with the fused head versus **9.65/s** for the serial provider. Mean first-token availability from group ready was 1,682.32 ms fused versus 104.24 ms serial. The charged endpoint is the paid group wall divided by checked outputs. The B32 fused benchmark held 300.81 MB immutable ready caches and 301.99 MB live KV. The analog residency sensitivity charges the live capacity, with full ready-cache transfer as an explicit stress case.
+
+The central calendar schedule uses the same 41 weight dies on two boards and charges split ADC, switching, residence and host work. At 256 tokens the B1/B4/B32 CPU diagnostic measured 4.127/3.940/4.003 ms of fixed body work per stream. Other host cases use the Wave 89 B1 measurement as a proxy. Offer overlap is an upper bound on rate. The $100 comparison assumes a three-year installation limit.
+
+| 256-token group | Best measured digital ms/output | Modeled offers/s serial / overlap | Required pulses at $100 under overlap | Max die price at 10 billion pulses |
+| ---: | ---: | ---: | ---: | ---: |
+| 1 | 102.333 | 79.09 / 79.09 | Infeasible | $23.4444 |
+| 4 | 103.589 | 80.90 / 143.76 | 37,255,071,696 | $26.8420 |
+| 8 | 78.937 | 78.01 / 134.86 | Infeasible | $19.2609 |
+| 16 | 61.489 | 78.01 / 134.86 | Infeasible | $14.0559 |
+| 32 | 53.858 | 80.19 / 141.51 | Infeasible | $11.9514 |
+
+Resident B4 with full overlap can amortize $100 per die above its modeled read threshold. B8, B16 and B32 reach the calendar cap first against their faster matched digital providers. B32 reaches **1.54× USD** and **17.77× J** at the original $100 and 10-billion-pulse assumptions. Transferring the full ready KV state each token limits even the modeled overlap rate to about 46 offers/s at 256 tokens. The simulation and CPU timings leave physical converter throughput, wall-plug energy, Gate A, Gate B and canonical C_verified unadvanced.
