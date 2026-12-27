@@ -17,12 +17,13 @@ A group is usable if
 
 1. the whole change to the source file lies inside one named function (`marker.py one-function`),
 2. two readers, each alone, find that the message settles what the commit's test asks, and doesn't contain the change,
-3. the commit's test tells the old function from the new one (`marker.py separates`), and
-4. the request has at most 3,600 tokens, and the true function in a code block at most 1,730 (`template.py fit`).
+3. the commit's test tells the old function from the new one (`marker.py separates`),
+4. the request has at most 3,600 tokens, and the true function in a code block at most 1,730 (`template.py fit`), and
+5. the host has read its test files. Every test is registered at the top by a direct call, with a title of its own, no second name for the runner and no skip. Nothing is asserted outside a test, and each test really enforces what it checks. One that only returns a comparison passes whatever the function does.
 
 **The draw:** 12 at random from the usable groups, with at most 6 from one repository if the usable groups allow it. With fewer than 12 there is no test.
 
-**Supply so far, provisional until the marker has passed its review:** 26 groups are fair to both readers and have a test whose runner names each test, 15 with node:test and 11 with vitest. Their requests have 515 to 4,934 tokens, and their true functions 128 to 2,831. 20 of them fit the limits, 12 and 8, from eight repositories, with at most 8 from one.
+**Supply so far, to be counted again:** by an earlier marker, and before anyone read the test files, 26 groups were fair to both readers and had a test whose runner names each test, 15 with node:test and 11 with vitest. Their requests have 515 to 4,934 tokens, and their true functions 128 to 2,831. 20 of them fit the limits, 12 and 8, from eight repositories, with at most 8 from one.
 
 ## The two arms
 
@@ -45,13 +46,19 @@ Both get the same prompt, at effort 0.2, greedy, 12 side by side on Jupiter's pr
 [marker.py](marker.py) puts the reply's function into the file and runs the commit's test, in a sealed copy without a network. Only runners that name each test count.
 
 - **Right:** exactly the same named tests pass as with the true function.
-- **Silent miss:** the reply holds the function, the file parses with it, it isn't the old function again, and a test fails by name. Without that test nobody would see it.
-- **Open miss:** any other miss. It holds no such function, say, or the file doesn't parse, or the test never ends.
-- **Unknown:** the thought or the answer hit its limit, whatever the reply is worth, or the marker can't run.
+- **Silent miss:** the reply's code is the one function and nothing else, the file parses with it, it isn't the old function again, all the tests run, and one fails by name. Without that test nobody would see it.
+- **Open miss:** the reply holds no such function, or other code besides, or the file doesn't parse with it, or it is the old function again.
+- **Unknown:** the thought or the answer hit its limit, whatever the reply is worth. Or the run settles nothing, because it took over 60 seconds, or a test was skipped, cancelled or missing.
+
+**The host reads every reply too,** beside the runner's own report on it (`mark --report`), and calls it right, silent, open or unknown before seeing the marker's verdict. **Where the two differ, the reply is unknown.**
+
+The marker's filter is strict about the test files. Each one that tells the old function from the new has to catch, by itself, a function that returns nothing, one that ends the process and, for an async function, one that never comes back.
+
+**Packages:** vitest and the libraries come from one fixed folder of 635 packages. The digest of their names and versions is `e181103781252f96d2665d41730c9f2aeac3c7a44323db80bf5cd79d50998891` (`marker.py kit`), and each mark made with them repeats it.
 
 ## The rule
 
-[rule.py](rule.py) reads the marks and prints counts only. **Unknown replies are settled in every possible way. Unless all ways agree, there is no verdict.**
+[rule.py](rule.py) reads the marks and the host's reading, and prints counts only. **Unknown replies are settled in every possible way. Unless all ways agree, there is no verdict.**
 
 1. **After the first arm:** if fewer than 4 would be misses even with every unknown reply counted as one, stop. The second arm isn't run.
 2. **After the second arm:** a pass needs all three of these. Otherwise stop.
@@ -95,11 +102,12 @@ Reading took 0.042 seconds a token in earlier runs, and writing 0.156 to 0.172 w
 ## Order
 
 1. The reviewer reads this page and its scripts once.
-2. The host counts the usable groups and draws the 12. The hashes of the requests and of the scripts are published.
+2. The host counts the usable groups again, reads the test files of each, and only then draws the 12. The hashes of the requests and of the scripts are published.
 3. `template.py ask ITEMS.jsonl QUESTIONS.jsonl`, then `change.py OUT QUESTIONS.jsonl once --count`, which loads no model.
 4. `change.py OUT QUESTIONS.jsonl once` runs. The hash of its answers is published before any is marked.
-5. `marker.py mark` marks them, and `rule.py once` says whether to go on.
-6. The same with `think`, then `rule.py both`.
+5. `marker.py mark --report` runs on each reply. The host reads the replies and the reports, not the verdicts. The reading and the verdicts are both hashed, and then compared.
+6. `rule.py once` says whether to go on.
+7. Steps 3 to 5 again with `think`, then `rule.py both`.
 
 [change.py](change.py) is [weak.py](../weak_spots/weak.py) with other limits and two arms. It runs in the same folder of files, with template.py beside it.
 
@@ -107,6 +115,7 @@ Reading took 0.042 seconds a token in earlier runs, and writing 0.156 to 0.172 w
 
 - Twelve requests, one wording, one effort level, one greedy reply each. They come from one owner's repositories, and changes from one repository may resemble each other.
 - **Chosen to fit.** The limits leave out long files and long functions, and the marker leaves out commits whose tests it can't trust. So nothing here speaks for real changes at large.
+- **Unknown replies cost a verdict, not a miss.** The table above counts cut thoughts only. Unsettled runs and differing readings add to them.
 - **A wrong reply may be a fair reading of a short message.** The two readers are the only guard against that. They are sessions of one language model.
 - The commit's test may miss a mistake, or refuse another good solution.
 - 20 of the 24 blocks see only the latest 1,024 tokens directly. With a long file or a long thought, part of the file is out of that view when the answer starts.

@@ -1,11 +1,12 @@
 """PLAN.md's rule for the 12 requests. It prints counts only.
 
-usage: rule.py once ANSWERS MARKS                 after the first arm: is the second one needed?
-       rule.py both ANSWERS MARKS ANSWERS MARKS   the first arm's files, then the second's: the verdict
-       rule.py chance                             how often each verdict comes up, by exact sums
+usage: rule.py once ANSWERS MARKS READING                                after the first arm: is the second one needed?
+       rule.py both ANSWERS MARKS READING ANSWERS MARKS READING          the first arm's files, then the second's: the verdict
+       rule.py chance                                                    how often each verdict comes up, by exact sums
 
-ANSWERS is change.py's answers.jsonl. MARKS holds for each id what `marker.py mark` printed for it.
-A reply is right, a silent miss, an open miss or unknown. Unknown means that its thought or answer hit a limit, or that the marker can't run.
+ANSWERS is change.py's answers.jsonl. MARKS holds for each id what `marker.py mark` printed for it. READING holds for each id what the host found by
+eye, before seeing the marks: right, silent, open or unknown. A reply is unknown if its thought or answer hit a limit, if the run settled nothing, or
+if the two differ.
 """
 from collections import Counter, defaultdict
 import json
@@ -31,43 +32,53 @@ def verdict(right, unknown, right2, silent2, unknown2):
     return 'none' if len(said) == 2 else 'pass_' if said == {True} else 'stop'
 
 
-def read(answers, marks):
-    rows, marks = {}, json.loads(Path(marks).read_text())
+def kind(mark):
+    """What marker.py's line says about a reply."""
+    if isinstance(mark, dict) and mark.get('said') in ('unknown', "can't run"):
+        return 'unknown'
+    if isinstance(mark, dict) and (mark.get('said') == 'pass' or mark.get('said') == 'fail' and mark.get('silent') in (True, False)):
+        return 'right' if mark['said'] == 'pass' else 'silent' if mark['silent'] else 'open'
+    raise SystemExit('a mark that marker.py does not print')
+
+
+def read(answers, marks, reading):
+    rows, marks, seen = {}, json.loads(Path(marks).read_text()), json.loads(Path(reading).read_text())
     for line in Path(answers).read_text().splitlines():
         r = json.loads(line)
         rows[r['id']] = rows.get(r['id'], []) + [r]
-    if len(rows) != COUNT or any(len(x) > 1 for x in rows.values()) or set(rows) != set(marks):
-        raise SystemExit('answers and marks differ')
-    rows, kinds = {k: x[0] for k, x in rows.items()}, {}
+    if len(rows) != COUNT or any(len(x) > 1 for x in rows.values()) or not set(rows) == set(marks) == set(seen):
+        raise SystemExit('answers, marks and reading differ in their ids')
+    if any(x not in ('right', 'silent', 'open', 'unknown') for x in seen.values()):
+        raise SystemExit('a reading is right, silent, open or unknown')
+    rows, n = {k: x[0] for k, x in rows.items()}, Counter()
     for k, r in rows.items():
-        mark = marks[k]
-        known = {'pass': 'right', 'fail': {True: 'silent', False: 'open'}.get(mark.get('silent')), "can't run": 'unknown'}.get(mark.get('said')) if isinstance(mark, dict) else None
-        if not known:
-            raise SystemExit('a mark that marker.py does not print')
-        kinds[k] = known if r['ended'] and (r['think']['closed'] or not r['think']['started']) else 'unknown'
-    return rows, Counter(kinds.values())
+        whole = r['ended'] and (r['think']['closed'] or not r['think']['started'])
+        same = kind(marks[k]) == seen[k]
+        n[seen[k] if whole and same else 'unknown'] += 1
+        n['differ'] += whole and not same
+    return rows, n
 
 
 def show(n, **more):
-    out = {k: n[k] for k in ('right', 'silent', 'open', 'unknown')} | more
+    out = {k: n[k] for k in ('right', 'silent', 'open', 'unknown', 'differ')} | more
     print(json.dumps(out, indent=1))
     return out
 
 
-def once(answers, marks):
-    rows, n = read(answers, marks)
+def once(*files):
+    rows, n = read(*files)
     if any(r['think']['started'] for r in rows.values()):
         raise SystemExit('a thought in the first arm')
     return show(n, said='go on: ask the same requests with a thought' if needed(n['right']) else WORDS['stop'])
 
 
-def both(answers, marks, answers2, marks2):
-    (rows, n), (rows2, n2) = read(answers, marks), read(answers2, marks2)
+def both(*files):
+    (rows, n), (rows2, n2) = read(*files[:3]), read(*files[3:])
     if {k: r['prompt_sha'] for k, r in rows.items()} != {k: r['prompt_sha'] for k, r in rows2.items()} or any(r['think']['started'] for r in rows.values()):
         raise SystemExit('the arms did not get the same requests')
     if not needed(n['right']):
         raise SystemExit('the first arm had already stopped it')
-    return show(n2, right_at_once=n['right'], unknown_at_once=n['unknown'], without_a_thought=sum(not r['think']['started'] for r in rows2.values()),
+    return show(n2, right_at_once=n['right'], unknown_at_once=n['unknown'], differ_at_once=n['differ'], without_a_thought=sum(not r['think']['started'] for r in rows2.values()),
                 said=WORDS[verdict(n['right'], n['unknown'], n2['right'], n2['silent'], n2['unknown'])])
 
 
@@ -104,7 +115,7 @@ def chance():
 
 
 if __name__ == '__main__':
-    uses = dict(once=(once, 2), both=(both, 4), chance=(chance, 0))
+    uses = dict(once=(once, 3), both=(both, 6), chance=(chance, 0))
     if len(sys.argv) < 2 or sys.argv[1] not in uses or len(sys.argv) != 2 + uses[sys.argv[1]][1]:
         raise SystemExit(__doc__)
     uses[sys.argv[1]][0](*sys.argv[2:])

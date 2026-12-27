@@ -117,33 +117,42 @@ class Rule(unittest.TestCase):
             self.assertAlmostEqual(seen[k]/20000, p, delta=.012)
 
     def test_the_files(self):
-        marks = dict(right={'said': 'pass'}, silent={'said': 'fail', 'silent': True, 'why': 'SECRET'}, open={'said': 'fail', 'silent': False, 'why': 'SECRET'}, unknown={'said': "can't run", 'why': 'SECRET'})
+        marks = dict(right={'said': 'pass'}, silent={'said': 'fail', 'silent': True, 'why': 'SECRET'}, open={'said': 'fail', 'silent': False, 'why': 'SECRET'}, unknown={'said': 'unknown', 'why': 'SECRET', 'kit': 'x'})
         with tempfile.TemporaryDirectory() as folder:
-            def files(name, kinds, thinks, sha='s', cut=()):
-                a, m = Path(folder)/(name + 'a'), Path(folder)/(name + 'm')
+            def files(name, kinds, thinks, sha='s', cut=(), eye={}):
+                a, m, e = (Path(folder)/(name + x) for x in 'ame')
                 a.write_text(''.join(json.dumps(dict(id=f'item-{n}', answer='SECRET', prompt_sha=f'{sha}{n}', ended=cut.get(n) != 'answer', think=dict(started=thinks, closed=thinks and cut.get(n) != 'thought'))) + '\n' for n in range(len(kinds))))
                 m.write_text(json.dumps({f'item-{n}': marks[k] if isinstance(k, str) else k for n, k in enumerate(kinds)}))
-                return a, m
+                e.write_text(json.dumps({f'item-{n}': eye.get(n, k if isinstance(k, str) else 'open') for n, k in enumerate(kinds)}))
+                return a, m, e
 
             def read(use, *args):
                 out, shown = quiet(use, *args)
                 self.assertFalse('SECRET' in shown or 'item-' in shown)
                 return out
             first = files('1', ['right']*7 + ['silent']*2 + ['open']*3, False, cut={0: 'answer'})
-            self.assertEqual(read(rule.once, *first), dict(right=6, silent=2, open=3, unknown=1, said='go on: ask the same requests with a thought'))
+            self.assertEqual(read(rule.once, *first), dict(right=6, silent=2, open=3, unknown=1, differ=0, said='go on: ask the same requests with a thought'))
             second = files('2', ['right']*10 + ['silent']*2, True, cut={})
             out = read(rule.both, *first, *second)
             self.assertEqual((out['right'], out['silent'], out['right_at_once'], out['unknown_at_once'], out['said'][:4]), (10, 2, 6, 1, 'pass'))
             cut = files('3', ['right']*10 + ['silent']*2, True, cut={0: 'thought', 11: 'answer'})  # one right and one silent miss are unknown now
             self.assertEqual((read(rule.both, *first, *cut)['unknown'], read(rule.both, *first, *cut)['said'][:10]), (2, 'no verdict'))
+            eye = files('3b', ['right']*10 + ['silent']*2, True, cut={0: 'thought'}, eye={0: 'silent', 1: 'silent', 11: 'open'})  # they differ on two whole replies
+            out = read(rule.both, *first, *eye)
+            self.assertEqual((out['right'], out['silent'], out['unknown'], out['differ']), (8, 1, 3, 2))
+            self.assertEqual([rule.kind(x) for x in (marks['unknown'], {'said': "can't run", 'why': 'x'})], ['unknown']*2)
             easy = files('4', ['right']*9 + ['open']*3, False, cut={})
             self.assertEqual(read(rule.once, *easy)['said'][:4], 'stop')
             twice = files('0', ['right']*7 + ['open']*5, False, cut={})
             twice[0].write_text(twice[0].read_text() + twice[0].read_text().splitlines()[0] + '\n')
             with self.assertRaises(SystemExit):
                 rule.once(*twice)
+            more = files('0b', ['right']*7 + ['open']*5, False, cut={})
+            more[2].write_text(json.dumps(json.loads(more[2].read_text()) | {'item-99': 'right'}))
+            with self.assertRaises(SystemExit):
+                rule.once(*more)
             for args in ((*easy, *second), (*first, *files('5', ['right']*12, True, 'x', {})), (*files('6', ['open']*12, True, cut={}), *second), (*first, *files('7', ['right']*11, True, cut={})),
-                         (*first, *files('8', ['right']*11 + [True], True, cut={})), (*first, *files('9', ['right']*11 + [{'said': 'fail'}], True, cut={}))):
+                         (*first, *files('8', ['right']*11 + [True], True, cut={})), (*first, *files('9', ['right']*11 + [{'said': 'fail'}], True, cut={})), (*first, *files('10', ['right']*12, True, cut={}, eye={3: 'miss'}))):
                 with self.assertRaises(SystemExit):
                     rule.both(*args)
 
