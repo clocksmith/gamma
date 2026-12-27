@@ -6,8 +6,8 @@ Headroom check: this was the headroom check, on ten real code changes asked twic
 # Result: [one of the three]
 
 - **If it passes:** With a thought, stock Inkling got [?] of ten real code changes right, against none confirmed at once, and [?] of its misses don't show in the reply. That earns a free count of public code changes, and nothing about G1 is shown yet.
-- **If it stops:** With a thought, stock Inkling got [?] of ten real code changes right, against none confirmed at once, with [?] silent misses. The rule asked for [the number that failed], so this design ends.
-- **If there is no verdict:** [?] of the ten replies with a thought are unknown, and they could decide it either way. So nothing is earned, and the ten aren't asked again.
+- **If it stops:** With a thought, stock Inkling got [?] of ten real code changes right, against none confirmed at once, with [?] silent misses and [?] unknown. [What failed: the two more right, the two silent misses, or the two together, when every way of settling the unknown replies misses one of them.] So this design ends.
+- **If there is no verdict:** [?] replies are unknown, one at once and [?] with a thought, and they allow both outcomes. So nothing is earned, and the ten aren't asked again.
 
 | Ten requests | Right | Silent miss | Open miss | Unknown |
 | --- | ---: | ---: | ---: | ---: |
@@ -56,9 +56,9 @@ In the one reply with other code beside it, the function is the old one too. So 
 - **Where the reply at once was the old function,** a thought may help because Inkling then changes the code more often, because its changes are better, or both. These ten pairs can't tell which. And an unchanged function alone doesn't say what Inkling meant to do.
 - **Where the form was wrong at once,** a thought may only have mended the form.
 
-In neither case does this page call the gain better code. A pass still earns the count, because the rule says so. But any larger test has to beat a cheaper rival first: the request at once, with a program that takes the one function out of the reply, and asks again when it is the old one.
+In neither case does this page call the gain better code. A pass still earns the count, because the rule says so. But any larger test has to beat a cheaper rival first, with every extra ask counted in its price. The rival is the request at once with one more sentence, that the function has to change and that the reply is checked against the old one. A program takes the one function out of the reply. Only a reply that is still the old function is asked again, and then with the words that it came back unchanged. The same request asked again would get the same reply, because the replies are greedy.
 
-**A side count, which can't change the verdict:** after both sets of verdicts are hashed, a script takes the one function out of each reply with other code beside it, and [the marker](marker.py) marks it. Right that way: [?] of [?].
+**A side count, which can't change the verdict:** after both sets of verdicts are hashed, a script takes the one function out of each reply with other code beside it, and [the marker](marker.py) marks that function alone. At once: 0 right of 1, because the function is the old one. With a thought: [?] right of [?]. Replies from which the script can't take exactly one such function are counted apart: [?].
 
 ## What it earns
 
@@ -81,7 +81,7 @@ The plan's range for writing was 0.156 to 0.245 seconds a token. The first arm w
 
 - The hashes of the answers were pushed before any was marked: at once in commit a6e82fed, with a thought in commit [?]. The host's own reading and the marker's verdicts were hashed before they were compared. They agree on all ten at once, and differ on [?] with a thought.
 - **At once, none is confirmed right: nine are misses, and one ran over the time limit.** That one stays unknown. So a definite pass needs at least three confirmed right with a thought, and two confirmed silent misses.
-- **Ten requests are few.** Suppose a thought helps nothing, and each reply is right 1 time in 10 anyway. Then three or more of ten are right 7 times in 100. At 1 time in 5 it is 32 in 100. Those are ceilings for a chance pass, because two silent misses are needed too.
+- **Ten requests are few.** Two illustrations, which aren't bounds: suppose a thought helps nothing, and each of the ten replies is right with the same chance, independently of the others. At 1 time in 10, three or more are right 7 times in 100. At 1 time in 5 it is 32 in 100. A chance pass is rarer than that under the same supposition, because two silent misses are needed too. Nothing we measured says that the chances are equal or independent.
 - Before the first arm we had summed that a thought that helps nothing, and only changes which replies are right, passes 14 to 37 times in 100 with ten requests, in [the four scenes of the plan](chance.txt), if every miss after it is silent and no thought is cut.
 - The ten are what was left of 77 screened groups, not a sample. They come from six of one owner's repositories. Nothing here speaks for real changes at large.
 - One effort level, one wording, one greedy reply each.
