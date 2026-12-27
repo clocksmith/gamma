@@ -954,3 +954,28 @@ The tracked report records cohort metrics and hashes for the full archives. The 
 ## Wave 59 scope
 
 The next bounded CPU falsifier keeps the 17 target knots and gives only three of those knots auxiliary bulk-temperature paths with closer coupling steps. This compares a 29-slot sparse product ensemble with direct seam tempering. It charges all replica work and checks whether target-slice sample yield and precision improve under the same total CPU budget.
+
+## Wave 59 results
+
+The sparse rival keeps all 17 target seam knots at g=2.02, adding four auxiliary couplings at each of knots 0, 8 and 16 for 29 active replicas. The contrast uses only the target slice. Signed product exchange passed exact balance, cache and target-only accumulation checks. All ten pooled small-system point estimates in each cohort were within 0.10 nats of the exact references. Nominal pooled containment was ten of ten in A and nine of ten in B.
+
+Each method uses 16 ladders with matched trajectory CPU time and separately charged reduction. A uses a fixed 400-cycle burn and an individual-ladder jackknife. B uses a 20% timed burn and a four-batch jackknife.
+
+| Cohort | Square side | Method | Log ratio (nats) | Nominal 95% half-width (nats) | Retained target cycles per knot | CPU s including reduction |
+|---|---:|---|---:|---:|---:|---:|
+| A fixed burn | 12 | Direct seam | -4.42755 | 0.03553 | 217,815 | 38.508 |
+| A fixed burn | 12 | Sparse bulk + seam | -4.45053 | 0.03910 | 119,284 | 38.476 |
+| A fixed burn | 13 | Direct seam | 3.19673 | 0.02762 | 181,129 | 38.491 |
+| A fixed burn | 13 | Sparse bulk + seam | 3.22001 | 0.04989 | 99,647 | 38.466 |
+| B timed burn | 12 | Direct seam | -4.45302 | 0.04516 | 117,450 | 38.450 |
+| B timed burn | 12 | Sparse bulk + seam | -4.46866 | 0.10926 | 68,687 | 38.443 |
+| B timed burn | 13 | Direct seam | 3.24656 | 0.08097 | 98,881 | 38.439 |
+| B timed burn | 13 | Sparse bulk + seam | 3.23623 | 0.08507 | 58,069 | 38.442 |
+
+The sparse rival retains 55% to 59% as many target cycles as direct seam tempering. It completes 2,520 and 1,708 cold-to-hot-to-cold trips in A and 1,379 and 956 in B at sides 12 and 13. The earlier 51-slot runs recorded 7/0 and 6/1 such trips in their respective cohorts. The current rival still records fewer target-only seam trips than the direct method. In B those counts are 441 versus 3,351 at side 12 and 456 versus 2,454 at side 13.
+
+Nominal intervals widen for the sparse rival across both burn designs and both square sizes. Half-width ratios to direct are 1.10 and 1.81 in A and 2.42 and 1.05 in B. Each A/B counterpart interval intersects, with the cohort estimates kept separate. Both ±0.10 and ±0.20 nat square contracts lack an independent estimator-bias and equilibration bound. The host checked 224 ladders per cohort from the archived data and replayed the deterministic reductions. Neither gate advances.
+
+## Wave 60 scope
+
+The next desk audit checks the physical metrology required for the seam ratio at sides 13, 18 and 24 before another sampler change. It will compare the sufficient normalized cosine-bias budget with calibrated primary optical and chemical evidence, and check alternative bulk observables against their own digital costs and output contracts.
