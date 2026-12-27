@@ -60,6 +60,15 @@ Simulated with a strongest true rival at .75 ([g1_power.py](g1_power.py), [outpu
 - **Time:** tokens read × 0.024 seconds, [measured on Jupiter's processor](../lora_function/quick/sql/ROUND2.md) while it was busy. One hour is 150,000 tokens. The reader counts every token it would read, separators and the Yes or No question included, before it loads the model. If that comes to more than 60 minutes, it doesn't start, and 1C and I cut the plan first. The practice run measures the seconds again on prompts this long. The total that `g1_count.py` prints leaves some of this out and is only a lower estimate.
 - **Memory:** the reader with thoughts [peaked at 25.4 GB](../helper_screen/RESULT.md). I ask for a limit of 40 GB. It must not run beside the training.
 
+## How it runs
+
+One folder on Jupiter holds the files of [G1-PINS.sha256](G1-PINS.sha256). [g1_read.sh](g1_read.sh) starts [the reader](g1_read.py) there and refuses beside a training or with under 66 GB available.
+
+1. `g1_read.sh practice`: four [made-up messages](g1_practice.py), answered and then read.
+2. `g1_read.sh count REQUESTS ARM`: the tokens of the real reading, without the model.
+3. `g1_read.sh read REQUESTS ARM`: `scores.json`, whose hash is published before anything else.
+4. [g1_verdict.py](g1_verdict.py), away from Jupiter, holds the scores against the marks and applies the stop rule.
+
 ## What I need from 1C
 
 1. The counts of step 0. No ids, no answers.
