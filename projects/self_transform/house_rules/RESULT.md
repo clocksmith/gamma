@@ -21,7 +21,7 @@ All arms answered the same 32 messages. Only the two marked with a thought had o
 ## What this says
 
 - **A thought does it.** The same prompt gets 13 at once and 31 with a thought. The thought costs 26 times the writing: 21,901 tokens against 849. On Jupiter's processor the 32 answers took 64 minutes with a thought, 8 at a time, and 9 minutes at once, 12 at a time.
-- **The LoRA didn't replace the thought.** It got 9 without the rules in its prompt. Stock with the rules in its prompt and no thought got 9 and 7. All 32 of the LoRA's answers were readable decisions. We can't tell how much of the rulebook it learned, because stock without the rules never answered these messages.
+- **The LoRA didn't replace the thought.** It got 9 without the rules in its prompt. Stock with the rules in its prompt and no thought got 9 and 7. All 32 of the LoRA's answers were readable decisions. We still can't tell how much of the rulebook it learned. Stock without the rules was asked the same 32 cases afterwards, in the lessons' wordings, and got none right, but there the LoRA has also learned the form of the answer. On the test's own wordings stock without the rules was never asked.
 - **It isn't ahead of the best prompt at once either.** Of the messages that only one of the two got right, the LoRA has 4 and `short_shown` 8.
 - **A program gets close for far less writing.** 29 right for 1,989 tokens written, against 21,901 for the thought's 31. Somebody has to write the rules as code first.
 - **A longer thought over the whole rulebook did worse.** 27 of 32 for 2.4 times the writing. Five of its thoughts ran out of room before they closed.
@@ -43,15 +43,16 @@ All arms answered the same 32 messages. Only the two marked with a thought had o
 - **One LoRA, one setting, no search.** Rank 8 on the query, key and value matrices, 1,200 lessons seen once. Larger adapters, longer training and training on whole thoughts aren't tested.
 - **32 messages.** The LoRA is 22 behind on these 32. The 4 against 8 at once is too small to say which of the two is better.
 - **One invented rulebook, and messages from sentence patterns.** [The plan's limits](PLAN.md#limits) stand.
-- **One count is still to come.** [paired.py](paired.py) was added after the LoRA's first reading. It asks the same 32 cases once more in the lessons' wordings, to see whether the wording of a message matters to the LoRA. It decides nothing.
+- **Rewording left the LoRA at 9 of 32.** This count was added after the LoRA's first reading and decides nothing. [reworded.py](reworded.py) wrote the same 32 cases again in the lessons' wordings, and [paired.py](paired.py) marked them. Seven stayed right, two became right and two became wrong, so the wording changed single answers and not the count. `short_shown` got 17 where it had 13, 8 gained and 4 lost, too few to tell the wordings apart. Stock without the rules got none of the 32 right. That is the LoRA's lead in the lessons' wordings, the form of the answer included, and no measure of the rules it knows. The check that no reworded message is a lesson covers the lessons, those held back included, and the 32 original messages.
 
 ## Checks
 
 - [The answers' hashes](ANSWERS.sha256) were pushed before any was marked, and the files are the same on both computers. The trained LoRA's two hashes were pushed before its first answer existed.
-- [read.py](read.py) marked every arm that counts. It was fixed before anything was asked, and it checked each such arm's prompts and effort against [the published hashes](MADE.sha256). It skips the LoRA for SQL, which the runner insists on and nobody reads.
+- [read.py](read.py) marked every arm that counts in the plan's rounds. It was fixed before anything was asked, and it checked each such arm's prompts and effort against [the published hashes](MADE.sha256). It skips the LoRA for SQL, which the runner insists on and nobody reads.
 - [decide.py](decide.py) applied step 3's rule over 12 receipts, and checked that all have one model and runner and that the LoRA is the one whose hash was published.
 - `short` and `rules` were asked again in the LoRA's round. Their answers came out as in step 1 in every field but the time taken: 7 and 9 right again.
-- No answer was cut short. One thought of the bar's arm never closed. Its answer ended, is wrong, and counts as wrong.
+- No answer was cut short in the plan's rounds. One thought of the bar's arm never closed. Its answer ended, is wrong, and counts as wrong.
+- The reworded count came later. Its three hashes were pushed before [paired.py](paired.py) marked it, and that script checked its prompts against [the published hashes](MADE.sha256), the model and the LoRA. One answer of stock without the rules didn't end there; it counts as wrong.
 
 ## How it ran
 
