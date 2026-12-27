@@ -900,3 +900,31 @@ Three checks reconciled all 20 rows. The independent challenger locked 14 in its
 ## Wave 57 scope
 
 The next bounded CPU test returns to Wave 34's homogeneous antiferromagnetic K6 triangular clock model at g=2.02. It compares local tempering with a validated embedded-cluster rival on the same global seam free-energy scalar, exact thin references, and separately registered square sizes. The handoff retains the two accuracy contracts and requires evidence of equilibration and estimator bias beyond nominal replica intervals.
+
+
+## Wave 57 results
+
+The target is log Zπ/Z₀ for the homogeneous g=2.02 K6 antiferromagnetic triangular torus with one complete x-winding π seam. The reference uses local heatbath and exchange across 17 seam amplitudes. The rival adds a signed embedded-reflection cluster move at each amplitude. Native checks covered the signed transition rule on small systems, full seam parity and replays of the former local implementation. Positive transfer and independent Fourier transfer agreed on all four thin references. The separate direct 3×3 enumerations also agreed. The largest difference across the five common references was 1.89e-15 nats. A corrected the Python import path and burn-plus-retention swap-count comparison before writing any sampled output.
+
+The fixed-cycle exact-control suite put all 30 batch point estimates within 0.10 nat, with nominal containment in 14 of 15 local and 15 of 15 cluster batches. The matched-CPU exact-control suite put all ten aggregate estimates within 0.038 nat and had nominal containment in nine of ten aggregate intervals. Its hybrid width-four, length-13 nominal interval missed the exact value. These are finite reference controls.
+
+The square estimates below come from two independent cohorts. Fixed-cycle runs use 24 ladders per method and square with 400 burn and 600 retained cycles, with a ladder jackknife for nominal intervals. Matched-CPU runs use 16 ladders per method and square, with four independent start batches for the pooled nominal intervals. The runs use the same contrast and retain their own uncertainty and cost boundaries.
+
+| Design | Square side | Method | Log ratio (nats) | Nominal 95% half-width (nats) | Measured single-core CPU seconds |
+|---|---:|---|---:|---:|---:|
+| Fixed cycle | 12 | Local | -4.50702 | 0.11315 | 4.253 |
+| Fixed cycle | 12 | Cluster + local | -4.43109 | 0.11293 | 8.160 |
+| Fixed cycle | 13 | Local | 3.14695 | 0.16323 | 5.057 |
+| Fixed cycle | 13 | Cluster + local | 3.06770 | 0.10842 | 9.652 |
+| Matched CPU | 12 | Local | -4.45318 | 0.03427 | 38.406 |
+| Matched CPU | 12 | Cluster + local | -4.47265 | 0.07207 | 38.407 |
+| Matched CPU | 13 | Local | 3.22252 | 0.07740 | 38.406 |
+| Matched CPU | 13 | Cluster + local | 3.23858 | 0.10993 | 38.408 |
+
+At fixed cycles, the cluster addition nearly doubles paid CPU time. The half-width barely changes at side 12 and narrows at side 13. Clusters change the seam on 14.24% and 15.50% of retained proposals at the two sizes. The cluster run increases the start-family range at side 12 and the time-half difference at side 13. At matched CPU, the cluster run retains roughly 32% fewer cycles and completes fewer replica round trips per CPU second at both sizes. Its starting-state range narrows, while both nominal intervals widen. Both paired hybrid-minus-local intervals include zero. Its observed seam-change fractions are about 14–15% across all amplitudes, with only about 5–6% at the endpoints.
+
+All four cross-cohort nominal intervals intersect for the corresponding method and size. The side-13 hybrid point estimates differ by 0.17088 nats across cohorts, exceeding the tighter target as a diagnostic. That difference does not identify which estimate is closer to equilibrium. The separate fixed-cycle and matched-CPU reductions use 336 and 224 ladders including their exact controls. No target square has verified equilibrium and estimator bias small enough to certify either ±0.10 or ±0.20 nat. Neither gate advances.
+
+## Wave 58 scope
+
+The next bounded CPU test compares direct seam tempering with an auxiliary bulk-temperature exchange path. It will keep the same target slice and exact controls, charge every auxiliary replica and test joint seam and energy movement at matched CPU cost.
