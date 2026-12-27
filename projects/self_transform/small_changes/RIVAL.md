@@ -94,6 +94,16 @@ A run that is stopped is void, and no part of it is marked.
 
 The first asks have at most 3,564 tokens, and 24,435 in all. The second form has at most 3,579, and 24,594 in all. So every second ask fits the limit of 3,600. `change.py --count` counted them and loaded no model.
 
+### After the first run
+
+**2026-12-27. The first run is over, and the hash of its ten answers is published here before any reply is taken out, read or marked.**
+
+| | sha256 |
+| --- | --- |
+| The ten answers of the first run | `9386964b7e133839bdcbe9ac89e9465e90f6d0c0ece60757429aa0388d9c86ee` |
+
+It took 59 minutes 50 seconds with loading. All ten answers are there.
+
 ## Limits
 
 - **The two sentences were written after we saw how these ten fail at once.** That favours the rival here. On fresh requests it may do worse.
