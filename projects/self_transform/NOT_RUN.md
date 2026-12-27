@@ -163,3 +163,21 @@ These are the longest thoughts that fit, in tokens, with a whole file in a reque
 **What reopens it.** Both of these: a gain of internal signals over ordinary ones that is believable, because it was shown on answers that exist, and a whole cost within reach, with the rival's answers, the signals and the grading. Speed alone doesn't do it: at 4 times the slower speed, a thought of 1,400 tokens still costs 5.0 minutes for each silent miss, if one reply in three is one.
 
 *Limits.* Every minute is a forecast. Reading at 0.053 seconds a token was measured in both runs of the ten. Of the two writing speeds, 0.172 is the slow end of earlier runs with 12 side by side, and 0.25 is from the first run of the ten, with six. The chances are *simulated* scenes with independent replies and no cut answer. Requests of one family are alike, so the real ones are less certain. [The script](small_changes/pilot.py) and [every row](small_changes/pilot.txt) are published. The first plan's families and checker aren't. The reviewer found three kinds of fault in the first plan's scripts, and they weren't mended: a boxed number passed as a plain one, some misses that show were counted as silent, and swapped files of the two ways could turn a stop into a pass.
+
+## G1: facts from memory
+**2026-12-27. Untested, because of its cost against the gain we expect. No question was fetched and no model ran.** [The audit](error_signals/AUDIT.md#facts-from-memory-untested) has the numbers.
+
+**The plan.** 400 public trivia questions, answered at once. A probe on Inkling's states joins a fit of all ordinary numbers, whole subjects are held out, and the extra wrong answers found in 100 reviews decide.
+
+**Why not.** In a published study, a probe added to one confidence number changed the AUC by -.006, +.017 and +.030 on three refined sets of short answers. We expect no more than .03 over our stronger rival. *Simulated*, an hour's screen opens 6 to 19 times in 100 at a gain of .02 and 27 to 45 times at .04. So a stop would have been likely even if the gain is real.
+
+**What reopens it.** A costed design that can resolve gains this small, or marked answers with saved states that already exist. The idea isn't refuted.
+
+## G1: superseded values in real code
+**2026-12-27. Stopped on supply by a free count. No model ran.**
+
+**The plan.** Code in which a later write replaces an earlier value. Inkling may name the old value with confidence, and an internal signal might show it.
+
+**Why not.** The reviewer asked for 180 different families of code, fixed before the count. The Python files of a public set, [CodeSense](https://arxiv.org/abs/2506.00750), hold 308 tasks on functions, 21 of them with one signed integer as the answer. They also hold 1,861 tasks on blocks, 217 with such an answer, from 151 functions. That is at most 172 bodies before any finer filter.
+
+**What reopens it.** Nothing is searched for. A set that is known to hold enough such code would.

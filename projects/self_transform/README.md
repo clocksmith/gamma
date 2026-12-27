@@ -19,7 +19,7 @@ remains unchanged.
 
 [Do Inkling's internal signals find wrong queries that its confidence misses?](error_signals/RESULT.md) No gain worth using: 221 of 349 wrong queries found against 220, where the rule asked for a lead of 8. The fresh questions stay unopened.
 
-[Do they find the wrong answers that a thought limited to 100 tokens leaves?](closed_thoughts/RESULT.md) No: in 60 reviews a fit with the internal signals found 34 of 62 wrong answers, as many as the fit without them. The margin over the options alone found 38. No fresh questions are drawn.
+[Do they find the wrong answers that a thought limited to 100 tokens leaves?](closed_thoughts/RESULT.md) No: in 60 reviews a fit with the internal signals found 34 of 62 wrong answers, as many as the fit without them. The margin over the options alone found 38. No fresh questions are drawn. [The audit](error_signals/AUDIT.md) after four misses: no further G1 test is justified at this cost, and G1 stays open.
 
 [Tests that we planned and did not run](NOT_RUN.md), and why. The latest: switching
 between two skills. Prompts read more, but on a graphics chip reading is cheap.
