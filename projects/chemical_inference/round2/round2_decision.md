@@ -797,3 +797,31 @@ The seats compared 1,104 common offers, 276 fixed route rows, and 1,130,496 valu
 ## Wave 53 scope
 
 The next CPU test evaluates a two-stage trained K1024 sampler that first chooses among 16 banks and then activates the chosen 64-site bank. It checks exact digital bank log-sum-exp factorization and prospective bank summaries against the flat reference. It prices summary acquisition, both race stages, handoff, and unsuccessful attempts. Bank-dependent second-stage acceptance contributes to the full native-token and failure law.
+
+
+## Wave 53 results
+
+Three CPU replays tested the same 48 archived offers at 41 reached states with 16 ordered banks of 64 native IDs. Exact digital bank mass times the within-bank softmax reproduced all 49,152 flat reference probabilities within 3.33e-15. Subtracting bank offsets before computing bank masses would add 2.88099 nats of mean four-offer conditional KL even under the ideal digital factorization. Offsets stay in bank summaries. Each modeled stage then centers its own input and applies the inherited gain, clipping, clock, full guard, and quench.
+
+The 12 shared affine cells compare a fully paid digital log-sum-exp (LSE), a resident LSE of all raw trained rail scores, and a maximum that also acquires all resident scores. The neutral drive pair (2, 8) keeps the flat D=128 per-site amplitude in both stage races. The pair (8, 8) increases that amplitude in the first stage. D refers to neutral drive before the affine and clipping stages. Six separately registered digital controls impose exact total signal normalization and charge the required stage denominators. Those controls retain their own normalization boundary.
+
+The table uses the inherited dark rate of 0.0025 per active site per T, which gives aggregate dark rates of 0.04 and 0.16 per T in the two races. KL values are mean four-term sums in nats. Four valid is the mean product along the 12 fixed routes. Monitor time is over all offers and includes the second stage weighted by bank reach. Site-time covers the modeled races.
+
+| Summary | Neutral drives | Conditional KL | All-attempt KL | Four valid | Monitor per offer (T) | Race sites × T per offer |
+|---|---:|---:|---:|---:|---:|---:|
+| Resident LSE | (2, 8) | 0.30291 | 1.63692 | 0.30472 | 1.17764 | 34.97008 |
+| Resident LSE | (8, 8) | 0.27775 | 0.45066 | 0.84180 | 1.15600 | 40.30031 |
+| Resident maximum | (2, 8) | 0.43471 | 1.22508 | 0.50339 | 1.15717 | 36.42870 |
+| Resident maximum | (8, 8) | 0.43322 | 0.56631 | 0.87559 | 1.07483 | 38.31092 |
+| Paid digital LSE | (2, 8) | 0.14208 | 1.08586 | 0.42307 | 1.13902 | 34.29748 |
+| Paid digital LSE | (8, 8) | 0.13188 | 0.27259 | 0.86894 | 1.07208 | 37.05829 |
+
+For resident LSE at (8, 8), the pinned flat D=128 comparator at its own settings gave 1.32981 nats conditional KL, 0.84530 four-valid probability, 0.13881T monitor time, and 142.1379 race site-time units per offer. The staged model improved fidelity and lowered race site-time, while both monitored clocks took 1.15600T together. The exact resident LSE model at (2, 8) reached a bank on 74.47% of offers and completed all four offers on 30.47% of the fixed routes. Its conditional success in the second stage after reaching a bank was 98.52%.
+
+An accepted bank's unconditioned mass multiplies that bank's unconditioned token mass and each of its three failure masses. Final clean conditioning uses the bank-dependent second-stage probability. Omitting that reweighting changes resident (8, 8) conditional mark total variation by up to 0.00162 at inherited dark. Valid-delivery monitor time weights the first-stage mark-specific time by later success and excludes physical handoff time. Across the shared cases, omitting that timing correlation changed an individual offer's modeled conditional time by up to 0.0001803T.
+
+The resident path still acquires and retains all 1,024 scores, spends 655,360 signed coefficient positions and performs the 16 bank summaries up front. It also pays for reached-bank routing, local score centering, both guards, both reset paths, and native address checks. The shared replays cover 576 offers, 144 route records, and 589,824 values in each joined mark array. The independent host replay also covered the six digital normalization controls. Summary transfer, physical timing and calibration, check-ready delivery in RAM, wall energy, and currency remain open. Neither gate advances.
+
+## Wave 54 scope
+
+The next desk model tests whether a summed bank signal can supply the first-stage partition weight. It will compare the ideal sum, fixed-scale transfer with bounded current and background, and any paid correction under the same complete two-stage contract. Its acquisition ledger includes all 1,024 sites used to form bank summaries, independent of the 64-site second-stage race.
