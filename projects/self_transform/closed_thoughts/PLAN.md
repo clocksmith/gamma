@@ -3,7 +3,7 @@ Headroom check: with the thought closed at 100 tokens, 62 of 240 stored answers 
 
 # Plan: do Inkling's internal signals find the wrong answers that a closed thought leaves?
 
-**A replay of 240 stored thoughts, about 48 minutes of processor. It passes if one score, made of three internal signals, finds at least one more wrong answer in 60 reviews than the best ordinary ranking, keeps a lead without any one maker, and tells questions of the same maker apart better. A pass only earns fresh questions, where the bar is 6 in 100 reviews.** In our made-up runs, scores without a gain pass this step in at most 4.6% of runs. [The replay has run and is valid](#after-the-replay). The rule hasn't run on it yet.
+**A replay of 240 stored thoughts, about 48 minutes of processor. It passes if one score, made of three internal signals, finds at least one more wrong answer in 60 reviews than the best ordinary ranking, keeps a lead without any one maker, and tells questions of the same maker apart better. A pass only earns fresh questions, where the bar is 6 in 100 reviews.** In our made-up runs, scores without a gain pass this step in at most 4.6% of runs. [The replay ran and the rule stopped](RESULT.md): no fresh questions are drawn.
 
 **The cheapest rival isn't a signal: it is letting the thought finish.** Then stock got [238 of these 240 right](../lora_function/swift/more/RESULT.md), at 24 seconds a question against about 18. So a win here is about the signals. It isn't yet a useful way to answer these questions.
 
