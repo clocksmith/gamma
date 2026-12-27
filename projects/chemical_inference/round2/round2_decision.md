@@ -250,3 +250,16 @@ The blind CPU fulfilled 2/12 requests at each quota using the same two paired se
 ## Wave 19 started
 
 The preregistered blind CPU batch targets 65,536 distinct labels in one second, with 24 new paired seeds and 48 invocations across the full-score and product-checker arms. Challenge the product checker against corrupted and duplicate RAM outputs and invalid dependencies, and check the handoff budget against the actual whole-batch outcome distribution. The physical comparison must bear the same RAM contract and the costs of acquiring a qualified witness.
+
+
+## Wave 19 results
+
+**The checker sped up completion at the same full-batch success count.** Two blind CPU policies served the fixed 5,341 programme with one second for 65,536 exact distinct RAM labels. Both found the same seven legal witnesses across 24 paired seeds. Four first witnesses could support the quota. Both policies completed the same three batches, with byte-identical results and 196,608 verified labels per arm across those complete batches. The certificate check cut the median completion cost after witness search from 309.22 to 66.43 ms. Including all failed and partial queries, the cost moved from 7.273 to 6.922 paid seconds per full batch, a 1.051× improvement.
+
+Three first witnesses supported only 4,096 to 49,152 labels. A fourth underfulfilled request found a quota-capable witness at 0.972 to 0.976 s. Full scoring returned 2,426 verified partial labels before the deadline. The certificate arm's response finished 0.638 ms late and earned zero credit. The exact offline replay rescored and deduplicated every credited prefix. Including timely partials, the entire certificate arm emitted 282,624 distinct labels, all contained in the full-scoring arm's 285,050.
+
+**Independent checker challenge and physical handoff.** A separate checker recomputed affected factors and validated frozen labels and ordinals. It passed full-score cross-checks on four previously known 65,536-vector packed batches and rejected corrupt, duplicate, and invalid cross-block inputs. Those warm observations used 384-byte label vectors. The prospective run used 1,024-byte label vectors and recorded its own times under blind acquisition. Observed successful completion times in the prospective certificate arm leave approximately 0.933 to 0.935 s for a validated handoff under the one-second service deadline before any extra integration costs. The matched 10× arithmetic at an assumed 20 W leaves 12.526 J per completed batch for acquiring and validating a suitable physical witness. At the hypothetical shared-bank cost of 1.718 J per paid route and one credited witness maximum per route, this requires at least 13.7% timely qualifying yield. Physical acquisition, programme cost, wall energy and transfer remain unmeasured. No gate advances.
+
+## Wave 20 started
+
+Compare stopping at the first legal witness with continuing or restarting after an undersized witness. Keep the exact certificate checker, known programme, 65,536-label quota, one-second service boundary and exact partial-output credit. Use prospective paired seeds to check whether additional paid search increases complete batches.
