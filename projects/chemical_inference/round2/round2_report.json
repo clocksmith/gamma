@@ -1095,7 +1095,7 @@
     "track3_fixed_hardware.py": "74b810471a1b453e0667b69bfabd41e1784fad74913a1ac51f1190202e498e0e",
     "track_a_notes.md": "653b339a0eaa8ad44a524512034b16f139b1c82ef3ff06534141441c4fd4c7e8"
   },
-  "status": "wave105_paid_retry_multidraw_and_cold_3D",
+  "status": "wave106_offline_daq_and_continuous_3D",
   "test_scorer_sha256": "eec26f6aadf0fa4fbf51eec50f9b5075a0fe2b558e3b6526cc8b878d64c4066c",
   "verification": {
     "project_tests_passed": 242,
@@ -369943,5 +369943,2131 @@
     "physical_gates_advanced": false,
     "wall_plug_energy_measured": false,
     "canonical_C_verified_credit": 0
+  },
+  "wave106": {
+    "base_commit": "b28af720391f9ac96e61fa77fcd30c6bd9e0a890",
+    "status": "wave106_offline_daq_and_continuous_3D",
+    "canonical_C_verified_credit": 0,
+    "physical_gates_advanced": false,
+    "wall_plug_energy_measured": false,
+    "continuous_3D": {
+      "model": "constant beta 1 local Gibbs heat bath with independent assumed 180 kHz clocks, exact Poisson uniformization and no cluster moves",
+      "paid_records_independently_replayed": 393216,
+      "reference_eligible_cases": 8,
+      "stationary_generator_audit": [
+        {
+          "K": 2,
+          "states": 16,
+          "off_diagonal_arcs": 64,
+          "max_probability_error": 1.1102230246251565e-16,
+          "original_odds_scaled_max_abs_error": 2.5757174171303632e-14,
+          "original_odds_scaled_gate_passed": true,
+          "max_paired_stationary_flux_error_divided_by_clock_Hz": 2.7755575615628914e-17
+        },
+        {
+          "K": 4,
+          "states": 256,
+          "off_diagonal_arcs": 3072,
+          "max_probability_error": 2.220446049250313e-16,
+          "original_odds_scaled_max_abs_error": 1.7141843500212417e-13,
+          "original_odds_scaled_gate_passed": false,
+          "max_paired_stationary_flux_error_divided_by_clock_Hz": 4.3639137442541553e-17
+        }
+      ],
+      "independent_tiny_stationary_audit": [
+        {
+          "K": 2,
+          "kernel_rows": 128,
+          "max_probability_delta": 1.1102230246251565e-16,
+          "max_normalized_flux_delta": 2.6535005275659183e-17
+        },
+        {
+          "K": 4,
+          "kernel_rows": 4096,
+          "max_probability_delta": 2.220446049250313e-16,
+          "max_normalized_flux_delta": 4.371765257411547e-17
+        }
+      ],
+      "cases": {
+        "K2_4x4x4_nominal": {
+          "nominal_id": "K2_4x4x4",
+          "target_exact": {
+            "reference_sha256": "e87ff570137ff341e93d0908df964a7f03334d3cdd87ec25845c73ceff824176",
+            "observed_probabilities": 83,
+            "native_numpy_max_difference": null,
+            "log_Z": 183.5475465715617,
+            "log_Z_abs_delta": null
+          },
+          "paid_sha256": "d58d9f5d043c210bc41f2a7d3fc62335c44b28d9667182226846e3df90d7bfff",
+          "paid_records": 32768,
+          "clock_work": {
+            "burn_expected": 19660800,
+            "paid_expected": 100663296,
+            "burn_attempts": 19653106,
+            "paid_attempts": 100682123,
+            "burn_changes": 442936,
+            "paid_changes": 1993956,
+            "full_score_reads": 0,
+            "local_cdf_draws": 120335229,
+            "local_cdf_scans": 120335229,
+            "neighbors_read": 541513576,
+            "nonlocal_moves": 0,
+            "expected_window_events": 3072,
+            "observed_window_mean": 3072.5745544433594,
+            "observed_window_variance": 3085.240878429361,
+            "clock_counts_sha256": "129b949288eafc53ee233a161e29dec598a2ce5e75849acea5e3e5bf196d565f"
+          },
+          "coupling_shift_rms": 0.0,
+          "coupling_shift_max_relative": 0.0,
+          "site_edge_far_TV_to_target": {
+            "point": {
+              "site_TV": 0.06253051757812561,
+              "edge_TV": 0.060424804687500264,
+              "long_range_TV": 0.06602719801221754
+            },
+            "upper": {
+              "site_TV": 0.2518920898437519,
+              "edge_TV": 0.24978637695312655,
+              "long_range_TV": 0.25538877027784385
+            },
+            "margin": 0.1893615722656263
+          },
+          "site_edge_far_TV_to_nominal": {
+            "point": {
+              "site_TV": 0.06253051757812561,
+              "edge_TV": 0.060424804687500264,
+              "long_range_TV": 0.06602719801221754
+            },
+            "upper": {
+              "site_TV": 0.2518920898437519,
+              "edge_TV": 0.24978637695312655,
+              "long_range_TV": 0.25538877027784385
+            },
+            "margin": 0.1893615722656263
+          },
+          "exact_target_TV_drift": {
+            "site_TV": 0.0,
+            "edge_TV": 0.0,
+            "long_range_TV": 0.0
+          },
+          "empirical_TV_to_compiled_controls": {
+            "gibbs": {
+              "site_TV": 0.25006103515625,
+              "edge_TV": 0.2427978515625,
+              "long_range_TV": 0.25
+            },
+            "pt": {
+              "site_TV": 0.093505859375,
+              "edge_TV": 0.092132568359375,
+              "long_range_TV": 0.0968017578125
+            },
+            "pt_icm": {
+              "site_TV": 0.086334228515625,
+              "edge_TV": 0.084442138671875,
+              "long_range_TV": 0.090118408203125
+            }
+          },
+          "finite_gate": false,
+          "mixing_gate": false,
+          "worst_split_Rhat": 1.4626379913449563,
+          "minimum_ESS": 31.48340469286225,
+          "model_harness_wall_s": {
+            "command": [
+              "./ct_k2",
+              "inputs/K2_4x4x4_nominal.txt",
+              "K2_4x4x4_nominal",
+              "1"
+            ],
+            "exit_code": 0,
+            "complete": true,
+            "CPU_s": 3.3363009999999997,
+            "wall_s": 3.3406157289864495,
+            "stdout": "",
+            "stderr": "",
+            "limits_CPU_wall": [
+              120,
+              150
+            ],
+            "address_space_cap_bytes": 805306368
+          },
+          "simulated_history_s": 0.6528,
+          "simulated_sequential_corpus_s": 10.4448
+        },
+        "K2_4x4x4_disorder005": {
+          "nominal_id": "K2_4x4x4",
+          "target_exact": {
+            "reference_sha256": "a2a0c939a7ff69bb4669c6e3e517e6ed992b37348783e55ccc3a38c28ab0a024",
+            "observed_probabilities": 83,
+            "native_numpy_max_difference": 2.5146551507759796e-14,
+            "log_Z": 183.49765242287233,
+            "log_Z_abs_delta": 2.842170943040401e-14
+          },
+          "paid_sha256": "a060d9eb6390b06b1ab5c12ac726fef77572b3ab74c303a22c350e6e58ac3713",
+          "paid_records": 32768,
+          "clock_work": {
+            "burn_expected": 19660800,
+            "paid_expected": 100663296,
+            "burn_attempts": 19653106,
+            "paid_attempts": 100682123,
+            "burn_changes": 441362,
+            "paid_changes": 1998510,
+            "full_score_reads": 0,
+            "local_cdf_draws": 120335229,
+            "local_cdf_scans": 120335229,
+            "neighbors_read": 541513576,
+            "nonlocal_moves": 0,
+            "expected_window_events": 3072,
+            "observed_window_mean": 3072.5745544433594,
+            "observed_window_variance": 3085.240878429361,
+            "clock_counts_sha256": "129b949288eafc53ee233a161e29dec598a2ce5e75849acea5e3e5bf196d565f"
+          },
+          "coupling_shift_rms": 0.0029050695365766496,
+          "coupling_shift_max_relative": 0.004166666666666667,
+          "site_edge_far_TV_to_target": {
+            "point": {
+              "site_TV": 0.06253051757812528,
+              "edge_TV": 0.06121826171874997,
+              "long_range_TV": 0.06595776833212597
+            },
+            "upper": {
+              "site_TV": 0.25155639648437667,
+              "edge_TV": 0.25024414062500133,
+              "long_range_TV": 0.2549836472383773
+            },
+            "margin": 0.18902587890625136
+          },
+          "site_edge_far_TV_to_nominal": {
+            "point": {
+              "site_TV": 0.06253051757812536,
+              "edge_TV": 0.061218261718750264,
+              "long_range_TV": 0.06599668043409254
+            },
+            "upper": {
+              "site_TV": 0.25155639648437667,
+              "edge_TV": 0.25024414062500155,
+              "long_range_TV": 0.25502255934034385
+            },
+            "margin": 0.1890258789062513
+          },
+          "exact_target_TV_drift": {
+            "site_TV": 4.385380947269368e-15,
+            "edge_TV": 0.01676690089193557,
+            "long_range_TV": 0.016839215361342336
+          },
+          "empirical_TV_to_compiled_controls": {
+            "gibbs": {
+              "site_TV": 0.250030517578125,
+              "edge_TV": 0.24359130859375,
+              "long_range_TV": 0.25
+            },
+            "pt": {
+              "site_TV": 0.093505859375,
+              "edge_TV": 0.092926025390625,
+              "long_range_TV": 0.096771240234375
+            },
+            "pt_icm": {
+              "site_TV": 0.086334228515625,
+              "edge_TV": 0.085235595703125,
+              "long_range_TV": 0.090087890625
+            }
+          },
+          "finite_gate": false,
+          "mixing_gate": false,
+          "worst_split_Rhat": 1.4219765958942374,
+          "minimum_ESS": 33.41676223517335,
+          "model_harness_wall_s": {
+            "command": [
+              "./ct_k2",
+              "inputs/K2_4x4x4_disorder005.txt",
+              "K2_4x4x4_disorder005",
+              "1"
+            ],
+            "exit_code": 0,
+            "complete": true,
+            "CPU_s": 3.341729,
+            "wall_s": 3.3473070150066633,
+            "stdout": "",
+            "stderr": "",
+            "limits_CPU_wall": [
+              120,
+              150
+            ],
+            "address_space_cap_bytes": 805306368
+          },
+          "simulated_history_s": 0.6528,
+          "simulated_sequential_corpus_s": 10.4448
+        },
+        "K2_4x4x4_disorder010": {
+          "nominal_id": "K2_4x4x4",
+          "target_exact": {
+            "reference_sha256": "d72129f67f2928b8e666e342ff173a6027edb6367bba0a4b5e44bfc2e06b301b",
+            "observed_probabilities": 83,
+            "native_numpy_max_difference": 3.191891195797325e-14,
+            "log_Z": 183.42936925709617,
+            "log_Z_abs_delta": 0.0
+          },
+          "paid_sha256": "5de921bbc58964cba466fb2b4123f10e1c81bb9db1c9d4a167ef262166c2e6c0",
+          "paid_records": 32768,
+          "clock_work": {
+            "burn_expected": 19660800,
+            "paid_expected": 100663296,
+            "burn_attempts": 19653106,
+            "paid_attempts": 100682123,
+            "burn_changes": 437554,
+            "paid_changes": 2003096,
+            "full_score_reads": 0,
+            "local_cdf_draws": 120335229,
+            "local_cdf_scans": 120335229,
+            "neighbors_read": 541513576,
+            "nonlocal_moves": 0,
+            "expected_window_events": 3072,
+            "observed_window_mean": 3072.5745544433594,
+            "observed_window_variance": 3085.240878429361,
+            "clock_counts_sha256": "129b949288eafc53ee233a161e29dec598a2ce5e75849acea5e3e5bf196d565f"
+          },
+          "coupling_shift_rms": 0.0065789219866307005,
+          "coupling_shift_max_relative": 0.009375,
+          "site_edge_far_TV_to_target": {
+            "point": {
+              "site_TV": 0.06253051757812536,
+              "edge_TV": 0.061645507812499965,
+              "long_range_TV": 0.06619004922882063
+            },
+            "upper": {
+              "site_TV": 0.2507324218750021,
+              "edge_TV": 0.24984741210937675,
+              "long_range_TV": 0.25439195352569743
+            },
+            "margin": 0.18820190429687678
+          },
+          "site_edge_far_TV_to_nominal": {
+            "point": {
+              "site_TV": 0.06253051757812536,
+              "edge_TV": 0.0725115871786378,
+              "long_range_TV": 0.07705440152150682
+            },
+            "upper": {
+              "site_TV": 0.25073242187500167,
+              "edge_TV": 0.2607134914755141,
+              "long_range_TV": 0.2652563058183831
+            },
+            "margin": 0.18820190429687628
+          },
+          "exact_target_TV_drift": {
+            "site_TV": 6.744604874597826e-15,
+            "edge_TV": 0.03618649918223954,
+            "long_range_TV": 0.03631540229859177
+          },
+          "empirical_TV_to_compiled_controls": {
+            "gibbs": {
+              "site_TV": 0.250030517578125,
+              "edge_TV": 0.2440185546875,
+              "long_range_TV": 0.25
+            },
+            "pt": {
+              "site_TV": 0.09356689453125,
+              "edge_TV": 0.103790283203125,
+              "long_range_TV": 0.109527587890625
+            },
+            "pt_icm": {
+              "site_TV": 0.086334228515625,
+              "edge_TV": 0.091461181640625,
+              "long_range_TV": 0.09698486328125
+            }
+          },
+          "finite_gate": false,
+          "mixing_gate": false,
+          "worst_split_Rhat": 1.3777188922545205,
+          "minimum_ESS": 36.3377919376734,
+          "model_harness_wall_s": {
+            "command": [
+              "./ct_k2",
+              "inputs/K2_4x4x4_disorder010.txt",
+              "K2_4x4x4_disorder010",
+              "1"
+            ],
+            "exit_code": 0,
+            "complete": true,
+            "CPU_s": 3.3379220000000007,
+            "wall_s": 3.342950738995569,
+            "stdout": "",
+            "stderr": "",
+            "limits_CPU_wall": [
+              120,
+              150
+            ],
+            "address_space_cap_bytes": 805306368
+          },
+          "simulated_history_s": 0.6528,
+          "simulated_sequential_corpus_s": 10.4448
+        },
+        "K2_4x4x4_disorder020": {
+          "nominal_id": "K2_4x4x4",
+          "target_exact": {
+            "reference_sha256": "b9d1dd557af8a253233201e3267ee18f57077a5103a75fb0c8a068f92c91666e",
+            "observed_probabilities": 83,
+            "native_numpy_max_difference": 4.0190073491430667e-14,
+            "log_Z": 183.30043785362614,
+            "log_Z_abs_delta": 0.0
+          },
+          "paid_sha256": "047edcd8a747a1ed8fb62976264ca6d892f4ab6fd6fd3985550731f72006c69b",
+          "paid_records": 32768,
+          "clock_work": {
+            "burn_expected": 19660800,
+            "paid_expected": 100663296,
+            "burn_attempts": 19653106,
+            "paid_attempts": 100682123,
+            "burn_changes": 437025,
+            "paid_changes": 2011974,
+            "full_score_reads": 0,
+            "local_cdf_draws": 120335229,
+            "local_cdf_scans": 120335229,
+            "neighbors_read": 541513576,
+            "nonlocal_moves": 0,
+            "expected_window_events": 3072,
+            "observed_window_mean": 3072.5745544433594,
+            "observed_window_variance": 3085.240878429361,
+            "clock_counts_sha256": "129b949288eafc53ee233a161e29dec598a2ce5e75849acea5e3e5bf196d565f"
+          },
+          "coupling_shift_rms": 0.013979737596664857,
+          "coupling_shift_max_relative": 0.019791666666666666,
+          "site_edge_far_TV_to_target": {
+            "point": {
+              "site_TV": 0.06253051757812522,
+              "edge_TV": 0.06100463867187521,
+              "long_range_TV": 0.06634223042561299
+            },
+            "upper": {
+              "site_TV": 0.2507324218750013,
+              "edge_TV": 0.24920654296875128,
+              "long_range_TV": 0.25454413472248905
+            },
+            "margin": 0.18820190429687605
+          },
+          "site_edge_far_TV_to_nominal": {
+            "point": {
+              "site_TV": 0.06253051757812536,
+              "edge_TV": 0.12142167285683028,
+              "long_range_TV": 0.13204459405863078
+            },
+            "upper": {
+              "site_TV": 0.25073242187500167,
+              "edge_TV": 0.3096235771537066,
+              "long_range_TV": 0.32024649835550706
+            },
+            "margin": 0.18820190429687628
+          },
+          "exact_target_TV_drift": {
+            "site_TV": 1.1463052729254741e-14,
+            "edge_TV": 0.07487476386250372,
+            "long_range_TV": 0.0750416695170933
+          },
+          "empirical_TV_to_compiled_controls": {
+            "gibbs": {
+              "site_TV": 0.250030517578125,
+              "edge_TV": 0.24346923828125,
+              "long_range_TV": 0.25
+            },
+            "pt": {
+              "site_TV": 0.09356689453125,
+              "edge_TV": 0.1336669921875,
+              "long_range_TV": 0.144073486328125
+            },
+            "pt_icm": {
+              "site_TV": 0.086334228515625,
+              "edge_TV": 0.116180419921875,
+              "long_range_TV": 0.126861572265625
+            }
+          },
+          "finite_gate": false,
+          "mixing_gate": false,
+          "worst_split_Rhat": 1.2848841306288938,
+          "minimum_ESS": 43.87603090422949,
+          "model_harness_wall_s": {
+            "command": [
+              "./ct_k2",
+              "inputs/K2_4x4x4_disorder020.txt",
+              "K2_4x4x4_disorder020",
+              "1"
+            ],
+            "exit_code": 0,
+            "complete": true,
+            "CPU_s": 3.3413020000000007,
+            "wall_s": 3.3668009369866922,
+            "stdout": "",
+            "stderr": "",
+            "limits_CPU_wall": [
+              120,
+              150
+            ],
+            "address_space_cap_bytes": 805306368
+          },
+          "simulated_history_s": 0.6528,
+          "simulated_sequential_corpus_s": 10.4448
+        },
+        "K4_3x3x4_nominal": {
+          "nominal_id": "K4_3x3x4",
+          "target_exact": {
+            "reference_sha256": "0373734e6fd0fa0fa34d2d8cc1eaa088f5fd347356367c91d18375b282a5f613",
+            "observed_probabilities": 55,
+            "native_numpy_max_difference": null,
+            "log_Z": 184.7430288017533,
+            "log_Z_abs_delta": null
+          },
+          "paid_sha256": "6b0ff5e7184f39b7e9828de19b486a0452ffad836c9b1cee447c6936f6300eaa",
+          "paid_records": 32768,
+          "clock_work": {
+            "burn_expected": 11059200,
+            "paid_expected": 56623104,
+            "burn_attempts": 11060303,
+            "paid_attempts": 56622543,
+            "burn_changes": 770131,
+            "paid_changes": 3901917,
+            "full_score_reads": 0,
+            "local_cdf_draws": 67682846,
+            "local_cdf_scans": 152788279,
+            "neighbors_read": 282018973,
+            "nonlocal_moves": 0,
+            "expected_window_events": 1728,
+            "observed_window_mean": 1727.9828796386719,
+            "observed_window_variance": 1714.4083192076569,
+            "clock_counts_sha256": "a526eb922c0ab95126885957a0645580657ec886075fa26cd375a276200b499e"
+          },
+          "coupling_shift_rms": 0.0,
+          "coupling_shift_max_relative": 0.0,
+          "site_edge_far_TV_to_target": {
+            "point": {
+              "site_TV": 0.053471708909754626,
+              "edge_TV": 0.06661004827569797,
+              "long_range_TV": 0.0656650758743188
+            },
+            "upper": {
+              "site_TV": 0.11291600267573203,
+              "edge_TV": 0.12605434204167537,
+              "long_range_TV": 0.1251093696402962
+            },
+            "margin": 0.0594442937659774
+          },
+          "site_edge_far_TV_to_nominal": {
+            "point": {
+              "site_TV": 0.053471708909754626,
+              "edge_TV": 0.06661004827569797,
+              "long_range_TV": 0.0656650758743188
+            },
+            "upper": {
+              "site_TV": 0.11291600267573203,
+              "edge_TV": 0.12605434204167537,
+              "long_range_TV": 0.1251093696402962
+            },
+            "margin": 0.0594442937659774
+          },
+          "exact_target_TV_drift": {
+            "site_TV": 0.0,
+            "edge_TV": 0.0,
+            "long_range_TV": 0.0
+          },
+          "empirical_TV_to_compiled_controls": {
+            "gibbs": {
+              "site_TV": 0.099273681640625,
+              "edge_TV": 0.106658935546875,
+              "long_range_TV": 0.10491943359375
+            },
+            "pt": {
+              "site_TV": 0.0662841796875,
+              "edge_TV": 0.085906982421875,
+              "long_range_TV": 0.081146240234375
+            },
+            "pt_icm": {
+              "site_TV": 0.0570068359375,
+              "edge_TV": 0.068023681640625,
+              "long_range_TV": 0.063323974609375
+            }
+          },
+          "finite_gate": false,
+          "mixing_gate": false,
+          "worst_split_Rhat": 1.0379059432805027,
+          "minimum_ESS": 381.9718078698782,
+          "model_harness_wall_s": {
+            "command": [
+              "./ct_k4",
+              "inputs/K4_3x3x4_nominal.txt",
+              "K4_3x3x4_nominal",
+              "2"
+            ],
+            "exit_code": 0,
+            "complete": true,
+            "CPU_s": 3.1950509999999994,
+            "wall_s": 3.1997414430079516,
+            "stdout": "",
+            "stderr": "",
+            "limits_CPU_wall": [
+              120,
+              150
+            ],
+            "address_space_cap_bytes": 805306368
+          },
+          "simulated_history_s": 0.6528,
+          "simulated_sequential_corpus_s": 10.4448
+        },
+        "K4_3x3x4_disorder005": {
+          "nominal_id": "K4_3x3x4",
+          "target_exact": {
+            "reference_sha256": "89ce04bb3bf42acccb68e0fcd5d30252a4834bfec3f95e51f93664e7ee5142d9",
+            "observed_probabilities": 55,
+            "native_numpy_max_difference": 5.995204332975845e-15,
+            "log_Z": 184.6502291663913,
+            "log_Z_abs_delta": 2.842170943040401e-14
+          },
+          "paid_sha256": "39ad8b63538fc53462f65013efd50d09deb18d428a7ad5810d37e0d86c187d47",
+          "paid_records": 32768,
+          "clock_work": {
+            "burn_expected": 11059200,
+            "paid_expected": 56623104,
+            "burn_attempts": 11060303,
+            "paid_attempts": 56622543,
+            "burn_changes": 762575,
+            "paid_changes": 3939209,
+            "full_score_reads": 0,
+            "local_cdf_draws": 67682846,
+            "local_cdf_scans": 153024365,
+            "neighbors_read": 282018973,
+            "nonlocal_moves": 0,
+            "expected_window_events": 1728,
+            "observed_window_mean": 1727.9828796386719,
+            "observed_window_variance": 1714.4083192076569,
+            "clock_counts_sha256": "a526eb922c0ab95126885957a0645580657ec886075fa26cd375a276200b499e"
+          },
+          "coupling_shift_rms": 0.0033888650122610043,
+          "coupling_shift_max_relative": 0.0049504950495049506,
+          "site_edge_far_TV_to_target": {
+            "point": {
+              "site_TV": 0.038931719335931245,
+              "edge_TV": 0.04346704249618345,
+              "long_range_TV": 0.03881987801714521
+            },
+            "upper": {
+              "site_TV": 0.12455134836779742,
+              "edge_TV": 0.12908667152804965,
+              "long_range_TV": 0.12443950704901138
+            },
+            "margin": 0.08561962903186618
+          },
+          "site_edge_far_TV_to_nominal": {
+            "point": {
+              "site_TV": 0.039615801274935164,
+              "edge_TV": 0.04428484789036863,
+              "long_range_TV": 0.03894504829750246
+            },
+            "upper": {
+              "site_TV": 0.12509062556830547,
+              "edge_TV": 0.12975967218373893,
+              "long_range_TV": 0.12441987259087277
+            },
+            "margin": 0.0854748242933703
+          },
+          "exact_target_TV_drift": {
+            "site_TV": 0.0015287604054214227,
+            "edge_TV": 0.0048796953075910384,
+            "long_range_TV": 0.004965938182901123
+          },
+          "empirical_TV_to_compiled_controls": {
+            "gibbs": {
+              "site_TV": 0.057464599609375,
+              "edge_TV": 0.064178466796875,
+              "long_range_TV": 0.055389404296875
+            },
+            "pt": {
+              "site_TV": 0.055999755859375,
+              "edge_TV": 0.0667724609375,
+              "long_range_TV": 0.062225341796875
+            },
+            "pt_icm": {
+              "site_TV": 0.053314208984375,
+              "edge_TV": 0.061981201171875,
+              "long_range_TV": 0.0567626953125
+            }
+          },
+          "finite_gate": false,
+          "mixing_gate": false,
+          "worst_split_Rhat": 1.0486731500779214,
+          "minimum_ESS": 238.5873423203836,
+          "model_harness_wall_s": {
+            "command": [
+              "./ct_k4",
+              "inputs/K4_3x3x4_disorder005.txt",
+              "K4_3x3x4_disorder005",
+              "2"
+            ],
+            "exit_code": 0,
+            "complete": true,
+            "CPU_s": 3.1926970000000026,
+            "wall_s": 3.198152001015842,
+            "stdout": "",
+            "stderr": "",
+            "limits_CPU_wall": [
+              120,
+              150
+            ],
+            "address_space_cap_bytes": 805306368
+          },
+          "simulated_history_s": 0.6528,
+          "simulated_sequential_corpus_s": 10.4448
+        },
+        "K4_3x3x4_disorder010": {
+          "nominal_id": "K4_3x3x4",
+          "target_exact": {
+            "reference_sha256": "46936fb79467a1712fdf7145d415c7489274ae0bec8a35e2065286217dacd28c",
+            "observed_probabilities": 55,
+            "native_numpy_max_difference": 7.382983113757291e-15,
+            "log_Z": 184.5510424179464,
+            "log_Z_abs_delta": 0.0
+          },
+          "paid_sha256": "249b5cddc93ab0287460d8deb5c3b2262b1dd6dbf444c439b5b29bd5028220d1",
+          "paid_records": 32768,
+          "clock_work": {
+            "burn_expected": 11059200,
+            "paid_expected": 56623104,
+            "burn_attempts": 11060303,
+            "paid_attempts": 56622543,
+            "burn_changes": 770511,
+            "paid_changes": 3976168,
+            "full_score_reads": 0,
+            "local_cdf_draws": 67682846,
+            "local_cdf_scans": 152583562,
+            "neighbors_read": 282018973,
+            "nonlocal_moves": 0,
+            "expected_window_events": 1728,
+            "observed_window_mean": 1727.9828796386719,
+            "observed_window_variance": 1714.4083192076569,
+            "clock_counts_sha256": "a526eb922c0ab95126885957a0645580657ec886075fa26cd375a276200b499e"
+          },
+          "coupling_shift_rms": 0.007276487883414984,
+          "coupling_shift_max_relative": 0.009911894273127754,
+          "site_edge_far_TV_to_target": {
+            "point": {
+              "site_TV": 0.0642167906955045,
+              "edge_TV": 0.0741862676087984,
+              "long_range_TV": 0.07587385674630416
+            },
+            "upper": {
+              "site_TV": 0.1145402770236295,
+              "edge_TV": 0.1245097539369234,
+              "long_range_TV": 0.12619734307442915
+            },
+            "margin": 0.050323486328125
+          },
+          "site_edge_far_TV_to_nominal": {
+            "point": {
+              "site_TV": 0.06531160205618516,
+              "edge_TV": 0.07390710318293336,
+              "long_range_TV": 0.07710697681085237
+            },
+            "upper": {
+              "site_TV": 0.11590974658743516,
+              "edge_TV": 0.12450524771418336,
+              "long_range_TV": 0.12770512134210238
+            },
+            "margin": 0.05059814453125
+          },
+          "exact_target_TV_drift": {
+            "site_TV": 0.0028344428555597823,
+            "edge_TV": 0.009487181294688979,
+            "long_range_TV": 0.009649507343852115
+          },
+          "empirical_TV_to_compiled_controls": {
+            "gibbs": {
+              "site_TV": 0.086669921875,
+              "edge_TV": 0.090484619140625,
+              "long_range_TV": 0.093414306640625
+            },
+            "pt": {
+              "site_TV": 0.083526611328125,
+              "edge_TV": 0.09893798828125,
+              "long_range_TV": 0.093475341796875
+            },
+            "pt_icm": {
+              "site_TV": 0.087310791015625,
+              "edge_TV": 0.095245361328125,
+              "long_range_TV": 0.10394287109375
+            }
+          },
+          "finite_gate": false,
+          "mixing_gate": false,
+          "worst_split_Rhat": 1.033842021283915,
+          "minimum_ESS": 346.46098464708325,
+          "model_harness_wall_s": {
+            "command": [
+              "./ct_k4",
+              "inputs/K4_3x3x4_disorder010.txt",
+              "K4_3x3x4_disorder010",
+              "2"
+            ],
+            "exit_code": 0,
+            "complete": true,
+            "CPU_s": 3.1989670000000032,
+            "wall_s": 3.2051601610146463,
+            "stdout": "",
+            "stderr": "",
+            "limits_CPU_wall": [
+              120,
+              150
+            ],
+            "address_space_cap_bytes": 805306368
+          },
+          "simulated_history_s": 0.6528,
+          "simulated_sequential_corpus_s": 10.4448
+        },
+        "K4_3x3x4_disorder020": {
+          "nominal_id": "K4_3x3x4",
+          "target_exact": {
+            "reference_sha256": "0a8911acaa0d2316f7cb1552e189284d329412612357ee7811154421d8a7075e",
+            "observed_probabilities": 55,
+            "native_numpy_max_difference": 5.717648576819556e-15,
+            "log_Z": 184.35328859620844,
+            "log_Z_abs_delta": 0.0
+          },
+          "paid_sha256": "32b2bb02019b35c82271603db4f1d50de5aed4aaaef92f5b9192553b1f006ac4",
+          "paid_records": 32768,
+          "clock_work": {
+            "burn_expected": 11059200,
+            "paid_expected": 56623104,
+            "burn_attempts": 11060303,
+            "paid_attempts": 56622543,
+            "burn_changes": 755760,
+            "paid_changes": 3905664,
+            "full_score_reads": 0,
+            "local_cdf_draws": 67682846,
+            "local_cdf_scans": 152399450,
+            "neighbors_read": 282018973,
+            "nonlocal_moves": 0,
+            "expected_window_events": 1728,
+            "observed_window_mean": 1727.9828796386719,
+            "observed_window_variance": 1714.4083192076569,
+            "clock_counts_sha256": "a526eb922c0ab95126885957a0645580657ec886075fa26cd375a276200b499e"
+          },
+          "coupling_shift_rms": 0.01514962598476769,
+          "coupling_shift_max_relative": 0.01995798319327731,
+          "site_edge_far_TV_to_target": {
+            "point": {
+              "site_TV": 0.03169887452350251,
+              "edge_TV": 0.03777849725593378,
+              "long_range_TV": 0.036626491030856606
+            },
+            "upper": {
+              "site_TV": 0.1142928553247784,
+              "edge_TV": 0.12037247805720967,
+              "long_range_TV": 0.1192204718321325
+            },
+            "margin": 0.08259398080127589
+          },
+          "site_edge_far_TV_to_nominal": {
+            "point": {
+              "site_TV": 0.028190814793826874,
+              "edge_TV": 0.03474875467749075,
+              "long_range_TV": 0.0315214360973399
+            },
+            "upper": {
+              "site_TV": 0.11061199824955154,
+              "edge_TV": 0.11716993813321541,
+              "long_range_TV": 0.11394261955306456
+            },
+            "margin": 0.08242118345572466
+          },
+          "exact_target_TV_drift": {
+            "site_TV": 0.005629097284210821,
+            "edge_TV": 0.019164413876003424,
+            "long_range_TV": 0.019418513837189726
+          },
+          "empirical_TV_to_compiled_controls": {
+            "gibbs": {
+              "site_TV": 0.087005615234375,
+              "edge_TV": 0.096466064453125,
+              "long_range_TV": 0.092132568359375
+            },
+            "pt": {
+              "site_TV": 0.035980224609375,
+              "edge_TV": 0.048675537109375,
+              "long_range_TV": 0.0491943359375
+            },
+            "pt_icm": {
+              "site_TV": 0.03857421875,
+              "edge_TV": 0.0450439453125,
+              "long_range_TV": 0.0511474609375
+            }
+          },
+          "finite_gate": false,
+          "mixing_gate": false,
+          "worst_split_Rhat": 1.0442863641824447,
+          "minimum_ESS": 289.63886619779566,
+          "model_harness_wall_s": {
+            "command": [
+              "./ct_k4",
+              "inputs/K4_3x3x4_disorder020.txt",
+              "K4_3x3x4_disorder020",
+              "2"
+            ],
+            "exit_code": 0,
+            "complete": true,
+            "CPU_s": 3.1934150000000017,
+            "wall_s": 3.1992208730080165,
+            "stdout": "",
+            "stderr": "",
+            "limits_CPU_wall": [
+              120,
+              150
+            ],
+            "address_space_cap_bytes": 805306368
+          },
+          "simulated_history_s": 0.6528,
+          "simulated_sequential_corpus_s": 10.4448
+        },
+        "K4_4x4x4_nominal": {
+          "nominal_id": "K4_4x4x4",
+          "target_exact": null,
+          "paid_sha256": "318147b98f82941d91ab181c8c799a78a174852ce060b8a8fc5d261035c4d2aa",
+          "paid_records": 32768,
+          "clock_work": {
+            "burn_expected": 19660800,
+            "paid_expected": 100663296,
+            "burn_attempts": 19665442,
+            "paid_attempts": 100653562,
+            "burn_changes": 1443005,
+            "paid_changes": 7416749,
+            "full_score_reads": 0,
+            "local_cdf_draws": 120319004,
+            "local_cdf_scans": 265847297,
+            "neighbors_read": 541438087,
+            "nonlocal_moves": 0,
+            "expected_window_events": 3072,
+            "observed_window_mean": 3071.7029418945312,
+            "observed_window_variance": 3077.097580993114,
+            "clock_counts_sha256": "26405ae9e81b14a4771d5c2640d8a6b9147e6b8c6ada7e2539fee70ee81d8fc1"
+          },
+          "coupling_shift_rms": 0.0,
+          "coupling_shift_max_relative": 0.0,
+          "site_edge_far_TV_to_target": null,
+          "site_edge_far_TV_to_nominal": null,
+          "exact_target_TV_drift": null,
+          "empirical_TV_to_compiled_controls": {
+            "gibbs": {
+              "site_TV": 0.0875244140625,
+              "edge_TV": 0.090789794921875,
+              "long_range_TV": 0.1019287109375
+            },
+            "pt": {
+              "site_TV": 0.075103759765625,
+              "edge_TV": 0.065216064453125,
+              "long_range_TV": 0.084075927734375
+            },
+            "pt_icm": {
+              "site_TV": 0.06256103515625,
+              "edge_TV": 0.06878662109375,
+              "long_range_TV": 0.08404541015625
+            }
+          },
+          "finite_gate": null,
+          "mixing_gate": false,
+          "worst_split_Rhat": 1.345282760396151,
+          "minimum_ESS": 37.9287061365746,
+          "model_harness_wall_s": {
+            "command": [
+              "./ct_k4",
+              "inputs/K4_4x4x4_nominal.txt",
+              "K4_4x4x4_nominal",
+              "3"
+            ],
+            "exit_code": 0,
+            "complete": true,
+            "CPU_s": 5.315086000000001,
+            "wall_s": 5.321532867994392,
+            "stdout": "",
+            "stderr": "",
+            "limits_CPU_wall": [
+              120,
+              150
+            ],
+            "address_space_cap_bytes": 805306368
+          },
+          "simulated_history_s": 0.6528,
+          "simulated_sequential_corpus_s": 10.4448
+        },
+        "K4_4x4x4_disorder005": {
+          "nominal_id": "K4_4x4x4",
+          "target_exact": null,
+          "paid_sha256": "6ef3ca1d28201bdbb674bd6d145263c41f3b64c5120a49511167ff6efa8fc419",
+          "paid_records": 32768,
+          "clock_work": {
+            "burn_expected": 19660800,
+            "paid_expected": 100663296,
+            "burn_attempts": 19665442,
+            "paid_attempts": 100653562,
+            "burn_changes": 1451722,
+            "paid_changes": 7358723,
+            "full_score_reads": 0,
+            "local_cdf_draws": 120319004,
+            "local_cdf_scans": 267204558,
+            "neighbors_read": 541438087,
+            "nonlocal_moves": 0,
+            "expected_window_events": 3072,
+            "observed_window_mean": 3071.7029418945312,
+            "observed_window_variance": 3077.097580993114,
+            "clock_counts_sha256": "26405ae9e81b14a4771d5c2640d8a6b9147e6b8c6ada7e2539fee70ee81d8fc1"
+          },
+          "coupling_shift_rms": 0.0031944508973181093,
+          "coupling_shift_max_relative": 0.005,
+          "site_edge_far_TV_to_target": null,
+          "site_edge_far_TV_to_nominal": null,
+          "exact_target_TV_drift": null,
+          "empirical_TV_to_compiled_controls": {
+            "gibbs": {
+              "site_TV": 0.09930419921875,
+              "edge_TV": 0.111175537109375,
+              "long_range_TV": 0.10888671875
+            },
+            "pt": {
+              "site_TV": 0.156951904296875,
+              "edge_TV": 0.12451171875,
+              "long_range_TV": 0.152557373046875
+            },
+            "pt_icm": {
+              "site_TV": 0.157440185546875,
+              "edge_TV": 0.132720947265625,
+              "long_range_TV": 0.1573486328125
+            }
+          },
+          "finite_gate": null,
+          "mixing_gate": false,
+          "worst_split_Rhat": 1.3849257645182562,
+          "minimum_ESS": 34.819961686102204,
+          "model_harness_wall_s": {
+            "command": [
+              "./ct_k4",
+              "inputs/K4_4x4x4_disorder005.txt",
+              "K4_4x4x4_disorder005",
+              "3"
+            ],
+            "exit_code": 0,
+            "complete": true,
+            "CPU_s": 5.312328999999998,
+            "wall_s": 5.319183382001938,
+            "stdout": "",
+            "stderr": "",
+            "limits_CPU_wall": [
+              120,
+              150
+            ],
+            "address_space_cap_bytes": 805306368
+          },
+          "simulated_history_s": 0.6528,
+          "simulated_sequential_corpus_s": 10.4448
+        },
+        "K4_4x4x4_disorder010": {
+          "nominal_id": "K4_4x4x4",
+          "target_exact": null,
+          "paid_sha256": "6b4424faadeea18308926c0b1ba34894029a09e7fd42b08bba7ec0602b59caf0",
+          "paid_records": 32768,
+          "clock_work": {
+            "burn_expected": 19660800,
+            "paid_expected": 100663296,
+            "burn_attempts": 19665442,
+            "paid_attempts": 100653562,
+            "burn_changes": 1423721,
+            "paid_changes": 7362917,
+            "full_score_reads": 0,
+            "local_cdf_draws": 120319004,
+            "local_cdf_scans": 267361480,
+            "neighbors_read": 541438087,
+            "nonlocal_moves": 0,
+            "expected_window_events": 3072,
+            "observed_window_mean": 3071.7029418945312,
+            "observed_window_variance": 3077.097580993114,
+            "clock_counts_sha256": "26405ae9e81b14a4771d5c2640d8a6b9147e6b8c6ada7e2539fee70ee81d8fc1"
+          },
+          "coupling_shift_rms": 0.006804282400638315,
+          "coupling_shift_max_relative": 0.01,
+          "site_edge_far_TV_to_target": null,
+          "site_edge_far_TV_to_nominal": null,
+          "exact_target_TV_drift": null,
+          "empirical_TV_to_compiled_controls": {
+            "gibbs": {
+              "site_TV": 0.136962890625,
+              "edge_TV": 0.14447021484375,
+              "long_range_TV": 0.13739013671875
+            },
+            "pt": {
+              "site_TV": 0.19537353515625,
+              "edge_TV": 0.179931640625,
+              "long_range_TV": 0.185150146484375
+            },
+            "pt_icm": {
+              "site_TV": 0.195648193359375,
+              "edge_TV": 0.171051025390625,
+              "long_range_TV": 0.188568115234375
+            }
+          },
+          "finite_gate": null,
+          "mixing_gate": false,
+          "worst_split_Rhat": 1.2903561024243844,
+          "minimum_ESS": 42.35230258742538,
+          "model_harness_wall_s": {
+            "command": [
+              "./ct_k4",
+              "inputs/K4_4x4x4_disorder010.txt",
+              "K4_4x4x4_disorder010",
+              "3"
+            ],
+            "exit_code": 0,
+            "complete": true,
+            "CPU_s": 5.328496000000001,
+            "wall_s": 5.3353847909893375,
+            "stdout": "",
+            "stderr": "",
+            "limits_CPU_wall": [
+              120,
+              150
+            ],
+            "address_space_cap_bytes": 805306368
+          },
+          "simulated_history_s": 0.6528,
+          "simulated_sequential_corpus_s": 10.4448
+        },
+        "K4_4x4x4_disorder020": {
+          "nominal_id": "K4_4x4x4",
+          "target_exact": null,
+          "paid_sha256": "3df85c679071e9193e69375f5f453be34d45da0e8d3aecdf03e4a6eb8636d8c6",
+          "paid_records": 32768,
+          "clock_work": {
+            "burn_expected": 19660800,
+            "paid_expected": 100663296,
+            "burn_attempts": 19665442,
+            "paid_attempts": 100653562,
+            "burn_changes": 1429328,
+            "paid_changes": 7226663,
+            "full_score_reads": 0,
+            "local_cdf_draws": 120319004,
+            "local_cdf_scans": 266017113,
+            "neighbors_read": 541438087,
+            "nonlocal_moves": 0,
+            "expected_window_events": 3072,
+            "observed_window_mean": 3071.7029418945312,
+            "observed_window_variance": 3077.097580993114,
+            "clock_counts_sha256": "26405ae9e81b14a4771d5c2640d8a6b9147e6b8c6ada7e2539fee70ee81d8fc1"
+          },
+          "coupling_shift_rms": 0.014146127606371081,
+          "coupling_shift_max_relative": 0.02,
+          "site_edge_far_TV_to_target": null,
+          "site_edge_far_TV_to_nominal": null,
+          "exact_target_TV_drift": null,
+          "empirical_TV_to_compiled_controls": {
+            "gibbs": {
+              "site_TV": 0.107696533203125,
+              "edge_TV": 0.10650634765625,
+              "long_range_TV": 0.11114501953125
+            },
+            "pt": {
+              "site_TV": 0.11444091796875,
+              "edge_TV": 0.122406005859375,
+              "long_range_TV": 0.1170654296875
+            },
+            "pt_icm": {
+              "site_TV": 0.085968017578125,
+              "edge_TV": 0.098297119140625,
+              "long_range_TV": 0.099090576171875
+            }
+          },
+          "finite_gate": null,
+          "mixing_gate": false,
+          "worst_split_Rhat": 1.356919214511726,
+          "minimum_ESS": 36.313972905127194,
+          "model_harness_wall_s": {
+            "command": [
+              "./ct_k4",
+              "inputs/K4_4x4x4_disorder020.txt",
+              "K4_4x4x4_disorder020",
+              "3"
+            ],
+            "exit_code": 0,
+            "complete": true,
+            "CPU_s": 5.3090389999999985,
+            "wall_s": 5.316063149017282,
+            "stdout": "",
+            "stderr": "",
+            "limits_CPU_wall": [
+              120,
+              150
+            ],
+            "address_space_cap_bytes": 805306368
+          },
+          "simulated_history_s": 0.6528,
+          "simulated_sequential_corpus_s": 10.4448
+        }
+      },
+      "compiled_controls": {
+        "K2_4x4x4": {
+          "gibbs": {
+            "paid_sha256": "72d32c4860439a63b5cb5be7d44dc11b5df4eaacc660a9b28ba072728f7b7048",
+            "harness_wall_s": 3.8733365059888456,
+            "finite_gate": false,
+            "mixing_gate": false,
+            "max_upper_TV": {
+              "site_TV": 0.37506103515624944,
+              "edge_TV": 0.3699072253981704,
+              "long_range_TV": 0.37907651441846624
+            }
+          },
+          "pt": {
+            "paid_sha256": "8c2549226abfadfda8a601d85ecec7de952224208f3a265cdc9c63bb2a85f760",
+            "harness_wall_s": 4.434747071994934,
+            "finite_gate": false,
+            "mixing_gate": true,
+            "max_upper_TV": {
+              "site_TV": 0.07928466796874994,
+              "edge_TV": 0.07992942236064728,
+              "long_range_TV": 0.07998611081267004
+            }
+          },
+          "pt_icm": {
+            "paid_sha256": "19b9878ec887c5296ce490ab1416c11e832f280c736af5f26e6967880cc74c95",
+            "harness_wall_s": 5.354867592017399,
+            "finite_gate": false,
+            "mixing_gate": true,
+            "max_upper_TV": {
+              "site_TV": 0.06057739257812908,
+              "edge_TV": 0.06100430135536086,
+              "long_range_TV": 0.06135859495882766
+            }
+          }
+        },
+        "K4_3x3x4": {
+          "gibbs": {
+            "paid_sha256": "0c75e0173a232c4cbd71701e0cd0f49e902a59dc0000f337b3f3e327d1607be4",
+            "harness_wall_s": 3.4500478290137835,
+            "finite_gate": false,
+            "mixing_gate": false,
+            "max_upper_TV": {
+              "site_TV": 0.11812312929928902,
+              "edge_TV": 0.12049738579413019,
+              "long_range_TV": 0.11831405059675831
+            }
+          },
+          "pt": {
+            "paid_sha256": "edb8fd0798ff58546bb2ea59596d2f22b850243393300255e7dfcee35dbb1bee",
+            "harness_wall_s": 5.432660094986204,
+            "finite_gate": false,
+            "mixing_gate": true,
+            "max_upper_TV": {
+              "site_TV": 0.06868006203751817,
+              "edge_TV": 0.07288683656597944,
+              "long_range_TV": 0.07515356591984232
+            }
+          },
+          "pt_icm": {
+            "paid_sha256": "2a26bf2a1f58d01332bc94a6e44dcf7ef774f6340dbd627c58e28ab8c72ba209",
+            "harness_wall_s": 6.182128618995193,
+            "finite_gate": true,
+            "mixing_gate": true,
+            "max_upper_TV": {
+              "site_TV": 0.049494171159245884,
+              "edge_TV": 0.06126650569281376,
+              "long_range_TV": 0.06478587995540785
+            }
+          }
+        },
+        "K4_4x4x4": {
+          "gibbs": {
+            "paid_sha256": "ef7698556aa4e5c3dd2ac1a9866b04af601ebf1300052af2dd47c577a645a79e",
+            "harness_wall_s": 5.586848358012503,
+            "finite_gate": null,
+            "mixing_gate": false,
+            "max_upper_TV": null
+          },
+          "pt": {
+            "paid_sha256": "bb40fcd01f3c394d11fb0807dad1c13ae68fc1d866057d0c2dcd14d9321e1720",
+            "harness_wall_s": 10.894473362975987,
+            "finite_gate": null,
+            "mixing_gate": false,
+            "max_upper_TV": null
+          },
+          "pt_icm": {
+            "paid_sha256": "d4a1dc257e9df08bf0420c29799647d3c85ddb31893e8002fc458f3ffce98c07",
+            "harness_wall_s": 12.413709793996532,
+            "finite_gate": null,
+            "mixing_gate": true,
+            "max_upper_TV": null
+          }
+        }
+      },
+      "conditional_crossover": {
+        "equations": {
+          "total_cpu_cost": "P_cpu*T_cpu+C_cpu_other, using wall J/s for energy or USD/s for cash",
+          "verified_yield": "q*U, with U=E[unique silicon-verified outputs | completed paid batch] and q=1-p_retry",
+          "device_paid_fixed": "prep/reuse + calibration + other drive/anneal + enrichment + M_cand*(readout+silicon-check) + idle&startup",
+          "dynamics_limit": "rate_device <= [0.1*(q_dev*U_dev)/(q_cpu*U_cpu)*(P_cpu*T_cpu+C_cpu_other)-device_paid_fixed]/T_device",
+          "disjoint_cost_buckets": "Exclude time covered by a full-window measured wall integral from separately added idle/startup charges. Costs include retries and refused offers in paid accounting; use conditional yield only once.",
+          "negative_residual": "A negative residual means the requested 10x cannot be achieved for those inputs even at free dynamics.",
+          "measured_wall_J_or_USD_available": false,
+          "measured_silicon_verified_unique_yield_available": false,
+          "upper_limit_scope": "Rate ratio examples set all extra costs to zero and use the assumed simulation clock. No watts or rate are calibrated. Physical latency, throughput and wall meter data remain absent."
+        },
+        "fixtures": {
+          "K2_4x4x4": {
+            "cpu_PT_ICM_wall_s": 5.354867592017399,
+            "cpu_PT_ICM_CPU_s": 5.347527000000003,
+            "baseline_exact_finite_available": true,
+            "baseline_exact_finite_gate": false,
+            "baseline_mixing_gate": true,
+            "normalized_zero_overhead_ratios": {
+              "sequential_history_seconds": {
+                "modeled_t": 10.4448,
+                "rate_ratio_per_unit_verified_yield_ratio": 0.051268263557151875
+              },
+              "parallel_histories_lower_bound_seconds": {
+                "modeled_t": 0.6528,
+                "rate_ratio_per_unit_verified_yield_ratio": 0.82029221691443
+              }
+            },
+            "measured_unique_verified_yield": false,
+            "calibrated_clock": false
+          },
+          "K4_3x3x4": {
+            "cpu_PT_ICM_wall_s": 6.182128618995193,
+            "cpu_PT_ICM_CPU_s": 6.17245299999999,
+            "baseline_exact_finite_available": true,
+            "baseline_exact_finite_gate": true,
+            "baseline_mixing_gate": true,
+            "normalized_zero_overhead_ratios": {
+              "sequential_history_seconds": {
+                "modeled_t": 10.4448,
+                "rate_ratio_per_unit_verified_yield_ratio": 0.059188578230269545
+              },
+              "parallel_histories_lower_bound_seconds": {
+                "modeled_t": 0.6528,
+                "rate_ratio_per_unit_verified_yield_ratio": 0.9470172516843127
+              }
+            },
+            "measured_unique_verified_yield": false,
+            "calibrated_clock": false
+          },
+          "K4_4x4x4": {
+            "cpu_PT_ICM_wall_s": 12.413709793996532,
+            "cpu_PT_ICM_CPU_s": 12.397234999999995,
+            "baseline_exact_finite_available": false,
+            "baseline_exact_finite_gate": null,
+            "baseline_mixing_gate": true,
+            "normalized_zero_overhead_ratios": {
+              "sequential_history_seconds": {
+                "modeled_t": 10.4448,
+                "rate_ratio_per_unit_verified_yield_ratio": 0.11885062226176213
+              },
+              "parallel_histories_lower_bound_seconds": {
+                "modeled_t": 0.6528,
+                "rate_ratio_per_unit_verified_yield_ratio": 1.901609956188194
+              }
+            },
+            "measured_unique_verified_yield": false,
+            "calibrated_clock": false
+          }
+        }
+      },
+      "independent_reconciliation": {
+        "terminal_sha256": "4673c9409a307550a19ecd8f0cf2d5ded60a6b65cd25407f1e5f614109cafcd3",
+        "matched_cases": 12,
+        "reference_score_checks": 120,
+        "max_reference_residual": 3.469446951953614e-15
+      }
+    },
+    "evidence_checks": {
+      "affected_regression_tests": 90,
+      "b_manifest_entries": 111,
+      "a_manifest_entries": 92,
+      "a_targeted_unit_tests": 6,
+      "a_fixture_reports_replayed": 8,
+      "a_repair_manifest_entries": 39,
+      "a_boundary_unit_tests": 4
+    },
+    "source_sha256": {
+      "wave106_scope.json": "409eb848ea86049edcbd52e7d2d708497ed7c2e57ac4a3d432558bfbd6125a18",
+      "wave106_conditional_crossover.md": "02c4b8cfc62a48e2bdb6446b813c9714e07862e1ac3ef78a5594acd41f19b2ca",
+      "wave106_host_crossover_preflight.json": "bb66d10c04161bd4b5d26811c2993884c5071812298d08f310df1f50a1a6d20e",
+      "audit_b_3d_reference.py": "243f48580219d2d142a9bdf438669b9a711c3fb7483d23ead49e0f2af714cbbc",
+      "audit_continuous.py": "285e4db1b75e31259f74dbf531a2ac07fe84a15fa268f2c98f86af0004197062",
+      "wave106_host_B_ref.json": "356e4abbcca475132d2fac41469838fe69b874ba8f34ade0299900a8f5cdea3a",
+      "wave106_host_B_paid.json": "ba1226b190d7513fcfdef3c06c1f61e48f968c3ecb69ef79cee7796d39f717ca",
+      "wave106_host_B_reconcile.json": "cb63780818af02b4eeca865b99c70a73b4f714e399350b4606d001393a075531",
+      "B/wave106_b_plan.json": "a3ace538409e0d23473a6725cf10de80ec6cfe228315cdbddb2346244a045d82",
+      "B/fixtures.json": "6f0b98c501c3112054a74ef92a32a59be9ec8dba2d8b22d8522c0a586a24e637",
+      "B/execution.json": "7b7538096da7868e17ea36db4489b0ff7ec49678634758468a2a8f37f80accae",
+      "B/audit_repair_plan.json": "602061535338a439f025fd74f2753c1b61557c991ffa81540e03e0f53da3677f",
+      "B/wave106_b_result.json": "4673c9409a307550a19ecd8f0cf2d5ded60a6b65cd25407f1e5f614109cafcd3",
+      "B/challenge_report.md": "7283071507b24f481302b95bab240cd301a8c902a787f13657a6cd10a79bdc97",
+      "B/SHA256SUMS": "eb321dbe0a5b1b78dbe397ce405af52a15f972564aef79c3caa296d1e505e1c7",
+      "audit_daq_paid.py": "d27a002f8427751cd46c13276bb531d8f955be2229a82c9051b5bdfd2304a57c",
+      "wave106_host_A_paid.json": "038a7f13c138449c17d0c9289390c5f9f18ac320f8edbcfe061853a4f79c664f",
+      "A/wave106_a_plan.json": "0572fbfdbe779313d6eabdb53484e94c29ce81d44cd1edfd0b9a4d291201553d",
+      "A/daq_schema.json": "6d59d99abdd42edd72dba6cf19bac66c580a6196aa38713361bd1484ed553d97",
+      "A/daq106.py": "9f9fd1833c4140cc028da4656d4751b9ca65ad9fe837322ecf848ae1d3a1b5c1",
+      "A/fixtures106.py": "f3a0574b3295108d516eb37bc45ebf97edd88b44d179d28b705cddcd6132b474",
+      "A/audit106.py": "0d9a7581b38fb95a12609d5f924b499246223a1cffdb4bd771c60bfa1056a661",
+      "A/reports/result.json": "a34e889e98cbbe2ad027cd71e89860cd30da49df03af26cebd9ba71a19364eb5",
+      "A/wave106_a_report.md": "1871ceeeaed1ee879d09295efbbac553218febb8662d9f4b5eb2a876885eebce",
+      "A/SHA256SUMS": "6ba13300015fe7cc77cd99e7b23dc62736af259d3dfd8a65621e24ee25fac759",
+      "A/repair/SHA256SUMS": "a6557aa0378b6649cec63053335bcb843aa6c410d3a35c5338626da5cfe48a18",
+      "A/repair/repair_result.json": "ebd9675718eaa99f82f6c5ad3220104aa118bbd1e94d68d0c9ac37dbcd4ddef2",
+      "A/repair/wave106_repair_report.md": "9b2e38cf9073afc99013fce00811da397daa9c916666f9d081edcf465003a8ed",
+      "B/boundary_replay.json": "6e8b6366a83792dd903947014b4f1f9fa4390e6532ee329dc6bba5a7a2a8e260",
+      "B/frozen_daq_replay.json": "24eae05a0276838f3b4277fa672af6e038e83dd0dfd730a5f8ec07b3df0e2bca",
+      "audit_daq_boundaries.py": "171aceba90e86835d48970f1feeead56d18573fe6bc5309becb8bf398db2ea43",
+      "wave106_host_A_boundary_combined.json": "dfb965ba81c2bb5ebd197e6eb06673dafeabe6dce930edb2b4e73de46882572b"
+    },
+    "offline_daq": {
+      "synthetic": true,
+      "paid_offers": 672,
+      "accepted_in_fixture": 566,
+      "unavailable_meter_windows": 4,
+      "independent_regeneration": "All eight raw fixture directories and native reports matched byte for byte.",
+      "scenarios": {
+        "clean": {
+          "accepted": 128,
+          "guard_cases": {
+            "observed_first_with_guard_crossing_deadline": 1
+          },
+          "native_255": 2,
+          "paid_offers": 128,
+          "report_sha256": "2fdfc9abfecb1b2e05e36c131cf02123cd4e60d5efc2cfd0c5ab7a1aeb3df8d8",
+          "unavailable_meter_windows": 0,
+          "wire_status_counts": {
+            "0": 128
+          },
+          "canonical_invalid_causes": {},
+          "structural_issue_counts": {},
+          "evidence_issue_counts": {},
+          "complete_guards_crossing_deadline": 1,
+          "offers_with_competitor_inside_guard_after_deadline": 0,
+          "offset_outside_registered_box": 0,
+          "independence_diagnostics": {
+            "address_repeat_fraction": 0.0,
+            "address_repeat_fraction_under_empirical_marginals": 0.010498046875,
+            "address_valid_adjacent_pairs": 127,
+            "dependence_flags": [],
+            "iid_TV_screen_applied": false,
+            "iid_TV_status": "inapplicable_synthetic_fixture_and_cohort_size",
+            "lag_diagnostics": {
+              "canonical_invalid": {
+                "lag_one": null,
+                "n": 127
+              },
+              "first_delay_ns": {
+                "lag_one": -0.06042282328732762,
+                "n": 127
+              },
+              "reset_lag_ns": {
+                "lag_one": 0.09611225722766485,
+                "n": 127
+              }
+            },
+            "lag_one_abs_flag": 0.3
+          },
+          "meter_coverage_issues": {},
+          "synthetic_exact_full_paid_joules": "22436666883/2441406250",
+          "synthetic_exact_known_covered_paid_joules": "22436666883/2441406250",
+          "supplemental_meter_windows": [
+            {
+              "component": "preparation",
+              "end_ns": 10000000,
+              "meter": {
+                "available": true,
+                "coverage_issues": [],
+                "exact_joules": "4001/200000",
+                "joules": 0.020005
+              },
+              "start_ns": 0
+            },
+            {
+              "component": "idle",
+              "end_ns": 4175256000,
+              "meter": {
+                "available": true,
+                "coverage_issues": [],
+                "exact_joules": "6043189/500000000",
+                "joules": 0.012086378
+              },
+              "start_ns": 4170256000
+            }
+          ]
+        },
+        "coincidence_bursts": {
+          "accepted": 112,
+          "guard_cases": {
+            "observed_first_with_guard_crossing_deadline": 17
+          },
+          "native_255": 2,
+          "paid_offers": 128,
+          "report_sha256": "aca7dc52b5301753d5adf4e201de529181303e4f6d7e3854818ea33dab9763d8",
+          "unavailable_meter_windows": 0,
+          "wire_status_counts": {
+            "0": 112,
+            "3": 8,
+            "4": 8
+          },
+          "canonical_invalid_causes": {
+            "coincidence": 8,
+            "triggered_competitor": 8
+          },
+          "structural_issue_counts": {},
+          "evidence_issue_counts": {},
+          "complete_guards_crossing_deadline": 17,
+          "offers_with_competitor_inside_guard_after_deadline": 16,
+          "offset_outside_registered_box": 0,
+          "independence_diagnostics": {
+            "address_repeat_fraction": 0.01834862385321101,
+            "address_repeat_fraction_under_empirical_marginals": 0.011957908163265306,
+            "address_valid_adjacent_pairs": 109,
+            "dependence_flags": [
+              "canonical_invalid"
+            ],
+            "iid_TV_screen_applied": false,
+            "iid_TV_status": "inapplicable_detected_dependence",
+            "lag_diagnostics": {
+              "canonical_invalid": {
+                "lag_one": 0.8569819819819819,
+                "n": 127
+              },
+              "first_delay_ns": {
+                "lag_one": 0.29092836563981883,
+                "n": 127
+              },
+              "reset_lag_ns": {
+                "lag_one": -0.11473959786478403,
+                "n": 127
+              }
+            },
+            "lag_one_abs_flag": 0.3
+          },
+          "meter_coverage_issues": {},
+          "synthetic_exact_full_paid_joules": "22436666883/2441406250",
+          "synthetic_exact_known_covered_paid_joules": "22436666883/2441406250",
+          "supplemental_meter_windows": [
+            {
+              "component": "preparation",
+              "end_ns": 10000000,
+              "meter": {
+                "available": true,
+                "coverage_issues": [],
+                "exact_joules": "4001/200000",
+                "joules": 0.020005
+              },
+              "start_ns": 0
+            },
+            {
+              "component": "idle",
+              "end_ns": 4175256000,
+              "meter": {
+                "available": true,
+                "coverage_issues": [],
+                "exact_joules": "6043189/500000000",
+                "joules": 0.012086378
+              },
+              "start_ns": 4170256000
+            }
+          ]
+        },
+        "guard_truncated": {
+          "accepted": 58,
+          "guard_cases": {
+            "incomplete_first_or_guard_coverage": 6,
+            "observed_first_with_guard_crossing_deadline": 7
+          },
+          "native_255": 1,
+          "paid_offers": 64,
+          "report_sha256": "7a2a74a793cd96bcfb93fc33b759e383ae5932cdce8d7ec82ef6e3670a8770d7",
+          "unavailable_meter_windows": 0,
+          "wire_status_counts": {
+            "0": 64
+          },
+          "canonical_invalid_causes": {
+            "verification_evidence_unavailable": 6
+          },
+          "structural_issue_counts": {},
+          "evidence_issue_counts": {
+            "first_or_guard_coverage_missing": 6
+          },
+          "complete_guards_crossing_deadline": 1,
+          "offers_with_competitor_inside_guard_after_deadline": 0,
+          "offset_outside_registered_box": 0,
+          "independence_diagnostics": {
+            "address_repeat_fraction": 0.0,
+            "address_repeat_fraction_under_empirical_marginals": 0.022592152199762187,
+            "address_valid_adjacent_pairs": 56,
+            "dependence_flags": [
+              "canonical_invalid",
+              "first_delay_ns"
+            ],
+            "iid_TV_screen_applied": false,
+            "iid_TV_status": "inapplicable_detected_dependence",
+            "lag_diagnostics": {
+              "canonical_invalid": {
+                "lag_one": 0.8157894736842105,
+                "n": 63
+              },
+              "first_delay_ns": {
+                "lag_one": 0.32925971784878905,
+                "n": 63
+              },
+              "reset_lag_ns": {
+                "lag_one": -0.07822919226909901,
+                "n": 63
+              }
+            },
+            "lag_one_abs_flag": 0.3
+          },
+          "meter_coverage_issues": {},
+          "synthetic_exact_full_paid_joules": "21380286879/4882812500",
+          "synthetic_exact_known_covered_paid_joules": "21380286879/4882812500",
+          "supplemental_meter_windows": [
+            {
+              "component": "preparation",
+              "end_ns": 10000000,
+              "meter": {
+                "available": true,
+                "coverage_issues": [],
+                "exact_joules": "4001/200000",
+                "joules": 0.020005
+              },
+              "start_ns": 0
+            },
+            {
+              "component": "idle",
+              "end_ns": 2095128000,
+              "meter": {
+                "available": true,
+                "coverage_issues": [],
+                "exact_joules": "5523157/500000000",
+                "joules": 0.011046314
+              },
+              "start_ns": 2090128000
+            }
+          ]
+        },
+        "native_corruption": {
+          "accepted": 18,
+          "guard_cases": {
+            "observed_first_with_guard_crossing_deadline": 1
+          },
+          "native_255": 1,
+          "paid_offers": 32,
+          "report_sha256": "e0b8ae2792455a25db48f9299084cfde436a90bcb7b1e1182f09283800782477",
+          "unavailable_meter_windows": 0,
+          "wire_status_counts": {
+            "0": 26,
+            "2": 1,
+            "unreadable_or_absent": 5
+          },
+          "canonical_invalid_causes": {
+            "silicon_verification_failed": 1,
+            "structural_rejection": 11,
+            "verification_evidence_unavailable": 2
+          },
+          "structural_issue_counts": {
+            "bad_receipt_frame": 3,
+            "check_witness_outside_sequence": 1,
+            "duplicate_event_sequence": 1,
+            "duplicate_receipt": 1,
+            "event_outside_claimed_capture": 1,
+            "event_outside_paid_slot": 1,
+            "missing_receipt": 1,
+            "receipt_address_disagrees_with_detector": 1,
+            "receipt_precedes_guard_end": 1,
+            "receipt_status_disagrees_with_witness": 1,
+            "receipt_tick_disagrees_with_detector": 1
+          },
+          "evidence_issue_counts": {
+            "missing_read_and_silicon_witness": 1,
+            "missing_setup_witness": 1
+          },
+          "complete_guards_crossing_deadline": 1,
+          "offers_with_competitor_inside_guard_after_deadline": 0,
+          "offset_outside_registered_box": 0,
+          "independence_diagnostics": {
+            "address_repeat_fraction": 0.0,
+            "address_repeat_fraction_under_empirical_marginals": 0.05555555555555555,
+            "address_valid_adjacent_pairs": 16,
+            "dependence_flags": [
+              "canonical_invalid",
+              "first_delay_ns"
+            ],
+            "iid_TV_screen_applied": false,
+            "iid_TV_status": "inapplicable_detected_dependence",
+            "lag_diagnostics": {
+              "canonical_invalid": {
+                "lag_one": 0.8697478991596639,
+                "n": 31
+              },
+              "first_delay_ns": {
+                "lag_one": 0.3516275727640835,
+                "n": 31
+              },
+              "reset_lag_ns": {
+                "lag_one": 0.11991281410621554,
+                "n": 29
+              }
+            },
+            "lag_one_abs_flag": 0.3
+          },
+          "meter_coverage_issues": {},
+          "synthetic_exact_full_paid_joules": "20852096877/9765625000",
+          "synthetic_exact_known_covered_paid_joules": "20852096877/9765625000",
+          "supplemental_meter_windows": [
+            {
+              "component": "preparation",
+              "end_ns": 10000000,
+              "meter": {
+                "available": true,
+                "coverage_issues": [],
+                "exact_joules": "4001/200000",
+                "joules": 0.020005
+              },
+              "start_ns": 0
+            },
+            {
+              "component": "idle",
+              "end_ns": 1055064000,
+              "meter": {
+                "available": true,
+                "coverage_issues": [],
+                "exact_joules": "5263141/500000000",
+                "joules": 0.010526282
+              },
+              "start_ns": 1050064000
+            }
+          ]
+        },
+        "offset_drift": {
+          "accepted": 128,
+          "guard_cases": {
+            "observed_first_with_guard_crossing_deadline": 1
+          },
+          "native_255": 1,
+          "paid_offers": 128,
+          "report_sha256": "1b2263e1bbbb13515e73dc9c7b23ccd36789bb6c36b1b55991e61714e5e6136d",
+          "unavailable_meter_windows": 0,
+          "wire_status_counts": {
+            "0": 128
+          },
+          "canonical_invalid_causes": {},
+          "structural_issue_counts": {},
+          "evidence_issue_counts": {},
+          "complete_guards_crossing_deadline": 1,
+          "offers_with_competitor_inside_guard_after_deadline": 0,
+          "offset_outside_registered_box": 64,
+          "independence_diagnostics": {
+            "address_repeat_fraction": 0.0,
+            "address_repeat_fraction_under_empirical_marginals": 0.0111083984375,
+            "address_valid_adjacent_pairs": 127,
+            "dependence_flags": [],
+            "iid_TV_screen_applied": false,
+            "iid_TV_status": "inapplicable_synthetic_fixture_and_cohort_size",
+            "lag_diagnostics": {
+              "canonical_invalid": {
+                "lag_one": null,
+                "n": 127
+              },
+              "first_delay_ns": {
+                "lag_one": 0.03306416009765892,
+                "n": 127
+              },
+              "reset_lag_ns": {
+                "lag_one": -0.0723903602222397,
+                "n": 127
+              }
+            },
+            "lag_one_abs_flag": 0.3
+          },
+          "meter_coverage_issues": {},
+          "synthetic_exact_full_paid_joules": "22436666883/2441406250",
+          "synthetic_exact_known_covered_paid_joules": "22436666883/2441406250",
+          "supplemental_meter_windows": [
+            {
+              "component": "preparation",
+              "end_ns": 10000000,
+              "meter": {
+                "available": true,
+                "coverage_issues": [],
+                "exact_joules": "4001/200000",
+                "joules": 0.020005
+              },
+              "start_ns": 0
+            },
+            {
+              "component": "idle",
+              "end_ns": 4175256000,
+              "meter": {
+                "available": true,
+                "coverage_issues": [],
+                "exact_joules": "6043189/500000000",
+                "joules": 0.012086378
+              },
+              "start_ns": 4170256000
+            }
+          ]
+        },
+        "power_coverage": {
+          "accepted": 32,
+          "guard_cases": {
+            "observed_first_with_guard_crossing_deadline": 1
+          },
+          "native_255": 1,
+          "paid_offers": 32,
+          "report_sha256": "cfa7d660aa875ea24ac756b10347c174fd1aeb0960ba8f33e1deac683a18c835",
+          "unavailable_meter_windows": 4,
+          "wire_status_counts": {
+            "0": 32
+          },
+          "canonical_invalid_causes": {},
+          "structural_issue_counts": {},
+          "evidence_issue_counts": {},
+          "complete_guards_crossing_deadline": 1,
+          "offers_with_competitor_inside_guard_after_deadline": 0,
+          "offset_outside_registered_box": 0,
+          "independence_diagnostics": {
+            "address_repeat_fraction": 0.0,
+            "address_repeat_fraction_under_empirical_marginals": 0.033203125,
+            "address_valid_adjacent_pairs": 31,
+            "dependence_flags": [],
+            "iid_TV_screen_applied": false,
+            "iid_TV_status": "inapplicable_synthetic_fixture_and_cohort_size",
+            "lag_diagnostics": {
+              "canonical_invalid": {
+                "lag_one": null,
+                "n": 31
+              },
+              "first_delay_ns": {
+                "lag_one": -0.23188573440495552,
+                "n": 31
+              },
+              "reset_lag_ns": {
+                "lag_one": -0.09582563614050572,
+                "n": 31
+              }
+            },
+            "lag_one_abs_flag": 0.3
+          },
+          "meter_coverage_issues": {
+            "invalid_power_sample": 1,
+            "meter_gap_above_cap": 1,
+            "missing_end_bracket": 1,
+            "missing_start_bracket": 1
+          },
+          "synthetic_exact_full_paid_joules": null,
+          "synthetic_exact_known_covered_paid_joules": "4675887505467/2500000000000",
+          "supplemental_meter_windows": [
+            {
+              "component": "preparation",
+              "end_ns": 10000000,
+              "meter": {
+                "available": false,
+                "coverage_issues": [
+                  "missing_start_bracket"
+                ],
+                "exact_joules": null,
+                "joules": null
+              },
+              "start_ns": 0
+            },
+            {
+              "component": "idle",
+              "end_ns": 1055064000,
+              "meter": {
+                "available": false,
+                "coverage_issues": [
+                  "missing_end_bracket"
+                ],
+                "exact_joules": null,
+                "joules": null
+              },
+              "start_ns": 1050064000
+            }
+          ]
+        },
+        "readiness_edges": {
+          "accepted": 26,
+          "guard_cases": {
+            "observed_first_with_guard_crossing_deadline": 1
+          },
+          "native_255": 1,
+          "paid_offers": 32,
+          "report_sha256": "37a456721f81a8d50ca6fdf058a7943ef0136ba838f812389118007cea697353",
+          "unavailable_meter_windows": 0,
+          "wire_status_counts": {
+            "0": 27,
+            "1": 2,
+            "2": 1,
+            "5": 1,
+            "6": 1
+          },
+          "canonical_invalid_causes": {
+            "invalid_address": 1,
+            "invalid_read": 1,
+            "rate_not_ready": 2,
+            "silicon_verification_failed": 1,
+            "timeout": 1
+          },
+          "structural_issue_counts": {},
+          "evidence_issue_counts": {},
+          "complete_guards_crossing_deadline": 1,
+          "offers_with_competitor_inside_guard_after_deadline": 0,
+          "offset_outside_registered_box": 0,
+          "independence_diagnostics": {
+            "address_repeat_fraction": 0.0,
+            "address_repeat_fraction_under_empirical_marginals": 0.059171597633136105,
+            "address_valid_adjacent_pairs": 24,
+            "dependence_flags": [
+              "canonical_invalid"
+            ],
+            "iid_TV_screen_applied": false,
+            "iid_TV_status": "inapplicable_detected_dependence",
+            "lag_diagnostics": {
+              "canonical_invalid": {
+                "lag_one": 0.7933333333333333,
+                "n": 31
+              },
+              "first_delay_ns": {
+                "lag_one": -0.19332824247932656,
+                "n": 27
+              },
+              "reset_lag_ns": {
+                "lag_one": -0.17615755762526555,
+                "n": 31
+              }
+            },
+            "lag_one_abs_flag": 0.3
+          },
+          "meter_coverage_issues": {},
+          "synthetic_exact_full_paid_joules": "20852096877/9765625000",
+          "synthetic_exact_known_covered_paid_joules": "20852096877/9765625000",
+          "supplemental_meter_windows": [
+            {
+              "component": "preparation",
+              "end_ns": 10000000,
+              "meter": {
+                "available": true,
+                "coverage_issues": [],
+                "exact_joules": "4001/200000",
+                "joules": 0.020005
+              },
+              "start_ns": 0
+            },
+            {
+              "component": "idle",
+              "end_ns": 1055064000,
+              "meter": {
+                "available": true,
+                "coverage_issues": [],
+                "exact_joules": "5263141/500000000",
+                "joules": 0.010526282
+              },
+              "start_ns": 1050064000
+            }
+          ]
+        },
+        "reset_lag": {
+          "accepted": 64,
+          "guard_cases": {
+            "observed_first_with_guard_crossing_deadline": 1
+          },
+          "native_255": 3,
+          "paid_offers": 128,
+          "report_sha256": "e9a46814dd7f6f9cda2e1f8f050edc925fea8023fc13c3480236575b63780eca",
+          "unavailable_meter_windows": 0,
+          "wire_status_counts": {
+            "0": 64,
+            "1": 64
+          },
+          "canonical_invalid_causes": {
+            "reset_failure": 64
+          },
+          "structural_issue_counts": {},
+          "evidence_issue_counts": {},
+          "complete_guards_crossing_deadline": 1,
+          "offers_with_competitor_inside_guard_after_deadline": 0,
+          "offset_outside_registered_box": 0,
+          "independence_diagnostics": {
+            "address_repeat_fraction": 0.0,
+            "address_repeat_fraction_under_empirical_marginals": 0.02001953125,
+            "address_valid_adjacent_pairs": 56,
+            "dependence_flags": [
+              "canonical_invalid",
+              "reset_lag_ns"
+            ],
+            "iid_TV_screen_applied": false,
+            "iid_TV_status": "inapplicable_detected_dependence",
+            "lag_diagnostics": {
+              "canonical_invalid": {
+                "lag_one": 0.7638888888888888,
+                "n": 127
+              },
+              "first_delay_ns": {
+                "lag_one": 0.08123880102481237,
+                "n": 56
+              },
+              "reset_lag_ns": {
+                "lag_one": 0.6567082785240295,
+                "n": 127
+              }
+            },
+            "lag_one_abs_flag": 0.3
+          },
+          "meter_coverage_issues": {},
+          "synthetic_exact_full_paid_joules": "22436666883/2441406250",
+          "synthetic_exact_known_covered_paid_joules": "22436666883/2441406250",
+          "supplemental_meter_windows": [
+            {
+              "component": "preparation",
+              "end_ns": 10000000,
+              "meter": {
+                "available": true,
+                "coverage_issues": [],
+                "exact_joules": "4001/200000",
+                "joules": 0.020005
+              },
+              "start_ns": 0
+            },
+            {
+              "component": "idle",
+              "end_ns": 4175256000,
+              "meter": {
+                "available": true,
+                "coverage_issues": [],
+                "exact_joules": "6043189/500000000",
+                "joules": 0.012086378
+              },
+              "start_ns": 4170256000
+            }
+          ]
+        }
+      },
+      "boundary_repair": {
+        "corrected_plan_sha256": "0cde249ad44c63474b0a747f5bf1b2268c2a9f0271f39a2eb4746faec5d7cbef",
+        "corrected_reader_sha256": "2d634f7a77a6371cffa03dd4fca7d63d77e5f78623be31e67eb601c3e961569c",
+        "independent_boundary_cases": {
+          "check_and_receipt_at_close": {
+            "after_report_sha256": "86cfe8acc548f75552d6407c8a2f3993be12bb101b770f8c785f5956b8094013",
+            "before_report_sha256": "d9f233f834cedf19a4e4be85b575df15cac9dca97dc97b828b403aff98d050b8",
+            "first_offer_after_accepted": false,
+            "first_offer_before_accepted": true,
+            "first_offer_structural_issues": [
+              "check_witness_outside_sequence",
+              "receipt_outside_paid_slot"
+            ],
+            "first_offer_witness_status": 0,
+            "paid_unchanged": 128
+          },
+          "receipt_at_close": {
+            "after_report_sha256": "dceab73645a53812b84999c6bd5d1bbd9b57f549beda6f60c82555f9ef1c6eeb",
+            "before_report_sha256": "2d8fbdc5772d3f71b209223491747deb820e42715e2fb9b88033babe1c4ee210",
+            "first_offer_after_accepted": false,
+            "first_offer_before_accepted": true,
+            "first_offer_structural_issues": [
+              "receipt_outside_paid_slot"
+            ],
+            "first_offer_witness_status": 0,
+            "paid_unchanged": 128
+          },
+          "same_lane_trigger": {
+            "after_report_sha256": "f433e41fec8a053e7305a7dcd5e6431e6d3398239ff8706b6b8f48e222aa4133",
+            "before_report_sha256": "8d365999c56662922ad33a88c55c045ed27d47863d70568acf86474d6362b859",
+            "first_offer_after_accepted": false,
+            "first_offer_before_accepted": true,
+            "first_offer_structural_issues": [
+              "receipt_status_disagrees_with_witness"
+            ],
+            "first_offer_witness_status": 4,
+            "paid_unchanged": 128
+          }
+        },
+        "original_reports_identical": {
+          "clean": {
+            "accepted": 128,
+            "guard_cases": {
+              "observed_first_with_guard_crossing_deadline": 1
+            },
+            "native_255": 2,
+            "paid_offers": 128,
+            "report_sha256": "2fdfc9abfecb1b2e05e36c131cf02123cd4e60d5efc2cfd0c5ab7a1aeb3df8d8",
+            "unavailable_meter_windows": 0
+          },
+          "coincidence_bursts": {
+            "accepted": 112,
+            "guard_cases": {
+              "observed_first_with_guard_crossing_deadline": 17
+            },
+            "native_255": 2,
+            "paid_offers": 128,
+            "report_sha256": "aca7dc52b5301753d5adf4e201de529181303e4f6d7e3854818ea33dab9763d8",
+            "unavailable_meter_windows": 0
+          },
+          "guard_truncated": {
+            "accepted": 58,
+            "guard_cases": {
+              "incomplete_first_or_guard_coverage": 6,
+              "observed_first_with_guard_crossing_deadline": 7
+            },
+            "native_255": 1,
+            "paid_offers": 64,
+            "report_sha256": "7a2a74a793cd96bcfb93fc33b759e383ae5932cdce8d7ec82ef6e3670a8770d7",
+            "unavailable_meter_windows": 0
+          },
+          "native_corruption": {
+            "accepted": 18,
+            "guard_cases": {
+              "observed_first_with_guard_crossing_deadline": 1
+            },
+            "native_255": 1,
+            "paid_offers": 32,
+            "report_sha256": "e0b8ae2792455a25db48f9299084cfde436a90bcb7b1e1182f09283800782477",
+            "unavailable_meter_windows": 0
+          },
+          "offset_drift": {
+            "accepted": 128,
+            "guard_cases": {
+              "observed_first_with_guard_crossing_deadline": 1
+            },
+            "native_255": 1,
+            "paid_offers": 128,
+            "report_sha256": "1b2263e1bbbb13515e73dc9c7b23ccd36789bb6c36b1b55991e61714e5e6136d",
+            "unavailable_meter_windows": 0
+          },
+          "power_coverage": {
+            "accepted": 32,
+            "guard_cases": {
+              "observed_first_with_guard_crossing_deadline": 1
+            },
+            "native_255": 1,
+            "paid_offers": 32,
+            "report_sha256": "cfa7d660aa875ea24ac756b10347c174fd1aeb0960ba8f33e1deac683a18c835",
+            "unavailable_meter_windows": 4
+          },
+          "readiness_edges": {
+            "accepted": 26,
+            "guard_cases": {
+              "observed_first_with_guard_crossing_deadline": 1
+            },
+            "native_255": 1,
+            "paid_offers": 32,
+            "report_sha256": "37a456721f81a8d50ca6fdf058a7943ef0136ba838f812389118007cea697353",
+            "unavailable_meter_windows": 0
+          },
+          "reset_lag": {
+            "accepted": 64,
+            "guard_cases": {
+              "observed_first_with_guard_crossing_deadline": 1
+            },
+            "native_255": 3,
+            "paid_offers": 128,
+            "report_sha256": "e9a46814dd7f6f9cda2e1f8f050edc925fea8023fc13c3480236575b63780eca",
+            "unavailable_meter_windows": 0
+          }
+        }
+      }
+    }
   }
 }

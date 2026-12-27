@@ -2534,3 +2534,46 @@ On K2 3×3×4 both PT arms passed all finite-observable and mixing gates. On K2 
 | K4 4×4×4 | 14,812 | 90,402 | 51,458 |
 
 Across the whole ladder the proper-component fractions were 12.83% and 17.52% for the smaller and larger binary fixtures, compared with 6.41% and 10.40% for the corresponding four-state fixtures. At the cold replica pair alone the binary fixtures had fewer proper swaps than their same-size four-state counterparts. These fractions are observed on the named finite correlated fixtures. The binary results show an accuracy and mixing failure for the work-matched Gibbs arm at the registered budget, and the exact reference prevents a relative agreement diagnostic from being mistaken for target accuracy. The finite results do not establish a thermodynamic transition or a physical gate. Canonical C_verified credit stays zero.
+
+## Wave 106 results
+
+### Synthetic DAQ reader and paid-window replay
+
+The offline reader retained all 672 scheduled ChemSlot v2 offers across eight fixtures. Each offer was checked against independent receipt, reset and readiness, detector, capture and silicon witness streams on a common run-local nanosecond clock. The synthetic meter used integer microwatts and exact clipped piecewise-linear integration over the full 32.502 ms paid slot. Preparation and idle were represented by separate nonoverlapping windows. Missing endpoint brackets, oversized gaps and invalid samples left total energy unavailable.
+
+| Fixture | Accepted / paid | Boundary result |
+| --- | --- | --- |
+| Clean | 128/128 | Native ID 255 accepted. An event exactly at the guard end was excluded. |
+| Offset drift | 128/128 | 64 monitor readings landed outside the registered offset box. |
+| Coincidence bursts | 112/128 | 8 natural and 8 triggered competitors arrived after the acquisition deadline but inside the reserved post-first guard. |
+| Reset lag | 64/128 | 64 paid reset failures. Lag and invalidity were both flagged for dependence. |
+| Truncated or gapped guard | 58/64 | Six offers lacked complete evidence across the post-first guard. |
+| Native corruption | 18/32 | Eleven structural rejections, two offers with unavailable evidence and one failed silicon witness. |
+| Power coverage | 32/32 | Four unavailable paid energy windows. All 32 offers remained charged. |
+| Readiness edges | 26/32 | Both inclusive rate endpoints accepted. One microhertz outside either endpoint failed readiness. |
+
+C regenerated the locked fixtures and independently replayed paid intervals, accepted native ID framing, guard coverage and exact meter integrals. Lag and repetition diagnostics were descriptive on these small synthetic cohorts. The iid total-variation screen was inapplicable. The fixtures exercise input and accounting behavior without measuring physical qualification, wall energy, spend or silicon-verified yield.
+
+The original reader accepted three extra synthetic boundary witnesses in the adversarial challenge. A labeled triggered competitor on the winning lane had been discarded by the different-lane filter, which applies to natural detector events. A receipt and check at the exact paid-slot end had also been counted in the preceding half-open slot. A separately pinned correction retains triggered competitors on any lane inside the guard and excludes exact slot-end receipt and check timestamps. C replayed the corrected reader against all eight original fixtures and reproduced every report byte. It also verified that all three challenged offers are rejected and retain their paid and meter accounting. The original reader release and challenge outcomes remain archived.
+
+### Continuous-time dynamics on cold frustrated 3D fixtures
+
+The model uses independent 180 kHz Poisson attempt clocks per site and local Gibbs conditional draws at constant β=1. The attempt frequency is a model input. Each history used 19,200 expected burn attempts per site and 48 expected attempts per site between paid reads. Sixteen reset histories each emitted 2,048 ordered states per cell. No cluster moves entered the model. The simulated clock gives 10.4448 seconds per corpus if the histories run sequentially and 0.6528 seconds if 16 independent histories run in parallel.
+
+The initial independent K4 generator audit exceeded its odds-scaled numerical tolerance with a residual of 1.71 × 10⁻¹³ against a limit of 3 × 10⁻¹⁴. A separately frozen check used absolute normalized stationary flux and preserved the original failure, all model bytes, and all quality gates. C's independently computed maximum stationary flux residuals in per-attempt units were 2.65 × 10⁻¹⁷ for K2 and 4.37 × 10⁻¹⁷ for K4. C independently contracted all eight eligible references and replayed all 393,216 ordered paid records and their clock accounting. The 120 reference and score comparisons agreed within 3.47 × 10⁻¹⁵.
+
+| Nominal case | Continuous site / far upper TV | Compiled PT-ICM site / far upper TV | Continuous worst split R̂ / minimum cold ESS |
+| --- | --- | --- | --- |
+| K2 4×4×4 | 0.251892 / 0.255389 | 0.060577 / 0.061359 | 1.463 / 31.5 |
+| K4 3×3×4 | 0.112916 / 0.125109 | 0.049494 / 0.064786 | 1.038 / 382 |
+| K4 4×4×4 | Unreferenced | Unreferenced | 1.345 / 37.9 |
+
+All 12 continuous-model cells missed the cold-sector mixing screen. All eight cells with exact references also missed the finite-observable gate. The two nominal failed site scores exceeded the 0.05 limit. The largest K4 fixture remains outside the named exact-reference caps and has no target accuracy verdict.
+
+Correlated coupling shifts were frozen at requested amplitudes of 0.5%, 1%, and 2% of the nominal edge scale, with native Q8 rounding toward zero. At 2%, the maximum long-range TV change between the two exact laws was 0.07504 on K2 and 0.01942 on smaller K4. Global spin-flip symmetry held the binary marginal probabilities at one half. The changed-law comparisons and comparisons to the nominal law were both included in the finite audit.
+
+### Conditional 10× CPU crossover
+
+For the identical complete set of unique silicon-verified digital IDs in RAM, let Q = N(1 − p_retry) be the effective number of outputs per paid attempt. For each unit u in {wall-plug J, USD}, let C_cpu,u be the measured CPU cost per solution at the same verified boundary. Let F_u include preparation per reuse, calibration, fixed drive and enrichment, and idle and startup outside already charged intervals. With M paid candidates, per-candidate read, check and delivery cost r_u, and 64-site dynamics cost per second 64s_u + h_u, the device must satisfy F_u + M r_u + t(64s_u + h_u) ≤ Q C_cpu,u / 10 in both units.
+
+If either unit has a negative budget after charging fixed and candidate costs, free dynamics still misses 10×. For positive budgets and rates, the smaller of the two remaining-budget-to-rate ratios sets the maximum time. A zero effective verified yield makes per-solution cost unavailable. The CPU timings and assumed local clock place conditional bounds on the tradeoff. The audit supplies no measured device wall energy, spend, relaxation clock or verified-solution yield. The canonical GPU comparison and physical gates receive zero credit.
