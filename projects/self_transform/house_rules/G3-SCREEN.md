@@ -1,7 +1,32 @@
 North-star link: [G3](../GOALS.md#g3-learning) asks whether choosing which checked answers to keep beats keeping or looking up examples.
 Headroom check: at once, 12 fixed solved messages get 13 of 32 right. A thought gets 31, and Inkling's facts with the shop's rules as code get 29.
 
-# G3 screen: is it worth choosing which solved messages Inkling sees?
+# G3 screen: stopped at step 0, so no hour is spent on it
+
+**A small program that learned from 300 checked messages gets 23 of the 32 test messages right, on average. We had said that at 20 or more we don't spend an hour on choosing lessons here.** So the screen stopped on 2026-12-27, before Inkling was asked anything. This is a decision about spending. It says nothing about whether choosing lessons can work, and [G3](../GOALS.md#g3-learning) stays open.
+
+| Learned from | The program is right, of 32 | The nearest lesson has the right answer |
+| ---: | ---: | ---: |
+| 100 checked messages, mean of 100 draws | 15.2 | 9.1 |
+| **300, mean of 100 draws** | **23.1** | 12.3 |
+| 1,200, all of them once | 27 | 16 |
+
+- **What it would take.** Inkling with 12 fixed solved messages gets 13 at once. To lead the program by the 3 that step 1 asks for, chosen lessons would have to bring that to 27.
+- **The means rest on 32 messages,** however often the lessons are drawn.
+- **The LoRA got 9 of 32 after the same 1,200 lessons, but that isn't a fair match.** The program learned from the nine true facts of each lesson, and it decides from Inkling's reading of the test, which had 12 solved messages to go by. The LoRA saw only messages and answers.
+- **Checks.** Inkling's facts could be used for all 32 messages. An independent reviewer cleared [the script](g3_count.py) before the one run, and found no test case among the lessons and none twice.
+
+## Don't run step 1 as it stands
+
+The reviewer found three things to mend first:
+
+1. **One library.** The 300 lessons have to be fixed before any score of a library is seen. The program to beat is then the one that learned from those 300, never the mean of 100.
+2. **A lesson can vouch for itself.** The 36 are chosen by how many of the 300 find a right neighbor among them, and a kept lesson finds itself. It must not count for its own case.
+3. **A pass earns only a fresh test.** These 32 messages have been counted many times by now.
+
+The plan follows as it stood before the count. Apart from its title, nothing in it was changed.
+
+# The plan: is it worth choosing which solved messages Inkling sees?
 
 **A plan of 2026-12-27, changed the same day after an independent review and before the count was known. Nothing has been run.** Step 0 needs no model. It asks how well a small program does that learns from the same checked answers. **At 20 of 32 or more, we decline to spend an hour on this design here.** I expect that. It is a line for spending and says nothing about whether choosing lessons can work.
 

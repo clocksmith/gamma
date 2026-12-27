@@ -12,7 +12,7 @@ Headroom check: step 0 below, on answers that exist already. It needs at least 6
 | Finished and wrong | **0** | not printed |
 | Unfinished and wrong | 1 | not printed |
 
-- **The one wrong answer was unfinished:** its thought never closed. That shows without any signal.
+- **The one wrong answer was unfinished:** the thought never closed, but the answer ended. That shows without any signal.
 - **Neither AUC exists,** because there is no finished wrong answer to rank.
 - **The facts and code raise 2 false alarms.** They differ from 2 of the 31 right answers. They had no finished wrong answer to find.
 - **This says nothing about the signals.** They were not tested here. [The hashes](ANSWERS.sha256) of the answers were published before any was marked, and [g1_count.py](g1_count.py) did the counting.
