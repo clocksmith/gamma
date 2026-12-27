@@ -1095,7 +1095,7 @@
     "track3_fixed_hardware.py": "74b810471a1b453e0667b69bfabd41e1784fad74913a1ac51f1190202e498e0e",
     "track_a_notes.md": "653b339a0eaa8ad44a524512034b16f139b1c82ef3ff06534141441c4fd4c7e8"
   },
-  "status": "wave6_computational_checks_complete_wave7_active",
+  "status": "wave7_computational_checks_complete_wave8_active",
   "test_scorer_sha256": "eec26f6aadf0fa4fbf51eec50f9b5075a0fe2b558e3b6526cc8b878d64c4066c",
   "verification": {
     "project_tests_passed": 242,
@@ -17677,6 +17677,60 @@
     "wave5_published_commit": "2b4d12fcbad7d1f17069054f32c525d9322c7ac1"
   },
   "wave7": {
+    "analytic_drift_diagnostics_largest_block": [
+      {
+        "after_pure_calibration_apparent_mixing": 0.19999999999999996,
+        "case": "both_labels_flip",
+        "centroid_5bin_tv_between_geometries": 4.163336342344337e-17,
+        "centroid_null_difference": 0.0,
+        "density": 2,
+        "mixed_context_operator_max_column_tv": 0.007911493125000002,
+        "naive_stationary_receiver_apparent_mixing": 0.19999999999999996,
+        "parity_fitted_complete_contrast_residual_half_l1": 1.1102230246251565e-16,
+        "pure_context_operator_max_column_tv": 0.007911493125000002,
+        "timing": 2,
+        "true_mixing": 0.19999999999999996
+      },
+      {
+        "after_pure_calibration_apparent_mixing": 0.19999999999999996,
+        "case": "one_label_flip",
+        "centroid_5bin_tv_between_geometries": 4.163336342344337e-17,
+        "centroid_null_difference": 0.0,
+        "density": 2,
+        "mixed_context_operator_max_column_tv": 0.007913499999999981,
+        "naive_stationary_receiver_apparent_mixing": 0.21599999999999997,
+        "parity_fitted_complete_contrast_residual_half_l1": 3.469446951953614e-17,
+        "pure_context_operator_max_column_tv": 0.007913499999999981,
+        "timing": 2,
+        "true_mixing": 0.19999999999999996
+      },
+      {
+        "after_pure_calibration_apparent_mixing": 0.19999999999999973,
+        "case": "plus_plus_capture_reduction",
+        "centroid_5bin_tv_between_geometries": 0.010687499999999989,
+        "centroid_null_difference": 0.010687500000000016,
+        "density": 2,
+        "mixed_context_operator_max_column_tv": 0.042750000000000024,
+        "naive_stationary_receiver_apparent_mixing": 0.2102857142857144,
+        "parity_fitted_complete_contrast_residual_half_l1": 0.01963690714285718,
+        "pure_context_operator_max_column_tv": 0.042750000000000024,
+        "timing": 2,
+        "true_mixing": 0.19999999999999996
+      },
+      {
+        "after_pure_calibration_apparent_mixing": 0.19999999999999996,
+        "case": "mixed_only_alias",
+        "centroid_5bin_tv_between_geometries": 2.7755575615628914e-17,
+        "centroid_null_difference": 0.0,
+        "density": 2,
+        "mixed_context_operator_max_column_tv": 0.11340434999999995,
+        "naive_stationary_receiver_apparent_mixing": 0.19999999999999996,
+        "parity_fitted_complete_contrast_residual_half_l1": 6.938893903907228e-17,
+        "pure_context_operator_max_column_tv": 0.0,
+        "timing": 2,
+        "true_mixing": 0.0
+      }
+    ],
     "evidence": {
       "class_capture": [
         0.95,
@@ -17727,6 +17781,269 @@
       "scope": "Exact rational identifiability counterexample using the complete observation law, including the null event.",
       "within_roi_mixing_fraction": 0.2
     },
+    "evidence_qualified_gate_pass": false,
+    "independent_adversarial_cases": {
+      "context_dependent_product_null": {
+        "apparent_if_paired_context_nulls_assumed_equal": 0.09249999999999992,
+        "injected_mix": 0.1,
+        "pure_context_deviation_in_product_parity": 0.10631249999999998,
+        "reference_contrast": 1.4175,
+        "scope": "Same A for each context between layouts is weaker than a single context-invariant A. Use product-null challenges within both contexts or bound this term."
+      },
+      "leak_and_denominator": [
+        {
+          "denom_error_i": 0,
+          "denom_error_o": 0.02,
+          "generalized_absolute_interval_at_known_error_bounds": [
+            0,
+            0.07689350249903903
+          ],
+          "old_exact_interval_assuming_zero_leak_no_denominator_error": [
+            0.019607843137254943,
+            0.019607843137254943
+          ],
+          "point_if_all_stationary": 0.019607843137254943,
+          "true_isolation_leak": 0,
+          "true_overlap_mixing": 0
+        },
+        {
+          "denom_error_i": -0.02,
+          "denom_error_o": 0.02,
+          "generalized_absolute_interval_at_known_error_bounds": [
+            0,
+            0.09535563244905809
+          ],
+          "old_exact_interval_assuming_zero_leak_no_denominator_error": [
+            0.039215686274509776,
+            0.039215686274509776
+          ],
+          "point_if_all_stationary": 0.039215686274509776,
+          "true_isolation_leak": 0,
+          "true_overlap_mixing": 0
+        },
+        {
+          "denom_error_i": 0,
+          "denom_error_o": 0,
+          "generalized_absolute_interval_at_known_error_bounds": [
+            0,
+            0.0050000000000001155
+          ],
+          "old_exact_interval_assuming_zero_leak_no_denominator_error": null,
+          "point_if_all_stationary": -0.015306122448979664,
+          "true_isolation_leak": 0.02,
+          "true_overlap_mixing": 0.005
+        },
+        {
+          "denom_error_i": 0,
+          "denom_error_o": 0,
+          "generalized_absolute_interval_at_known_error_bounds": [
+            0.08163265306122447,
+            0.09999999999999998
+          ],
+          "old_exact_interval_assuming_zero_leak_no_denominator_error": [
+            0.08163265306122447,
+            0.08163265306122447
+          ],
+          "point_if_all_stationary": 0.08163265306122447,
+          "true_isolation_leak": 0.02,
+          "true_overlap_mixing": 0.1
+        },
+        {
+          "denom_error_i": -0.01,
+          "denom_error_o": 0.01,
+          "generalized_absolute_interval_at_known_error_bounds": [
+            0.08163265306122425,
+            0.13529065777864901
+          ],
+          "old_exact_interval_assuming_zero_leak_no_denominator_error": [
+            0.0998181450798139,
+            0.0998181450798139
+          ],
+          "point_if_all_stationary": 0.0998181450798139,
+          "true_isolation_leak": 0.02,
+          "true_overlap_mixing": 0.1
+        }
+      ],
+      "nontransferable_witness_counterexample": {
+        "hidden_stratum_absent_from_witness": true,
+        "hidden_stratum_fraction_in_scored_data": 0.5,
+        "minimum_causal_witness_contract": "Witness samples must cover both mixed contexts and full eligible opportunity population before detection, share optical/chemical load and spatial/time configuration, and not alter its transfer. Measure no-events on the witness path too. Randomize independent marker assignment or bound hidden strata and tag-induced transfer differences externally.",
+        "mixed_distribution": {
+          "negative": {
+            "production_tv_vs_witness": 0.03793750000000001,
+            "production_vs_real_mixing_alias_tv": 4.163336342344337e-17,
+            "witness_only_low_environment_tv_to_nominal": 0.0
+          },
+          "positive": {
+            "production_tv_vs_witness": 0.037937500000000006,
+            "production_vs_real_mixing_alias_tv": 5.551115123125783e-17,
+            "witness_only_low_environment_tv_to_nominal": 0.0
+          },
+          "product_null": {
+            "production_tv_vs_witness": 0.0,
+            "production_vs_real_mixing_alias_tv": 0.0,
+            "witness_only_low_environment_tv_to_nominal": 0.0
+          }
+        },
+        "mixing_imitated_by_receiver": 0.1,
+        "true_max_population_column_tv_difference_if_forced_in_scope": 0.06228749999999997,
+        "true_mixing": 0
+      },
+      "replay": {
+        "indistinguishable_shared_vs_alias_sampled_blocks": 16,
+        "intervals": [
+          {
+            "conditional_positive_lowers": 11,
+            "contains_frozen_truth": 16,
+            "name": "0.0",
+            "rows": 16,
+            "scenario": "bounded_receiver_drift_true_mixing"
+          },
+          {
+            "conditional_positive_lowers": 11,
+            "contains_frozen_truth": 16,
+            "name": "0.005",
+            "rows": 16,
+            "scenario": "bounded_receiver_drift_true_mixing"
+          },
+          {
+            "conditional_positive_lowers": 8,
+            "contains_frozen_truth": 16,
+            "name": "0.01",
+            "rows": 16,
+            "scenario": "bounded_receiver_drift_true_mixing"
+          },
+          {
+            "conditional_positive_lowers": 5,
+            "contains_frozen_truth": 16,
+            "name": "0.025",
+            "rows": 16,
+            "scenario": "bounded_receiver_drift_true_mixing"
+          },
+          {
+            "conditional_positive_lowers": 1,
+            "contains_frozen_truth": 16,
+            "name": "0.05",
+            "rows": 16,
+            "scenario": "bounded_receiver_drift_true_mixing"
+          },
+          {
+            "conditional_positive_lowers": 0,
+            "contains_frozen_truth": 16,
+            "name": "0.1",
+            "rows": 16,
+            "scenario": "bounded_receiver_drift_true_mixing"
+          },
+          {
+            "conditional_positive_lowers": 4,
+            "contains_frozen_truth": 16,
+            "name": "empirical_pure_bound_requires_mixed_context_transfer",
+            "rows": 16,
+            "scenario": "bounded_receiver_drift_true_mixing"
+          },
+          {
+            "conditional_positive_lowers": 11,
+            "contains_frozen_truth": 5,
+            "name": "0.0",
+            "rows": 16,
+            "scenario": "mixed_only_alias_no_mixing"
+          },
+          {
+            "conditional_positive_lowers": 11,
+            "contains_frozen_truth": 5,
+            "name": "0.005",
+            "rows": 16,
+            "scenario": "mixed_only_alias_no_mixing"
+          },
+          {
+            "conditional_positive_lowers": 8,
+            "contains_frozen_truth": 8,
+            "name": "0.01",
+            "rows": 16,
+            "scenario": "mixed_only_alias_no_mixing"
+          },
+          {
+            "conditional_positive_lowers": 5,
+            "contains_frozen_truth": 11,
+            "name": "0.025",
+            "rows": 16,
+            "scenario": "mixed_only_alias_no_mixing"
+          },
+          {
+            "conditional_positive_lowers": 1,
+            "contains_frozen_truth": 15,
+            "name": "0.05",
+            "rows": 16,
+            "scenario": "mixed_only_alias_no_mixing"
+          },
+          {
+            "conditional_positive_lowers": 0,
+            "contains_frozen_truth": 16,
+            "name": "0.1",
+            "rows": 16,
+            "scenario": "mixed_only_alias_no_mixing"
+          },
+          {
+            "conditional_positive_lowers": 5,
+            "contains_frozen_truth": 11,
+            "name": "empirical_pure_bound_requires_mixed_context_transfer",
+            "rows": 16,
+            "scenario": "mixed_only_alias_no_mixing"
+          },
+          {
+            "conditional_positive_lowers": 11,
+            "contains_frozen_truth": 16,
+            "name": "0.0",
+            "rows": 16,
+            "scenario": "shared_receiver_true_mixing"
+          },
+          {
+            "conditional_positive_lowers": 11,
+            "contains_frozen_truth": 16,
+            "name": "0.005",
+            "rows": 16,
+            "scenario": "shared_receiver_true_mixing"
+          },
+          {
+            "conditional_positive_lowers": 8,
+            "contains_frozen_truth": 16,
+            "name": "0.01",
+            "rows": 16,
+            "scenario": "shared_receiver_true_mixing"
+          },
+          {
+            "conditional_positive_lowers": 5,
+            "contains_frozen_truth": 16,
+            "name": "0.025",
+            "rows": 16,
+            "scenario": "shared_receiver_true_mixing"
+          },
+          {
+            "conditional_positive_lowers": 1,
+            "contains_frozen_truth": 16,
+            "name": "0.05",
+            "rows": 16,
+            "scenario": "shared_receiver_true_mixing"
+          },
+          {
+            "conditional_positive_lowers": 0,
+            "contains_frozen_truth": 16,
+            "name": "0.1",
+            "rows": 16,
+            "scenario": "shared_receiver_true_mixing"
+          },
+          {
+            "conditional_positive_lowers": 5,
+            "contains_frozen_truth": 16,
+            "name": "empirical_pure_bound_requires_mixed_context_transfer",
+            "rows": 16,
+            "scenario": "shared_receiver_true_mixing"
+          }
+        ],
+        "rows_verified": 48
+      },
+      "scope": "Deterministic and conditional confidence controls. Models do not establish transfer or a physical gate."
+    },
     "independent_preflight": {
       "contrast_attribution_preflight": [
         {
@@ -17763,8 +18080,170 @@
       "source": "/mnt/storage/scratch/tri6-b-wave7-exposure.PdL2fe/exposure_challenge.json",
       "source_sha256": "a7b0555e47f7565493d42ec34343b0276682bacf6878a6ba3c1cc51f087445f7"
     },
+    "independent_targeted_parity_check": {
+      "alpha": 0.025,
+      "interval_coverage_when_bound_holds_in_simulation": {
+        "contains_truth": 32,
+        "valid_context_rows": 32
+      },
+      "opposed_denominator_bias_examples": [
+        {
+          "apparent_mixing_without_true_mixing": 0.0019980019980019303,
+          "opposite_relative_error_per_geometry": 0.001
+        },
+        {
+          "apparent_mixing_without_true_mixing": 0.00995024875621886,
+          "opposite_relative_error_per_geometry": 0.005
+        },
+        {
+          "apparent_mixing_without_true_mixing": 0.01980198019801982,
+          "opposite_relative_error_per_geometry": 0.01
+        },
+        {
+          "apparent_mixing_without_true_mixing": 0.03921568627450989,
+          "opposite_relative_error_per_geometry": 0.02
+        },
+        {
+          "apparent_mixing_without_true_mixing": 0.09523809523809534,
+          "opposite_relative_error_per_geometry": 0.05
+        }
+      ],
+      "positivity_calls_at_16384_opportunities_per_frame_with_assumed_0p01_transfer": {
+        "bounded_receiver_drift_true_mixing": 4,
+        "mixed_only_alias_no_mixing": 4,
+        "shared_receiver_true_mixing": 4
+      },
+      "scope": "Synthetic independent parity means for four fixed blocks. Account for additional ROIs, sequential looks or multiple selected exposure budgets before extending the guarantee. The positivity test is conditional on an independently supported mixed-context column TV bound and accurately known denominators."
+    },
     "initial_control": "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave7_mixing_identifiability.json",
     "initial_control_sha256": "67436724b82eb33609def84d90de286727a5763ec2cbea9092bb26a61c1fbe43",
-    "status": "Started controlled mixing/capture identifiability checks."
+    "matched_panel": {
+      "design": {
+        "arrangements": [
+          "physically_isolated",
+          "same_cavity"
+        ],
+        "calibration_testing": "both complete 5-bin receiver diagonals and no-event count; pure controls blind to a mixed-only transfer change",
+        "confidence_split": {
+          "four_pure_columns_across_all_8_receiver_blocks": 0.025,
+          "parity_means_across_all_16_paired_frames": 0.025
+        },
+        "controlled_outputs": [
+          "pure00",
+          "pure01",
+          "pure10",
+          "pure11",
+          "positive",
+          "negative",
+          "product_null"
+        ],
+        "density": [
+          1,
+          2
+        ],
+        "equated_within_arrangement_pair": [
+          "input mixture and marginal composition",
+          "nominal optical density and timing window",
+          "pinned count of eligible trajectories",
+          "optical transfer assumed only in stationary scenario"
+        ],
+        "fixed_overlap_across_density_timing_perturbations": true,
+        "isolated_leak_authorized_for_sensitivity_only": 0.02,
+        "operator_context_bound": "only valid if independently verified over the scoreable mixed-input context, never inferred from pure controls alone",
+        "opportunities_per_frame_per_roi": [
+          4096,
+          16384,
+          65536,
+          262144
+        ],
+        "timing": [
+          1,
+          2
+        ],
+        "width_scope": "within one ROI across the pinned blocks; for simultaneous ROIs, include ROI count in the union factor"
+      },
+      "identical_sampled_block_by_exposure_pairs_including_null": 16,
+      "largest_density_timing_interval_at_assumed_transfer_tv_0p01": [
+        0.1483189311739087,
+        0.25412215169312136
+      ],
+      "largest_fixed_test_opportunities_per_roi": 14680064,
+      "max_complete_alias_tv": 6.938893903907228e-17,
+      "mixed_only_alias_transfer_tv_by_density_timing": [
+        0.03379619529214684,
+        0.06354182444798183,
+        0.06200558171781717,
+        0.11340434999999995
+      ],
+      "positive_interval_lower_bounds_at_largest_count_by_assumed_transfer_tv": {
+        "0.01": 4,
+        "0.025": 3,
+        "0.05": 1
+      },
+      "row_count": 48,
+      "scope": "Synthetic fixed-opportunity matched overlap versus isolation within each density/timing block."
+    },
+    "six_c_verification": "Seven deterministic 6A self-tests passed on one core. Both 6A outputs and the 6B challenge replayed byte for byte. Independently recomputed every frame count and contrast for the 48 frozen rows.",
+    "source_sha256": {
+      "/mnt/storage/scratch/tri6-a-counters.4mvpBq/paired_context_calibration_wave7.json": "da7aa93a110e490d016d093bb3d272ac8ed1286974f951157d3b6224e5fb5a40",
+      "/mnt/storage/scratch/tri6-a-counters.4mvpBq/paired_context_calibration_wave7.py": "453c56030930d17a3cb214e1efdf6b4c4af462280ecb0ea64d43abecd9d3fddd",
+      "/mnt/storage/scratch/tri6-a-counters.4mvpBq/paired_overlap_wave7.json": "f911ad40bf1f25465f06660f313e1d6e28a89d8a7fe8112c769922abf741b50a",
+      "/mnt/storage/scratch/tri6-a-counters.4mvpBq/paired_overlap_wave7.py": "b8b688f6a0d4a21e88939040b01018b97d74f30bd2c6f388595102d51a4e3da3",
+      "/mnt/storage/scratch/tri6-b-wave7-overlap.jnyUxw/overlap_adversary.json": "a9d9676a44d8ed3da191494947cff688a7e58f99074f113f5af7516edc068d26",
+      "/mnt/storage/scratch/tri6-b-wave7-overlap.jnyUxw/overlap_adversary.py": "3ba1c76f079b08995e1e50740fb73bfd2fc9d8b7f50590e0d01830108080f83c",
+      "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave7_paired_contrast_check.json": "b638ef2c177658989a359628f9a26542b9d265586197ab5657e81973d54b14c6",
+      "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave7_paired_contrast_check.py": "af8549e352d5707e91cb3deb0a9aa0713849f38102051ebccbcc212de3112526"
+    },
+    "status": "computational_controls_complete",
+    "wave6_published_commit": "c072f6a6da676088b0a7d60ea1d43c890445ec0e"
+  },
+  "wave8": {
+    "evidence_qualified_gate_pass": false,
+    "initial_check": {
+      "budgets": [
+        {
+          "exact_one_sided_upper": 0.004999783200355671,
+          "independently_justified_cross_reference_bridge_tv_per_geometry": 0.0,
+          "minimum_successfully_audited_opportunities_per_column_with_zero_disagreements": 2309,
+          "paired_witness_disagreement_budget_per_geometry": 0.005,
+          "target_cross_geometry_column_tv": 0.01,
+          "total_roi_column_opportunities": 6132704
+        },
+        {
+          "exact_one_sided_upper": 0.00399941032113558,
+          "independently_justified_cross_reference_bridge_tv_per_geometry": 0.001,
+          "minimum_successfully_audited_opportunities_per_column_with_zero_disagreements": 2888,
+          "paired_witness_disagreement_budget_per_geometry": 0.004,
+          "target_cross_geometry_column_tv": 0.01,
+          "total_roi_column_opportunities": 7670528
+        },
+        {
+          "exact_one_sided_upper": 0.002499780359305371,
+          "independently_justified_cross_reference_bridge_tv_per_geometry": 0.0025,
+          "minimum_successfully_audited_opportunities_per_column_with_zero_disagreements": 4624,
+          "paired_witness_disagreement_budget_per_geometry": 0.0025,
+          "target_cross_geometry_column_tv": 0.01,
+          "total_roi_column_opportunities": 12281344
+        },
+        {
+          "exact_one_sided_upper": 0.009996106217049126,
+          "independently_justified_cross_reference_bridge_tv_per_geometry": 0.0025,
+          "minimum_successfully_audited_opportunities_per_column_with_zero_disagreements": 1152,
+          "paired_witness_disagreement_budget_per_geometry": 0.01,
+          "target_cross_geometry_column_tv": 0.025,
+          "total_roi_column_opportunities": 3059712
+        }
+      ],
+      "family_size": 2656,
+      "scope": "Design-only iid paired witness bound. For each fixed geometry, block, true state and ROI, count all eligible attempts; an unmatched or unverifiable attempt counts as a disagreement.",
+      "simultaneous_confidence": 0.975,
+      "transfer_identity": "If the paired true-state-matched reporter comparison has mismatch probability at most d in each geometry and each tagged reference transfers to a common reference law within TV b, cross-geometry reporter TV is at most 2(d + b). Without the per-geometry link b, parallel tagged witnesses can share the same mixed-context bias."
+    },
+    "next": "Stress whether randomized truth tagging changes the joint opportunity or reporter law, whether the physical reference bridge transfers in both mixed inputs, and the matched boundary cost including unmatched and null opportunities.",
+    "source_sha256": {
+      "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave8_witness_transfer_budget.json": "1d6e22affec5a74756405d5f65247a0e55e4410661e6b08a573a1e8cc23dff07",
+      "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave8_witness_transfer_budget.py": "88e1e278925fdd8978f47f6d46121d5f2d75ab5ab623439f93e551d9f6336b86"
+    },
+    "status": "paired_witness_and_reference_bridge_check_started"
   }
 }
