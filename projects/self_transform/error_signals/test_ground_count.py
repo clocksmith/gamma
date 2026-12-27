@@ -15,8 +15,8 @@ KINDS = dict(right=GOLD, form=EXTRA, wrong='SELECT age FROM t', other='SELECT na
 
 
 class Count(unittest.TestCase):
-    def run_it(self, both, fast=None, cut=(), lengths=None, lose=None, spoil=None, published=None, base=lambda n: 'd'):
-        """both and fast name one kind of answer for each question. `cut` holds the places whose thought never closed, `lose` one whose thought is gone. base names a question's database."""
+    def run_it(self, both, fast=None, cut=(), lengths=None, lose=None, spoil=None, published=None, base=lambda n: 'd', records=lambda rows: rows, run=None):
+        """both and fast name one kind of answer for each question. `cut` holds the places whose thought never closed, `lose` one whose thought is gone. base names a question's database, `records` changes the thoughts' records, and `run` stands in for main."""
         fast = fast or ['right']*len(both)
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
@@ -33,7 +33,7 @@ class Count(unittest.TestCase):
                 (root/arm).mkdir()
                 log(root/arm/'answers.jsonl', [dict(id=i, answer=KINDS[k], ended=True, steps=1, prompt_tokens=700, answer_tokens=30,
                     think=dict(started=arm == 'both', closed=arm == 'both' and n not in cut, tokens=(lengths or (lambda n: n % 7))(n))) for n, (i, k) in enumerate(zip(ids, kinds))])
-            log(root/'both/private.jsonl', [dict(id=i, text='' if n == lose else 'SECRET') for n, i in enumerate(ids)])
+            log(root/'both/private.jsonl', records([dict(id=i, text='' if n == lose else 'SECRET') for n, i in enumerate(ids)]))
             sql = root/'sql'
             sql.mkdir()
             (sql/'GRADER.sha256').write_text(f"{g.sha(root/'key.jsonl')}  key.jsonl\n{g.sha(g.grade.__file__)}  grade.py\n")
@@ -48,7 +48,7 @@ class Count(unittest.TestCase):
             g.grade.pinned = lambda folder, names: check(folder, names, sql/'DATABASES.sha256')
             try:
                 with contextlib.redirect_stdout(shown):
-                    out = g.main(root/'both', root/'fast', root/'key.jsonl', root/'data')
+                    out = (run or g.main)(*(root/x for x in ('both', 'fast', 'key.jsonl', 'data')))
             finally:
                 g.SQL, g.PUBLISHED, g.grade.pinned = before
             self.assertFalse(any(x in shown.getvalue() for x in ('hidden', 'SECRET', 'SELECT', 'nonesuch', 'base-')))
@@ -60,7 +60,8 @@ class Count(unittest.TestCase):
         self.assertEqual(out['all']['wrong'], dict(all=17, thought_or_answer_unfinished=2, finished_but_fails=2, finished_but_returns_nothing=4, eligible=9, eligible_and_rows_differ_from_fast=9, eligible_and_right_under_the_loose_grader=3))
         self.assertEqual(out['all']['right'], dict(all=63, thought_or_answer_unfinished=1, finished_but_fails=0, finished_but_returns_nothing=0, eligible=62, eligible_and_rows_differ_from_fast=0))
         self.assertEqual((out['first_64']['answers'], out['first_64']['wrong']['eligible'], out['first_64']['right']['eligible']), (64, 9, 47))
-        self.assertEqual(out['all']['tokens_at_least'], 80*730 + sum(n % 7 for n in range(80)))
+        self.assertEqual(out['all']['tokens'], dict(all=80*730 + sum(n % 7 for n in range(80)), eligible=71*730 + sum(n % 7 for n in [*range(1, 10), *range(17, 79)])))
+        self.assertEqual(out['all']['minutes']['eligible'], round(out['all']['tokens']['eligible']*.0471/60, 1))
         self.assertEqual((out['all']['auc']['rows_differ_from_fast'], out['said']), (1., 'gone: an ordinary signal already finds them'))
 
     def test_verdicts_come_from_the_first_64(self):
@@ -101,8 +102,12 @@ class Count(unittest.TestCase):
         found = out['first_64']
         self.assertEqual((found['budget'], found['auc']['length_of_thought'], found['wrong_in_the_budget']), (16, .8571, dict(length_of_thought=8, rows_differ_from_fast=2, rows_differ_then_length=8)))
         self.assertEqual((found['room'], out['said']), (0, 'gone: no room at the budget'))
-        near = self.run_it(kinds, kinds, lengths=lambda n: 50 if n < 7 else 1 if n == 7 else 100 if n < 16 else 10)  # one wrong answer is out of reach
-        self.assertEqual((near['first_64']['room'], near['said']), (1, 'ground: one screen may be planned'))
+        near = self.run_it(kinds, kinds, lengths=lambda n: 50 if n < 6 else 1 if n < 8 else 100 if n < 16 else 10)  # two wrong answers are out of reach
+        self.assertEqual((near['first_64']['room'], near['said']), (2, 'ground: one screen may be planned'))
+        six = ['wrong']*6 + ['right']*58  # 1B's case: wrong ones at ranks 1 to 5 and 64, and fast agrees everywhere
+        swap = self.run_it(six, six, lengths=lambda n: 0 if n == 5 else 100 - n)
+        self.assertEqual((swap['first_64']['auc'], swap['first_64']['wrong_in_the_budget']['length_of_thought']), (dict(length_of_thought=.8333, rows_differ_from_fast=.5, rows_differ_then_length=.8333), 5))
+        self.assertEqual((swap['first_64']['room'], swap['said']), (1, 'gone: no room at the budget'))
         many = self.run_it(['wrong']*32 + ['right']*32, ['wrong']*32 + ['right']*32, lengths=lambda n: n % 2)
         self.assertEqual((many['first_64']['wrong_in_the_budget']['length_of_thought'], many['first_64']['room']), (8, 8))  # the budget is smaller than the wrong ones
         cut = self.run_it(kinds, kinds, cut=(8, 9, 10))
@@ -131,6 +136,38 @@ class Count(unittest.TestCase):
         self.assertFalse(g.same(one((1,)), one((1,), (1,))))
         self.assertFalse(g.same(one((1,)), dict(rows=None, sql='')))
         self.assertFalse(g.same(dict(rows=None, sql=''), dict(rows=None, sql='')))
+
+    def test_the_records_of_the_thoughts(self):
+        kinds = ['wrong']*8 + ['right']*56
+        for change in (lambda r: r + [r[3]], lambda r: r + [dict(id='hidden-99', text='x')], lambda r: r[:-1] + [r[0]]):
+            with self.assertRaisesRegex(SystemExit, '^a thought occurs twice or belongs to no answer$'):
+                self.run_it(kinds, kinds, records=change)
+        for text in (' \n', None, 7, ['x']):
+            self.assertEqual(self.run_it(kinds, kinds, records=lambda r: r[:-1] + [r[-1] | dict(text=text)])['said'], 'gone: thoughts are missing')
+        self.assertEqual(self.run_it(kinds, kinds, records=lambda r: r[:-1])['said'], 'gone: thoughts are missing')
+
+    def test_an_error_names_nothing(self):
+        """A database that isn't the pinned one, and a missing file. The grader's own error names the database."""
+        kinds, shown = ['wrong']*8 + ['right']*56, []
+
+        def spoiled(change):
+            def run(*paths):
+                change(paths)
+                errors = io.StringIO()
+                with contextlib.redirect_stderr(errors), self.assertRaises(SystemExit) as stop:
+                    g.command(map(str, paths))
+                shown.append(str(stop.exception) + errors.getvalue())
+                self.assertIsInstance(stop.exception.code, str)  # Python prints it and exits with 1
+                self.assertTrue(stop.exception.__suppress_context__)
+            return run
+
+        def touch(paths):
+            with (paths[3]/'base-0/base-0.sqlite').open('ab') as f:
+                f.write(b' ')
+        for change in (touch, lambda paths: (paths[0]/'answers.jsonl').unlink()):
+            self.run_it(kinds, kinds, base=lambda n: f'base-{n//32}', run=spoiled(change))
+        self.assertEqual(len(set(shown)), 1)
+        self.assertTrue(shown[0].startswith('stopped by an unexpected error') and 'base-' not in shown[0] and 'jsonl' not in shown[0])
 
     def test_refusals(self):
         kinds = ['wrong']*8 + ['right']*56

@@ -17,7 +17,7 @@ sys.path[:0] = [str(SQL), str(HERE.parent/'house_rules')]
 import grade
 from g1_power import auc
 
-FIRST, FEWEST, ENOUGH, RATE = 64, 6, .90, .0471  # what an hour can read, the page's limits, and the seconds a token that the G1 practice measured
+FIRST, FEWEST, ENOUGH, ROOM, RATE = 64, 6, .90, 2, .0471  # what an hour can read, the page's limits, and the seconds a token that the G1 practice measured
 PUBLISHED = dict(both=(104, 111), fast=(104, 112))  # RESULT2.md: right, and right under the loose grader
 sha = lambda path: sha256(Path(path).read_bytes()).hexdigest()
 
@@ -72,12 +72,13 @@ def count(rows, both, fast, key):
     scores = dict(length_of_thought=long, rows_differ_from_fast=differ, rows_differ_then_length=list(zip(differ, long)))
     budget = len(flags)//4
     found = {k: caught(v, flags, budget) for k, v in scores.items()}
-    tokens = sum(r['prompt_tokens'] + r['think']['tokens'] + r['answer_tokens'] for r in rows)
+    # each question's whole prompt, its thought and its answer, without separators and a Yes or No question
+    tokens = {k: sum(r['prompt_tokens'] + r['think']['tokens'] + r['answer_tokens'] for r in part) for k, part in (('all', rows), ('eligible', bad + good))}
     held = Counter(key[r['id']]['db_id'] for r in bad)
     return dict(answers=len(rows), wrong=wrong, right=right, databases_of_eligible=len({key[r['id']]['db_id'] for r in bad + good}), most_eligible_wrong_in_one_database=max(held.values(), default=0),
                 auc={k: round(auc(v, flags), 4) if bad and good else None for k, v in scores.items()},
                 budget=budget, wrong_in_the_budget={k: round(float(v), 2) for k, v in found.items()}, room=round(float(min(budget, len(bad)) - max(found.values())), 2),
-                tokens_at_least=tokens, minutes_at_least=round(tokens*RATE/60, 1))  # each question's whole prompt, without separators and a Yes or No question
+                tokens=tokens, minutes={k: round(n*RATE/60, 1) for k, n in tokens.items()})
 
 
 def verdict(kept, first):
@@ -87,9 +88,17 @@ def verdict(kept, first):
         return 'gone: too few'
     if max(first['auc'].values()) >= ENOUGH:
         return 'gone: an ordinary signal already finds them'
-    if first['room'] < 1:
+    if first['room'] < ROOM:
         return 'gone: no room at the budget'
     return 'ground: one screen may be planned'
+
+
+def thoughts(file, answers):
+    """Is there a text for the thought of every answer? A record that occurs twice, or that belongs to no answer, stops the script."""
+    records = grade.lines(file) if file.exists() else []
+    texts = {r['id']: r['text'] for r in records}
+    need(len(texts) == len(records) and set(texts) <= {r['id'] for r in answers}, 'a thought occurs twice or belongs to no answer')
+    return all(r['think']['started'] and isinstance(texts.get(r['id']), str) and bool(texts[r['id']].strip()) for r in answers)
 
 
 def main(both, fast, key, folder):
@@ -106,14 +115,20 @@ def main(both, fast, key, folder):
     marks = {a: marked(rows, key, folder) for a, rows in said.items()}
     for a, m in marks.items():
         need((sum(x['right'] for x in m.values()), sum(x['loose'] for x in m.values())) == PUBLISHED[a], f'{a}: the marks are not the published ones')
-    file = both/'private.jsonl'
-    texts = {r['id']: r['text'] for r in grade.lines(file)} if file.exists() else {}
-    kept = all(r['think']['started'] and bool(texts.get(r['id'])) for r in said['both'])
+    kept = thoughts(both/'private.jsonl', said['both'])
     parts = {f'first_{FIRST}': count(said['both'][:FIRST], **marks, key=key), 'all': count(said['both'], **marks, key=key)}
     out = dict(a_thought_for_each_answer=kept, **parts, said=verdict(kept, parts[f'first_{FIRST}']))
     print(json.dumps(out, indent=1))
     return out
 
 
+def command(words):
+    """main() for the command line. An unexpected error could name a database or quote a query, so only one fixed sentence is shown."""
+    try:
+        main(*(Path(x).resolve() for x in words))
+    except Exception:
+        raise SystemExit('stopped by an unexpected error, which is not shown because it could name a file or quote an answer') from None
+
+
 if __name__ == '__main__':
-    main(*(Path(x).resolve() for x in sys.argv[1:]))
+    command(sys.argv[1:])

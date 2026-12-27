@@ -52,20 +52,20 @@
 2. How many of the 24 wrong queries are **eligible**: finished, run and return rows? How many of those does the loose grader count as right? The same for the right ones, and how many databases they come from.
 3. Three rankings of the eligible answers, each with its AUC: the longer thought first; rows that differ from `fast`'s first; and both together, differing rows first and the longer thought first within each.
 4. How many wrong ones each ranking has in its top quarter, the share that G1 reviews. **Room** is the most that anyone could catch there, less the most that a ranking catches.
-5. The tokens of prompt, thought and answer together. Each question counts with its whole prompt, where round 2's "tokens read" counts a database's opening once.
+5. The tokens of prompt, thought and answer together, once for all answers and once for the eligible ones, which alone would go to a reader. Each question counts with its whole prompt, where round 2's "tokens read" counts a database's opening once.
 
-All of it for the 128, and for the first 64 in the order in which they were asked, which is what an hour can read. **These 64 are whole databases and no random half,** because the runner sorts the questions by the opening they share. So the script also prints the most eligible wrong answers that one database holds.
+All of it for the 128, and for the first 64 in the order in which they were asked, which is what an hour can read. **These 64 come database by database and are no random half,** because the runner sorts the questions by the opening they share. The last database may be cut in two. So the script also prints the most eligible wrong answers that one database holds.
 
 **The ground is gone if,** among the first 64,
 
 - a thought is missing (this one counts for all 128),
 - fewer than 6 wrong or fewer than 6 right answers are eligible,
 - one of the three AUCs is .90 or more, or
-- the room is less than 1.
+- the room is less than 2. That is a judgment about spending and claims no significance. With a room of 1, a later test would rest on one swap in a ranking.
 
 About 12 of the first 64 should be wrong before anything is left out, so this can easily fail.
 
-**Fixed in the script before anything was counted.** Every answer is marked again with the [grader's](../lora_function/quick/sql/grade.py) own functions, and the script stops unless the totals are the published ones. "Wrong" is the grader's strict mark. Two queries' rows are the same if the same rows occur equally often, whatever their order. The order of columns counts. So disagreement with `fast` misses mistakes that are in the order alone, on purpose: tied rows can change places for no reason. If `fast`'s query fails, the rows differ. A right query that returns nothing is left out like a wrong one, because nobody can see the difference without the key. The quarter is rounded down, and a tie at its edge counts as its expected share. The third ranking, the room and the databases came from our reviewer and 1C, also before the count.
+**Fixed in the script before anything was counted.** Every answer is marked again with the [grader's](../lora_function/quick/sql/grade.py) own functions, and the script stops unless the totals are the published ones. It also stops if a thought is recorded twice or belongs to no answer, and a blank thought counts as missing. "Wrong" is the grader's strict mark. Two queries' rows are the same if the same rows occur equally often, whatever their order. The order of columns counts. So disagreement with `fast` misses mistakes that are in the order alone, on purpose: tied rows can change places for no reason. If `fast`'s query fails, the rows differ. A right query that returns nothing is left out like a wrong one, because nobody can see the difference without the key. The quarter is rounded down, and a tie at its edge counts as its expected share. The third ranking, the room and the databases came from our reviewer and 1C, also before the count.
 
 **What a screen would have to show, if ground is left:** that signals read over the thought's tokens catch more wrong answers than the same score without them, on the same answers, against length, the answer's own confidence, text, execution and disagreement with `fast`, with no refit and no second try.
 
