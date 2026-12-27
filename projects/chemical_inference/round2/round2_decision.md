@@ -1161,3 +1161,23 @@ The control exchanges clipping for tighter absolute summary accuracy and a wide 
 ## Wave 68 scope
 
 Compare a bank-peak summary and a log-sum-exp bank-score summary on the same saved offers. Include differential offset and mismatch, normalization, prior receiver primitives and the full conversion and delivery ledger. Preserve the known stage-two law and keep all calculations on CPU without new model forwards.
+
+## Wave 68 results
+
+The bank-score comparison uses only the 32 saved reference-prefix offers in the eight measured Wave 66 routes. It compares the largest of the 64 scores per bank with that bank's log-sum-exp. Both feed the same normalized 16-bank gain-8 first stage and unchanged second stage. The peak-to-ideal gap ranges from 0.004598 to 2.436161 nat across these bank readings. Peak changes normalized bank weights by 0.151687 TV on average and 0.253217 at the largest difference. A working winner detector alone would still miss the contribution of the other active sites.
+
+| Saved-route summary law | Worst mean four-valid probability | Worst conditional KL (nats) | Worst all-attempt KL (nats) |
+|---|---:|---:|---:|
+| Exact peak, zero offset | 0.893377 | 0.417038 | 0.529806 |
+| Exact log-sum-exp, zero offset | 0.893904 | 0.234655 | 0.346830 |
+| Log-sum-exp with independent ±0.05 nat bank offsets | 0.893781 | 0.264192 | 0.376281 |
+| Log-sum-exp with independent ±0.10 nat bank offsets | 0.893659 | 0.302502 | 0.414504 |
+| Log-sum-exp with independent ±0.20 nat bank offsets | 0.893418 | 0.405980 | 0.517796 |
+
+The fixed-reference screens are four-valid probability ≥0.841799, conditional KL ≤0.277745 and all-attempt KL ≤0.450664. Peak fails both KL screens even at zero offset. Unperturbed log-sum-exp reproduces the previous attenuated linear ideal. The ±0.05-nat log box is the largest tested passing box on these eight routes. At ±0.10 nat the conditional KL fails, and at ±0.20 nat both fail. Three seats independently reproduced the exact box-corner score reductions. Common additive score shift cancels in the uncapped ideal normalization. The inherited capped linear model changes bank TV by as much as 0.035747 under a common +0.2-nat shift on the scored rows.
+
+The archived log-sum-exp bank scores run from 5.912559 to 22.317128 nat. An archive-centered slope-only error of ±0.6096% fits the tested ±0.05-nat box if it consumes the entire budget. The saved raw scores require acquisition of all 1,024 sites, then grouping, summary conversion, calibrated differential offsets and normalized 16-way rate delivery. The older fabricated CMOS examples demonstrate maximum selection and controllable soft competition at component scale. They leave the 64-site log-sum-exp bank, normalized storage and complete native-token service unmeasured. [Lazzaro et al., winner-take-all circuit](https://papers.nips.cc/paper/1988/hash/a8f15eda80c50adb0e71943adc8015cf-Abstract.html) · [Liu, controllable soft-max circuit](https://proceedings.neurips.cc/paper_files/paper/1999/hash/3e7e0224018ab3cf51abb96464d518cd-Abstract.html)
+
+## Wave 69 scope
+
+The next test uses fresh native K1024 prompts with a CPU-modeled 256-level log-score converter and fixed alternating ±0.015-nat bank offsets. The archive endpoints with a 0.25-nat margin are 5.662559 and 22.567128 nat. The nearest-rounding half-step plus the stipulated offset is bounded by 0.048146 nat for in-range scores. Range failures remain explicit aborts. All 512 saved reference bank scores were in range under this converter, and the eight-route saved arithmetic control scored 0.893886 four-valid probability with conditional and all-attempt KL of 0.236194 and 0.348388. Those results permit a bounded fresh CPU test under the stipulated model. They provide no measured hardware precision, rate, energy or cost. Neither gate advances.
