@@ -2405,3 +2405,42 @@ Both PT arms charged 1,566,720 cached global energy score reads for temperature 
 ### Exact-transfer resource boundary
 
 The cap-identical width-6 sample and compensated reference reproduced Wave 101 paid words and oracle bytes. The sampler and oracle used 384 MiB of live double tensors, completed in 3.325 s and 5.315 s elapsed at the parent boundary, and fit the 512 MiB live-double and 768 MiB address-space caps. At K16 widths 7 and 8, one row alone needs 2 GiB or 32 GiB in the named dense F64 representation. The full exact solver was refused before allocation at both widths. The fresh 28-site and 32-site factor profiles built 2.24 MB and 4.20 MB of split factor data, respectively, without allocating dense tensors or producing any exact paid samples. The measured profile and preflight refusal tie the result to the registered representation and CPU budget. The studies advance no physical gate and add zero canonical C_verified credit.
+
+## Wave 103 results
+
+### Native Gemma rollouts under stress and the uncentered control
+
+Four blind Gemma 3 270M roots completed eight centered baseline tokens and eight independent clean digital tokens each. Each isolated centered stress completed four tokens per root. The fixed three-stage v2 hierarchy retained the full 262,144-ID native support on all centered same-prefix laws. C independently checked 18,612,224 FP16 head values on 71 recorded native hidden-state rows, all 357 paid frames and prefix continuity. The 116 integrated bridge laws matched A's independent calculation to 5.8e-15 maximum numerical difference.
+
+| Route | Verified native IDs | Paid slots | Retries | Worst conditional TV | Worst unconditional TV |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Centered baseline | 32 | 96 | 0 | 0.015288 | 0.018730 |
+| +0.5% FS offset | 16 | 48 | 0 | 0.031526 | 0.033698 |
+| −0.5% FS offset | 16 | 48 | 0 | 0.028991 | 0.031558 |
+| 2% static nearest-neighbor mix | 16 | 48 | 0 | 0.027165 | 0.030357 |
+| 1% triggered competitor per visited slot | 16 | 48 | 0 | 0.015288 | 0.041573 |
+| 1% cold reset fault per visited slot | 16 | 53 | 2 | 0.012335 | 0.041573 |
+| Absolute uncentered gauge | 0 | 16 | 12 | — | 1.000000 |
+
+The two realized reset faults occurred at the bank and leaf stages. The paid retry preserved the native prefix and both trajectories completed within their allowed attempts. The clean digital control completed 32 tokens with no modeled ChemSlot slots. These small closed-loop trajectories measure the exercised routes. The TV and KL ranges compare full distributions on the same reached prefixes.
+
+The absolute uncentered root scores ranged from 11.393706 to 14.318266 nat across first offers, above the +6 Q8 limit. All 16 logical root lanes clipped to +6 in each of the 16 attempts. Replicated to 256 physical lanes, the raw rate was 129,097.214/s. At the model's maximum downward correction the achieved rate was 2,017.144/s against a 320/s target. Each offered root failed the 2% readiness band and paid a status-1 invalid receipt. No bank or leaf stage was offered in that arm. Conditional output TV is undefined when the valid probability is zero.
+
+The actual online process reused 91 bridge-prefix evaluations across 130 attempts. It performed body/head and partitions on 39 distinct bridge prefixes, plus 32 independent digital prefixes. That is 159,744 actual host bank LSE evaluations, while the 116 distinct arm-prefix obligations would require 475,136 bank LSE evaluations when each route is costed independently and can retain state on its own retry. The online terminal's instrumented time was 56.314 CPU and 63.874 wall seconds, with 2,449,468 KiB peak RSS. The separately timed offline comparison and modeled paid slot total of 11.603214 s have different cost boundaries. The host performs the exact checkpoint computation, partition work and per-stage encoding. Physical headroom, device timing and wall-plug energy remain unmeasured.
+
+### Exact row and column conditional heat baths
+
+The twin-ladder sampler offers one fixed row or column independently of state on each replica every fourth tick. The exact conditional retains the signed, shifted factors inside the path and all edges to exterior fixed labels. Normalized forward recursion and exact backward sampling give the heat bath for that path. C independently checked 118,098 enumerable conditional entries, matching the compiled probabilities to 2.3e-16 maximum absolute difference, and verified 196,608 ordered exact and approximate paid words.
+
+| Fresh width-6 method | Long-range point TV | Long-range upper TV | Program elapsed |
+| --- | ---: | ---: | ---: |
+| Exact transfer reference | 0.015330 | 0.025771 | See Wave 101 |
+| Wave 102 twin PT replay | 0.089990 | 0.188060 | 14.843 s |
+| Twin PT with exact line heat bath | 0.118850 | 0.182552 | 15.705 s |
+| Twin PT with matched extra scalar visits | 0.114735 | 0.204274 | 16.241 s |
+| Wave 102 twin PT-ICM replay | 0.049836 | 0.124378 | Diagnostic replay |
+| Matched local Gibbs | 0.562728 | 0.716440 | 2.532 s |
+
+Both added-work treatments used 470,016 frozen line selections and 2,256,134 added visits. The block sampler's smaller upper bound came from a smaller bootstrap margin. Its observed long-range TV was higher than both PT controls. It missed the finite and mixing gates, as did every approximate sampler. In the byte-identical PT-ICM diagnostic replay, the cold disagreement graph had one connected component in 1,159 of 1,232 sampled snapshots and was empty in 28. This measures the correlated signed fixture directly. The exact digital reference remains qualified for the registered finite observables.
+
+Wave 103 advances no physical gate and awards zero canonical C_verified credit.
