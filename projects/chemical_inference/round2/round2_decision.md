@@ -1986,3 +1986,42 @@ The central calendar schedule uses the same 41 weight dies on two boards and cha
 | 32 | 53.858 | 80.19 / 141.51 | Infeasible | $11.9514 |
 
 Resident B4 with full overlap can amortize $100 per die above its modeled read threshold. B8, B16 and B32 reach the calendar cap first against their faster matched digital providers. B32 reaches **1.54× USD** and **17.77× J** at the original $100 and 10-billion-pulse assumptions. Transferring the full ready KV state each token limits even the modeled overlap rate to about 46 offers/s at 256 tokens. The simulation and CPU timings leave physical converter throughput, wall-plug energy, Gate A, Gate B and canonical C_verified unadvanced.
+
+## Wave 93 results
+
+### Full-noise own-history rollout
+
+Six blind prompts each received 16 paid offers in both providers. The altered simulation used the Wave 92 archive's calibrated split with 1% body and head mismatch, fixed 12-bit W_down converters at 0.01% full-scale RMS and fixed 10-bit converters elsewhere at 0.05% RMS. The two providers maintained independent causal state and sampled from the full native vocabulary. An exact clean shadow evaluated the same prefixes reached by the altered route.
+
+| Provider | Checked RAM deliveries | Sixteen-token completions | Paid guard ambiguities | Repetition flags |
+| --- | ---: | ---: | ---: | ---: |
+| Exact digital | 96 / 96 | 6 / 6 | 0 | 0 |
+| Noisy split | 94 / 96 | 4 / 6 | 2 | 0 |
+
+The two guard ambiguities retained the prefix. Each subsequent paid retry succeeded. Neither altered path had enough remaining offers to complete its sixteenth token. Nominal conditional KL averaged **0.066347 nat** on the altered route's own prefixes. The first four attempts averaged **0.072909 nat**, the last four **0.069206 nat**, and the largest per-prefix value was **0.213152 nat**. No sign showed higher last-four mean on this cohort. The six histories support a descriptive trajectory comparison. Replaying the same clean law with flat and factorized RNG paths changed 44 of 96 sampled token IDs, so sample identity alone is an unsuitable measure of law drift. All 288 signed bank grids retained 4,096 supported banks.
+
+### Unrestricted native downstream task
+
+The exact digital dev accuracies were **21/24** for repeated-field copy, **22/24** for arrow copy and **21/24** for key-value lookup. All qualified at the registered 0.60 threshold. The preregistered first eligible family, repeated-field copy, was the only held family scored. Every provider paid for one unrestricted draw per item and returned a checked RAM token. Fresh task calibration used six separate clean contexts and the same fixed split converter policy.
+
+| Held provider | Correct / paid | Wilson 95% accuracy interval | Difference versus exact |
+| --- | ---: | ---: | ---: |
+| Exact digital | 32 / 32 | 89.28%–100% | — |
+| Noisy split, each of the three signs | 30 / 32 | 79.85%–98.27% | −6.25 percentage points |
+
+The paired bootstrap interval was **−15.625 to 0 percentage points** at each sign. The cohort leaves uncertainty about the accuracy deficit. The dev outputs were frozen before a calibration input representation error, and a corrected adapter resumed with the same held fixtures, selection and scoring. The task uses its own fresh calibration, while the rollout keeps the Wave 92 archive's original port ranges.
+
+### Native host acceleration and vector-unit sensitivity
+
+The paired Orin prototype reused K and V loads across four query heads while preserving each head's reduction order. It matched the pinned native FP32 and FP16 hidden output, appended cache words, and 33,554,432 audited full native FP16 head values. At a 256-token ready context, the fixed body time fell from **3.567 ms to 2.921 ms**. KV score dots fell from **1.055 ms to 0.497 ms**, weighted V from **1.261 ms to 1.186 ms**, and GeGLU stayed near **1.01 ms**. The mean bare whole-body reduction was 0.705 ms. The separately measured checked draw and prepared-cache copy retain their paid and pre-ready boundaries.
+
+The 41-weight-die model prices a fixed resident vector-module sensitivity with **1.0 ms** of vector service, **64 mm²** of package area, **$40** in module procurement plus **$10/GB** of local KV, and **0.6 W / 0.05 W** active/idle DC power. The body-board placement and per-attempt transfer are charged. Results compare against the Wave 92 matched native batch at each width.
+
+| 256-token group | Measured NEON reduction applied to grouped host, $100 read threshold | Resident vector module, $100 read threshold | Resident module max die price at calendar cap |
+| ---: | ---: | ---: | ---: |
+| 4 | 36,413,918,303 | 36,361,413,271 | $192.72 |
+| 8 | 50,195,458,659 | 49,634,939,079 | $141.18 |
+| 16 | Infeasible | 66,933,141,071 | $104.70 |
+| 32 | Infeasible | Infeasible | $88.71 |
+
+Perfect resource overlap would reopen $100 feasibility at B8 under the measured NEON speedup and at B16 under the separate resident-module scenario, at the listed modeled read endurances. Even free, instantaneous host offload leaves B32 capped near **$89.53 per die** at the calendar ceiling. The priced resident module leaves it near **$88.71** at that ceiling and **$12.66** at 10 billion read pulses. A per-token ready-cache round trip caps the module model near 46 calendar offers per second. Actual vector-unit throughput, physical life and wall-plug power require measurement. Gate A, Gate B and canonical C_verified receive no new credit.
