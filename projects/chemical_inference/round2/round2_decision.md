@@ -25,6 +25,7 @@ The earlier canonical C_verified work prices exact silicon-verified state IDs in
 | [79](#wave-79-results) | Held-out unpinned XY with directed mismatch and detuning. Clean supported. Joint numeric interval fits, with one fine mixing censor; directed 2% crosses the bound. | Driven tolerance and device gates remain open. The physical Gate A protocol defines independent calibration, coverage and RAM accounting. |
 | [80](#wave-80-results) | A compiled checked-RAM digital certificate took 30.048 µs median. The six-condition phase-lag bracket remains unresolved. | The matched 10× warm timing target is 3.0048 µs. Physical gates remain open. |
 | [81](#wave-81-results) | Timed the trained Gemma head through 262,144 native IDs. The K4096 and K16384 8-bit models lose target support. | Measured CPU budgets grow with K. No tested staged model qualifies for a matched physical comparison. |
+| [82](#wave-82-results) | Three range and drive repairs pass the four fixed-prefix model screens at both widths and all three sampled reference errors. Measured the checked RAM bank selector. | Complete physical delivery and wall energy remain unmeasured. |
 
 The matched physical test combines the [Wave 47 observation protocol](#wave-47-desk-requirements) with the [Wave 72 reference witness](#wave-72-results-and-wave-73-scope) for the K1024 head. The receiver needs independent source, arrival, ADC, guard, and checked-RAM receipts, including failed offers, reset, latency and wall-plug energy. Measured task accuracy, token-law fidelity, and exact verified state-ID yield each retain their own output and cost boundary.
 
@@ -1447,3 +1448,50 @@ At K4096 the nominal root guard aborted every head. At K16384 the four-way root 
 The Wave 56 ideal-dark gain-8 K1024 coefficients give a 19.178 µs clean-latency equal-clock ceiling and an 18.501 µs paid-serial ceiling against the new K1024 B1 median with an illustrative 8 µs upstream allowance. Holding those K1024 coefficients fixed at larger K gives clean-latency ceilings of 142.333, 623.277, 2,504.343 and 10,635.778 µs. These are counterfactual arithmetic, with no validated higher-K dynamics. The original 4,096-site accounting gives four full K1024 contexts, one K4096 context and zero full single-site-per-token contexts at larger K. A different bank reuse or site budget needs its own accounting.
 
 The tested K4096 nominal model has zero accepted mass and therefore no paid clock ceiling for a matched delivery. K16384 has a head acceptance mass of 0.26305 and an attempted-monitor coefficient of 0.81817. Ignoring unsupported targets would give an acceptance-only paid serial clock cap of 211.194 µs under the illustrative 8 µs allowance. Its support loss invalidates it as a matched ceiling. No qualified physical timing arises from this wave. Hardware Gate A and Gate B and canonical `C_verified` stay at their prior evidence status.
+
+## Wave 82 results
+
+### Range and drive on fresh fixed prefixes
+
+All 64 fixed teacher prefixes from 16 fresh contexts were disjoint from Wave 81. The audit used the 640-dimensional trained Gemma 3 270M tied FP16 head and preserved the pinned native token orders within the two restricted menus. The legacy 8-bit guard left no fully supported heads at either size. The widened 9-bit converter and lower-clamped 8-bit converter recovered support with the inherited drive. That drive still yielded four-step acceptance of 0.706–0.739 and conditional KL4 of 1.283–1.366 nat.
+
+The matched controls traced most of the inherited all-attempt KL to the leaf. With exact selector scores and legacy races, leaf contributions were 1.284 and 1.186 nat at K4096 and K16384. Setting simulated dark to zero left 1.203 and 1.118 nat. A repaired leaf driven by normalized raw-score softmax had all-attempt contributions of 0.040 and 0.038 nat, including 0.0168 nat of local acceptance loss per modeled four-step path. The finite model uses flat signal intensity, eight total signal exposures per live race window, dark exposure of 0.00025 per site per window, and a guard of 0.01 window. The 9-bit range spans 32.25 nat and retains the upper guard. The 8-bit alternative applies a positive numerical floor through code zero and also retains the upper guard.
+
+| K | Modeled repair | Accepted P4 | Signal-only P4 | Conditional / all-attempt KL4, nat |
+|---:|---|---:|---:|---:|
+| 4,096 | All-physical wide 9-bit | 0.966939 | 0.951606 | 0.083612 / 0.117231 |
+| 4,096 | Wide 9-bit RAM selector and repaired leaf | 0.983331 | 0.975503 | 0.079369 / 0.096178 |
+| 4,096 | Floor 8-bit RAM selector and repaired leaf | 0.983331 | 0.975503 | 0.082287 / 0.099097 |
+| 16,384 | All-physical wide 9-bit | 0.951380 | 0.935826 | 0.102527 / 0.152369 |
+| 16,384 | Wide 9-bit RAM selector and repaired leaf | 0.983331 | 0.975503 | 0.102567 / 0.119377 |
+| 16,384 | Floor 8-bit RAM selector and repaired leaf | 0.983331 | 0.975503 | 0.105021 / 0.121831 |
+
+The table shows nominal results. Each repair retained positive support on all 64 heads and passed P4 ≥ 0.841799, conditional KL4 ≤ 0.277745 nat, and all-attempt KL4 ≤ 0.450664 nat at each sampled reference error of −0.25, 0, and +0.25 nat. The affine range check covers the interval. Quantized fidelity was evaluated at those three points. P4 is the mean product of acceptance across four locked inputs per context, with signal-only results excluding dark-origin marks. Independent replays agreed on the supported laws, conditioning, failed attempts and reached-stage work. The cohort measures restricted-head fidelity under teacher forcing.
+
+### Checked bank service on one Orin CPU core
+
+The hybrid starts with quantized bank codes, validity flags, scale, and draw word ready in RAM. The measured service ends with a checked bank ordinal and its ordered span of native token IDs. It serves 64 banks at K4096 or 256 at K16384, followed in the model by one 64-site physical leaf race.
+
+| Banks | Converter | Warm B1 median / p95, µs | Warm B32 median group, µs | B32 amortized, µs/path |
+|---:|---|---:|---:|---:|
+| 64 | Floor 8-bit | 0.288 / 0.352 | 7.808 | 0.244 |
+| 64 | Wide 9-bit | 0.288 / 0.352 | 7.744 | 0.242 |
+| 256 | Floor 8-bit | 0.768 / 0.960 | 23.777 | 0.743 |
+| 256 | Wide 9-bit | 0.768 / 0.929 | 23.681 | 0.740 |
+
+The independent replay checked 122,880 bank code positions, 768 locked draws, and the actual finite uniform grid. Every bank in the locked frames had attainable keys, with a minimum of 1,067. An extreme synthetic frame demonstrated that a positive analytical bank probability can still have zero attainable keys. The compiled run matched 63,816 request receipts in 13,968 groups with the registered conditioning. The 2 MiB and 8 MiB resident codebooks took 2.620 and 8.342 ms to prepare, respectively. This service boundary leaves physical Wx, bank LSE, code capture, transfer, leaf delivery, and setup amortization to the whole-head ledger.
+
+### Conditional timing envelopes
+
+Wave 81 provides matched 10× head-only CPU budgets of 163.125 and 687.291 µs at B1, and 52.232 and 212.259 µs per request at B32. The table solves for the common live race window T with an illustrative 8 µs nonmonitor allowance, the measured hybrid selector where applicable, and the modeled cost of failed race attempts. Valid latency conditions on acceptance. The paid columns divide by the appropriate modeled head yield. B32 represents throughput per hypothetical fully resident context at full duty.
+
+| K | Modeled repair | B1 valid latency T, µs | B1 paid T, accepted-any / signal-only, µs | B32 paid T per resident context, accepted-any / signal-only, µs |
+|---:|---|---:|---:|---:|
+| 4,096 | All-physical wide 9-bit | 576.49 | 571.44 / 569.05 | 162.76 / 161.99 |
+| 4,096 | Wide 9-bit RAM selector | 1,150.84 | 1,143.41 / 1,141.01 | 324.66 / 323.89 |
+| 4,096 | Floor 8-bit RAM selector | 1,150.84 | 1,143.41 / 1,141.01 | 324.65 / 323.88 |
+| 16,384 | All-physical wide 9-bit | 1,682.01 | 1,664.33 / 1,657.40 | 500.28 / 498.14 |
+| 16,384 | Wide 9-bit RAM selector | 5,043.19 | 5,011.49 / 5,001.36 | 1,502.98 / 1,499.85 |
+| 16,384 | Floor 8-bit RAM selector | 5,043.19 | 5,011.49 / 5,001.36 | 1,502.96 / 1,499.83 |
+
+The 4,096-site cap supports one fully preloaded K4096 context and zero at K16384 under one site per native leaf token. A reused hybrid leaf needs a separate programming, settling, residency, and duty ledger. These envelopes assume the repaired model holds at the chosen T. The available hardware evidence does not establish that assumption, the 8 µs allowance, delivered whole-head time, wall energy, or dollar cost. Physical Gate A, Gate B, and canonical `C_verified` retain their prior status.
