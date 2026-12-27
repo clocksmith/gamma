@@ -12,8 +12,9 @@
 | [Odd-one-out](../odd_one_out/lora/RESULT.md), trained here | 204 of 236 | 219 | A thought |
 | [Rhyming verse](../verse/lora/RESULT.md), trained here | 2 of 24 | 14 of 23 | A thought |
 | [Shader repair](../wgsl/prompts/RESULT.md), not trained | | 59 of 64 | A thought, and solved repairs came within the rule's 8 |
+| [A shop's rulebook](../house_rules/RESULT.md), trained here after this audit | 9 of 32 | 31 | A thought. A program got 29 |
 
-**The pattern.** In every row stock already had the knowledge. It needed a thought or a pattern to follow. A prompt gives the pattern almost for free. A small LoRA didn't replace the thought in one step.
+**The pattern.** In every row but the last, stock already had the knowledge. It needed a thought or a pattern to follow. A prompt gives the pattern almost for free. A small LoRA didn't replace the thought in one step. In the last row the rules were newly invented, and that changed nothing: the prompt carried them, and the work was still in the thought.
 
 **What the misses don't show.** They say nothing about larger adapters, longer training or training on whole thoughts. Several sets are small, and some rivals won by a few answers.
 
@@ -26,4 +27,4 @@
 
 [A shop's rulebook](../house_rules/PLAN.md) is the first target of this kind. Its own first step can close it: if any prompt gets 30 of 32 at once, no LoRA is trained. [None did](../house_rules/RESULT.md): the best got 13.
 
-**If that misses too,** G4 in its present form has no target left that we know of. Then the goal itself goes to the owner, not another LoRA.
+**It missed too, on 2026-12-27.** Its LoRA got 9 of 32 at once, without the rules in its prompt. Stock with the short rules and a thought got 31, and a program that Inkling only feeds the facts got 29. G4 in its present form has no target left that we know of. So the goal itself goes to the owner, not another LoRA.

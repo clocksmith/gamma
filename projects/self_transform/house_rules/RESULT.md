@@ -1,35 +1,63 @@
 North-star link: [G4, replace one specialist](../GOALS.md#replace-one-specialist) needs a skill that cheaper help doesn't give stock Inkling.
-Headroom check: measured below. At once, the best prompt gets 13 of 32 right.
+Headroom check: measured below. At once, the best prompt gets 13 of 32 right. With a thought it gets 31.
 
-# A shop's rulebook: first results
+# A shop's rulebook: the LoRA missed
 
-**No prompt does it at once. The best gets 13 of 32 messages right, and [the plan](PLAN.md#step-1-does-a-prompt-do-it-at-once) closes the test only at 30 or more. So one LoRA is trained.** But a program does it: when Inkling only writes down the facts and code applies the rules, 29 of 32 are right.
+**The LoRA is closed. It got 9 of 32 test messages right at once. Inkling writing down the facts for a program got 29, and stock with the short rules and a thought got 31. [The plan](PLAN.md#step-3-one-lora) closes a LoRA that is more than 2 behind that bar. This one is 22 behind, so the other 96 messages aren't asked.**
 
 | Arm | In the prompt | Right of 32 | Wrong action | Wrong fee | Wrong signature | Tokens written |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| `rules_shown` | the whole rulebook and 12 solved messages | **13** | 12 | 6 | 11 | 846 |
-| `short_shown` | the short rules and 12 solved messages | **13** | 13 | 7 | 15 | 849 |
+| `short_shown_thinks`, the bar | the short rules, 12 solved messages, and a thought at low effort | **31** | 1 | 0 | 1 | 21,901 |
+| `rules_shown_thinks` | the whole rulebook, 12 solved messages, and a thought at high effort | 27 | 5 | 1 | 5 | 53,508 |
+| `facts` | how to write down nine facts, and 12 solved messages. Code decides | **29** | 1 | 2 | 1 | 1,989 |
+| `rules_shown` | the whole rulebook and 12 solved messages | 13 | 12 | 6 | 11 | 846 |
+| `short_shown` | the short rules and 12 solved messages | 13 | 13 | 7 | 15 | 849 |
 | `rules` | the whole rulebook | 9 | 21 | 6 | 13 | 835 |
 | `short` | the short rules | 7 | 19 | 10 | 15 | 847 |
-| `facts` | how to write down nine facts, and 12 solved messages. Code decides | **29** | 1 | 2 | 1 | 1,989 |
+| **The LoRA** | the message alone, without the rules | **9** | 15 | 12 | 19 | 851 |
 
-One answer can be wrong in several ways. Two answers of `short` held no decision that the judge could read.
+All arms answered the same 32 messages. Only the two marked with a thought had one. One answer can be wrong in several ways. Two answers of `short` held no decision that the judge could read. Every answer of the LoRA held one.
 
-**What this says.** Inkling reads the messages well: nine facts at once, all right or harmless in 29 of 32. What it can't do at once is apply 14 rules to them.
+## What this says
 
-**What it means for the LoRA.** It has to learn to apply the rules without a thought. `facts` stays its strongest rival, as [our reviewer said](PLAN.md#step-1-does-a-prompt-do-it-at-once) before anything was asked. If the LoRA is no better than that, it can only claim that nobody has to write the rules as a program, and that it reads and writes less.
+- **A thought does it.** The same prompt gets 13 at once and 31 with a thought. The thought costs 26 times the writing: 21,901 tokens against 849. On Jupiter's processor the 32 answers took 64 minutes with a thought, 8 at a time, and 9 minutes at once, 12 at a time.
+- **The LoRA didn't replace the thought.** It got 9 without the rules in its prompt. Stock with the rules in its prompt and no thought got 9 and 7. All 32 of the LoRA's answers were readable decisions. We can't tell how much of the rulebook it learned, because stock without the rules never answered these messages.
+- **It isn't ahead of the best prompt at once either.** Of the messages that only one of the two got right, the LoRA has 4 and `short_shown` 8.
+- **A program gets close for far less writing.** 29 right for 1,989 tokens written, against 21,901 for the thought's 31. Somebody has to write the rules as code first.
+- **A longer thought over the whole rulebook did worse.** 27 of 32 for 2.4 times the writing. Five of its thoughts ran out of room before they closed.
 
-**This is close to the kind of LoRA that [the second audit](../lora_function/AUDIT-2.md) stops.** The rules are new to the model, but the prompt holds them, and still it fails at once. So part of the work is a thought. Step 2 shows how much of it: stock answers the same 32 with a thought.
+**The training.** The LoRA saw 1,200 messages in the A wordings with their right answers, each once, in 253 updates. That took 4 hours 39 minutes on Jupiter's processor. The checkpoint after update 225 was kept, because its loss on 32 held-back A messages was the lowest: 0.078, from 2.14 at the start. Its 32 test answers took 5 minutes.
+
+## What it means
+
+**For G4.** [The second audit](../lora_function/AUDIT-2.md) asked for knowledge that stock lacks, so that a thought alone couldn't supply it. These rules were newly invented. Once the prompt held them, a thought did the rest. It is the third LoRA trained here that had to do at once what stock does with a thought, after [odd-one-out](../odd_one_out/lora/RESULT.md) and [verse](../verse/lora/RESULT.md), and the third miss. The audit says what follows: the goal itself goes to the owner, not another LoRA.
+
+**For G1.** [A screen](G1-SCREEN.md) wanted to test Inkling's internal signals on the wrong answers that a thought leaves here. Its first count, which costs no computing, ended it: all 31 answers with a finished thought are right. No signal was tested.
+
+**For G2.** A perfect choice between the two ways that work can't be more right than the thought alone: it is right on every message where the facts and code are, and on 2 more. A choice could still save work.
+
+**For G3.** [A screen](G3-SCREEN.md) on choosing which solved messages Inkling sees stopped at its first count too, before any model ran. Three plain decision trees, grown on 300 of the LoRA's lessons with nobody writing a rule, decide 23.06 of the 32 from the facts that Inkling wrote down, on average over 100 draws of 300. From all 1,200 lessons they get 27. So we don't spend an hour on choosing lessons for the prompt here. The trees learned from each lesson's true facts, and the LoRA saw only messages and answers, so 27 against 9 isn't a fair match.
+
+## What the miss doesn't show
+
+- **One LoRA, one setting, no search.** Rank 8 on the query, key and value matrices, 1,200 lessons seen once. Larger adapters, longer training and training on whole thoughts aren't tested.
+- **32 messages.** The LoRA is 22 behind on these 32. The 4 against 8 at once is too small to say which of the two is better.
+- **One invented rulebook, and messages from sentence patterns.** [The plan's limits](PLAN.md#limits) stand.
+- **One count is still to come.** [paired.py](paired.py) was added after the LoRA's first reading. It asks the same 32 cases once more in the lessons' wordings, to see whether the wording of a message matters to the LoRA. It decides nothing.
 
 ## Checks
 
-- [The answers' hashes](ANSWERS.sha256) were pushed before any was marked, and the files are the same on both computers.
-- [read.py](read.py) applied the rule. It was fixed before anything was asked, and it checked the prompts, efforts and model of every arm against [the published hashes](MADE.sha256).
-- No answer was cut short.
+- [The answers' hashes](ANSWERS.sha256) were pushed before any was marked, and the files are the same on both computers. The trained LoRA's two hashes were pushed before its first answer existed.
+- [read.py](read.py) marked every arm that counts. It was fixed before anything was asked, and it checked each such arm's prompts and effort against [the published hashes](MADE.sha256). It skips the LoRA for SQL, which the runner insists on and nobody reads.
+- [decide.py](decide.py) applied step 3's rule over 12 receipts, and checked that all have one model and runner and that the LoRA is the one whose hash was published.
+- `short` and `rules` were asked again in the LoRA's round. Their answers came out as in step 1 in every field but the time taken: 7 and 9 right again.
+- No answer was cut short. One thought of the bar's arm never closed. Its answer ended, is wrong, and counts as wrong.
 
-## Next
+## How it ran
 
-Training runs since 2026-12-26, 16:54 ET. A first start at 16:33 stopped itself after 13 of 253 updates. [Step 2](PLAN.md#step-2-the-bar) ran beside it, and the engine wants 32 GB free at every update. So the two run one after the other: the training, the LoRA's first 32 answers, then stock with a thought. Nothing of the stopped runs was marked.
+Training started on 2026-12-26 at 16:54 ET and ended at 21:34 with all 253 updates. A first start at 16:33 had stopped itself after 13 updates: [step 2](PLAN.md#step-2-the-bar) ran beside it, and the engine wants 32 GB free at every update. So the three ran one after the other: the training, the LoRA's first 32 answers, then stock with a thought, which ended on 2026-12-27 at 02:17 ET. Nothing of the stopped runs was marked.
+
+## Said before the LoRA or the bar was read
 
 **Which arms go on, said before the LoRA or the bar is read.** Two prompts are level at 13. If the LoRA isn't closed after 32, `short_shown` is the prompt at once that is asked the other 96 messages, because it reads less. If the two arms with a thought are level too, `short_shown_thinks` goes on, for the same reason.
 
