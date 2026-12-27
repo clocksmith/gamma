@@ -519,3 +519,16 @@ The complete CPU ablation witness and planned desk ledger reproduced byte for by
 ## Wave 39 started
 
 The prospective comparison uses a fresh K64 bank to check fixed-gain and upper-headroom strategies. An ideal score-based offset is useful as a reference. A candidate common-node mechanism must derive and validate its offset from an explicit current law, with reference sensing, settling and voltage compliance accounted for.
+
+
+## Wave 39 results
+
+**The frozen half drive transferred to eight fresh K=64 prompts.** The entire 536-state Gemma bank reproduced. All 34,304 active FP16 comparator logits matched, and each held-out prompt had all 64 native successor states. Timed path KL across three fixed read fields was 1.600–1.653 nats at nominal drive and 0.0400–0.0481 at the inherited 0.50 gain. Exact gold-pair probability moved from 2.69–2.90% to 18.13–19.37%, compared with 20.41% for restricted FP16. The digital full-vocabulary gold-pair probability was 2.43% on the same prompts.
+
+**Arithmetic offsets and the current-law node gave different evidence.** Oracle top and unit-LSE offsets gave timed KL of 0.0227–0.0278 and 0.0191–0.0240 nats respectively. The oracles inspect 64 preclamp candidate scores per prefix. The proposed one-sided regulated node instead had true roots from +4.797 to +7.743 reduced-voltage units and hit its +4 rail on all 520 held-out prefixes. Its raw exact KL was 0.07479 nats for every tested reference-stage duration. At 60 µs per step, the two-step reference stage added 120 modeled µs, with 2.525 pC in the positive branch and 1.559 pC diverted through the reference rail. The symmetric balanced node reached its declared root on all 520 prefixes yet returned 1.440 nats of raw path KL. With the equal-prefactor finite-reverse law, 501/520 states require a top-safe offset beyond what a nonnegative sink can reach.
+
+**Eligibility and reference compliance remain separate.** Every candidate read was eligible in the modeled field, including the states with reference-rail clipping. At half gain the spans fit the voltage window separately, while the fresh set has an empty common offset interval for the stated mean-centered inputs. The independent replay verified candidate counts, exact joint policy outcomes and modeled node charge closure. The voltage law, occupancy readout and service costs await a physical implementation. Neither gate advances.
+
+## Wave 40 started
+
+The next bounded CPU audit tests a calibration-only fixed bias and gain with explicit voltage reserve on fresh K64 prompts. The desk arm checks an externally referenced fixed bias against its own signed transfer, settling and observation requirements. The Wave 38 state-identification protocol remains the physical preflight for separate review.
