@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-FOLDERS = ("ledger", "cases", "sim", "checks", "score", "interface")
+FOLDERS = ("ledger", "cases", "sim", "checks", "score", "interface", "autonomous")
 
 
 def main() -> int:

@@ -658,11 +658,52 @@ def render(result: dict) -> str:
     return "\n".join(lines)
 
 
+def current_json(written: str, result: dict) -> bool:
+    """Compare the canonical report across libm implementations.
+
+    On Orin and Mars only these derived quantities differ, by up to two
+    binary64 steps after powers and exponentials. Keep the serialized form,
+    inputs, decisions and all other fields exact. Never round a gate input.
+    """
+    try:
+        saved = json.loads(written)
+    except ValueError:
+        return False
+    if json.dumps(saved, indent=2, sort_keys=True) + "\n" != written:
+        return False
+
+    def same(old, new, path=()):
+        if type(old) is not type(new):
+            return False
+        if isinstance(new, dict):
+            return old.keys() == new.keys() and all(
+                same(old[key], value, path + (key,)) for key, value in new.items()
+            )
+        if isinstance(new, list):
+            return len(old) == len(new) and all(same(a, b, path) for a, b in zip(old, new))
+        if isinstance(new, float) and old != new and (
+            path == ("tasks", "ising_equilibrium_scaffold", "pod_seconds_to_match_every_surviving_replica")
+            or (path[:2] == ("closure_frontier", "rows") and path[2:] in {
+                ("enrichment_vs_one_mismatch",), ("rechallenge_twice_vs_one_mismatch",),
+                ("second_digestion_only_vs_one_mismatch",),
+            })
+        ):
+            return (math.isfinite(old) and math.isfinite(new)
+                    and math.nextafter(new, old, steps=2) == old)
+        return old == new
+
+    return same(saved, result)
+
+
 def main(argv: list[str]) -> int:
     result = build(load_parameters())
     outputs = {HERE / "ledger.json": json.dumps(result, indent=2, sort_keys=True) + "\n", HERE / "ledger.md": render(result)}
     if "--check" in argv:
-        stale = [str(path) for path, text in outputs.items() if not path.exists() or path.read_text() != text]
+        stale = []
+        for path, text in outputs.items():
+            written = path.read_text() if path.exists() else ""
+            if written != text and not (path.suffix == ".json" and current_json(written, result)):
+                stale.append(str(path))
         if stale:
             print("out of date: " + ", ".join(stale))
             return 1

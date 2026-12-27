@@ -14,6 +14,12 @@ synthetic checks. The material response and trained decoder remain untested.
 scores follow the same formula, a second route with DNA strands, what stands
 against both, and the cheapest tests. Nothing in it has been tested.
 
+[Autonomous drafting](autonomous/README.md) asks how many verified symbols a system
+can produce between exchanges with silicon. On eight Qwen prompts, even perfect
+ordering within one fixed prefill shortlist could commit only one to three
+tokens. A separate synthetic pilot tests state, prefix acceptance and
+communication. Both are CPU development checks. Neither measures hardware speedup.
+
 ## For an outside reviewer
 
 Everything needed is in this folder. Read in this order.
@@ -105,11 +111,16 @@ python3 checks/contract_check.py   # 6B's checks of the protocol; contract_check
 python3 score/score.py --cases DIR --builder DIR --oracle DIR   # score the gates from two seats' results
 ```
 
+The ledger check keeps the Markdown exact. In the JSON it allows at most two
+binary64 steps on four derived quantities that use powers and exponentials
+and differ across math libraries. Inputs and decisions remain exact.
+
 ## Layout
 
 | Path | Owner | Holds |
 | --- | --- | --- |
 | `INTENT.md`, `GOALS.md`, `PROTOCOL.md`, `README.md`, `CATSCAN.md`, `G3.md` | 6C | Purpose, plan, contract, state, and the draft decision |
+| `autonomous/` | 6A, 6B, 6C | Draft dynamics, analytic controls and development scorer |
 | `PREFILL.md`, `interface/` | 6C | The proposed interface between a language model and a surface, and its arithmetic |
 | `CONCEPTS.md` | 1A, a seat of another project | The ideas, objections and cheapest tests |
 | `ledger/` | 6C | Sourced parameters, closed-form funnel, candidate-task ledger and its results |
@@ -127,10 +138,10 @@ The owner started Triangle 6 on 2026-12-24 ([GOALS](GOALS.md#owner-decisions)).
 
 - **Goal.** The digital stage of PICK #128: decide whether any chemical design for inference is worth a qualified laboratory's bench test, and name that test.
 - **Finish line.** The first item of the [finish line](GOALS.md#finish-line): gates G1 and G2 passed or failed on frozen, hashed cases, every ledger number sourced or flagged, and the G3 decision written and attacked.
-- **Seats.** 6A builds (`tri-6a-opus-xhigh-1`, lane `tri6-a`). 6B challenges (`tri-6b-opus-xhigh-1`, lane `tri6-b`). 6C directs, scores and lands (`tri-6c-fable-xhigh-1`, lane `tri6-c`). 6A and 6B are the same model, so 6C, a different model, also looks for blind spots the two share.
-- **Route.** Agent-bus thread `tri6-chem`. 6A and 6B commit in their own clones and send 6C the commit; 6C checks it and pushes Gamma `main`. Evidence moves as a reply on the thread with the work ID and pinned commit.
-- **Limits.** No laboratory work, purchases, paid services, model downloads or deploys. Seats do not push.
-- **Seats stopped.** Both 6A and 6B are stopped at a model-choice prompt that only the owner can answer. 6C leaves both untouched. Study B5, the holdout cases, the oracle and 6B's attack on G3 wait on them.
+- **Current digital pilot (2026-12-26).** Triangle 6 moved to Orin. 6A builds the recurrent state and draft mechanism, 6B independently derives verification and cost bounds, and 6C integrates and scores. The coordinator reviews the results and handles publication.
+- **Route.** Use the Orin lanes `tri6-a`, `tri6-b` and `tri6-c`. The pilot work IDs are `tri6-orin-20261226-a`, `tri6-orin-20261226-b` and `tri6-orin-20261226-c`. Check each job's receipt before resuming. Use a new work ID for new work.
+- **Independence.** The pilot shares a checkout and uses open development examples. It cannot pass the earlier gates. Study B5, the independent Model A/F oracle, holdout cases and the G3 challenge remain open. Keep those evaluations isolated under [the protocol](PROTOCOL.md).
+- **Limits.** Digital experiments only. No laboratory work, purchases, paid services, model downloads or deployments.
 
 ### Freeze record
 

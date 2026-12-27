@@ -364,6 +364,18 @@ class Ledger(unittest.TestCase):
         self.assertLess(closure["best_single_pass_at_stated_discrimination"], closure["proposed_enrichment_threshold"])
         self.assertGreaterEqual(closure["smallest_discrimination_meeting_threshold"], 1e5)
 
+    def test_portable_ledger_check_is_limited_to_derived_values(self):
+        def report(x, cost=1.0):
+            return {"closure_frontier": {"rows": [{"enrichment_vs_one_mismatch": x}]}, "cost": cost}
+
+        saved = json.dumps(report(1.0), indent=2, sort_keys=True) + "\n"
+        self.assertTrue(ledger.current_json(saved, report(1.0 + 2 * math.ulp(1.0))))
+        self.assertFalse(ledger.current_json(saved, report(1.0 + 3 * math.ulp(1.0))))
+        self.assertFalse(ledger.current_json(saved, report(1.0, 1.0 + math.ulp(1.0))))
+        self.assertFalse(ledger.current_json(saved, report(1)))
+        self.assertFalse(ledger.current_json(saved[:-1], report(1.0)))
+        self.assertFalse(ledger.current_json("{}", report(1.0)))
+
     def test_written_results_are_current(self):
         self.assertEqual(ledger.main(["--check"]), 0)
 
