@@ -93,3 +93,35 @@ The other 226 groups: in 177 the script found no one named function that holds t
 Two groups are in both rows. On the one group that only one reader called fair, nobody has decided. The rules were fixed before this reading. An earlier reading had begun on a list that favoured larger groups. It was stopped before any verdict was written, and the 96 were then shuffled by themselves. At most 5 fair of the 20 would have ended the search; if 44 of the 96 were fair, that would happen 3 times in 100. With 10 it stays open. The short test in its one-hour form needs 12 small groups and is out, because at most 6 are fair. So what goes on needs longer files than planned, or another design, and its plan has to be made anew. **What followed.** The script's faults were mended, and it screened the 77 groups that the first reading hadn't rejected. It refused at least 27 for their test files alone, and ran the tests of the others with the old and the new function. Ten groups were left that are fair to both readers, that their test tells apart and that fit the reader's window. That is far from the 44 of the first design. A smaller test, for 10 to 12 groups, had been planned before this last count. Its pass earns only a count of a public source. It ran the same day and passed: with a completed thought 4 of the ten passed their commit's tests, against none confirmed at once, with 2 silent misses and 4 replies unknown ([result](small_changes/RESULT.md)).
 
 *Limits.* A script of ours made the last two rows of the table and the reasons. It is now [published](small_changes/marker.py). On made-up repositories a reviewer found faults in it in three rounds. All arose while it ran tests or read a reply, and none in the part that made these counts. They are mended, and the reviewer passes it for a test in which a person also reads the test files and every reply. For all 96 groups where it found one function, every line that the commit changes lies inside that function. Its 177 refusals weren't checked, so it may have missed some. Only one change of each group was looked at; another may qualify where that one doesn't. The two readers are sessions of one language model with the same instructions. They gave the same verdict on 34 of the 35 groups, and in all four readings on 79 of 83.
+
+## G1: a count of fresh public code changes
+**2026-12-27. The pass on [ten real code changes](small_changes/RESULT.md) earned a free count of public ones. We don't run it, because the test of 44 requests that it was planned for is far too small for a test of G1.** Nothing was fetched from any public repository, and Inkling was asked nothing.
+
+**The plan.** Look at one fresh change from each of up to 20,000 public repositories, with checks that run none of their code. About 18,000 were to count, and the rest were for development. From 203 changes left, a larger test of 44 requests was to be worth planning.
+
+**Why not.** G1 asks whether internal signals catch more wrong answers than ordinary confidence does. Only silent misses count for that, because an open one shows without any signal. With a thought, 2 of the ten were silent misses. At that rate one costs 5 requests and 52 minutes of processor, so 44 requests give about 9. We summed what a test needs if it reviews a quarter of the finished replies and passes 80% of the time when there is a gain:
+
+| Supposed gain, in AUC | Silent misses | Requests | Hours with a thought |
+| --- | ---: | ---: | ---: |
+| .75 to .80 | 260 to 480 | 1,300 to 2,400 | 225 to 416 |
+| .75 to .85 | 65 to 110 | 325 to 550 | 56 to 95 |
+| .75 to .90 | 32 to 48 | 160 to 240 | 28 to 42 |
+
+**These rows are scenarios, not minimums.** *Simulated*, with normal scores for each reply. The first number of each pair supposes that the old and the new score correlate at .85, the second at .50. So with a rise from .75 to .85, 65 and 110 silent misses gave about 80%. At our pace that is 325 and 550 requests, or 56 and 95 hours.
+
+**[The last test](error_signals/RESULT.md) found a gain of .005, from .806 to .811.** That is a tenth of the gain in the first row, and a twentieth of the .10 in the second.
+
+**The planned test of 44 requests gives about 9 silent misses.** With so few, the test would have to ask for three more caught. With a rise to .85 it passes 5.1% or 10.1% of the time, and without any gain 0.5% or 2.3%.
+
+To match the 349 wrong answers of the last test, it would take 1,745 requests and 302 hours.
+
+**Supply looks no better.** Both guesses are illustrations.
+
+- By our private count, 1 in 4.6 of what the count finds might be usable. That mixes rates measured at different steps.
+- The reviewer's guess is about 14 usable changes in 18,000 repositories. It supposes that one push in ten changes one source file and a test. The rest is our own yield, ten from 1,266 such commits. The tenth is a guess.
+
+**It isn't cheap either.** The public archive of pushes no longer lists commits, so every repository has to be asked by itself. The plan allowed up to 110,316 requests to GitHub and 12 GB.
+
+**What reopens it.** A supply and a processor budget that are both within reach, at a gain that has been shown. A faster reader alone isn't enough: the plan's last step checked at most 300 changes, which is about 65 usable ones by the first guess. A larger gain alone isn't either: with a rise of .10 in AUC, the second row still asks for 325 to 550 requests.
+
+*Limits.* Only two numbers are measured on this work: 104 minutes for ten requests, and 2 silent misses among them. Everything else in the sums is supposed. [The script](small_changes/need.py) and [every row](small_changes/need.txt) are published. The reviewer's own simulations found 79 to 82% where the table says 80%. The sums are kind: requests are independent, there is one rival, the cutoff comes from made-up scores without a gain, and the time to read signals and to grade is left out. The number needed was searched as if power only rose with it. It dips wherever the cutoff goes up by one: in the reviewer's own run at a correlation of .50, from 85.6% at 119 silent misses to 80.0% at 120. The rate of silent misses comes from ten requests, 2 of the 6 with a finished thought, and could be far off. A paired test of the AUC itself would need fewer, 70 to 215 in the first row, but G1 asks about wrong answers caught.
