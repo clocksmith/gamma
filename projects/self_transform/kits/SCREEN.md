@@ -100,6 +100,24 @@ The test:
 
 Only `questions.jsonl` goes to Jupiter: no catalog, no key. `count` loads no model and refuses a prompt that leaves no room for a whole answer in the window. [The tests](test_screen.py) take the tokenizer as their argument.
 
+## After the practice and the draw
+
+**Practice ran once and all four answers could be used, so the prompt stays as it was and is frozen. The host then drew 32 fresh requests, on 2026-12-27 at 16:19 ET, with a new seed that it keeps. Inkling hasn't been asked them yet.** These hashes were pushed before the test ran.
+
+| File | sha256 |
+| --- | --- |
+| prompt.txt | `23d53a55c4c2718b56efc7aa98c2d23b305bbc11e0d9f9d85f7df6c9e61814ca` |
+| catalog.json of the draw | `35de06b19a1ce44dd9197f4967eb0342e0196c3ab4050bf6c2002f1bf1abb133` |
+| examples.jsonl, the solved cases | `d15d9f042492b4ce990c5e9e261231b3f3e550cee60d79393ca289001eeceedb` |
+| requests.jsonl | `f9acea571b2486788c3a1cb2fa8ba77141f8949116afd5bf840d61e21c238e44` |
+| key.json | `cfac85cbf2b604545989d6a6b9a088337786bb544e5738631d2c0e01c59b3370` |
+| questions.jsonl, each request in the prompt | `e9a3d377f4a6746465d655c9c73396b73a5a6c4b3f6a4a39563b3e09def561fb` |
+| lookup.json, the answers of `lookup` alone | `e631d45cd404acba251a8064e3453fd57c0c2c64b7eea555be77ddb6ab6f6c8b` |
+
+- **Practice:** four public messages in wording A, 3,375 tokens read, 5 minutes 17 seconds with loading, at most 24.7 GB. Every answer was one JSON object with the four keys, and none had a thought. Its questions have the hash `2c1e05cd7305678a0925c18dd9830e2d82aada127a43dd774d79be6afcecda1f`.
+- **The drawn catalog** has 200 machines, 615 revisions, 3,050 kits, 189 exceptions and 152 withdrawn kits. There are 11,010 solved cases and 32 requests.
+- The scripts ran as published in commit b55847d1, and all 23 pinned files fit on Jupiter.
+
 ## Limits
 
 - **The catalog and the wording are ours.** A stop or a pass speaks for this made-up task only.
