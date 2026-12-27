@@ -2234,3 +2234,69 @@ The exact-width CPU reference passed all fixtures, including the held 4×5 grid 
 The stiff-ring site bound 0.054980 narrowly exceeded the 0.05 limit even as tempering improved the sector ESS. On 4×5 the three bounds still failed despite substantial improvement over Gibbs at equal attempted local updates. The comparison explicitly charges all six replicas and 783,360 global energy reads for swap proposals per case. CPU runtime and update counts are reported separately. Exact-width CPU transfer remains the matched reference within this tested scale.
 
 Each categorical and lattice result is a CPU model result at the specified controls and budget. Full joint TV, physical M1, device timing and wall-plug energy were not established. Wave 99 advances no physical gate and adds zero canonical C_verified credit.
+
+## Wave 100 results
+
+### Fixed-total-rate categorical model
+
+The frozen v2 interface used 24 fresh 256-channel vectors, 32,768 paid offers per arm and vector, a 30 ms acquisition window, a full 2 µs first-event guard, and a 32.502 ms paid slot. C decoded and recounted all 14,155,776 native receipt and sidecar pairs. Independent integration of the 432 declared laws matched recorded probabilities to 5.3e-16 maximum absolute difference. Every paid reset, acquisition, guard or read fault entered the invalid outcome category. Address 255 remained a valid label when supported by status 0.
+
+| Condition | Unregulated worst upper TV | Ideal fixed-total worst upper TV | Vectors passing at 0.10, unregulated → fixed total |
+| --- | ---: | ---: | ---: |
+| Baseline | 0.090878 | 0.090878 | 24 → 24 |
+| +0.25% FS | 0.093009 | 0.091019 | 24 → 24 |
+| −0.25% FS | 0.093966 | 0.093966 | 24 → 24 |
+| +1% FS | 0.120924 | 0.113827 | 1 → 1 |
+| −1% FS | 0.122064 | 0.114508 | 2 → 2 |
+| 2% static neighbor mix | 0.101548 | 0.092198 | 22 → 24 |
+| 2% triggered competitor | 0.106163 | 0.102195 | 17 → 21 |
+| 2% reset fault | 0.104792 | 0.101736 | 17 → 21 |
+
+The ideal shift reduced baseline invalid receipts from 6,131 to 1,527. The eight paired comparisons use shared draws in the frozen emulator and count disagreement on decoded labels plus the invalid category. The worst pair-wise upper bound was 0.038444. This bound applies to the registered coupling and modeled paid outputs. It leaves native timing, current control and physical response as separate measurement questions.
+
+Permissive ±ln4 clipping passed all 24 vectors with 2,321 invalid receipts while allowing its modeled total rate to miss the target. Strict readiness allowed at most ±ln2 of movement from a reset command of zero in the 0.25 ms settle window, with a 2% total-rate error tolerance. It passed 16 vectors. Six rail failures and two slew failures each produced all invalid status-1 receipts. The 320/s result models a common multiplicative shift of forward-only rates with identical per-channel slope and current-to-event conversion. Device settling, reverse reaction, bypass current and wall energy remain unmeasured. This screen supplies zero physical gate and canonical ledger credit.
+
+### Exact transfer frontier and matched CPU fallbacks
+
+Eleven of thirteen exact cells returned 32,768 ordered paid words each. The transfer solver factors positive interactions by axis, stores backward tensors and materializes forward conditional buffers one slice at a time. Independent dense-axis contraction checked every reported exact cell. C recomputed every preflight size and validated 655,360 exact and fallback words, including frame order checksums and label/padding boundaries. On the K4 width-4 cell, a fully materialized transition gave zero reported log-Z difference and a largest site-0 probability difference of 5.6e-17.
+
+| Fixture | Live doubles | Peak RSS | Elapsed | Result |
+| --- | ---: | ---: | ---: | --- |
+| K8 width 7 | 160 MiB observed | 183,136 KiB | 0.602 s | Completed |
+| K16 width 5 | 64 MiB observed | 76,648 KiB | 0.255 s | Completed |
+| K16 width 6 | 1,152 MiB projected | — | — | Memory refusal |
+| 3D K8, 2×3 per slice | 18 MiB observed | 23,548 KiB | 0.126 s | Completed |
+| 3D K4, 3×3 per slice | 22 MiB observed | 27,508 KiB | 0.110 s | Completed |
+| 3D K8, 3×3 per slice | 11,264 MiB projected | — | — | Memory refusal |
+
+The two refusals occurred before allocation at the frozen 512 MiB live-double cap. The result sets the tested CPU implementation frontier. Its refusal thresholds depend on the chosen memory bound and how the tensors are stored. Exact timing includes construction and paid output delivery.
+
+| Fresh K16 width 5 method | Site upper TV | Edge upper TV | Long upper TV |
+| --- | ---: | ---: | ---: |
+| Compiled local Gibbs | 0.680504 | 0.653535 | 0.650353 |
+| Gibbs at matched attempted local updates | 0.226242 | 0.234994 | 0.249440 |
+| Six-replica parallel tempering | 0.118986 | 0.120409 | 0.134906 |
+| Exact-width transfer | 0.020773 | 0.029601 | 0.032303 |
+
+Tempering improved all three registered summaries over matched local Gibbs. Both executed 15,728,640 post-burn attempted local updates on width 5. Tempering also charged 783,360 global energy score reads for swap proposals, along with score maintenance and full checks. Its site-0 label-0 ESS was 1,751 versus 1,363 for matched Gibbs. Both missed the frozen accuracy and overall mixing gates, as did the compiled single-replica control. All three local controls also missed both gates on the Wave 99 width-4 regression. The width-6 fallback delivered diagnostics at the declared work budgets. Target error on that fixture remains unknown. The archived checks cover finite site, edge and long-range observables.
+
+### Round 2 decision
+
+Wave 100 strengthens exact transfer as the digital reference in the completed width regime and identifies a concrete failure mode for strict common-rate readiness. The permissive categorical arm permits residual total-rate variation under the same paid slot, while the strict arm censors entire vectors. A next device-facing qualification would need evidence that a predeclared controller covers the required correction range within the paid settling budget, with native receipt timing, independent reset, wall-plug energy and full delivery accounting. On the frontier track, a bounded lower-memory recomputation profile at fresh K16 width 6 would test whether reducing live tensors restores an exact reference within the same elapsed budget. The results advance no physical gate and supply zero canonical C_verified credit.
+
+### Waves 91–100 synthesis
+
+| Wave | Replayed evidence | Decision constraint |
+| --- | --- | --- |
+| 91 | W_down fixed8 alone reached 0.865484 nat. Zero of nine exact digital substitution trials passed all three signed checks. | Protect the hot W_down path in the next converter split. A same-field rescue remains cohort-specific. |
+| 92 | At 0.01% added W_down RMS and 0.05% rest RMS, conditional KL4 reached 0.255328 nat against 0.277745. In the fixed 41-die model B32 returned 1.54× USD and 17.77× J at $100 and 10 billion pulses. | The digital comparison must match paid output delivery and include service overlap, calendar throughput and per-die lifetime. |
+| 93 | The paired NEON prototype matched native hidden and cache words and 33,554,432 full native head values. At B32, even free instantaneous offload leaves a modeled $89.53/die calendar ceiling. | Keep host work and separate ideal overlap from measured service. |
+| 94 | The frozen fit scored 29/32 on arrow copy versus 30/32 digital, and 25/32 on key-value lookup versus 27/32 digital. The primary eight-chip simulation passed six. The two selected failures recovered under reduced mismatch. | Treat trim as an explicitly modeled policy. Carry task transfer by cohort. |
+| 95 | The same ranges and chip trim failed the new zero-stress baseline at 0.365084–0.371556 nat, with matched exact digital and native traces across lanes. | Censor retention and gain tolerance from zero on that cohort. Test physical time trajectories separately when measurements become available. |
+| 96 | Exact-body, 1% head mismatch passed the 128-offer statistical margin at 0.217634 upper conditional KL4. The three whole-model settings failed. | Restrict clean-head gain, pilot and retention claims to the passing baseline. |
+| 97 | The fully reset 16-channel model passed at 0.070528 upper TV. Positive 1% offset failed, and serial dependence precluded the iid bound. The coupled 256-state categorical event model passed at 0.082236 upper TV beside compiled digital controls. | Use unconditional paid outcomes with reset assumptions disclosed. Keep the compiled digital controls and account for digital partition work. |
+| 98 | Two modeled 256-channel cores passed the new common categorical baseline at 0.092367 and 0.090346 upper TV. Direct core equivalence remained open at 0.112771. Both local ring samplers failed the stiff fixture while exact transfer passed. | Persist the distinction between framing, target compliance and equivalence. Use compiled transfer when width permits. |
+| 99 | On 24 fresh vectors, flat and hierarchical categorical routes passed 23 and 14 vectors. Native status 2 hid 9,992 captured bank timestamps on the nominal hierarchy. Six-replica PT improved the stiff runs and missed the frozen reference gate. | Native timing parity needs full receipt evidence. Compare all replicas and global score reads under matched local work. |
+| 100 | Ideal common-rate control cut invalid baseline receipts, while strict finite settling failed eight vectors. Exact transfer completed eleven cells. Both local controls and tempering missed the referenced fallback gates. | Charge ready failures on the paid denominator. Treat exact resource refusal as an implementation limit and report sampler accuracy only where there is a reference. |
+
+Across these waves the fixed transformer calibration, categorical receipt framing and coupled sampler all have different output contracts. The canonical ledger requires both sides to return identically defined unique silicon-verified digital outputs in RAM. It charges preparation/reuse, calibration, drive, enrichment, readout, checking and retries. The Wave 91–99 native observations and model screens leave the physical gates and canonical credit at zero.
