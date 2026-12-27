@@ -1203,3 +1203,19 @@ On the 23 fixed-reference routes with finite quantized laws, the observed means 
 ## Wave 70 scope
 
 The next desk check uses only saved reached-prefix scores. It compares an 8-bit converter with a paid common maximum reference against a static 9-bit lower-range expansion. Costs for range detection, reference generation and calibrated conversion are separate. Saved-prefix repair remains a retrospective comparison. It does not provide new free-running token histories or a physical service measurement.
+
+## Wave 70 results and Wave 71 scope
+
+Three independent single-core replays evaluated the same 96 saved digital-reference offers across 80 distinct inputs and 24 routes. The original fixed 8-bit converter had 23 fully supported routes, mean four-step clean mass 0.857268, infinite all-attempt forward KL, and undefined full conditional KL. Both repairs put the two logged below-range bank readings back inside their converter windows. The eight unmeasured routes remain open. The original pure-resident abort and two hybrid FP16 fallback charges stay in the Wave 69 run ledger.
+
+| Saved-reference converter | Supported routes | Mean four-step clean mass | Conditional KL, nat | All-attempt KL, nat |
+|---|---:|---:|---:|---:|
+| Exact bank log-sum-exp | 24/24 | 0.894641 | 0.243730 | 0.355096 |
+| 8-bit common maximum before conversion | 24/24 | 0.894649 | 0.250383 | 0.361740 |
+| 9-bit fixed lower endpoint extended by 1 nat | 24/24 | 0.894637 | 0.246132 | 0.357502 |
+
+These values describe the recorded digital prefixes. The repaired laws can select different next tokens on free resident paths. Wave 70 ran no new model forwards. An optional low-bank signal omission bound applies only if the low flag and retained lower bounds are calibrated, bank dark channels remain live, and downstream site paths are retained. It was evaluated as a sensitivity without changing the route law.
+
+Wave 71 preflight selects one converter for a fresh 32-route CPU-model test. The 8-bit common maximum shifts each offer's 16 pre-ADC log summaries so the largest is 0.25 nat below the original upper endpoint. The full bank span and signed common reference error determine range. Over all 135 saved rows the interval for measured maximum minus true maximum is [−0.25, +6.798363] nat. This interval bounds clipping. Rounding codes and likelihood scores can still change within it. The half-step plus fixed residual is 0.048146 nat, with 0.001854 nat of remaining differential error budget in the earlier ±0.05 nat box. Implementation requires acquisition and hold of the unconverted scores, a maximum, distribution to 16 shifts, settling, and an observable range check. Each resident attempt includes those operations in the model ledger. The 9-bit companion used 512 levels, with an observed lower margin of 0.087328 nat and a theoretical half-step plus offset of 0.032519 nat.
+
+Wave 71 locks fresh prompts and random draws before any model forward. It evaluates the digital FP16 restriction, repaired pure resident, and repaired resident with separately paid sticky FP16 fallback. The test uses the registered clean mass floor of 0.841799, conditional and all-attempt KL caps of 0.277745 and 0.450664 nat, at least 24 of 32 pure resident completions, and zero checked identity or status defects. The caps remain 384 path steps, 416 head stages, 360 CPU seconds and 900 elapsed seconds. Physical converter behavior, wall-plug energy, and price remain unmeasured. Neither gate advances, and canonical `C_verified` credit remains zero.
