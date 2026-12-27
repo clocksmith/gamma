@@ -2658,3 +2658,43 @@ The pinned latch scenario installs and activates 256 dies, charges 32,768 candid
 | 0.01 | 245,658,626 | 9167.351605 |
 
 USD binds the non-preparation floor at 0.029956467 s per bank wave. At that boundary, positive preparation cost requires an infinite amortization horizon. These horizons count paid board batches. Translating them to calendar life requires separately assumed throughput, utilization and lifetime. Applying longer CPU stage timings to the fixed 32,768-candidate device scenario is a rated sensitivity because the paid cardinalities differ. An exact-output comparison would require independently qualified, identical verified solutions in RAM, along with measured wall energy and spend. Physical and canonical C_verified credit remain zero.
+
+## Wave 109 results
+
+### Clock headroom and soft-spin relaxation
+
+Eight Poisson PT runs kept the two-bath exchange and read windows fixed and changed only the mean local attempt count. Both baths were charged. All eight runs delivered their ordered CPU-modeled reads. C replayed 262,144 rate-grid words, 1,253,376 scalar exchanges and the separate clock tapes. The assumed base rate was 180 kHz per site.
+
+| Rate multiplier | Binary site / far upper TV | Binary mixing | Four-state site / far upper TV | Four-state mixing |
+| ---: | ---: | --- | ---: | --- |
+| 2× | 0.054810 / 0.056537 | Miss | 0.078090 / 0.085736 | Pass |
+| 4× | 0.061035 / 0.061035 | Pass | 0.066261 / 0.076680 | Pass |
+| 8× | 0.049408 / 0.049042 | Pass | 0.053776 / 0.057026 | Pass |
+| 10× | 0.062256 / 0.062482 | Pass | 0.050175 / 0.053104 | Pass |
+
+The 8× binary run was the sole joint pass, at modeled 1.44 MHz. Both TV bounds cleared 0.05 by less than 0.001. The 10× run missed both finite criteria despite passing mixing. The sampled grid establishes an isolated pass. A monotone threshold and a physical clock remain unverified. The four-state fixture missed the finite gate throughout. The illustrative 28–100 nm diffusion calculation uses an assumed diffusivity and supplies a dimensional scale for future comparison.
+
+The continuous soft-spin pilot used quartic wells, signed bilinear couplings and synchronous overdamped updates at two Euler–Maruyama step sizes with paired Brownian increments. Both steps missed cold mixing and had far upper TV 0.719152 after projection. C verified the projected signs on all 65,536 terminal records and the independent local drift probe. The largest between-step marginal TV was about 0.06253 with paired-bootstrap upper values near 0.125. The isolated frozen dimer has stationary sign-projection TV 0.0143393 by independent quadrature. That dimer result measures projection bias for its two-site model. The full lattice has only a finite-run comparison to the discrete target.
+
+### Visible-only output and rated preparation thresholds
+
+The compiled four-category head takes a weighted average over the diagonal pairs in each latent plane and emits the residue of a + 3b modulo four. The paid CPU path charged all latent updates, head accumulation and RAM verification. It emitted one 32-byte binary64 vector per attempt. A separate compact audit stream held four integer counts per retained head observation. C reconstructed all four vectors from the count receipts and independently contracted the eight exact N36 pair marginals.
+
+| Hidden sites | Paid single-core wall s | Exact visible TV | Descriptive precision screen |
+| ---: | ---: | ---: | --- |
+| 36 | 6.870026 | 0.00292109 | Pass |
+| 64 | 13.595534 | Censored | Pass |
+| 125 | 32.460522 | Censored | Miss |
+| 216 | 60.993741 | Censored | Miss |
+
+The 36-site vector passed the exact TV limit of 0.05. The larger exact-transfer references were censored under the registered live-memory limit and their precision columns describe the sampled streams. The 64-site precision pass supplies no exact target verdict.
+
+C independently reproduced 216 rated threshold cells. Every cell missed the joint 10× boundary at one million paid board batches. The model charges internal latent observations, latch/reset/drive, head aggregation and allocation alongside one visible frame and its four coordinate checks. The quoted dollar preparation tiers use separately rated Joule assumptions.
+
+| Preparation USD tier | N36 minimum paid board batches, zero mixing and retry | N36 minimum CPU s at one million batches |
+| ---: | ---: | ---: |
+| 250 | 56,079,274 | 94.389956 |
+| 2,500 | 560,792,738 | 896.370154 |
+| 25,650 | 5,753,733,483 | 9147.855302 |
+
+At USD 250 the N36 case requires 68,104,738 batches at 1 ms per mixing wave, and at 10 ms the non-preparation floor rules out finite preparation amortization. The 216-site USD 250 case would require 1,604,654 batches at zero mixing and retry under the rated inputs and remains target-censored. The wave supplies measured CPU service time and a single exact-visible observation. Device wall energy and matched verified yield remain unmeasured. Physical and canonical C_verified credit remain zero.
