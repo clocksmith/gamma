@@ -130,10 +130,11 @@ ranking of hierarchical models.
 ## Decision boundary
 
 The selected cold cache payload was 26.04% below the best v2 neural
-payload. None of the seven new neural estimates came within 5% of
-its ordinary limit. The adaptive comparison therefore determines the
+payload and 19.30% below the best new neural estimate (flat rank 64).
+None of the seven new neural estimates came within 5% of its ordinary
+limit. The adaptive comparison therefore determines the
 decision. The full audit charged 651.14 of 1,800 CPU seconds. All workers
-stayed below 2 GiB. No GPU or other machine was used for measurement.
+stayed below 2 GiB. Measurements used one CPU core on one machine.
 
 A follow-up should compare the selected predictor against independent
 PPM and context-mixing compressors under the same complete cost rules.
@@ -183,5 +184,6 @@ Very short jobs can complete between samples. CPU times have tick
 resolution and wall times include polling. The neural driver includes
 the published first-stage CPU charge and a ten-second reserve. The
 first stage already includes a fifteen-second reserve for checks.
-Only small ledgers belong in Git. Local streams, snapshots and traces
+Both reviewers independently checked the saved stream and neural ledgers
+without retraining. Only small ledgers belong in Git. Local streams, snapshots and traces
 are temporary.
