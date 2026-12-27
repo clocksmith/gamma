@@ -24,6 +24,7 @@ The earlier canonical C_verified work prices exact silicon-verified state IDs in
 | [78](#wave-78-results) | Larger clean unpinned Langevin run and 11 matched disorder contrasts. The clean finite-model precision screen passed. Reciprocal equilibrium controls fit the 0.020-nat allocation. | Dynamic disorder limits and matched physical timing remain open. |
 | [79](#wave-79-results) | Held-out unpinned XY with directed mismatch and detuning. Clean supported. Joint numeric interval fits, with one fine mixing censor; directed 2% crosses the bound. | Driven tolerance and device gates remain open. The physical Gate A protocol defines independent calibration, coverage and RAM accounting. |
 | [80](#wave-80-results) | A compiled checked-RAM digital certificate took 30.048 µs median. The six-condition phase-lag bracket remains unresolved. | The matched 10× warm timing target is 3.0048 µs. Physical gates remain open. |
+| [81](#wave-81-results) | Timed the trained Gemma head through 262,144 native IDs. The K4096 and K16384 8-bit models lose target support. | Measured CPU budgets grow with K. No tested staged model qualifies for a matched physical comparison. |
 
 The matched physical test combines the [Wave 47 observation protocol](#wave-47-desk-requirements) with the [Wave 72 reference witness](#wave-72-results-and-wave-73-scope) for the K1024 head. The receiver needs independent source, arrival, ADC, guard, and checked-RAM receipts, including failed offers, reset, latency and wall-plug energy. Measured task accuracy, token-law fidelity, and exact verified state-ID yield each retain their own output and cost boundary.
 
@@ -1413,3 +1414,36 @@ The unpinned continuous XY model retained fixed lab-axis labels and natural coll
 | Centered quenched, bounded by 0.10 rad | [−0.007688, +0.013851] / — | — | Coarse only with one open local window. |
 
 The fine mean deterministic collective drift was −0.005397 rad per normalized unit at 0.02 rad lag and −0.053039 at 0.20 rad. A visible driven response can coexist with small matched scalar shifts. The 0.02-rad fine censor was configuration 20, repeat 0. The quenched coarse censor was configuration 22, repeat 2. The rerun of the clean arm leaves its own absolute precision unresolved. This run establishes neither a phase-lag tolerance nor a tested failure wall. The physical Gate A draft remains a measurement protocol. Neither hardware gate advances, and canonical `C_verified` credit remains zero.
+
+## Wave 81 results
+
+### Matched trained-head CPU scaling
+
+The measured service starts with a ready 640-element FP16 hidden vector and random draw word in RAM, and returns a checked native token ID and status. It uses the pinned trained Gemma 3 270M tied output matrix, with the archived K1024 menu followed by ascending remaining native IDs. Each K is a prefix of that order. The full 262,144-entry head is included. This is head-only timing. The benchmark excludes Transformer forwards and separately records loading, packing and oracle verification. Every checked score follows binary64 accumulation of FP16 operands and a single FP16 rounding.
+
+| K | Best warm B1 median, ms | Best warm B32 group median, ms | B32 amortized ms/token | B1 10× wall budget, µs | B32 10× amortized budget, µs/token |
+|---:|---:|---:|---:|---:|---:|
+| 1,024 | 0.289013 | 3.835048 | 0.119845 | 28.901 | 11.985 |
+| 4,096 | 1.631247 | 16.714137 | 0.522317 | 163.125 | 52.232 |
+| 16,384 | 6.872912 | 67.922892 | 2.122590 | 687.291 | 212.259 |
+| 65,536 | 27.374102 | 267.727955 | 8.366499 | 2,737.410 | 836.650 |
+| 262,144 | 115.996237 | 1,063.813316 | 33.244166 | 11,599.624 | 3,324.417 |
+
+On the pinned one-core Orin runs, guarded half-operand NEON won B1 at K1024. OpenBLAS DGEMV won the wider B1 cells and DGEMM won B32 throughout. The frozen sequence recorded 884 groups and 9,998 native output receipts including the registered conditioning groups, with zero rounded-logit, selection or RAM status faults. An independent replay checked the native draws and all timing medians. B32 amortized time supports a throughput comparison, while the full group wall time measures group latency.
+
+### Staged 8-bit fidelity on frozen fresh prefixes
+
+The staged desk model used 96 distinct teacher-forced prefixes from 24 held-out contexts. It evaluated 64×64 and 4×64×64 hierarchies with the same restricted digital law as their comparator and frozen common-max converter. A separate full-head check on four sentinel prefixes found that the restricted menus carried 50.26%–93.36% of native model mass at K4096 and 72.94%–98.77% at K16384. The fidelity results therefore apply to these restricted menus and fixed contexts.
+
+| K | Nominal ADC full-support heads | Nominal ADC four-step acceptance | Nominal ADC conditional / all-attempt KL | Exact-selector four-step acceptance | Exact-selector conditional / all-attempt KL, nat |
+|---:|---:|---:|---|---:|---:|
+| 4,096 | 0/96 | 0 | Both infinite | 0.746298 | 1.367057 / 1.663023 |
+| 16,384 | 0/96 | 0.003674 | Both infinite | 0.701934 | 1.373020 / 1.729191 |
+
+At K4096 the nominal root guard aborted every head. At K16384 the four-way root passed every head, but the next selector under the first group aborted every time. That group contained mean digital mass 0.76215 across the 96 prefixes. Exactly 12,288 native marks retained positive model support on each nominal K16384 head. At both K, bank 20 under the first group included native IDs 256–319 and was outside range on every nominal head. The worst observed selector spans were 27.488 and 27.580 nat, against the converter's 16.655-nat positive range allowance. Removing simulated dark counts did not remove the range failure. The exact-selector controls restored support, and their acceptance and both KL values still missed the historical fidelity requirements.
+
+### Conditional time ceilings
+
+The Wave 56 ideal-dark gain-8 K1024 coefficients give a 19.178 µs clean-latency equal-clock ceiling and an 18.501 µs paid-serial ceiling against the new K1024 B1 median with an illustrative 8 µs upstream allowance. Holding those K1024 coefficients fixed at larger K gives clean-latency ceilings of 142.333, 623.277, 2,504.343 and 10,635.778 µs. These are counterfactual arithmetic, with no validated higher-K dynamics. The original 4,096-site accounting gives four full K1024 contexts, one K4096 context and zero full single-site-per-token contexts at larger K. A different bank reuse or site budget needs its own accounting.
+
+The tested K4096 nominal model has zero accepted mass and therefore no paid clock ceiling for a matched delivery. K16384 has a head acceptance mass of 0.26305 and an attempted-monitor coefficient of 0.81817. Ignoring unsupported targets would give an acceptance-only paid serial clock cap of 211.194 µs under the illustrative 8 µs allowance. Its support loss invalidates it as a matched ceiling. No qualified physical timing arises from this wave. Hardware Gate A and Gate B and canonical `C_verified` stay at their prior evidence status.
