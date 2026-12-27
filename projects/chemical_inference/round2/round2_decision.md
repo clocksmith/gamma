@@ -673,3 +673,25 @@ The desk matrix proposes fixed controls, blind calibration versus holdout, and s
 ## Wave 48 started
 
 The next CPU audit uses trained Gemma K256 candidate rows and the locked reference prefixes. It compares a matched normalized K256 FP16 head with modeled resident signed weight accumulation driving the first-arrival interface. The K64 control tracks reuse of the validated arithmetic. K256 signal exposure is preregistered under both preserved per-site rate and preserved aggregate neutral rate, with the same absolute background per site in the modeled stress. The model charges resident weight programming, finite rail behavior, common-mode and synchronization paths, and retains a separate paid digital-head fallback. The K64 prefix histories do not establish free-running K256 or physical fidelity.
+
+
+## Wave 48 results
+
+The K256 audit uses a trained Gemma head, the 256 frozen FP16 hidden offers, and the matched normalized K256 FP16 numerical reference. The hidden states originate from the Wave 41 K64 reference paths. The resident model digitally replays four finite dual-rail drive windows, shared common-mode subtraction, neighboring-site coupling, rate conversion and the full first-arrival guard. A separate fallback uses digitally computed FP16 logits, explicit common mean and the same affine drive and event model. Six K64 anchor cells reproduced Wave 45.
+
+For the nominal one-bin quench delay, 1% residual, and 0.0025 absolute modeled dark exposure per site, the K256 comparisons were:
+
+| Head and neutral signal convention | Valid offers | Eight valid offers on fixed routes | Conditional path KL, nats | All-attempt path KL, nats |
+|---|---:|---:|---:|---:|
+| Resident, fixed aggregate D=8 | 98.16% | 86.23% | 1.50334 | 1.65176 |
+| Resident, fixed site rate D=32 | 97.62% | 82.56% | 0.96841 | 1.16191 |
+| Digital fallback, fixed aggregate D=8 | 98.02% | 85.24% | 1.07724 | 1.23736 |
+| Digital fallback, fixed site rate D=32 | 97.18% | 79.77% | 0.61687 | 0.84686 |
+
+With no dark events the resident conditional path KL was 0.07734 nats under either signal convention. At fixed per-site dark, raising D from 8 to 32 reduced the mean conditional dark-winner share from 21.09% to 14.38% and mean monitoring from 0.338T to 0.234T. Same-bin and full-guard ambiguity rose. Holding total dark exposure to 0.16 at D=8 was a separate sensitivity and improved conditional TV from 0.20019 to 0.08296. Removing the candidate common reference at D=8 reduced eight-valid availability to 18.89% and raised conditional KL to 12.00381 nats. In a held-score droop stress, availability increased to 87.91% while conditional KL rose to 2.30601 nats. These exposure and rail controls separate path availability from mark fidelity.
+
+The resident K256 model accounts for four synchronized 64-site banks, 640 input conversions and 2,560 bank-feature deliveries per offer, 163,840 signed product positions, 327,680 dual-rail cells, four 2 µs drive windows, shared common-mode reduction and 512 rail resets per offer. Digital fallback retains the head computation and score transfer. No independent whole-system timing or cost credit was assigned to modeled weight storage or analog computation. Integer tile-product and charge-balance replay reproduced the nominal and perturbed rail scores, and an independent event replay matched 2,654,208 mark probabilities. Cross-seat agreement covered 21 shared cells. Bench fidelity, physical timing, matched energy and dollars, and canonical exact target-state identity remain unqualified. Neither gate advances.
+
+## Wave 49 started
+
+The next bounded CPU test follows fresh native K256 continuations with real autoregressive model forwards from each arm's own emitted tokens. It tests whether the resident D=8 and D=32 differences persist outside the K64-origin prefix bank. The trained menu, calibration, modeled physical rate and guard remain fixed. Every timeout, ambiguity, and absorbing abort stays in the ledger.
