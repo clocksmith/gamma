@@ -114,6 +114,16 @@ It took 59 minutes 50 seconds with loading. All ten answers are there.
 
 They are the rows of the frozen second form for exactly these four, in its order. The host's check of the first run's receipt passed: it names the published questions and answers, the arm at once and the limits. Taking the functions out took 3.7 seconds.
 
+### After the second run
+
+**2026-12-27. The second run is over, and the hash of its four answers is published here before any reply of either run is read or marked.**
+
+| | sha256 |
+| --- | --- |
+| The four answers of the second run | `095007ba058f301a780c54f34dbbc4dc897aac0a671aec79cd4e1e1b0b32edbc` |
+
+It took 24 minutes 11 seconds with loading.
+
 ## Limits
 
 - **The two sentences were written after we saw how these ten fail at once.** That favours the rival here. On fresh requests it may do worse.
