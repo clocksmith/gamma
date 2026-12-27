@@ -89,7 +89,7 @@ class Read(unittest.TestCase):
         os.chdir(cls.old)
         cls.tmp.cleanup()
 
-    def arm(self, name, thoughts=('It was used. So the fee is none.', 'Short.', '', 'This one was cut'), said=(SAID, '{"no":1}', SAID, SAID), **other):
+    def arm(self, name, thoughts=('It was used. So the fee is none.', 'Short.', 'Hm.', 'This one was cut'), said=(SAID, '{"no":1}', SAID, SAID), **other):
         """One arm in quick.py's form. The last thought was cut."""
         g, out = self.g, self.root/name
         out.mkdir()
@@ -158,11 +158,20 @@ class Read(unittest.TestCase):
             placed = text.row(asked[n], thoughts[n], said)
             self.assertEqual((placed['thought'], placed['answer'], placed['values'], placed['whole']), (thought, answer, values, ids))
             mean = lambda x: sum(x)/len(x)
-            want = dict(R1=len(thoughts[n]), R2=-mean([logp[p] for p in thought or answer]), R3=-sum(logp[p] for p in answer), R4=-min(map(margin, values)),
+            want = dict(R1=len(thoughts[n]), R2=-mean([logp[p] for p in thought]), R3=-sum(logp[p] for p in answer), R4=-min(map(margin, values)),
                         R5=float(say(h[-1])[text.code('No')[0]] - say(h[-1])[text.code('Yes')[0]]), I1=mean([logp[p] - before[p] for p in logp]), I2=-mean([float(lead[:, p - 1].min()) for p in logp]))
             for k, v in want.items():
                 self.assertAlmostEqual(r[k], v, delta=2e-3, msg=f'{k} of answer {n}')
-            self.assertEqual(r['same'], sum(margin(p) >= 0 for p in logp))
+            self.assertEqual(r['same'], sum(int((d['lm_head.weight'] @ h[p - 1]).argmax()) == ids[p] for p in logp))
+
+    def test_a_tie_is_not_chosen_again(self):
+        """Greedy writing takes the first of two equal scores, and the higher of two that the cap makes equal."""
+        torch, g = self.torch, self.g
+        for raw, token, want in (([2., 2., 0.], 1, 0), ([2., 2., 0.], 0, 1), ([900., 800., 0.], 1, 0), ([900., 800., 0.], 0, 1), ([1., 2., 0.], 1, 1)):
+            model = argparse.Namespace(head=torch.eye(3), d={'model.norm.weight': torch.ones(3)})
+            state = torch.tensor([raw, raw])
+            seen = g.written(model, dict(whole=[0, token], thought=[1], answer=[]), state, state, torch.ones(2))
+            self.assertEqual(seen[1][2], want, (raw, token))
 
     def test_a_long_text_in_pieces(self):
         """Attention in rows, past the 1,024 places that most blocks see, against long.py's own."""
@@ -180,6 +189,9 @@ class Read(unittest.TestCase):
         arm = self.arm('odd', rows={1: dict(tokens=7)})
         with self.assertRaisesRegex(ValueError, '1 of 3 finished answers encode otherwise'):
             self.run_it(arm, count=True)
+        empty = self.arm('empty', thoughts=('', 'Short.', '', ''))
+        with self.assertRaisesRegex(ValueError, '2 of 3 finished thoughts are empty'):
+            self.run_it(empty, count=True)
         cut = self.arm('oddcut', rows={3: dict(tokens=7)})  # an unfinished one is not read, so it can't stop the rest
         self.assertIn('3 finished', self.run_it(cut, count=True)[1])
 

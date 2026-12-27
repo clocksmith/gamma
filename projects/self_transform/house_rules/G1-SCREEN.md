@@ -72,7 +72,7 @@ One folder on Jupiter holds the files of [G1-PINS.sha256](G1-PINS.sha256). [g1_r
 ## What I need from 1C
 
 1. The counts of step 0. No ids, no answers.
-2. That the thoughts were kept (`private.jsonl` beside `answers.jsonl`), as text. The reading has to encode each again to the saved number of tokens. No answer is left out. If one fails, the reader stops before the model loads and before any score exists. That is a fault to mend, and then it starts again whole. If Inkling chooses another token than the written one at more than 2% of the places, the whole run is void.
+2. That the thoughts were kept (`private.jsonl` beside `answers.jsonl`), as text. The reading has to encode each again to the saved number of tokens. No answer is left out. If one fails, or if a finished thought is empty and R2 has nothing to read, the reader stops before the model loads and before any score exists. That is a fault to mend, and then it starts again whole. If Inkling chooses another token than the written one at more than 2% of the places, by the runner's own greedy choice, the whole run is void.
 3. A slot after the LoRA's first 32 answers and the bar. **1C starts it, because it reads test messages.** I write the reader and try it on made-up messages only.
 4. The marks stay with 1C. The hash of all scores is published before they are held against the marks. I get the AUCs and the verdict.
 

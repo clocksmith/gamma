@@ -93,20 +93,21 @@ class Text:
 
 
 def written(model, row, h, early, leads):
-    """For each token of the thought and the answer: its log-probability, its lead over the best other token, whether it is chosen again, its
-    log-probability after pass 2, and the smallest lead of an eighth expert. All of them were known one place earlier."""
+    """For each token of the thought and the answer: its log-probability, its lead over the best other token, whether greedy writing chooses it
+    again (from the scores before the cap, as the runner does, because the cap can make two of them equal), its log-probability after pass 2, and the smallest lead of an eighth expert. All of them were known one place earlier."""
     if not hasattr(model, 'head'):
         model.top(h[:1])  # makes the float copy of the head
     places, out = [*row['thought'], *row['answer']], []
-    capped = lambda x: 30*torch.tanh((x @ model.head.T)/30)
+    capped = lambda raw: 30*torch.tanh(raw/30)
     for n in range(0, len(places), ROWS):
         at = torch.tensor(places[n:n + ROWS])
         token = torch.tensor(row['whole'])[at][:, None]
-        score = capped(h[at - 1])
+        raw = h[at - 1] @ model.head.T
+        score = capped(raw)
         logp, own = score.log_softmax(1).gather(1, token), score.gather(1, token)
         margin = own - score.scatter(1, token, -torch.inf).max(1, keepdim=True).values
-        before = capped(record.rms(early[at - 1])*model.d['model.norm.weight']).log_softmax(1).gather(1, token)
-        out.append(torch.cat([logp, margin, (margin >= 0).float(), before, leads[at - 1][:, None]], 1))
+        before = capped((record.rms(early[at - 1])*model.d['model.norm.weight']) @ model.head.T).log_softmax(1).gather(1, token)
+        out.append(torch.cat([logp, margin, (raw.argmax(1, keepdim=True) == token).float(), before, leads[at - 1][:, None]], 1))
     out = torch.cat(out)
     check(bool(torch.isfinite(out).all()), 'a score that is not finite')
     return dict(zip(places, out.tolist()))
@@ -120,7 +121,7 @@ def scores(model, watch, row, votes):
     yes, no = (30*torch.tanh((h[-1] @ model.head.T)/30))[votes].tolist()
     mean = lambda places, f: sum(f(seen[p]) for p in places)/len(places)
     both = [*row['thought'], *row['answer']]
-    return dict(id=row['id'], R1=len(row['thought']), R2=-mean(row['thought'] or row['answer'], lambda x: x[0]), R3=-sum(seen[p][0] for p in row['answer']),
+    return dict(id=row['id'], R1=len(row['thought']), R2=-mean(row['thought'], lambda x: x[0]), R3=-sum(seen[p][0] for p in row['answer']),
                 R4=-min(seen[p][1] for p in row['values']), R5=no - yes, I1=mean(both, lambda x: x[0] - x[3]), I2=-mean(both, lambda x: x[4]),
                 same=sum(int(seen[p][2]) for p in both), tokens=len(both), read=len(row['whole']))
 
@@ -162,6 +163,8 @@ def read(args):
     rows = [text.row(asked[r['id']], thoughts[r['id']], r) for r in done]
     wrong = sum(x is None for x in rows)
     check(rows and not wrong, f'{wrong} of {len(rows)} finished answers encode otherwise than they were written. No answer may be left out, so nothing is read')
+    empty = sum(not r['thought'] for r in rows)
+    check(not empty, f'{empty} of {len(rows)} finished thoughts are empty. R2 has no rule for them, so nothing is read')
     many = sum(len(r['whole']) for r in rows)
     print(len(said), 'answers,', len(done), 'finished. Tokens to read', many, 'longest', max(len(r['whole']) for r in rows),
           'seconds expected', round(many*RATE), flush=True)
