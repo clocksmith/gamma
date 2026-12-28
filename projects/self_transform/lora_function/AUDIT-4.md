@@ -1,0 +1,79 @@
+# Fourth regime audit for G4: six candidates, and none reached G4's own question
+
+**G4 has no qualified skill and no candidate that is worth paying for now. It stays open.** [G4's hypothesis](../GOALS.md#g4-specialization) says that a reversible change of stored weights holds a skill better than an ordinary adapter. The last six candidates never compared the two. All of them stopped at the gate before it: is there room above stock Inkling and cheap help? This doesn't show that G4 can't be reached.
+
+| Candidate | What closed or stopped it |
+| --- | --- |
+| [SQL](quick/sql/cost/RESULT.md) | Three fixed examples in the prompt got as many right for the same price |
+| [Odd-one-out](../odd_one_out/lora/RESULT.md) | A thought: 219 of 236, the LoRA 204 |
+| [Rhyming verse](../verse/lora/RESULT.md) | A thought: 14 of 23, the LoRA 2 of 24 |
+| [A shop's rulebook](../house_rules/RESULT.md) | A thought got 31 of 32 and a program 29, the LoRA 9 |
+| [Repair kits](../kits/ARMS.md) | A program behind stock Inkling got 29 of 32. Closed as a decision on spending |
+| [Customer messages](../intents/SCREEN.md) | Ordinary classifiers got up to 29 of 32, stock Inkling 27, and a classifier on stock's states from 1,968 solved messages got 19. No training is funded |
+
+## The blind spot
+
+- **We pick work with a short answer that code can mark.** That is also the work that a table, a program or a classifier can do.
+- **The last two met a stricter bar than G4's own table.** That table names stock, prompts, ordinary LoRAs of equal size and unmerged adapters. Programs and classifiers come from [the intent](../INTENT.md#north-star): "If a simpler method wins at full cost, use it." The written gate stays as it is.
+- **The owner's new regime hasn't been tried.** Since 2026-12-27 it allows reversible changes that aren't LoRAs, and adapters over attention and MLP, or distilled from thoughts. Nothing of either kind has been trained since.
+
+## Two earlier studies that did compare them
+
+**[Requests to 64 destinations](../inkling_warp_v11/route/README.md):** a reversible change of Inkling's output rows beat the LoRAs of its size and tied an outside classifier.
+
+| Way | Bytes | Right of 1,024 |
+| --- | ---: | ---: |
+| Reversible change inside Inkling | 18,496 | 994 |
+| Classifier beside Inkling | 18,496 | 994 |
+| [Best LoRA of about that size](../inkling_warp_v11/bithead/README.md#which-advantage-held-up), on the output rows only | 17,944 | 873 |
+
+- **The tie is built in.** A change of the output rows is itself a classifier on Inkling's last states.
+- **On bank customers' messages such a classifier is weak so far.** Fitted on 1,968 solved messages it got [19 of 32](../intents/SCREEN.md#after-the-last-mark), where ordinary classifiers that learned from 9,640 got 27 to 29. The sealed panel below was drawn separately from the same training file.
+- **It didn't count as a skill** because of that tie. The requests were also public development ones, and no LoRA deeper inside the model was compared.
+
+**[State tracking](state/even/RESULT.md):** a small file written into the weights kept a public LoRA's skill, and an ordinary cut of that LoRA did as well.
+
+| Way | Bytes | Right of 120 | Steps written |
+| --- | ---: | ---: | ---: |
+| Stock Inkling with a thought | | 119 | 50,494 |
+| Our file, undone exactly | 524,160 | 118 | 29,455 |
+| Ordinary low-rank cut, undone exactly | 484,264 | 119 | 29,050 |
+
+- **It didn't count** because our file missed [its frozen bar](state/fresh/RESULT.md) by one answer and tied the ordinary cut.
+- **A prompt gives most of it.** On 36 open questions, [three solved examples](state/examples/RESULT.md) gave stock 89% of our file's saving in steps.
+
+## What a next candidate needs before any model runs
+
+1. **Knowledge that doesn't fit in a prompt.**
+2. **A reason why a change inside Inkling buys something that the same map outside it doesn't.** One label for each request gives no such reason. Written text that depends on the knowledge might.
+3. **Its cheap rivals counted first:** looked-up passages with stock Inkling, and a program.
+
+## The nearest candidate
+
+**We know of no candidate that meets all three points. The nearest is rhyming verse to order, with an adapter that keeps a short worked thought. It misses point 1.** Two of us named it, each alone.
+
+| Way | Right | Tokens written for each poem |
+| --- | ---: | ---: |
+| [Stock with a thought](../verse/RESULT.md) | 14 of 23 | about 950 |
+| [`retry`](../verse/lora/RESULT.md): up to three more tries after the marker's message | 5 of 24 | 203 |
+| Two examples in the prompt | 2 of 24 | 52 |
+| The LoRA that answered at once | 2 of 24 | 52 |
+| [`ends`](../verse/RESULT.md): the end words listed first, with two examples | 0 of 12 | 439 |
+
+- **The room** is 9 poems between the thought and the best cheap way.
+- **Why it misses point 1:** the order fits in a prompt, and stock already knows how the words sound. It needs a long thought to use that.
+- **A cheap rival is untried:** [a program with the pronouncing dictionary](../NOT_RUN.md#g4-a-dictionary-program-for-rhyming-verse) that gives stock the end words.
+- **The lessons could be cheap.** A program can derive a short plan, with end words, sounds and syllable counts, from each of the 197 checked poems that the closed LoRA learned from.
+- **The marker judges form only.** Whether a poem is good is for a person to say.
+
+## A choice of three for the owner
+
+Nothing waits for the answer. The prices are estimates from measured rates.
+
+| Choice | Next test | Price |
+| --- | --- | --- |
+| **Count** a reversible change that beats the adapters of its size when an outside tool of the same size ties it | [The transfer panel](../inkling_warp_v11/route/PUBLIC.md) that the first study sealed: 1,792 customer messages, by [that study's own plan](../inkling_warp_v11/route/PLAN.md#limits-on-conclusions) | About 45 minutes of reading at 1.5 seconds a message. The fits come on top |
+| **Allow** one adapter that shortens the thought on verse, though verse fits in a prompt | The dictionary program on 24 orders. Training follows only if it gets 13 or fewer right | About 30 to 60 minutes for the program, then about 65 to 90 for training, attention only |
+| **Neither** | None. G4 waits for a candidate that meets the three points | Nothing |
+
+A cheaper check on states that we already have [isn't run](../NOT_RUN.md#g4-reversible-changes-against-loras-on-the-messages-already-read). It couldn't change the next step, and it would spoil the first study's panel.

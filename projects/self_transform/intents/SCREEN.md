@@ -3,7 +3,7 @@
 North-star link: [G4](../GOALS.md#g4-specialization) needs a skill that a weight change adds and that stock Inkling with cheap help doesn't have. This asks the cheap help first.
 Headroom check: [the count](COUNT.md#after-the-count)'s best ordinary classifier got 280 of 320, which is 28 in 32. In the planning scenario of 300, training would win 2 more in 32.
 
-**Up to seven tries at the same 32 messages, the cheap ones first. As soon as one gets 30 right, the idea stops. Nothing is trained.** [The first five are marked](#after-the-mark-of-the-thought): 27, 29, 28, 27 and 27. None got 30, so the reduced fit of the classifier on states runs next.
+**Up to seven tries at the same 32 messages, the cheap ones first. As soon as one gets 30 right, the idea stops. Nothing is trained.** [All six that ran are marked](#after-the-last-mark): 27, 29, 28, 27, 27 and 19. None got 30. The full classifier wasn't bought, by a rule fixed before the last mark, so the screen ends with it untested.
 
 **What it can't show:** how much an adapter would gain, or that there is room for one. Two messages in 32 are too few for that. If no rival gets 30, that is all we know, and it only earns a new decision. In the planning scenario an adapter would get about 30 itself.
 
@@ -211,6 +211,29 @@ So the SVM alone would stop the idea about one time in five, if 280 of 320 is it
   The highest count chose the penalty 0.1, so it may flatter the classifier by an unknown amount. None of them is a mark of the fit on all 1,968.
 - **Cost:** 61,106 tokens read in 2,860 seconds, which is 1.43 seconds a message. With loading, the two runs took 24 minutes 31 seconds and 24 minutes 46 seconds.
 - Both files of messages still have the hashes pushed before, on both machines.
+
+## After the last mark
+
+**The reduced classifier on stock Inkling's states got 19 of 32. No rival reached 30, and by [the rule fixed before](#the-rule-for-full-fixed-before-reduced-is-marked) the other eight runs aren't bought. The screen ends here: the full classifier is untested, and nothing advances to training.** The marker ran once, on the file whose hash stands above.
+
+| Rival | Right of 32 |
+| --- | ---: |
+| `nearest` | 27 |
+| `five` | 29 |
+| `svm` | 28 |
+| `once` | 27 |
+| `thought` | 27 |
+| `reduced` | 19 |
+| `full` | not run |
+
+- **Against the free rivals `reduced` lost far more than it repaired:** 1 repair and 9 losses against `nearest`, 1 and 11 against `five`, 2 and 11 against the SVM.
+- **Its mark fits its count on fitting messages.** It got 249 of the 400 held back, which is 62%, and 19 of 32 is 59%.
+- **It learned from 1,968 solved messages, and the free rivals from 9,640.** So its mark doesn't say how the full classifier would do.
+- **What the screen showed:** no cheap way tried here decides 30 of these 32 messages as the labels do. The best is the plurality of the five nearest solved messages, at 29. Stock Inkling with those five and the list of intents got 27, with or without a thought.
+- **What it didn't show:** whether an adapter could learn these intents. [Two cheap rivals stay untested](../NOT_RUN.md#g4-the-full-classifier-on-inklings-states), the full classifier and a classifier on fixed sentence encoders. The set's paper puts the second at 93.36%, which is why no training is funded.
+- **Time on the processor:** the four runs with the model took 84 minutes together, and practice 11 more.
+
+[The audit that followed](../lora_function/AUDIT-4.md) looks at all six G4 candidates.
 
 ## Limits
 

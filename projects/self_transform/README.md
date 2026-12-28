@@ -21,8 +21,11 @@ remains unchanged.
 
 [Do they find the wrong answers that a thought limited to 100 tokens leaves?](closed_thoughts/RESULT.md) No: in 60 reviews a fit with the internal signals found 34 of 62 wrong answers, as many as the fit without them. The margin over the options alone found 38. No fresh questions are drawn. [The audit](error_signals/AUDIT.md) after four misses: no further G1 test is justified at this cost, and G1 stays open.
 
-[Tests that we planned and did not run](NOT_RUN.md), and why. The latest: switching
-between two skills. Prompts read more, but on a graphics chip reading is cheap.
+[Are there enough wrong queries after a thought to test the signals?](error_signals/THOUGHT-SCREEN.md) Hardly: 9 of 62 are wrong. A perfect list would lead every cheap rival by at least 4.26 of the 9, but a real score could hardly be measured on so few. No signal was read.
+
+[Does a thought leave enough wrong answers on a shop's rulebook to test the signals?](house_rules/G1-SCREEN.md) No: 31 of 32 are right, and no finished thought is wrong, where the screen needed at least 6. No signal was read.
+
+[Tests that we planned and did not run](NOT_RUN.md), and why.
 
 [Is the SQL LoRA worth it once reading is charged?](lora_function/quick/sql/cost/RESULT.md) No: 52 of 64 right, and three fixed examples in the prompt got 52 for the same price. [The audit](lora_function/AUDIT-2.md) stops LoRAs of this kind.
 
@@ -37,6 +40,8 @@ between two skills. Prompts read more, but on a graphics chip reading is cheap.
 [Can Inkling skip a read without changing an answer?](coda_skip/RESULT.md) Skipping 134 Coda reads saved 142 seconds and preserved all 480 decisions. The policy scored 369 with 120 consultations. A local rewrite scored 370 with none. [Inspect both wordings](coda_skip/view/README.md) or [read the regime audit](coda_skip/AUDIT.md).
 
 [Does reading intermediate passes improve second opinions?](readouts/RESULT.md) On 240 unfamiliar requests, the learned tuned readout tied ordinary confidence routing at 167. Reading earlier states through the Coda reached 172 in a secondary comparison and cost 519 extra CPU seconds. [Inspect each request](readouts/view/README.md).
+
+[Is it worth an hour to choose which solved rulebook messages Inkling sees?](house_rules/G3-SCREEN.md) No: plain decision trees that learned from 300 checked messages get 23.1 of 32 on average, and we had set the stop at 20. Inkling wasn't asked.
 
 [Which example should Inkling keep?](lesson_choice/RESULT.md) Learning which single lesson to save scored 86/120 on 20 transfer jobs. Always keeping a confirmation when available scored 88. Retrieving one of six examples got 89 and showing all six got 92.
 
@@ -112,6 +117,25 @@ three cheap ways got 1. [One LoRA](verse/lora/RESULT.md) that writes them at onc
 
 [Where does Inkling stay weak, even after a thought?](weak_spots/RESULT.md) Nowhere that we found in
 twelve kinds of work: 49 of 60 right. So the search for a missing skill ends on this route, and G4 looks for the same answers at less cost.
+
+[Can a LoRA learn a shop's invented rulebook?](house_rules/RESULT.md) Not this one: 9 of 32 right at once. Stock
+with short rules, solved messages and a thought got 31, and a program that Inkling gives the facts got 29. The LoRA is closed.
+
+[Is a catalog of about 3,000 repair kits too large for a prompt and too hard for a small program?](kits/STEP0.md)
+By the rule, yes: a program alone got 27 of 32, and 30 would have dropped it.
+
+[Does stock Inkling as reader, with a program behind it, find the right kit?](kits/SCREEN.md) In 29 of 32 requests, one
+short of the stop. [The next arms](kits/ARMS.md) were closed as a decision on spending, and no adapter is trained.
+
+[Do ordinary classifiers leave room on bank customers' messages in 77 intents?](intents/COUNT.md) Yes, by the rule: the best
+got 280 of 320, which leaves 40, and the rule asked for at least 30. No model ran.
+
+[Does any cheap way decide 30 of 32 of those messages as the labels do?](intents/SCREEN.md) The three ordinary classifiers
+got 27, 29 and 28. Stock Inkling got 27 at once and 27 with a thought, and a classifier on its states from 1,968 solved messages got 19. The full classifier wasn't bought, and nothing is trained.
+
+[Why has no candidate for G4 qualified?](lora_function/AUDIT-4.md) The last six stopped at the gate, and none compared a
+reversible change with an adapter. No candidate meets the three points that the next one needs, and the owner has a choice
+of three. [The audit before it](lora_function/AUDIT-3.md) stops knowledge that can be written as rules or a table.
 
 [Does a public LoRA write database queries better than stock Inkling at its best?](lora_function/quick/sql/RESULT2.md)
 Not clearly: 109 of 128 right against 104, writing about as much. Stock got there

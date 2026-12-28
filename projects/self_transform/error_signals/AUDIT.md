@@ -96,6 +96,13 @@ That is at most 172 different bodies, under the floor before any finer filter. N
 
 **It stays unspent.** The owner authorized "a verified public multi-hundred-task coding/bug-fix suite". Two files of a public set were fetched for the count above, and they aren't committed. No suite is used for internal signals now: predicting what a program prints, or choosing between proposals, is again work from facts in the prompt. There four tests gave no qualifying gain.
 
+**Code that Inkling writes was weighed later the same day, and it doesn't run either.** A finished thought followed by whole code, marked by hidden checks of what the code does, would be a new kind of work for G1. Two things stop it before any model runs:
+
+- **Nothing here can run such code safely.** Each reply would need a disposable machine without network, host files or credentials. We don't build one for a pilot.
+- **A confirmation would cost too much.** Take independent groups of four answers, in which each method flags one. Suppose only the new method catches an error in 25% of the groups, and only the fixed rival in 5%. That averages 10 more catches for every 50 reviews. With 200 answers, a one-sided exact sign test at .05 detects the lead about 81% of the time. At 20% against 10% it takes 796 answers for about 80%. At the caps, 200 answers cost 5.4 hours of the processor before loading, replay and marking.
+
+[MBPP](https://github.com/google-research/google-research/tree/master/mbpp), a public set of 974 small Python tasks, would be the first to count. Nothing was fetched for this.
+
 ## What reopens G1
 
 One of these:

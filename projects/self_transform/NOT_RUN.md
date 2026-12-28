@@ -194,3 +194,46 @@ These are the longest thoughts that fit, in tokens, with a whole file in a reque
 **What this doesn't show.** The stop at 30 was missed. The decision came after the marks, and it says nothing for or against an adapter.
 
 **What reopens it.** A reason to expect that many requests, and a sign that an adapter can recall about 3,000 kit numbers nearly without a miss.
+
+## G4: the full classifier on Inkling's states
+**2026-12-27. Untested, as a decision on spending.** It is the last try of [the screen on customer messages](intents/SCREEN.md).
+
+**The plan.** A linear classifier on stock Inkling's states, fitted on all 9,640 solved messages. A reduced fit on the first 1,968 comes before it.
+
+**Why not.** At 30 of 32 or more the reduced fit would stop the idea by itself. Below that, no mark of the full classifier would change what we buy next. It needs eight more runs, about 3.5 hours. After it would come training, at least 8.6 hours for one pass, and we wouldn't fund that: in the planning scenario an adapter gets 93.75% right, and the next entry's rival is published at 93.36%.
+
+**What it leaves open.** How good the full classifier is. By the screen's plan, nothing advances to training without it.
+
+## G4: a classifier on fixed sentence encoders
+**2026-12-27. Untested, because it needs a download.** Downloading a model is the owner's to allow.
+
+**The plan.** Two small published encoders turn each customer message into numbers and stay as they are. An ordinary classifier is fitted on those.
+
+**Why it matters.** In [the set's paper](https://arxiv.org/abs/2003.04807), table 3, this gets 93.36% of the official test, and a BERT trained on all examples 93.66%. So it is a cheap rival that an adapter would have to beat, and we haven't tried it.
+
+**What reopens it.** A plan to train on these messages, and the owner's yes to the download.
+
+## G4: reversible changes against LoRAs on the messages already read
+**2026-12-27. Not run, for two reasons.** It was proposed in [the fourth audit](lora_function/AUDIT-4.md).
+
+**The plan.** [An earlier study](inkling_warp_v11/route/README.md)'s two reversible changes of the output rows, against its LoRAs of equal size, on the 2,000 states that the reduced fit has read. It needs no new reading.
+
+**Why not.**
+
+- **No outcome changes the next step under the written rule.** A change of the output rows can only tie a classifier on the same states. The study's own plan says: "Without a material advantage against the strongest matched alternative, the most this establishes is a scoped low-rank comparison."
+- **It would spoil a sealed panel.** That study drew [its transfer panel](inkling_warp_v11/route/PUBLIC.md) from the same training file as our states. Running its method on those messages would open the panel for that method.
+
+**What reopens it.** Nothing. If the owner counts such a skill for G4, the sealed panel itself is the next test.
+
+## G4: a dictionary program for rhyming verse
+**2026-12-27. Not run, because no result could change the next step.** It was the first screen for the nearest candidate in [the fourth audit](lora_function/AUDIT-4.md#the-nearest-candidate).
+
+**The plan.** On [the 24 published orders](verse/RESULT.md), stock Inkling lists words on the subject. A program with the pronouncing dictionary offers rhyming sets. Stock then writes four drafts, and the marker picks one. At 14 or more right, which is what a thought got of 23, verse would end for G4. At 13 or fewer, one adapter that keeps a short worked thought would get a plan.
+
+**The price.** About 26 minutes if the four drafts share one reading of the prompt, and 56 if each reads it again. Loading takes 2.5 more. These are estimates, for 620 tokens read and 280 written an order.
+
+**Why not.** Under the rules in force no adapter could follow, whatever the program got. [The second audit](lora_function/AUDIT-2.md) sent the goal to the owner and not to another LoRA. The owner then allowed new kinds of change for knowledge too large to fit in a prompt. An order for a poem fits, and stock already knows the sounds.
+
+**What a count without a model says.** With two examples in the prompt, [114 of 125 lines](verse/lora/RESULT.md) had the right length. Suppose that the program's end words always rhyme, that stock always uses them, that nothing else goes wrong and that lines fail independently. Then one draft gets about 15 of 24 right, and the best of four about 23. This is a generous scenario and not a forecast.
+
+**What reopens it.** The owner allows an adapter that shortens the thought on verse. The 128 blind orders stay closed.
