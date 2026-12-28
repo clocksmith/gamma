@@ -72,8 +72,13 @@ Nothing waits for the answer. The prices are estimates from measured rates.
 
 | Choice | Next test | Price |
 | --- | --- | --- |
-| **Count** a reversible change that beats the adapters of its size when an outside tool of the same size ties it | [The transfer panel](../inkling_warp_v11/route/PUBLIC.md) that the first study sealed: 1,792 customer messages, by [that study's own plan](../inkling_warp_v11/route/PLAN.md#limits-on-conclusions) | About 45 minutes of reading at 1.5 seconds a message. The fits come on top |
+| **Count** a reversible change that beats the adapters of its size when an outside tool of the same size ties it | [The transfer panel](../inkling_warp_v11/route/PUBLIC.md) that the first study sealed: 1,792 customer messages, by [that study's own plan](../inkling_warp_v11/route/PLAN.md#limits-on-conclusions) | About 45 minutes of reading for one pass at 1.5 seconds a message. Both of that study's changes, each read once and replayed once, come to about 141. A loader for these messages and the fits come on top |
 | **Allow** one adapter that shortens the thought on verse, though verse fits in a prompt | The dictionary program on 24 orders. Training follows only if it gets 13 or fewer right | About 30 to 60 minutes for the program, then about 65 to 90 for training, attention only |
 | **Neither** | None. G4 waits for a candidate that meets the three points | Nothing |
+
+**Whether each first test can start,** checked on 2026-12-27 without a model:
+
+- **The first can't start yet, because the record doesn't settle which gate governs it.** [That study's plan](../inkling_warp_v11/route/PLAN.md#limits-on-conclusions) permits the transfer for a narrow claim once a joint winner has exact reversal and unchanged unrestricted winners. By the published result both changes passed that. [Its notes](../inkling_warp_v11/route/REPLAY.md) then say: "The transfer corpus stays closed under the owner's four-task confirmation gate." [A later plan](../inkling_warp_v11/phase_head/PLAN.md) says that the two gates "remain separate". We keep the panel closed until we resolve which gate governs this transfer and locate the committed file, which isn't among the files that we keep.
+- **The second could start if chosen.** One count without a model, which a second reader hasn't repeated, found enough common rhyming words in the pronouncing dictionary for [23 of the 24 orders](../NOT_RUN.md#g4-a-dictionary-program-for-rhyming-verse).
 
 A cheaper check on states that we already have [isn't run](../NOT_RUN.md#g4-reversible-changes-against-loras-on-the-messages-already-read). It couldn't change the next step, and it would spoil the first study's panel.

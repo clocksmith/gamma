@@ -236,4 +236,6 @@ These are the longest thoughts that fit, in tokens, with a whole file in a reque
 
 **What a count without a model says.** With two examples in the prompt, [114 of 125 lines](verse/lora/RESULT.md) had the right length. Suppose that the program's end words always rhyme, that stock always uses them, that nothing else goes wrong and that lines fail independently. Then one draft gets about 15 of 24 right, and the best of four about 23. This is a generous scenario and not a forecast.
 
+**Whether the dictionary can supply the rhymes.** A second count without a model says yes for 23 of the 24 orders. A second reader hasn't repeated it. An order passes if two of its own words, in different sounds, each rhyme with at least 4 other common words, where common means one lowercase token in Inkling's tokenizer, 10,181 words. With half as many words 19 pass, and with a wider list of 32,468 all 24. The demanded word itself has 4 or more rhymes in 15 orders. This doesn't show that the rhymes suit the subject, or that stock can write good lines to them.
+
 **What reopens it.** The owner allows an adapter that shortens the thought on verse. The 128 blind orders stay closed.
