@@ -137,6 +137,11 @@ got 27, 29 and 28. Stock Inkling got 27 at once and 27 with a thought, and a cla
 reversible change with an adapter. No candidate meets the three points that the next one needs, and the owner has a choice
 of three. [The audit before it](lora_function/AUDIT-3.md) stops knowledge that can be written as rules or a table.
 
+[Is writing a LoRA cut into the weights any faster than keeping it beside them?](lora_function/state/beside/RESULT.md) Not by the 5%
+that the rule asked for: on equal tokens it led by -3.3% on one set of 12 questions and by +4.6% on the other, with 12 of 12 right
+either way. The side products that writing in saves take 0.40% of a step, timed alone. By our reading of the owner's rule the written-in form
+of `r2b4` is retired on this runner, at sessions of 12 requests.
+
 [Does a public LoRA write database queries better than stock Inkling at its best?](lora_function/quick/sql/RESULT2.md)
 Not clearly: 109 of 128 right against 104, writing about as much. Stock got there
 with three looked-up examples, five sentences on the form and no thought. The LoRA is dropped.

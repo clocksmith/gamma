@@ -77,6 +77,7 @@
 - **The reduced fit was already finished:** [19 of 32](../intents/SCREEN.md#after-the-last-mark).
 - **The search for a candidate against the three points above ends,** and so do screens of the last six's kind.
 - **The next step is to choose that one use case.** Its plan will name the held-out tasks, the three measures and the rule that retires it.
+- **A first stage ran the same evening, and it tested the form, not a skill.** [The state-tracking cut written into the weights](state/beside/RESULT.md) didn't lead the same file kept beside them by the 5% that the rule asked for. By our reading of the owner's rule that form of the cut is retired, on that runner and at that session length. None of our candidates has shown all three parts of the use case against a simpler baseline.
 - **The words open no sealed file.** The panel below stays closed.
 
 The menu stands below as it was put. The prices are estimates from measured rates.

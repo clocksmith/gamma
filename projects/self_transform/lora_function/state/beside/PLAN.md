@@ -3,7 +3,7 @@ Headroom check: **on paper there is almost none.** Keeping the file beside the w
 
 # Is writing the file in any faster than keeping it beside the weights?
 
-**Not run yet.** The page, the code and the pins are pushed first.
+**Run on 2026-12-27: [the result](RESULT.md).** The page, the code and the pins were pushed first, and the text below stands as it was then. The result corrects one sentence of it: the two forms don't make the same change up to rounding. The written-in form skips 205,241 weights that lie off its grid, and the beside form adds its products at every weight.
 
 **What it decides.** Our spending, and what we tell the owner. It is not the owner's verdict. Two paired totals can't show that two forms are equal.
 
