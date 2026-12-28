@@ -239,3 +239,31 @@ These are the longest thoughts that fit, in tokens, with a whole file in a reque
 **Whether the dictionary can supply the rhymes.** A second count without a model says yes for 23 of the 24 orders. A second reader hasn't repeated it. An order passes if two of its own words, in different sounds, each rhyme with at least 4 other common words, where common means one lowercase token in Inkling's tokenizer, 10,181 words. With half as many words 19 pass, and with a wider list of 32,468 all 24. The demanded word itself has 4 or more rhymes in 15 orders. This doesn't show that the rhymes suit the subject, or that stock can write good lines to them.
 
 **What reopens it.** The owner allows an adapter that shortens the thought on verse. The 128 blind orders stay closed.
+
+## G4: one hour on a graphics chip for shader repair
+**2026-12-28. Not run: nothing shows that it fits in an hour, and four things that it needs aren't ready here.** It was asked for through a relay that we couldn't confirm at its source. No limit of the owner's changed with it.
+
+**The plan as relayed.** One screen of an hour on a graphics chip, on real held-out shader writing or repair. A compact specialization that can be switched in and out runs against stock Inkling with a thought and with examples, at an equal budget. The score is independently verified working shaders for each second of the chip. Training, installation, removal and every run are counted. If it fails, this line of work is parked with a scoped result.
+
+**Why no fit within an hour is shown.** On [64 repairs](wgsl/prompts/RESULT.md) stock got 45 at once, 52 with three looked-up repairs and 59 with a free thought. The prices are those of [the small graphics chip above](#g4-several-adapters-on-one-inkling-and-the-sql-lora-at-full-cost): 0.0275 s for a token read, 0.25 s for one written and 3.6 s to start an answer. They are an extrapolation, not a measurement on the chip that would be used.
+
+| Way | Right of 64 | Seconds each | Right in 1,000 s |
+| --- | ---: | ---: | ---: |
+| Stock at once | 45 | 39.1 | 18.0 |
+| Stock with three looked-up repairs | 52 | 60.9 | 13.4 |
+| Stock with a free thought | 59 | 231.9 | 4.0 |
+| A hypothetical adapter with every repair right at once, at stock's length | 64 | 39.1 | 25.6 |
+
+- **That hypothetical adapter leads stock at once by 42%, before its training is counted.**
+- **If training took half an hour, it would repay after 109 requests** for that adapter, and after 148 for one as right as the free thought. How long training takes on a graphics chip isn't known.
+- **One hour doesn't hold that.** With two arms each has 30 minutes, which is about 46 requests for stock at once. The hypothetical adapter matches it only if its training took under about 534 seconds, before any overhead.
+- **The one shader adapter we have** took about two hours to train on a processor.
+
+**What it needs, and none is ready here.**
+
+- **A graphics chip that is cleared.** [Our own page](lora_function/QUICK.md) says that no graded round runs on the graphics chip yet. Its check of whole answers failed one rule on 2026-12-24 and is still open.
+- **A trainer for a graphics chip.** Every adapter here was trained on a processor. [The reader for a graphics chip](lora_function/device.py) has a slow path that carries gradients, and no trainer uses it.
+- **New real tasks.** The sealed shader tasks [stay closed](wgsl/prompts/PLAN.md). The [whole shaders](wgsl/programs/PLAN.md) and the [weak-spots requests](weak_spots/PLAN.md) are published and can't serve a blind test later. A count by commit title found 46 shader fixes in code of our own. They are leads and not tasks: none was opened.
+- **A candidate.** With two faulty tasks corrected, [the one shader adapter](wgsl/lora/RESULT.md) repaired 10 of 24 without notes and 12 with them, against 7 and 11 for stock. Every arm missed the 14 that its rule asked for, and thinking solved 15.
+
+**What would change this.** Three choices that stay with the owner: the chip, whether training may be shared over a stated number of requests, and the source of the tasks. If the source is our own fixes, the first step would be a count without a model of how many of the 46 a program can check.
