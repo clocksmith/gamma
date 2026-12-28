@@ -96,3 +96,14 @@ The menu stands below as it was put. The prices are estimates from measured rate
 - **The second could start if chosen.** One count without a model, which a second reader hasn't repeated, found enough common rhyming words in the pronouncing dictionary for [23 of the 24 orders](../NOT_RUN.md#g4-a-dictionary-program-for-rhyming-verse).
 
 A cheaper check on states that we already have [isn't run](../NOT_RUN.md#g4-reversible-changes-against-loras-on-the-messages-already-read). It couldn't change the next step, and it would spoil the first study's panel.
+
+## After the first stage: we stop spending on G4
+
+**No candidate is left that is worth a run, so nothing further is bought for G4. We recommend that the owner freeze it as a negative result. The decision is the owner's.** Two of us checked the record on 2026-12-27, each alone and without a model.
+
+- **What a freeze would cover:** what we tried. It doesn't show that no such skill exists.
+- **What stands:** a change written into the stored weights of a running model and taken out again with every byte restored.
+- **A change of stored weights can in principle be computed beside them.** For a fixed linear layer in exact arithmetic, (W + D)x = Wx + Dx. That doesn't make the copy beside the weights simpler or as cheap: D may need a full matrix, and a separate product at each changed layer needs access inside the runner. The two can also differ numerically. They did in [the first stage](state/beside/RESULT.md), which didn't isolate why, and which found no lead in speed of the size that its rule asked for.
+- **A change that the LoRA of its bytes couldn't express was already compared.** [A 4,092-byte edit](../inkling_warp_v12/generation/README.md) moved three matrices by rank 2,048 each. The two-bit LoRA of the same bytes has rank one and couldn't express that displacement. On eight development requests it gave the same token sequences, and four examples in the prompt solved all eight.
+- **What is missing is a skill** where even an ordinary adapter beats the best prompt or program on held-out tasks. The owner's regime of 2026-12-27 was never trained, because [no candidate passed the gate before it](#what-a-next-candidate-needs-before-any-model-runs).
+- **What we suggest should reopen it:** a clear benefit on held-out tasks over the strongest cheap alternative that applies, or a concrete need in deployment, such as a runner that can't take an adapter beside its weights. Both are our suggestions, and neither is in hand.

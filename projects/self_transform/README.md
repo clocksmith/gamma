@@ -134,8 +134,8 @@ got 280 of 320, which leaves 40, and the rule asked for at least 30. No model ra
 got 27, 29 and 28. Stock Inkling got 27 at once and 27 with a thought, and a classifier on its states from 1,968 solved messages got 19. The full classifier wasn't bought, and nothing is trained.
 
 [Why has no candidate for G4 qualified?](lora_function/AUDIT-4.md) The last six stopped at the gate, and none compared a
-reversible change with an adapter. No candidate meets the three points that the next one needs, and the owner has a choice
-of three. [The audit before it](lora_function/AUDIT-3.md) stops knowledge that can be written as rules or a table.
+reversible change with an adapter. No candidate meets the three points that the next one needs. The owner was offered a choice
+of three and answered in their own words. After the first stage that followed, we stop spending on G4 and recommend a freeze. [The audit before it](lora_function/AUDIT-3.md) stops knowledge that can be written as rules or a table.
 
 [Is writing a LoRA cut into the weights any faster than keeping it beside them?](lora_function/state/beside/RESULT.md) Not by the 5%
 that the rule asked for: on equal tokens it led by -3.3% on one set of 12 questions and by +4.6% on the other, with 12 of 12 right
