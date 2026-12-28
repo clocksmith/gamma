@@ -99,7 +99,22 @@ A cheaper check on states that we already have [isn't run](../NOT_RUN.md#g4-reve
 
 ## After the first stage: we stop spending on G4
 
-**No candidate is left that is worth a run, so nothing further is bought for G4. We recommend that the owner freeze it as a negative result. The decision is the owner's.** Two of us checked the record on 2026-12-27, each alone and without a model.
+**No candidate is left that is worth a run, so nothing further is bought for G4. We recommended that the owner freeze it as a negative result.** Two of us checked the record on 2026-12-27, each alone and without a model.
+
+**The owner froze the experiment the same evening, in their own words.** They were typed in another session at 22:23 ET and read there by the host. The minus and the at-least sign are written in plain characters here.
+
+> "T1 has just reached a real decision point. The LoRA written into weights versus kept beside them finished: -3.3% and +4.6% speed advantage, against the predefined >=5% on both. Exact undo passed, and both answered all 24 correctly. The measurements don't establish either form is faster.
+>
+> I'd freeze this G4 experiment as a negative result, keeping the reversible mechanism and the option to reopen it for a use case where an adapter genuinely beats simpler alternatives. No more spending on this benchmark."
+
+Our reading, no wider than the words:
+
+- **What is frozen is this experiment,** the written-in form against the same file beside the weights. The words don't close G4 as a goal.
+- **The reversible mechanism is kept.**
+- **The owner kept the option to reopen it for a use case where an adapter genuinely beats simpler alternatives.** The words leave that choice with the owner. The two suggestions at the end of this section are ours.
+- **No more is spent on this benchmark.**
+
+What we had found before the owner's words:
 
 - **What a freeze would cover:** what we tried. It doesn't show that no such skill exists.
 - **What stands:** a change written into the stored weights of a running model and taken out again with every byte restored.

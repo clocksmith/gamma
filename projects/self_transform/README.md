@@ -135,7 +135,7 @@ got 27, 29 and 28. Stock Inkling got 27 at once and 27 with a thought, and a cla
 
 [Why has no candidate for G4 qualified?](lora_function/AUDIT-4.md) The last six stopped at the gate, and none compared a
 reversible change with an adapter. No candidate meets the three points that the next one needs. The owner was offered a choice
-of three and answered in their own words. After the first stage that followed, we stop spending on G4 and recommend a freeze. [The audit before it](lora_function/AUDIT-3.md) stops knowledge that can be written as rules or a table.
+of three and answered in their own words. After the first stage that followed, we stopped spending on G4 and recommended a freeze, and the owner froze that experiment. [The audit before it](lora_function/AUDIT-3.md) stops knowledge that can be written as rules or a table.
 
 [Is writing a LoRA cut into the weights any faster than keeping it beside them?](lora_function/state/beside/RESULT.md) Not by the 5%
 that the rule asked for: on equal tokens it led by -3.3% on one set of 12 questions and by +4.6% on the other, with 12 of 12 right
