@@ -1095,7 +1095,7 @@
     "track3_fixed_hardware.py": "74b810471a1b453e0667b69bfabd41e1784fad74913a1ac51f1190202e498e0e",
     "track_a_notes.md": "653b339a0eaa8ad44a524512034b16f139b1c82ef3ff06534141441c4fd4c7e8"
   },
-  "status": "wave112_chemslot_gate_a_prep_blocking_audit_pre_order",
+  "status": "wave113_1ch_wet_char_blocking_audit_drop_charge_threshold",
   "test_scorer_sha256": "eec26f6aadf0fa4fbf51eec50f9b5075a0fe2b558e3b6526cc8b878d64c4066c",
   "verification": {
     "project_tests_passed": 242,
@@ -396990,6 +396990,148 @@
       "6C_verify_wave112_6c.json": "a4deade77ab0b0620f88cce1333051ee99554211e48b80e1a6af2a12bf995475",
       "6C_verify_6b_protocol_r1_6c.json": "250459183efcb52944215f13c3b8cff689c0db487a3509a92bced5e035ad0c7d",
       "6C_verify_6b_audit_revB_6c.json": "48db9056f4ffdbbcdf8ac0af8e0bb3cac81b60cc941b8e423050777294169a42"
+    }
+  },
+  "wave113": {
+    "base_commit": "74c5b306f43cc331fe543cff9492be05c3f658ba",
+    "status": "complete_blocking_findings_drop_charge_threshold_cell",
+    "verdict": "BLOCKING_FINDINGS_DO_NOT_ORDER_1CH_OR_16CH",
+    "canonical_C_verified_credit": 0,
+    "physical_gates_advanced": false,
+    "wall_plug_energy_measured": false,
+    "digital_m1_m2_and_economics_frozen": true,
+    "provider_lineup": {
+      "6A": "tri-6a-astra-xhigh-1 (Codex gpt-6.3-astra xhigh, Orin core 0)",
+      "6B": "tri-6b-opus-high-1 (Claude Opus 5.6 high, Orin core 2)",
+      "6C": "tri-6c-neon-high-1 (Gemini Neon High, Orin core 4)"
+    },
+    "scope": {
+      "wave113_scope_json_sha256": "8dd5ec02071c65ead3b9afc421e417a95873410b67a2583d3b74650f2d6835d4",
+      "max_bom_usd_before_tax": 150.0,
+      "active_channels": 1,
+      "owner_direction_source": "m_my6o5m3r5ff3c9b0e23d (96835f74 step 4341)"
+    },
+    "seat_6A_1ch_design_and_replay": {
+      "scratch_dir": "/mnt/storage/scratch/tri6-a-counters.4mvpBq/wave113_1ch_wet_char",
+      "sha256sums_sha256": "c559deb39895218e7c65660ad511cb32e5cbedaf2327634f2d84814a3e452a7e",
+      "files_verified": 59,
+      "bom_rows": 23,
+      "bom_parts_usd": 97.08,
+      "bom_freight_usd": 47.89,
+      "bom_total_usd_before_tax": 144.97,
+      "bom_headroom_usd": 5.03,
+      "checkout_verified": false,
+      "seven_day_delivery_verified": false,
+      "order_status": "HOLD",
+      "firmware_elf_sha256": "092e532fa797e806a05f06a66aaee6a5c7261b226547950f4da05117f292af2f",
+      "firmware_text_bytes": 92480,
+      "firmware_bss_bytes": 3780,
+      "firmware_nm_symbols": 665,
+      "firmware_forbidden_symbols": 0,
+      "validation_checks_passed": "37/37",
+      "synthetic_slots": 25504,
+      "synthetic_timeouts": 10252,
+      "dryrun_noise_verdict": "DETERMINISTIC_WET_FALSIFICATION",
+      "midpoint_Q_nC": 1.024,
+      "midpoint_shot_cv": 1.250849958684344e-05,
+      "midpoint_total_cv": 0.0003614176955468266,
+      "worst_modeled_phase_margin_deg": 60.0,
+      "worst_modeled_ir_fraction": 0.003132413524265483,
+      "conditional_transfer_u01_u13_tau20us": "13/13",
+      "conditional_transfer_u01_u13_tau500us": "9/13",
+      "conditional_transfer_max_label_tv": 0.03443649575623027
+    },
+    "seat_6B_independent_evaluator_and_blocking_audit": {
+      "scratch_dir": "/mnt/storage/scratch/tri6-b-wave113-1ch-char.QvNJuE",
+      "sha256sums_sha256": "5760ec34c1c2cdadfa8259fcf4f5fcb5ff8d6548e4e17e9bbc5a38d6224ebb0a",
+      "files_verified": 9,
+      "verdict": "BLOCKING_FINDINGS",
+      "selftest_passed": "43/43",
+      "replay_max_rel_diff": 3.1991463972051344e-13,
+      "closed_loop_pole_cases": 1024,
+      "closed_loop_unstable_cases": 0,
+      "closed_loop_min_damping_ratio": 0.29149323037995156,
+      "blocking_findings": {
+        "F1_B3_charge_threshold_fails_on_paper": {
+          "electrons_per_trip": 6391305292.247821,
+          "shot_cv": 1.250849958684344e-05,
+          "max_electrons_for_cv_0p15": 44.44444444444444,
+          "max_electrons_for_cv_0p75": 1.7777777777777777,
+          "shot_noise_power_multiple_for_cv_0p15": 143804369.07557595,
+          "shot_noise_power_multiple_for_cv_0p75": 3595109226.8893986,
+          "electronics_noise_electrons_mid": 2309817.7326183626
+        },
+        "F2_B3_analyzer_cannot_return_positive": {
+          "synthetic_random_source_runs_passed_6a": "0/15 (15/15 INCONCLUSIVE)",
+          "lowest_drive_mean_wait_ms": 13.245031700117194,
+          "expected_exponential_timeouts_per_1000": 103.83000946146139,
+          "p_no_timeout_in_2000_trials": 6.0366190160744634e-96,
+          "uncorrected_8x8_plugin_mi_bias_nats": 0.024524524524524523,
+          "eval113_pass_rate_bv_currents": "31/40 (0.775)",
+          "eval113_pass_rate_no_curvature": "39/40 (0.975)"
+        },
+        "F3_B1_k0_below_published_graphite": {
+          "iv_gate_pass_window_cm_s": [
+            1e-07,
+            5.011872336272725e-06
+          ],
+          "assumed_k0_cm_s": 4e-06,
+          "published_graphite_spe_pH7_cm_s": [
+            2.2e-05,
+            0.000401
+          ],
+          "published_graphite_spe_KCl_cm_s": [
+            0.001182,
+            0.00331
+          ],
+          "first_k0_clipping_tia_20uA_cm_s": 7.079457843841373e-05
+        },
+        "F4_safety_rp2350_e9_permit_pulldown": {
+          "R9_ohm": 10000,
+          "erratum_max_ohm": 8200,
+          "leakage_voltage_at_120uA_V": 1.2,
+          "tmux1101_vil_max_V": 0.8,
+          "zero_cost_fix": "two spare 10 kOhm in parallel (5 kOhm -> 0.6 V)"
+        },
+        "F5_B5_supply_and_B4_pilot_observability": {
+          "bom_lines_snapshot_only": 23,
+          "pilot_events_in_150us_at_320Hz": 0.048,
+          "pilot_events_needed_for_2pct_1sigma": 2500,
+          "pilot_seconds_needed_for_2pct_1sigma": 7.8125
+        }
+      },
+      "blocker_status_summary": {
+        "B1_range": "OPEN (passes only for k0 <= 5.01e-6 cm/s, below published graphite range)",
+        "B2_series_R_and_charging": "CLOSED_IN_MODEL_UNMEASURED (0.313% IR drop; cell crevice/blank drift risks remain)",
+        "B3_randomness": "ANSWERED_ON_PAPER_AGAINST_CHARGE_COUNTING",
+        "B4_readiness": "OPEN (pilot observability paradox: 0.048 events in 150 us)",
+        "B5_supply": "OPEN (23/23 catalog snapshots, no live US cart verified)"
+      },
+      "owner_recommendation": "Drop the charge-threshold cell and spend nothing on 1-ch or 16-ch hardware. Require a 1-page physics spec with published evidence for an alternative mechanism (1-2 discrete events/crossing CV>=0.75, exponential over >=3.9 nats within 0.10 nat, memoryless reset within one slot) or close the electrochemical sampler line."
+    },
+    "seat_6C_independent_verification_and_fault_injection": {
+      "core": 4,
+      "verify_6a_6c_json": "/mnt/storage/scratch/tri6-c-bulk-readout.jaczQm/wave113_1ch_wet_char/verify_6a_6c.json",
+      "bit_exact_elf_rebuild_ok": true,
+      "independent_bv_recomputation_max_diff_lt": 1e-06,
+      "fault_injection_traps_caught": "10/10",
+      "exact_cmp_6b_replay_outputs": [
+        "replay113.json",
+        "selftest113.json",
+        "reach113.json",
+        "audit_model113.json"
+      ]
+    },
+    "evidence_checks": {
+      "round2_and_full_ledger_cpu_tests": "90/90 OK",
+      "wave106_test_daq106_py": "6/6 OK",
+      "emoji_guardrail_clean": true
+    },
+    "source_sha256": {
+      "wave113_scope_json": "8dd5ec02071c65ead3b9afc421e417a95873410b67a2583d3b74650f2d6835d4",
+      "seat_6A_SHA256SUMS": "c559deb39895218e7c65660ad511cb32e5cbedaf2327634f2d84814a3e452a7e",
+      "seat_6A_capture113_elf": "092e532fa797e806a05f06a66aaee6a5c7261b226547950f4da05117f292af2f",
+      "seat_6B_SHA256SUMS": "5760ec34c1c2cdadfa8259fcf4f5fcb5ff8d6548e4e17e9bbc5a38d6224ebb0a"
     }
   }
 }
