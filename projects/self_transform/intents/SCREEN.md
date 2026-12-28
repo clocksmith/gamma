@@ -186,6 +186,32 @@ So the SVM alone would stop the idea about one time in five, if 280 of 320 is it
 - **Two cheap rivals stay untested:** the full classifier, and a classifier on fixed sentence encoders like the paper's. The second needs a download, which only the owner allows.
 - **What this rule doesn't show:** that an adapter couldn't learn these intents, or that the full classifier would have reached 30.
 
+## After the two runs for `reduced`
+
+**The two runs read the 32 messages and the first 1,968 solved ones on 2026-12-27, from 18:21 to 19:11 ET, and the classifier was fitted at 19:42. Its 32 answers aren't marked yet.** These hashes were pushed before the marker ran on them.
+
+| File | sha256 |
+| --- | --- |
+| Run over states-0.jsonl: receipt.json | `df482d65b790ebdce9743e132a8449c2698ea9869be483ce13be2ee9d313cf9a` |
+| Run over states-0.jsonl: states.npy | `5efa4a27d9b5fccc2d381f924eeeed39119ddeef486fcb2ea0575ee764caf373` |
+| Run over states-1.jsonl: receipt.json | `c7c27c29070cd290f57f8f71b8b73f7dc28242a58532220a42920b08c9436bad` |
+| Run over states-1.jsonl: states.npy | `d56d30897eb76f9169c86b745cb994167a172828884ff4fd563e9ed8759bb5c5` |
+| reduced.json, the classifier's 32 answers | `6fed11dc64234368c4f6edabe073d009bbaeaf9293b36cc553a9e8be8b843f1b` |
+
+- **The 1,968 fitting messages hold all 77 intents.**
+- **The four counts on 400 held-back fitting messages,** each from a fit on the other 1,568:
+
+  | Penalty | Right of 400 |
+  | ---: | ---: |
+  | 10 | 170 |
+  | 1 | 227 |
+  | 0.1 | 249 |
+  | 0.01 | 235 |
+
+  The highest count chose the penalty 0.1, so it may flatter the classifier by an unknown amount. None of them is a mark of the fit on all 1,968.
+- **Cost:** 61,106 tokens read in 2,860 seconds, which is 1.43 seconds a message. With loading, the two runs took 24 minutes 31 seconds and 24 minutes 46 seconds.
+- Both files of messages still have the hashes pushed before, on both machines.
+
 ## Limits
 
 - **The marks are agreement with the published labels,** [and nothing more](COUNT.md#the-messages).
