@@ -136,3 +136,37 @@ original comparison JSON. Including hashes, this entails approximately 2.48 GB
 of sequential reads and 371,976,600 FP16 exponent checks with bounded buffers.
 The v1 and v2 negative scientific conclusions remain unchanged. Default CI
 rejects re-adding these sixteen files, including force-added copies.
+
+## Large outputs under results/ and results_preserve/
+
+Owner, 2026-12-27: "make sure the git is synced and we arent storing any super huge large archives in git instealf
+and that its properly cleaned and /or git ignored". Owner, 2026-12-23: raw run output is kept on the mesh SSD, "we dont
+need it in source control necessarily, we just need to make sure its backed up and accessible".
+
+[The catalog](retained-results-20261227.json) names every ordinary file of 1 MiB or more that commit
+`9e1aacf053e3d4bd8731f2c879bcf4390c5018d2` tracked under `results/` and `results_preserve/`: **1,786 files,
+14,965,830,344 bytes**. They are no longer tracked. Every file under 1 MiB stays, so receipts, manifests and source
+copies are unchanged: 36,150 files.
+
+The cut is by size, not by the classification above: files that the classifier leaves unresolved or protected are among
+the 1,786. None was edited. The catalog binds each one to its path, Git blob, size, mode and SHA-256, and the archived
+project's scientific status does not change. An archived check that reads one of them needs it restored first.
+
+Two copies exist:
+
+- **Git history.** The files stay in every commit up to the source commit; removing them from the current tree does not
+  shrink history. Restore all, or one run with `--prefix`:
+
+  ```bash
+  python3 tools/retained_artifacts.py restore \
+    --catalog projects/enwiki9/docs/archive-maintenance/retained-results-20261227.json \
+    --root . --fetch --prefix projects/enwiki9/results/RUN_DIRECTORY
+  ```
+
+- **The mesh SSD.** Both folders as tracked at the source commit, all 37,808 ordinary files and 128 links, under
+  `gamma/enwiki9-results-9e1aacf05/` on the `deco-archive` volume, with `MANIFEST.sha256`
+  (SHA-256 `b4fadb8f5a098e4962be305daef193781e07e76d0c625853932974d1d90a31ae`). Every file was checked there against
+  the manifest on 2026-12-27, and the manifest was written from a clean checkout of the source commit.
+
+Default CI rejects re-adding the 1,786 files, including force-added copies. `results_preserve/` is now ignored like
+`results/`.
