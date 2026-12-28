@@ -68,7 +68,18 @@
 
 ## A choice of three for the owner
 
-Nothing waits for the answer. The prices are estimates from measured rates.
+**The owner answered the same evening, in their own words and not with one of the three.** They typed this in another session, and the host read it there:
+
+> T1 is similar, but closer to a usable software result. Its reversible weight transforms are real; the missing proof is that they improve actual tasks over simpler baselines. The latest thought screen tied ordinary inference at 27/32 while taking over twice as long.
+>
+> I'd stop searching for marginal benchmark wins. Finish the frozen reduced-fit result, then focus on one actual Inkling 2 use case: dynamically specialize a running model, improve held-out tasks, and undo the transform exactly. If a tiny external classifier or LoRA wins on quality, cost and latency, retire that candidate.
+
+- **The reduced fit was already finished:** [19 of 32](../intents/SCREEN.md#after-the-last-mark).
+- **The search for a candidate against the three points above ends,** and so do screens of the last six's kind.
+- **The next step is to choose that one use case.** Its plan will name the held-out tasks, the three measures and the rule that retires it.
+- **The words open no sealed file.** The panel below stays closed.
+
+The menu stands below as it was put. The prices are estimates from measured rates.
 
 | Choice | Next test | Price |
 | --- | --- | --- |
