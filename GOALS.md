@@ -17,6 +17,7 @@ a production exception: Gamma owns workspace coordination and recovery, while
 Fawn and Doe own their browser and GPU capabilities. Workspace releases do not
 import research programs.
 
+<!-- goals: from GOALS.json, edit there -->
 ## Desired Outcomes
 
 The [versioned goal contract](projects/algorithm_solver/contracts/algorithm_solver_goals_v2.json)
@@ -56,6 +57,7 @@ learning, G4 specialization, G5 independence and G6 recursive improvement
 in that order, parallelizing independent work without changing frozen tests.
 BITS and `algorithm_solver` remain archived/historical evidence tracks
 unless separately reopened.
+<!-- end goals -->
 
 ## Historical owner priority (2026-10-25)
 
