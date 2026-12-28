@@ -49,6 +49,12 @@ Each of the three claims needs independent evidence.
 
 ## Order of work
 
+**Current direction, from 2026-12-27:** the physical ChemSlot falsifier comes first. New digital searches and economics work are frozen; see [Owner decisions](#owner-decisions). Steps 1 to 4 describe the method and stay on record. They are not the next work for the ChemSlot candidate.
+
+- **Now:** step 5, then step 6, which still needs a qualified laboratory and separate approval. Show that the chemistry can reliably sample unseen inputs, then demonstrate correlated multi-token inference.
+- **Before ordering hardware:** independent review must pass. The [decision record](round2/round2_decision.md) holds the review status.
+- **Economics:** reopen only when there is physical evidence.
+
 1. **Ledger and physical contract.** Fix the workload, output semantics and I/O profile. Record the strongest digital baseline, bottlenecks and a source and status for each ledger input.
 2. **Exact digital models and controls.** Use two independent implementations of the reference and controls on frozen cases. For the equilibrium scaffold, derive conservation, detailed balance and the exact spin marginal on held sparse, non-planar frustrated instances. Check a driven candidate against the specified distribution without assuming it follows equilibrium.
 3. **Kinetics, noise and reset.** Screen held-out instances and seeds for fidelity, mixing, drift, crosstalk, independence, events per independent draw and the cost of reinitialization.
@@ -58,7 +64,7 @@ Each of the three claims needs independent evidence.
 
 ## Finish line
 
-The four stages move forward in this order.
+The four stages move forward in this order. For the ChemSlot candidate, new work on the digital stage is frozen and the physical demo is next; see [Order of work](#order-of-work). The digital stage is not thereby complete.
 
 - **Digital proof.** Two independent implementations agree on frozen, hashed M1 and M2 cases for each claim pursued. Source or flag every ledger entry and select the smallest falsification test.
 - **Qualified physical demo.** Demonstrate the specified physical coupling and core swap, with stochastic evidence where applicable. Establish enrichment and recovery independently if claimed. For the existing scaffold route, measure enrichment and yield before programmed sampling.
@@ -80,6 +86,9 @@ Measure complete input encoding, materials, equipment amortization, energy, para
 - 2026-12-26: "publish the simulators and all your ideas orgsanized concepts". See the [freeze record](README.md#freeze-record) for what that ended, and the [concepts](CONCEPTS.md).
 - 2026-12-26: "this is broad, its not strickyl less, its in any way more calable, efficient, perofmrant, etc". Recorded in [Gates](#gates) above.
 - 2026-12-27: authorized publication of the revised Triangle 6 goals.
+- 2026-12-27, 20:20:50 ET: "But we're reaching diminishing returns. T6 has run 111 waves without demonstrating physical inference. More digital searches won't establish Gate A. I'd freeze this line of investigation after independent replay and redirect T6 toward the inexpensive 16-channel physical ChemSlot falsification experiment. Prove the chemistry can reliably sample unseen inputs first, then demonstrate correlated multi-token inference. Only revisit economics once there is actual physical evidence." From the owner's message in Antigravity session `96835f74-6438-420f-817a-d6a70f4232c2`, step 3946. It is worded as a recommendation. Triangle 6 has worked to it since Wave 112. Recorded in [Order of work](#order-of-work); M1 to M3 are unchanged.
+- 2026-12-27, 20:51:26 ET: "Let’s keep T6 on Wave 112 and make the physical experiment the next milestone." Same session, step 4147.
+- 2026-12-27, 21:21:42 ET: "don't order T6 hardware until independent review passes." Same session, step 4269.
 
 Waiting on the owner:
 
