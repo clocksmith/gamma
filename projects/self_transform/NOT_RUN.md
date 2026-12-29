@@ -48,6 +48,21 @@ Doubtful right answers count as spoiled 2.8 times as often as others, as in [rea
 
 **A second test there did run, and stopped after 12 questions.** [Inkling got 8 right without the examples that a small program had flagged, and 10 with all of them kept](atis_retention/RESULT.md). The next design for G3 should first count what stock Inkling misses among the questions that the change can touch.
 
+**What choosing among lessons could have won: a second audit on paper, 2026-12-29.** None of these trials established a qualifying win. In two of them, question order and the flagged examples, even picking the better recorded answer each time would have missed the target. We have no further design ready to run.
+
+| Test | Its target | What it got | Best known choice in hindsight |
+| --- | --- | --- | --- |
+| [One lesson for each job](lesson_choice/RESULT.md) | 3 more than each way of always keeping one, so 91 of 120, and still ahead without any one job | 86; all six shown: 92 | 97 |
+| [Corrections only](lesson_removal/RESULT.md), a replay on a plain reader | The 104 of 160 that all lessons get, in fewer bytes | 82 | Not known; 114 when at most one lesson is left out for each request |
+| [Mistakes and new answers only](inkling_warp_v16/surprise/RESULT.md) | 128 of 160 later, 371 of all 480, and a quarter less history | 129, 369 and 48.8% less | Not known |
+| [A written guide](inkling_warp_v16/notes/RESULT.md) | The 128 of 160 that all examples get | 119 | Not known |
+| [Question order](inkling_warp_v16/position/RESULT.md) | 136 of 160 | 126 | 131, choosing the order for each field |
+| [Dropping flagged examples](atis_retention/RESULT.md) | 1 ahead on the first 12 | 2 behind: 8 against 10 | A tie at 10 |
+
+The four tests out of 160 use the same later requests, so they aren't four separate jobs. Mistakes remain: 28 of 120 with all six examples shown, and 32 of 160 with the whole history. We don't have a rule that picks the lessons which repair them. A history too long for the prompt is one plausible case, not a condition: in the first row all six examples fit, and the best choice in hindsight still adds 5.
+
+**Before the next design,** ask stock Inkling first, with ordinary retrieval, and reuse those answers as one side of the comparison. How many questions to ask depends on how many the change can reach, on the target, and on the false stop we accept. For long queries like those on ATIS, 12 answers would cost an estimated 32 minutes on Jupiter's processor: the pilot took 0.118 seconds a token and about 7 minutes to start.
+
 ## G4: several adapters on one Inkling, and the SQL LoRA at full cost
 **2026-12-26. Two ideas ended on paper, before any model ran.** Both say that a prompt makes Inkling read more, and an adapter doesn't. We priced that with finished runs.
 
