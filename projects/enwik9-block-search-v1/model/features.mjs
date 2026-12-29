@@ -182,7 +182,7 @@ export function extractFeaturesBatchFromSlices(slices, { binPath = null, include
     .join('\n') + '\n';
 
   const wall0 = process.hrtime.bigint();
-  const res = spawnSync(binary, ['--batch'], {
+  const res = spawnSync(binary, ['--batch-measured'], {
     input: Buffer.from(batchInput, 'utf8'),
     maxBuffer: Math.max(4 * 1024 * 1024, slices.length * 1024),
   });
@@ -198,6 +198,9 @@ export function extractFeaturesBatchFromSlices(slices, { binPath = null, include
   const out = [];
   const fds = new Map();
   const c11AmortizedWallNs = Math.ceil(batchWallNs / slices.length);
+  const nativeUsage = JSON.parse(res.stderr.toString('utf8'));
+  if (!(nativeUsage.cpu_ns > 0 && nativeUsage.rss_bytes > 0))
+    throw new Error('missing native batch resource metrics');
   try {
     for (let i = 0; i < slices.length; i++) {
       const s = slices[i];
@@ -229,11 +232,13 @@ export function extractFeaturesBatchFromSlices(slices, { binPath = null, include
       rec.block_sha256 = blockSha;
       rec.offset = s.offset;
       rec.batch_amortized_c11_wall_ns = c11AmortizedWallNs;
+      rec.batch_c11_cpu_ns = nativeUsage.cpu_ns;
+      rec.batch_c11_rss_bytes = nativeUsage.rss_bytes;
       rec.node_slice_wall_ns = sliceNodeWallNs;
       rec.node_slice_cpu_ns = sliceNodeCpuNs;
       // Full end-to-end feature overhead: amortized C11 spawn+file-read+extract wall + Node read/hash/probe wall
       rec.total_feature_wall_ns = c11AmortizedWallNs + sliceNodeWallNs;
-      rec.total_feature_cpu_ns = rec.extract_cpu_ns + sliceNodeCpuNs;
+      rec.total_feature_cpu_ns = Math.ceil(nativeUsage.cpu_ns / slices.length) + sliceNodeCpuNs;
       out.push(rec);
     }
   } finally {

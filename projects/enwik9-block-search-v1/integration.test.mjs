@@ -4,14 +4,15 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 import { benchmark } from './run.mjs';
+import { binding, comparePortfolios, livePortfolio } from './model/live.mjs';
 import { extractFeaturesBatchFromSlices } from './model/features.mjs';
 import {
-  candidateKey, evaluatePrunedVsExhaustive, fitCostModel, runPrunedBlockSearch,
+  auditCount, candidateKey, evaluatePrunedVsExhaustive, fitCostModel, runPrunedBlockSearch,
 } from './model/cost_model.mjs';
 
 // Exercise real codec labels and native feature extraction without opening
 // any corpus. These test rows confer no evidence of out-of-sample speedup.
-test('MCS1 measurements feed the native features and a disjoint calibration', () => {
+test('MCS1 measurements feed the native features and a disjoint calibration', t => {
   const blockSize = 1024;
   const blocks = Array.from({ length: 128 }, (_, i) => {
     const text = '<id>' + i + '</id>\n[[link' + (i % 13) + ']] {{field|' + 'book '.repeat(i % 7) + '}}\n';
@@ -36,13 +37,16 @@ test('MCS1 measurements feed the native features and a disjoint calibration', ()
       ({ path, offset: i * blockSize, length: blockSize })));
     const featuresByBlock = new Map(features.map(f => [f.block_sha256, f]));
     assert.equal(featuresByBlock.size, 128);
+    assert(features[0].batch_c11_cpu_ns > 0 && features[0].batch_c11_rss_bytes > 0);
     for (const cell of row.trace) {
       assert.equal(featuresByBlock.get(cell.block_sha256).offset, cell.offset);
       assert(cell.cpu_ns > 0 && cell.wall_ns > 0);
     }
     const rows = (start, end) => row.trace.filter(r =>
       r.offset >= start * blockSize && r.offset < end * blockSize);
+    const recipe = { block_size: blockSize, candidates };
     const model = fitCostModel({
+      portfolioBinding: binding(row.runtime, recipe),
       trainRows: rows(0, 60), calRows: rows(60, 112), featuresByBlock,
     });
     assert(Object.values(model.arms).every(a => a.calibrated));
@@ -54,6 +58,25 @@ test('MCS1 measurements feed the native features and a disjoint calibration', ()
     assert.equal(report.blocks, 16);
     assert.equal(report.exhaustive_evals, 48);
     assert.equal(report.audited_count, Math.ceil(report.pruned_skipped / 10));
+    const held = data.subarray(112 * blockSize);
+    const policy = JSON.stringify(model);
+    const screened = livePortfolio(held, recipe, policy);
+    const exhaustive = livePortfolio(held, recipe);
+    assert.deepEqual(exhaustive.choices, row.best.choices.slice(112));
+    const comparison = comparePortfolios(exhaustive, screened);
+    assert(comparison.skipped > 0, 'exercise actual pruning');
+    assert.equal(comparison.audited, Math.ceil(comparison.skipped / 10));
+    assert.equal(comparison.blocks, 16);
+    assert.equal(comparison.skipped, report.pruned_skipped);
+    assert.equal(comparison.audited, report.audited_count);
+    assert.equal(auditCount(290, 0.1), 29);
+    assert.equal(auditCount(291, 0.1), 30);
+    t.diagnostic('Generated fixture only ' + JSON.stringify(comparison));
+    assert.equal(comparison.winner_recall, report.winner_recall);
+    assert(comparison.wall_speedup > 0 && comparison.cpu_speedup > 0);
+    assert.throws(() => comparePortfolios(exhaustive, { ...screened, audited: [] }));
+    assert.throws(() => livePortfolio(data.subarray(0, blockSize), recipe, policy), /overlaps/);
+    assert.throws(() => livePortfolio(held, { ...recipe, block_size: 2048 }, policy), /drift/);
     // Force an exhaustive pass through the model to check tie handling
     // independently against the indices already verified on the wire.
     for (let i = 112; i < 128; i++) {

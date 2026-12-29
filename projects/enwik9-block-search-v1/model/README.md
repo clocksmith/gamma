@@ -26,3 +26,25 @@ use synthetic data only.
 Run `node --test model/test_model.mjs integration.test.mjs` from the parent
 directory. The integration fixture supplies real compression timings,
 integer payload sizes and matching feature records for 128 generated blocks.
+
+## Live fixture
+
+`live.mjs` takes an in-memory buffer and one ordered portfolio. With a
+model it measures the predicted leaders, then runs every remaining arm
+whose lower bound could beat the best measured leader. The selection uses
+only the first batch to set the threshold. The offline simulation uses the
+same two batches and audit sample size. A measured run governs any speed claim.
+
+The model binds the training recipe and codec runtime. Each block digest
+must be absent from training and calibration. The selector writes the
+archive before it measures sampled skips. It then decodes through the
+original MCS1 decoder. Only the comparison step sees both sets of results.
+It checks every measured payload hash, skipped set, audit count, exact
+winner index and archive cost. The synthetic test prints measured timings.
+
+CPU time adds driver CPU and each worker's process counter through
+response emission. The memory estimate adds peak driver RSS to the larger
+of the sequential native and Python worker peaks. A blind protocol must
+also cover shutdown and resource use by any build or training steps.
+A separate reviewer must reproduce the discarded-pair audit. No sealed
+range is opened by the tests.

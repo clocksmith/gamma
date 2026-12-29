@@ -1,3 +1,6 @@
+#if defined(__APPLE__)
+#define _DARWIN_C_SOURCE
+#endif
 #define _POSIX_C_SOURCE 200809L
 
 #include <errno.h>
@@ -7,6 +10,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
+#include <sys/resource.h>
 
 static uint64_t now_ns(clockid_t clk) {
   struct timespec ts;
@@ -453,6 +457,20 @@ int main(int argc, char **argv) {
       return 1;
     }
     print_json(&feat);
+    return 0;
+  }
+
+  if (argc == 2 && strcmp(argv[1], "--batch-measured") == 0) {
+    int status = run_batch();
+    if (status != 0) return status;
+    struct rusage usage;
+    if (fflush(stdout) != 0 || getrusage(RUSAGE_SELF, &usage) != 0) return 1;
+    unsigned long long peak = (unsigned long long)usage.ru_maxrss;
+#ifndef __APPLE__
+    peak *= 1024ULL;
+#endif
+    fprintf(stderr, "{\"cpu_ns\":%llu,\"rss_bytes\":%llu}\n",
+            (unsigned long long)now_ns(CLOCK_PROCESS_CPUTIME_ID), peak);
     return 0;
   }
 

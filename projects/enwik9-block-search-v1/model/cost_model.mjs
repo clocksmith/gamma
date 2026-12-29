@@ -257,6 +257,7 @@ export function fitCostModel({
   trainRows,
   calRows,
   featuresByBlock,
+  portfolioBinding = null,
   config = {},
 }) {
   if (!Array.isArray(trainRows) || trainRows.length === 0) {
@@ -283,6 +284,7 @@ export function fitCostModel({
   if (!(safetyMargin >= 0 && safetyMargin < 1)) {
     throw new Error(`safetyMargin must be in [0, 1) (conservative), got ${safetyMargin}`);
   }
+  if (!Number.isSafeInteger(minEvalArms) || minEvalArms < 1) throw new Error('invalid anchor count');
   if (!(auditRate >= 0 && auditRate <= 1)) {
     throw new Error(`auditRate must be in [0, 1], got ${auditRate}`);
   }
@@ -426,8 +428,12 @@ export function fitCostModel({
   }
 
   const schemaInfo = featureSchemaIdentity({ includeProbe });
+  if (portfolioBinding !== null && !/^[0-9a-f]{64}$/.test(portfolioBinding)) {
+    throw new Error('invalid codec and recipe digest');
+  }
   const body = {
     schema: COST_MODEL_SCHEMA,
+    portfolio_binding: portfolioBinding,
     stream_mode: 'independent_block',
     independent_block_only: true,
     feature_schema: schemaInfo,
@@ -547,7 +553,14 @@ export function computeFeatureShiftZ(model, featureRecords) {
   };
 }
 
-// Deterministic hash-based uniform in [0, 1) for pre-committed discarded-arm auditing.
+export function auditCount(n, rate) {
+  if (!Number.isSafeInteger(n) || n < 0 || !Number.isFinite(rate) || rate < 0 || rate > 1)
+    throw new Error('invalid audit sample');
+  // Avoid rounding an exact multiple of ten up to an extra sample.
+  return rate === 0.1 ? Math.ceil(n / 10) : Math.ceil(n * rate);
+}
+
+// Draw a reproducible rank in [0, 1) for discarded-arm auditing.
 export function deterministicAuditDraw(auditSeed, blockSha256, candKey) {
   const h = crypto
     .createHash('sha256')
@@ -603,6 +616,7 @@ export function runPrunedBlockSearch({
   const inferWall0 = process.hrtime.bigint();
   const inferCpu0 = process.cpuUsage();
 
+  if (!Number.isSafeInteger(minEvalArms)) throw new Error("invalid anchor count");
   const ranked = candidates.map((candidate, armIdx) => {
     const pred = predictArmForBlock(model, featureRecord, candidate);
     return { candidate, armIdx, pred };
@@ -621,6 +635,8 @@ export function runPrunedBlockSearch({
   const inferCpuNs = (inferCpuDelta.user + inferCpuDelta.system) * 1000;
 
   let bestExactBytes = Infinity;
+  // Match live.mjs. Only measurements from the first batch set the cutoff.
+  let anchorBytes = Infinity;
   let bestArmIdx = -1;
   let bestKey = null;
   let evaluatedCount = 0;
@@ -631,7 +647,8 @@ export function runPrunedBlockSearch({
 
   for (let i = 0; i < ranked.length; i++) {
     const item = ranked[i];
-    const mustEval = i < minEvalArms || !shouldPruneArm(item.pred, bestExactBytes, safetyMargin);
+    if (i === minEvalArms) anchorBytes = bestExactBytes;
+    const mustEval = i < minEvalArms || !shouldPruneArm(item.pred, anchorBytes, safetyMargin);
 
     if (mustEval) {
       const res = evaluateCandidate(item.candidate, item.armIdx);
@@ -659,7 +676,7 @@ export function runPrunedBlockSearch({
         candidate: item.candidate,
         candidate_key: item.pred.candidate_key,
         pred: item.pred,
-        pruned_against_best_bytes: bestExactBytes,
+        pruned_against_best_bytes: anchorBytes,
         audit_draw: u,
         audited: false,
       });
@@ -667,9 +684,9 @@ export function runPrunedBlockSearch({
   }
 
   // Exact-ceil deterministic audit selection on this block when auditRate > 0:
-  // guarantees audited.length === Math.ceil(pruned.length * auditRate) deterministically.
+  // guarantees audited.length === auditCount(pruned.length, auditRate) deterministically.
   if (auditRate > 0 && pruned.length > 0) {
-    const targetAuditCount = Math.ceil(pruned.length * auditRate);
+    const targetAuditCount = auditCount(pruned.length, auditRate);
     const orderedForAudit = [...pruned].sort((a, b) => {
       if (a.audit_draw !== b.audit_draw) return a.audit_draw - b.audit_draw;
       return a.candidate_key.localeCompare(b.candidate_key);
@@ -856,7 +873,7 @@ export function evaluatePrunedVsExhaustive({
   }
 
   // Exact slice-level deterministic discarded-arm audit: ceil(pruned_total * auditRate)
-  const expectedAuditCount = auditRate > 0 ? Math.ceil(allPrunedAcrossSlice.length * auditRate) : 0;
+  const expectedAuditCount = auditRate > 0 ? auditCount(allPrunedAcrossSlice.length, auditRate) : 0;
   allPrunedAcrossSlice.sort((a, b) => {
     if (a.audit_draw !== b.audit_draw) return a.audit_draw - b.audit_draw;
     if (a.block_sha256 !== b.block_sha256) return a.block_sha256.localeCompare(b.block_sha256);
