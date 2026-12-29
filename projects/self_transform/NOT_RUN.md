@@ -44,6 +44,8 @@ Doubtful right answers count as spoiled 2.8 times as often as others, as in [rea
 
 **First test, on paper.** Fix a useful net gain `g` in whole correct queries. Among `N` checked development requests, count those whose individual conventions each recur in independent earlier examples but whose combination never appears there. Fewer than `g` such requests rules out earning that gain from new combinations alone. An affordable template matcher scoring above `N - g` rules out that gain anywhere on this panel. **What reopens it.** Such a set of requests. We found none in our published panels.
 
+**The first test ran the same day on a public set, ATIS. No model ran.** [By our two definitions, even a perfect model would end within three questions of the bar](atis_supply/RESULT.md): a cheap program leaves 22 or 23 new combinations wrong, where 25 are needed. If only answers with rows count, it leaves 21 or 22, or 23 if either definition is enough, and 22 are needed. So we don't buy a model run for new combinations alone. The set isn't used up: that program still misses 123 of 463 questions.
+
 ## G4: several adapters on one Inkling, and the SQL LoRA at full cost
 **2026-12-26. Two ideas ended on paper, before any model ran.** Both say that a prompt makes Inkling read more, and an adapter doesn't. We priced that with finished runs.
 
