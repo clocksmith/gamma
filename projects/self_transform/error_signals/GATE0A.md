@@ -48,7 +48,7 @@ Matched CPU vs GPU pairs (all four taped ratios span **2.62x–4.41x**):
 **Exclusions and unmeasured inputs (`feasibility unknown`):**
 - `Bench.alone` ([device_answers.py](../lora_function/device_answers.py)) times only `shared.serve(...)` and excludes model loading (`150 s` measured on CPU in [closed_thoughts/PLAN.md](../closed_thoughts/PLAN.md); GPU load + HIPRTC compile is unmeasured separately and treated as a `>= 150 s` planning assumption), prompt prep, `shared.qualify`/`warm`, replay (`--again`), calibration, and marking.
 - [record.py](record.py)'s extra two early output-head projections (`pass1`, `pass2`) and `states.f16` host copy (`73,728 B`/answer; full per-token f16 tape `4,608 B`/token) are unmeasured on GPU; priced with a `+0%` to `+20%` sensitivity band.
-- In `run4-room`, 3–4 lanes at window `4,641` fit in `30.6–33.5 GiB` (`device.py` pre-allocates full-window cache at `393,216 B`/pos/lane); this shows 3–4 lanes fit, not a hard maximum for stock or `record.py`.
+- In `run4-room` at 4,641 positions, the tested 3–4 lanes recorded `30.56–32.52 GB` allocated and `31.55–33.56 GB` reserved (decimal `GB`, matching `quick.py`/`device_answers.py`; `device.py` pre-allocates full-window cache at `393,216 B`/pos/lane); this shows 3–4 lanes fit, not a hard maximum for stock or `record.py`.
 
 ## 2. Direct review-budget sensitivity (no "exact N from AUC")
 
