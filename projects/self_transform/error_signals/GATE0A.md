@@ -4,7 +4,7 @@ Headroom check: Zero unscreened public saved-state archives in Gamma meet G1's r
 # Gate 0A: read-only feasibility, GPU timing, and review-budget audit
 
 **Status: stop spending (`0` model runs, `0` fetches, `0` leases).**
-No cleared disposable offline code-execution grader is available, the GPU runner remains uncleared (`gap = 0.07910 > 0.05` in `taught-back-stock-taught`, with `diagnosis` listing position `[2495]`), and no affordable powered design is established. **G1–G3 stay open**; G4 (`r2b4`) remains frozen and Gate 0B (46 WGSL commits) remains deferred.
+No disposable offline code-execution grader is built or cleared, the GPU runner remains uncleared (`gap = 0.07910 > 0.05` in `taught-back-stock-taught`, with `diagnosis` listing position `[2495]`), and no affordable powered design is established. **G1–G3 stay open**; G4 (`r2b4`) remains frozen and Gate 0B (46 WGSL commits) remains deferred.
 
 - **Gamma pin:** `origin/main` `609d3f70bfee7d5cf8aaf35ff1c150c7fcaed883`
 - **Calculator:** [gate0a_calc.py](gate0a_calc.py) (zero external dependencies; verifies the SHA-256 of [gpu-answers.jsonl](../lora_function/evidence/gpu-answers.jsonl) before computing tables).
@@ -113,7 +113,7 @@ High shared non-errors ($O_{\text{set}} > B$) compress $K - O_{\text{set}}$ dire
 
 ### G1(b): finished-thought coding / MBPP — `BLOCKED`
 
-- **Hard blocker — no disposable offline code-execution grader:** Per [AUDIT.md](AUDIT.md), running untrusted generated code requires a disposable networkless, credential-free machine/sandbox; none is provisioned or cleared.
+- **Hard blocker — no built or cleared disposable offline code-execution grader (corrected 2026-12-29):** The first check covered two machines. A wider one found hardware that could host a disposable grader. None is built or cleared. Containers share the host's kernel, so they don't meet [AUDIT.md](AUDIT.md)'s requirement (*"disposable machine without network, host files or credentials"*) by themselves. The gate and the cost blocker are unchanged.
 - **Unmeasured inputs (`feasibility unknown`):** Stock Inkling's finished-thought silent-miss rate on MBPP (excluding open syntax/compile/exception misses), baseline $B$, overlaps $(O_{\text{set}}, O_{\text{err}})$, and GPU `record.py` overhead.
 - **Supply check (MBPP = 974 tasks):** Disjoint capacity depends on both net gain and discordance — both illustrative MBPP rows below have the same net gain (`+10% K`) with different discordance: at `0.15 vs 0.05`, confirmation needs `536` independent tasks (leaving `238` after a `200`-task screen), whereas at `0.20 vs 0.10`, confirmation (`796`) plus a `200`-task screen already exceeds `974` before any probe-training split or clustering.
 - **Cost ledger (omits probe-training split cost and grader setup cost):** Compact MBPP uses [AUDIT.md](AUDIT.md)'s `97.2 s/Q` CPU (`5.4 h / 200` before load/replay/mark); real commits separate `150 s` load from [small_changes/FROZEN.md](../small_changes/FROZEN.md)'s `6,242 s` for 10 requests (`609.2 s/Q` excl. load):
@@ -128,9 +128,9 @@ High shared non-errors ($O_{\text{set}} > B$) compress $K - O_{\text{set}}$ dire
 
 ### G2 and G3 check (bounded to reviewed work)
 
-- **G2 (Intervention):** No qualifying comparison was identified among those reviewed in [second_model/AUDIT.md](../second_model/AUDIT.md) (`helper_screen` thinking `0.0%–0.4%`, Spider SQL `3.8%`, `consultation` `3.8%`, and [house_rules/RESULT.md](../house_rules/RESULT.md#L37) `0%` accuracy headroom; note the yes/no sets did not measure thought, and requiring room `>= 2x` target lead is a heuristic).
-- **G3 (Learning):** [house_rules/G3-SCREEN.md](../house_rules/G3-SCREEN.md) stopped one rulebook screen at Step 0 (`23.06/32` vs stop at `20`), and [NOT_RUN.md](../NOT_RUN.md) closed two earlier designs; no ready corpus and comparison was found among those reviewed.
+- **G2 (Intervention):** No qualifying comparison was identified among published records in [second_model/AUDIT.md](../second_model/AUDIT.md) (`helper_screen` thinking `0.0%–0.4%`, Spider SQL `3.8%`, `consultation` `3.8%`, [house_rules/RESULT.md](../house_rules/RESULT.md#L37) `0%` accuracy headroom, `wgsl/prompts` at most `5/64 = 7.8%` over a thought, and `wgsl/programs` at most `1/32` over compiler routing with `>= 4` calls and at most `3/32` below that; note the yes/no sets did not measure thought, and requiring room `>= 2x` target lead is a heuristic).
+- **G3 (Learning):** [house_rules/G3-SCREEN.md](../house_rules/G3-SCREEN.md) stopped one rulebook screen at Step 0 (`23.06/32` vs stop at `20`), and [NOT_RUN.md](../NOT_RUN.md) closed two earlier designs and records the `lesson_removal/report.json` single-omission ceiling (`104 + 10 = 114/160` vs `120` retrieval / `128` full history on that plain advisory reader only); no ready corpus and comparison was found among published records.
 
 ## 4. Conclusion
 
-No cleared disposable offline code-execution grader exists, the GPU runner remains uncleared (`0.07910 > 0.05` in `taught-back-stock-taught`, with `diagnosis` listing `[2495]`), and no affordable powered design is established for G1(a) or G1(b). **G1–G3 stay open with zero model compute spent**; G4 remains frozen and Gate 0B deferred.
+No disposable offline code-execution grader is built or cleared, the GPU runner remains uncleared (`0.07910 > 0.05` in `taught-back-stock-taught`, with `diagnosis` listing `[2495]`), and no affordable powered design is established for G1(a) or G1(b). **G1–G3 stay open with zero model compute spent**; G4 remains frozen and Gate 0B deferred.

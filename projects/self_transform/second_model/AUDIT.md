@@ -30,3 +30,9 @@ We counted this on answers that exist already, without running a model. [The scr
 3. **A helper that costs clearly more than a thought of Inkling's own.** Otherwise thinking for itself, or asking always, is the rival to beat.
 
 **What a thought is worth on SQL, added on 2026-12-25.** With looked-up examples there was no net gain: 104 of 128 right with it and 104 without, for 11 times the tokens written ([round 2 of the SQL skill](../lora_function/quick/sql/RESULT2.md)). Each way is right on 7 questions where the other is wrong, so a perfect choice between them could gain 5.5%. That is an upper limit, and part of it is luck.
+
+**Published generative and repair records checked, added 2026-12-29.** We found no further paired outputs to count in the published studies listed here: `wgsl/`, `weak_spots/`, `house_rules/`, `verse/`, `odd_one_out/`, `brief/` and `lora_function/quick/sql/`. Counting headroom directly against stock Inkling's own thought and cheap local fallbacks:
+
+- [WGSL logic repair (`wgsl/prompts`)](../wgsl/prompts/RESULT.md): stock with a free thought already solves 59 of 64 (92.2%), leaving **at most 5 of 64 (7.8%)** over a thought.
+- [Whole WGSL compute shaders (`wgsl/programs`)](../wgsl/programs/RESULT.md) and [second try](../wgsl/second_try/RESULT.md): stock with a free thought solves 21 of 32 (7 broken, 4 cut, 0 finished compiling-wrong) and the better recorded fresh draw on the 11 small-test failures reaches 27 of 32 (5 misses: 4 non-compiling, 1 compiling-wrong), leaving **at most 1 of 32 over compiler routing with four or more calls, and at most 3 of 32 below that** (assuming a perfect helper, one fixed reply per request, whole answers taken or left, the same local retry cost, and a budget counted in calls).
+- **Scope:** published records only; sealed reserves remain closed and untouched.

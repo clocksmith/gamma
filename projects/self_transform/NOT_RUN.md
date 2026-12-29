@@ -34,6 +34,8 @@ Doubtful right answers count as spoiled 2.8 times as often as others, as in [rea
 
 **What would reopen it.** A real job with hundreds of checked answers, whose rules depend on meaning. For example: people in capitals, places as stored. Or lessons kept in the weights and not as text, which no plan here has looked at.
 
+**Single-omission ceiling on existing advisory records, added 2026-12-29.** In [lesson_removal/report.json](lesson_removal/report.json) (SHA-256 `dd81551bd4b364b258e599048cd771e64d9f743d1e1a7b7a93603df4dfaa9fc3`), the 32 single-lesson loss events (16 confirmations, 16 corrections) affect 10 distinct requests (`j01-08`, `j01-18`, `j02-10`, `j03-22`, `j04-05`, `j05-15`, `j07-24`, `j12-19`, `j18-16`, `j19-09`). Even an oracle removing the best single lesson per request reaches at most `104 + 10 = 114` of 160, below 120 for [four retrieved examples](inkling_warp_v16/RETRIEVE.md) and 128 for [the full history](inkling_warp_v16/CACHE.md). **Scope:** one omission per request on that plain advisory reader only; it says nothing about joint removal, prompt edits, or weight edits.
+
 ## G4: several adapters on one Inkling, and the SQL LoRA at full cost
 **2026-12-26. Two ideas ended on paper, before any model ran.** Both say that a prompt makes Inkling read more, and an adapter doesn't. We priced that with finished runs.
 
