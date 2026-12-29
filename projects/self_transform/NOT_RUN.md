@@ -175,6 +175,22 @@ These are the longest thoughts that fit, in tokens, with a whole file in a reque
 
 **What reopens it.** A costed design that can resolve gains this small, or marked answers with saved states that already exist. The idea isn't refuted. A later read-only feasibility check ([Gate 0A](error_signals/GATE0A.md)) re-verified both this trivia candidate and finished-thought coding / MBPP against GPU parity (`LIMIT = 0.05`, uncleared), review-budget sensitivity, and full-lifecycle costs, keeping the spending stop in place.
 
+**2026-12-29. STOP on the costed multi-budget redesign. No model ran and nothing was fetched.** [The synthetic fit check](error_signals/facts_fit.py) ([output](error_signals/evidence/facts_fit.txt)) replaces the single 25% review share with the average of catches over four shares fixed beforehand (10, 20, 30 and 40%, with no observed loss at 25%). A pass would not by itself prove a win at 25%.
+
+**Why it still stops: two scenarios, and nobody has measured which is nearer to Inkling.** With an ideal `+.030` AUC gain over a known ordinary score (0.75 AUC, 35% wrong), the outcome depends on how much of the error signal the 64 kept directions hold:
+
+- **If the 64 kept directions hold all of the signal:** fitted on 1,500 answers (30 subjects), the realized gain is `+.0188`, and the full confirmation rule (exact paired subject sign-flip test at `p <= .05`, leave-one-subject-out stability, pooled lead over ordinary and four weaker rivals, and no loss at 25%) passes **68.3%** of the time on 1,600 unseen answers and **92.1%** on 3,200. At 1,600 the two equal-performance controls passed **4.2%** and **4.5%**, and unfitted ideal scores passed **84.7%**. The sign-flip test assumes independent, symmetric subject differences when there is no gain.
+- **If the signal lies in no favoured direction:** choosing 64 directions by PCA variance on two 2,304-wide states (as [signals.py](error_signals/signals.py) does) keeps **1.64%** of the signal energy, and the rule passes **1.05%** of the time on 1,600 answers and **0.95%** on 3,200 (**2.0%** and **3.5%** even with the true projected direction).
+- **The one-hour pilot (360 answers, 12 subjects) cannot settle where Inkling lies:** even when the 64 directions hold all of the signal, `+.030` shrinks to `+.0081` and passes **43.3%** of the time, against **28.1%** when two fitted scores are equally good (**9.3%** at zero signal).
+
+These are scenarios and not bounds on Inkling. Paying for the full run would be a bet on that unknown. This does not show the test is impossible or that knowing the direction beforehand is necessary.
+
+**Prices for fixed counts** (not minimums; three disjoint splits at [Gate 0A](error_signals/GATE0A.md)'s 55 steps a request): **6.61**, **8.53**, and **12.37** processor hours for 2,660, 3,460, and 5,060 answers (360 pilot + 1,500 fit + 800, 1,600, or 3,200 confirmation), or **11.43** hours for 1,500 fit and 3,200 confirmation without the pilot.
+
+*Limits.* Made-up Gaussian scores with a known ordinary score, fixed shrinkage tuned for `+.030`, and 64 whitened coordinates holding all signal in one direction before the PCA check; kinder than raw model states, and neither alias noise nor runtime is simulated.
+
+**What reopens it (updated 2026-12-29).** A costed design able to resolve small gains, or existing marked answers with saved states. For this PCA design, independent evidence about how much error signal survives projection would inform that estimate.
+
 ## G1: superseded values in real code
 **2026-12-27. Stopped on supply by a free count. No model ran.**
 

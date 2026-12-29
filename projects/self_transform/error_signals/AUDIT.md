@@ -78,6 +78,7 @@ Two other things have found more, and neither is an internal signal:
 - **None of the published numbers estimates what G1 needs:** extra catches at a fixed number of reviews, over a fit of all ordinary numbers.
 - **The simulation makes no fit,** and its answers are independent within a subject. A real screen would see less.
 - **A pass on fresh trivia could have supported G1 for such questions.** So this is a decision about cost and says nothing against the idea.
+- **2026-12-29 multi-budget check (`STOP`):** [facts_fit.py](facts_fit.py) ([output](evidence/facts_fit.txt)) and [NOT_RUN.md](../NOT_RUN.md#g1-facts-from-memory) extend this check to four review shares (10, 20, 30 and 40%) with a fitted probe and PCA variance selection; spending stays stopped because nobody has measured how much of Inkling's error signal the kept directions hold. Two scenarios: all of it (68.3% and 92.1% pass at 1,600 and 3,200 confirmation answers; 8.53 and 12.37 processor hours, or 11.43 without the pilot), or 1.64% of it (1.05% and 0.95% pass).
 
 ## Superseded values in real code: stopped on supply
 
@@ -109,6 +110,8 @@ One of these:
 
 - a costed design that can resolve gains as small as these, or
 - marked answers with saved states that already exist, so that a screen is cheap.
+
+For [the PCA design of 2026-12-29](../NOT_RUN.md#g1-facts-from-memory), independent evidence about how much error signal survives projection would inform that estimate.
 
 ## What counts as G1
 
