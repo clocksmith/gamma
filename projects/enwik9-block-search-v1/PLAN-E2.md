@@ -3,7 +3,7 @@ Headroom — [H1](H1.json) took 369.54 seconds after exact reuse. A further thre
 
 # E2 proposal for independent review
 
-Only the synthetic tests have run. Keep H2 unopened until a separate
+Keep H2 unopened until a separate
 training receipt, frozen model and measured cost budget exist. Retain all
 E1b results. The smaller blocks and fixed portfolio below define a new
 comparison. Run its own exact memoized control.
@@ -25,11 +25,11 @@ candidate defaults for all other fields.
 | 2 | raw | bz2 | 9 |
 | 3 | raw | lzma | 6 |
 | 4 | raw | lzma | 99 |
-| 5 | tokens, 32 | lzma | 6 |
+| 5 | tokens, 64 | lzma | 6 |
 | 6 | tokens, 64 | lzma | 99 |
 | 7 | field_demux | lzma | 99 |
 
-Measure at most 1,536 training pairs and 640 calibration pairs. Fit one
+For the formal model, measure at most 1,536 training pairs and 640 calibration pairs. Fit one
 ridge model per candidate with penalty 1, training-only standardization,
 all C11 features and a level-1 raw DEFLATE probe. Predict payload bits
 per byte and log wall time per byte. Calibrate a one-sided bound on the
@@ -71,3 +71,33 @@ CPU and elapsed time over the matched exact search. Report misses, bytes
 lost, empirical coverage, discarded sample and peak memory. No retries.
 A miss blocks promotion and leaves H3 sealed. A pass concerns search
 cost only. E3 still requires a separately verified complete size gain.
+
+## Development stop before formal calibration
+
+The eight-arm control includes both C0 and H1 winner families. Retain
+this comparison even if a wider portfolio would show a larger speedup.
+The pilot uses only the 12 MiB set aside for training. It has its own
+internal split, frozen before the first read.
+
+| Internal role | Start | End | Blocks | Maximum candidate encodes |
+| --- | ---: | ---: | ---: | ---: |
+| Fit | 10485760 | 16777216 | 96 | 768 |
+| Calibrate | 22020096 | 26214400 | 64 | 512 |
+| Screen | 26214400 | 28311552 | 32 | 256 including audit |
+| Exact control | 26214400 | 28311552 | 32 | 256 |
+
+Use the recipe and policy above, with internal calibration rank 64 of 64.
+Run the live policy first, then the exact control. Include features, codec
+calls, audit, serialization and decode in the paired timing. Report the
+separate training and total costs. Require 32 of 32 exact indices, growth
+at most 0.05%, at least 10% sampled skips, at least 3x lower CPU and elapsed
+time, no more than 2 GiB and 20 minutes for the whole pilot. A miss stops
+the experiment before formal calibration. A pass allows planning the
+formal run only. No result on this pilot counts as blind H2 evidence.
+
+Run the pilot with `/usr/bin/time -lp node pilot.mjs M2_TRAIN` on macOS.
+Preserve the outer timer's wall, user, system and peak memory counters
+alongside the JSON receipt. Exit 2 records an infeasible pilot. The
+formal freeze must bind this plan, the runner, bridge, search, all model
+sources, compiled binary, feature identity, portfolio binding and trained
+model. Winner retention counts every block position.

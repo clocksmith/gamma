@@ -8,7 +8,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { canonical, digest, loadCells, plan, uvar } from '../search.mjs';
 import {
-  auditCount, candidateKey, deserializeCostModel, deterministicAuditDraw,
+  auditCount, candidateKey, compareText, deserializeCostModel, deterministicAuditDraw,
   predictArmForBlock, shouldPruneArm,
 } from './cost_model.mjs';
 import { extractFeaturesBatchFromSlices } from './features.mjs';
@@ -29,7 +29,7 @@ function wireForWinners(length, recipe, blocks, winners) {
 
 export const binding = (runtime, recipe) => digest(canonical({ runtime, recipe }));
 
-function execute(dir, data, recipe, policy) {
+function execute(dir, data, recipe, policy, binPath, budget) {
   const started = performance.now();
   const cpu = process.cpuUsage();
   const file = join(dir, 'slice.bin');
@@ -38,8 +38,10 @@ function execute(dir, data, recipe, policy) {
   let workerCpu = 0;
   let workerPeak = 0;
   function work(command, input) {
+    const timeout = Math.ceil(budget - (performance.now() - started));
+    assert(timeout > 0, 'portfolio budget exhausted');
     const result = spawnSync('python3', ['-I', '-B', bridge, command], {
-      cwd: dir, encoding: 'utf8', input: JSON.stringify(input), timeout: 300000, maxBuffer: 8 << 20,
+      cwd: dir, encoding: 'utf8', input: JSON.stringify(input), timeout, maxBuffer: 8 << 20,
     });
     if (result.error) throw result.error;
     assert.equal(result.status, 0, result.stderr || result.signal);
@@ -69,7 +71,7 @@ function execute(dir, data, recipe, policy) {
       assert(!seen.has(block_sha256), 'evaluation block overlaps training or calibration');
       return { offset, length: block_bytes, block_sha256, path: file };
     });
-    features = extractFeaturesBatchFromSlices(slices, { includeProbe: model.config.includeProbe });
+    features = extractFeaturesBatchFromSlices(slices, { binPath, includeProbe: model.config.includeProbe });
     workerCpu += features[0].batch_c11_cpu_ns;
     workerPeak = Math.max(workerPeak, features[0].batch_c11_rss_bytes);
   }
@@ -131,8 +133,8 @@ function execute(dir, data, recipe, policy) {
   // Freeze the output before the audit. Even a missed winner cannot change it.
   writeFileSync(join(dir, 'memo-0'), wire);
   const audit = skipped.sort((a, b) => a.draw - b.draw ||
-    lookup.get(a.key).block_sha256.localeCompare(lookup.get(b.key).block_sha256) ||
-    a.pred.candidate_key.localeCompare(b.pred.candidate_key))
+    compareText(lookup.get(a.key).block_sha256, lookup.get(b.key).block_sha256) ||
+    compareText(a.pred.candidate_key, b.pred.candidate_key))
     .slice(0, auditCount(skipped.length, model?.config.auditRate ?? 0));
   encode(audit.map(a => a.key));
   const misses = audit.filter(({ block, index, key }) => {
@@ -142,6 +144,7 @@ function execute(dir, data, recipe, policy) {
   });
   assert.equal(work('verify', 1), 1);
   assert.equal(trace.length, jobs.length - skipped.length + audit.length);
+  assert(performance.now() - started <= budget, 'portfolio budget exhausted');
   const usage = process.cpuUsage(cpu);
   return {
     binding: binding(runtime, recipe), input_sha256: digest(data), choices, trace,
@@ -156,11 +159,11 @@ function execute(dir, data, recipe, policy) {
 
 // Synthetic integration and development only. Authorization to read corpus
 // ranges belongs to the run protocol, so this module takes an in-memory buffer.
-export function livePortfolio(data, recipe, policy = null) {
+export function livePortfolio(data, recipe, policy = null, { binPath = null, budget = 1200000 } = {}) {
   assert(Buffer.isBuffer(data) && data.length > 0);
   const dir = mkdtempSync(join(tmpdir(), 'e2-portfolio-'));
   try {
-    return execute(dir, data, recipe, policy);
+    return execute(dir, data, recipe, policy, binPath, budget);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

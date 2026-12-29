@@ -553,6 +553,8 @@ export function computeFeatureShiftZ(model, featureRecords) {
   };
 }
 
+export const compareText = (a, b) => a < b ? -1 : a > b ? 1 : 0;
+
 export function auditCount(n, rate) {
   if (!Number.isSafeInteger(n) || n < 0 || !Number.isFinite(rate) || rate < 0 || rate > 1)
     throw new Error('invalid audit sample');
@@ -689,7 +691,7 @@ export function runPrunedBlockSearch({
     const targetAuditCount = auditCount(pruned.length, auditRate);
     const orderedForAudit = [...pruned].sort((a, b) => {
       if (a.audit_draw !== b.audit_draw) return a.audit_draw - b.audit_draw;
-      return a.candidate_key.localeCompare(b.candidate_key);
+      return compareText(a.candidate_key, b.candidate_key);
     });
     for (let j = 0; j < targetAuditCount; j++) {
       const rec = orderedForAudit[j];
@@ -876,8 +878,8 @@ export function evaluatePrunedVsExhaustive({
   const expectedAuditCount = auditRate > 0 ? auditCount(allPrunedAcrossSlice.length, auditRate) : 0;
   allPrunedAcrossSlice.sort((a, b) => {
     if (a.audit_draw !== b.audit_draw) return a.audit_draw - b.audit_draw;
-    if (a.block_sha256 !== b.block_sha256) return a.block_sha256.localeCompare(b.block_sha256);
-    return a.candidate_key.localeCompare(b.candidate_key);
+    if (a.block_sha256 !== b.block_sha256) return compareText(a.block_sha256, b.block_sha256);
+    return compareText(a.candidate_key, b.candidate_key);
   });
   for (let i = 0; i < expectedAuditCount; i++) {
     const item = allPrunedAcrossSlice[i];

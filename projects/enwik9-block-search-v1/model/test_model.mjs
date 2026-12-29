@@ -14,6 +14,7 @@ import {
 } from './features.mjs';
 import {
   assertIndependentBlockMode,
+  auditCount,
   candidateKey,
   conformalQuantile,
   deserializeCostModel,
@@ -319,7 +320,7 @@ test('end-to-end Ridge + one-sided split-conformal LCB pruning & exact ceil(10%)
   // Exact ceil(10%) audit count invariant!
   assert.equal(
     report.audited_count,
-    Math.ceil(report.pruned_skipped * 0.10),
+    auditCount(report.pruned_skipped, 0.10),
     `audited_count must equal ceil(10% of pruned_skipped): got ${report.audited_count} vs ceil(${report.pruned_skipped} * 0.10)`,
   );
   assert.ok(report.eval_reduction_ratio > 1.5, `expected meaningful eval reduction, got ${report.eval_reduction_ratio}`);
