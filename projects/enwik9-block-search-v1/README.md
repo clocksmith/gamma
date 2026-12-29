@@ -70,3 +70,19 @@ for independent confirmation of future changes.
   Live predictive pruning still needs separate calibration, a frozen budget,
   an independent audit and a blind comparison to exact memoized search.
   H2 and H3 remain sealed. See [the goals](GOALS.md) for promotion rules.
+
+## E2 stopped on development data
+
+The [internal pilot](PLAN-E2.md) at `5886b5a1f` retained all 32 exact
+winners and produced the same 734,616-byte archive but missed the 3x
+compute threshold. The [receipt](development.json) records 11.17 to
+7.08 wall seconds and 11.14 to 7.05 CPU seconds. Of 256 choices it
+skipped 146, then audited 15 for 125 actual encodes. The two token
+transforms still took 5.68 seconds together. Fitting, calibration and
+setup took 56.16 seconds. The [outer timer](development-time.txt) reports
+74.49 seconds for the whole process. The internal conservative memory
+bound was 236,109,824 bytes. The pilot returned exit code 2 as planned.
+
+Only training A and B were read for this development step. Formal E2
+calibration and H2 remain sealed. The result gives no blind evidence
+of predictive acceleration. No thresholds changed.
