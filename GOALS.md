@@ -17,7 +17,7 @@ a production exception: Gamma owns workspace coordination and recovery, while
 Fawn and Doe own their browser and GPU capabilities. Workspace releases do not
 import research programs.
 
-<!-- goals: from GOALS.json, edit there -->
+<!-- goals: generated from the private Mesh registry -->
 ## Desired Outcomes
 
 The [versioned goal contract](projects/algorithm_solver/contracts/algorithm_solver_goals_v2.json)

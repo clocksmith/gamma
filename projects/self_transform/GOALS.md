@@ -18,7 +18,7 @@ same time on different machines. Report elapsed time, the measured gap to the go
 blocker. For a running experiment, prepare the next independent test without
 competing for its resources.
 
-<!-- goals: from GOALS.json, edit there -->
+<!-- goals: generated from the private Mesh registry -->
 ## G1. Self-awareness
 
 **Hypothesis:** Inkling's internal signals can identify its errors better than

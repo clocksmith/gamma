@@ -112,3 +112,7 @@ python gamma.py game  # Run the game
   - Mind Meld: the matching `tests/test_mind_meld*.py` files.
 - Python edits: `python -m py_compile gamma.py` (or the touched files) and import the changed package.
 - Model downloads, remote providers, and compute jobs require user authority.
+
+## Deco objectives
+
+Within Deco, edit goals in the private `ouroboros/deco/mesh/registry/goals/gamma.json`. `GOALS.md` presents those goals for readers.
