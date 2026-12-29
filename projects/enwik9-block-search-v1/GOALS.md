@@ -11,7 +11,7 @@ The measures below were set by the team that does the work.
 
 ## Goals, in order
 
-<!-- goals: from GOALS.json, edit there -->
+<!-- goals: generated from the private Mesh registry -->
 1. **E1, exact search without repeated work.** Find the best strategy for each independent block while encoding each distinct block and codec configuration just once. The key holds the block, the whole configuration, the backend and the source version. Streams that carry state are a separate case and never share these results. Done when every archive byte, index, tie and decode equals the unchanged exhaustive search first on the exposed range and then on a sealed one, in less wall time and less CPU time than that search from a cold start, and within 2 GiB of peak memory. The protocol names every range, and is committed before a sealed one is opened.
 2. **E2, a cost model that may skip work.** Predict which strategies cannot win, with a stated uncertainty, and skip only those. Features, model, thresholds, strategies and search budget are frozen before the blind range is opened. Done when, against E1's exact search, wall time and CPU time each fall at least threefold with everything counted, the true winner is kept in at least 98% of the blocks, the archive grows by at most 0.05%, and an independent check of at least 10% of the skipped strategies, drawn by a fixed seed, agrees. Coverage, misses and peak memory are reported.
 3. **E3, codec improvements that pay for themselves.** Rank reversible changes to the codec by complete size in whole bytes: archive, decoder or source, dictionaries, models and options. A change advances only when a separate decoder restores the input exactly and the gain is confirmed independently on a sealed range that was not used before.
