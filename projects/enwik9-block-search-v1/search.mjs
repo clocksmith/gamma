@@ -30,11 +30,11 @@ function checkRecipe(recipe) {
     assert.deepEqual(Object.keys(arm).sort(),
       ['backend', 'min_word', 'token_count', 'transform', 'word_count']);
     assert.deepEqual(Object.keys(arm.backend).sort(), ['kind', 'level']);
-    assert(['raw', 'tokens', 'wordmap', 'field_demux'].includes(arm.transform));
+    assert(['raw', 'tokens', 'field_demux'].includes(arm.transform));
     const levels = new Map([['zlib', [6, 9]], ['bz2', [9]], ['lzma', [6, 99]]]);
     assert(levels.get(arm.backend.kind)?.includes(arm.backend.level));
     assert([0, 16, 32, 48, 64].includes(arm.token_count));
-    assert([0, 24, 48, 96].includes(arm.word_count));
+    assert.equal(arm.word_count, 0);
     assert([5, 7, 9].includes(arm.min_word));
   }
 }
@@ -84,10 +84,9 @@ export function loadCells(jobs, rows, bytes) {
   return cells;
 }
 
-function label({ transform, backend, token_count, word_count, min_word }) {
+function label({ transform, backend, token_count }) {
   let name = transform;
   if (transform === 'tokens') name = 'tok' + token_count;
-  if (transform === 'wordmap') name = 'word' + word_count + 'm' + min_word;
   return name + ':' + backend.kind + backend.level;
 }
 

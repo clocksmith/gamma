@@ -75,9 +75,8 @@ test('empty, single-byte and partial inputs match the original wire and decoder'
   const recipes = [
     spec([raw, raw]), spec([{ ...raw, transform: 'field_demux' }], 17),
     spec([{ ...raw, transform: 'tokens', token_count: 32 }], 24),
-    spec([{ ...raw, transform: 'wordmap', word_count: 24 }], 67),
   ];
-  for (const bytes of [Buffer.alloc(0), Buffer.from([0]),
+  for (const bytes of [Buffer.alloc(0), Buffer.from([0]), Buffer.from(Array.from({length: 256}, (_, i) => i)),
     Buffer.from('<id>11</id> {{words|words}} [[link]]\n\0ending')]) {
     const row = benchmark(bytes, { seed: 923, samples: 0 }, recipes);
     assert(row.exact_wire_and_decode);
@@ -100,6 +99,7 @@ test('gates stop on missing parity, missed reuse, no speedup or memory overflow'
 
 test('legacy wordmap cannot roundtrip a high literal and must stop the run', () => {
   const recipe = spec([{ ...raw, transform: 'wordmap', word_count: 24 }]);
+  assert.throws(() => plan(data, schedule(recipe), runtime));
   assert.throws(() => benchmark(Buffer.from([255]), { seed: 923, samples: 0 }, [recipe]),
     /bad word code/);
 });

@@ -8,8 +8,8 @@ import { canonical, compose, digest, loadCells, plan } from './search.mjs';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
 const slices = new Map([
-  ['C0', { file: 10000000, start: 0, bytes: 3000000, seed: 923, calls: 447, unique: 253 }],
-  ['H1', { file: 100000000, start: 16777216, bytes: 5000000, seed: 20261229, calls: 722, unique: 434 }],
+  ['C0', { file: 10000000, start: 0, bytes: 3000000, seed: 923, calls: 288, unique: 123 }],
+  ['H1', { file: 100000000, start: 16777216, bytes: 5000000, seed: 20261229, calls: 406, unique: 178 }],
 ]);
 
 function readSlice({ file, bytes, start }) {
@@ -95,7 +95,7 @@ function compare(cwd, data, schedule, fixture) {
     raw_bytes: data.length, raw_sha256: digest(data), runtime: memo.runtime,
     schedule_sha256: digest(canonical(memo.recipes)), decoder_source_bytes: memo.decoder_source_bytes,
     complete_score_bytes: null, exact_wire_and_decode: true, trials: archives.length,
-    calls: memo.calls, unique: memo.trace.length, hits, reuse: hits / memo.calls,
+    calls: memo.calls, unique: memo.trace.length, hits, reuse: memo.calls ? hits / memo.calls : 0,
     reference: reference.metrics, memo: memo.metrics,
     wall_speedup: reference.metrics.wall_s / memo.metrics.wall_s,
     cpu_speedup: reference.metrics.cpu_s / memo.metrics.cpu_s,
@@ -124,7 +124,7 @@ export function gates(row, slice) {
 function main(name) {
   const slice = slices.get(name);
   assert(slice, 'expected C0 or H1');
-  const sources = Object.fromEntries(['PLAN.md', 'bridge.py', 'search.mjs', 'run.mjs'].map(
+  const sources = Object.fromEntries(['PLAN.md', 'E1b.md', 'search.test.mjs', 'bridge.py', 'search.mjs', 'run.mjs'].map(
     file => [file, digest(readFileSync(join(root, file)))]));
   if (name === 'H1') {
     const passed = JSON.parse(readFileSync(join(root, 'C0.json'), 'utf8'));
@@ -134,12 +134,19 @@ function main(name) {
     assert.equal(process.env.ENWIK9_H1_FREEZE, digest(canonical(sources)),
       'independent review requires the frozen source digest');
   }
-  const row = benchmark(readSlice(slice), { seed: slice.seed, samples: 32 });
+  const input = readSlice(slice);
+  if (name === 'C0') assert.equal(digest(input),
+    '72953fccfeb78e55251024bd6ffbe269d1d8d730ce2e4fb028117a3613c45aac');
+  const row = benchmark(input, { seed: slice.seed, samples: 32 });
+  const encodes = {};
+  for (const { key } of row.trace) encodes[key] = (encodes[key] ?? 0) + 1;
+  assert.equal(Object.keys(encodes).length, row.unique);
   const checks = gates(row, slice);
   const result = {
-    name, slice, sources, freeze: digest(canonical(sources)), node: process.version,
+    protocol: "E1b", name, slice, sources, freeze: digest(canonical(sources)), node: process.version,
     checks, pass: Object.values(checks).every(Boolean),
     stretch: { wall_3x: row.wall_speedup >= 3, reuse_70pct: row.reuse >= 0.70 },
+    transforms: ['raw', 'tokens', 'field_demux'], encodes_by_key: encodes,
     ...row, trace_sha256: digest(canonical(row.trace)),
   };
   // Keep held-out per-arm timing and payload labels out of future training.

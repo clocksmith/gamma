@@ -10,6 +10,7 @@ import random
 import resource
 import sys
 import time
+import types
 import zlib
 from pathlib import Path
 
@@ -20,8 +21,6 @@ if hashlib.sha256(SOURCE).hexdigest() != PIN:
     raise RuntimeError("MCS1 source drift")
 
 # Compile the verified bytes directly. Never load or create a cached module.
-import types
-
 mcs = types.ModuleType("mcs")
 mcs.__file__ = str(TOOLS / "monte_carlo_strategy_search.py")
 sys.modules[mcs.__name__] = mcs
@@ -50,6 +49,10 @@ def recipes(seed, samples):
     seen = {r.key() for r in items}
     while len(items) < 3 + samples:
         item = mcs.random_recipe(rng)
+        # WM1 confuses high literals with word codes. Preserve draw order.
+        item = mcs.Recipe(item.block_size, tuple(
+            c for c in item.candidates if c.transform != "wordmap"
+        ))
         if item.key() not in seen:
             items.append(item)
             seen.add(item.key())
