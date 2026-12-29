@@ -171,7 +171,7 @@ These are the longest thoughts that fit, in tokens, with a whole file in a reque
 
 **Why not.** In a published study, a probe added to one confidence number changed the AUC by -.006, +.017 and +.030 on three refined sets of short answers. We expect no more than .03 over our stronger rival. *Simulated*, an hour's screen opens 6 to 19 times in 100 at a gain of .02 and 27 to 45 times at .04. So a stop would have been likely even if the gain is real.
 
-**What reopens it.** A costed design that can resolve gains this small, or marked answers with saved states that already exist. The idea isn't refuted.
+**What reopens it.** A costed design that can resolve gains this small, or marked answers with saved states that already exist. The idea isn't refuted. A later read-only feasibility check ([Gate 0A](error_signals/GATE0A.md)) re-verified both this trivia candidate and finished-thought coding / MBPP against GPU parity (`LIMIT = 0.05`, uncleared), review-budget sensitivity, and full-lifecycle costs, keeping the spending stop in place.
 
 ## G1: superseded values in real code
 **2026-12-27. Stopped on supply by a free count. No model ran.**
