@@ -1,6 +1,6 @@
-# Does Inkling answer better without the examples that a check found harmful?
+# Does Inkling answer better without the examples that a small program flagged as harmful?
 
-**2026-12-29. No, and the test stopped early by its own rule. On 12 flight questions, Inkling got 10 right when shown the three nearest solved examples, and 8 right when the examples marked as harmful had been dropped first. Dropping them repaired nothing and lost two.** This ends this way of judging examples on this set. It doesn't show that dropping examples never helps.
+**2026-12-29. No, and the test stopped early by its own rule. On 12 flight questions, Inkling got 10 right when shown the three nearest solved examples, and 8 right when the flagged examples had been dropped first. Dropping them repaired nothing and lost two.** This ends this way of judging examples on this set. It doesn't show that dropping examples never helps.
 
 | 12 questions, each asked both ways | Every example kept | 39 examples dropped |
 | --- | ---: | ---: |
@@ -23,11 +23,11 @@ Eight questions were right both ways, two were wrong both ways, and two were rig
 
 ## What we would do differently
 
-We took the room for a gain from the small program, which misses 97 of the 280. We hadn't measured Inkling itself. With every example kept it missed only 2 of these 12, so at most two could be gained here. The next design for this goal should measure stock Inkling's own misses first.
+We took the room for a gain from the small program, which misses 97 of the 280. We hadn't measured Inkling itself. With every example kept it missed only 2 of these 12, so at most two could be gained here. The two figures count different questions, 280 against the 12 drawn from the 33 that dropping changes. The next design should first ask stock Inkling, with ordinary retrieval, the questions that the change can touch. If too few of its answers are wrong, it stops there. If not, those answers serve as one side of the comparison, so the check costs nothing extra.
 
 ## Cost and checks
 
-- **One hour for everything, and it held.** 3,441 of 3,600 seconds: 73 to prepare, learn and check the tokens, 3,366 for the run, start-up included, and 2 to mark. The practice requests didn't fit and were dropped, as the plan says. The run used Jupiter's processor, 47.7 GB of memory at its peak, and read 18,852 prompt tokens beside the shared opening. It wrote 5,771 answer tokens.
+- **One hour of charged work, and it held.** 3,441 of 3,600 seconds, without the waiting between steps: 73 to prepare, learn and check the tokens, 3,366 for the run, start-up included, and 2 to mark. The practice requests didn't fit and were dropped, as the plan says. The run used Jupiter's processor, 47.7 GB of memory at its peak, and read 18,852 prompt tokens beside the shared opening. It wrote 5,771 answer tokens.
 - **Each prompt was read with a kept opening.** The reader's check covers one prompt. It isn't proof that a full reading would give the same answers. Both sides were read the same way.
 - **Which side a request belonged to was hidden** from the runner by a private order. The host marked once, with the frozen script. A second script, written without the first's code, gives the same totals.
 - **SHA-256:** answers `dc6144ca65ee87f81893df5c2c93f5ab8cf09fd888b2e06e4711c14999a411e0`, receipt `29811e64a5a320d69ffbd86d5dd292197ae5565395ad7911ce33043394a59a3e`. The questions and the host's summary are locked in [the plan](PILOT.md#7-preflight-and-draw-price-added-after-launch-before-marking). The source lists no licence for ATIS, so no question, query or answer is published.

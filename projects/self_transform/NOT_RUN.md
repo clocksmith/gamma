@@ -46,7 +46,7 @@ Doubtful right answers count as spoiled 2.8 times as often as others, as in [rea
 
 **The first test ran the same day on a public set, ATIS. No model ran.** [By our two definitions, even a perfect model would end within three questions of the bar](atis_supply/RESULT.md): a cheap program leaves 22 or 23 new combinations wrong, where 25 are needed. If only answers with rows count, it leaves 21 or 22, or 23 if either definition is enough, and 22 are needed. So we don't buy a model run for new combinations alone. The set isn't used up: that program still misses 123 of 463 questions.
 
-**A second test there did run, and stopped after 12 questions.** [Inkling got 8 right with the harmful examples dropped and 10 with all of them kept](atis_retention/RESULT.md). A small program had judged which examples were harmful. The next design for G3 should first measure how many questions stock Inkling misses.
+**A second test there did run, and stopped after 12 questions.** [Inkling got 8 right without the examples that a small program had flagged, and 10 with all of them kept](atis_retention/RESULT.md). The next design for G3 should first count what stock Inkling misses among the questions that the change can touch.
 
 ## G4: several adapters on one Inkling, and the SQL LoRA at full cost
 **2026-12-26. Two ideas ended on paper, before any model ran.** Both say that a prompt makes Inkling read more, and an adapter doesn't. We priced that with finished runs.
