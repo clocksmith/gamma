@@ -12,16 +12,17 @@ Stock Inkling had written 1,217 queries for [an earlier test](../error_signals/R
 | --- | ---: | ---: |
 | by any single edit, picked with the answer in hand | 103 | 66 |
 | by the one edit of each kind that a program picks without the answer | 100 | 64 |
-| by a kind of edit that some safe rule from the other half uses | 46 | 27 |
-| **by a safe rule from the other half that fires** | **18** | **14** |
+| by a kind of edit that some qualifying rule from the other half uses | 46 | 27 |
+| **by a qualifying rule from the other half that fires** | **18** | **14** |
 
 **Where the others drop out.** For 246 no single edit on the list works. Of the 100 with a working edit that the program picks, 54 have no qualifying rule for any kind of edit that would repair them. For another 28, none of the qualifying rules for a working edit fires. The remaining 18 are every possible repair, before conflicts between rules and before any harm. We can't tell whether too few examples, the ban on harm or the simple triggers cost the most.
 
 ## What this doesn't show
 
+- **Nothing about harm on new queries or a lead over looking up examples.** The test stopped before either was measured.
 - **Nothing about repairs that Inkling would write itself,** or about longer triggers. Only these edits, triggers and this rule for keeping them were counted.
 - **Not that the bar would have been met with looser rules or missed with other work.** "Broke no right draft" is strict, and we didn't try others afterwards.
-- **The feedback is generous.** The learner is told which edits would have repaired or broken each past draft, 4,036 checked queries in all.
+- **The feedback is generous.** The learner is told which edits would have repaired or broken each past draft, 4,036 edited queries graded against the key. Choosing them took 4,660 runs without it. The search for the first row comes on top.
 
 ## How to repeat it
 

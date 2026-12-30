@@ -7,7 +7,7 @@ Headroom check: 349 of 1,217 saved database queries by stock Inkling are wrong, 
 
 ## The mechanism
 
-A rule has a **trigger**, a pattern in Inkling's own draft, perhaps with a word of the question, and a **repair**. It is kept if it turned a wrong past draft into a right one and broke no right one. When no trigger fires, the draft stays as it is. Trying the edits still costs a few database queries. Deleting a rule undoes it exactly.
+A rule has a **trigger**, a pattern in Inkling's own draft, perhaps with a word of the question, and a **repair**. It is kept if it turned a wrong past draft into a right one and broke no right one. When no trigger fires, the draft stays as it is. Trying the edits still costs a few database queries. Deleting a rule must undo it exactly. The test stopped before checking that.
 
 **Why this isn't a third test with [cards of single words](../routing_supply/RESULT.md):** a program finds the trigger in the real thing too, and here it can also make the repair and run the query. So the stand-in is close to the mechanism. What it can't do is a repair that needs understanding.
 
@@ -31,7 +31,7 @@ The program is `ceiling.py` (3cec6c7e382522375f9ec11d023831a426be92e98495c508200
 
 **Result, 2026-12-30 22:28 UTC: 103 of 349, so step 1 doesn't end it.** Kinds that repaired at least two key groups in the other half leave 75. The 103 come from 69 of the 226 wrong key groups and 31 of the 36 databases, at most 9 from one. Of the 85 drafts whose fault shows when run, 13 are among them. **Read this with care:** 37 of the 103 only swap two selected columns, and nothing else repairs them. Whether the key wants one order or the other may not be learnable. Without them the ceiling is 66.
 
-**Checked afterwards, at our reviewer's request:** on all 1,217 drafts the published grader at its own limits equals the original marks, my reading takes the same query, and respacing changes nothing. Of the 2,788 edits, 13 ran longer than 5 seconds. With 30 seconds one of them is right, so the ceiling could be 104.
+**Checked afterwards, at our reviewer's request:** on all 1,217 drafts the published grader at its own limits equals the original marks, my reading takes the same query, and respacing changes nothing. Of the 2,788 edits, 13 ran longer than 5 seconds. With 30 seconds one of them is right, so the ceiling could be 104. (Step 2 settled that later: it is 103 at 30 seconds, too.)
 
 ## Step 2, the fitting. Once, for exploration
 
