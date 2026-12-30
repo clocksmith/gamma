@@ -65,6 +65,20 @@ The four tests out of 160 use the same later requests, so they aren't four separ
 
 **Before the next design,** ask stock Inkling first, with ordinary retrieval, and reuse those answers as one side of the comparison. How many questions to ask depends on how many the change can reach, on the target, and on the false stop we accept. For long queries like those on ATIS, 12 answers would cost an estimated 32 minutes on Jupiter's processor: the pilot took 0.118 seconds a token and about 7 minutes to start.
 
+**Learning from our own published corrections, 2026-12-30. Stopped because we couldn't establish enough independent cases; Inkling was never asked.** The plan was relayed to us: test G1, G2 and G3 as one loop on recurring work whose answers can be checked. Our reviewers check whether the evidence supports a claim, and this repository records the corrections. Of six kinds of request, four spell out a computation that a script should try first. Two were left: judging a claim, and applying a written rule that needs interpretation.
+
+| Assumed gain over the best rival | Independent cases for 80% power, one goal and one rival |
+| --- | ---: |
+| 10 points (answers differ on 20%, 75% of those are wins) | 168 |
+| 15 points (25%, 80%) | 92 |
+| 21 points (30%, 85%) | 55 |
+
+This is a two-sided exact McNemar test at .05 against one fixed rival. Answers differ when one is right and the other wrong.
+
+We count 272 open result pages in 172 folders. A page isn't a separate case: many share the same 16 functions or the same batch. Even screening just one kind (12 cases, plus 12 to confirm), with four examples and 50 lessons, would leave 179 of the 257 pages in our draw. For a gain of 10 points, 94% of them would have to be usable and independent. In the first 20 that we drew, several share a study and at least one makes no claim to judge. No retention rule in the second audit above met its full target, so we have no basis to assume a lead of 15 or 21 points over strong retrieval.
+
+**What would reopen it:** enough independent checked work for a specified comparison. Allowing 78 cases for one kind's screen, confirmation, examples and lessons, the three rows above need 246, 170 or 133 cases. A smaller study needs earlier evidence for the gain and the rate of differing answers that it assumes. We didn't measure whether Inkling finds these questions hard.
+
 ## G4: several adapters on one Inkling, and the SQL LoRA at full cost
 **2026-12-26. Two ideas ended on paper, before any model ran.** Both say that a prompt makes Inkling read more, and an adapter doesn't. We priced that with finished runs.
 
