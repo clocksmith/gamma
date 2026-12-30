@@ -1,5 +1,7 @@
 # Reconfiguration research roadmap
 
+> History. This is a ladder of research claims from 2026-11-12 and assigns no work. Gamma's current goals are in `ouroboros/deco/mesh/registry/goals/gamma.json`.
+
 Owner direction, 2026-11-12. These are nine research rungs, not official AGI levels
 and not nine frozen experiments. The ladder describes increasingly strong claims;
 each requires a study with its own independent evidence, budgets and numeric
