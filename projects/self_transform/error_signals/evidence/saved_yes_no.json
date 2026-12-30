@@ -1,0 +1,103 @@
+{
+ "answers": 1217,
+ "wrong": 349,
+ "live": 1132,
+ "reviewed": 304,
+ "seed": 20261230,
+ "draws": 10000,
+ "python": "3.15.3",
+ "numpy": "2.6.0",
+ "marks": "03e75e86ad923f70be7d1d295b69080e0833204d0f1655bac9d8bca3f89f97e3",
+ "extra_tokens_for_yes_or_no": 27991,
+ "scores": {
+  "S": {
+   "what": "Yes minus No, turned round",
+   "found": 185,
+   "missed": 164,
+   "false_alarms": 119,
+   "area": 0.13366
+  },
+  "E": {
+   "what": "entropy of the last written token",
+   "found": 131,
+   "missed": 218,
+   "false_alarms": 173,
+   "area": 0.22336
+  },
+  "L": {
+   "what": "minus the log-probability of the whole query",
+   "found": 193,
+   "missed": 156,
+   "false_alarms": 111,
+   "area": 0.10944
+  },
+  "B": {
+   "what": "ranks of S and L added",
+   "found": 198,
+   "missed": 151,
+   "false_alarms": 106,
+   "area": 0.10112
+  },
+  "Eend": {
+   "what": "entropy at the closing token",
+   "found": 149,
+   "missed": 200,
+   "false_alarms": 155,
+   "area": 0.19282
+  }
+ },
+ "contrasts": {
+  "S against E": {
+   "found": 54,
+   "found_95": [
+    31.0,
+    76.0
+   ],
+   "area": 0.08969,
+   "area_95": [
+    0.06234,
+    0.11912
+   ],
+   "says": "First consistently ranked errors better here on both measures across database resamples."
+  },
+  "S against L": {
+   "found": -8,
+   "found_95": [
+    -28.0,
+    12.0
+   ],
+   "area": -0.02422,
+   "area_95": [
+    -0.04686,
+    -0.0023
+   ],
+   "says": "No consistent two-measure advantage here."
+  },
+  "B against L": {
+   "found": 5,
+   "found_95": [
+    -6.0,
+    21.0
+   ],
+   "area": 0.00832,
+   "area_95": [
+    -0.00432,
+    0.0209
+   ],
+   "says": "No consistent two-measure advantage here."
+  },
+  "S against Eend": {
+   "found": 36,
+   "found_95": [
+    15.0,
+    64.0
+   ],
+   "area": 0.05916,
+   "area_95": [
+    0.02913,
+    0.0936
+   ],
+   "says": "sensitivity only"
+  }
+ }
+}

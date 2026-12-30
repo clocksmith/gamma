@@ -104,6 +104,10 @@ That is at most 172 different bodies, under the floor before any finer filter. N
 
 [MBPP](https://github.com/google-research/google-research/tree/master/mbpp), a public set of 974 small Python tasks, would be the first to count. Nothing was fetched for this.
 
+## A claim against its negation: stopped on saved scores
+
+**2026-12-29. Asking Inkling whether its query is right [beat the entropy of the last token by 54 found errors and didn't beat the log-probability of the whole query](YES-NO-RESULT.md).** Adding the two gave no consistent advantage either. The answers were the saved ones of the SQL test, so this is exploratory. Written diagnoses weren't tested.
+
 ## What reopens G1
 
 One of these:
