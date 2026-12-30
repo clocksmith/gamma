@@ -45,6 +45,8 @@ remains unchanged.
 
 [Is there public recurring work with enough answered cases to test lessons?](routing_supply/RESULT.md) Not by our rules: the closest of 603 sources in public bug trackers fell 17 scored requests short. Two cheap tests of lessons made of single words showed no lead either, so Inkling wasn't asked.
 
+[Can rules learned from past mistakes repair Inkling's own database queries?](repair_rules/RESULT.md) Hardly, in the form we tried: at most 18 of 349 wrong queries, where we had set the bar at 53. Inkling wasn't asked.
+
 [Which example should Inkling keep?](lesson_choice/RESULT.md) Learning which single lesson to save scored 86/120 on 20 transfer jobs. Always keeping a confirmation when available scored 88. Retrieving one of six examples got 89 and showing all six got 92.
 
 [Does undo reverse an actual answer change?](lesson_toggle/RESULT.md) In 17 jobs selected for a known change, removing the lesson repaired nine answers and spoiled eight. Restoring it returned the original answer every time. All three unchanged controls stayed stable.
