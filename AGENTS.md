@@ -113,6 +113,4 @@ python gamma.py game  # Run the game
 - Python edits: `python -m py_compile gamma.py` (or the touched files) and import the changed package.
 - Model downloads, remote providers, and compute jobs require user authority.
 
-## Deco objectives
-
-Within Deco, edit goals in the private `ouroboros/deco/mesh/registry/goals/gamma.json`. `GOALS.md` presents those goals for readers.
+Edit [project goals](README.md#project-goals) in `ouroboros/deco/mesh/registry/goals/gamma.json`.

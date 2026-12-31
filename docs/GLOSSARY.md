@@ -9,7 +9,7 @@ A study can define a narrower term in its own protocol.
 | --- | --- |
 | Backend capability | An operation a backend or host exposes, such as token streaming or returning logits. Check the [engine registry](../gamma/engines/capability_registry.py) for each operation separately. |
 | Feature | Something the user does, such as [comparing predictions](../gamma/comparison/README.md). One feature can require several backend capabilities. |
-| Learned capability | In [Self-Transform](../projects/self_transform/GOALS.md#g4-specialization), a measurable improvement in what a model can do, its accuracy or its cost at comparable quality. |
+| Learned capability | In [Self-Transform](../projects/self_transform/README.md#g4-specialization), a measurable improvement in what a model can do, its accuracy or its cost at comparable quality. |
 | Runtime adapter | Code that connects interfaces. The [core adapter](../gamma/core/gamma_core_adapter.py) makes shared Python primitives available to the toolkit. |
 | Weight adapter | Learned parameters that change model behavior. A LoRA stores a low-rank update. Its rank limits the number of independent directions the update can use. |
 | Tokenizer vocabulary | The tokens and identifiers a tokenizer uses to represent text. |

@@ -2,6 +2,4 @@
 
 Follow the repository instructions in the parent directories.
 
-## Deco objectives
-
-Within Deco, edit goals in the private `ouroboros/deco/mesh/registry/goals/chemical-inference.json`. `GOALS.md` presents those goals for readers.
+Edit [project goals](README.md#project-goals) in `ouroboros/deco/mesh/registry/goals/chemical-inference.json`.

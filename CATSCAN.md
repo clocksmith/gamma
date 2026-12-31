@@ -29,7 +29,7 @@ and algorithm solving. Gamma retains the evidence from the retired enwiki9 study
 
 ## Contracts
 
-- Input: [goals](GOALS.md), [intent](INTENT.md), pinned datasets and
+- Input: [goals](README.md#project-goals), [intent](INTENT.md), pinned datasets and
 [versioned algorithm goals and aliases](projects/algorithm_solver/contracts/algorithm_solver_goals_v2.json).
 - Output: run contracts, qualification receipts, scoreboards and reproducible artifacts.
 

@@ -11,8 +11,8 @@ Remove the LoRA and show that Inkling still solves fresh requests.
 function that reproduces the useful behavior of a larger learned weight update:
 "YES THATS THE GOAL AND THE INTENT TO START WITH" -->
 
-Follow the [ordered research goals](GOALS.md#execution-order), starting with
-self-awareness. For [specialization](GOALS.md#g4-specialization), qualify one
+Follow the [ordered research goals](README.md#execution-order), starting with
+self-awareness. For [specialization](README.md#g4-specialization), qualify one
 skill before scaling. Test several
 transcendental functions and their compositions against simpler edits.
 Stock Inkling is the control. A smaller function earns its place only if
@@ -31,7 +31,7 @@ authorized outside help, and need less help as it learns new jobs.
 ## Permanent evidence requirements
 
 These are for claiming a result, not for starting work. [What done
-means](GOALS.md#what-done-means) says which checks each step needs.
+means](README.md#what-done-means) says which checks each step needs.
 
 - **Test fresh work.** Freeze the method, cases, scoring and criteria before
   evaluation. Use independently authored blind cases, independent scoring
@@ -65,7 +65,7 @@ means](GOALS.md#what-done-means) says which checks each step needs.
 
 ### The ladder
 
-**Current standing is Rung 2.** The [evidence](GOALS.md#where-the-evidence-stands)
+**Current standing is Rung 2.** The [evidence](README.md#where-the-evidence-stands)
 explains why some edits failed. A competitive replacement remains open.
 
 1. **Observation.** Document a new result in a defined setting.
@@ -89,7 +89,7 @@ RAM, storage, switch latency and independent undo.
 
 Prove local operation with outside calls disabled. Report assisted results
 separately. Prepared transformations qualify. In the separate [online
-learning study](GOALS.md#g3-learning), measure learning from 10–50 verified
+learning study](README.md#g3-learning), measure learning from 10–50 verified
 examples per job under a fixed time budget in seconds.
 
 ### Rung 4. Recursive learning improvement
@@ -120,4 +120,4 @@ variations for a **Regime Audit**. Check task scale, budget limits, baseline
 strength and repairable errors. Pilot sizes, byte caps and speed targets
 can change between studies. Keep frozen criteria intact.
 
-[Goals and evidence](GOALS.md) · [Study index](README.md) · [Charter](CATSCAN.md) · [Gamma intent](../../INTENT.md)
+[Goals and evidence](README.md#project-goals) · [Study index](README.md) · [Charter](CATSCAN.md) · [Gamma intent](../../INTENT.md)

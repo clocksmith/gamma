@@ -39,5 +39,5 @@ Raw execution logs, normalized metric tables, and cryptographic model hashes gov
 ---
 
 Links:
-- Root strategy: [GOALS.md](GOALS.md)
+- Root strategy: [Project goals](README.md#project-goals)
 - Technical charter: [CATSCAN.md](CATSCAN.md)

@@ -23,7 +23,7 @@ Decide, with independently reproduced models and a sourced cost ledger, whether 
 
 ## Invariants
 
-- The three milestones in [GOALS](GOALS.md#milestones) are separate claims. Evidence for one is never reported for another.
+- The three milestones in [GOALS](README.md#milestones) are separate claims. Evidence for one is never reported for another.
 - No gate passes on an input whose status is assumed, extrapolated or unverified.
 - Builder, holdout author and scorer are separate seats. Cases, scorer and thresholds are frozen and hashed before any comparison.
 - A simulated result is never reported as a physical one.

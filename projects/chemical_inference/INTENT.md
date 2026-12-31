@@ -1,6 +1,6 @@
 # INTENT: Chemical Inference
 
-[GOALS](GOALS.md) · [PROTOCOL](PROTOCOL.md) · [README](README.md)
+[GOALS](README.md#project-goals) · [PROTOCOL](PROTOCOL.md) · [README](README.md)
 
 Need and Target are the owner's December 24, 2026 challenge, in their words. The rest is an assistant's draft by Triangle 6. Where the owner decided something, the text quotes them with the date.
 

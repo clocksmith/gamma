@@ -37,7 +37,7 @@ publishing are separate actions.
 
 ## Check an Inkling claim
 
-The [research goal](../projects/self_transform/GOALS.md#g4-specialization)
+The [research goal](../projects/self_transform/README.md#g4-specialization)
 is to reproduce a useful capability with a compact, reversible change to
 Inkling's weights. Read each result against the question it actually tested.
 
