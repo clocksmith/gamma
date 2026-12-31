@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weights changed and changed back · Self-Transform</title>
+<style>
+:root{color-scheme:light;--bg:#f6f5f1;--line:#d5d8d4;--ink:#192c38;--muted:#55616a;--teal:#006957;--blue:#204ebe;--warning:#a13617}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif}
+main{max-width:1070px;margin:auto;padding:30px 28px 64px}
+header{display:flex;justify-content:space-between;gap:4px 16px;flex-wrap:wrap;font-size:14px;font-weight:650;color:var(--teal);border-bottom:1px solid var(--line);padding-bottom:12px}
+header span:last-child{color:var(--muted);font-weight:450}
+h1{font:normal clamp(32px,4.6vw,50px)/1.1 Georgia,serif;letter-spacing:-.03em;margin:30px 0 12px;max-width:21em}
+h2{font:normal clamp(25px,3vw,32px)/1.2 Georgia,serif;letter-spacing:-.02em;margin:56px 0 8px}
+h3{font-size:16px;margin:0 0 6px}
+p{margin:8px 0;max-width:46em}
+.quiet,caption,figcaption{color:var(--muted);font-size:14px}
+.limit{border:1px solid #e3bfae;background:#fff4ee;border-radius:10px;padding:12px 16px;max-width:none;margin:18px 0 24px}
+.panel{background:#fff;padding:20px;border:1px solid var(--line);border-radius:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+button,select{font:inherit;font-size:16px;min-height:44px;border-radius:8px;padding:8px 14px;background:#fff;color:var(--ink);border:1px solid #aab5ba;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+label{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+pre{background:#142733;color:#e0f4fa;padding:16px;border-radius:9px;font:14px/1.6 ui-monospace,'SF Mono',Consolas,monospace;overflow-x:auto;margin:8px 0;min-height:148px}
+.strip{display:grid;grid-template-columns:repeat(32,1fr);gap:2px;margin:6px 0 4px}
+.strip i{height:17px;border-radius:2px}
+code{font:13px ui-monospace,'SF Mono',Consolas,monospace;overflow-wrap:anywhere}
+.state{font-weight:650}.ok{color:var(--teal)}.no{color:var(--warning)}
+table{border-collapse:collapse;width:100%;margin:14px 0;background:#fff}
+caption{text-align:left;padding-bottom:6px}
+th,td{padding:9px 10px;border-bottom:1px solid #e2e5e3;text-align:left;font-size:15px;vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:14px}
+th.n,td.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.this td{background:#edf3ff;font-weight:650}
+.bar{display:flex;align-items:center;gap:10px}.bar span{flex:1;height:12px;background:#e6e9e8;border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ink)}
+.this .bar i{background:var(--blue)}.bar b{font-weight:600;width:1.2em;text-align:right}
+a{color:var(--blue)}
+li{margin:6px 0;max-width:46em}
+@media(max-width:700px){main{padding:22px 16px 48px}.two{grid-template-columns:1fr}th,td{padding:8px 6px;font-size:14px}.strip{grid-template-columns:repeat(16,1fr)}pre{min-height:0}}
+</style>
+</head>
+<body><main>
+<header><span>Gamma · Self-Transform</span><span>A replay of saved records. No model runs on this page.</span></header>
+<h1>We changed Inkling’s weights, it wrote a language it hadn’t been writing, and we changed them back exactly</h1>
+<p>On 14 December 2026 we wrote a <span id="file"></span>-byte edit into three weight matrices of Inkling 2 Mini. Before it, the model wrote 0 of 8 test functions in Hemlock, a small programming language. With it, 8 of 8 were right. Taking it out restored every bit of the three matrices.</p>
+<p class="limit"><b>This is not a win over simpler methods.</b> A LoRA trained to the same file size, four solved examples in the prompt, and a fixed translator run on the original model’s answers each got 8 of 8 too.</p>
+
+<section class="panel" aria-label="Replay">
+<div class="row" id="steps"></div>
+<label for="pick">Test function <select id="pick"></select></label>
+<p id="ask" class="quiet"></p>
+<div class="two">
+<div><h3 id="left"></h3><pre id="answer" tabindex="0"></pre><p id="verdict" class="state"></p></div>
+<div>
+<h3>Fingerprint of the three matrices</h3>
+<figure style="margin:0"><figcaption>At the start of the run</figcaption><div class="strip" id="s0"></div>
+<figcaption id="when"></figcaption><div class="strip" id="s1"></div>
+<figcaption>Each square is one digit of a SHA-256 taken over all 84,934,656 bytes. One changed bit gives a different fingerprint.</figcaption></figure>
+<p id="match" class="state"></p>
+</div></div>
+<p id="note"></p>
+</section>
+
+<h2>What fourteen methods got on the same eight functions</h2>
+<p>They ran one after another in one session, in this order. The edits and the small LoRAs were trained on eight other functions. The public LoRA was trained separately. The first three rows leave the weights alone, so they share one check of the facts.</p>
+<table id="methods"><thead><tr><th>Method</th><th>Functions right, of 8</th><th class="n">Facts right, of 16</th><th class="n">File, bytes</th></tr></thead><tbody></tbody></table>
+<p id="same"></p>
+
+<h2>A sine can also go into the weights as they are stored, and come out exactly</h2>
+<p>The run above first expanded the weights to 32 bits. Later we wrote four edits into all 120 attention matrices, one at a time: one real LoRA cut rounded two ways, and two curves. One program put each edit in. A second had only the edited weights and the edit file, and took it out.</p>
+<p class="limit"><b>No model ran in this test.</b> The sine’s and tanh’s numbers are made up, so they carry no skill. It shows only that the format undoes itself.</p>
+<table id="stored"><thead><tr><th>Edit</th><th>Weights kept in</th><th class="n">Weights moved</th><th class="n">File, bytes</th><th class="n">Matrices restored</th></tr></thead><tbody></tbody></table>
+
+<h2>Where an edit acts in Inkling’s loops: a separate study</h2>
+<p>Inkling runs layers 6 to 17 three times for each token. We call each pass a loop. These edits leave the weights alone. They add trained numbers to the scores that pick the model’s experts, and dropping them restores the model.</p>
+<table id="loops"><thead><tr><th>Edit</th><th class="n">Trained numbers</th><th>Functions right, of 16</th><th>Facts right, of 15</th></tr></thead><tbody></tbody></table>
+<ul>
+<li>In the first three rows the two results are one training run used at two strengths. In the last two rows the three results are three training orders. The cut-down edit missed its plan’s rule for steadiness: its results differ by 3, and 2 was allowed.</li>
+<li>The one-loop and split edits missed, but they also had half as many numbers to train. This study can’t say which of the two mattered.</li>
+<li>One loop can be enough for another kind of edit. An attention edit that was trained on all three loops and also acts outside them got 15 of 16 in loop 2 alone and again in loop 3 alone, at matched strength. It <a href="../inkling_warp_v15/VISITS-TABLE.md">lost one fact</a> each time.</li>
+<li>Four solved examples in the prompt got 16 of 16.</li>
+</ul>
+
+<h2>What none of this shows</h2>
+<ul>
+<li><b>An advantage.</b> We haven’t found a job where a reversible edit clearly beats a LoRA, examples in the prompt or ordinary code.</li>
+<li><b>A general skill.</b> It’s eight short functions, looked at during development, in one run on one processor.</li>
+<li><b>The eight answers after the undo.</b> We didn’t ask for them again. We checked the fingerprints and the scores on 16 factual questions, and all matched the start.</li>
+<li><b>Speed.</b> The times are single readings.</li>
+</ul>
+<h2>Sources</h2>
+<p><a href="../inkling_warp_v12/generation/README.md">The function run</a>, <a href="../lora_function/lifting/RESULT.md">the sine in stored weights</a>, and the loops study: <a href="../inkling_warp_v15/ONE-LOOP-RESULT.md">one loop</a>, <a href="../inkling_warp_v15/SPLIT-LOOP-RESULT.md">split</a>, <a href="../inkling_warp_v15/BLEND-RESULT.md">both loops</a>, <a href="../inkling_warp_v15/ORDERS-RESULT.md">other orders</a>, <a href="../inkling_warp_v15/BITS-RESULT.md">cut down</a>. <a href="README.md">How this page is built and checked</a>.</p>
+</main>
+<script>
+{
+const E=@@EDIT@@,F=@@FUNCTIONS@@,M=@@METHODS@@,W=@@STORED@@,L=@@LOOPS@@;
+const $=i=>document.getElementById(i),n=x=>x.toLocaleString('en-US'),esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const strip=(el,h)=>{el.innerHTML=[...h].map(c=>{const v=parseInt(c,16);return `<i style="background:hsl(${205-v*3} ${35+v*2}% ${90-v*4.6}%)"></i>`}).join('');el.title=h};
+const share=(100*E.sum/E.total).toFixed(1);
+const S=[
+ {b:'1. Original model',t:'What the original model wrote',h:E.start,w:'Now: nothing written yet',k:'before',note:f=>`The answer is in ${f.language}, not Hemlock, so it scores zero. Its logic is right: a fixed translator turns it into a correct Hemlock function.`},
+ {b:'2. Edit goes in',t:'No new answer yet',h:E.inside,w:'Now: edit in the weights',k:'',note:()=>`Writing the edit took ${E.apply_ms} ms. It changed ${n(E.sum)} of the ${n(E.total)} weights in layers 11, 17 and 23, or ${share}%.`},
+ {b:'3. Edited model answers',t:'What the edited model wrote',h:E.inside,w:'Now: edit in the weights',k:'after',note:f=>`This is Hemlock, and it gave the right value on all ${f.hits} test inputs.`},
+ {b:'4. Edit comes out',t:'Not asked again',h:E.back,w:'Now: edit taken out',k:'',note:()=>`Taking it out took ${E.undo_ms} ms and used the edit file, with no saved copy of the matrices. When the session closed, the fingerprint of the whole model also equalled the one from the start, and so did the scores on 16 factual questions.`}];
+let step=0;
+$('file').textContent=n(E.file);
+$('steps').innerHTML=S.map((s,i)=>`<button type="button" data-i="${i}">${s.b}</button>`).join('');
+$('pick').innerHTML=F.map((f,i)=>`<option value="${i}">${esc(f.name)}</option>`).join('');
+$('pick').value=F.findIndex(f=>f.name==='beacon');
+const draw=()=>{
+ const s=S[step],f=F[$('pick').value],same=s.h===E.start;
+ document.querySelectorAll('#steps button').forEach((b,i)=>b.setAttribute('aria-pressed',i===step));
+ $('ask').textContent=`“${f.ask}”`;
+ $('left').textContent=s.t;
+ $('answer').textContent=s.k?f[s.k]:step===1?'(the edit is being written)':'(the run did not ask the eight\n functions again after the undo)';
+ $('verdict').textContent=s.k?(s.k==='after'?'Right':'Wrong language'):'';
+ $('verdict').className='state '+(s.k==='after'?'ok':'no');
+ strip($('s0'),E.start);strip($('s1'),s.h);
+ $('when').textContent=s.w;
+ $('match').innerHTML=(same?'Same as the start: ':'Different from the start: ')+`<code>${s.h.slice(0,16)}…</code>`;
+ $('match').className='state '+(same?'ok':'no');
+ $('note').textContent=s.note(f);
+};
+$('steps').addEventListener('click',e=>{const b=e.target.closest('button');if(b){step=+b.dataset.i;draw()}});
+$('pick').addEventListener('change',draw);
+draw();
+const body=(id,rows)=>{document.querySelector(`#${id} tbody`).innerHTML=rows.join('')};
+body('methods',M.map(m=>`<tr${m.arm==='sibling'?' class="this"':''}><td>${esc(m.name)}</td><td><div class="bar"><b>${m.right}</b><span><i style="width:${m.right/8*100}%"></i></span></div></td><td class="n">${m.facts}</td><td class="n">${m.bytes?n(m.bytes):'–'}</td></tr>`));
+body('stored',W.map(w=>`<tr><td>${esc(w.name)}</td><td>${w.kept}</td><td class="n">${w.moved}%</td><td class="n">${n(w.file)}</td><td class="n">${w.ok} of ${w.of}</td></tr>`));
+const list=a=>a.length<3?a.join(' and '):a.slice(0,-1).join(', ')+' and '+a.at(-1);
+body('loops',L.map(l=>`<tr><td>${esc(l.name)}</td><td class="n">${l.numbers}</td><td>${list(l.right)}</td><td>${list(l.facts)}</td></tr>`));
+const base=M[0];
+$('same').textContent=`A fixed translator turned the original model’s own answers into ${base.translated} of 8 right functions, so the logic was there before the edit. The edit supplied the language. The LoRA of the same size gave ${E.same.includes('q2')?'exactly the same eight answers as the edit, token for token':'different answers'}.`;
+}
+</script>
+</body></html>

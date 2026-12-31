@@ -99,6 +99,9 @@ remains unchanged.
 
 ## Reversible Inkling specialization
 
+[See one edit go into Inkling's weights and come out again](replay/README.md), a page you open in a browser. With the edit Inkling wrote 8 of 8 small
+functions in Hemlock, up from 0, and taking it out restored every bit of the three matrices. Simpler methods got 8 of 8 too.
+
 [Can a prompt close the gap in shader repair?](wgsl/prompts/RESULT.md)
 Nearly. With three solved repairs in the prompt, stock got 52 of 64 right at once. A free
 thought got 59. It wrote 8 times as much, and the prompt read 5 times as much. The lead of 7
