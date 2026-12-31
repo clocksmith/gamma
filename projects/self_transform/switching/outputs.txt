@@ -3,31 +3,31 @@ TAP version 13
 # Subtest: Check 1: 40 prepared switches stay under 1 second each and match exact reference scores after every switch
 ok 1 - Check 1: 40 prepared switches stay under 1 second each and match exact reference scores after every switch
   ---
-  duration_ms: 33.767042
+  duration_ms: 26.080791
   type: 'test'
   ...
 # Subtest: Check 2: 32 prompts on disabled base match clean base scores bit-for-bit after differing adapters
 ok 2 - Check 2: 32 prompts on disabled base match clean base scores bit-for-bit after differing adapters
   ---
-  duration_ms: 38.118833
+  duration_ms: 20.735416
   type: 'test'
   ...
 # Subtest: Check 3: KV cache from adapter A is refused under adapter B and plain base, matching cold replay bit-for-bit
 ok 3 - Check 3: KV cache from adapter A is refused under adapter B and plain base, matching cold replay bit-for-bit
   ---
-  duration_ms: 7.842792
+  duration_ms: 6.435542
   type: 'test'
   ...
 # Subtest: Check 4: Two sessions stay isolated, reset+switch blocks concurrent work, and a refused adapter leaves the old one in place
 ok 4 - Check 4: Two sessions stay isolated, reset+switch blocks concurrent work, and a refused adapter leaves the old one in place
   ---
-  duration_ms: 6.692
+  duration_ms: 6.658417
   type: 'test'
   ...
 # Subtest: Check 5: Reploid serializes requests; after a failed switch it falls back to plain (provider reloads A; resident fails closed)
 ok 5 - Check 5: Reploid serializes requests; after a failed switch it falls back to plain (provider reloads A; resident fails closed)
   ---
-  duration_ms: 3.788334
+  duration_ms: 2.78675
   type: 'test'
   ...
 1..5
@@ -38,14 +38,14 @@ ok 5 - Check 5: Reploid serializes requests; after a failed switch it falls back
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 407.291
+# duration_ms 276.98225
 
 === leftover_adapter (exit 1) ===
 TAP version 13
 # Subtest: Check 1: 40 prepared switches stay under 1 second each and match exact reference scores after every switch
 not ok 1 - Check 1: 40 prepared switches stay under 1 second each and match exact reference scores after every switch
   ---
-  duration_ms: 14.852875
+  duration_ms: 13.767583
   type: 'test'
   location: './switch_preflight.test.mjs:467:1'
   failureType: 'testCodeFailure'
@@ -63,7 +63,7 @@ not ok 1 - Check 1: 40 prepared switches stay under 1 second each and match exac
 # Subtest: Check 2: 32 prompts on disabled base match clean base scores bit-for-bit after differing adapters
 not ok 2 - Check 2: 32 prompts on disabled base match clean base scores bit-for-bit after differing adapters
   ---
-  duration_ms: 18.455333
+  duration_ms: 19.344291
   type: 'test'
   location: './switch_preflight.test.mjs:522:1'
   failureType: 'testCodeFailure'
@@ -81,7 +81,7 @@ not ok 2 - Check 2: 32 prompts on disabled base match clean base scores bit-for-
 # Subtest: Check 3: KV cache from adapter A is refused under adapter B and plain base, matching cold replay bit-for-bit
 not ok 3 - Check 3: KV cache from adapter A is refused under adapter B and plain base, matching cold replay bit-for-bit
   ---
-  duration_ms: 6.242666
+  duration_ms: 4.073375
   type: 'test'
   location: './switch_preflight.test.mjs:565:1'
   failureType: 'testCodeFailure'
@@ -92,20 +92,20 @@ not ok 3 - Check 3: KV cache from adapter A is refused under adapter B and plain
   actual: false
   operator: '=='
   stack: |-
-    TestContext.<anonymous> (./switch_preflight.test.mjs:619:12)
+    TestContext.<anonymous> (./switch_preflight.test.mjs:620:12)
     async Test.run (node:internal/test_runner/test:1054:7)
     async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
   ...
 # Subtest: Check 4: Two sessions stay isolated, reset+switch blocks concurrent work, and a refused adapter leaves the old one in place
 ok 4 - Check 4: Two sessions stay isolated, reset+switch blocks concurrent work, and a refused adapter leaves the old one in place
   ---
-  duration_ms: 6.932875
+  duration_ms: 5.047375
   type: 'test'
   ...
 # Subtest: Check 5: Reploid serializes requests; after a failed switch it falls back to plain (provider reloads A; resident fails closed)
 ok 5 - Check 5: Reploid serializes requests; after a failed switch it falls back to plain (provider reloads A; resident fails closed)
   ---
-  duration_ms: 2.88575
+  duration_ms: 2.778709
   type: 'test'
   ...
 1..5
@@ -116,34 +116,34 @@ ok 5 - Check 5: Reploid serializes requests; after a failed switch it falls back
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 272.372333
+# duration_ms 253.838459
 
 === stale_cache_accepted (exit 1) ===
 TAP version 13
 # Subtest: Check 1: 40 prepared switches stay under 1 second each and match exact reference scores after every switch
 ok 1 - Check 1: 40 prepared switches stay under 1 second each and match exact reference scores after every switch
   ---
-  duration_ms: 26.712333
+  duration_ms: 26.076875
   type: 'test'
   ...
 # Subtest: Check 2: 32 prompts on disabled base match clean base scores bit-for-bit after differing adapters
 ok 2 - Check 2: 32 prompts on disabled base match clean base scores bit-for-bit after differing adapters
   ---
-  duration_ms: 21.450458
+  duration_ms: 34.634875
   type: 'test'
   ...
 # Subtest: Check 3: KV cache from adapter A is refused under adapter B and plain base, matching cold replay bit-for-bit
 not ok 3 - Check 3: KV cache from adapter A is refused under adapter B and plain base, matching cold replay bit-for-bit
   ---
-  duration_ms: 3.921541
+  duration_ms: 6.217875
   type: 'test'
   location: './switch_preflight.test.mjs:565:1'
   failureType: 'testCodeFailure'
   error: |-
     Saved GenerationContext from adapter A must NOT be reused under adapter B
-    
+
     3 !== 0
-    
+
   code: 'ERR_ASSERTION'
   name: 'AssertionError'
   expected: 0
@@ -157,13 +157,13 @@ not ok 3 - Check 3: KV cache from adapter A is refused under adapter B and plain
 # Subtest: Check 4: Two sessions stay isolated, reset+switch blocks concurrent work, and a refused adapter leaves the old one in place
 ok 4 - Check 4: Two sessions stay isolated, reset+switch blocks concurrent work, and a refused adapter leaves the old one in place
   ---
-  duration_ms: 5.340625
+  duration_ms: 4.861334
   type: 'test'
   ...
 # Subtest: Check 5: Reploid serializes requests; after a failed switch it falls back to plain (provider reloads A; resident fails closed)
 ok 5 - Check 5: Reploid serializes requests; after a failed switch it falls back to plain (provider reloads A; resident fails closed)
   ---
-  duration_ms: 2.870834
+  duration_ms: 3.200708
   type: 'test'
   ...
 1..5
@@ -174,56 +174,56 @@ ok 5 - Check 5: Reploid serializes requests; after a failed switch it falls back
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 283.834
+# duration_ms 283.975625
 
 === halfway_switch_failure (exit 1) ===
 TAP version 13
 # Subtest: Check 1: 40 prepared switches stay under 1 second each and match exact reference scores after every switch
 ok 1 - Check 1: 40 prepared switches stay under 1 second each and match exact reference scores after every switch
   ---
-  duration_ms: 34.393459
+  duration_ms: 26.878167
   type: 'test'
   ...
 # Subtest: Check 2: 32 prompts on disabled base match clean base scores bit-for-bit after differing adapters
 ok 2 - Check 2: 32 prompts on disabled base match clean base scores bit-for-bit after differing adapters
   ---
-  duration_ms: 25.85575
+  duration_ms: 21.414708
   type: 'test'
   ...
 # Subtest: Check 3: KV cache from adapter A is refused under adapter B and plain base, matching cold replay bit-for-bit
 ok 3 - Check 3: KV cache from adapter A is refused under adapter B and plain base, matching cold replay bit-for-bit
   ---
-  duration_ms: 6.103167
+  duration_ms: 7.966042
   type: 'test'
   ...
 # Subtest: Check 4: Two sessions stay isolated, reset+switch blocks concurrent work, and a refused adapter leaves the old one in place
 not ok 4 - Check 4: Two sessions stay isolated, reset+switch blocks concurrent work, and a refused adapter leaves the old one in place
   ---
-  duration_ms: 4.997583
+  duration_ms: 6.823208
   type: 'test'
-  location: './switch_preflight.test.mjs:643:1'
+  location: './switch_preflight.test.mjs:644:1'
   failureType: 'testCodeFailure'
   error: |-
     Halfway switch failure must leave old adapter A active
     + actual - expected
-    
+
     + null
     - 'adapter-a'
-    
+
   code: 'ERR_ASSERTION'
   name: 'AssertionError'
   expected: 'adapter-a'
   actual: ~
   operator: 'strictEqual'
   stack: |-
-    TestContext.<anonymous> (./switch_preflight.test.mjs:683:12)
+    TestContext.<anonymous> (./switch_preflight.test.mjs:684:12)
     async Test.run (node:internal/test_runner/test:1054:7)
     async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
   ...
 # Subtest: Check 5: Reploid serializes requests; after a failed switch it falls back to plain (provider reloads A; resident fails closed)
 ok 5 - Check 5: Reploid serializes requests; after a failed switch it falls back to plain (provider reloads A; resident fails closed)
   ---
-  duration_ms: 4.626166
+  duration_ms: 3.037834
   type: 'test'
   ...
 1..5
@@ -234,14 +234,14 @@ ok 5 - Check 5: Reploid serializes requests; after a failed switch it falls back
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 311.280416
+# duration_ms 279.479375
 
 === one_bit_left (exit 1) ===
 TAP version 13
 # Subtest: Check 1: 40 prepared switches stay under 1 second each and match exact reference scores after every switch
 not ok 1 - Check 1: 40 prepared switches stay under 1 second each and match exact reference scores after every switch
   ---
-  duration_ms: 14.919791
+  duration_ms: 13.35375
   type: 'test'
   location: './switch_preflight.test.mjs:467:1'
   failureType: 'testCodeFailure'
@@ -259,7 +259,7 @@ not ok 1 - Check 1: 40 prepared switches stay under 1 second each and match exac
 # Subtest: Check 2: 32 prompts on disabled base match clean base scores bit-for-bit after differing adapters
 not ok 2 - Check 2: 32 prompts on disabled base match clean base scores bit-for-bit after differing adapters
   ---
-  duration_ms: 19.099667
+  duration_ms: 18.416334
   type: 'test'
   location: './switch_preflight.test.mjs:522:1'
   failureType: 'testCodeFailure'
@@ -277,7 +277,7 @@ not ok 2 - Check 2: 32 prompts on disabled base match clean base scores bit-for-
 # Subtest: Check 3: KV cache from adapter A is refused under adapter B and plain base, matching cold replay bit-for-bit
 not ok 3 - Check 3: KV cache from adapter A is refused under adapter B and plain base, matching cold replay bit-for-bit
   ---
-  duration_ms: 4.737833
+  duration_ms: 3.955708
   type: 'test'
   location: './switch_preflight.test.mjs:565:1'
   failureType: 'testCodeFailure'
@@ -288,20 +288,20 @@ not ok 3 - Check 3: KV cache from adapter A is refused under adapter B and plain
   actual: false
   operator: '=='
   stack: |-
-    TestContext.<anonymous> (./switch_preflight.test.mjs:619:12)
+    TestContext.<anonymous> (./switch_preflight.test.mjs:620:12)
     async Test.run (node:internal/test_runner/test:1054:7)
     async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
   ...
 # Subtest: Check 4: Two sessions stay isolated, reset+switch blocks concurrent work, and a refused adapter leaves the old one in place
 ok 4 - Check 4: Two sessions stay isolated, reset+switch blocks concurrent work, and a refused adapter leaves the old one in place
   ---
-  duration_ms: 11.626334
+  duration_ms: 4.944875
   type: 'test'
   ...
 # Subtest: Check 5: Reploid serializes requests; after a failed switch it falls back to plain (provider reloads A; resident fails closed)
 ok 5 - Check 5: Reploid serializes requests; after a failed switch it falls back to plain (provider reloads A; resident fails closed)
   ---
-  duration_ms: 5.980084
+  duration_ms: 2.770875
   type: 'test'
   ...
 1..5
@@ -312,5 +312,4 @@ ok 5 - Check 5: Reploid serializes requests; after a failed switch it falls back
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 295.577791
-
+# duration_ms 257.179666

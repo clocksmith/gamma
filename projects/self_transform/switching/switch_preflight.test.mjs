@@ -606,7 +606,8 @@ test('Check 3: KV cache from adapter A is refused under adapter B and plain base
       'Continued turn under adapter B must match cold replay bit-for-bit'
     );
 
-    // Way out: raw unloadLoRA() alone leaves currentSeqLen=3; caller must reset on exit too.
+    // Way out: raw unloadLoRA() alone leaves currentSeqLen=3. Doppler's own generator clears its
+    // working memory when an answer begins; this fixture doesn't, so the caller resets here.
     await ctl.switchToPrepared(prepA);
     await ctl.scorePrompt(turn1, { resetBefore: true });
     assert.equal(raw.kvCache.size(), 3);

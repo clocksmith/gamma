@@ -105,7 +105,7 @@ remains unchanged.
 functions in Hemlock, up from 0, and taking it out restored every bit of the three matrices. Simpler methods got 8 of 8 too.
 
 [Can one loaded model switch adapters cleanly?](switching/README.md) Doppler's calls pass four checks on a made-up tiny model, if the caller clears the
-conversation at every switch. Reploid loses the old adapter when a new one fails to load. Inkling itself hasn't been tested.
+conversation before it puts an adapter in. Reploid loses the old adapter when a new one fails to load. Inkling itself hasn't been tested.
 
 [Can a prompt close the gap in shader repair?](wgsl/prompts/RESULT.md)
 Nearly. With three solved repairs in the prompt, stock got 52 of 64 right at once. A free

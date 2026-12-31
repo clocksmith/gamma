@@ -1,6 +1,6 @@
 # Can one loaded model switch adapters cleanly? A check before running Inkling
 
-**Doppler's calls for switching, used by a careful caller, pass all four checks on a made-up tiny model. The caller has to clear the conversation at every switch and let nothing else run meanwhile. Reploid misses one check: when a new adapter fails to load, the old one is gone too. Inkling itself hasn't been tested.**
+**Doppler's calls for switching, used by a careful caller, pass all four checks on a made-up tiny model. The caller clears the conversation before it puts an adapter in, and lets nothing else run meanwhile. Reploid misses one check: when a new adapter fails to load, the old one is gone too. Inkling itself hasn't been tested.**
 
 An **adapter** is a small file (here a LoRA) that changes a model which is already in memory. A **switch** puts one in, or takes it out, without loading the model again. While a model talks, it also keeps a **memory of the words so far** (its KV cache). If that memory survives a switch, the next answer mixes two models.
 
@@ -13,11 +13,12 @@ An **adapter** is a small file (here a LoRA) that changes a model which is alrea
 | The memory from one adapter is refused under another | in part | passes | not run |
 | Two sessions stay apart, and a new adapter that fails leaves the old one in place | in part | passes for an adapter that doesn't fit | one request at a time; **loses the old adapter** |
 
-- **The reset is the caller's job.** Doppler refuses to put a prepared adapter in while the conversation still holds words. Its calls `loadLoRA` and `unloadLoRA` don't check that, and don't clear anything. When we left out the reset after taking an adapter out, three old words were used again and the scores came out different.
+- **Doppler has two guards against old memory.** It refuses to put a prepared adapter in while the conversation still holds words, so a caller resets first. And it clears its working memory at the start of each ordinary answer, before it can bring back a saved conversation that fits. `loadLoRA` and `unloadLoRA` themselves clear nothing. A separate call, `advanced.generateWithPrefixKV`, starts from a saved memory that the caller hands in. We didn't test that one.
+- ***Corrected on 31 December:*** this page said that a caller must also reset after taking an adapter out, because without it three old words were used again. That happened only in our tiny model, which lacks the second guard. A second reader found this in Doppler's code. We still reset both times, which does no harm.
 - **Reset and switch are two calls,** so a caller also has to keep other work out between them.
 - **Doppler checks a new adapter before it changes anything.** One that doesn't fit is refused, and the old one keeps its exact scores. We didn't test a failure in the middle of the exchange itself.
 - **Reploid takes the old adapter out before it gets the new one.** We ran its real code with a stand-in for the model, and let the new adapter fail to load. The plain model was left, and Reploid reported no adapter. In a second trial, the layer that serves requests closed the session, so the model has to be loaded again. In the first, on the layer below, the session stayed open and the next request for the old adapter loaded it again. No answer came from a mix or from the wrong adapter. We didn't test a failed download.
-- **What is ours, not Doppler's:** the tiny model, its memory with the clearing of it, the store for saved conversations, and the caller. Doppler's own store needs a graphics chip. Our copy follows its code: a saved conversation from another adapter is thrown away and computed again, and one from the same adapter is used again. We let the tiny adapter change the memory on purpose, so that a mix would show.
+- **What is ours, not Doppler's:** the tiny model, its memory with the clearing of it (without Doppler's second guard), the store for saved conversations, and the caller. Doppler's own store needs a graphics chip. Our copy follows its code: a saved conversation from another adapter is thrown away and computed again, and one from the same adapter is used again. We let the tiny adapter change the memory on purpose, so that a mix would show.
 - **The Reploid result needs its setting that keeps an adapter between requests.** Without it, Reploid takes every adapter out after each request.
 
 ## Does the test notice mistakes?
@@ -31,7 +32,7 @@ We built in four mistakes, one at a time. Each fails the checks that it should.
 | An old memory is accepted under a new adapter | 3 |
 | The old adapter goes out before the new one is ready | 4 |
 
-An earlier version compared six decimals and missed the change of one bit. A second reader found that. The logs are in [outputs.txt](outputs.txt). To run it with your own copies of [Doppler](https://github.com/clocksmith/doppler/commit/46f913f65) and [Reploid](https://github.com/clocksmith/reploid/commit/976492bbb), at the versions we used:
+An earlier version compared six decimals and missed the change of one bit. The same reader found that. The logs are in [outputs.txt](outputs.txt). To run it with your own copies of [Doppler](https://github.com/clocksmith/doppler/commit/46f913f65) and [Reploid](https://github.com/clocksmith/reploid/commit/976492bbb), at the versions we used:
 
 ```sh
 DOPPLER_DIR=/path/to/doppler REPLOID_DIR=/path/to/reploid node --test switch_preflight.test.mjs
@@ -54,5 +55,5 @@ How a graphics chip clears its memory, how much memory 40 switches leave behind,
 
 ## Where this is in the code
 
-- Doppler: `src/client/runtime/lora.js` lines 158, 188 and 328, and `resetGenerationState` in `src/client/model-host/model-session.js` line 440. The faked reset is in `tests/integration/lora-session-ownership.test.js` line 37, and the store for saved conversations in `sequence-state.js` line 362.
+- Doppler: `src/client/runtime/lora.js` lines 158, 188 and 328, and `resetGenerationState` in `src/client/model-host/model-session.js` line 440. The faked reset is in `tests/integration/lora-session-ownership.test.js` line 37, and the store for saved conversations in `sequence-state.js` line 362. Both guards: `src/client/runtime/lora.js` line 188, and `src/inference/pipelines/text/generator/generator.js` lines 111 and 255.
 - Reploid: `setAdapters` in `shared/infrastructure/scoped-model-provider.js` line 166, and the closing of the session in `packages/reploid/src/adapters/resident-execution.js` line 121.
