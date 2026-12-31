@@ -104,8 +104,8 @@ remains unchanged.
 [See one edit go into Inkling's weights and come out again](replay/README.md), a page you open in a browser. With the edit Inkling wrote 8 of 8 small
 functions in Hemlock, up from 0, and taking it out restored every bit of the three matrices. Simpler methods got 8 of 8 too.
 
-[Can one loaded model switch adapters cleanly?](switching/README.md) Doppler's calls pass four checks on a made-up tiny model, if the caller clears the
-conversation before it puts an adapter in. Reploid loses the old adapter when a new one fails to load. The one try on Inkling gave no result: the graphics driver ended it before the first switch.
+[Can one loaded model switch adapters cleanly?](switching/README.md) In one Inkling session, all 40 switches between two tiny adapters and none gave the
+target's next-token scores again, bit for bit, on one repeated prompt. The caller clears the conversation first. Reploid itself still loses the old adapter when a new one fails to load.
 
 [Can a prompt close the gap in shader repair?](wgsl/prompts/RESULT.md)
 Nearly. With three solved repairs in the prompt, stock got 52 of 64 right at once. A free

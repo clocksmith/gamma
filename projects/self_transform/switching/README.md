@@ -1,12 +1,38 @@
-# Can one loaded model switch adapters cleanly? A check before running Inkling
+# Can one loaded model switch adapters cleanly?
 
-**Doppler's calls for switching, used by a careful caller, pass all four checks on a made-up tiny model. The caller clears the conversation before it puts an adapter in, and lets nothing else run meanwhile. Reploid misses one check: when a new adapter fails to load, the old one is gone too. On Inkling itself there is no result yet: the graphics driver ended our one try before the first switch.**
+**In one Inkling session, all 40 switches gave the target's next-token scores again, bit for bit, on one repeated prompt.** The targets were two small adapters and the plain model. Doppler did the switching, and a careful caller cleared the conversation before each switch and let nothing else run meanwhile. This is one run on one machine, with the work sent to the chip in small steps. It says nothing about whether an adapter is any good.
 
-[REAL-RUN.sha256](REAL-RUN.sha256) locks the files of that try, and was published before it started. [What happened](#the-try-on-inkling-on-31-december) is below. [The second try](#the-second-try-gave-no-result-either) on the same day gave no result either. [REAL-RUN-2.sha256](REAL-RUN-2.sha256) locks its files, and was published before it started. [A third try](#the-third-try-fixed-before-it-starts) is planned, and [REAL-RUN-3.sha256](REAL-RUN-3.sha256) locks its files before it starts.
+[The run](#the-third-try-passed) was the third try on 31 December. The first two gave [no](#the-try-on-inkling-on-31-december) [result](#the-second-try-gave-no-result-either). Before each try we published the hashes of its files: [first](REAL-RUN.sha256), [second](REAL-RUN-2.sha256), [third](REAL-RUN-3.sha256).
+
+**Reploid itself still misses one check:** when a new adapter fails to load, the old one is gone too.
 
 An **adapter** is a small file (here a LoRA) that changes a model which is already in memory. A **switch** puts one in, or takes it out, without loading the model again. While a model talks, it also keeps a **memory of the words so far** (its KV cache). If that memory survives a switch, the next answer mixes two models.
 
-## What we checked
+## The third try passed
+
+**All 152 calls finished, in 13 minutes. All checks passed by the rules that we had [published before the start](#the-third-try-fixed-before-it-starts).** The [report](run-3/report.json) has every call and every switch, and the test itself is [beside it](run-3/).
+
+| Check on Inkling | Result |
+| --- | --- |
+| Same prompt twice, 32 prompts | same scores to the last bit |
+| 40 switches of all six kinds: in, out and across | right scores to the last bit after each |
+| A switch alone, limit one second | 0.7 to 3.7 ms |
+| Adapter out, 32 prompts | same scores as the plain model before, to the last bit |
+| Saved conversation from one adapter, used under the other or under none | not used again: 0 of its 27 tokens |
+| An adapter that doesn't fit | refused, and the old one keeps its exact scores |
+
+- **The three references differ from each other.** The test stops if an adapter changes nothing, or if both adapters give the same scores. But on the one prompt that follows each switch, all three have the same top token (90). So these adapters change the scores there, not the most likely token.
+- **The references come from the same session as the switches.** The run shows that each target gives the same scores every time. It doesn't show by itself which adapter those scores belong to. A second reader swapped the effects of both adapters in a simulation, references included, and the test passed. We have no sign of such a swap here.
+- **The report holds only the outcome of each comparison,** without the scores or a hash of them. So nobody can compare them again from the report alone.
+- **The few milliseconds aren't the whole cost.** By Doppler's code, a switch only changes which adapter counts. The adapter's numbers go to the chip with each later computation. From the start of a switch to the first scores it took 5.0 to 6.9 s, because the prompt is read again from the beginning. Reading it took a median of 6.3 s with an adapter and 6.1 s without. Small steps make this slow, and we didn't measure Reploid's usual setting.
+- **Both adapters are tiny:** 2.2 MB each, prepared ahead. We didn't time larger ones.
+- **Memory on the chip didn't grow.** Doppler counted 19.1 GB in use before the first switch, and exactly as much after the 40th. That doesn't prove that old data was erased.
+- **The hang of the first try didn't come back.** The three calls with its short prompt took 2.6, 2.1 and 2.0 s in 2,806 small steps. The cause stays open, and so does whether short prompts are safe with Reploid's own setting.
+- **Two helper devices were closed while the model loaded,** as we expected. No other device was closed or lost before the end, and the kernel log shows no error.
+
+**Not tested:** longer answers, two sessions at once, more than two adapters, a failure in the middle of a switch, other machines, and Doppler versions other than 0.3.0. Nor does this meet a goal of the project. It clears the way for one step of [goal 4](../README.md#switch-combine-and-scale), which still needs two adapters that are worth switching to.
+
+## What we checked on the tiny model
 
 | Check | Tested before? | Doppler's calls and our caller, tiny model | Reploid's code, no model |
 | --- | --- | --- | --- |
@@ -70,6 +96,8 @@ It sends every prompt in small steps, with and without an adapter alike, and che
 
 ### The third try, fixed before it starts
 
+*This is the text from before the start. The third try [passed](#the-third-try-passed).*
+
 **The rules, the 152 calls and the order of the switches stay as in the second try.** Three things in the test are new:
 
 - **Only the session's own graphics device counts.** If Doppler closes another one, that is a note in the report. If the session's own device is closed or lost before the end, the test still stops.
@@ -85,16 +113,18 @@ It sends every prompt in small steps, with and without an adapter alike, and che
 
 ## What we expected a run on Inkling to take
 
-**Before the try, our sum was 5 to 9 minutes on one graphics chip if only the next word is scored, or 16 to 23 minutes with answers of 20 tokens.** The try doesn't settle that. The model took 69.5 s to open, after about 54 s that include checking its files. The 16 finished calls and the stall together took 107.7 s, which is too little to say how long all 152 would take. The sum came from times measured in other work:
+***Added after the third try:*** it took 13 minutes, of which 66 s went into opening the model. The estimate below was for larger steps, so the two can't be compared directly.
+
+**Before the first try, our sum was 5 to 9 minutes on one graphics chip if only the next word is scored, or 16 to 23 minutes with answers of 20 tokens.** The first try doesn't settle that. The model took 69.5 s to open, after about 54 s that include checking its files. The 16 finished calls and the stall together took 107.7 s, which is too little to say how long all 152 would take. The sum came from times measured in other work:
 
 - **Loading:** 49 to 61 s ([49 s](../inkling_warp_v16/resident/RESULT.md), [57 s](https://github.com/clocksmith/reploid/blob/976492bbb/docs/evidence/grounded-writer/README.md), [61 s](https://github.com/clocksmith/reploid/blob/976492bbb/docs/evidence/paid-adapter-exchange/README.md)). One of these also counts a first check. Another job's peak graphics memory was [21.24 GB](../inkling_warp_v16/chat/RESULT.md).
-- **40 switches:** a 70 MB adapter took [87 and 390 ms to put in](https://github.com/clocksmith/reploid/blob/976492bbb/docs/evidence/grounded-writer/README.md) and 1 to 2 ms to take out. That makes 3 to 16 s for 40 of each, before the reset. Those were plain loads, not adapters prepared ahead. **Nobody has timed the reset on Inkling,** so the limit of one second is still open.
+- **40 switches:** a 70 MB adapter took [87 and 390 ms to put in](https://github.com/clocksmith/reploid/blob/976492bbb/docs/evidence/grounded-writer/README.md) and 1 to 2 ms to take out. That makes 3 to 16 s for 40 of each, before the reset. Those were plain loads, not adapters prepared ahead. Nobody had timed the reset on Inkling then.
 - **199 calls of the model,** as many as the test on the tiny model makes. The next word took [1.2](../inkling_warp_v16/resident/RESULT.md) to [2.4 s](https://github.com/clocksmith/reploid/blob/976492bbb/docs/evidence/inkling-adapter-studies/tensor-byte-range/README.md), and an answer of 20 tokens [4.5 to 6.6 s](https://github.com/clocksmith/reploid/blob/976492bbb/docs/evidence/grounded-writer/README.md).
 - **Not in the sum:** the reset, preparing the adapters, and a second session.
 
 ## What the tiny model can't show
 
-How a graphics chip clears its memory, how much memory 40 switches leave behind, and Inkling's real scores. It also says nothing about whether an adapter is any good.
+What a graphics chip does with old memory, how much memory 40 switches leave behind, and Inkling's real scores. The third try on Inkling covers the last two for its own case. For the first, it shows only that the saved words weren't used again. Neither says whether an adapter is any good.
 
 ## Where this is in the code
 
