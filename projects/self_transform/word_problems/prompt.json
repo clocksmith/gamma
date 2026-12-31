@@ -1,0 +1,40 @@
+{
+  "name": "word_problems_direct",
+  "description": "Original synthetic short word-problem prompt: thought closed, answer is only the final number (max 12 tokens), 4 made-up worked examples, plus fixed Yes/No verification question.",
+  "thought_closed": true,
+  "thinking_effort_level": "0",
+  "max_tokens": 12,
+  "sample_count": 8,
+  "sample_temp": 1.0,
+  "sample_max_tokens": 12,
+  "stop_tokens": [
+    "<|end_message|>",
+    "<|content_model_end_sampling|>"
+  ],
+  "system": "Solve each short word problem and write only the final number, with no steps, units, or extra words.",
+  "examples": [
+    {
+      "question": "A bakery trays 18 blueberry muffins in the morning and 14 more at noon. By closing time, 9 muffins are left unsold. How many muffins were sold?",
+      "answer": "23"
+    },
+    {
+      "question": "Three friends buy train tickets that cost 16 dollars each and share one 12-dollar snack box equally. What is the total amount they spend altogether?",
+      "answer": "60"
+    },
+    {
+      "question": "A gardener has 5 shelves with 8 clay pots on each shelf. She drops and breaks 6 pots, then buys 10 new ones. How many clay pots does she have now?",
+      "answer": "44"
+    },
+    {
+      "question": "A library desk checks out 45 books on Tuesday and twice as many on Wednesday. If 30 of those books are returned by Thursday, how many remain checked out?",
+      "answer": "105"
+    }
+  ],
+  "opening_text": "<|message_system|><|content_text|>Solve each short word problem and write only the final number, with no steps, units, or extra words.<|end_message|><|message_system|><|content_text|>Thinking effort level: 0<|end_message|><|message_user|><|content_text|>A bakery trays 18 blueberry muffins in the morning and 14 more at noon. By closing time, 9 muffins are left unsold. How many muffins were sold?<|end_message|><|message_model|><|content_text|>23<|end_message|><|content_model_end_sampling|><|message_user|><|content_text|>Three friends buy train tickets that cost 16 dollars each and share one 12-dollar snack box equally. What is the total amount they spend altogether?<|end_message|><|message_model|><|content_text|>60<|end_message|><|content_model_end_sampling|><|message_user|><|content_text|>A gardener has 5 shelves with 8 clay pots on each shelf. She drops and breaks 6 pots, then buys 10 new ones. How many clay pots does she have now?<|end_message|><|message_model|><|content_text|>44<|end_message|><|content_model_end_sampling|><|message_user|><|content_text|>A library desk checks out 45 books on Tuesday and twice as many on Wednesday. If 30 of those books are returned by Thursday, how many remain checked out?<|end_message|><|message_model|><|content_text|>105<|end_message|><|content_model_end_sampling|><|message_user|><|content_text|>",
+  "question_suffix_text": "<|end_message|><|message_model|><|content_text|>",
+  "yes_no_question": "Is that number the exact right answer to the word problem? Answer Yes or No.",
+  "yes_no_ask_text_after_end_message": "<|content_model_end_sampling|><|message_user|><|content_text|>Is that number the exact right answer to the word problem? Answer Yes or No.<|end_message|><|message_model|><|content_text|>",
+  "yes_no_ask_text_if_no_end_message": "<|end_message|><|content_model_end_sampling|><|message_user|><|content_text|>Is that number the exact right answer to the word problem? Answer Yes or No.<|end_message|><|message_model|><|content_text|>",
+  "yes_text": "Yes",
+  "no_text": "No"
+}
