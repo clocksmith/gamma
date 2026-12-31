@@ -146,6 +146,10 @@ that the rule asked for: on equal tokens it led by -3.3% on one set of 12 questi
 either way. The side products that writing in saves take 0.40% of a step, timed alone. By our reading of the owner's rule the written-in form
 of `r2b4` is retired on this runner, at sessions of 12 requests.
 
+[Can a sine or another function of the stored weights copy a LoRA in fewer numbers?](lora_function/weights_only/RESULT.md) Not in the
+forms we tried. On the weights of five adapters, with no model run, sines left out 37.2% of the state-tracking adapter's change and a plain cut with
+as many numbers 28.5%. A function trained on the job itself wasn't tested.
+
 [Does a public LoRA write database queries better than stock Inkling at its best?](lora_function/quick/sql/RESULT2.md)
 Not clearly: 109 of 128 right against 104, writing about as much. Stock got there
 with three looked-up examples, five sentences on the form and no thought. The LoRA is dropped.
