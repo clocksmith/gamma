@@ -2,6 +2,8 @@
 
 **Doppler's calls for switching, used by a careful caller, pass all four checks on a made-up tiny model. The caller clears the conversation before it puts an adapter in, and lets nothing else run meanwhile. Reploid misses one check: when a new adapter fails to load, the old one is gone too. Inkling itself hasn't been tested.**
 
+A test on Inkling is due on 31 December. [REAL-RUN.sha256](REAL-RUN.sha256) locks its files, and was published before it started.
+
 An **adapter** is a small file (here a LoRA) that changes a model which is already in memory. A **switch** puts one in, or takes it out, without loading the model again. While a model talks, it also keeps a **memory of the words so far** (its KV cache). If that memory survives a switch, the next answer mixes two models.
 
 ## What we checked
