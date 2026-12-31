@@ -245,6 +245,29 @@ These are scenarios and not bounds on Inkling. Paying for the full run would be 
 
 **What reopens it (updated 2026-12-29).** A costed design able to resolve small gains, or existing marked answers with saved states. For this PCA design, independent evidence about how much error signal survives projection would inform that estimate.
 
+## G1: does an answer hold when the weights shift a little?
+
+**2026-12-31. Dropped before any model ran. An hour is too short to tell a useful gain from luck.** This was a new signal: all our earlier ones came from one unchanged model. The idea itself isn't refuted.
+
+**The plan.** Inkling reads the 1,217 saved and marked SQL answers again, a few times, each time with small random shifts of its weights. A wrong answer might lose more of its log-probability than a right one. The rivals are the best ordinary fit, and as many extra readings with the examples in another order and the weights untouched. In [a published study](https://arxiv.org/abs/2502.03799), noise inside the model raised the AUROC by 0.02 to 6.65 points. It sampled ten answers per question, on other tasks and against simpler rivals.
+
+**The price.** By the times of [the old run](error_signals/RESULT.md#cost), we project 95 to 119 minutes on the processor for one reading of all answers. Two shifts and two readings for the rival make over six hours. An hour covers about five of the 36 databases, before loading.
+
+**What a test could see.** *Calculated from a made-up model, not observed.* The lead is the number of extra wrong answers found, against one fixed rival with as many reviews. Each database gives two swaps between the two review lists. Without a gain, a swap counts +1 or -1 with probability 13/72 each, else 0. With a true lead of G over all 36 databases, each swap is a sure +1 with probability G/72, and otherwise behaves as before. The first figure takes the two swaps of a database as independent, the second takes them as always equal:
+
+| Databases | Lead that counts as a pass | Passes without any gain | Passes if the true lead is 15 over all 36 |
+| ---: | ---: | ---: | ---: |
+| 5 | 2 | 21 or 35% | 61 or 65% |
+| 5 | 5 | 1 or 3% | 13 or 17% |
+| 36 | 8 | 7 or 17% | 91 or 84% |
+| 36 | 13 | 1 or 4% | 67 or 60% |
+
+[The last G1 test on these answers](error_signals/RESULT.md) gained 1. We had expected a small gain here too, so six hours weren't worth it either.
+
+**A cheaper form fails on the price as well.** The length of the gradient of the answer's log-probability gives the spread for very small, even shifts in one reading and one step backwards. With the shared text held fixed, we project 2.5 to 3.3 hours for all answers, plus the rival's readings. It also misses the mean change and any switch of experts. And it would still see only a large gain.
+
+**What reopens it.** A reader that is much faster, or a reason to expect a lead of 15 or more. The 1,216 fresh questions stay closed.
+
 ## G1: superseded values in real code
 **2026-12-27. Stopped on supply by a free count. No model ran.**
 
