@@ -1,5 +1,5 @@
 North-star link: [G1 and G2](../README.md#g1-self-awareness) need work where Inkling, after a thought, is still wrong in a way that nothing shows.
-Headroom check: the first screen below is that check. It starts with the eight code requests, on 31 December. [RUN-1.sha256](RUN-1.sha256) locks every file of it, and was published before it started.
+Headroom check: the first screen below is that check. It starts with the eight code requests, on 31 December. [RUN-1.sha256](RUN-1.sha256) locks every file of it, and was published before it started. All eight answers are in. [RUN-1-RESULTS.sha256](RUN-1-RESULTS.sha256) locks them, and was published before we marked them.
 
 # Three candidate jobs for G1 and G2
 
