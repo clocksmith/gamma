@@ -146,6 +146,8 @@ that the rule asked for: on equal tokens it led by -3.3% on one set of 12 questi
 either way. The side products that writing in saves take 0.40% of a step, timed alone. By our reading of the owner's rule the written-in form
 of `r2b4` is retired on this runner, at sessions of 12 requests.
 
+[We found no case for more GPU time among the 17 adapters we hold](lora_function/on_disk/RESULT.md). None has established a clear lead in right answers, on fresh cases, over the best way we know without one.
+
 [Can a sine or another function of the stored weights copy a LoRA in fewer numbers?](lora_function/weights_only/RESULT.md) Not in the
 forms we tried. On the weights of five adapters, with no model run, sines left out 37.2% of the state-tracking adapter's change and a plain cut with
 as many numbers 28.5%. [A stack of a shift, a turn and two sines](lora_function/weights_only/STACKED.md) also lost to a plain cut, on all six matrices we fitted. We stopped copying finished LoRAs this way. A function trained on the job itself wasn't tested.

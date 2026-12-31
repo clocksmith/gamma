@@ -46,7 +46,7 @@ Two reviewers read the authors' published replies, tables and weight headers for
 
 Row 10 was the other hope, for a fault in 12% of replies. The fault all but goes away when replies are not sampled at random: 1 of 40 for stock and 2 of 40 for the LoRA. That is free, and we already do it.
 
-Row 14's run was interrupted after 12 questions in each arm. Those answers stay unmarked, and it has not been restarted.
+Row 14's run was interrupted after 12 questions in each arm. Those answers stay unmarked, and it has not been restarted. Looking back, [a program](on_disk/RESULT.md) written with the published cases in view gets all 201 of the author's test cases, so we don't plan to.
 
 [Row 49](quick/sql/PLAN.md) needs more than 32 questions. If its whole gain survives, 32 questions would show it 17% of the time and 128 would 74% of the time, by a reviewer's count from the author's fixed and broken answers. Its round also needs an arm that this page forgot: stock at the LoRA's own effort with the three examples. On [#3](state/examples/RESULT.md) that cheap arm gave most of the saving.
 

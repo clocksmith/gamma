@@ -3,6 +3,8 @@ Headroom check: by its author's count the LoRA gets 19 of 32 tasks right, and 19
 
 # Is one line of PyTorch reason enough to drop the kernel-writing LoRA?
 
+**On 2026-12-31 we shelved the GPU run before it started.** That is our own decision on spending: an adapter now has to show a lead in right answers before it gets GPU time, and [this one hasn't](../on_disk/RESULT.md). The rule below was never applied. The only speeds we have are the two on a CPU.
+
 **Locked on 2026-12-31, before any speed was measured on a GPU.** The LoRA is [`Episte/inkling2-mini-kernel-nullspace`](https://huggingface.co/Episte/inkling2-mini-kernel-nullspace) at `c88bcd84`, [row 11](../QUICK.md#on-paper-four-of-the-six-are-out-2026-12-23) of our list. On paper we had dropped it, "unless the checker also measures speed".
 
 ## Why this comes first
