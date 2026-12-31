@@ -148,7 +148,7 @@ of `r2b4` is retired on this runner, at sessions of 12 requests.
 
 [Can a sine or another function of the stored weights copy a LoRA in fewer numbers?](lora_function/weights_only/RESULT.md) Not in the
 forms we tried. On the weights of five adapters, with no model run, sines left out 37.2% of the state-tracking adapter's change and a plain cut with
-as many numbers 28.5%. A function trained on the job itself wasn't tested.
+as many numbers 28.5%. [A stack of a shift, a turn and two sines](lora_function/weights_only/STACKED.md) also lost to a plain cut, on all six matrices we fitted. We stopped copying finished LoRAs this way. A function trained on the job itself wasn't tested.
 [Undo is exact in float32](lora_function/weights_only/ROUNDTRIP.md): two edits came out of 120 matrices with no wrong bit. Rounded to the stored BF16, 81.5% of
 all those weights would equal the original again. [The plain cut can also be undone exactly inside BF16](lora_function/weights_only/BF16.md), with a record of about 212 KB.
 [A sine of the stored weights can be written in and taken out exactly too](lora_function/lifting/RESULT.md), with no record. Its numbers were made up, so it carries no skill.
