@@ -1,4 +1,4 @@
-North-star link: [G4, replace one specialist](../../../GOALS.md#replace-one-specialist) needs a LoRA that clearly beats stock Inkling before anything is fitted to it. This one doesn't.
+North-star link: [G4, replace one specialist](../../../README.md#replace-one-specialist) needs a LoRA that clearly beats stock Inkling before anything is fitted to it. This one doesn't.
 
 # Result of round 2: the SQL LoRA is dropped
 

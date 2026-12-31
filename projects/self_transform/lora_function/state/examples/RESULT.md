@@ -26,6 +26,6 @@
 
 **The reader was checked first.** Two prompts past 1,024 positions gave the same tokens with the cache and without it, to within 0.0001.
 
-**What it means for G4.** The [goal](../../../GOALS.md) says that examples in the prompt must not already give the skill. Here they give most of it, and a blind test could at best show a small lead for the file. We take that as a reason to look for a skill where a prompt leaves more room, not to draw another blind set for this one. The [quick round](../../QUICK.md) now gives stock solved examples in its first 32 questions, so this question comes first for every new skill.
+**What it means for G4.** The [goal](../../../README.md#project-goals) says that examples in the prompt must not already give the skill. Here they give most of it, and a blind test could at best show a small lead for the file. We take that as a reason to look for a skill where a prompt leaves more room, not to draw another blind set for this one. The [quick round](../../QUICK.md) now gives stock solved examples in its first 32 questions, so this question comes first for every new skill.
 
 **Limits.** 36 questions, one draw of the examples and five styles. `taught` needed #3 once, to write its examples. Its prompts hold #3's thought text and are not published; their hashes are in [EXAMPLES.sha256](EXAMPLES.sha256).

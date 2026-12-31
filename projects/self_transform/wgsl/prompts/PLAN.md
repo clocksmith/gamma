@@ -1,4 +1,4 @@
-North-star link: [G4, replace one specialist](../../GOALS.md#replace-one-specialist) needs a skill that a prompt can't give stock Inkling. The ready-made LoRAs that got furthest here did no better than a prompt or a thought, or not clearly, [the SQL one](../../lora_function/quick/sql/RESULT2.md) last. So this time the prompt is tried first, and nothing is trained until it has failed.
+North-star link: [G4, replace one specialist](../../README.md#replace-one-specialist) needs a skill that a prompt can't give stock Inkling. The ready-made LoRAs that got furthest here did no better than a prompt or a thought, or not clearly, [the SQL one](../../lora_function/quick/sql/RESULT2.md) last. So this time the prompt is tried first, and nothing is trained until it has failed.
 Headroom check: on [48 shader repairs](../sealed/RESULT.md) stock got 44 right after a thought of about 750 tokens and 27 at once. Solved examples and a short thought were never tried there.
 
 # Can a prompt close the gap in shader repair?

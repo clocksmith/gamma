@@ -1,4 +1,4 @@
-North-star link: [G1](../GOALS.md#g1-self-awareness) asks whether Inkling's internal signals find its errors better than ordinary confidence.
+North-star link: [G1](../README.md#g1-self-awareness) asks whether Inkling's internal signals find its errors better than ordinary confidence.
 Headroom check: of 349 wrong queries, plain confidence in the whole query finds 193 in 304 reviews, so there is room. This page uses saved answers and asks Inkling nothing.
 
 # Asking Inkling "is this query right?" beat a weak rival and not the plain one

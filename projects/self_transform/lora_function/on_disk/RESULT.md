@@ -1,4 +1,4 @@
-North-star link: [G4, replace one specialist](../../GOALS.md#replace-one-specialist) starts from a LoRA that does what cheaper help can't.
+North-star link: [G4, replace one specialist](../../README.md#replace-one-specialist) starts from a LoRA that does what cheaper help can't.
 Headroom check: counted below for every adapter file we already hold, before any of them gets GPU time.
 
 # We found no case for more GPU time among the 17 adapters we hold

@@ -1,4 +1,4 @@
-North-star link: [G4, replace one specialist](../GOALS.md#replace-one-specialist) needs a skill that cheaper help doesn't give stock Inkling. Odd-one-out is on the owner's shortlist.
+North-star link: [G4, replace one specialist](../README.md#replace-one-specialist) needs a skill that cheaper help doesn't give stock Inkling. Odd-one-out is on the owner's shortlist.
 Headroom check: [measured](RESULT.md). A thought gets 219 of 236 puzzles right and an answer at once 191. The room is in cost: the thought takes 106 tokens on average.
 
 # Do solved puzzles in the prompt replace the thought?

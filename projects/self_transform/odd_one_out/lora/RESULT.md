@@ -1,4 +1,4 @@
-North-star link: [G4, replace one specialist](../../GOALS.md#replace-one-specialist) starts from a LoRA that does what cheaper help can't.
+North-star link: [G4, replace one specialist](../../README.md#replace-one-specialist) starts from a LoRA that does what cheaper help can't.
 Headroom check: [measured](../CHEAP-RESULT.md). A thought gets 219 of 236 puzzles right, and the best prompt without one 199.
 
 # Result: the LoRA doesn't replace the thought

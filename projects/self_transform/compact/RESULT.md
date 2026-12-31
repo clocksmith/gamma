@@ -1,4 +1,4 @@
-North-star link: engineering beside the [goals](../GOALS.md), not one of them. A smaller Inkling 2 Mini would make every goal's runs cheaper.
+North-star link: engineering beside the [goals](../README.md#project-goals), not one of them. A smaller Inkling 2 Mini would make every goal's runs cheaper.
 Headroom check: four changes would take [18.88 GB to 14.75 GB](PLAN.md#what-could-be-saved) and nearly halve the bytes read for each token.
 
 # Result: all four sets of 4-bit weights pass the check on the processor

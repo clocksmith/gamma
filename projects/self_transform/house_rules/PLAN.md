@@ -1,4 +1,4 @@
-North-star link: [G4, replace one specialist](../GOALS.md#replace-one-specialist) needs a skill that cheaper help doesn't give stock Inkling. A shop's own rulebook is knowledge that no model has.
+North-star link: [G4, replace one specialist](../README.md#replace-one-specialist) needs a skill that cheaper help doesn't give stock Inkling. A shop's own rulebook is knowledge that no model has.
 Headroom check: in an [earlier test](../inkling_warp_v15/step1/RESULT.md) with invented rules, stock had the whole rulebook in its prompt and got 107 of 128 right at once. A shortened one got 88.
 
 # Can Inkling hold a shop's rulebook in its weights?

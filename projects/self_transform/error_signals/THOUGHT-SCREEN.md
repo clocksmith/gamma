@@ -1,9 +1,9 @@
-North-star link: [G1](../GOALS.md#g1-self-awareness) wants more wrong answers caught at the same review budget than simple confidence catches. This is the first ground with enough wrong answers left after a thought.
+North-star link: [G1](../README.md#g1-self-awareness) wants more wrong answers caught at the same review budget than simple confidence catches. This is the first ground with enough wrong answers left after a thought.
 Headroom check: 9 of 62 queries are wrong. The strongest cheap ranking, the number of columns returned, catches 4.74 of them in 15 reviews. So 4.26 are left, where [the first count](GROUND.md) with fewer rivals left 5.98.
 
 # Queries after a thought: a perfect score could pass, but nothing more is read on these answers
 
-**Step 0 says "open": a perfect score could pass. Nothing more is read on these 62 answers, because a real score could hardly be measured on 9 wrong ones.** A list with all 9 would lead every cheap rival by at least 4.26, where the rule asked for 2. Without any one database it would still lead by at least 2.00, where the rule asked for more than nothing. Step 0 ran once, on 2026-12-27, on answers that exist. No model ran, and no internal signal has been read. [Everything it printed](evidence/thought_count.json) · [the script](thought_count.py) · [Goal G1](../GOALS.md#g1-self-awareness)
+**Step 0 says "open": a perfect score could pass. Nothing more is read on these 62 answers, because a real score could hardly be measured on 9 wrong ones.** A list with all 9 would lead every cheap rival by at least 4.26, where the rule asked for 2. Without any one database it would still lead by at least 2.00, where the rule asked for more than nothing. Step 0 ran once, on 2026-12-27, on answers that exist. No model ran, and no internal signal has been read. [Everything it printed](evidence/thought_count.json) · [the script](thought_count.py) · [Goal G1](../README.md#g1-self-awareness)
 
 | Cheap rival | Wrong ones caught, of 9 in 15 reviews | A perfect list leads by | Without one database, by at least |
 | --- | ---: | ---: | ---: |

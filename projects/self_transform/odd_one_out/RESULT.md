@@ -1,4 +1,4 @@
-North-star link: Odd-one-out is on the owner's shortlist for [G4](../GOALS.md#replace-one-specialist), and unlike the rule jobs no short program answers it.
+North-star link: Odd-one-out is on the owner's shortlist for [G4](../README.md#replace-one-specialist), and unlike the rule jobs no short program answers it.
 Headroom check: this was the headroom check. Guessing gets one in five.
 
 # Result: odd-one-out leaves room in cost, not in quality

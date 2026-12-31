@@ -1,4 +1,4 @@
-North-star link: [G1](../GOALS.md#g1-self-awareness) needs wrong answers that don't show, and cheap ones. Closing a thought early makes them at about 1.2 processor minutes each, where [real code changes](../small_changes/RESULT.md) took 52.
+North-star link: [G1](../README.md#g1-self-awareness) needs wrong answers that don't show, and cheap ones. Closing a thought early makes them at about 1.2 processor minutes each, where [real code changes](../small_changes/RESULT.md) took 52.
 Headroom check: with the thought closed at 100 tokens, 62 of 240 stored answers are wrong. The best ordinary ranking without the model finds 25 of them in 60 reviews. The most that anyone can find is 60.
 
 # Plan: do Inkling's internal signals find the wrong answers that a closed thought leaves?

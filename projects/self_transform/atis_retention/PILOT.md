@@ -1,4 +1,4 @@
-North-star link: [G3](../GOALS.md#g3-learning) asks whether dropping lessons that proved harmful beats ordinary example retrieval at matched feedback and full cost on new requests.
+North-star link: [G3](../README.md#g3-learning) asks whether dropping lessons that proved harmful beats ordinary example retrieval at matched feedback and full cost on new requests.
 Headroom check: [PLAN.md](PLAN.md) passed its first look (`D = 34` on the 9/10 bank; `71` of `280` clean dev prompts contained an example seen `>= 2` times). With the full 4,347-example train bank and the same 39 dropped rows ([dfull.py](dfull.py), `258fce8c`), **33 of 280** clean dev prompts differ (all 33 also in text). Stock Inkling has not run yet.
 
 # Pilot plan: ATIS lesson retention on stock Inkling (G3)

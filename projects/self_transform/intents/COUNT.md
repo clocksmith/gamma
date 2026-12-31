@@ -1,6 +1,6 @@
 # A free count: do thousands of decided messages leave room above ordinary classifiers?
 
-North-star link: [G4](../GOALS.md#g4-specialization) needs a skill that a weight change adds and that cheap help doesn't have. Here only decided cases define the answer, so nobody can write it down as rules.
+North-star link: [G4](../README.md#g4-specialization) needs a skill that a weight change adds and that cheap help doesn't have. Here only decided cases define the answer, so nobody can write it down as rules.
 Headroom check: this count is the first half of it. It asks whether ordinary classifiers leave at least 30 of 320 messages. The second half would ask stock Inkling.
 
 **No model runs, and a pass earns no training.** We sort public customer messages into three parts, fit three ordinary classifiers and count. The rule is the reviewer's, and it was fixed before the files were opened for this count. [It ran](#after-the-count): the best classifier got 280 of 320, so no stop holds.

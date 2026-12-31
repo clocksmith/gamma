@@ -1,4 +1,4 @@
-North-star link: a skill that passes here is the first that may start fitting for [G4](../../GOALS.md#g4-specialization).
+North-star link: a skill that passes here is the first that may start fitting for [G4](../../README.md#g4-specialization).
 Headroom check: [measured](../RESULT.md) on 12 requests. A thought gets 8 right for 946 tokens each, the best cheap prompt 1.
 
 # Blind test: can the LoRA replace the thought on new orders?
@@ -27,7 +27,7 @@ Passing means that the LoRA may be the source for a weight change. It doesn't qu
 
 ## Limits
 
-- **The stop at 2 behind is strict.** It comes from [the goals](../../GOALS.md#what-done-means), and we keep it. A LoRA exactly as good as the thought can fail it by luck, perhaps about as often as not. So a pass means much, and a stop here doesn't show that the LoRA is worse.
+- **The stop at 2 behind is strict.** It comes from [the goals](../../README.md#what-done-means), and we keep it. A LoRA exactly as good as the thought can fail it by luck, perhaps about as often as not. So a pass means much, and a stop here doesn't show that the LoRA is worse.
 - The marks cover form. One judge model stands in for readers, and its replies can vary from run to run.
 - One LoRA from one training run, one kind of order, English only.
 - A thought that is cut at 2,400 tokens counts as wrong. We report how many were.

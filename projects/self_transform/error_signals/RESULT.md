@@ -2,7 +2,7 @@
 
 **Of 1,217 queries, 349 were wrong. Reviewing the 304 most doubtful, the new score found 221 of them and the strongest rival 220. [The rule](PLAN.md#measure-and-rule-fixed-now), fixed beforehand, asked for a lead of 8.** So the 1,216 fresh questions stay unopened for this test, and there is no second try with another probe.
 
-[The plan](PLAN.md) · [Every number](evidence/development.json) · [Hashes of the answers](evidence/development.sha256), published before any was marked · [Goal G1](../GOALS.md#g1-self-awareness)
+[The plan](PLAN.md) · [Every number](evidence/development.json) · [Hashes of the answers](evidence/development.sha256), published before any was marked · [Goal G1](../README.md#g1-self-awareness)
 
 ## What was compared
 Stock Inkling wrote one SQL query at once for each question, on 36 databases. Every score then ranked the same answers. The fits never saw an answer to the scored answer's key query.
@@ -43,6 +43,6 @@ This is the third miss for signals of this kind, after [readouts](../readouts/RE
 4.4 hours of computing on 12 lanes of the CPU, 34 GB at most. 37,203 tokens were written, 43,795 tokens of shared text read once, 21,581 read one at a time, and 27,991 went into the Yes or No. The second half would have cost as much again.
 
 ## Next
-As the plan says, a check that costs more: Inkling thinks about its own query, or asks another model. That is [G2](../GOALS.md#g2-intervention). On new databases, the confidence to beat there is `words` without a record, with its full cost.
+As the plan says, a check that costs more: Inkling thinks about its own query, or asks another model. That is [G2](../README.md#g2-intervention). On new databases, the confidence to beat there is `words` without a record, with its full cost.
 
 *Corrected on the day it was published, after an independent reviewer had read it. The first version did not say that 85 wrong queries show when run, which made every AUC look better. It also set the second reading beside the first as if both counted alike. The verdict is the same.*

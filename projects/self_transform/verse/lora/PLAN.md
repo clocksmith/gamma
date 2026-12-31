@@ -1,4 +1,4 @@
-North-star link: [G4, replace one specialist](../../GOALS.md#replace-one-specialist) starts from a LoRA that does what cheaper help can't. Verse would be the second skill.
+North-star link: [G4, replace one specialist](../../README.md#replace-one-specialist) starts from a LoRA that does what cheaper help can't. Verse would be the second skill.
 Headroom check: [measured](../RESULT.md) on 12 requests. A thought gets 8 right for 946 tokens each, and the best of three cheap ways gets 1.
 
 # Can a LoRA write rhyming verse without the thought?

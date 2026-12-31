@@ -1,4 +1,4 @@
-North-star link: [G4, replace one specialist](../../GOALS.md#replace-one-specialist) needs a useful skill that no cheaper help gives stock Inkling. A second attempt is such a help, and it works on whole shaders.
+North-star link: [G4, replace one specialist](../../README.md#replace-one-specialist) needs a useful skill that no cheaper help gives stock Inkling. A second attempt is such a help, and it works on whole shaders.
 Headroom check: 11 shaders had failed. Up to 6 are mended here, so a LoRA would have little left to win.
 
 # Result: a second attempt mends 4 to 6 of 11 failed shaders, and it doesn't show which kind is better

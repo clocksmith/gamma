@@ -1,6 +1,6 @@
 # Where Self-Transform can still win
 
-> The goals are in `ouroboros/deco/mesh/registry/goals/inkling.json` and [GOALS.md](../GOALS.md). This page holds the results and decisions toward them, mainly G4, whose experiment is frozen.
+> The goals are in `ouroboros/deco/mesh/registry/goals/inkling.json` and [GOALS.md](../README.md#project-goals). This page holds the results and decisions toward them, mainly G4, whose experiment is frozen.
 
 **Rung 2. The useful finding is that Inkling can reach the same score by changing different places. The outstanding problem is to make that freedom pay for a real request.** On [one physical GPU](DEVICE-RESULT.md) the two compact attention specialists, 12,360 and 15,944 bytes, and the four examples all solved 16 of 16 functions. All 15 previously correct facts survived. The scheduled edit [saved 0.036% against cached examples](WARM-RESULT.md). A perfect timing choice between these three methods could save only 1.374% on these requests. With [64 resident experts per layer](PARTITION-RESULT.md), both edits and examples still solved all 16. The scheduled edit saved 1.50% against examples. Perfect selection saved at most [1.42%](HORIZON-TABLE.md) over the fastest fixed method. Retire that choice for speed. The programs are external corrections. On [longer answers](TRIPLES-RESULT.md) the smaller expert set broke five ordinary successes, six with the freshly fitted program and nine with the scheduled one. Keep the full set available by default.
 

@@ -1,4 +1,4 @@
-North-star link: [G4, replace one specialist](../../GOALS.md#replace-one-specialist) needs a skill that a prompt can't give stock Inkling. On these 64 questions shader repair falls one short of the lead we ask for before training.
+North-star link: [G4, replace one specialist](../../README.md#replace-one-specialist) needs a skill that a prompt can't give stock Inkling. On these 64 questions shader repair falls one short of the lead we ask for before training.
 
 # Result: too little room in right answers for a shader-repair LoRA, by one question
 

@@ -1,4 +1,4 @@
-North-star link: rhyming poetry is on the owner's shortlist for [G4](../GOALS.md#g4-specialization), which needs a second skill.
+North-star link: rhyming poetry is on the owner's shortlist for [G4](../README.md#g4-specialization), which needs a second skill.
 Headroom check: the first 12 poems ran out of time and stay undecided. They hint at room: 1 of 12 right at once, 1 of 12 with two examples, 6 of 11 with a thought.
 
 # Rhyming verse: the first stage, and a second one on new requests

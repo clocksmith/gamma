@@ -1,4 +1,4 @@
-North-star link: [G4, replace one specialist](../../GOALS.md#replace-one-specialist) needs a skill that examples in the prompt do not already give. Knowing 27 tools and their arguments is more than three examples can show.
+North-star link: [G4, replace one specialist](../../README.md#replace-one-specialist) needs a skill that examples in the prompt do not already give. Knowing 27 tools and their arguments is more than three examples can show.
 Headroom check: this is the headroom check. It runs stock Inkling only and trains nothing. We go on only if stock does not already do the job at once with a list of the tools in its prompt.
 
 # Can Inkling call Reploid's tools without the tool list?

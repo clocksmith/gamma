@@ -1,6 +1,6 @@
 # Screen: does any cheap way already decide 30 of 32 customer messages as the labels do?
 
-North-star link: [G4](../GOALS.md#g4-specialization) needs a skill that a weight change adds and that stock Inkling with cheap help doesn't have. This asks the cheap help first.
+North-star link: [G4](../README.md#g4-specialization) needs a skill that a weight change adds and that stock Inkling with cheap help doesn't have. This asks the cheap help first.
 Headroom check: [the count](COUNT.md#after-the-count)'s best ordinary classifier got 280 of 320, which is 28 in 32. In the planning scenario of 300, training would win 2 more in 32.
 
 **Up to seven tries at the same 32 messages, the cheap ones first. As soon as one gets 30 right, the idea stops. Nothing is trained.** [All six that ran are marked](#after-the-last-mark): 27, 29, 28, 27, 27 and 19. None got 30. The full classifier wasn't bought, by a rule fixed before the last mark, so the screen ends with it untested.

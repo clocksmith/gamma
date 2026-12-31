@@ -1,4 +1,4 @@
-North-star link: [G1](../GOALS.md#g1-self-awareness) is the earliest unresolved goal in canonical `G1 -> G2 -> G3 -> G4 -> G5 -> G6` order, asking whether Inkling's internal signals catch more wrong answers at a fixed review budget than calibrated ordinary confidence, text, and raw margin.
+North-star link: [G1](../README.md#g1-self-awareness) is the earliest unresolved goal in canonical `G1 -> G2 -> G3 -> G4 -> G5 -> G6` order, asking whether Inkling's internal signals catch more wrong answers at a fixed review budget than calibrated ordinary confidence, text, and raw margin.
 Headroom check: Zero unscreened public saved-state archives in Gamma meet G1's reopen bar; under direct review-budget sensitivity and full-lifecycle CPU/GPU costs, no affordable powered design is established for G1(a) trivia or G1(b) finished-thought coding, and no ready Step 0 candidate was identified for G2 or G3 among reviewed work.
 
 # Gate 0A: read-only feasibility, GPU timing, and review-budget audit
@@ -99,7 +99,7 @@ High shared non-errors ($O_{\text{set}} > B$) compress $K - O_{\text{set}}$ dire
 ### G1(a): facts from memory (trivia, answered at once) — `STOP`
 
 - **Assumptions & unknowns (`feasibility unknown`):** Trivia workload is **assumed** at 55 per-item steps/Q (unmeasured; ~15 read-alone + ~14 decode + ~26 `ASK`). CPU step rate (`0.1570 s/step`) is derived from [RESULT.md](RESULT.md)'s measured `37,203 + 21,581 + 27,991 = 86,775` per-item steps plus `43,795` shared reads in `4.4 h` on 12 lanes (minus `150 s` load and shared reads at `0.0471 s/tok`). Inkling's trivia error rate $\pi$, calibrated ordinary+text baseline $B$, and overlaps $(O_{\text{set}}, O_{\text{err}})$ are unmeasured.
-- **Full-lifecycle cost (disjoint splits, per-split load + 16-item replay + 60 s cal/mark; note [GOALS.md](../GOALS.md) says *"usually 30 to 60 minutes"* as a guideline, not a hard cutoff proved by estimates):**
+- **Full-lifecycle cost (disjoint splits, per-split load + 16-item replay + 60 s cal/mark; note [GOALS.md](../README.md#project-goals) says *"usually 30 to 60 minutes"* as a guideline, not a hard cutoff proved by estimates):**
 
 | Stage | `N` | Splits loaded | Cleared CPU | Hypothetical GPU (opt / +20% head) | States storage |
 | --- | ---: | ---: | ---: | ---: | ---: |

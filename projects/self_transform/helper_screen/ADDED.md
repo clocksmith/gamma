@@ -52,7 +52,7 @@ Twelve items cannot settle anything about one job. The table changes no decision
 
 Written on 2026-12-18 after both helper groups were graded, so it is exploratory and decides nothing under the plan.
 
-The base arm read a forced answer after one, two and three passes of the middle blocks. Skipping the third pass lost 85 of its 230 correct answers. No arm has skipped a pass with thinking allowed. In the [owner's wording](../GOALS.md#current-owner-priority-2026-12-18), skipping or reusing layers is a fold, and [the folding record](../FOLDING.md#what-predicting-a-representation-can-and-cannot-buy) lists this case as unmeasured.
+The base arm read a forced answer after one, two and three passes of the middle blocks. Skipping the third pass lost 85 of its 230 correct answers. No arm has skipped a pass with thinking allowed. In the [owner's wording](../README.md#current-owner-priority-2026-12-18), skipping or reusing layers is a fold, and [the folding record](../FOLDING.md#what-predicting-a-representation-can-and-cannot-buy) lists this case as unmeasured.
 
 [`passes.py`](passes.py) runs the thinking worker with the twelve middle blocks run a chosen number of times on every token. One pass makes 24 block calls a token, two make 36, three make 48 and four make 60. The question is whether thought tokens can stand in for a pass: a two-pass arm wins only if it reaches the three-pass arm's answers for fewer block calls in total, thought included.
 

@@ -1,4 +1,4 @@
-North-star link: [G1](../GOALS.md#g1-self-awareness) needs work where a thought clearly helps and still leaves many wrong answers. If a cheaper way helps as much, it isn't the thought that helps.
+North-star link: [G1](../README.md#g1-self-awareness) needs work where a thought clearly helps and still leaves many wrong answers. If a cheaper way helps as much, it isn't the thought that helps.
 Headroom check: [with a thought](RESULT.md) 4 of ten real code changes passed their tests. This page asks whether a cheaper way gets as many of the same ten.
 
 # Result: the thought leads the cheaper rival

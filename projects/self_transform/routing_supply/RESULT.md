@@ -2,7 +2,7 @@
 
 **2026-12-30. Not by our rules. We counted 603 kinds of work, each one field of one project, in 16 public bug trackers. One was large and varied enough, and it fell 17 scored requests short. Two cheap tests of lessons, made of single words, showed no lead either. So Inkling wasn't asked.** That is a decision on spending. It doesn't show that lessons can't help.
 
-[G3](../GOALS.md#execution-order) wants lessons that Inkling keeps from feedback to beat looking up similar cases. [Our own corrections](../NOT_RUN.md) were too few to test that. So we counted public sources by [fixed rules](PLAN.md).
+[G3](../README.md#execution-order) wants lessons that Inkling keeps from feedback to beat looking up similar cases. [Our own corrections](../NOT_RUN.md) were too few to test that. So we counted public sources by [fixed rules](PLAN.md).
 
 ## The closest one
 

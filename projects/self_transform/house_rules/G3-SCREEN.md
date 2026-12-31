@@ -1,9 +1,9 @@
-North-star link: [G3](../GOALS.md#g3-learning) asks whether choosing which checked answers to keep beats keeping or looking up examples.
+North-star link: [G3](../README.md#g3-learning) asks whether choosing which checked answers to keep beats keeping or looking up examples.
 Headroom check: at once, 12 fixed solved messages get 13 of 32 right. A thought gets 31, and Inkling's facts with the shop's rules as code get 29.
 
 # G3 screen: stopped at step 0, so no hour is spent on it
 
-**A small program that learned from 300 checked messages gets 23.06 of the 32 test messages right, on average over 100 draws of 300. We had said that at 20 or more we don't spend an hour on choosing lessons here.** So the screen stopped on 2026-12-27, before Inkling was asked anything. This is a decision about spending. It says nothing about whether choosing lessons can work, and [G3](../GOALS.md#g3-learning) stays open.
+**A small program that learned from 300 checked messages gets 23.06 of the 32 test messages right, on average over 100 draws of 300. We had said that at 20 or more we don't spend an hour on choosing lessons here.** So the screen stopped on 2026-12-27, before Inkling was asked anything. This is a decision about spending. It says nothing about whether choosing lessons can work, and [G3](../README.md#g3-learning) stays open.
 
 | Learned from | The program is right, of 32 | The nearest lesson has the right answer |
 | ---: | ---: | ---: |

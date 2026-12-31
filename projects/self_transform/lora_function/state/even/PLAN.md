@@ -1,4 +1,4 @@
-North-star link: G4 replaces a working LoRA with a compact change written into Inkling's stored weights. [GOALS.md](../../../GOALS.md) lets us call that the best choice only against rivals of equal size. Here `k512b4`, the 524,160-byte file of the [fresh test](../fresh/PLAN.md), faces #3 cut the ordinary way to the same size.
+North-star link: G4 replaces a working LoRA with a compact change written into Inkling's stored weights. [GOALS.md](../../../README.md#project-goals) lets us call that the best choice only against rivals of equal size. Here `k512b4`, the 524,160-byte file of the [fresh test](../fresh/PLAN.md), faces #3 cut the ordinary way to the same size.
 Headroom check: on 60 open questions `k512b4` got 60 right in 14,745 steps, 282 more than #3 whole. So an ordinary cut can take at most about 282 steps fewer than the file unless it beats #3 itself. The closest one leaves out 28.5% of #3's squared change and `k512b4` 25.9%. **A tie is a likely outcome, and after a tie the file is not shown to be the best choice at its size.**
 
 # Is `k512b4` better than #3 cut the ordinary way to its size?

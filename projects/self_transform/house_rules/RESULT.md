@@ -1,4 +1,4 @@
-North-star link: [G4, replace one specialist](../GOALS.md#replace-one-specialist) needs a skill that cheaper help doesn't give stock Inkling.
+North-star link: [G4, replace one specialist](../README.md#replace-one-specialist) needs a skill that cheaper help doesn't give stock Inkling.
 Headroom check: measured below. At once, the best prompt gets 13 of 32 right. With a thought it gets 31.
 
 # A shop's rulebook: the LoRA missed

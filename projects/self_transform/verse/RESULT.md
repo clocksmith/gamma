@@ -1,4 +1,4 @@
-North-star link: rhyming poetry is on the owner's shortlist for [G4](../GOALS.md#g4-specialization), which needs a second skill.
+North-star link: rhyming poetry is on the owner's shortlist for [G4](../README.md#g4-specialization), which needs a second skill.
 Headroom check: this was the headroom check, on 12 requests that count and 12 that ran out of time.
 
 # Result: on 12 orders for rhyming verse, only a long thought helped

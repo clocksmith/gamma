@@ -2,7 +2,7 @@
 
 **2026-12-30. Hardly, in the form we tried. Rules that met our conditions on one half of the questions could repair at most 18 of 349 wrong queries, both halves together. We required 53. So no rules were selected, and Inkling wasn't asked for anything new.** The count is exploratory: it uses saved answers whose marks were already open.
 
-[G3](../GOALS.md#execution-order) wants lessons kept from feedback to beat looking up examples. Here a lesson is a rule: a pattern in Inkling's own draft and an edit that repairs it. It is kept only if it repaired drafts for at least two different key queries and broke no right draft.
+[G3](../README.md#execution-order) wants lessons kept from feedback to beat looking up examples. Here a lesson is a rule: a pattern in Inkling's own draft and an edit that repairs it. It is kept only if it repaired drafts for at least two different key queries and broke no right draft.
 
 ## What was counted
 

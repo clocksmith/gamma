@@ -1,6 +1,6 @@
 # Regime audit after four G1 misses: no qualifying gain from Inkling's internal signals
 
-North-star link: [G1](../GOALS.md#g1-self-awareness) wants internal signals that catch more wrong answers than ordinary confidence. Four tests in a row found no qualifying gain.
+North-star link: [G1](../README.md#g1-self-awareness) wants internal signals that catch more wrong answers than ordinary confidence. Four tests in a row found no qualifying gain.
 Headroom check: a perfect list would find 22 more wrong answers in the last test, 84 more in the third, and at most 28 and 59 more in the first two. Our best internal score gained one, on the SQL queries.
 
 **No further G1 test is justified at this cost. G1 stays open.** We stop testing internal signals on answers that Inkling works out from its prompt at once, or from a thought cut short. Two other ideas were weighed on 2026-12-27, and neither runs: [facts from memory](#facts-from-memory-untested) stay untested, because an hour would most likely miss the gain that we expect. [Superseded values in real code](#superseded-values-in-real-code-stopped-on-supply) stopped on supply. Neither idea is refuted.

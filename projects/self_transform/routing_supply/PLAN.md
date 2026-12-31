@@ -1,6 +1,6 @@
 # Rules for the count
 
-Goal: [G3](../GOALS.md#execution-order), lessons that Inkling keeps from feedback. A test needs real recurring work with hundreds of separate cases that someone already answered. These rules decide which public source may carry one, before Inkling is asked anything.
+Goal: [G3](../README.md#execution-order), lessons that Inkling keeps from feedback. A test needs real recurring work with hundreds of separate cases that someone already answered. These rules decide which public source may carry one, before Inkling is asked anything.
 
 They weren't pushed beforehand, so only our private notes show when each was set:
 

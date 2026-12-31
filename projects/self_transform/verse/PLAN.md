@@ -1,4 +1,4 @@
-North-star link: rhyming poetry is on the owner's shortlist for [G4](../GOALS.md#g4-specialization), and no test has covered it. G4 also needs a second skill.
+North-star link: rhyming poetry is on the owner's shortlist for [G4](../README.md#g4-specialization), and no test has covered it. G4 also needs a second skill.
 Headroom check: this is the headroom check, and it is small on purpose. It stops after at most 60 minutes for each stage.
 
 # Does Inkling write rhyming verse to order?

@@ -1,4 +1,4 @@
-North-star link: G4 replaces a working LoRA with a compact change written into Inkling's stored weights, and [GOALS.md](../../../GOALS.md) adds that "Examples in the prompt must not already give the skill". We have not tried that on this skill. The [fresh test](../fresh/PLAN.md) names it as one of the two things G4's first result still needs.
+North-star link: G4 replaces a working LoRA with a compact change written into Inkling's stored weights, and [GOALS.md](../../../README.md#project-goals) adds that "Examples in the prompt must not already give the skill". We have not tried that on this skill. The [fresh test](../fresh/PLAN.md) names it as one of the two things G4's first result still needs.
 Headroom check: on 36 open questions stock took 15,787 decode steps and #3 8,910, about 248 a question. The thoughts shown below take 47 to 123 tokens each when code writes them and 205 to 245 when #3 does. **If stock copies them and stays right, it beats both #3 and the file, and this skill cannot carry G4's first result.**
 
 # Do solved questions in the prompt already give the skill?

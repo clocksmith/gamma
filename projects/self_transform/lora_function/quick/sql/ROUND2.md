@@ -1,4 +1,4 @@
-North-star link: [G4, replace one specialist](../../../GOALS.md#replace-one-specialist) needs a LoRA whose skill stock Inkling lacks. This is [row 49](PLAN.md)'s second round, in which stock gets its best try.
+North-star link: [G4, replace one specialist](../../../README.md#replace-one-specialist) needs a LoRA whose skill stock Inkling lacks. This is [row 49](PLAN.md)'s second round, in which stock gets its best try.
 Headroom check: in [round 1](RESULT.md) the LoRA got 109 of 128 right and stock's best arm 97, but 115 against 111 when the form of the result is forgiven. Telling stock that form could close most of the gap.
 
 # Row 49, round 2: does the LoRA beat stock at its best?

@@ -1,4 +1,4 @@
-North-star link: engineering beside the [goals](../GOALS.md), not one of them. It is the better test that [the first timing](TAB.md#what-happened) asks for.
+North-star link: engineering beside the [goals](../README.md#project-goals), not one of them. It is the better test that [the first timing](TAB.md#what-happened) asks for.
 Headroom check: in practice on four other questions, the copy read 45% less from the disk and needed 28% less time. The rule asks for 10%.
 
 # With the same memory, is the 4-bit Inkling faster?

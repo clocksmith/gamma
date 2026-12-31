@@ -1,6 +1,6 @@
 # A smaller Inkling 2 Mini, with the same answers?
 
-**Locked on 2026-12-24, before any version answered anything.** The hashes of the code, the questions, the texts and the 4-bit weights are in [made/](made/PINS.sha256). This is engineering beside the [goals](../GOALS.md), not one of them. The original weights file stays the base of every running and frozen test, and is never overwritten.
+**Locked on 2026-12-24, before any version answered anything.** The hashes of the code, the questions, the texts and the 4-bit weights are in [made/](made/PINS.sha256). This is engineering beside the [goals](../README.md#project-goals), not one of them. The original weights file stays the base of every running and frozen test, and is never overwritten.
 
 ## What could be saved
 

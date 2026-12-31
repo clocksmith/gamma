@@ -5,7 +5,7 @@ Headroom check: at about 28% wrong, reviewing a quarter of 1,217 answers finds a
 
 **Fixed on 2026-12-24, before Inkling wrote any of these answers.** Numbers about this test are simulated or carried over from other runs. An independent reviewer read the plan and the code twice; the first reading led to nine changes.
 
-[Goal G1](../GOALS.md#g1-self-awareness) · [What ran before](GRADED-RUNS.md) · [The draw's hashes](DRAW.sha256) · [What the run is pinned to](PINS.sha256)
+[Goal G1](../README.md#g1-self-awareness) · [What ran before](GRADED-RUNS.md) · [The draw's hashes](DRAW.sha256) · [What the run is pinned to](PINS.sha256)
 
 **Hypothesis.** While Inkling writes a query, signals inside it show mistakes that the scores of the written words do not.
 

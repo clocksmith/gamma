@@ -54,7 +54,7 @@ On set 12 with 8 steps, the file and #3 gave the same wrong answer in the same n
 | 8 | 20, 7,948 | 19, 4,629 | 19, 4,823 |
 | 10 | 20, 7,925 | 19, 4,753 | 19, 5,138 |
 
-**What it means.** The [goal](../../../GOALS.md)'s own test, at least as many right as the LoRA, holds here. The owner's bar also asks for a match with stock, and that is what failed. One answer in 120 does not show that the file is worse than stock, and it does not show that it is as good. On the [last draw](../RESULT.md) #3 got 120 and stock 119, so over both draws they are level at 238 of 240. The plan said before the run that a file as good as stock would often fail this check by chance. The rule stays as it was fixed, and this result is a miss.
+**What it means.** The [goal](../../../README.md#project-goals)'s own test, at least as many right as the LoRA, holds here. The owner's bar also asks for a match with stock, and that is what failed. One answer in 120 does not show that the file is worse than stock, and it does not show that it is as good. On the [last draw](../RESULT.md) #3 got 120 and stock 119, so over both draws they are level at 238 of 240. The plan said before the run that a file as good as stock would often fail this check by chance. The rule stays as it was fixed, and this result is a miss.
 
 **A larger file is not the obvious repair.** The plan sends the file back for a larger cut if it does not match #3. It did match #3, and a perfect copy of #3 would also have failed here.
 

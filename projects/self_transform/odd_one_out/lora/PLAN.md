@@ -1,4 +1,4 @@
-North-star link: [G4, replace one specialist](../../GOALS.md#replace-one-specialist) starts from a LoRA that does what cheaper help can't. If this one works, a compact file cut from it has something to match.
+North-star link: [G4, replace one specialist](../../README.md#replace-one-specialist) starts from a LoRA that does what cheaper help can't. If this one works, a compact file cut from it has something to match.
 Headroom check: [measured](../CHEAP-RESULT.md). A thought gets 219 of 236 puzzles right for 106 tokens each. The best prompt without a thought gets 199.
 
 # Can a LoRA find the odd word without the thought?

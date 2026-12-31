@@ -1,4 +1,4 @@
-North-star link: engineering beside the [goals](../../GOALS.md), not one of them. A smaller Inkling 2 Mini would make every goal's runs cheaper.
+North-star link: engineering beside the [goals](../../README.md#project-goals), not one of them. A smaller Inkling 2 Mini would make every goal's runs cheaper.
 Headroom check: the original got 106 of these 128 questions right, so there was room to lose and some to win.
 
 # Result: still open whether the smaller Inkling answers as well

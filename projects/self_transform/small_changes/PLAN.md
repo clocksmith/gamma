@@ -1,4 +1,4 @@
-North-star link: [G1](../GOALS.md#g1-self-awareness) needs work where a thought clearly helps and still leaves many wrong answers. Real changes to real code may be such work.
+North-star link: [G1](../README.md#g1-self-awareness) needs work where a thought clearly helps and still leaves many wrong answers. Real changes to real code may be such work.
 Headroom check: this is the headroom check, on 10 to 12 requests asked twice. No published work of ours tells how often Inkling gets real changes wrong. A pass earns a count of more changes, and no test of G1.
 
 # Plan: does a thought help Inkling with real code changes, and does it still get many wrong?
@@ -109,7 +109,7 @@ Measured on Jupiter with two made-up requests of 3,535 tokens in the full window
 | Typical, as a guess: 2,000 read, 700 for the answer, 1,400 for the thought | 46 to 57 | 90 to 128 |
 | Every limit reached | 110 to 142 | 186 to 267 |
 
-**So both arms take about 2.3 to 3.1 hours if the guess holds, and 4.9 to 6.8 at the limits.** Neither is a bound, because the speed of six is unknown. That is more than [the hour that a screen usually gets](../GOALS.md#execution-order), and it's done only while the processor is idle. A run that is stopped is void, and no part of it is marked.
+**So both arms take about 2.3 to 3.1 hours if the guess holds, and 4.9 to 6.8 at the limits.** Neither is a bound, because the speed of six is unknown. That is more than [the hour that a screen usually gets](../README.md#execution-order), and it's done only while the processor is idle. A run that is stopped is void, and no part of it is marked.
 
 **Memory:** 50 to 65 GB is projected with all six windows full. The cache alone takes 19.3 GB of it. Two side by side, each filled to about 4,200 of 8,192 tokens, peaked at 33.9 GB. Twelve would come to 88 GB, too close to the 103 GB available. **The run has a hard cap of 80 GB,** so it dies before it crowds the machine.
 

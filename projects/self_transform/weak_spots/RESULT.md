@@ -1,4 +1,4 @@
-North-star link: [G4, replace one specialist](../GOALS.md#replace-one-specialist) needs a useful skill that cheaper help doesn't give stock Inkling.
+North-star link: [G4, replace one specialist](../README.md#replace-one-specialist) needs a useful skill that cheaper help doesn't give stock Inkling.
 Headroom check: this was the headroom check, for twelve kinds of work.
 
 # Result: we found no weak spot to train on in twelve kinds of work

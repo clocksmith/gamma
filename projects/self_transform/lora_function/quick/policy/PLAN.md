@@ -1,4 +1,4 @@
-North-star link: [G4, replace one specialist](../../../GOALS.md#replace-one-specialist) needs a LoRA whose skill stock Inkling lacks. This is the first skill of the [quick round](../../QUICK.md).
+North-star link: [G4, replace one specialist](../../../README.md#replace-one-specialist) needs a LoRA whose skill stock Inkling lacks. This is the first skill of the [quick round](../../QUICK.md).
 Headroom check: the author reports stock at 38 of 45 and 12 of 20 on the two sets used here, and the LoRA at 45 and 19. Whether stock with more thought and three examples still leaves room is what the round finds out.
 
 # Row 14: decide a case under a written policy

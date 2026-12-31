@@ -1,4 +1,4 @@
-North-star link: [G4, replace one specialist](../../GOALS.md#replace-one-specialist) needs a useful skill that a prompt can't give stock Inkling. This finds out, before any LoRA exists, whether writing whole compute shaders is one, and what kind of help is missing.
+North-star link: [G4, replace one specialist](../../README.md#replace-one-specialist) needs a useful skill that a prompt can't give stock Inkling. This finds out, before any LoRA exists, whether writing whole compute shaders is one, and what kind of help is missing.
 Headroom check: unknown, and that is the question. On [single functions](../RESULT.md) thinking with a page of notes repaired 18 of 24. Whole shaders have never been asked for. Doppler runs on hundreds of them.
 
 # Can stock Inkling write whole compute shaders?

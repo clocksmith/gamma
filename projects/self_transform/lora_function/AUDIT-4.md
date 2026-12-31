@@ -1,6 +1,6 @@
 # Fourth regime audit for G4: six candidates, and none reached G4's own question
 
-**G4 has no qualified skill and no candidate that is worth paying for now. It stays open.** [G4's hypothesis](../GOALS.md#g4-specialization) says that a reversible change of stored weights holds a skill better than an ordinary adapter. The last six candidates never compared the two. All of them stopped at the gate before it: is there room above stock Inkling and cheap help? This doesn't show that G4 can't be reached.
+**G4 has no qualified skill and no candidate that is worth paying for now. It stays open.** [G4's hypothesis](../README.md#g4-specialization) says that a reversible change of stored weights holds a skill better than an ordinary adapter. The last six candidates never compared the two. All of them stopped at the gate before it: is there room above stock Inkling and cheap help? This doesn't show that G4 can't be reached.
 
 | Candidate | What closed or stopped it |
 | --- | --- |

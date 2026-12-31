@@ -1,4 +1,4 @@
-North-star link: [G3](../GOALS.md#g3-learning) asks whether choosing verified lessons to retain improves future answers beyond ordinary example retrieval at matched feedback and full cost.
+North-star link: [G3](../README.md#g3-learning) asks whether choosing verified lessons to retain improves future answers beyond ordinary example retrieval at matched feedback and full cost.
 Headroom check: On the 280 ATIS dev questions whose SQL references agree and return rows, the reviewer's frozen [rival.py](../atis_supply/rival.py) misses 97 (183 right). Its nearest single example holds the right first query in 2 of the 97 and its nearest three in 22, while 70 of the 97 have the right template group in train (and in 31 all three retrieved examples come from one group). No model runs in this Step 0 check.
 
 # Plan: ATIS lesson-retention first look (G3)

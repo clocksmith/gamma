@@ -4,7 +4,7 @@
 
 **Without Inkling, Gemma got 936 right. Inkling got 868.** Both are counts. With the databases drawn again, Gemma's lead of 68 lies between 32 and 104 in 95 of 100 draws. Gemma was ahead on 27 of 36 databases and behind on 5.
 
-[The plan](PLAN.md) · [Every number](evidence/read.json) · [Hashes of the answers](ANSWERS.sha256), published before any was marked · [Audit](AUDIT.md) · [Goal G2](../GOALS.md#g2-intervention)
+[The plan](PLAN.md) · [Every number](evidence/read.json) · [Hashes of the answers](ANSWERS.sha256), published before any was marked · [Audit](AUDIT.md) · [Goal G2](../README.md#g2-intervention)
 
 ## What was compared
 The questions are Spider's, from [G1's study](../error_signals/RESULT.md). Both models wrote one SQL query directly, without a thinking step, from the same prompt. Inkling had done so earlier on another computer.

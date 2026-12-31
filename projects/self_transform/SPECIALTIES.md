@@ -1,6 +1,6 @@
 # Inkling specialization candidate catalog
 
-**1,000 candidate jobs.** Start by [replacing one working LoRA](GOALS.md#g4-specialization).
+**1,000 candidate jobs.** Start by [replacing one working LoRA](README.md#g4-specialization).
 The first live milestone is [20 qualified specialties](INTENT.md#rung-3-reversible-multi-task-specialization-pareto-tradeoff)
 on one resident Inkling. Each row proposes a distinct job or output. Listing
 one neither qualifies it nor authorizes a run. The frozen helper screen stays unchanged.

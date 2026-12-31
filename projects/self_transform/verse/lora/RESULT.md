@@ -1,4 +1,4 @@
-North-star link: [G4, replace one specialist](../../GOALS.md#replace-one-specialist) starts from a LoRA that does what cheaper help can't.
+North-star link: [G4, replace one specialist](../../README.md#replace-one-specialist) starts from a LoRA that does what cheaper help can't.
 Headroom check: [measured](../RESULT.md). A thought gets 14 of 23 orders right, and at once stock gets 1 of 24.
 
 # Result: the LoRA doesn't learn to write rhyming verse at once

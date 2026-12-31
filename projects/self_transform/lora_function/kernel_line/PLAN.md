@@ -1,4 +1,4 @@
-North-star link: [G4](../../GOALS.md#g4-specialization) needs a LoRA that clearly beats cheap rivals. This asks whether one fixed line of PyTorch does the kernel-writing LoRA's job (row 11) well enough that we stop spending on it, before anything runs on Inkling.
+North-star link: [G4](../../README.md#g4-specialization) needs a LoRA that clearly beats cheap rivals. This asks whether one fixed line of PyTorch does the kernel-writing LoRA's job (row 11) well enough that we stop spending on it, before anything runs on Inkling.
 Headroom check: by its author's count the LoRA gets 19 of 32 tasks right, and 19, 19 and 18 of them at least 1.05 times as fast as the given function. So a rival can lose by a wide margin, and the test can end either way.
 
 # Is one line of PyTorch reason enough to drop the kernel-writing LoRA?

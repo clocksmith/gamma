@@ -1,4 +1,4 @@
-North-star link: engineering beside the [goals](../GOALS.md), not one of them. It is the step that [the smaller Inkling's plan](PLAN.md#the-trial) names after a pass.
+North-star link: engineering beside the [goals](../README.md#project-goals), not one of them. It is the step that [the smaller Inkling's plan](PLAN.md#the-trial) names after a pass.
 Headroom check: the copy is 4.13 GB smaller, 21.9%. By the plan's count a written token makes the processor or card read at most 46.4% fewer bytes of weights. This test finds out how much time that saves on one graphics card.
 
 # Is the 4-bit Inkling faster on a graphics card?

@@ -1,4 +1,4 @@
-North-star link: [G4, replace one specialist](../GOALS.md#replace-one-specialist). A win shows a function of the stored weights compressing a working LoRA better than additive edits of the same size.
+North-star link: [G4, replace one specialist](../README.md#replace-one-specialist). A win shows a function of the stored weights compressing a working LoRA better than additive edits of the same size.
 Headroom check: stock solves 0 of 16 Hemlock requests and the public LoRA's experts 16. Four examples also solve all 16, so this can test the method but never its usefulness. A lead of three repairs is impossible at any size where a rival keeps 13 of 15.
 
 # Draft: the same question on the public LoRA

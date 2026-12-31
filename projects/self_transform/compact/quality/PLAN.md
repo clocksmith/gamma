@@ -1,4 +1,4 @@
-North-star link: engineering beside the [goals](../../GOALS.md), not one of them. It decides whether the [faster 4-bit Inkling](../FAIR.md) can stand in for the original in a browser tab.
+North-star link: engineering beside the [goals](../../README.md#project-goals), not one of them. It decides whether the [faster 4-bit Inkling](../FAIR.md) can stand in for the original in a browser tab.
 Headroom check: in practice the original got 13 of 16 other questions right, so there is plenty for the copy to lose.
 
 # Does the 4-bit Inkling answer as well as the original?

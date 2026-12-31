@@ -1,4 +1,4 @@
-North-star link: [G3](../GOALS.md#g3-learning) needs a job with hundreds of checked answers whose rules depend on meaning, and [NOT_RUN.md](../NOT_RUN.md#g3-choose-which-lessons-to-keep) (`42d45150c`) posed one remaining plausible test: reporting queries where recurring conventions meet in new combinations and the sufficient history exceeds the prompt window.
+North-star link: [G3](../README.md#g3-learning) needs a job with hundreds of checked answers whose rules depend on meaning, and [NOT_RUN.md](../NOT_RUN.md#g3-choose-which-lessons-to-keep) (`42d45150c`) posed one remaining plausible test: reporting queries where recurring conventions meet in new combinations and the sufficient history exceeds the prompt window.
 Headroom check: Before any rule was fixed, 432 of 486 ATIS dev questions share a template group with a train question, leaving at most 54 template-novel questions (`g = ceil(0.05 * N) = 25` at `N = 486`). No model runs, no training, no GPU, and no download.
 
 # Plan: ATIS Step 0 supply and rival-ceiling count (G3 and G4)

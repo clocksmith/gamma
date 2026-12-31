@@ -1,6 +1,6 @@
 # Specialization method
 
-[Goal G4](GOALS.md#g4-specialization) defines the winning conditions.
+[Goal G4](README.md#g4-specialization) defines the winning conditions.
 
 ## Replace one specialist
 

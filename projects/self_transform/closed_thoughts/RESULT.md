@@ -1,4 +1,4 @@
-North-star link: [G1](../GOALS.md#g1-self-awareness) asks whether internal signals catch more wrong answers than ordinary confidence at the same number of reviews. This is a first look, on answers whose thought was closed early.
+North-star link: [G1](../README.md#g1-self-awareness) asks whether internal signals catch more wrong answers than ordinary confidence at the same number of reviews. This is a first look, on answers whose thought was closed early.
 Headroom check: of 240 stored answers, 62 are wrong. Before the replay the best ordinary ranking found 25 of them in 60 reviews, and nobody can find more than 60.
 
 # Result: internal signals don't earn fresh questions

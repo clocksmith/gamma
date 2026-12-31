@@ -1,4 +1,4 @@
-North-star link: [G4](../GOALS.md#g4-specialization) stays open for knowledge too large to fit in a prompt. This looks, without any model, for such knowledge that cheaper help doesn't already supply.
+North-star link: [G4](../README.md#g4-specialization) stays open for knowledge too large to fit in a prompt. This looks, without any model, for such knowledge that cheaper help doesn't already supply.
 Headroom check: this is the headroom check. If a table fits Inkling's window, or a small program answers 30 of 32 requests, the target is dropped.
 
 # Step 0: is a kit catalog too large for a prompt, and too hard for a small program?
@@ -22,7 +22,7 @@ So a request usually takes two linked facts at least: the serial number gives th
 ## The stops
 
 1. **[The counter](count.py): does a table fit 8,192 tokens,** the window that our reader has run with? It writes the catalog as one joined table and as four separate ones, with many separators and three orders, and reads each back. If one fits, the target is dropped. If none does, that holds for these tables only. The kit numbers alone, written in digits, are counted too. They are a floor for tables that write digits only if the tokenizer can't pack digits more tightly across fields.
-2. **[The marker](mark.py): does a cheap solver get 30 of 32?** [The goal](../GOALS.md#g4-specialization) calls two fewer right a match. From 30 on, an adapter could match and never win clearly, and a program costs less than a model. Then the target is dropped and no model runs.
+2. **[The marker](mark.py): does a cheap solver get 30 of 32?** [The goal](../README.md#g4-specialization) calls two fewer right a match. From 30 on, an adapter could match and never win clearly, and a program costs less than a model. Then the target is dropped and no model runs.
 
 | Solver | What it may use |
 | --- | --- |

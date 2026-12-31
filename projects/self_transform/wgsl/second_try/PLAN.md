@@ -1,4 +1,4 @@
-North-star link: [G4, replace one specialist](../../GOALS.md#replace-one-specialist) needs a useful skill that no cheaper help gives stock Inkling. This tests two kinds of cheaper help on the shaders that Inkling gets wrong.
+North-star link: [G4, replace one specialist](../../README.md#replace-one-specialist) needs a useful skill that no cheaper help gives stock Inkling. This tests two kinds of cheaper help on the shaders that Inkling gets wrong.
 Headroom check: it comes from [the whole-shader test](../programs/PLAN.md), which is running. With fewer than 8 failed shaders there is too little to mend, and this doesn't run.
 
 # A second attempt at a failed shader: say what failed, or try again side by side?

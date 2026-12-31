@@ -5,13 +5,13 @@ so that two separately taught skills can solve one unfamiliar request together?*
 A second possible win is equal quality at lower full cost. A fold could add
 computation to gain a capability, or remove work while preserving one.
 
-The [owner's topology question](GOALS.md#current-owner-priority-2026-12-18)
+The [owner's topology question](README.md#current-owner-priority-2026-12-18)
 covers folding within a layer, across layers and diagonally. In the owner's
 words, folding the middle layers horizontally means mixing the layer's own
 mixture-of-experts buffers, and folding across the net means skipping
 layers. The owner is testing different combinations of reusing the layers.
-The other examples below are hypotheses for [G4](GOALS.md#g4-specialization). They leave the
-frozen studies and [current evidence at Rung 2](GOALS.md#where-the-evidence-stands)
+The other examples below are hypotheses for [G4](README.md#g4-specialization). They leave the
+frozen studies and [current evidence at Rung 2](README.md#where-the-evidence-stands)
 unchanged.
 
 ## What could change inside the network?
@@ -185,7 +185,7 @@ visit, with undo checked.
 
 All three jobs are candidate mechanisms, not goals. Score each on the
 interleaved job set against the best plain Inkling 2 mode, in the
-[G4 qualification order](GOALS.md#g4-specialization).
+[G4 qualification order](README.md#g4-specialization).
 
 ## A test that separates interference from composition
 
@@ -216,6 +216,6 @@ Score complete requests against the [standard rivals](INTENT.md#standard-rival-t
 and matched single changes. Keep [forced answers and effort zero](helper_screen/ADDED.md)
 separate. Charge search, training, installation, inference, retained state,
 consultation, verification, removal and replay. The [promotion requirements](INTENT.md#research-milestones-rung-3-vs-rung-4)
-still apply across at least 20 interleaved jobs. For [G6](GOALS.md#g6-recursive-improvement),
+still apply across at least 20 interleaved jobs. For [G6](README.md#g6-recursive-improvement),
 isolate whether learning how to choose, combine or decline folds transfers
 to unfamiliar jobs against frozen and reset strategies.

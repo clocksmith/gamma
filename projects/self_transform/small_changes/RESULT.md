@@ -1,4 +1,4 @@
-North-star link: [G1](../GOALS.md#g1-self-awareness) needs work where a thought clearly helps and still leaves many wrong answers.
+North-star link: [G1](../README.md#g1-self-awareness) needs work where a thought clearly helps and still leaves many wrong answers.
 Headroom check: this was the headroom check, on ten real code changes asked twice.
 
 # Result: a pass, which earns a count

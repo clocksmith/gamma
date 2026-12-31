@@ -1,9 +1,9 @@
-North-star link: [G1](../GOALS.md#g1-self-awareness) needs work that leaves many wrong answers after a thought. The [rulebook](RESULT.md) may be such work.
+North-star link: [G1](../README.md#g1-self-awareness) needs work that leaves many wrong answers after a thought. The [rulebook](RESULT.md) may be such work.
 Headroom check: step 0 below, on answers that exist already. It needs at least 6 wrong answers among those whose thought wasn't cut.
 
 # G1 screen: ended at step 0, because a thought leaves one wrong answer of 32
 
-**With the short rules, 12 solved messages and a thought, stock Inkling got 31 of 32 right. The screen needed at least 6 wrong answers whose thought had finished, and there are none.** So it ended on 2026-12-27 by its own rule, and no internal signal was read on a real answer. The rulebook is not ground for [G1](../GOALS.md#g1-self-awareness).
+**With the short rules, 12 solved messages and a thought, stock Inkling got 31 of 32 right. The screen needed at least 6 wrong answers whose thought had finished, and there are none.** So it ended on 2026-12-27 by its own rule, and no internal signal was read on a real answer. The rulebook is not ground for [G1](../README.md#g1-self-awareness).
 
 | Counted in step 0, of 32 | `short_shown_thinks`, the bar's arm | `rules_shown_thinks` |
 | --- | ---: | ---: |

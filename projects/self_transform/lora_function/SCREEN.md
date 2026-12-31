@@ -1,6 +1,6 @@
 # Screen one decision at a time
 
-For future [G4](../GOALS.md#g4-specialization) bin studies, test the proposed
+For future [G4](../README.md#g4-specialization) bin studies, test the proposed
 replacement against stock and its teacher first. A different teacher search
 has its own two-arm screen. The [existing six-arm run](swift/fresh/PLAN.md)
 keeps its pinned worker and reader. Never add a stop to a run in progress.

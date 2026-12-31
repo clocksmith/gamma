@@ -1,4 +1,4 @@
-North-star link: [G4](../../../../GOALS.md#g4-specialization) accepts "cost at equal quality", with everything charged. [Round 2](../RESULT2.md) of this skill counted only what is written.
+North-star link: [G4](../../../../README.md#g4-specialization) accepts "cost at equal quality", with everything charged. [Round 2](../RESULT2.md) of this skill counted only what is written.
 Headroom check: in round 2 the LoRA got 109 of 128 right and looked-up examples 104, while the prompt with those examples read three times as much.
 
 # Is the SQL LoRA worth it once reading is charged?

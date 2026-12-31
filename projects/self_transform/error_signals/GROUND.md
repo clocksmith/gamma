@@ -1,6 +1,6 @@
 # G1 has ground for one small screen: database queries after a thought
 
-**Of 62 finished queries that returned rows, nine were wrong. The best simple ranking caught about three in 15 reviews. So by [the rule](#the-free-first-count), fixed beforehand, one screen may be planned.** The count ran once, on 2026-12-27, on answers that exist. The 62 are from the first 64 questions, which decide. No model ran, and no internal signal has been read. [Everything it printed](evidence/ground_count.json) · [Goal G1](../GOALS.md#g1-self-awareness)
+**Of 62 finished queries that returned rows, nine were wrong. The best simple ranking caught about three in 15 reviews. So by [the rule](#the-free-first-count), fixed beforehand, one screen may be planned.** The count ran once, on 2026-12-27, on answers that exist. The 62 are from the first 64 questions, which decide. No model ran, and no internal signal has been read. [Everything it printed](evidence/ground_count.json) · [Goal G1](../README.md#g1-self-awareness)
 
 | | First 64, which decide | All 128, for description |
 | --- | ---: | ---: |
@@ -40,7 +40,7 @@ The survey and the rule follow as they stood before the count.
 
 # The survey: where does a thought leave wrong answers for G1?
 
-**A survey of 2026-12-27, from published pages only. Nothing was run, and no answer or mark was opened.** [G1](../GOALS.md#g1-self-awareness) needs answers that are wrong although the thought closed and the answer ended. [Its last screen](../house_rules/G1-SCREEN.md) asked for at least 6 of them, few enough to read again within an hour. An hour is about 76,000 tokens at the 0.0471 seconds a token that its practice measured.
+**A survey of 2026-12-27, from published pages only. Nothing was run, and no answer or mark was opened.** [G1](../README.md#g1-self-awareness) needs answers that are wrong although the thought closed and the answer ended. [Its last screen](../house_rules/G1-SCREEN.md) asked for at least 6 of them, few enough to read again within an hour. An hour is about 76,000 tokens at the 0.0471 seconds a token that its practice measured.
 
 **Only database queries come through, and with reservations.** Everywhere else the wrong answers are too few, or were cut, or a program finds them.
 

@@ -1,4 +1,4 @@
-North-star link: [G4, replace one specialist](../GOALS.md#replace-one-specialist) needs a skill that cheaper help doesn't give stock Inkling.
+North-star link: [G4, replace one specialist](../README.md#replace-one-specialist) needs a skill that cheaper help doesn't give stock Inkling.
 Headroom check: this was the check of cheaper help. A thought gets 219 of 236 and an answer at once 191.
 
 # Result: solved puzzles in the prompt don't replace the thought

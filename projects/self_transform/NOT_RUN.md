@@ -1,6 +1,6 @@
 # Tests that we planned and did not run
 
-**2026-12-24. Two designs were too weak to show anything useful, so no model ran.** An independent reviewer read each first version and stopped it. The reviewer also tried to break the case against G2's second version and agreed with it, within the limits given below. Nobody but us has checked G3's second version. This page keeps the reasons, so that nobody plans the same tests again. Numbers marked *simulated* rest on made-up answers. The goals stay [open](GOALS.md).
+**2026-12-24. Two designs were too weak to show anything useful, so no model ran.** An independent reviewer read each first version and stopped it. The reviewer also tried to break the case against G2's second version and agreed with it, within the limits given below. Nobody but us has checked G3's second version. This page keeps the reasons, so that nobody plans the same tests again. Numbers marked *simulated* rest on made-up answers. The goals stay [open](README.md#project-goals).
 
 ## G2: take or leave the reply of an outside model
 **The plan.** Inkling writes one SQL query at once. A quarter of the requests, the most doubtful, go to a local Qwen model. Inkling reads the reply and chooses whether to use it.

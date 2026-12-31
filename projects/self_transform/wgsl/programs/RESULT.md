@@ -1,4 +1,4 @@
-North-star link: [G4, replace one specialist](../../GOALS.md#replace-one-specialist) needs a skill that a prompt can't give stock Inkling. Whole compute shaders are the first candidate that passes our sorting test.
+North-star link: [G4, replace one specialist](../../README.md#replace-one-specialist) needs a skill that a prompt can't give stock Inkling. Whole compute shaders are the first candidate that passes our sorting test.
 Headroom check: 11 of 32 shaders failed. A cheaper help than training [mends 4 to 6 of them](../second_try/RESULT.md).
 
 # Result: stock Inkling writes 21 of 32 whole compute shaders right

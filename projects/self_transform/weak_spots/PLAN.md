@@ -1,4 +1,4 @@
-North-star link: [G4, replace one specialist](../GOALS.md#replace-one-specialist) needs a useful skill that cheaper help doesn't give stock Inkling. This looks for one in twelve kinds of work at once, instead of in one kind at a time.
+North-star link: [G4, replace one specialist](../README.md#replace-one-specialist) needs a useful skill that cheaper help doesn't give stock Inkling. This looks for one in twelve kinds of work at once, instead of in one kind at a time.
 Headroom check: this is the headroom check, for all twelve. With cheap help the last seven candidates left between 0 and 8 misses in 32.
 
 # Where does Inkling stay weak, even after a thought?

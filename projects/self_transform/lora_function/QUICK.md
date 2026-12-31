@@ -1,4 +1,4 @@
-North-star link: [G4, replace one specialist](../GOALS.md#replace-one-specialist) needs a LoRA whose skill stock Inkling lacks. This finds one sooner by trying more kinds of skill, 32 questions each.
+North-star link: [G4, replace one specialist](../README.md#replace-one-specialist) needs a LoRA whose skill stock Inkling lacks. This finds one sooner by trying more kinds of skill, 32 questions each.
 Headroom check: of the [64 listed adapters](ADAPTER_RANKING.md#ranked-candidates) we have tested the behavior of eight (rows 2, 3, 4, 7, 12, 13, 25 and 62). The one that got furthest gave a file that [missed by one answer in 120](state/fresh/RESULT.md). The authors of rows we have not tried report gains of 20 points and more.
 
 # Quick round: 32 questions a skill, many kinds of skill

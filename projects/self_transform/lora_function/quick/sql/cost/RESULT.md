@@ -1,4 +1,4 @@
-North-star link: [G4](../../../../GOALS.md#g4-specialization) accepts "cost at equal quality", with everything charged.
+North-star link: [G4](../../../../README.md#g4-specialization) accepts "cost at equal quality", with everything charged.
 Headroom check: three solved questions that never change cost what the LoRA costs, and they got as many right.
 
 # Result: the SQL LoRA isn't worth it for cost either

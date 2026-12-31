@@ -1,4 +1,4 @@
-North-star link: [G3](../GOALS.md) needs lessons that help Inkling with later work it would otherwise get wrong.
+North-star link: [G3](../README.md#project-goals) needs lessons that help Inkling with later work it would otherwise get wrong.
 Headroom check: this was the headroom check, on public bug fixes, before asking Inkling anything.
 
 # Result: few earlier fixes were labelled as teaching a later one, so Inkling isn't tested on this

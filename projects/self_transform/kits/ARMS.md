@@ -1,6 +1,6 @@
 # Arms with looked-up passages: closed at the headroom check
 
-North-star link: [G4](../GOALS.md#g4-specialization) needs a skill that a weight change adds and that stock Inkling with cheap help doesn't have. These arms would have made the cheap help stronger.
+North-star link: [G4](../README.md#g4-specialization) needs a skill that a weight change adds and that stock Inkling with cheap help doesn't have. These arms would have made the cheap help stronger.
 Headroom check: stock Inkling as reader, with a program behind it, already got [29 of 32](SCREEN.md#after-the-marker). On those requests an adapter leads clearly only with all 32 right, and it would save about 4 seconds a request.
 
 **The made-up catalog is closed. The arms with looked-up passages don't run, and nothing is trained.** The host decided this on 2026-12-27, after the marks, and the reviewer agrees.

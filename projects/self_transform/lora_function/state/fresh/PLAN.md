@@ -13,7 +13,7 @@ Headroom check: on the last 120 questions stock got 119 right in 52,125 decode s
 
 [screen_bins.py](../../screen_bins.py) asks `stock-0.1`, `state-0.1` (#3 whole) and `file-0.1` in one process with nothing else of ours on the machine, taking turns batch by batch. Level 0.1, window 1152, 64 answer tokens, `--max-losses 3`, as [SCREEN.md](../../SCREEN.md) says. It stops as soon as #3 or the file can no longer use fewer steps than stock, or once stock is done and the file has taken as long. Then the digest of `screen.json`, which binds every answer, is published. `read.py check` then holds the run to this plan without the key. Only if it passes is the key opened, and [read.py](read.py) reads the answers with [read_screen.py](../../read_screen.py)'s rules:
 
-1. **Right:** the file gets at least as many right as #3, which is the [goal](../../../GOALS.md)'s test, and at least as many as stock.
+1. **Right:** the file gets at least as many right as #3, which is the [goal](../../../README.md#project-goals)'s test, and at least as many as stock.
 2. **Fewer steps than stock,** in total and with the middle 95% of the mean gap a question below zero, over 10,000 resamples of the 20 sets.
 3. **Fewer seconds than stock,** with writing in and taking out counted.
 4. **#3 still helps here:** at most 3 fewer right than stock, and fewer steps by the test in 2. Otherwise there is no skill to replace.
@@ -39,7 +39,7 @@ The key is open by now, so a rival could be changed to help the file. `read.py l
 ### Outcomes
 
 - **1 to 6 hold:** `k512b4`, a compact, reversible change to the stored weights, passes in #3's place on these questions. The sentence that says so also gives the share of #3's saving it kept and its step gap to #3 with the interval, since a file that keeps only about a quarter could still pass. It is not a claim to be the best choice.
-- **G4's first result needs two more things.** [GOALS.md](../../../GOALS.md) says examples in the prompt must not already give the skill, and they have never been tried on this one. That test gets its own plan, with its prompt fixed on open questions. And two independent reviewers must accept the result.
+- **G4's first result needs two more things.** [GOALS.md](../../../README.md#project-goals) says examples in the prompt must not already give the skill, and they have never been tried on this one. That test gets its own plan, with its prompt fixed on open questions. And two independent reviewers must accept the result.
 - **Stage 1 says `stop`:** stage 2 does not run. If #3 helped but the file did not match it, a larger file or another cut goes back to development. This draw is then open and is not used as unseen again.
 - **5 or 6 fails:** the file passed stage 1 only, and no replacement is claimed. The result says which check failed and goes to the owner.
 
