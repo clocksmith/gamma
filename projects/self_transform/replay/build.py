@@ -87,8 +87,8 @@ def loops():
     text = (TOP/'inkling_warp_v15/SPLIT-LOOP-RESULT.md').read_text()
     assert all(x in text for x in ('1,536', '3,072', '720 nonzero'))
     shots = read(LOOPS/'device01_shots.score.json')['totals']
-    assert (shots['pass_native'], shots['cases']) == (16, 16)
-    return rows
+    assert shots['cases'] == 16
+    return [dict(name='No edit: four solved examples in the prompt', numbers='none', right=[shots['pass_native']], facts=[])] + rows
 
 def build():
     page = (HERE/'source.html').read_text()

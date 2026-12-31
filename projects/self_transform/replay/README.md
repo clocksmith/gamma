@@ -24,4 +24,4 @@ Open [replay.html](replay.html) in a browser. It is one file, needs no network a
 
 ## Check it
 
-`bash verify.sh` checks the digests, rebuilds the page and compares it. `WITH_BROWSER=1 bash verify.sh` also opens it offline in Chrome, steps through all eight functions and compares each answer shown with texts.json. That needs Node with Playwright on `NODE_PATH`. To repeat the text check: `python3 recover.py ../inkling_warp_v12/generation/functions-run <Inkling's tokenizer.json> texts.json`.
+`bash verify.sh` checks the digests, rebuilds the page and compares it. Gamma's automatic checks run it on every push to main, through [test.mjs](test.mjs). `WITH_BROWSER=1 bash verify.sh` also opens it offline in Chrome, steps through all eight functions and compares each answer shown with texts.json. That needs Node with Playwright on `NODE_PATH`. To repeat the text check: `python3 recover.py ../inkling_warp_v12/generation/functions-run <Inkling's tokenizer.json> texts.json`.

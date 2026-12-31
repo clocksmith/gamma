@@ -79,6 +79,17 @@ We count 272 open result pages in 172 folders. A page isn't a separate case: man
 
 **What would reopen it:** enough independent checked work for a specified comparison. Allowing 78 cases for one kind's screen, confirmation, examples and lessons, the three rows above need 246, 170 or 133 cases. A smaller study needs earlier evidence for the gain and the rate of differing answers that it assumes. We didn't measure whether Inkling finds these questions hard. *Later the same day we [counted public bug trackers](routing_supply/RESULT.md) instead. None met all our rules.*
 
+## G3: taking a lesson's traces out of a conversation
+**2026-12-31. Parked. No test of this has run, and none is planned.** The question: after a lesson turns out to be wrong, can Inkling carry on a conversation as if it had never seen it?
+
+**What is shown.** [Taking one example out of a job](lesson_rewind/RESULT.md) gave exactly the state of a fresh rebuild without it, in 20 of 20 trials. Putting it back gave the original state again. The partner job stayed the same each time.
+
+**What isn't.** Replies that Inkling already gave stay in the visible conversation. A reply that leaned on the wrong lesson can still steer later ones. In that study none of the 20 answers changed, so it couldn't show such a trace. Exact removal of the lesson says nothing about this.
+
+**The simple rival.** Rebuild the conversation from its text, without the lesson, and ask every reply again from the first one that came after it. That removes the lesson's direct use and every reply built on it. The person's own later messages stay as they are, and one that quotes a bad reply would still carry it. A cheaper way would have to match this.
+
+**What reopens it.** A real conversation in which a wrong lesson changed a reply and a later answer depends on that reply. It would also need the owner's yes for a run of Inkling.
+
 ## G4: several adapters on one Inkling, and the SQL LoRA at full cost
 **2026-12-26. Two ideas ended on paper, before any model ran.** Both say that a prompt makes Inkling read more, and an adapter doesn't. We priced that with finished runs.
 

@@ -45,6 +45,7 @@ li{margin:6px 0;max-width:46em}
 <header><span>Gamma · Self-Transform</span><span>A replay of saved records. No model runs on this page.</span></header>
 <h1>We changed Inkling’s weights, it wrote a language it hadn’t been writing, and we changed them back exactly</h1>
 <p>On 14 December 2026 we wrote a <span id="file"></span>-byte edit into three weight matrices of Inkling 2 Mini. Before it, the model wrote 0 of 8 test functions in Hemlock, a small programming language. With it, 8 of 8 were right. Taking it out restored every bit of the three matrices.</p>
+<p>The <b><span id="file2"></span> bytes</b> are the size of the edit file. Following its instructions changed <b><span id="sum"></span> weights</b>, each stored as a 32-bit number. Both describe the same edit.</p>
 <p class="limit"><b>This is not a win over simpler methods.</b> A LoRA trained to the same file size, four solved examples in the prompt, and a fixed translator run on the original model’s answers each got 8 of 8 too.</p>
 
 <section class="panel" aria-label="Replay">
@@ -77,10 +78,9 @@ li{margin:6px 0;max-width:46em}
 <p>Inkling runs layers 6 to 17 three times for each token. We call each pass a loop. These edits leave the weights alone. They add trained numbers to the scores that pick the model’s experts, and dropping them restores the model.</p>
 <table id="loops"><thead><tr><th>Edit</th><th class="n">Trained numbers</th><th>Functions right, of 16</th><th>Facts right, of 15</th></tr></thead><tbody></tbody></table>
 <ul>
-<li>In the first three rows the two results are one training run used at two strengths. In the last two rows the three results are three training orders. The cut-down edit missed its plan’s rule for steadiness: its results differ by 3, and 2 was allowed.</li>
+<li>In the three rows with half the numbers, the two results are one training run used at two strengths. In the two rows for loops 2 and 3, the three results are three training orders. The cut-down edit missed its plan’s rule for steadiness: its results differ by 3, and 2 was allowed.</li>
 <li>The one-loop and split edits missed, but they also had half as many numbers to train. This study can’t say which of the two mattered.</li>
 <li>One loop can be enough for another kind of edit. An attention edit that was trained on all three loops and also acts outside them got 15 of 16 in loop 2 alone and again in loop 3 alone, at matched strength. It <a href="../inkling_warp_v15/VISITS-TABLE.md">lost one fact</a> each time.</li>
-<li>Four solved examples in the prompt got 16 of 16.</li>
 </ul>
 
 <h2>What none of this shows</h2>
@@ -105,7 +105,7 @@ const S=[
  {b:'3. Edited model answers',t:'What the edited model wrote',h:E.inside,w:'Now: edit in the weights',k:'after',note:f=>`This is Hemlock, and it gave the right value on all ${f.hits} test inputs.`},
  {b:'4. Edit comes out',t:'Not asked again',h:E.back,w:'Now: edit taken out',k:'',note:()=>`Taking it out took ${E.undo_ms} ms and used the edit file, with no saved copy of the matrices. When the session closed, the fingerprint of the whole model also equalled the one from the start, and so did the scores on 16 factual questions.`}];
 let step=0;
-$('file').textContent=n(E.file);
+$('file').textContent=$('file2').textContent=n(E.file);$('sum').textContent=n(E.sum);
 $('steps').innerHTML=S.map((s,i)=>`<button type="button" data-i="${i}">${s.b}</button>`).join('');
 $('pick').innerHTML=F.map((f,i)=>`<option value="${i}">${esc(f.name)}</option>`).join('');
 $('pick').value=F.findIndex(f=>f.name==='beacon');
@@ -130,7 +130,7 @@ const body=(id,rows)=>{document.querySelector(`#${id} tbody`).innerHTML=rows.joi
 body('methods',M.map(m=>`<tr${m.arm==='sibling'?' class="this"':''}><td>${esc(m.name)}</td><td><div class="bar"><b>${m.right}</b><span><i style="width:${m.right/8*100}%"></i></span></div></td><td class="n">${m.facts}</td><td class="n">${m.bytes?n(m.bytes):'–'}</td></tr>`));
 body('stored',W.map(w=>`<tr><td>${esc(w.name)}</td><td>${w.kept}</td><td class="n">${w.moved}%</td><td class="n">${n(w.file)}</td><td class="n">${w.ok} of ${w.of}</td></tr>`));
 const list=a=>a.length<3?a.join(' and '):a.slice(0,-1).join(', ')+' and '+a.at(-1);
-body('loops',L.map(l=>`<tr><td>${esc(l.name)}</td><td class="n">${l.numbers}</td><td>${list(l.right)}</td><td>${list(l.facts)}</td></tr>`));
+body('loops',L.map(l=>`<tr><td>${esc(l.name)}</td><td class="n">${l.numbers}</td><td>${list(l.right)}</td><td>${l.facts.length?list(l.facts):'not asked with examples'}</td></tr>`));
 const base=M[0];
 $('same').textContent=`A fixed translator turned the original model’s own answers into ${base.translated} of 8 right functions, so the logic was there before the edit. The edit supplied the language. The LoRA of the same size gave ${E.same.includes('q2')?'exactly the same eight answers as the edit, token for token':'different answers'}.`;
 }

@@ -15,7 +15,8 @@ const projects = [
   "self_transform_v4",
   "self_transform_v5",
   "self_transform_v6",
-  "self_transform_v7"
+  "self_transform_v7",
+  "replay"
 ];
 const directory = mkdtempSync(join(tmpdir(), 'gamma-self-transform-tests-'));
 let failed = false;
