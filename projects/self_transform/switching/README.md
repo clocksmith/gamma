@@ -2,7 +2,7 @@
 
 **Doppler's calls for switching, used by a careful caller, pass all four checks on a made-up tiny model. The caller clears the conversation before it puts an adapter in, and lets nothing else run meanwhile. Reploid misses one check: when a new adapter fails to load, the old one is gone too. On Inkling itself there is no result yet: the graphics driver ended our one try before the first switch.**
 
-[REAL-RUN.sha256](REAL-RUN.sha256) locks the files of that try, and was published before it started. [What happened](#the-try-on-inkling-on-31-december) is below. [The second try](#the-second-try-gave-no-result-either) on the same day gave no result either. [REAL-RUN-2.sha256](REAL-RUN-2.sha256) locks its files, and was published before it started.
+[REAL-RUN.sha256](REAL-RUN.sha256) locks the files of that try, and was published before it started. [What happened](#the-try-on-inkling-on-31-december) is below. [The second try](#the-second-try-gave-no-result-either) on the same day gave no result either. [REAL-RUN-2.sha256](REAL-RUN-2.sha256) locks its files, and was published before it started. [A third try](#the-third-try-fixed-before-it-starts) is planned, and [REAL-RUN-3.sha256](REAL-RUN-3.sha256) locks its files before it starts.
 
 An **adapter** is a small file (here a LoRA) that changes a model which is already in memory. A **switch** puts one in, or takes it out, without loading the model again. While a model talks, it also keeps a **memory of the words so far** (its KV cache). If that memory survives a switch, the next answer mixes two models.
 
@@ -57,7 +57,7 @@ Doppler's own five tests of this area passed too. None of them clears a real mem
 
 - **We could show the false alarm without a chip.** Our test together with [Doppler's memory check](https://github.com/clocksmith/doppler/blob/46f913f65/src/memory/unified-detect.js) and a made-up chip raises it every time, while the session's own device stays usable. A second reader found the same on their own. The report of the real run doesn't say which device was closed, only that one was closed on purpose, 53 s after the start.
 - **Why nobody saw it before.** Two reviews asked whether the test misses mistakes. Nobody asked whether it stops a healthy run. The tiny model never goes through that check.
-- **We don't start again as things stand.** A third try needs a corrected test, another review, and new hashes and rules on this page.
+- **We didn't start again as things stood.** The third try below has a corrected test, another review, and new hashes.
 
 ### The rules of the second try, fixed before it started
 
@@ -67,6 +67,21 @@ It sends every prompt in small steps, with and without an adapter alike, and che
 - **If a switch alone takes a second or more, the test stops there.** We report the missed limit and leave the remaining checks open. Other work runs on that machine, so such a miss doesn't show that switching is too slow.
 - **It can't settle why the first try crashed.** Calls 17, 49 and 123 use the prompt of 29 tokens that hung. For each one we report the time and the number of steps sent to the chip. Less than a second would weaken the idea that the computing alone needed 2 s. But one large batch keeps more memory in use and can take longer than its small steps, so the cause stays open either way.
 - **If the chip is lost again, we stop.** There is no third try without a new plan.
+
+### The third try, fixed before it starts
+
+**The rules, the 152 calls and the order of the switches stay as in the second try.** Three things in the test are new:
+
+- **Only the session's own graphics device counts.** If Doppler closes another one, that is a note in the report. If the session's own device is closed or lost before the end, the test still stops.
+- **An empty answer gets its own name.** If Inkling's first token is a special one, Doppler rejects the answer. The test stops there and reports an output error, not a lost chip.
+- **We also looked for guards that could stop a healthy run.** A second reader sent all 152 calls through Doppler's real code with made-up weights, and found no other. The real model and the real chip can still behave differently.
+
+**Two rules for reading the report,** because the test can still miss the right name for a loss:
+
+- If Doppler says "Pipeline device is lost", we count that as a lost chip, whatever status the report gives.
+- We expect only the notes about Doppler's memory check. Any other closed device is looked into before we call the run a pass.
+
+**It is the last try for now.** If it gives no result either, whatever the reason, we stop and publish why. Another one would need a new yes from the owner.
 
 ## What we expected a run on Inkling to take
 
