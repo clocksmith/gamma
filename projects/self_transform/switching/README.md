@@ -1,0 +1,58 @@
+# Can one loaded model switch adapters cleanly? A check before running Inkling
+
+**Doppler's calls for switching, used by a careful caller, pass all four checks on a made-up tiny model. The caller has to clear the conversation at every switch and let nothing else run meanwhile. Reploid misses one check: when a new adapter fails to load, the old one is gone too. Inkling itself hasn't been tested.**
+
+An **adapter** is a small file (here a LoRA) that changes a model which is already in memory. A **switch** puts one in, or takes it out, without loading the model again. While a model talks, it also keeps a **memory of the words so far** (its KV cache). If that memory survives a switch, the next answer mixes two models.
+
+## What we checked
+
+| Check | Tested before? | Doppler's calls and our caller, tiny model | Reploid's code, no model |
+| --- | --- | --- | --- |
+| 40 switches, each under a second, with the right scores after each | no | passes | not run |
+| With the adapter out, 32 different prompts score exactly as on the plain model, to the last bit | no | passes | not run |
+| The memory from one adapter is refused under another | in part | passes | not run |
+| Two sessions stay apart, and a new adapter that fails leaves the old one in place | in part | passes for an adapter that doesn't fit | one request at a time; **loses the old adapter** |
+
+- **The reset is the caller's job.** Doppler refuses to put a prepared adapter in while the conversation still holds words. Its calls `loadLoRA` and `unloadLoRA` don't check that, and don't clear anything. When we left out the reset after taking an adapter out, three old words were used again and the scores came out different.
+- **Reset and switch are two calls,** so a caller also has to keep other work out between them.
+- **Doppler checks a new adapter before it changes anything.** One that doesn't fit is refused, and the old one keeps its exact scores. We didn't test a failure in the middle of the exchange itself.
+- **Reploid takes the old adapter out before it gets the new one.** We ran its real code with a stand-in for the model, and let the new adapter fail to load. The plain model was left, and Reploid reported no adapter. In a second trial, the layer that serves requests closed the session, so the model has to be loaded again. In the first, on the layer below, the session stayed open and the next request for the old adapter loaded it again. No answer came from a mix or from the wrong adapter. We didn't test a failed download.
+- **What is ours, not Doppler's:** the tiny model, its memory with the clearing of it, the store for saved conversations, and the caller. Doppler's own store needs a graphics chip. Our copy follows its code: a saved conversation from another adapter is thrown away and computed again, and one from the same adapter is used again. We let the tiny adapter change the memory on purpose, so that a mix would show.
+- **The Reploid result needs its setting that keeps an adapter between requests.** Without it, Reploid takes every adapter out after each request.
+
+## Does the test notice mistakes?
+
+We built in four mistakes, one at a time. Each fails the checks that it should.
+
+| Built-in mistake | Checks that fail |
+| --- | --- |
+| The adapter stays in after its removal | 1, 2 and 3 |
+| One score is off by its last bit after an adapter goes out | 1, 2 and 3 |
+| An old memory is accepted under a new adapter | 3 |
+| The old adapter goes out before the new one is ready | 4 |
+
+An earlier version compared six decimals and missed the change of one bit. A second reader found that. The logs are in [outputs.txt](outputs.txt). To run it with your own copies of [Doppler](https://github.com/clocksmith/doppler/commit/46f913f65) and [Reploid](https://github.com/clocksmith/reploid/commit/976492bbb), at the versions we used:
+
+```sh
+DOPPLER_DIR=/path/to/doppler REPLOID_DIR=/path/to/reploid node --test switch_preflight.test.mjs
+```
+
+Doppler's own five tests of this area passed too. None of them clears a real memory, and they make one or two switches without timing them.
+
+## What a run on Inkling would take
+
+**About 5 to 9 minutes on one graphics chip if only the next word is scored, or 16 to 23 minutes with answers of 20 tokens. It hasn't been started.** These are sums of times measured in other work, so they're rough:
+
+- **Loading:** 49 to 61 s ([49 s](../inkling_warp_v16/resident/RESULT.md), [57 s](https://github.com/clocksmith/reploid/blob/976492bbb/docs/evidence/grounded-writer/README.md), [61 s](https://github.com/clocksmith/reploid/blob/976492bbb/docs/evidence/paid-adapter-exchange/README.md)). One of these also counts a first check. Another job's peak graphics memory was [21.24 GB](../inkling_warp_v16/chat/RESULT.md).
+- **40 switches:** a 70 MB adapter took [87 and 390 ms to put in](https://github.com/clocksmith/reploid/blob/976492bbb/docs/evidence/grounded-writer/README.md) and 1 to 2 ms to take out. That makes 3 to 16 s for 40 of each, before the reset. Those were plain loads, not adapters prepared ahead. **Nobody has timed the reset on Inkling,** so the limit of one second is still open.
+- **199 calls of the model,** as many as the test makes. The next word took [1.2](../inkling_warp_v16/resident/RESULT.md) to [2.4 s](https://github.com/clocksmith/reploid/blob/976492bbb/docs/evidence/inkling-adapter-studies/tensor-byte-range/README.md), and an answer of 20 tokens [4.5 to 6.6 s](https://github.com/clocksmith/reploid/blob/976492bbb/docs/evidence/grounded-writer/README.md).
+- **Not in the sum:** the reset, preparing the adapters, and a second session.
+
+## What the tiny model can't show
+
+How a graphics chip clears its memory, how much memory 40 switches leave behind, and Inkling's real scores. It also says nothing about whether an adapter is any good.
+
+## Where this is in the code
+
+- Doppler: `src/client/runtime/lora.js` lines 158, 188 and 328, and `resetGenerationState` in `src/client/model-host/model-session.js` line 440. The faked reset is in `tests/integration/lora-session-ownership.test.js` line 37, and the store for saved conversations in `sequence-state.js` line 362.
+- Reploid: `setAdapters` in `shared/infrastructure/scoped-model-provider.js` line 166, and the closing of the session in `packages/reploid/src/adapters/resident-execution.js` line 121.

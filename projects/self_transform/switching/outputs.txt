@@ -1,0 +1,316 @@
+=== clean (exit 0) ===
+TAP version 13
+# Subtest: Check 1: 40 prepared switches stay under 1 second each and match exact reference scores after every switch
+ok 1 - Check 1: 40 prepared switches stay under 1 second each and match exact reference scores after every switch
+  ---
+  duration_ms: 33.767042
+  type: 'test'
+  ...
+# Subtest: Check 2: 32 prompts on disabled base match clean base scores bit-for-bit after differing adapters
+ok 2 - Check 2: 32 prompts on disabled base match clean base scores bit-for-bit after differing adapters
+  ---
+  duration_ms: 38.118833
+  type: 'test'
+  ...
+# Subtest: Check 3: KV cache from adapter A is refused under adapter B and plain base, matching cold replay bit-for-bit
+ok 3 - Check 3: KV cache from adapter A is refused under adapter B and plain base, matching cold replay bit-for-bit
+  ---
+  duration_ms: 7.842792
+  type: 'test'
+  ...
+# Subtest: Check 4: Two sessions stay isolated, reset+switch blocks concurrent work, and a refused adapter leaves the old one in place
+ok 4 - Check 4: Two sessions stay isolated, reset+switch blocks concurrent work, and a refused adapter leaves the old one in place
+  ---
+  duration_ms: 6.692
+  type: 'test'
+  ...
+# Subtest: Check 5: Reploid serializes requests; after a failed switch it falls back to plain (provider reloads A; resident fails closed)
+ok 5 - Check 5: Reploid serializes requests; after a failed switch it falls back to plain (provider reloads A; resident fails closed)
+  ---
+  duration_ms: 3.788334
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 407.291
+
+=== leftover_adapter (exit 1) ===
+TAP version 13
+# Subtest: Check 1: 40 prepared switches stay under 1 second each and match exact reference scores after every switch
+not ok 1 - Check 1: 40 prepared switches stay under 1 second each and match exact reference scores after every switch
+  ---
+  duration_ms: 14.852875
+  type: 'test'
+  location: './switch_preflight.test.mjs:467:1'
+  failureType: 'testCodeFailure'
+  error: 'Switch 2 (target=plain): scores did not match reference'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (./switch_preflight.test.mjs:508:14)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: Check 2: 32 prompts on disabled base match clean base scores bit-for-bit after differing adapters
+not ok 2 - Check 2: 32 prompts on disabled base match clean base scores bit-for-bit after differing adapters
+  ---
+  duration_ms: 18.455333
+  type: 'test'
+  location: './switch_preflight.test.mjs:522:1'
+  failureType: 'testCodeFailure'
+  error: 'Prompt 0 disabled-base scores diverged from clean base after unload'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (./switch_preflight.test.mjs:552:14)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: Check 3: KV cache from adapter A is refused under adapter B and plain base, matching cold replay bit-for-bit
+not ok 3 - Check 3: KV cache from adapter A is refused under adapter B and plain base, matching cold replay bit-for-bit
+  ---
+  duration_ms: 6.242666
+  type: 'test'
+  location: './switch_preflight.test.mjs:565:1'
+  failureType: 'testCodeFailure'
+  error: 'Continued turn on plain base must match cold base replay bit-for-bit'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (./switch_preflight.test.mjs:619:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: Check 4: Two sessions stay isolated, reset+switch blocks concurrent work, and a refused adapter leaves the old one in place
+ok 4 - Check 4: Two sessions stay isolated, reset+switch blocks concurrent work, and a refused adapter leaves the old one in place
+  ---
+  duration_ms: 6.932875
+  type: 'test'
+  ...
+# Subtest: Check 5: Reploid serializes requests; after a failed switch it falls back to plain (provider reloads A; resident fails closed)
+ok 5 - Check 5: Reploid serializes requests; after a failed switch it falls back to plain (provider reloads A; resident fails closed)
+  ---
+  duration_ms: 2.88575
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 2
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 272.372333
+
+=== stale_cache_accepted (exit 1) ===
+TAP version 13
+# Subtest: Check 1: 40 prepared switches stay under 1 second each and match exact reference scores after every switch
+ok 1 - Check 1: 40 prepared switches stay under 1 second each and match exact reference scores after every switch
+  ---
+  duration_ms: 26.712333
+  type: 'test'
+  ...
+# Subtest: Check 2: 32 prompts on disabled base match clean base scores bit-for-bit after differing adapters
+ok 2 - Check 2: 32 prompts on disabled base match clean base scores bit-for-bit after differing adapters
+  ---
+  duration_ms: 21.450458
+  type: 'test'
+  ...
+# Subtest: Check 3: KV cache from adapter A is refused under adapter B and plain base, matching cold replay bit-for-bit
+not ok 3 - Check 3: KV cache from adapter A is refused under adapter B and plain base, matching cold replay bit-for-bit
+  ---
+  duration_ms: 3.921541
+  type: 'test'
+  location: './switch_preflight.test.mjs:565:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Saved GenerationContext from adapter A must NOT be reused under adapter B
+    
+    3 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 3
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (./switch_preflight.test.mjs:603:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: Check 4: Two sessions stay isolated, reset+switch blocks concurrent work, and a refused adapter leaves the old one in place
+ok 4 - Check 4: Two sessions stay isolated, reset+switch blocks concurrent work, and a refused adapter leaves the old one in place
+  ---
+  duration_ms: 5.340625
+  type: 'test'
+  ...
+# Subtest: Check 5: Reploid serializes requests; after a failed switch it falls back to plain (provider reloads A; resident fails closed)
+ok 5 - Check 5: Reploid serializes requests; after a failed switch it falls back to plain (provider reloads A; resident fails closed)
+  ---
+  duration_ms: 2.870834
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 4
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 283.834
+
+=== halfway_switch_failure (exit 1) ===
+TAP version 13
+# Subtest: Check 1: 40 prepared switches stay under 1 second each and match exact reference scores after every switch
+ok 1 - Check 1: 40 prepared switches stay under 1 second each and match exact reference scores after every switch
+  ---
+  duration_ms: 34.393459
+  type: 'test'
+  ...
+# Subtest: Check 2: 32 prompts on disabled base match clean base scores bit-for-bit after differing adapters
+ok 2 - Check 2: 32 prompts on disabled base match clean base scores bit-for-bit after differing adapters
+  ---
+  duration_ms: 25.85575
+  type: 'test'
+  ...
+# Subtest: Check 3: KV cache from adapter A is refused under adapter B and plain base, matching cold replay bit-for-bit
+ok 3 - Check 3: KV cache from adapter A is refused under adapter B and plain base, matching cold replay bit-for-bit
+  ---
+  duration_ms: 6.103167
+  type: 'test'
+  ...
+# Subtest: Check 4: Two sessions stay isolated, reset+switch blocks concurrent work, and a refused adapter leaves the old one in place
+not ok 4 - Check 4: Two sessions stay isolated, reset+switch blocks concurrent work, and a refused adapter leaves the old one in place
+  ---
+  duration_ms: 4.997583
+  type: 'test'
+  location: './switch_preflight.test.mjs:643:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Halfway switch failure must leave old adapter A active
+    + actual - expected
+    
+    + null
+    - 'adapter-a'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'adapter-a'
+  actual: ~
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (./switch_preflight.test.mjs:683:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: Check 5: Reploid serializes requests; after a failed switch it falls back to plain (provider reloads A; resident fails closed)
+ok 5 - Check 5: Reploid serializes requests; after a failed switch it falls back to plain (provider reloads A; resident fails closed)
+  ---
+  duration_ms: 4.626166
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 4
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 311.280416
+
+=== one_bit_left (exit 1) ===
+TAP version 13
+# Subtest: Check 1: 40 prepared switches stay under 1 second each and match exact reference scores after every switch
+not ok 1 - Check 1: 40 prepared switches stay under 1 second each and match exact reference scores after every switch
+  ---
+  duration_ms: 14.919791
+  type: 'test'
+  location: './switch_preflight.test.mjs:467:1'
+  failureType: 'testCodeFailure'
+  error: 'Switch 2 (target=plain): scores did not match reference'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (./switch_preflight.test.mjs:508:14)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: Check 2: 32 prompts on disabled base match clean base scores bit-for-bit after differing adapters
+not ok 2 - Check 2: 32 prompts on disabled base match clean base scores bit-for-bit after differing adapters
+  ---
+  duration_ms: 19.099667
+  type: 'test'
+  location: './switch_preflight.test.mjs:522:1'
+  failureType: 'testCodeFailure'
+  error: 'Prompt 0 disabled-base scores diverged from clean base after unload'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (./switch_preflight.test.mjs:552:14)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: Check 3: KV cache from adapter A is refused under adapter B and plain base, matching cold replay bit-for-bit
+not ok 3 - Check 3: KV cache from adapter A is refused under adapter B and plain base, matching cold replay bit-for-bit
+  ---
+  duration_ms: 4.737833
+  type: 'test'
+  location: './switch_preflight.test.mjs:565:1'
+  failureType: 'testCodeFailure'
+  error: 'Continued turn on plain base must match cold base replay bit-for-bit'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (./switch_preflight.test.mjs:619:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: Check 4: Two sessions stay isolated, reset+switch blocks concurrent work, and a refused adapter leaves the old one in place
+ok 4 - Check 4: Two sessions stay isolated, reset+switch blocks concurrent work, and a refused adapter leaves the old one in place
+  ---
+  duration_ms: 11.626334
+  type: 'test'
+  ...
+# Subtest: Check 5: Reploid serializes requests; after a failed switch it falls back to plain (provider reloads A; resident fails closed)
+ok 5 - Check 5: Reploid serializes requests; after a failed switch it falls back to plain (provider reloads A; resident fails closed)
+  ---
+  duration_ms: 5.980084
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 2
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 295.577791
+
