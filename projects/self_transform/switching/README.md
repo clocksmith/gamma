@@ -25,7 +25,7 @@ An **adapter** is a small file (here a LoRA) that changes a model which is alrea
 
 ## Does the test notice mistakes?
 
-We built in four mistakes, one at a time. Each fails the checks that it should.
+We built in five mistakes, one at a time. Each fails the checks that it should.
 
 | Built-in mistake | Checks that fail |
 | --- | --- |
@@ -33,8 +33,9 @@ We built in four mistakes, one at a time. Each fails the checks that it should.
 | One score is off by its last bit after an adapter goes out | 1, 2 and 3 |
 | An old memory is accepted under a new adapter | 3 |
 | The old adapter goes out before the new one is ready | 4 |
+| Something of the old adapter stays only when one adapter directly replaces the other | 1 and 3 |
 
-An earlier version compared six decimals and missed the change of one bit. The same reader found that. The logs are in [outputs.txt](outputs.txt). To run it with your own copies of [Doppler](https://github.com/clocksmith/doppler/commit/46f913f65) and [Reploid](https://github.com/clocksmith/reploid/commit/976492bbb), at the versions we used:
+An earlier version compared six decimals and missed the change of one bit. The same reader found that. ***Corrected on 31 December:*** until then, check 1 took its reference for the second adapter right after the first one. When we put the last mistake of the table in both sessions, the old reference inherited it, and only check 3 noticed. Now each reference comes from a session of its own, and the 40 switches go through all six kinds: in, out and across, for both adapters. The result is the same. The logs are in [outputs.txt](outputs.txt). To run it with your own copies of [Doppler](https://github.com/clocksmith/doppler/commit/46f913f65) and [Reploid](https://github.com/clocksmith/reploid/commit/976492bbb), at the versions we used:
 
 ```sh
 DOPPLER_DIR=/path/to/doppler REPLOID_DIR=/path/to/reploid node --test switch_preflight.test.mjs
@@ -46,9 +47,9 @@ Doppler's own five tests of this area passed too. None of them clears a real mem
 
 **It gave no result about switching.** The graphics driver ended it at the 17th of 152 calls. The adapter files had been checked, but none had been put in yet.
 
-- **Our leading explanation is how short prompts are sent to the chip.** With Reploid's setting for Inkling, Doppler cuts a prompt of more than 64 tokens into pieces and sends the work in many small steps. By its code, a plain prompt of 64 tokens or fewer goes out as one large batch, with all 48 steps of the model together. The first 16 prompts had 105 or 106 tokens, and all of them finished. The 17th had 29. It was the first to go that way, and the driver gave up waiting for the chip.
-- **That fits, but one crash doesn't prove it.** We read the batch from the code, not from a recording of the chip. A large batch also keeps more memory in use at once, and we can't say which step hung. We won't repeat the crash on purpose.
-- **The report was poor.** It said only "AbortError". We plan a version that names a lost chip and says how far it got.
+- **Our leading explanation is how short prompts are sent to the chip.** With Reploid's setting for Inkling, Doppler cuts a prompt of more than 64 tokens into pieces and sends the work in many small steps. By its code, a plain prompt of 64 tokens or fewer goes out as one large batch, with all 48 steps of the model together. The first 16 prompts had 105 or 106 tokens, and all of them finished. The 17th had 29. It was the first to go that way, and the driver gave up waiting for the chip. Its time limit for such work is set to 2 s on that machine. That is a setting. We didn't measure how long the batch ran.
+- **That fits, but one crash doesn't prove it.** We read the batch from the code, not from a recording of the chip. A large batch can also keep more memory in use at once, and we can't say which step hung. We won't repeat the crash on purpose.
+- **The report was poor.** Its error line said only "AbortError". We plan a version that names a lost chip and says how far it got.
 - **A next try would send every prompt in small steps,** with and without an adapter alike. It would test switching in one session. It would leave open whether short prompts are safe with Reploid's own setting.
 
 ## What we expected a run on Inkling to take

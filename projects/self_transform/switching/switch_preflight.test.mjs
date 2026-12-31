@@ -15,6 +15,7 @@
  *   - stale_cache_accepted
  *   - halfway_switch_failure
  *   - one_bit_left
+ *   - direct_switch_leftover
  */
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -54,9 +55,9 @@ const { createResidentExecution } = await imp(REPLOID, 'packages/reploid/src/ada
 const { openScopedModelProvider } = await imp(REPLOID, 'shared/infrastructure/scoped-model-provider.js');
 
 const FAULT = process.env.SWITCH_PLANTED_FAULT || '';
-const ALLOWED_FAULTS = new Set(['', 'leftover_adapter', 'stale_cache_accepted', 'halfway_switch_failure', 'one_bit_left']);
+const ALLOWED_FAULTS = new Set(['', 'leftover_adapter', 'stale_cache_accepted', 'halfway_switch_failure', 'one_bit_left', 'direct_switch_leftover']);
 if (!ALLOWED_FAULTS.has(FAULT)) {
-  throw new Error(`Unknown SWITCH_PLANTED_FAULT="${FAULT}". Expected one of: leftover_adapter, stale_cache_accepted, halfway_switch_failure, one_bit_left.`);
+  throw new Error(`Unknown SWITCH_PLANTED_FAULT="${FAULT}". Expected one of: leftover_adapter, stale_cache_accepted, halfway_switch_failure, one_bit_left, direct_switch_leftover.`);
 }
 
 const MODEL_ID = 'tiny-switch-preflight-v1';
@@ -175,6 +176,7 @@ function equalBitwiseScores(left, right) {
 function createTinyDopplerFixture({ fault = FAULT } = {}) {
   let leftoverRef = null;
   let bitLeft = false;
+  let directLeftover = null;
   const kvCache = {
     keys: [],
     values: [],
@@ -237,6 +239,7 @@ function createTinyDopplerFixture({ fault = FAULT } = {}) {
       } else if (adapter !== null) {
         leftoverRef = null;
       }
+      if (fault === 'direct_switch_leftover') directLeftover = adapter !== null && this.lora !== null && adapter !== this.lora ? this.lora : null;
       if (fault === 'one_bit_left') bitLeft = adapter === null && (bitLeft || this.lora !== null);
       return InferencePipeline.prototype.setLoRAAdapter.call(this, adapter);
     },
@@ -316,9 +319,9 @@ function createTinyDopplerFixture({ fault = FAULT } = {}) {
       let lastLogits = null;
       for (let pos = reused; pos < tokens.length; pos++) {
         const x = EMBED[tokens[pos]];
-        const q = applyLoRAQ(matvec(W_Q, D, D, x), x, eff);
-        const k = applyLoRAQ(matvec(W_K, D, D, x), x, eff);
-        const v = applyLoRAQ(matvec(W_V, D, D, x), x, eff);
+        const q = applyLoRAQ(applyLoRAQ(matvec(W_Q, D, D, x), x, eff), x, directLeftover);
+        const k = applyLoRAQ(applyLoRAQ(matvec(W_K, D, D, x), x, eff), x, directLeftover);
+        const v = applyLoRAQ(applyLoRAQ(matvec(W_V, D, D, x), x, eff), x, directLeftover);
         this.kvCache.tokens.push(tokens[pos]);
         this.kvCache.keys.push(k);
         this.kvCache.values.push(v);
@@ -465,38 +468,41 @@ function createSerializedSwitchController(session, { fault = FAULT } = {}) {
 }
 
 test('Check 1: 40 prepared switches stay under 1 second each and match exact reference scores after every switch', async () => {
-  // Compute clean reference scores for base, adapter-a, and adapter-b on a probe prompt.
-  const refFix = createTinyDopplerFixture({ fault: '' });
-  const refCtl = createSerializedSwitchController(refFix.session, { fault: '' });
-  const refPrepA = await refFix.session.prepareLoRA(MANIFEST_A);
-  const refPrepB = await refFix.session.prepareLoRA(MANIFEST_B);
+  // Each reference comes from its own new session, so nothing left by one adapter can be in the reference of the other.
+  // The sessions carry the planted fault too, as real code with a mistake would.
   const probe = PROMPTS_32[0];
-  const refBase = await refCtl.scorePrompt(probe);
-  await refCtl.switchToPrepared(refPrepA);
-  const refA = await refCtl.scorePrompt(probe);
-  await refCtl.switchToPrepared(refPrepB);
-  const refB = await refCtl.scorePrompt(probe);
+  const referenceFor = async (manifest) => {
+    const { session } = createTinyDopplerFixture();
+    try {
+      const ctl = createSerializedSwitchController(session);
+      if (!manifest) return await ctl.scorePrompt(probe);
+      const prepared = await session.prepareLoRA(manifest);
+      try {
+        await ctl.switchToPrepared(prepared);
+        return await ctl.scorePrompt(probe);
+      } finally {
+        prepared.release();
+      }
+    } finally {
+      await session.close();
+    }
+  };
+  const refBase = await referenceFor(null);
+  const refA = await referenceFor(MANIFEST_A);
+  const refB = await referenceFor(MANIFEST_B);
   assert.ok(!equalBitwiseScores(refBase.logits, refA.logits), 'Reference A must differ from base');
   assert.ok(!equalBitwiseScores(refBase.logits, refB.logits), 'Reference B must differ from base');
   assert.ok(!equalBitwiseScores(refA.logits, refB.logits), 'Reference A must differ from B');
-  refPrepA.release();
-  refPrepB.release();
-  await refFix.session.close();
 
   const { session } = createTinyDopplerFixture();
   const ctl = createSerializedSwitchController(session);
   try {
     const prepA = await session.prepareLoRA(MANIFEST_A);
     const prepB = await session.prepareLoRA(MANIFEST_B);
-    const schedule = [];
-    for (let i = 0; i < 40; i++) {
-      const slot = i % 3;
-      schedule.push(
-        slot === 0 ? [prepA, 'adapter-a', refA]
-          : slot === 1 ? [prepB, 'adapter-b', refB]
-            : [null, null, refBase]
-      );
-    }
+    // Plain first, then this order again and again: it goes through all six kinds of switch.
+    const toA = [prepA, 'adapter-a', refA], toB = [prepB, 'adapter-b', refB], toPlain = [null, null, refBase];
+    const order = [toA, toPlain, toB, toA, toB, toPlain];
+    const schedule = Array.from({ length: 40 }, (_, i) => order[i % order.length]);
     const timings = [];
     for (let i = 0; i < schedule.length; i++) {
       const [target, expectedName, expectedRef] = schedule[i];
