@@ -1,8 +1,8 @@
 # Can one loaded model switch adapters cleanly? A check before running Inkling
 
-**Doppler's calls for switching, used by a careful caller, pass all four checks on a made-up tiny model. The caller clears the conversation before it puts an adapter in, and lets nothing else run meanwhile. Reploid misses one check: when a new adapter fails to load, the old one is gone too. Inkling itself hasn't been tested.**
+**Doppler's calls for switching, used by a careful caller, pass all four checks on a made-up tiny model. The caller clears the conversation before it puts an adapter in, and lets nothing else run meanwhile. Reploid misses one check: when a new adapter fails to load, the old one is gone too. On Inkling itself there is no result yet: the graphics driver ended our one try before the first switch.**
 
-A test on Inkling is due on 31 December. [REAL-RUN.sha256](REAL-RUN.sha256) locks its files, and was published before it started.
+[REAL-RUN.sha256](REAL-RUN.sha256) locks the files of that try, and was published before it started. [What happened](#the-try-on-inkling-on-31-december) is below.
 
 An **adapter** is a small file (here a LoRA) that changes a model which is already in memory. A **switch** puts one in, or takes it out, without loading the model again. While a model talks, it also keeps a **memory of the words so far** (its KV cache). If that memory survives a switch, the next answer mixes two models.
 
@@ -42,13 +42,22 @@ DOPPLER_DIR=/path/to/doppler REPLOID_DIR=/path/to/reploid node --test switch_pre
 
 Doppler's own five tests of this area passed too. None of them clears a real memory, and they make one or two switches without timing them.
 
-## What a run on Inkling would take
+## The try on Inkling on 31 December
 
-**About 5 to 9 minutes on one graphics chip if only the next word is scored, or 16 to 23 minutes with answers of 20 tokens. It hasn't been started.** These are sums of times measured in other work, so they're rough:
+**It gave no result about switching.** The graphics driver ended it at the 17th of 152 calls. The adapter files had been checked, but none had been put in yet.
+
+- **Our leading explanation is how short prompts are sent to the chip.** With Reploid's setting for Inkling, Doppler cuts a prompt of more than 64 tokens into pieces and sends the work in many small steps. By its code, a plain prompt of 64 tokens or fewer goes out as one large batch, with all 48 steps of the model together. The first 16 prompts had 105 or 106 tokens, and all of them finished. The 17th had 29. It was the first to go that way, and the driver gave up waiting for the chip.
+- **That fits, but one crash doesn't prove it.** We read the batch from the code, not from a recording of the chip. A large batch also keeps more memory in use at once, and we can't say which step hung. We won't repeat the crash on purpose.
+- **The report was poor.** It said only "AbortError". We plan a version that names a lost chip and says how far it got.
+- **A next try would send every prompt in small steps,** with and without an adapter alike. It would test switching in one session. It would leave open whether short prompts are safe with Reploid's own setting.
+
+## What we expected a run on Inkling to take
+
+**Before the try, our sum was 5 to 9 minutes on one graphics chip if only the next word is scored, or 16 to 23 minutes with answers of 20 tokens.** The try doesn't settle that. The model took 69.5 s to open, after about 54 s that include checking its files. The 16 finished calls and the stall together took 107.7 s, which is too little to say how long all 152 would take. The sum came from times measured in other work:
 
 - **Loading:** 49 to 61 s ([49 s](../inkling_warp_v16/resident/RESULT.md), [57 s](https://github.com/clocksmith/reploid/blob/976492bbb/docs/evidence/grounded-writer/README.md), [61 s](https://github.com/clocksmith/reploid/blob/976492bbb/docs/evidence/paid-adapter-exchange/README.md)). One of these also counts a first check. Another job's peak graphics memory was [21.24 GB](../inkling_warp_v16/chat/RESULT.md).
 - **40 switches:** a 70 MB adapter took [87 and 390 ms to put in](https://github.com/clocksmith/reploid/blob/976492bbb/docs/evidence/grounded-writer/README.md) and 1 to 2 ms to take out. That makes 3 to 16 s for 40 of each, before the reset. Those were plain loads, not adapters prepared ahead. **Nobody has timed the reset on Inkling,** so the limit of one second is still open.
-- **199 calls of the model,** as many as the test makes. The next word took [1.2](../inkling_warp_v16/resident/RESULT.md) to [2.4 s](https://github.com/clocksmith/reploid/blob/976492bbb/docs/evidence/inkling-adapter-studies/tensor-byte-range/README.md), and an answer of 20 tokens [4.5 to 6.6 s](https://github.com/clocksmith/reploid/blob/976492bbb/docs/evidence/grounded-writer/README.md).
+- **199 calls of the model,** as many as the test on the tiny model makes. The next word took [1.2](../inkling_warp_v16/resident/RESULT.md) to [2.4 s](https://github.com/clocksmith/reploid/blob/976492bbb/docs/evidence/inkling-adapter-studies/tensor-byte-range/README.md), and an answer of 20 tokens [4.5 to 6.6 s](https://github.com/clocksmith/reploid/blob/976492bbb/docs/evidence/grounded-writer/README.md).
 - **Not in the sum:** the reset, preparing the adapters, and a second session.
 
 ## What the tiny model can't show
