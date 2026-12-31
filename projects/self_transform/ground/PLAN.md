@@ -1,9 +1,9 @@
 North-star link: [G1 and G2](../README.md#g1-self-awareness) need work where Inkling, after a thought, is still wrong in a way that nothing shows.
-Headroom check: the first screen below is that check. It starts with the eight code requests, on 31 December. [RUN-1.sha256](RUN-1.sha256) locks every file of it, and was published before it started. All eight answers are in. [RUN-1-RESULTS.sha256](RUN-1-RESULTS.sha256) locks them, and was published before we marked them.
+Headroom check: the first screen below is that check. It ran with the eight code requests on 31 December and [found no silent mistake](RESULT-1.md), so small code changes don't go on. [RUN-1.sha256](RUN-1.sha256) locks every file of it, and was published before it started. All eight answers are in. [RUN-1-RESULTS.sha256](RUN-1-RESULTS.sha256) locks them, and was published before we marked them.
 
 # Three candidate jobs for G1 and G2
 
-**We'd screen small code changes first, database queries second and messy lists third. None has shown room yet.** Each job has a marker that was tested on planted mistakes. Its requests come in pairs: one can be answered, and its twin lacks one fact that decides the result.
+**We screened small code changes first, and [they showed no room](RESULT-1.md). Database queries would be second and messy lists third.** Each job has a marker that was tested on planted mistakes. Its requests come in pairs: one can be answered, and its twin lacks one fact that decides the result.
 
 ## Why these three
 
