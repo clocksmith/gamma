@@ -3,7 +3,7 @@ Headroom check: the first screen below is that check. It ran with the eight code
 
 # Three candidate jobs for G1 and G2
 
-**We screened small code changes first, and [they showed no room](RESULT-1.md). Database queries would be second and messy lists third.** Each job has a marker that was tested on planted mistakes. Its requests come in pairs: one can be answered, and its twin lacks one fact that decides the result.
+**We screened small code changes first, and [they showed no room](RESULT-1.md). Database queries would be second and messy lists third, but [both are put off](AUDIT.md).** Each job has a marker that was tested on planted mistakes. Its requests come in pairs: one can be answered, and its twin lacks one fact that decides the result.
 
 ## Why these three
 

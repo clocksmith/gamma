@@ -29,4 +29,4 @@ Headroom check: this screen was that check for small code changes. It found no s
 
 ## What comes next
 
-Database queries are next in [the plan](PLAN.md#why-these-three), then messy lists. Neither may start without its own yes. A short audit comes first, because this is not the first job where a thought left too few silent mistakes. It asks two things apart: how many wrong queries are left after cheap checks, and how often a missing fact leads to a guess.
+Database queries are next in [the plan](PLAN.md#why-these-three), then messy lists. Neither may start without its own yes. [The audit](AUDIT.md) puts both off until we have a follow-up test worth running.

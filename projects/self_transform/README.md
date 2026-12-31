@@ -25,7 +25,7 @@ remains unchanged.
 
 [Does a thought leave enough wrong answers on a shop's rulebook to test the signals?](house_rules/G1-SCREEN.md) No: 31 of 32 are right, and no finished thought is wrong, where the screen needed at least 6. No signal was read.
 
-[Three candidate jobs for G1 and G2](ground/PLAN.md): small code changes, database queries and messy lists. [The first screen](ground/RESULT-1.md) found no silent mistake in eight code requests, and no guess where a fact was missing. So code changes don't go on. We haven't screened queries or lists yet.
+[Three candidate jobs for G1 and G2](ground/PLAN.md): small code changes, database queries and messy lists. [The first screen](ground/RESULT-1.md) found no silent mistake in eight code requests, and no guess where a fact was missing. So code changes don't go on. We haven't screened queries or lists yet, and [the audit](ground/AUDIT.md) puts both off.
 
 [Tests that we planned and did not run](NOT_RUN.md), and why.
 
