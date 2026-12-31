@@ -2,7 +2,7 @@
 
 **Doppler's calls for switching, used by a careful caller, pass all four checks on a made-up tiny model. The caller clears the conversation before it puts an adapter in, and lets nothing else run meanwhile. Reploid misses one check: when a new adapter fails to load, the old one is gone too. On Inkling itself there is no result yet: the graphics driver ended our one try before the first switch.**
 
-[REAL-RUN.sha256](REAL-RUN.sha256) locks the files of that try, and was published before it started. [What happened](#the-try-on-inkling-on-31-december) is below.
+[REAL-RUN.sha256](REAL-RUN.sha256) locks the files of that try, and was published before it started. [What happened](#the-try-on-inkling-on-31-december) is below. A second try is planned for the same day. [REAL-RUN-2.sha256](REAL-RUN-2.sha256) locks its files, and was published before it started.
 
 An **adapter** is a small file (here a LoRA) that changes a model which is already in memory. A **switch** puts one in, or takes it out, without loading the model again. While a model talks, it also keeps a **memory of the words so far** (its KV cache). If that memory survives a switch, the next answer mixes two models.
 
@@ -49,8 +49,16 @@ Doppler's own five tests of this area passed too. None of them clears a real mem
 
 - **Our leading explanation is how short prompts are sent to the chip.** With Reploid's setting for Inkling, Doppler cuts a prompt of more than 64 tokens into pieces and sends the work in many small steps. By its code, a plain prompt of 64 tokens or fewer goes out as one large batch, with all 48 steps of the model together. The first 16 prompts had 105 or 106 tokens, and all of them finished. The 17th had 29. It was the first to go that way, and the driver gave up waiting for the chip. Its time limit for such work is set to 2 s on that machine. That is a setting. We didn't measure how long the batch ran.
 - **That fits, but one crash doesn't prove it.** We read the batch from the code, not from a recording of the chip. A large batch can also keep more memory in use at once, and we can't say which step hung. We won't repeat the crash on purpose.
-- **The report was poor.** Its error line said only "AbortError". We plan a version that names a lost chip and says how far it got.
-- **A next try would send every prompt in small steps,** with and without an adapter alike. It would test switching in one session. It would leave open whether short prompts are safe with Reploid's own setting.
+- **The report was poor.** Its error line said only "AbortError". The new version names a lost chip, says how far it got and saves its report after every call.
+
+### The second try, fixed before it starts
+
+It sends every prompt in small steps, with and without an adapter alike, and checks that setting before the first call. It tests switching in one session. It leaves open whether short prompts are safe with Reploid's own setting.
+
+- **It passes** only if all 152 calls finish, all comparisons with a reference match bit for bit, no part of an earlier prompt is reused across a switch, the adapter that doesn't fit is refused, and each of the 40 switches alone takes less than a second.
+- **If a switch alone takes a second or more, the test stops there.** We report the missed limit and leave the remaining checks open. Other work runs on that machine, so such a miss doesn't show that switching is too slow.
+- **It can't settle why the first try crashed.** Calls 17, 49 and 123 use the prompt of 29 tokens that hung. For each one we report the time and the number of steps sent to the chip. Less than a second would weaken the idea that the computing alone needed 2 s. But one large batch keeps more memory in use and can take longer than its small steps, so the cause stays open either way.
+- **If the chip is lost again, we stop.** There is no third try without a new plan.
 
 ## What we expected a run on Inkling to take
 
