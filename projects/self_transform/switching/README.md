@@ -2,7 +2,7 @@
 
 **Doppler's calls for switching, used by a careful caller, pass all four checks on a made-up tiny model. The caller clears the conversation before it puts an adapter in, and lets nothing else run meanwhile. Reploid misses one check: when a new adapter fails to load, the old one is gone too. On Inkling itself there is no result yet: the graphics driver ended our one try before the first switch.**
 
-[REAL-RUN.sha256](REAL-RUN.sha256) locks the files of that try, and was published before it started. [What happened](#the-try-on-inkling-on-31-december) is below. A second try is planned for the same day. [REAL-RUN-2.sha256](REAL-RUN-2.sha256) locks its files, and was published before it started.
+[REAL-RUN.sha256](REAL-RUN.sha256) locks the files of that try, and was published before it started. [What happened](#the-try-on-inkling-on-31-december) is below. [The second try](#the-second-try-gave-no-result-either) on the same day gave no result either. [REAL-RUN-2.sha256](REAL-RUN-2.sha256) locks its files, and was published before it started.
 
 An **adapter** is a small file (here a LoRA) that changes a model which is already in memory. A **switch** puts one in, or takes it out, without loading the model again. While a model talks, it also keeps a **memory of the words so far** (its KV cache). If that memory survives a switch, the next answer mixes two models.
 
@@ -51,7 +51,15 @@ Doppler's own five tests of this area passed too. None of them clears a real mem
 - **That fits, but one crash doesn't prove it.** We read the batch from the code, not from a recording of the chip. A large batch can also keep more memory in use at once, and we can't say which step hung. We won't repeat the crash on purpose.
 - **The report was poor.** Its error line said only "AbortError". The new version names a lost chip, says how far it got and saves its report after every call.
 
-### The second try, fixed before it starts
+### The second try gave no result either
+
+**Our own test stopped it after two minutes, before the first request. We saw no sign of another driver hang.** While a model loads, Doppler opens a second graphics device to check the memory, and closes it again. Our test almost certainly took that for a lost chip. The model finished loading, and the kernel log shows no timeout and no reset. This says nothing about switching, for or against it.
+
+- **We could show the false alarm without a chip.** Our test together with [Doppler's memory check](https://github.com/clocksmith/doppler/blob/46f913f65/src/memory/unified-detect.js) and a made-up chip raises it every time, while the session's own device stays usable. A second reader found the same on their own. The report of the real run doesn't say which device was closed, only that one was closed on purpose, 53 s after the start.
+- **Why nobody saw it before.** Two reviews asked whether the test misses mistakes. Nobody asked whether it stops a healthy run. The tiny model never goes through that check.
+- **We don't start again as things stand.** A third try needs a corrected test, another review, and new hashes and rules on this page.
+
+### The rules of the second try, fixed before it started
 
 It sends every prompt in small steps, with and without an adapter alike, and checks that setting before the first call. It tests switching in one session. It leaves open whether short prompts are safe with Reploid's own setting.
 
