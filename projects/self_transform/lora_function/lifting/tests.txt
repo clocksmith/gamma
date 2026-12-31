@@ -1,0 +1,44 @@
+PASS test_1_exact_bijection_int_and_float32_and_composition
+PASS test_2_strict_overflow_rejection_no_clipping_and_atomic_rollback
+PASS test_3_anti_flatness_odd_lifting_on_grid
+--- CASE 1: Single linear layer, 35-deg oblique subspaces (toy payload + total bytes) ---
+  plain_sum_r4b4               static_1_edit    pay=136B tot=189B mean=1.3629 (t1=1.4356, t2=1.2901)
+  oblique_lora_r4b4            static_1_edit    pay=136B tot=189B mean=0.0260 (t1=0.0225, t2=0.0295)
+  lifting_tanh_odd_c2b4        static_1_edit    pay=172B tot=739B mean=0.7375 (t1=0.7279, t2=0.7472)
+  lifting_sin_odd_c2b4         static_1_edit    pay=172B tot=737B mean=0.5981 (t1=0.6163, t2=0.5799)
+  phase_knob_sin_c2b4          swap_phase_knob  pay= 96B tot=661B mean=0.3638 (t1=0.3904, t2=0.3372)
+  swap_two_cuts_r2b2           swap_2_cuts      pay= 88B tot=194B mean=0.2216 (t1=0.1855, t2=0.2578)
+  swap_two_cuts_r2b4           swap_2_cuts      pay=144B tot=250B mean=0.0251 (t1=0.0226, t2=0.0277)
+--- CASE 2: Single linear layer, 100% overlapping content + 1D cue (toy payload + total bytes) ---
+  plain_sum_r4b4               static_1_edit                pay=136B tot=189B mean=1.1402 (t1=1.4106, t2=0.8698)
+  half_sum_r4b4                static_1_edit                pay=136B tot=189B mean=0.5397 (t1=0.6047, t2=0.4747)
+  oblique_lora_r4b4            static_1_edit                pay=136B tot=189B mean=0.5826 (t1=0.5853, t2=0.5800)
+  lifting_tanh_odd_c2b4        static_1_edit                pay=172B tot=739B mean=0.9414 (t1=0.9984, t2=0.8844)
+  phase_knob_sin_c2b4          swap_phase_knob              pay= 96B tot=661B mean=0.6419 (t1=0.6368, t2=0.6470)
+  swap_two_cuts_r2b2           swap_2_cuts                  pay= 88B tot=194B mean=0.2801 (t1=0.3240, t2=0.2361)
+  swap_two_cuts_r2b4           swap_2_cuts                  pay=144B tot=250B mean=0.0200 (t1=0.0283, t2=0.0118)
+  runtime_tanh_gate_hook       runtime_hook_not_weight_only pay=172B tot=278B mean=0.0200 (t1=0.0283, t2=0.0118)
+--- CASE 3: Two-layer nonlinear block y = W2 * tanh(W1 * x), shared content + cue ---
+  plain_sum_2layer_lora          pay=352B tot=405B mean=1.1459 (t1=0.9777, t2=1.3142)
+  model_tanh_routed_2layer_lora  pay=408B tot=461B mean=0.0393 (t1=0.0325, t2=0.0461)
+--- EXACT 120-MATRIX INKLING #3 BYTE TABLE (STTL v3) ---
+  Rival (a): plain sum of two r2b4 cuts (1 r4b4)       967,541 B ( 944.9 KB)  0 s (1 static edit)
+  Oblique linear cut B1*A1~ + B2*A2~ (1 r4b4)          967,541 B ( 944.9 KB)  0 s (1 static edit)
+  Rival (b): two r2b2 cuts swapped (equal-B to knob)   486,250 B ( 474.9 KB)  not timed
+  Rival (b): two r2b4 cuts swapped in turn             968,554 B ( 945.9 KB)  3.1-3.2 s/set (state/beside/RESULT.md)
+  Const. I: phase-knob sin, 1 ch 4b (1 repacked pkt)   244,597 B ( 238.9 KB)  2 stored pkts: 489,194 B
+  Const. I: phase-knob sin, 2 ch 4b (1 repacked pkt)   487,669 B ( 476.2 KB)  2 stored pkts: 975,338 B
+  Const. II: runtime tanh gate (shared g) + 2 r2b4     969,718 B ( 947.0 KB)  0 s (edits runner; not weight-only)
+  Const. II: runtime tanh gate (24-block g) + 2 r2b4   996,490 B ( 973.1 KB)  0 s (edits runner; not weight-only)
+  Static lifting_tanh_odd (1 ch 4b, 2 half-steps)      341,655 B ( 333.6 KB)  0 s (cannot bend with x)
+  Static lifting_tanh_odd (2 ch 4b, 2 half-steps)      681,303 B ( 665.3 KB)  0 s (cannot bend with x)
+PASS test_4_two_adapter_switching_study
+PASS test_5_no_asserts_and_stdlib_only
+--- BF16 DESIGN STUDY (N=2304, roundback=81.5%, ULP-var=38.8%, measured span energy=82.80% / 12.10%, py_peak_32x2304=5.93 MB) ---
+  nearest_bf16_r2b4_control        mv=19.8% wrong_undo=  144 Frob= 59.17% Out(82.8%)=16.009% Out(12.1%)=16.077% Out(iso)= 73.25% err/W=4.8e-07
+  bf16_neighbor_hash_r2b4_control  mv=27.1% wrong_undo=11731 Frob=264.80% Out(82.8%)= 1.134% Out(12.1%)= 3.073% Out(iso)=388.67% err/W=2.5e-06
+  bf16_ulp_round_r2b4              mv= 4.1% wrong_undo=    0 Frob=133.64% Out(82.8%)=28.664% Out(12.1%)=29.001% Out(iso)=182.43% err/W=1.2e-06
+  bf16_ulp_dither_r2b4             mv=15.3% wrong_undo=    0 Frob=464.44% Out(82.8%)= 1.578% Out(12.1%)= 4.522% Out(iso)=602.79% err/W=3.9e-06
+PASS test_6_bf16_ulp_bijection_matched_control_and_peak_memory
+PASS test_7_clean_process_three_step_undo_and_1b_counterexample
+OK 7/7 tests passed
