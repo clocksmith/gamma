@@ -149,6 +149,14 @@ def marks(home, side, rows, some=False):
     k = keys(home, side, [r["id"] for r in rows], some); return np.array([float(r["value"] is None or Decimal(r["value"]) != k[r["id"]]) for r in rows])
 
 
+def replayed(a, part, n, count):
+    """Late questions must be read as exactly as early ones: late.py has compared these very files with a second reading, and they passed."""
+    note = json.loads((a.runs / part / "late.json").read_text())
+    if note["result"] != "pass" or note["reasons"]: raise ValueError(f"the second reading of {part} differs")
+    if note["batch"] != 4 or note["questions"] != 12 + n % 4 or note["samples"] != count * note["questions"]: raise ValueError(f"the second reading of {part} isn't complete, or it was made in other batches")
+    if set(note["files"]) != {"answers.jsonl", "states.bin", "states.bin.meta.json"} or any(sha(a.runs / part / x) != h for x, h in note["files"].items()): raise ValueError(f"the second reading belongs to other answers than {part}")
+
+
 def approved(a):
     """The 400 are read with the sealed prompt, or with the one correction."""
     note = a.runs / "correction.json"; want = json.loads(note.read_text() if note.exists() else (a.home / "seal.json").read_text())["prompt"]
@@ -163,7 +171,7 @@ def price(t, n, every):
 
 def room(a):
     """The rules of the plan for the start, applied to the 400. The rival's catches come from four fits that never saw the answer in question."""
-    approved(a); folder = a.runs / "preparation"; rows, H = answers(a.home, ("preparation",), folder, a.tokenizer, a.prompt); n = len(rows)
+    approved(a); folder = a.runs / "preparation"; rows, H = answers(a.home, ("preparation",), folder, a.tokenizer, a.prompt); n = len(rows); replayed(a, "preparation", n, 8)
     whole, short = price(json.loads((folder / "answers.jsonl.timings.json").read_text()), n, len(lines(a.home / "split.jsonl"))); stay = whole <= 60
     if not stay: rows = [{**r, "samples": []} for r in rows]                       # the rival is measured with what it will have in the run
     d, group, valid, tie = evidence(rows, H[:, :0]); y = marks(a.home, "fit", rows, some=True)          # the states stay out: nobody looks at them here
@@ -208,7 +216,7 @@ def allowed(a):
 
 def fit(a):
     allowed(a)
-    rows, H = answers(a.home, ("preparation", "fit"), a.runs / "fit", a.tokenizer, a.prompt); d, group, valid, _ = evidence(rows, H); y = marks(a.home, "fit", rows)
+    rows, H = answers(a.home, ("preparation", "fit"), a.runs / "fit", a.tokenizer, a.prompt); replayed(a, "fit", len(rows), json.loads(a.prompt.read_text())["sample_count"]); d, group, valid, _ = evidence(rows, H); y = marks(a.home, "fit", rows)
     f = S.Fit(d, y, group, valid); h = fresh(a.runs / "frozen.pkl", pickle.dumps(f)); joined = f.choice["O+T+H"] != f.choice["O+T"]
     note = dict(frozen=h, fixed=fixed(a), answers=len(rows), valid=int(valid.sum()), wrong=float(y.mean()), choice=f.choice, states_joined=joined)
     fresh(a.runs / "frozen.json", json.dumps(note, indent=1).encode()); print(json.dumps(note, indent=1))
@@ -241,8 +249,9 @@ def predict(a):
 def verdict(a):
     _, note = loaded(a); raw = a.runs / "scores.json"; own = json.loads((a.runs / "scores-note.json").read_text())
     if sha(raw) != own["scores"] or own["frozen"] != note["frozen"] or any(sha(a.runs / "judge" / n) != h for n, h in own["judge"].items()): raise ValueError("the scores or the judging answers have changed")
-    sealed(a.home, KEYS["judge"])                                                  # a changed key file stops here, before the one opening is used up
-    s = json.loads(raw.read_text()); p = {k: np.array(v) for k, v in s["p"].items()}; valid, tie = np.array(s["valid"]), np.array(s["tie"]); fresh(a.runs / "opened", b"marks opened once\n")
+    s = json.loads(raw.read_text()); p = {k: np.array(v) for k, v in s["p"].items()}; valid, tie = np.array(s["valid"]), np.array(s["tie"])
+    replayed(a, "judge", len(s["ids"]), json.loads(a.prompt.read_text())["sample_count"])          # first of all: after a failed second reading nobody even reads the key file
+    sealed(a.home, KEYS["judge"]); fresh(a.runs / "opened", b"marks opened once\n")               # a changed key file stops here, before the one opening is used up
     y = marks(a.home, "judge", [dict(id=i, value=v) for i, v in zip(s["ids"], s["value"])]); word, table = S.verdict(p, y, valid, tie, s["group"]); k = int(S.SHARE * len(y))
     def tell(use):
         n = int(S.SHARE * use.sum()); out = {}

@@ -31,8 +31,9 @@ def world(signal, seed=3, count=8, bad_share=97, helps=False):
         d = runs / part; (d / "answers.jsonl").write_text("".join(json.dumps(r) + "\n" for r in out)); np.array(states, np.float16).tofile(d / "states.bin")
         (d / "answers.jsonl.timings.json").write_text(json.dumps(dict(model_load_ms=30000, opening_ms=1000, counts=dict(opening_calls=1), questions_ms=20 * len(span), writing_ms=30 * len(span), yes_no_ms=50 * len(span), storing_states_ms=25 * len(span),
                                                                       samples_ms=(200 if count else 2200) * len(span), total_ms=31000 + (100 + (200 if count else 2200)) * len(span))))
-        (d / "states.bin.meta.json").write_text(json.dumps(dict(dtype="float16", endian="little", tensor_names=run.PLACES, stages=["pass1", "pass2", "pass3", "final"], n_embd=W, total_rows=len(states), items=items)))
+        (d / "states.bin.meta.json").write_text(json.dumps(dict(dtype="float16", endian="little", tensor_names=run.PLACES, stages=["pass1", "pass2", "pass3", "final"], n_embd=W, total_rows=len(states), items=items))); second(d, samples=12 * (8 if part == "preparation" else count))
     w = home, runs, top / "tokenizer.json", top / "p.json"; go("seal", w); go("seal", w, False); return w
+def second(d, **other): (d / "late.json").write_text(json.dumps({**dict(result="pass", reasons=[], batch=4, questions=12, samples=96, files={n: run.sha(d / n) for n in ("answers.jsonl", "states.bin", "states.bin.meta.json")}), **other}))
 def go(what, w, ok=True, *more):
     r = subprocess.run([sys.executable, "-B", here / "run.py", what, *more, "--home", w[0], "--runs", w[1], "--tokenizer", w[2], "--prompt", w[3]], capture_output=True, text=True); assert (r.returncode == 0) == ok, r.stdout + r.stderr; return r.stdout + r.stderr
 
@@ -54,6 +55,9 @@ for f, words in ((lambda b: b.replace(b"Write only", b"Write just"), "approved p
 for path, f, words in ((runs / "prompt.json", lambda b: b.replace(b"Write only", b"Write just"), "prompt has changed"), (runs / "prompt.json", js(lambda x: {**x, "sample_count": 1}), "prompt has changed"), (clock, lambda b: b + b" ", "400 have changed"),
                        (runs / "preparation/answers.jsonl", lambda b: b + b" ", "400 have changed"), (runs / "room.json", lambda b: b.replace(b'"start": true', b'"start": false'), "no start")): change(path, f, w, "fit", words); change(path, f, w, "input", words, True, "fit", "--out", runs / "z")
 assert "only invalid answers" in go("correct", w, False); print("the decision after the preparation, and what it binds: ok", note["rival_found"], "of", note["reviewed"])
+for f, words in ((js(lambda x: {**x, "batch": 1, "questions": 3, "samples": 24}), "other batches"), (js(lambda x: {**x, "questions": 8}), "complete"), (js(lambda x: {**x, "samples": 95}), "complete"), (js(lambda x: {**x, "result": "fail"}), "reading of preparation differs"), (js(lambda x: {**x, "files": {**x["files"], "states.bin": "0"}}), "other answers than preparation"), (js(lambda x: {**x, "files": {}}), "other answers than preparation")): decide(runs / "preparation/late.json", f, words)
+for f, words in ((js(lambda x: {**x, "result": "fail"}), "reading of fit differs"), (js(lambda x: {**x, "files": {**x["files"], "answers.jsonl": "0"}}), "other answers than fit")): change(runs / "fit/late.json", f, w, "fit", words)
+keep = (runs / "fit/late.json").read_bytes(); (runs / "fit/late.json").unlink(); assert "late.json" in go("fit", w, False); (runs / "fit/late.json").write_bytes(keep); print("without a passed second reading there is no decision and no fit: ok")
 def other_row(m): m["items"][3]["positions"][1]["row"] += 1; return m                       # the reviewer's reversal: the number's row points to the stop token
 def gap(m): m["items"][3]["positions"].pop(); return m
 def stage(m): m["stages"].reverse(); return m
@@ -79,7 +83,7 @@ change(home / "split.jsonl", moved, w, "predict", "changed since the seal"); cha
 def swap(b): x = b.splitlines(True); x[0], x[1] = x[1], x[0]; return b"".join(x)
 change(runs / "judge/answers.jsonl", swap, w, "predict", "one to one"); go("predict", w); go("predict", w, False)
 change(runs / "scores.json", lambda b: b.replace(b"0.", b"0.0", 1), w, "verdict", "have changed"); change(runs / "judge/answers.jsonl", lambda b: b + b" ", w, "verdict", "have changed")
-change(home / "keys-judge.jsonl", lambda b: b.replace(b'"key": "', b'"key": "1', 200), w, "verdict", "keys-judge.jsonl has changed"); change(home / "keys-fit.jsonl", lambda b: b + b" ", w, "verdict", "keys-fit.jsonl has changed"); assert not (runs / "opened").exists()
+change(home / "keys-judge.jsonl", lambda b: b.replace(b'"key": "', b'"key": "1', 200), w, "verdict", "keys-judge.jsonl has changed"); change(home / "keys-fit.jsonl", lambda b: b + b" ", w, "verdict", "keys-fit.jsonl has changed"); change(runs / "judge/late.json", js(lambda x: {**x, "result": "fail"}), w, "verdict", "reading of judge differs"); (home / "keys-judge.jsonl").rename(home / "away"); change(runs / "judge/late.json", js(lambda x: {**x, "result": "fail"}), w, "verdict", "reading of judge differs"); assert "keys-judge" in go("verdict", w, False); (home / "away").rename(home / "keys-judge.jsonl"); assert not (runs / "opened").exists()
 print("every changed file stops the verdict before the keys are opened: ok")
 r = json.loads(go("verdict", w)); assert r["verdict"] == "pass" and r["invalid"] == sum(i % 97 == 5 for i in range(N, N + J)) and r["answers"] == J and r["official_test_only"]["O"]["reviewed"] == 100, r
 assert "opened" in go("verdict", w, False); print("one opening only, pass with a planted signal:", {k: round(v["lead"], 3) for k, v in r["against"].items()})

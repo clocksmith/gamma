@@ -22,11 +22,13 @@ Inkling reads a short word problem and writes only the number, without steps. We
 | --- | ---: | --- |
 | Preparation | 400 | Fixes the prompt, the parser, the price and the share of wrong answers. Afterwards nothing changes. |
 | Fitting | 5,000 | The 400, read again, and 4,600 others. Every choice is made here, by four inner folds: the strength of each fit, the layer, and whether a block of evidence joins at all. |
-| Judging | 3,792 | Read and marked once, after all fits are saved and their hash is written down. |
+| Judging | 3,792 | Marked once, after all fits are saved and their hash is written down. |
 
-**The program keeps the order.** [run.py](run.py) first puts the questions, the keys of the fitting side and the keys of the judging side into three files, and writes down their hashes. The judging questions go to the reader only after the fits are frozen, and only if the states joined. The judging keys are opened once, after the scores of all judging answers are saved. Any changed file, setting or program stops it. [score.py](score.py) fits and judges. [test_run.py](test_run.py) and [test_score.py](test_score.py) check both on made-up data; tested with numpy 2.6.0 and tokenizers 0.23.3.
+**The program keeps the order.** [run.py](run.py) first puts the questions, the keys of the fitting side and the keys of the judging side into three files, and writes down their hashes. The judging questions go to the reader only after the fits are frozen, and only if the states joined. The judging keys are opened once, after the scores of all judging answers are saved. Each step checks the hashes of the files that it depends on, and stops if one has changed. [score.py](score.py) fits and judges. [test_run.py](test_run.py), [test_score.py](test_score.py) and [test_late.py](test_late.py) check the programs on made-up data; tested with numpy 2.6.0 and tokenizers 0.23.3.
 
 **What is already fixed.** [seal.json](seal.json) holds the hashes of the questions, of both key files, of the split and of [the prompt](prompt.json). The full split stays private until the result, to make tuning on the judging part harder. Part of it is known: the 1,319 official test questions are all judged.
+
+**Late questions.** A reader can start well and drift over thousands of questions. So before each long start we pick three whole batches of four questions: the first, the middle and the last one. Afterwards a fresh start with the same settings reads them again, in the order last, middle, first. If the run ends with a shorter batch, that one follows. [late.py](late.py) demands the same answers and the same samples. For each written token, log-probability, margin and entropy may each differ by at most .01, and by at most .001 in the median. The log-probabilities of Yes and of No may differ by at most .01, their log-odds by at most .02. The states must stay within the limits for the new reader. Without a pass for exactly these answers, run.py makes no decision after the 400, fits nothing and opens no judging key. This rule was added on 2026-12-31, after the lock and before any model had read a question for this test.
 
 The inner folds share scales and word weights that come from all fitting questions, without any marks.
 
@@ -86,7 +88,7 @@ The rule must hold against four rivals at once, so a real pass is less likely th
 
 `run.py room` applies these rules in this order and writes the answer down. It doesn't look at the states.
 
-**First the price.** It's calculated for all 8,792 questions in the two starts that remain. The measured time on the wall, without loading and opening, is scaled up; loading and opening are added once per start.
+**First the price.** It's calculated for all 8,792 questions in the two starts that remain. The measured time on the wall, without loading and opening, is scaled up; loading and opening are added once per start. The second reading of a few late questions is reported separately.
 
 1. Up to 60 minutes with everything: everything stays.
 2. Otherwise the eight samples go, for all fits, if that brings it to 60 minutes or less. The yes/no question stays.
