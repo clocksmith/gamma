@@ -34,6 +34,6 @@ Both faults were found in review, and both first results are kept in the JSON fi
 - Whether a function trained on the job itself, not copied from an adapter, does better. [One earlier test](../RESULT.md#trained-on-the-task-612-bytes-of-translation-keeps-11-and-15-of-15-a-fold-does-not-beat-it) found no lead for curves.
 - What a file keeps of a skill. The share left out has misled us before.
 - Every possible function. Inputs weren't weighted by what the layers really read.
-- Exact undo of these forms. It was shown [for other files](../WRITTEN.md), not here.
+- Exact undo of these forms. It was shown [for a plain cut and for one sine edit with made-up numbers](ROUNDTRIP.md), in float32.
 
 Code and receipts: [bound.py](bound.py) for 1 and both first fits, [turn.py](turn.py) for 2, [phase2.py](phase2.py) for 3 and the link, with [its output](phase2.txt).

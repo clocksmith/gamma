@@ -29,6 +29,8 @@
 | In and out, a batch of 12 | 5.5 s for `k512b4`, 6.6 s for `r2b4` | 0.2 s for #3 whole | not measured |
 | Undo | exact, checked | exact, checked | nothing to undo |
 
+*Added 2026-12-31:* "None" holds on our runner, which already keeps the weights in float32. On a runner that keeps BF16 in memory, holding these 120 matrices as float32 takes 948 MB more, by arithmetic. [Rounded to BF16](../../weights_only/ROUNDTRIP.md), 81.5% of all their weights equal the original again, and whether the skill survives that wasn't tested.
+
 `r2b4` shared the machine with other runs, so its seconds are not compared with the file's.
 
 **A LoRA trained at this size is not needed now.** The plan asks for one only if the file beats the cuts. No rented GPU is requested.

@@ -149,6 +149,8 @@ of `r2b4` is retired on this runner, at sessions of 12 requests.
 [Can a sine or another function of the stored weights copy a LoRA in fewer numbers?](lora_function/weights_only/RESULT.md) Not in the
 forms we tried. On the weights of five adapters, with no model run, sines left out 37.2% of the state-tracking adapter's change and a plain cut with
 as many numbers 28.5%. A function trained on the job itself wasn't tested.
+[Undo is exact in float32](lora_function/weights_only/ROUNDTRIP.md): two edits came out of 120 matrices with no wrong bit. Rounded to the stored BF16, 81.5% of
+all those weights would equal the original again.
 
 [Does a public LoRA write database queries better than stock Inkling at its best?](lora_function/quick/sql/RESULT2.md)
 Not clearly: 109 of 128 right against 104, writing about as much. Stock got there
