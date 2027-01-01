@@ -1,0 +1,156 @@
+{
+  "schema_version": "1.0",
+  "record_type": "g1_v6_5_states_f32_patch_spec",
+  "plan_version": "v6.5",
+  "target_package_name": "pkg16",
+  "title": "Exact --states-dtype f32 Parity Patch Specification (pkg16 on pkg15 + pkg15h unchanged)",
+  "purpose": "Eliminate the artificial FP16 1-ULP quantization floor (0.001953 for |x| in [2, 4)) against the frozen token_median_max_abs <= 0.001 limit WITHOUT weakening ANY of the four frozen state limits (max_rel_l2=0.01, token_median_max_abs=0.001, token_p99_max_abs=0.01, token_max_abs=0.05). Below one FP16 step, float32 dump parity is strictly stricter than float16; both pass and fail outcomes are accepted in advance.",
+  "base_packages": {
+    "pkg15_dir": "pkg15",
+    "pkg15_sha256": "e2bbb9980d3423f1a75ce6a8bbdd0670643a16805eafa54192c7fcee772cfac2",
+    "pkg15h_dir": "pkg15h",
+    "pkg15h_sha256": "8f54b63805b9a056905dea9aa1f5da0e1e605878ef2162f600911bd56c49e9bb",
+    "paths_relative_to": "experiment working folder",
+    "pkg15h_files_unchanged": {
+      "fast-reader-klogguard.py": "079d24c6d59d55361166917b7d3c8dbf93920f407c428a2b4a00899d9010df49",
+      "fast-reader-start-bound.sh": "6400d4d6f818499f7cf7f0ef532af1158f18c7fd4f232d79adae670dbb4c1d5f"
+    },
+    "pkg15_source_file_sha256": {
+      "inkling_reader.cpp": "646d91281e096a84910ce2cd3b531a2ceefae2e2f5b615f0dca256d3615b97de",
+      "old_reader_cpu.py": "ea4843f5db073f87a1d994d05fbf47996e2fabc5f666695280caf258f29a452b",
+      "check_answer_vs_ref.py": "260bb6dbbde3370533c5c68d59afd4de752f3b1f1991c6272650f9cd52082c7b",
+      "check_parity.py": "0eb547c92c15c47d0cc89db82c3db6ff303b98ddf25d6611fd34b6989caeab53"
+    },
+    "llama_cpp_base_commit": "6ea86e84",
+    "note": "Frozen pkg15 (e2bbb998) and pkg15h (8f54b638) are NEVER modified in place. pkg16 copies pkg15 and pkg15h unchanged (preserving pkg15's llama-graph-fa-f32kv.patch, LLAMA_FA_KEEP_F32_KV tracking, and pkg15h's live kernel-log guard and bound launcher) and applies only these surgical --states-dtype f32 edits."
+  },
+  "unchanged_frozen_limits": {
+    "logits": {
+      "median_abs_dlogp": 0.001,
+      "p99_abs_dlogp": 0.01,
+      "large_error_limit": 0.01,
+      "tie_raw_margin": 0.01,
+      "yes_no_odds_limit": 0.02,
+      "yes_no_logp_limit": 0.01,
+      "tv_limit": 0.01,
+      "p99_method": "nearest_rank"
+    },
+    "states": {
+      "max_rel_l2": 0.01,
+      "token_median_max_abs": 0.001,
+      "token_p99_max_abs": 0.01,
+      "token_max_abs": 0.05
+    }
+  },
+  "backward_compatibility": "Default --states-dtype remains f16 so all existing scripts/tests remain bit-identical unless --states-dtype f32 is explicitly passed.",
+  "storage_footprint": {
+    "bytes_per_state_row_f32": 36864,
+    "formula": "4 stages (pass1, pass2, pass3, final) * 2304 dims * 4 bytes = 36,864 B/row",
+    "practice_g16_est_mb": 1.9,
+    "stage1_400_est_gb": 1.2,
+    "stage2_1250_half_est_gb": 3.7
+  },
+  "file_changes": [
+    {
+      "file": "pkg16/inkling_reader.cpp (from pkg15/inkling_reader.cpp 646d9128)",
+      "compute_or_graph_change": false,
+      "edits": [
+        {
+          "anchor_lines": "L975, L1418, L1480",
+          "change": "Add Config::states_dtype = \"f16\" and CLI flag --states-dtype <f16|f32> (reject any other value loudly). Record states_dtype in timings.options_info."
+        },
+        {
+          "anchor_lines": "L1777-1784",
+          "change": "Extend CaptureTarget with optional float * dst_f32_pass1..dst_f32_final (or void * dst + bool store_f32 in EvalCaptureState) so f32 capture bypasses ggml_fp32_to_fp16_row."
+        },
+        {
+          "anchor_lines": "L2321-2354, L2456-2477",
+          "change": "Add copy_tensor_row_as_f32(t, row_idx, n_embd, float * dst, raw_buf): for GGML_TYPE_F32 call ggml_backend_tensor_get directly into dst; for F16 call ggml_fp16_to_fp32_row; for BF16 shift-unpack into dst. Dispatch in eval_callback based on store_f32."
+        },
+        {
+          "anchor_lines": "L2798-2886",
+          "change": "In AllTokenStateStorage: store bool is_f32; StoredStateRow keeps std::vector<ggml_fp16_t> data_f16 and std::vector<float> data_f32 (only the active vector allocates). In write_files: write sizeof(float) elements when is_f32, set meta[\"dtype\"] = is_f32 ? \"float32\" : \"float16\", meta[\"n_bytes\"] = global_row * 4 * n_embd * (is_f32 ? 4 : 2)."
+        },
+        {
+          "anchor_lines": "L2906, L2956-2966, L3177-3196, L3601-3721",
+          "change": "Mirror f32 pointer path in OpeningCache::last_states_f32 and score/answer append_row call sites when cfg.states_dtype == \"f32\"."
+        }
+      ]
+    },
+    {
+      "file": "pkg16/old_reader_cpu.py (from pkg15/old_reader_cpu.py ea4843f5) -- REQUIRED ON CPU REFERENCE SIDE",
+      "compute_or_graph_change": false,
+      "why_required": "Existing pkg15/old_reader_cpu.py dumps states as float16 only (practice_g16_ref.states.bin.meta.json: dtype float16). Updating old_reader_cpu.py with --states-dtype f32 guarantees BOTH the fresh Jupiter CPU reference (the Stage 0 CPU scoring of the chip's path and Stage 1 groups.py cut checks) AND the Jupiter chip candidate (the Stage 0 chip practice reading) dump float32 states.",
+      "edits": [
+        {
+          "anchor_lines": "L970-985",
+          "change": "Add CLI flag --states-dtype choices=[\"f16\", \"f32\"] default=\"f16\"."
+        },
+        {
+          "anchor_lines": "L429-440",
+          "change": "In GammaCPUBackend.eval_positions: accept states_dtype parameter; when \"f32\" use stacked.to(torch.float32).contiguous().cpu().numpy().astype(\"<f4\").tobytes() instead of float16 <f2."
+        },
+        {
+          "anchor_lines": "L532-538",
+          "change": "In PureRDRRBackend.eval_positions: when states_dtype == \"f32\" pack stage_vec with struct.pack(f\"<{len(stage_vec)}f\", *stage_vec) (never array('e'))."
+        },
+        {
+          "anchor_lines": "L610-628",
+          "change": "In _write_states_files: set meta[\"dtype\"] = \"float32\" if states_dtype == \"f32\" else \"float16\"."
+        }
+      ]
+    },
+    {
+      "file": "pkg16/check_answer_vs_ref.py (from pkg15/check_answer_vs_ref.py 260bb6db)",
+      "compute_or_graph_change": false,
+      "edits": [
+        {
+          "anchor_lines": "L414-415, L550-567",
+          "change": "Accept matching states dtype in (\"float16\", \"float32\"): require ref_dtype == cand_dtype and ref_dtype in (\"float16\", \"float32\"). Set elem_bytes = 4 if ref_dtype == \"float32\" else 2 and fmt = \"f\" if ref_dtype == \"float32\" else \"e\"; unpack via struct.unpack(f\"<{n_vals}{fmt}\", raw_bytes). Record \"dtype\": ref_dtype in the returned states dict. Keep all four frozen limits (max_rel_l2=0.01, token_median_max_abs=0.001, token_p99_max_abs=0.01, token_max_abs=0.05) 100% unchanged."
+        }
+      ]
+    },
+    {
+      "file": "pkg16/check_parity.py (from pkg15/check_parity.py 0eb547c9)",
+      "compute_or_graph_change": false,
+      "edits": [
+        {
+          "anchor_lines": "L592-593, L679-692",
+          "change": "Mirror exact dtype in (\"float16\", \"float32\") matching check, elem_bytes = 4/2, struct.unpack fmt = \"f\"/\"e\", record \"dtype\": ref_dtype in states output, keeping all four frozen limits 100% unchanged."
+        }
+      ]
+    },
+    {
+      "file": "pkg16/late.py and pkg16/groups.py (carried over from commit 75a72ac2c)",
+      "compute_or_graph_change": false,
+      "edits": [
+        {
+          "anchor_lines": "late.py FORM / load()",
+          "change": "Allow meta[\"dtype\"] in (\"float16\", \"float32\") (matching across original run and late re-read), memmap np.float32 when dtype == \"float32\" (else np.float16), keeping all frozen late.py and groups.py parity/state/neighbour limits unchanged."
+        }
+      ]
+    },
+    {
+      "file": "g1_v6_fit_drivers.py (v6.5 fit/score drivers replacing run.py::fit/predict)",
+      "compute_or_graph_change": false,
+      "edits": [
+        {
+          "anchor_lines": "load_states_H() and load_reader_split()",
+          "change": "Accepts both float32 and float16 states binaries directly under the exact 75a72ac2c run.py token-row validation contract; verifies seal-v6.json and screen-folds.json; invokes pinned 75a72ac2c score.py::Fit (sha256 3d42f802) unchanged."
+        }
+      ]
+    }
+  ],
+  "build_and_verification_split": {
+    "local_source_patch_and_unit_tests": [
+      "Prepare pkg16 source tree on the local development host from pkg15 (e2bbb998) + pkg15h (8f54b638) unchanged + surgical --states-dtype f32 edits; pin source manifest by sha256.",
+      "Build local CPU test binary from clean git archive 6ea86e84 + pkg15/pkg16 patches under nice -n 10 make -j4 ONLY for local unit verification.",
+      "Run pkg15/test_reader.py (default f16) -> must PASS with bit-identical control output.",
+      "Run new f32 unit test comparing pkg16/old_reader_cpu.py --backend pure-rdrr --states-dtype f32 vs local test inkling_reader --states-dtype f32 via check_parity.py, check_answer_vs_ref.py, and late.py -> must PASS with states.dtype == \"float32\" and max_abs < 1e-5."
+    ],
+    "jupiter_execution_binary_build": [
+      "The binary that actually reads on Jupiter is built ON JUPITER from clean llama.cpp commit 6ea86e84 + pkg15 llama-graph-fa-f32kv.patch + pkg16 inkling_reader.cpp (matching Step B run3) and pinned by sha256 in the Stage 0 receipt before any reading starts.",
+      "Jupiter CPU reference uses pkg16/old_reader_cpu.py --mode score --backend gamma-cpu --states-dtype f32."
+    ]
+  }
+}
