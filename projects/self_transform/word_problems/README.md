@@ -11,6 +11,13 @@
 
 So the 400, the fitting and judging parts and all their keys stay unread, the seal is untouched, and no room decision was written. The seal names this reader's build, so another reader means a new plan, as the plan itself says.
 
+**Afterwards, a diagnosis on the first practice group only.** It asked whether the exactness gap comes from storing K and V as float16 inside flash attention. A patched build of the same reader kept them as float32, reading a widened copy of the same model. It isn't the build in the seal, and nothing here is a plan number. The run checked the chip's kernel log live, one try, and ended without a stop.
+- *Verdict,* the pinned check's words: "most - keeping K and V as F32 in Flash Attention removes most of the remaining gap at layer 17, but something else still keeps the reader outside the frozen limits on practice group 1 (diagnosis only)". The verdict file is `a6108603fccfbf5c08bccc901861deff5a003cc3d5dd90a4d4d6c4166c8ffbcc`.
+- *Why it still fails.* No logit or yes/no measure exceeded its limit. The check fails for two other reasons, both in the comparison report `0f534a3443785097f0c7fa5011f6d5e2b02e54bc07d38d416bed8f1ebebe1110`:
+  - At 2 of the 16 questions, the reference's written path came from an earlier chip reading (run1), so those two can't be compared. The same build without float32 K and V wrote the same 16 answers, so this is not an effect of the change.
+  - At the median token, the largest difference in the stored states is one float16 step of the dump, above that limit.
+- The limits stay as frozen, and the price finding above is unchanged.
+
 **Why another G1 test.** [Our audit](../error_signals/AUDIT.doc.jsonl#what-reopens-g1) stopped G1 tests until there's a costed design that can resolve small gains. This is one: 3,792 answers are judged, and a useful lead is more than one extra wrong answer per 50 reviews. At a true lead of about two, 56 to 92% of simulated runs passed against one rival. The test starts only if 400 questions project an hour or less for the rest. That needs a much faster reader for Inkling. We have a candidate, but neither its speed nor its exactness has been shown on the chip yet.
 
 ## What is asked
