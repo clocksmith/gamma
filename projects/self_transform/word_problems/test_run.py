@@ -3,7 +3,8 @@ import json, pathlib, subprocess, sys, tempfile
 import numpy as np
 from tokenizers import AddedToken, Tokenizer, decoders, models, pre_tokenizers
 import run
-here = pathlib.Path(__file__).parent; W, N, J = 48, 900, 700
+here = pathlib.Path(__file__).parent; W, N, J, G = 48, 900, 700, 16
+GROUPS = dict(group=G, ubatch=256, same=dict(group=G, ubatch=256, mode="answer", reader_sha256="b" * 64, environment=dict(GGML_VK_SERIALIZE_SUBMISSIONS="1")), practice={})
 def world(signal, seed=3, count=8, bad_share=97, helps=False):
     rng = np.random.default_rng(seed); top = pathlib.Path(tempfile.mkdtemp()); home, runs = top / "home", top / "runs"; (home / "src").mkdir(parents=True); (runs / "fit").mkdir(parents=True); (runs / "judge").mkdir(); (runs / "preparation").mkdir()
     letters = sorted(pre_tokenizers.ByteLevel.alphabet()); tok = Tokenizer(models.BPE(vocab={c: i for i, c in enumerate(letters)}, merges=[])); tok.pre_tokenizer = pre_tokenizers.ByteLevel(add_prefix_space=False)
@@ -15,9 +16,10 @@ def world(signal, seed=3, count=8, bad_share=97, helps=False):
         x, y = (int(v) for v in rng.integers(2, 400, 2)); q.append((f"Ann has {x} apples and gets {y} more. How many does she have in case {i}?", int(rng.integers(2, 900))))        # the question must not reveal the answer
         split.append(dict(id=f"train-{i}" if i < N + 300 else f"test-{i - N - 300}", group=f"g{i}", part="preparation" if i < 200 else "fit" if i < N else "judge"))
     for part, (a, b) in dict(train=(0, N + 300), test=(N + 300, N + J)).items(): (home / f"src/{part}.jsonl").write_text("".join(json.dumps(dict(question=t, answer=f"steps\n#### {k:,}")) + "\n" for t, k in q[a:b]))
-    (home / "split.jsonl").write_text("".join(json.dumps(r) + "\n" for r in split)); hidden = rng.normal(size=N + J); way = np.r_[np.ones(8), np.zeros(W - 8)] / 8 ** .5
+    (home / "split.jsonl").write_text("".join(json.dumps(r) + "\n" for r in split)); (home / "groups.json").write_text(json.dumps(GROUPS)); hidden = rng.normal(size=N + J); way = np.r_[np.ones(8), np.zeros(W - 8)] / 8 ** .5
+    length = {split[i]["id"]: len(ids(q[i][0] + prompt["question_suffix_text"])) for i in range(N + J)}; where = {r["id"]: i for i, r in enumerate(split)}
     for part, span in dict(fit=range(N), judge=range(N, N + J), preparation=range(200)).items():
-        out, items, states = [], [], []
+        out, items, states = [], [], []; span = [where[x] for x in run.grouped([split[i]["id"] for i in span], length, G)]            # the reader answers in the order of the groups
         for i in span:
             hard = rng.normal(); wrong = hard + (1.5 * hidden[i] if signal else 0) + rng.logistic() > 0; v = q[i][1] + int(wrong) * int(rng.integers(1, 30)); bad = i % (bad_share if part == "preparation" else 97) == 5; many = 8 if part == "preparation" else count
             text = f"{v} pcs" if bad else f"{v}." if i % 9 == 0 else str(v); own = ids(text) + [END]; end = len(str(v)) - 1; first = front + ids(q[i][0] + prompt["question_suffix_text"])
@@ -30,10 +32,11 @@ def world(signal, seed=3, count=8, bad_share=97, helps=False):
             items.append(dict(id=split[i]["id"], row_offset=at, n_rows=len(pos), positions=pos))
         d = runs / part; (d / "answers.jsonl").write_text("".join(json.dumps(r) + "\n" for r in out)); np.array(states, np.float16).tofile(d / "states.bin")
         (d / "answers.jsonl.timings.json").write_text(json.dumps(dict(model_load_ms=30000, opening_ms=1000, counts=dict(opening_calls=1), questions_ms=20 * len(span), writing_ms=30 * len(span), yes_no_ms=50 * len(span), storing_states_ms=25 * len(span),
-                                                                      samples_ms=(200 if count else 2200) * len(span), total_ms=31000 + (100 + (200 if count else 2200)) * len(span))))
-        (d / "states.bin.meta.json").write_text(json.dumps(dict(dtype="float16", endian="little", tensor_names=run.PLACES, stages=["pass1", "pass2", "pass3", "final"], n_embd=W, total_rows=len(states), items=items))); second(d, samples=12 * (8 if part == "preparation" else count))
-    w = home, runs, top / "tokenizer.json", top / "p.json"; go("seal", w); go("seal", w, False); return w
-def second(d, **other): (d / "late.json").write_text(json.dumps({**dict(result="pass", reasons=[], batch=4, questions=12, samples=96, files={n: run.sha(d / n) for n in ("answers.jsonl", "states.bin", "states.bin.meta.json")}), **other}))
+                                                                      samples_ms=(200 if count else 2200) * len(span), total_ms=31000 + (100 + (200 if count else 2200)) * len(span), options=GROUPS["same"])))
+        (d / "states.bin.meta.json").write_text(json.dumps(dict(dtype="float16", endian="little", tensor_names=run.PLACES, stages=["pass1", "pass2", "pass3", "final"], n_embd=W, total_rows=len(states), items=items))); m = 3 * G + len(span) % G; second(d, questions=m, samples=m * (8 if part == "preparation" else count))
+    w = home, runs, top / "tokenizer.json", top / "p.json"; go("seal", w); go("seal", w, False); assert "isn't sealed" in go("room", w, False); go("group", w); go("group", w, False)
+    (runs / "groups-check.json").write_text(json.dumps(dict(result="pass", reasons=[], groups=run.sha(home / "groups.json"), S={n: run.sha(runs / "preparation" / n) for n in ("answers.jsonl", "states.bin", "states.bin.meta.json")}))); return w
+def second(d, **other): (d / "late.json").write_text(json.dumps({**dict(result="pass", reasons=[], batch=G, questions=3 * G, samples=24 * G, files={n: run.sha(d / n) for n in ("answers.jsonl", "states.bin", "states.bin.meta.json")}), **other}))
 def go(what, w, ok=True, *more):
     r = subprocess.run([sys.executable, "-B", here / "run.py", what, *more, "--home", w[0], "--runs", w[1], "--tokenizer", w[2], "--prompt", w[3]], capture_output=True, text=True); assert (r.returncode == 0) == ok, r.stdout + r.stderr; return r.stdout + r.stderr
 
@@ -55,9 +58,21 @@ for f, words in ((lambda b: b.replace(b"Write only", b"Write just"), "approved p
 for path, f, words in ((runs / "prompt.json", lambda b: b.replace(b"Write only", b"Write just"), "prompt has changed"), (runs / "prompt.json", js(lambda x: {**x, "sample_count": 1}), "prompt has changed"), (clock, lambda b: b + b" ", "400 have changed"),
                        (runs / "preparation/answers.jsonl", lambda b: b + b" ", "400 have changed"), (runs / "room.json", lambda b: b.replace(b'"start": true', b'"start": false'), "no start")): change(path, f, w, "fit", words); change(path, f, w, "input", words, True, "fit", "--out", runs / "z")
 assert "only invalid answers" in go("correct", w, False); print("the decision after the preparation, and what it binds: ok", note["rival_found"], "of", note["reviewed"])
-for f, words in ((js(lambda x: {**x, "batch": 1, "questions": 3, "samples": 24}), "other batches"), (js(lambda x: {**x, "questions": 8}), "complete"), (js(lambda x: {**x, "samples": 95}), "complete"), (js(lambda x: {**x, "result": "fail"}), "reading of preparation differs"), (js(lambda x: {**x, "files": {**x["files"], "states.bin": "0"}}), "other answers than preparation"), (js(lambda x: {**x, "files": {}}), "other answers than preparation")): decide(runs / "preparation/late.json", f, words)
+for f, words in ((js(lambda x: {**x, "batch": 4, "questions": 12, "samples": 96}), "other groups"), (js(lambda x: {**x, "questions": 8}), "complete"), (js(lambda x: {**x, "samples": 95}), "complete"), (js(lambda x: {**x, "result": "fail"}), "reading of preparation differs"), (js(lambda x: {**x, "files": {**x["files"], "states.bin": "0"}}), "other answers than preparation"), (js(lambda x: {**x, "files": {}}), "other answers than preparation")): decide(runs / "preparation/late.json", f, words)
 for f, words in ((js(lambda x: {**x, "result": "fail"}), "reading of fit differs"), (js(lambda x: {**x, "files": {**x["files"], "answers.jsonl": "0"}}), "other answers than fit")): change(runs / "fit/late.json", f, w, "fit", words)
 keep = (runs / "fit/late.json").read_bytes(); (runs / "fit/late.json").unlink(); assert "late.json" in go("fit", w, False); (runs / "fit/late.json").write_bytes(keep); print("without a passed second reading there is no decision and no fit: ok")
+# the amendment of 2027-01-01: groups
+check = runs / "groups-check.json"
+for f, words in ((js(lambda x: {**x, "result": "fail"}), "second grouping differs"), (js(lambda x: {**x, "reasons": ["3 answers"]}), "second grouping differs"), (js(lambda x: {**x, "S": {**x["S"], "states.bin": "0"}}), "other answers"), (js(lambda x: {**x, "S": {}}), "other answers"), (js(lambda x: {**x, "groups": "0"}), "other settings")): decide(check, f, words)
+keep = check.read_bytes(); check.unlink(); assert "groups-check.json" in go("room", w, False).replace(str(runs) + "/", ""); check.write_bytes(keep)
+for f, words in ((js(lambda x: {**x, "group": 24}), "changed since the seal"), (lambda b: b + b" ", "changed since the seal")): change(home / "groups.json", f, w, "fit", words); change(home / "groups.json", f, w, "input", words, True, "preparation", "--out", runs / "z")
+for f, words in ((js(lambda x: {**x, "options": {**x["options"], "group": 24}}), "sealed settings"), (js(lambda x: {**x, "options": {**x["options"], "reader_sha256": "c" * 64}}), "sealed settings"), (js(lambda x: {k: v for k, v in x.items() if k != "options"}), "sealed settings")): change(runs / "fit/answers.jsonl.timings.json", f, w, "fit", words)
+def file_order(b): x = b.splitlines(True); return b"".join(sorted(x, key=lambda z: json.loads(z)["id"]))
+change(runs / "fit/answers.jsonl", file_order, w, "fit", "order of the groups")
+t = [json.loads(x) for x in open(runs / "four")]; n4 = [len(run.Text(w[2], w[3]).ids(r["question_text"])) for r in t]; ids4 = [r["id"] for r in t]
+assert len(t) == 200 and ids4[-8:] == sorted(sorted(ids4, key=lambda i: run.S.order(f"short:{i}"))[:8], key=lambda i: (n4[ids4.index(i)], run.S.order(i)))                  # the short group: the 8 IDs that hash lowest, read last
+assert all(n4[k] <= n4[k + 1] for g in range(12) for k in range(g * G, g * G + G - 1)) and n4[:192:G] != sorted(n4[:192:G])                                                  # sorted within each group, not across groups
+assert sorted(set(n4[-8:])) != sorted(n4)[-8:] or len(set(n4)) < 9; print("the groups: sealed once, in the order of the rule, read with the sealed settings, and a second grouping that passed: ok")
 def other_row(m): m["items"][3]["positions"][1]["row"] += 1; return m                       # the reviewer's reversal: the number's row points to the stop token
 def gap(m): m["items"][3]["positions"].pop(); return m
 def stage(m): m["stages"].reverse(); return m

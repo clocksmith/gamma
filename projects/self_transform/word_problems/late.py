@@ -1,13 +1,12 @@
-"""Does the reader answer late questions as exactly as early ones? Three whole batches of a long run are read again in a fresh start, the last one first.
+"""Does the reader answer late questions as exactly as early ones? Three whole groups of a long run are read again in a fresh start, the last one first.
 
-  late.py input INPUT OUT                      fixes the batches of four before the long run: the first, the middle and the last whole one
-  late.py check RUN_FOLDER REPLAY_FOLDER OUT    compares tokens, ends, samples, values and states, without any key; run.py demands the result before it opens anything
+  late.py input INPUT OUT G                    fixes three whole groups of G before the long run: the first, the middle and the last whole one
+  late.py check RUN_FOLDER REPLAY_FOLDER OUT G  compares tokens, ends, samples, values and states, without any key; run.py demands the result, with the sealed G, before it opens anything
 """
 import hashlib, json, sys
 from pathlib import Path
 import numpy as np
 
-BATCH = 4                                                                    # as in the run; run.py demands the same number
 VALUES = ("logp", "margin", "entropy"); FORM = dict(dtype="float16", endian="little", stages=["pass1", "pass2", "pass3", "final"], tensor_names=["l_out-17", "l_out-35", "l_out-47", "result_norm"])
 FILES = ("answers.jsonl", "states.bin", "states.bin.meta.json"); lines = lambda p: [json.loads(x) for x in open(p)]
 
@@ -16,10 +15,10 @@ def spread(v):
     v = np.sort(v); return dict(median=float(v[len(v) // 2]), p99=float(v[max(0, int(np.ceil(.99 * len(v))) - 1)]), largest=float(v[-1]))
 
 
-def chosen(n, size=BATCH):
-    """Row numbers of the batches, in the order of the replay."""
+def chosen(n, size):
+    """Row numbers of the groups, in the order of the replay."""
     whole = n // size
-    if whole < 3: raise ValueError("fewer than three whole batches")
+    if whole < 3: raise ValueError("fewer than three whole groups")
     return [b * size + i for b in (whole - 1, whole // 2, 0) for i in range(size)] + list(range(whole * size, n))          # a shorter last batch comes last, so that it stays short
 
 
@@ -51,7 +50,7 @@ def same(r):
                 samples=[[s[k] for k in ("sample_idx", "seed", "token_ids", "text", "stop_reason")] for s in r.get("samples", [])])
 
 
-def check(run, again, size=BATCH):
+def check(run, again, size):
     b, B = load(again); a, A = load(run, set(B)); a = [a[i] for i in chosen(len(a), size)]; files = {n: hashlib.sha256((run / n).read_bytes()).hexdigest() for n in FILES}
     if [r["id"] for r in a] != [r["id"] for r in b]: raise ValueError("the replay holds other questions, or another order")
     bad = [f"{x['id']}: {k}" for x, y in zip(a, b) for k in same(x) if same(x)[k] != same(y)[k]]
@@ -65,6 +64,6 @@ def check(run, again, size=BATCH):
 
 if __name__ == "__main__":
     if sys.argv[1] == "input":
-        rows = open(sys.argv[2]).readlines(); Path(sys.argv[3]).open("x").write("".join(rows[i] for i in chosen(len(rows)))); print("questions", [i + 1 for i in chosen(len(rows))])
+        rows, size = open(sys.argv[2]).readlines(), int(sys.argv[4]); Path(sys.argv[3]).open("x").write("".join(rows[i] for i in chosen(len(rows), size))); print("questions", [i + 1 for i in chosen(len(rows), size)])
     else:
-        r = check(Path(sys.argv[2]), Path(sys.argv[3])); Path(sys.argv[4]).open("x").write(json.dumps(r, indent=1)); print(json.dumps(r, indent=1)); sys.exit(r["result"] != "pass")
+        r = check(Path(sys.argv[2]), Path(sys.argv[3]), int(sys.argv[5])); Path(sys.argv[4]).open("x").write(json.dumps(r, indent=1)); print(json.dumps(r, indent=1)); sys.exit(r["result"] != "pass")

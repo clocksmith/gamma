@@ -24,17 +24,68 @@ Inkling reads a short word problem and writes only the number, without steps. We
 | Fitting | 5,000 | The 400, read again, and 4,600 others. Every choice is made here, by four inner folds: the strength of each fit, the layer, and whether a block of evidence joins at all. |
 | Judging | 3,792 | Marked once, after all fits are saved and their hash is written down. |
 
-**The program keeps the order.** [run.py](run.py) first puts the questions, the keys of the fitting side and the keys of the judging side into three files, and writes down their hashes. The judging questions go to the reader only after the fits are frozen, and only if the states joined. The judging keys are opened once, after the scores of all judging answers are saved. Each step checks the hashes of the files that it depends on, and stops if one has changed. [score.py](score.py) fits and judges. [test_run.py](test_run.py), [test_score.py](test_score.py) and [test_late.py](test_late.py) check the programs on made-up data; tested with numpy 2.6.0 and tokenizers 0.23.3.
+**The program keeps the order.** [run.py](run.py) first puts the questions, the keys of the fitting side and the keys of the judging side into three files, and writes down their hashes. The judging questions go to the reader only after the fits are frozen, and only if the states joined. The judging keys are opened once, after the scores of all judging answers are saved. Each step checks the hashes of the files that it depends on, and stops if one has changed. [score.py](score.py) fits and judges. [groups.py](groups.py) compares two groupings of the same questions. [test_run.py](test_run.py), [test_score.py](test_score.py), [test_late.py](test_late.py) and [test_groups.py](test_groups.py) check the programs on made-up data; tested with numpy 2.6.0 and tokenizers 0.23.3.
 
 **What is already fixed.** [seal.json](seal.json) holds the hashes of the questions, of both key files, of the split and of [the prompt](prompt.json). The full split stays private until the result, to make tuning on the judging part harder. Part of it is known: the 1,319 official test questions are all judged.
 
-**Late questions.** A reader can start well and drift over thousands of questions. So before each long start we pick three whole batches of four questions: the first, the middle and the last one. Afterwards a fresh start with the same settings reads them again, in the order last, middle, first. If the run ends with a shorter batch, that one follows. [late.py](late.py) demands the same answers and the same samples. For each written token, log-probability, margin and entropy may each differ by at most .01, and by at most .001 in the median. The log-probabilities of Yes and of No may differ by at most .01, their log-odds by at most .02. The states must stay within the limits for the new reader. Without a pass for exactly these answers, run.py makes no decision after the 400, fits nothing and opens no judging key. This rule was added on 2026-12-31, after the lock and before any model had read a question for this test.
+**Late questions.** A reader can start well and drift over thousands of questions. So before each long start we pick three whole groups (see below): the first, the middle and the last one. Afterwards a fresh start with the same settings reads them again, in the order last, middle, first. If the start ends with a short group, that one follows. [late.py](late.py) demands the same answers and the same samples. For each written token, log-probability, margin and entropy may each differ by at most .01, and by at most .001 in the median. The log-probabilities of Yes and of No may differ by at most .01, their log-odds by at most .02. The states must stay within the limits for the new reader. Without a pass for exactly these answers, run.py makes no decision after the 400, fits nothing and opens no judging key. This rule was added on 2026-12-31, after the lock and before any model had read a question for this test.
 
 The inner folds share scales and word weights that come from all fitting questions, without any marks.
 
 **An early stop.** If the inner folds don't take the states in, both fits are the same and the lead is exactly 0. Then the judging part stays closed, for a better idea.
 
 **Why not five folds that take turns?** Their fits share questions, so their results depend on each other, and bounds that ignore this can be wrong. With one frozen fit, the bounds hold for exactly the fit that would be used.
+
+## Groups of questions
+
+*Added on 2027-01-01, before any model had read a question for this test.*
+
+The fast reader reads G questions at once, each in its own sequence. An independent reviewer named five places where grouping could shift the result. Each is fixed here, and [run.py](run.py) enforces it.
+
+**One group size, measured outside the test.** G is **16**. It was fixed by timing 48 practice questions that we wrote ourselves, in exactly the setting of the run: answer, yes/no question, eight samples. The practice questions are longer than the 400 (80 against 64 tokens on average), so the measured time errs on the high side. The rule was fixed before the measurement:
+- The time per question is the reader's own time from its timing files, summed over the groups and divided by 48, without loading the model.
+- The chip reads the 48 four times, in the order 16, 24, 24, 16.
+- G is 24 only if it passes the capacity check, the chip has passed a step with 192 output rows (the sampling step of a group of 24), and 24 is at least 10% faster than 16 in both pairs. Otherwise G is 16, and if the 192-row step wasn't reached, only the first reading is made.
+
+*Measured on 2027-01-01, before any model had read the 400.*
+- G is 16 by this rule: 24 was not at least 10% faster than 16 in both practice pairs. The staircase passed every step up to 256, and the 192-row step passed.
+- The raw folder of the four practice readings is bound by the hash of its list, `25b2185d04b7b1fb0b63ae0f65fa37b0bc984d6f66178e58b575244cad4cef78`.
+- The rule's output is bound by `bf4fe5af4cad865db3a3baaa619f52563f2761ce158dad42157c3685ce0d2bd6`.
+- The folder also holds two older timing files from an earlier session. A reviewer checked that every reading of this session, and every file the rule reads, carries the reader's hash.
+
+**At most `max_safe_ubatch` tokens per step everywhere.** That's the largest step the chip's staircase passed, at most 256. A joint reading of 24 questions, about 1,900 tokens, is split into such steps. groups.json holds G, the step limit, the hash of the reader build, its environment variables and the hashes of the raw practice timings. Its own hash is in [seal.json](seal.json), written before any model read the 400.
+
+The file stays off this repository, because one of its variables is a local path. Its values:
+- G 16, step 256, reader build `0d3d08763bf275d8db1aed90badc0bca1035307d0fcf9fa3d9701d63ea9223e4`;
+- `GGML_VK_DISABLE_INTEGER_DOT_PRODUCT=1`, `GGML_VK_MAX_NODES_PER_SUBMIT=10`, `GGML_VK_SERIALIZE_SUBMISSIONS=1`.
+
+**How the groups are formed.** The same rule for every part, every start and every second reading:
+1. If a part doesn't divide by G, the n mod G questions whose IDs hash lowest form one short group, read last. So a short group is never the longest or the shortest questions.
+2. The others are sorted by their number of tokens, ties broken by hash, and cut into groups of G. Questions of similar length waste less work.
+3. The groups are read in random order: a hash of each group's first ID, with the seed 20261231 published above. Only within a group are the questions sorted.
+
+**A stop ends the start.** A start that doesn't finish its last group, for whatever reason, isn't used: nothing from it is fitted, judged or priced. It is repeated whole, from the first group, with the same input file. The hour in the price rule is a projection from the 400; no run is stopped at a time limit.
+
+**The same reading for everything.** The 400, the fitting and judging parts and the second readings of late groups all use the same G, the same rule, the same reader build and the same environment variables. A question's answer, its states, its yes/no question and its eight samples come from the same group. Each sample's seed depends only on the question's ID and the sample's number, so regrouping changes what is drawn only through rounding.
+
+**No question sees another.** Each question has its own sequence. The shared opening is copied into it at positions from 0, and the question follows where the opening ends, exactly as if it were read alone. The CPU reference of the parity check reads each question alone, one at a time. So a leak between neighbours would fail the parity limits instead of passing as rounding.
+
+**A second grouping with random neighbours.** After the chip has read the 400 in the run's groups (reading S), it reads them once more in groups of G formed from a hash of the ID alone, with the same seed (reading R). Both use the same reader build and environment variables. In the 400 a question keeps 0.69 of its 15 neighbours on average at 16, and 1.4 of 23 at 24; none keeps more than 4. The rule demands that none keeps half. At 24 the 400 end with a short group of 16, with lengths from 33 to 101 tokens. Then, without any key, the two readings are compared for each side of the test, so that a difference on one side can't be averaged away by the other:
+
+- *what the rival O+T sees:* answers, the values of each written token, the yes/no odds, the eight sample answers;
+- *what the states add:* the states at the eight places.
+
+*Changed on 2027-01-01, before any model had read a question for this test: checking both readings in full against the CPU reference wasn't priced. The reference reads each question alone, in about 95 seconds, so S and R would have taken about 21 hours. The three checks below take about 65 to 80 minutes of the processor.*
+
+Limits, fixed now:
+- S is checked against the CPU reference in three ways, with the parity limits below:
+  1. *The practice group.* The first group of the first practice reading of size G is read again, with its logits written. The reference reads the same questions, and the limits must hold for every one of them.
+  2. *A fixed sample of the 400.* It depends only on the IDs and the lengths, so it's fixed before any reading. It holds the 16 questions with the lowest hash of `parity:` and the ID, the shortest and the longest question, and at 24 two more from the short group, by the same hash. S's input is read once more, with its logits written (reading D). The reference reads the sample and every answer that differs between S and R, as D wrote them. The limits must hold for all of them.
+  3. *Bit for bit.* Writing the logits must change nothing: D must equal S bit for bit, and practice group 1 read again must equal the practice reading. The two practice readings of size G must be bit-identical too; if they aren't, none of the 400 is read before a new review. Below 192 rows there's only one practice reading, and group 1 read again must still be bit-identical.
+- Between S and R, at most 4 of the 400 answers differ. Where each difference begins, the reference, reading S's text, must have S's token and R's token as its winner and its runner-up, less than .01 nat apart in its raw logits. At most 2% of the 3,200 sample answers differ. A sample answer differs if any of its tokens differs. Both readings draw with the same seed and the same sampler, which inverts the distribution at a uniform draw. So a difference is a change in the distribution, not a different random stream.
+- Between S and R, token values and states stay within the parity limits, too.
+
+If any limit is missed, the grouped reader isn't used for this test: no start, and a new plan. [groups.py](groups.py) compares the readings before `run.py room` opens a key, and room refuses to work without a pass for exactly these answers. The parity results must name the hash of the answers they checked and show the plan's limits. The sample can't show that the limits hold for all 400. What it adds to the practice group is the setting of the 400: their lengths, their groups and the short group.
 
 ## The answer
 

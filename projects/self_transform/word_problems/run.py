@@ -1,7 +1,8 @@
 """From the reader's output to the verdict, in an order that can't be turned round.
 
   run.py seal                        once, before anything else: questions without keys, the keys of each side in a file of its own, and all hashes, the prompt's too
-  run.py input PART... --out FILE    questions for the reader (preparation, fit, judge); "judge" only after the frozen fit took the states in
+  run.py group                       once, before any model reads the 400: adds the hash of groups.json (group size, step and reader settings) to the seal
+  run.py input PART... --out FILE    questions for the reader (preparation, fit, judge), in its groups; "judge" only after the frozen fit took the states in
   run.py room                        after the 400: price, share of wrong and invalid answers, room above the rival, whether the run may start, and the prompt file for it
   run.py correct                     once at most, and only if more than 5% of the 400 were invalid: takes a new prompt, and the 400 are read again
   run.py fit                         reads the answers of preparation and fit, marks them, fits, saves the frozen fit and every hash it depends on
@@ -13,7 +14,7 @@ from decimal import Decimal
 from pathlib import Path
 import numpy as np
 from tokenizers import Tokenizer
-import score as S
+import late, score as S
 
 PLACES = ["l_out-17", "l_out-35", "l_out-47", "result_norm"]                  # the layers that end pass 1, 2 and 3, and the final state
 sha = lambda path: hashlib.sha256(Path(path).read_bytes()).hexdigest()
@@ -28,6 +29,7 @@ def fresh(path, data):
 
 SIDES = dict(preparation="fit", fit="fit", judge="judge")
 KEYS = {side: f"keys-{side}.jsonl" for side in ("fit", "judge")}
+GROUPS = "groups.json"
 
 
 def eight(prompt):
@@ -59,6 +61,36 @@ def sealed(home, *names):
     return sha(home / "seal.json")
 
 
+def settings(home, check=True):
+    """Group size, step and the reader's settings that every reading must show in its timing file (amendment of 2027-01-01)."""
+    if check and GROUPS not in json.loads((home / "seal.json").read_text()): raise ValueError("groups.json isn't sealed yet: run.py group")
+    if check: sealed(home, GROUPS)
+    g = json.loads((home / GROUPS).read_text()); same = g["same"]
+    if g["group"] not in (16, 24) or same.get("group") != g["group"] or same.get("ubatch") != g["ubatch"] or not 0 < g["ubatch"] <= 256: raise ValueError("groups.json doesn't hold one group size of 16 or 24 and a step of at most 256")
+    return g
+
+
+def group(a):
+    """Seals groups.json once. Nothing else in the seal changes."""
+    note = json.loads((a.home / "seal.json").read_text()); settings(a.home, False)
+    if GROUPS in note: raise ValueError("the groups are sealed already")
+    new = a.home / "seal.json.new"; fresh(new, json.dumps({**note, GROUPS: sha(a.home / GROUPS)}, indent=1).encode()); os.replace(new, a.home / "seal.json"); print("groups sealed", sha(a.home / "seal.json"))
+
+
+def grouped(ids, length, size):
+    """The order of the groups: the n mod size IDs that hash lowest form a short group, read last; the others are sorted by tokens and cut into groups; groups go in the order of a hash of their first ID."""
+    short = set(sorted(ids, key=lambda i: S.order(f"short:{i}"))[:len(ids) % size]); by = lambda i: (length[i], S.order(i))
+    rest = sorted((i for i in ids if i not in short), key=by); cut = sorted((rest[k:k + size] for k in range(0, len(rest), size)), key=lambda g: S.order(f"group:{g[0]}"))
+    return [i for g in cut for i in g] + sorted(short, key=by)
+
+
+def order(home, parts, tokenizer, prompt):
+    """Every reading of these parts must come in exactly this order."""
+    q, text = questions(home), Text(tokenizer, prompt); suffix = json.loads(Path(prompt).read_text())["question_suffix_text"]
+    ids = [r["id"] for r in lines(home / "split.jsonl") if r["part"] in parts]
+    return grouped(ids, {i: len(text.ids(q[i] + suffix)) for i in ids}, settings(home)["group"])
+
+
 def questions(home):
     sealed(home, "questions.jsonl", "split.jsonl"); return {r["id"]: r["question"] for r in lines(home / "questions.jsonl")}
 
@@ -70,10 +102,10 @@ def keys(home, side, ids, some=False):
     return {i: out[i] for i in ids}
 
 
-def reader_input(home, parts, prompt):
-    q = questions(home); text = json.loads(Path(prompt).read_text())
+def reader_input(home, parts, prompt, tokenizer):
+    at = {i: k for k, i in enumerate(order(home, parts, tokenizer, prompt))}; q = questions(home); text = json.loads(Path(prompt).read_text())
     return [dict(id=r["id"], group=r["group"], opening_text=text["opening_text"], question_text=q[r["id"]] + text["question_suffix_text"],
-                 yes_no_ask_text=text["yes_no_ask_text_after_end_message"], max_tokens=S.CAP) for r in lines(home / "split.jsonl") if r["part"] in parts]
+                 yes_no_ask_text=text["yes_no_ask_text_after_end_message"], max_tokens=S.CAP) for r in sorted((r for r in lines(home / "split.jsonl") if r["part"] in parts), key=lambda r: at[r["id"]])]
 
 
 def mix(x):
@@ -116,9 +148,11 @@ class Text:
 
 def answers(home, parts, folder, tokenizer, prompt):
     """Rows for the scoring and the states at two places: the end of the question, and the last token of the number."""
-    split = {r["id"]: r for r in lines(home / "split.jsonl") if r["part"] in parts}; q = questions(home)
+    split = {r["id"]: r for r in lines(home / "split.jsonl") if r["part"] in parts}; q = questions(home); want = order(home, parts, tokenizer, prompt)
     got = lines(folder / "answers.jsonl"); meta = json.loads((folder / "states.bin.meta.json").read_text())
-    if [r["id"] for r in got] != list(split) or [m["id"] for m in meta["items"]] != list(split): raise ValueError("the reader's answers don't match the split, one to one and in order")
+    if [r["id"] for r in got] != want or [m["id"] for m in meta["items"]] != want: raise ValueError("the reader's answers don't match the split, one to one and in the order of the groups")
+    shown = json.loads((folder / "answers.jsonl.timings.json").read_text()).get("options") or {}
+    if any(shown.get(k) != v for k, v in settings(home)["same"].items()): raise ValueError("the reader didn't read with the sealed settings of groups.json")
     if meta["dtype"] != "float16" or meta["endian"] != "little" or meta["stages"] != ["pass1", "pass2", "pass3", "final"] or meta["tensor_names"] != PLACES: raise ValueError("unknown form of the states")
     text = Text(tokenizer, prompt)
     wide = meta["n_embd"]; at = 0
@@ -153,7 +187,8 @@ def replayed(a, part, n, count):
     """Late questions must be read as exactly as early ones: late.py has compared these very files with a second reading, and they passed."""
     note = json.loads((a.runs / part / "late.json").read_text())
     if note["result"] != "pass" or note["reasons"]: raise ValueError(f"the second reading of {part} differs")
-    if note["batch"] != 4 or note["questions"] != 12 + n % 4 or note["samples"] != count * note["questions"]: raise ValueError(f"the second reading of {part} isn't complete, or it was made in other batches")
+    size = settings(a.home)["group"]
+    if note["batch"] != size or note["questions"] != 3 * size + n % size or note["samples"] != count * note["questions"]: raise ValueError(f"the second reading of {part} isn't complete, or it was made in other groups")
     if set(note["files"]) != {"answers.jsonl", "states.bin", "states.bin.meta.json"} or any(sha(a.runs / part / x) != h for x, h in note["files"].items()): raise ValueError(f"the second reading belongs to other answers than {part}")
 
 
@@ -169,9 +204,16 @@ def price(t, n, every):
     return [(2 * once + (each - cut) * every) / 60000 for cut in (0, t["samples_ms"] / n)]
 
 
+def regrouped(a, folder):
+    """The 400 read again with random neighbours passed every limit, for exactly these answers, before anything is decided."""
+    note = json.loads((a.runs / "groups-check.json").read_text())
+    if note["result"] != "pass" or note["reasons"]: raise ValueError("the second grouping differs: no start")
+    if note["groups"] != sha(a.home / GROUPS) or set(note["S"]) != set(late.FILES) or any(sha(folder / x) != h for x, h in note["S"].items()): raise ValueError("the second grouping was compared with other answers or other settings")
+
+
 def room(a):
     """The rules of the plan for the start, applied to the 400. The rival's catches come from four fits that never saw the answer in question."""
-    approved(a); folder = a.runs / "preparation"; rows, H = answers(a.home, ("preparation",), folder, a.tokenizer, a.prompt); n = len(rows); replayed(a, "preparation", n, 8)
+    approved(a); folder = a.runs / "preparation"; rows, H = answers(a.home, ("preparation",), folder, a.tokenizer, a.prompt); n = len(rows); replayed(a, "preparation", n, 8); regrouped(a, folder)
     whole, short = price(json.loads((folder / "answers.jsonl.timings.json").read_text()), n, len(lines(a.home / "split.jsonl"))); stay = whole <= 60
     if not stay: rows = [{**r, "samples": []} for r in rows]                       # the rival is measured with what it will have in the run
     d, group, valid, tie = evidence(rows, H[:, :0]); y = marks(a.home, "fit", rows, some=True)          # the states stay out: nobody looks at them here
@@ -235,7 +277,7 @@ def put(a):
     if "judge" in a.parts: loaded(a)
     elif "fit" in a.parts: allowed(a)
     else: approved(a)
-    print(fresh(a.out, "".join(json.dumps(r) + "\n" for r in reader_input(a.home, a.parts, a.prompt)).encode()))
+    print(fresh(a.out, "".join(json.dumps(r) + "\n" for r in reader_input(a.home, a.parts, a.prompt, a.tokenizer)).encode()))
 
 
 def predict(a):
@@ -264,6 +306,6 @@ def verdict(a):
 
 
 if __name__ == "__main__":
-    c = argparse.ArgumentParser(); c.add_argument("what", choices=("seal", "input", "room", "correct", "fit", "predict", "verdict")); c.add_argument("parts", nargs="*"); c.add_argument("--out")
+    c = argparse.ArgumentParser(); c.add_argument("what", choices=("seal", "group", "input", "room", "correct", "fit", "predict", "verdict")); c.add_argument("parts", nargs="*"); c.add_argument("--out")
     c.add_argument("--home", type=Path, required=True); c.add_argument("--runs", type=Path, required=True); c.add_argument("--tokenizer", type=Path); c.add_argument("--prompt", type=Path); a = c.parse_args()
-    dict(seal=seal, input=put, room=room, correct=correct, fit=fit, predict=predict, verdict=verdict)[a.what](a)
+    dict(seal=seal, group=group, input=put, room=room, correct=correct, fit=fit, predict=predict, verdict=verdict)[a.what](a)
