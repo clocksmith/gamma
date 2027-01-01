@@ -5,6 +5,12 @@
 
 **Locked on 2026-12-31. No model has read these questions for it yet.** An independent reviewer checked plan and programs before the lock and changed the design: one fit, frozen, judged once.
 
+**Stopped on 2027-01-01, before any model read the 400.** The candidate reader, whose build is pinned in the seal, can't start this test. On the chip it missed the plan's parity limits against the CPU reference, which by the plan means no start. And by the plan's own price formula, its measured practice times already exceed the room's 60-minute limit.
+- *Exactness.* On the chip it read the first practice group again bit for bit, but it didn't match the CPU reference within the plan's frozen limits. The written answers, the logits, the yes/no answers and the stored states all failed. The comparison report is `1f4b45503562cc699d7a7082b7a6f6629ce9bb16faf3b3e63ba562b6b70d48a7`.
+- *Price.* By the plan's own formula (`price` in [run.py](run.py), `0570c3bfb2efd3ee44066f9cfcd1e2d8897e792c73ae3dededd24ceff47151ab`), the reader's measured practice times exceed the room's 60-minute limit, with the samples and without them. The practice timings are bound by the hash under *One group size* below.
+
+So the 400, the fitting and judging parts and all their keys stay unread, the seal is untouched, and no room decision was written. The seal names this reader's build, so another reader means a new plan, as the plan itself says.
+
 **Why another G1 test.** [Our audit](../error_signals/AUDIT.doc.jsonl#what-reopens-g1) stopped G1 tests until there's a costed design that can resolve small gains. This is one: 3,792 answers are judged, and a useful lead is more than one extra wrong answer per 50 reviews. At a true lead of about two, 56 to 92% of simulated runs passed against one rival. The test starts only if 400 questions project an hour or less for the rest. That needs a much faster reader for Inkling. We have a candidate, but neither its speed nor its exactness has been shown on the chip yet.
 
 ## What is asked
